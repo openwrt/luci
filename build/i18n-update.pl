@@ -1,6 +1,18 @@
 #!/usr/bin/perl
 
-@ARGV <= 2 || die "Usage: $0 [<po directory>] [<file pattern>]\n";
+use Getopt::Long;
+
+# Default value for msgmerge flag --add-location=
+my $add_location = "full";
+# my $add_location = "never";
+
+# Parse command-line options
+# ln = line-numbering.
+GetOptions(
+    "ln=s" => \$add_location,
+) or die "Usage: $0 [--ln=<never|file|full>] [<po directory>] [<file pattern>]\n";
+
+@ARGV <= 2 or die "Usage: $0 [--ln=<never|file|full>] [<po directory>] [<file pattern>]\n";
 
 my $source  = shift @ARGV;
 my $pattern = shift @ARGV || '*.po';
@@ -98,7 +110,8 @@ foreach my $dir (@dirs)
 				my $head = read_header($file);
 
 				printf "Updating %-40s", $file;
-				system("msgmerge", "-U", "-N", $file, "$dir/templates/$basename.pot") == 0 || die "$0: [$file] failed: $?\n";
+				# --add-location=never omits '#file: <line-number>' lines which are not useful for our purposes.
+				system("msgmerge", "-U", "-N", "--add-location=$add_location", $file, "$dir/templates/$basename.pot") == 0 || die "$0: [$file] failed: $?\n";
 
 				write_header($file, $head);
 			}
