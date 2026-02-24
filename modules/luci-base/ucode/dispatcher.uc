@@ -64,22 +64,6 @@ function error500(msg, ex) {
 	exit(0);
 }
 
-function load_luabridge(optional) {
-	if (luabridge == null) {
-		try {
-			luabridge = require('lua');
-		}
-		catch (ex) {
-			luabridge = false;
-
-			if (!optional)
-				error500('No Lua runtime installed');
-		}
-	}
-
-	return luabridge;
-}
-
 function determine_request_language() {
 	let lang = uci.get('luci', 'main', 'lang') || 'auto';
 
@@ -360,7 +344,7 @@ function build_pagetree() {
 		firstchild_ineligible: 'bool'
 	};
 
-	let files = glob('/usr/share/luci/menu.d/*.json', '/usr/lib/lua/luci/controller/*.lua', '/usr/lib/lua/luci/controller/*/*.lua');
+	let files = glob('/usr/share/luci/menu.d/*.json');
 	let cachefile;
 
 	if (indexcache) {
@@ -380,10 +364,6 @@ function build_pagetree() {
 
 		if (substr(file, -5) == '.json')
 			data = read_jsonfile(file);
-		else if (load_luabridge(true))
-			data = runtime.call('luci.dispatcher', 'process_lua_controller', file);
-		else
-			warn(`Lua controller ${file} present but no Lua runtime installed.\n`);
 
 		if (type(data) == 'object') {
 			for (let path, spec in data) {
@@ -848,10 +828,6 @@ function run_action(request_path, lang, tree, resolved, action) {
 	case 'template':
 		if (runtime.is_ucode_template(action.path))
 			runtime.render(action.path, {});
-		else
-			render_action(() => {
-				runtime.call('luci.dispatcher', 'render_lua_template', action.path);
-			});
 		break;
 
 	case 'view':
@@ -957,7 +933,6 @@ dispatch = function(_http, path) {
 		dispatcher: {
 			rollback_pending,
 			is_authenticated,
-			load_luabridge,
 			lookup,
 			menu_json,
 			build_url,
@@ -1028,7 +1003,7 @@ dispatch = function(_http, path) {
 					};
 					let theme_sysauth = `themes/${basename(runtime.env.media)}/sysauth`;
 
-					if (runtime.is_ucode_template(theme_sysauth) || runtime.is_lua_template(theme_sysauth)) {
+					if (runtime.is_ucode_template(theme_sysauth)) {
 						try {
 							return runtime.render(theme_sysauth, scope);
 						}
@@ -1074,7 +1049,7 @@ dispatch = function(_http, path) {
 
 						let theme_sysauth = `themes/${basename(runtime.env.media)}/sysauth`;
 
-						if (runtime.is_ucode_template(theme_sysauth) || runtime.is_lua_template(theme_sysauth)) {
+						if (runtime.is_ucode_template(theme_sysauth)) {
 							try {
 								return runtime.render(theme_sysauth, scope);
 							}
@@ -1117,13 +1092,6 @@ dispatch = function(_http, path) {
 			resolved.ctx.authuser ??= session.data?.username;
 			resolved.ctx.authacl ??= session.acls;
 
-			/* In case the Lua runtime was already initialized, e.g. by probing legacy
-			 * theme header templates, make sure to update the session ID of the uci
-			 * module. */
-			if (runtime.L) {
-				runtime.L.invoke('require', 'luci.model.uci');
-				runtime.L.get('luci', 'model', 'uci').invoke('set_session_id', session.sid);
-			}
 		}
 
 		if (length(resolved.ctx.acls)) {

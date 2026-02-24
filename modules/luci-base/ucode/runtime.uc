@@ -31,44 +31,9 @@ function format_nested_exception(ex) {
 	`;
 }
 
-function format_lua_exception(ex) {
-	let m = match(ex.message, /^(.+)\nstack traceback:\n(.+)$/);
-
-	return `
-		<div class="exception">
-			<div class="message">${cut_message(m ? m[1] : ex.message)}</div>
-			<pre class="context">${m ? trim(replace(m[2], /(^|\n)\t/g, '$1')) : ex.stacktrace[0].context}</pre>
-		</div>
-	`;
-}
-
 const Class = {
-	init_lua: function(optional) {
-		if (!this.L) {
-			let bridge = this.env.dispatcher.load_luabridge(optional);
-
-			if (bridge) {
-				let http = this.env.http;
-
-				this.L = bridge.create();
-				this.L.set('L', proto({ write: (...args) => http.closed || print(...args) }, this.env));
-				this.L.invoke('require', 'luci.ucodebridge');
-
-				this.env.lua_active = true;
-			}
-		}
-
-		return this.L;
-	},
-
 	is_ucode_template: function(path) {
 		return access(`${template_directory}/${path}.ut`);
-	},
-
-	is_lua_template: function(path) {
-		let vm = this.init_lua(true);
-
-		return vm && access(`${vm.get('_G', 'luci', 'template', 'viewdir')}/${path}.htm`);
 	},
 
 	render_ucode: function(path, scope) {
@@ -80,13 +45,6 @@ const Class = {
 			call(tmplfunc, null, scope ?? {});
 	},
 
-	render_lua: function(path, scope) {
-		let vm = this.init_lua();
-		let render = vm.get('_G', 'luci', 'ucodebridge', 'render');
-
-		render.call(path, scope ?? {});
-	},
-
 	trycompile: function(path) {
 		let ucode_path = `${template_directory}/${path}.ut`;
 
@@ -96,19 +54,6 @@ const Class = {
 			}
 			catch (ucode_err) {
 				return `Unable to compile '${path}' as ucode template: ${format_nested_exception(ucode_err)}`;
-			}
-		}
-		else {
-			try {
-				let vm = this.init_lua(true);
-
-				if (vm)
-					vm.get('_G', 'luci', 'ucodebridge', 'compile').call(path);
-				else
-					return `Unable to compile '${path}' as Lua template: Unable to load Lua runtime`;
-			}
-			catch (lua_err) {
-				return `Unable to compile '${path}' as Lua template: ${format_lua_exception(lua_err)}`;
 			}
 		}
 
@@ -125,8 +70,6 @@ const Class = {
 		try {
 			if (access(ucode_path))
 				this.render_ucode(ucode_path, scope);
-			else
-				this.render_lua(path, scope);
 		}
 		catch (ex) {
 			pop(this.scopes);
@@ -139,13 +82,6 @@ const Class = {
 	render: function(path, scope) {
 		let self = this;
 		this.env.http.write(render(() => self.render_any(path, scope)));
-	},
-
-	call: function(modname, method, ...args) {
-		let vm = this.init_lua();
-		let lcall = vm.get('_G', 'luci', 'ucodebridge', 'call');
-
-		return lcall.call(modname, method, ...args);
 	}
 };
 
