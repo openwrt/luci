@@ -61,6 +61,26 @@ function render_iface(dev, alias) {
 	]);
 }
 
+/* Label of an interface: its own description option, else the descriptions
+ * of its "<proto>_<interface>" sections, which is where tunnel protocols such
+ * as WireGuard keep their peers. */
+function iface_description(ifname) {
+	const desc = uci.get('network', ifname, 'description');
+
+	if (desc)
+		return desc;
+
+	const proto = uci.get('network', ifname, 'proto');
+
+	if (!proto)
+		return null;
+
+	const labels = uci.sections('network', `${proto}_${ifname}`)
+		.map((s) => s.description).filter(Boolean);
+
+	return labels.length ? labels.join(', ') : null;
+}
+
 function render_status(node, ifc, with_device) {
 	let desc = null;
 
@@ -575,6 +595,11 @@ return view.extend({
 				protocols.sort(function(a, b) {
 					return L.naturalCompare(a.getProtocol(), b.getProtocol());
 				});
+
+				o = s.taboption('general', form.Value, 'description', _('Description'));
+				o.modalonly = true;
+				o.optional = true;
+				o.rmempty = true;
 
 				o = s.taboption('general', form.DummyValue, '_ifacestat_modal', _('Status'));
 				o.modalonly = true;
@@ -1463,12 +1488,16 @@ return view.extend({
 			if (!net)
 				return;
 
+			const desc = iface_description(section_id);
 			const node = E('div', { 'class': 'ifacebox' }, [
 				E('div', {
 					'class': 'ifacebox-head',
 					'style': firewall.getZoneColorStyle(zone),
 					'title': zone ? _('Part of zone %q').format(zone.getName()) : _('No zone assigned')
-				}, E('strong', net.getName())),
+				}, [
+					E('strong', net.getName()),
+					desc ? E('span', { 'class': 'ifacebox-descr' }, [ desc ]) : ''
+				]),
 				E('div', {
 					'class': 'ifacebox-body',
 					'id': '%s-ifc-devices'.format(section_id),
@@ -1586,14 +1615,22 @@ return view.extend({
 			const dev = getDevice(s.section);
 			const devName = dev ? dev.getName() : null;
 
+			function addDescription() {
+				const o = s.taboption('devgeneral', form.Value, 'description', _('Description'));
+				o.optional = true;
+				o.rmempty = true;
+			}
+
 			/* Query PSE status from netifd to determine if device has PSE capability */
 			if (devName) {
 				return L.resolveDefault(callNetworkDeviceStatus(devName), {}).then((status) => {
 					const hasPSE = (status.pse != null);
 					nettools.addDeviceOptions(s, dev, isNew, rtTables, hasPSE);
+					addDescription();
 				});
 			} else {
 				nettools.addDeviceOptions(s, dev, isNew, rtTables, false);
+				addDescription();
 				return Promise.resolve();
 			}
 		};
@@ -1758,6 +1795,24 @@ return view.extend({
 			return val ? E('strong', {
 				'data-tooltip': _('The value is overridden by configuration.')
 			}, [ val ]) : (mtu || '-').toString();
+		};
+
+		o = s.option(form.DummyValue, 'description', _('Description'));
+		o.modalonly = false;
+		o.textvalue = function(section_id) {
+			const desc = uci.get('network', section_id, 'description');
+
+			if (desc)
+				return '%h'.format(desc);
+
+			/* A device without a description of its own, e.g. a tunnel
+			 * device with no device section, takes the labels of the
+			 * interfaces using it. */
+			const dev = getDevice(section_id);
+			const labels = dev ? dev.getNetworks()
+				.map((n) => iface_description(n.getName())).filter(Boolean) : [];
+
+			return labels.length ? '%h'.format([ ...new Set(labels) ].join(', ')) : '-';
 		};
 
 		s = m.section(form.TypedSection, 'globals', _('Global network options'));
