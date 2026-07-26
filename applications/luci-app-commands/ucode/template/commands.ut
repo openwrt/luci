@@ -45,9 +45,16 @@
 			legend.parentNode.style.display = 'block';
 			legend.style.display = 'inline';
 
-			var options = field ? { query: { args: field.value } } : null;
+			/* The request module puts a query into the URL even for POST, so
+			   send the token and the arguments in the body. */
+			var data = new URLSearchParams({ token: L.env.token });
+			if (field)
+				data.set('args', field.value);
+
 			L.require('request').then(function(request) {
-				return request.get(L.url('admin/system/commands/run', id), options);
+				return request.post(L.url('admin/system/commands/run', id), data.toString(), {
+					headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+				});
 			}).then(function(reply) {
 				var st = reply.json();
 
@@ -73,12 +80,22 @@
 
 	function command_download(ev, id)
 	{
-		var args;
 		var field = document.getElementById(id);
-		if (field)
-			args = encodeURIComponent(field.value);
 
-		location.href = L.url('admin/system/commands/download', id) + (args ? '?args=' + args : '');
+		/* The download route is POST-only and CSRF protected, so submit a
+		   throwaway form instead of navigating to the URL. */
+		var form = E('form', {
+			method: 'post',
+			action: L.url('admin/system/commands/download', id),
+			enctype: 'application/x-www-form-urlencoded'
+		}, E('input', { type: 'hidden', name: 'token', value: L.env.token }));
+
+		if (field)
+			form.appendChild(E('input', { type: 'hidden', name: 'args', value: field.value }));
+
+		document.body.appendChild(form);
+		form.submit();
+		form.parentNode.removeChild(form);
 
 		ev.preventDefault();
 	}
