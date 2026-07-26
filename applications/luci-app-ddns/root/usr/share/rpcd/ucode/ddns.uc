@@ -57,6 +57,16 @@ function epoch2date(epoch, format) {
 	if (!format || length(format) < 2) {
 		format = get_dateformat();
 	}
+
+	/* date(1) echoes anything that is not a conversion specifier verbatim, and
+	 * the status views render the result as HTML - see the '%n' expansion below.
+	 * Refuse a format with characters that mean something in HTML so that a
+	 * configured value cannot inject markup, and fall back to the default,
+	 * mirroring how an unsafe ddns_logdir is handled. */
+	if (match(format, /[<>&"']/)) {
+		format = '%F %R';
+	}
+
 	format = replace(format, /%n/g, '<br />'); // Replace '%n' with '<br />'
 	format = replace(format, /%t/g, '    ');   // Replace '%t' with four spaces
 
