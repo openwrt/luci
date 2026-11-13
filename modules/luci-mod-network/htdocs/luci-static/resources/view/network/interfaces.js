@@ -926,6 +926,13 @@ return view.extend({
 						case 'ipip':
 						case 'gre':
 						case 'grev6':
+						case 'ipip6':
+						case 'dslite':
+						case 'map':
+						case '464xlat':
+						case '6in4':
+						case '6rd':
+						case '6to4':
 							ra_server_allowed = false;
 							break;
 						}
