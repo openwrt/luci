@@ -74,15 +74,6 @@ function calculateNetwork(addr, mask) {
 	];
 }
 
-function generateDnsmasqInstanceEntry(d) {
-	const idx = d['.index'], name = d['.name'], anon = d['.anonymous'];
-	const label = anon ? `dnsmasq[${idx}]` : name;
-	const parts = [`${idx} (${_('Name')}: ${label}`];
-	if (d.domain) parts.push(`${_('Domain')}: ${d.domain}`);
-	if (d.local) parts.push(`${_('Local')}: ${d.local}`);
-	return [name, parts.join(', ') + ')'];
-}
-
 function getDHCPPools() {
 	return uci.load('dhcp').then(function() {
 		const tasks = [], pools = [];
@@ -574,10 +565,10 @@ return view.extend({
 				_('Dnsmasq instance to which this boot section is bound. If unspecified, the section is valid for all dnsmasq instances.'));
 			so.optional = true;
 
-			Object.values(L.uci.sections('dhcp', 'dnsmasq')).forEach(function(val, index) {
-				const [name, display_str] = generateDnsmasqInstanceEntry(val);
+			for (const instance of uci.sections('dhcp', 'dnsmasq')) {
+				const [name, display_str] = dhcptools.generateDnsmasqInstanceEntry(instance);
 				so.value(name, display_str);
-			});
+			}
 		}
 		// End pxe_tftp
 
@@ -1086,10 +1077,10 @@ return view.extend({
 				_('Instance'),
 				_('Dnsmasq instance to which this DHCP host section is bound. If unspecified, the section is valid for all dnsmasq instances.'));
 			so.optional = true;
-			Object.values(L.uci.sections('dhcp', 'dnsmasq')).forEach(function(val, index) {
-				const [name, display_str] = generateDnsmasqInstanceEntry(val);
+			for (const instance of uci.sections('dhcp', 'dnsmasq')) {
+				const [name, display_str] = dhcptools.generateDnsmasqInstanceEntry(instance);
 				so.value(name, display_str);
-			});
+			}
 		}
 
 		if (odhcpd_v4 || odhcpd_v6) {
