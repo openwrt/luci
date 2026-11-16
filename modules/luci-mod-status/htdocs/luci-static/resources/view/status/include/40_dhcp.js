@@ -75,7 +75,7 @@ return baseclass.extend({
 		if (lease.macaddr)
 			uci.set('dhcp', cfg, 'mac', [lease.macaddr.toLowerCase()]);
 		if (ip6arr)
-			uci.set('dhcp', cfg, 'hostid', (ip6arr[6] * 0xFFFF + ip6arr[7]).toString(16));
+			uci.set('dhcp', cfg, 'hostid', (ip6arr[6] * 0x10000 + ip6arr[7]).toString(16));
 
 		return uci.save()
 			.then(L.bind(L.ui.changes.init, L.ui.changes))
