@@ -370,6 +370,8 @@ struct lease_entry {
 	/* only set for odhcpd leases */
 	bool odhcpd;
 	bool is_static;
+	bool accept_reconf;
+	bool reconfiguring;
 	char *uci_section;
 	char iid_buf[17];
 	char *iid;
@@ -645,6 +647,7 @@ enum {
 	ODHCPD_L_VALID,
 	ODHCPD_L_UCI_SECTION,
 	ODHCPD_L_ASSIGNED,
+	ODHCPD_L_ACCEPT_RECONF,
 	__ODHCPD_L_MAX
 };
 
@@ -661,6 +664,7 @@ static const struct blobmsg_policy odhcpd_lease_policy[__ODHCPD_L_MAX] = {
 	[ODHCPD_L_UCI_SECTION] = { .name = "uci-section", .type = BLOBMSG_TYPE_STRING },
 	/* the IID of IA_NA leases (IA_PD leases report an int32 subnet ID) */
 	[ODHCPD_L_ASSIGNED]    = { .name = "assigned",    .type = BLOBMSG_TYPE_INT64  },
+	[ODHCPD_L_ACCEPT_RECONF] = { .name = "accept-reconf", .type = BLOBMSG_TYPE_BOOL },
 };
 
 enum {
@@ -680,7 +684,7 @@ parse_odhcpd_lease(struct lease_entry *e, struct odhcpd_lease *l)
 	struct blob_attr *tb[__ODHCPD_L_MAX], *atb[__ODHCPD_A_MAX];
 	struct blob_attr *cur, *addrs;
 	struct ether_addr *ea = NULL;
-	bool bound = false, is_static = false;
+	bool bound = false, is_static = false, reconfiguring = false;
 	uint32_t valid;
 	size_t rem;
 
@@ -698,6 +702,8 @@ parse_odhcpd_lease(struct lease_entry *e, struct odhcpd_lease *l)
 			e->self_generated = true;
 		else if (!strcmp(blobmsg_get_string(cur), "static"))
 			is_static = true;
+		else if (!strcmp(blobmsg_get_string(cur), "reconfiguring"))
+			reconfiguring = true;
 	}
 
 	if (!bound)
@@ -708,6 +714,9 @@ parse_odhcpd_lease(struct lease_entry *e, struct odhcpd_lease *l)
 	e->device = (char *)l->device;
 	e->odhcpd = true;
 	e->is_static = is_static;
+	e->reconfiguring = reconfiguring;
+	e->accept_reconf = tb[ODHCPD_L_ACCEPT_RECONF] &&
+	                   blobmsg_get_bool(tb[ODHCPD_L_ACCEPT_RECONF]);
 
 	if (tb[ODHCPD_L_UCI_SECTION] && *blobmsg_get_string(tb[ODHCPD_L_UCI_SECTION]))
 		e->uci_section = blobmsg_get_string(tb[ODHCPD_L_UCI_SECTION]);
@@ -2305,8 +2314,11 @@ rpc_luci_get_dhcp_leases_reply(struct reply_context *rctx)
 			if (lease->self_generated)
 				blobmsg_add_u8(&rctx->blob, "self_generated", true);
 
-			if (lease->odhcpd)
+			if (lease->odhcpd) {
 				blobmsg_add_u8(&rctx->blob, "static", lease->is_static);
+				blobmsg_add_u8(&rctx->blob, "accept_reconf", lease->accept_reconf);
+				blobmsg_add_u8(&rctx->blob, "reconfiguring", lease->reconfiguring);
+			}
 
 			if (lease->uci_section)
 				blobmsg_add_string(&rctx->blob, "uci_section", lease->uci_section);
