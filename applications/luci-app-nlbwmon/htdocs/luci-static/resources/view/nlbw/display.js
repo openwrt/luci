@@ -7,6 +7,8 @@
 'require rpc';
 'require dom';
 
+/* global Chart -- set up by nlbw.chart.min.js, which render() loads */
+
 const callNetworkRrdnsLookup = rpc.declare({
 	object: 'network.rrdns',
 	method: 'lookup',
