@@ -5,8 +5,6 @@
 'require uci';
 'require librespeed.common as lscommon';
 
-/* global lscommon */
-
 const callConfig = rpc.declare({
 	object: 'librespeed',
 	method: 'config',
