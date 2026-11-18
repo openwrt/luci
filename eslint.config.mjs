@@ -173,6 +173,9 @@ export default defineConfig([
 			'no-unused-vars': ['off', { "caughtErrors": "none" }],
 			'no-regex-spaces': 0,
 			'no-control-regex': 0,
+			// xgettext needs a slash in a regular expression escaped, also
+			// inside a character class where JavaScript doesn't
+			'no-useless-escape': ['error', { allowRegexCharacters: ['/'] }],
 		}
 	},
 	{
