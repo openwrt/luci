@@ -65,6 +65,9 @@ export default defineConfig([
 	globalIgnores([
 		'docs',
 		'node_modules',
+		/* third-party libraries */
+		'applications/luci-app-bmx7/htdocs/luci-static/resources/bmx7/js/netjsongraph.js',
+		'libs/luci-lib-chartjs/htdocs/luci-static/resources/nlbw.chart.min.js',
 	]),
 	// Markdown
 	{
