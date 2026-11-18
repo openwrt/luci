@@ -32,15 +32,9 @@ jobs:
         with:
           node-version: latest
 
-      # eslint/json requires eslint@9 - 10 is coming.
+      # ESLint and its plugins in the versions package.json asks for
       - name: Install ESLint
-        run: |
-          npm install --no-audit --no-fund --save-dev \
-          eslint@9 \
-          @eslint/json@latest \
-          @eslint/js \
-          @eslint/markdown \
-          eslint-formatter-gha
+        run: npm install --no-audit --no-fund
 
       # - name: Run ESLint (on whole repo)
       #   run: npx eslint .
@@ -75,5 +69,6 @@ jobs:
           # echo "$FILES" | xargs npx eslint -f gha
 
           # Until then, do it simply so we can see which error relates to which file
-          npx eslint $FILES
+          # Vendored files are ignored by eslint.config.mjs; don't warn when they change
+          npx eslint --no-warn-ignored $FILES
 
