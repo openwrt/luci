@@ -4,6 +4,7 @@ import markdown from "@eslint/markdown";
 import jsdoc from 'eslint-plugin-jsdoc';
 import json from '@eslint/json';
 import js from '@eslint/js';
+import luci from './eslint-plugin-luci.mjs';
 
 console.log("loaded luci repo eslint.config.mjs");
 
@@ -99,7 +100,9 @@ export default defineConfig([
 	{
 		files: ['**/*.js'],
 		language: '@/js',
-		plugins: { js },
+		plugins: { js, luci },
+		// declares the names of 'require <class> [as <name>]' directives
+		processor: 'luci/require',
 		extends: ['js/recommended'],
 		linterOptions:{
 			// silence warnings about inert // eslint-disable-next-line xxx
@@ -138,30 +141,6 @@ export default defineConfig([
 				findParent: 'readonly',
 				sfh: 'readonly',
 				renderBadge: 'readonly', // found in theme templates
-				/* modules */
-				baseclass: 'readonly',
-				dhcptools: 'readonly',
-				dom: 'readonly',
-				firewall: 'readonly',
-				fwtool: 'readonly',
-				form: 'readonly',
-				fs: 'readonly',
-				network: 'readonly',
-				nettools: 'readonly',
-				poll: 'readonly',
-				random: 'readonly',
-				request: 'readonly',
-				session: 'readonly',
-				rpc: 'readonly',
-				uci: 'readonly',
-				ui: 'readonly',
-				uqr: 'readonly',
-				validation: 'readonly',
-				view: 'readonly',
-				widgets: 'readonly',
-				/* dockerman */
-				dm2: 'readonly',
-				jsapi: 'readonly',
 			},
 			parserOptions: {
 				ecmaFeatures: {
