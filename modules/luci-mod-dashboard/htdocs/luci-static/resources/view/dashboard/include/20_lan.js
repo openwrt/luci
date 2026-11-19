@@ -59,8 +59,7 @@ return baseclass.extend({
 					: '-',
 				device.macaddr
 			]),
-			emptyText: _('No active leases'),
-			foot: [ _('Total'), String(this.params.lan.devices.length) ]
+			emptyText: _('No active leases')
 		});
 	},
 
