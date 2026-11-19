@@ -5,10 +5,11 @@ import * as uloop from 'uloop';
 import { connect } from 'ubus';
 import { start as start_temperature } from 'luci.dashboard.temperature';
 import { start as start_fan } from 'luci.dashboard.fan';
+import { collect as collect_topology } from 'luci.dashboard.topology';
 
 const STEP = 5000, SLOTS = 60;
 
-let ring = [], seq = 0, timer;
+let ring = [], seq = 0, timer, topology, topology_until = 0;
 const bus = connect();
 
 // Observe one main-table default-route device. Prefer IPv4, then route metric;
@@ -121,6 +122,22 @@ function tick() {
 timer = uloop.timer(0, tick);
 
 const methods = {
+	topology: {
+		args: {},
+		call: function() {
+			if (now() >= topology_until) {
+				try {
+					topology = collect_topology();
+				}
+				catch (e) {
+					warn(`luci.dashboard topology: ${e}\n`);
+					topology = { bridges: [], neighbours: [], partial: true };
+				}
+				topology_until = now() + 2 * STEP;
+			}
+			return topology;
+		}
+	},
 	history: {
 		args: { since: 0, id: 'id' },
 		call: function(request) {
