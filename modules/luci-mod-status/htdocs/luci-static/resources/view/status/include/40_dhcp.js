@@ -178,7 +178,7 @@ return baseclass.extend({
 			])
 		]);
 
-		cbi_update_table(table6, leases6.map(L.bind(function(lease) {
+		const lease6Columns = L.bind(function(lease, self_generated) {
 			let exp;
 
 			if (lease.expires === false)
@@ -214,14 +214,16 @@ return baseclass.extend({
 				'%h'.format(host || '-'),
 				lease.ip6addrs ? lease.ip6addrs.join('<br />') : lease.ip6addr,
 				duid || '-',
-				iaid || '-',
 				exp
 			];
+
+			if (!self_generated)
+				columns.splice(3, 0, iaid || '-');
 
 			if (L.hasSystemFeature('odhcpd', 'dhcpv6'))
 				columns.unshift(lease.interface || '-');
 
-			if (!isReadonlyView && lease.duid) {
+			if (!isReadonlyView && lease.duid && !self_generated) {
 				columns.push(E('button', {
 					'class': 'cbi-button cbi-button-apply',
 					'click': L.bind(this.handleCreateStaticLease6, this, lease),
@@ -231,13 +233,40 @@ return baseclass.extend({
 			}
 
 			return columns;
-		}, this)), E('em', _('No active leases found')));
+		}, this);
+
+		cbi_update_table(table6, leases6.filter(lease => !lease.self_generated)
+			.map(lease => lease6Columns(lease, false)), E('em', _('No active leases found')));
+
+		let self_generated = E([]);
+
+		if (L.hasSystemFeature('odhcpd', 'dhcpv6')) {
+			const table_sg = E('table', { 'id': 'status_self_generated', 'class': 'table leases6' }, [
+				E('tr', { 'class': 'tr table-titles' }, [
+					E('th', { 'class': 'th' }, _('Interface')),
+					E('th', { 'class': 'th' }, _('Hostname')),
+					E('th', { 'class': 'th' }, _('IPv6 addresses')),
+					E('th', { 'class': 'th' }, _('DUID')),
+					E('th', { 'class': 'th' }, _('Remaining time'))
+				])
+			]);
+
+			cbi_update_table(table_sg, leases6.filter(lease => lease.self_generated)
+				.map(lease => lease6Columns(lease, true)),
+				E('em', _('No self-generated addresses found')));
+
+			self_generated = E([
+				E('h3', _('Self-generated IPv6 Addresses')),
+				table_sg
+			]);
+		}
 
 		return E([
 			E('h3', _('Active DHCPv4 Leases')),
 			table,
 			E('h3', _('Active DHCPv6 Leases')),
-			table6
+			table6,
+			self_generated
 		]);
 	},
 
