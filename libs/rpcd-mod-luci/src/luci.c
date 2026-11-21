@@ -371,6 +371,7 @@ struct lease_entry {
 		struct in6_addr in6;
 	} addr[10];
 	uint8_t mask;
+	bool self_generated;
 	char name[1024];
 };
 
@@ -675,10 +676,15 @@ parse_odhcpd_lease(struct lease_entry *e, struct odhcpd_lease *l)
 	              blobmsg_data(l->attr), blobmsg_data_len(l->attr));
 
 	/* odhcpd also reports leases which have only been offered so far */
-	blobmsg_for_each_attr(cur, tb[ODHCPD_L_FLAGS], rem)
-		if (blobmsg_type(cur) == BLOBMSG_TYPE_STRING &&
-		    !strcmp(blobmsg_get_string(cur), "bound"))
+	blobmsg_for_each_attr(cur, tb[ODHCPD_L_FLAGS], rem) {
+		if (blobmsg_type(cur) != BLOBMSG_TYPE_STRING)
+			continue;
+
+		if (!strcmp(blobmsg_get_string(cur), "bound"))
 			bound = true;
+		else if (!strcmp(blobmsg_get_string(cur), "self-generated"))
+			e->self_generated = true;
+	}
 
 	if (!bound)
 		return false;
@@ -2269,6 +2275,9 @@ rpc_luci_get_dhcp_leases_reply(struct reply_context *rctx)
 
 			if (lease->iaid)
 				blobmsg_add_string(&rctx->blob, "iaid", lease->iaid);
+
+			if (lease->self_generated)
+				blobmsg_add_u8(&rctx->blob, "self_generated", true);
 
 			inet_ntop(lease->af, &lease->addr[0].in6, s, sizeof(s));
 			blobmsg_add_string(&rctx->blob, (af == AF_INET) ? "ipaddr" : "ip6addr", s);
