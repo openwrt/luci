@@ -540,7 +540,7 @@ var CBINetworkSelect = form.ListValue.extend({
 			create_markup: '' +
 				'<li data-value="{{value}}">' +
 					'<span class="ifacebadge" style="background:repeating-linear-gradient(45deg,rgba(204,204,204,0.5),rgba(204,204,204,0.5) 5px,rgba(255,255,255,0.5) 5px,rgba(255,255,255,0.5) 10px)">' +
-						'{{value}}: <em>('+_('create')+')</em>' +
+						'{{value}}: <em>('+(this.createlabel || _('create'))+')</em>' +
 					'</span>' +
 				'</li>'
 		});
