@@ -1098,14 +1098,16 @@ return view.extend({
 		}
 		so.optional = true;
 
-		so = ss.option(form.Value, 'instance',
-			_('Instance'),
-			_('Dnsmasq instance to which this DHCP host section is bound. If unspecified, the section is valid for all dnsmasq instances.'));
-		so.optional = true;
-		Object.values(L.uci.sections('dhcp', 'dnsmasq')).forEach(function(val, index) {
-			const [name, display_str] = generateDnsmasqInstanceEntry(val);
-			so.value(name, display_str);
-		});
+		if (L.hasSystemFeature('dnsmasq')) {
+			so = ss.option(form.Value, 'instance',
+				_('Instance'),
+				_('Dnsmasq instance to which this DHCP host section is bound. If unspecified, the section is valid for all dnsmasq instances.'));
+			so.optional = true;
+			Object.values(L.uci.sections('dhcp', 'dnsmasq')).forEach(function(val, index) {
+				const [name, display_str] = generateDnsmasqInstanceEntry(val);
+				so.value(name, display_str);
+			});
+		}
 
 		so = ss.option(form.Flag, 'broadcast',
 			_('Broadcast'),
