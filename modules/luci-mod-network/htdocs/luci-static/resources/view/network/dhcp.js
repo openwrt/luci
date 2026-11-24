@@ -207,6 +207,60 @@ function isValidMAC(s) {
 	return true;
 }
 
+/* odhcpd's name for a dhcp section's interface */
+function dhcpSectionIface(section) {
+	return section.interface || section['.name'];
+}
+
+/* Do two host sections' interface lists clash? A listed interface beats an empty list */
+function hostIfacesOverlap(a, b) {
+	a = L.toArray(a);
+	b = L.toArray(b);
+	return (!a.length && !b.length) || a.some(i => b.includes(i));
+}
+
+/* The DHCP pool (dhcp section) an IPv4 address belongs to, if any */
+function poolOf(pools, ip) {
+	if (!ip || ip == 'ignore')
+		return null;
+
+	const pool = pools.find(p => {
+		const net_mask = calculateNetwork(ip, p.netmask);
+		return net_mask && net_mask[0] == p.network;
+	});
+
+	return pool ? pool.section_id : null;
+}
+
+/*
+ * Return why two host sections can't share a MAC address, or null. odhcpd applies a host
+ * section only on the interfaces it lists, dnsmasq ignores the list. When dnsmasq serves DHCPv4,
+ * it picks the first host entry for the MAC that fits the client's subnet (an entry without an
+ * address fits every subnet), so only allow sections it can't confuse.
+ */
+function hostMacConflict(pools, odhcpd_v4, mine, other) {
+	if (hostIfacesOverlap(mine.interface, other.interface))
+		return 'interface';
+
+	if (odhcpd_v4)
+		return null;
+
+	if (!mine.ip && !other.ip)
+		return null;
+
+	if (mine.ip == 'ignore' || other.ip == 'ignore')
+		return 'ignore';
+
+	if (!mine.ip || !other.ip)
+		return 'noaddr';
+
+	const p1 = poolOf(pools, mine.ip), p2 = poolOf(pools, other.ip);
+	if (p1 == null || p2 == null)
+		return 'nopool';
+
+	return p1 == p2 ? 'pool' : null;
+}
+
 const reservedTags = {
 	'known': _('known'),
 	'!known': _('!known (not known)'),
@@ -916,6 +970,16 @@ return view.extend({
 
 	add_leases_cfg(m, hosts, duids, pools, macdata) {
 		const has_dhcpv6 = L.hasSystemFeature('dnsmasq', 'dhcpv6') || L.hasSystemFeature('odhcpd');
+		/* Where odhcpd serves DHCP ('ignore' is dnsmasq-only, a hybrid downstream acts as server) */
+		const dhcp_sections = uci.sections('dhcp', 'dhcp');
+		const odhcpd_v4_on = (s) => L.hasSystemFeature('odhcpd', 'dhcpv4') &&
+			uci.get('dhcp', 'odhcpd', 'maindhcp') == '1' && s.dhcpv4 == 'server';
+		const odhcpd_v6_on = (s) => L.hasSystemFeature('odhcpd') &&
+			(s.dhcpv6 == 'server' || (s.dhcpv6 == 'hybrid' && s.master != '1'));
+		const odhcpd_v4 = dhcp_sections.some(odhcpd_v4_on);
+		const odhcpd_v6 = dhcp_sections.some(odhcpd_v6_on);
+		const dhcp_ifaces = dhcp_sections.filter(s => odhcpd_v4_on(s) || odhcpd_v6_on(s))
+			.map(dhcpSectionIface);
 		let s, o, ss, so;
 
 		s = m.section(form.TypedSection, '__leases__', _('Leases'));
@@ -995,13 +1059,33 @@ return view.extend({
 			const this_macs = this.section.formvalue(section_id, 'mac')
 				.map(function(m) { return m.toUpperCase() });
 
+			const mine = {
+				interface: (odhcpd_v4 || odhcpd_v6) ? this.section.formvalue(section_id, 'interface') : null,
+				ip: this.section.formvalue(section_id, 'ip')
+			};
+
 			for (const host of uci.sections('dhcp', 'host')) {
 				if (host['.name'] == section_id)
 					continue;
 				const host_macs = L.toArray(host.mac).map(function(m) { return m.toUpperCase() });
-				if (host_macs.some(lm => this_macs.includes(lm)))
-					return _('The MAC address %h is already used by another static lease in the same DHCP pool')
-						.format(host_macs.find(lm => this_macs.includes(lm)));
+				if (!host_macs.some(lm => this_macs.includes(lm)))
+					continue;
+				const conflict = (odhcpd_v4 || odhcpd_v6) ? hostMacConflict(pools, odhcpd_v4, mine, host) : 'pool';
+				if (!conflict)
+					continue;
+
+				const mac = host_macs.find(lm => this_macs.includes(lm));
+				const reasons = {
+					'interface': _('Both apply to the same interfaces.'),
+					'ignore': _('One of them ignores the host.'),
+					'noaddr': _('Only one of them has an IPv4 address.'),
+					'nopool': _('One of them has an IPv4 address outside the DHCP pools.')
+				};
+				if (reasons[conflict])
+					return _('The MAC address %h is already used by another static lease.').format(mac) +
+						'\n' + reasons[conflict];
+				return _('The MAC address %h is already used by another static lease in the same DHCP pool')
+					.format(mac);
 			}
 			return isValidMAC(value);
 		}
@@ -1014,7 +1098,15 @@ return view.extend({
 			so.value(mac, hint ? '%s (%s)'.format(mac, hint) : mac);
 		});
 
+		/* MAC validity depends on the interfaces and the IPv4 address too */
+		const revalidateMAC = function(ev, section_id) {
+			const mac = this.section.children.find(c => c.option == 'mac');
+			if (mac)
+				mac.triggerValidation(section_id);
+		};
+
 		so = ss.option(form.Value, 'ip', _('IPv4 address'), _('The IPv4 address for this host, or <em>ignore</em> to ignore DHCP requests from this host.'));
+		so.onchange = revalidateMAC;
 		so.value('ignore', _('Ignore'));
 		so.datatype = 'or(ip4addr,"ignore")';
 		so.validate = function(section, value) {
@@ -1107,6 +1199,21 @@ return view.extend({
 				const [name, display_str] = generateDnsmasqInstanceEntry(val);
 				so.value(name, display_str);
 			});
+		}
+
+		if (odhcpd_v4 || odhcpd_v6) {
+			so = ss.option(widgets.NetworkSelect, 'interface',
+				_('Interfaces'),
+				_('Interfaces on which odhcpd offers this static lease. If unspecified, odhcpd offers it on all interfaces.'));
+			so.multiple = true;
+			so.rmempty = true;
+			so.createlabel = _('custom');
+			so.emptylabel = _('all', 'interfaces');
+			so.keepunknown = true;
+			so.filter = function(section_id, value) {
+				return dhcp_ifaces.includes(value);
+			};
+			so.onchange = revalidateMAC;
 		}
 
 		so = ss.option(form.Flag, 'broadcast',
