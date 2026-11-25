@@ -206,15 +206,30 @@
 	},
 
 	"luci-mod-system-reboot": {
-		"description": "Allow rebooting the device",
+		"description": "Allow rebooting and powering off the device",
+		"read": {
+			"file": {
+				"/sbin/poweroff": [ "list" ]
+			},
+			"ubus": {
+				"file": [ "lstat", "read", "stat" ],
+				"luci": [ "getPoweroffStatus", "getWakealarm", "validatePowerSchedule" ],
+				"network.device": [ "status" ],
+				"network.interface": [ "dump" ]
+			},
+			"uci": [ "network", "power_schedule" ]
+		},
 		"write": {
 			"file": {
+				"/sbin/poweroff": [ "exec" ],
 				"/sbin/reboot": [ "exec" ]
 			},
 			"ubus": {
 				"file": [ "exec" ],
+				"luci": [ "cancelPoweroff", "postponePoweroff", "setWakealarm" ],
 				"system": [ "reboot" ]
-			}
+			},
+			"uci": [ "power_schedule" ]
 		}
 	}
 }
