@@ -3,7 +3,7 @@
 
 'use strict';
 
-import { stdin, access, dirname, basename, open, popen, glob, lsdir, readfile, readlink, realpath, error } from 'fs';
+import { stdin, access, dirname, basename, open, popen, glob, lsdir, readfile, readlink, realpath, error, writefile } from 'fs';
 import { cursor } from 'uci';
 
 import { init_list, init_index, init_enabled, conntrack_list, process_list } from 'luci.sys';
@@ -107,6 +107,128 @@ const methods = {
 			};
 
 			return result;
+		}
+	},
+
+	getWakealarm: {
+		call: function() {
+			let path = '/sys/class/rtc/rtc0/wakealarm';
+			let cur = trim(readfile(path));
+
+			if (cur != null && match(cur, /^[1-9][0-9]*$/)) {
+				let epoch = int(cur);
+				if (epoch != null && epoch > time() && epoch <= 0x7fffffff)
+					return { wakealarm: epoch };
+			}
+
+			return { wakealarm: 0 };
+		}
+	},
+
+	setWakealarm: {
+		args: { epoch: 0 },
+		call: function(request) {
+			let path = '/sys/class/rtc/rtc0/wakealarm';
+			let epoch = request.args.epoch;
+
+			if (type(epoch) != 'int' || epoch < 0 || epoch > 0x7fffffff)
+				return { result: -1, error: 'Invalid wake-up timestamp' };
+
+			if (epoch > 0 && epoch <= time())
+				return { result: -1, error: 'Wake-up timestamp must be in the future' };
+
+			if (!access(path, 'w'))
+				return { result: -1, error: 'RTC wakealarm is not writable' };
+
+			let cur = trim(readfile(path));
+
+			if (cur != null && cur != '') {
+				if (writefile(path, '0\n') == null)
+					return { result: -1, error: 'Failed to clear existing wakealarm' };
+			}
+
+			if (epoch > 0) {
+				if (writefile(path, sprintf('%d\n', epoch)) == null) {
+					if (cur != null && match(cur, /^[1-9][0-9]*$/)) {
+						let prev = int(cur);
+						if (prev != null && prev > time() && prev <= 0x7fffffff)
+							writefile(path, sprintf('%d\n', prev));
+					}
+
+					return { result: -2, error: 'Failed to set new wakealarm' };
+				}
+			}
+
+			return { result: 0 };
+		}
+	},
+
+	validatePowerSchedule: {
+		args: { schedules: [] },
+		call: function(req) {
+			if (type(req.args.schedules) != 'array')
+				return { valid: false, error: 'Invalid schedule payload' };
+
+			if (!access('/usr/libexec/rtc-power-schedule', 'x'))
+				return { valid: false, error: 'Schedule helper not installed' };
+
+			let p = popen('/usr/libexec/rtc-power-schedule validate ' + shellquote(sprintf('%J', req.args.schedules)), 'r');
+			let out = p ? p.read('all') : null;
+			if (p)
+				p.close();
+
+			let res = null;
+			if (length(out)) {
+				try {
+					res = json(out);
+				} catch (e) {}
+			}
+
+			if (type(res) != 'object')
+				return { valid: false, error: 'Validation helper failed' };
+
+			return {
+				valid: !!res.valid,
+				error: res.error || null,
+				conflicts: (type(res.conflicts) == 'object') ? res.conflicts : {}
+			};
+		}
+	},
+
+	getPoweroffStatus: {
+		call: function() {
+			let fd = popen('/usr/libexec/rtc-power-schedule status', 'r');
+			if (!fd)
+				return { pending: false };
+
+			let out = fd.read('all');
+			fd.close();
+
+			let data = null;
+			if (length(out)) {
+				try {
+					data = json(out);
+				} catch (e) {}
+			}
+
+			return type(data) == 'object' ? data : { pending: false };
+		}
+	},
+
+	cancelPoweroff: {
+		call: function() {
+			return { result: system('/usr/libexec/rtc-power-schedule cancel') };
+		}
+	},
+
+	postponePoweroff: {
+		args: { delay: 0 },
+		call: function(request) {
+			let delay = (type(request.args.delay) == 'int' && request.args.delay > 0)
+				? request.args.delay
+				: 900;
+
+			return { result: system(sprintf('/usr/libexec/rtc-power-schedule postpone %d', delay)) };
 		}
 	},
 
@@ -226,6 +348,7 @@ const methods = {
 				vrf:        access('/sys/module/vrf/refcnt') == true, // vrf.ko is loaded
 				netifd_vrf: false,
 				mptcp:      access('/proc/sys/net/mptcp/enabled'),
+				rtc_wakealarm: access('/sys/class/rtc/rtc0/wakealarm', 'w') == true,
 			};
 
 			const wifi_features = [ 
