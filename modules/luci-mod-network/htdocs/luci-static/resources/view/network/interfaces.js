@@ -194,6 +194,16 @@ function render_modal_status(node, ifc) {
 	return node;
 }
 
+/* dynamic interfaces are not in any zone of /etc/config/firewall,
+ * use the zone from ubus data if provided */
+function get_zone_by_network(ifc) {
+	return firewall.getZoneByNetwork(ifc.getName()).then(function(zone) {
+		const name = zone ? null : ifc.getZoneName();
+
+		return name ? firewall.getZone(name) : zone;
+	});
+}
+
 function render_ifacebox_status(node, ifc) {
 	const dev = iface_device(ifc);
 	/* list the configured device of PPPoE like a bridge port, e.g. for the DSL sync */
@@ -217,7 +227,7 @@ function render_ifacebox_status(node, ifc) {
 
 	dom.content(node, c);
 
-	return firewall.getZoneByNetwork(ifc.getName()).then(L.bind(function(zone) {
+	return get_zone_by_network(ifc).then(L.bind(function(zone) {
 		this.style.backgroundColor = zone ? zone.getColor() : '#EEEEEE';
 		this.title = zone ? _('Part of zone %q').format(zone.getName()) : _('No zone assigned');
 	}, node.previousElementSibling));
@@ -1547,7 +1557,8 @@ return view.extend({
 		o.modalonly = false;
 		o.textvalue = function(section_id) {
 			const net = this.section.networks.filter(function(n) { return n.getName() == section_id })[0];
-			const zone = net ? this.section.zones.filter(function(z) { return !!z.getNetworks().filter(function(n) { return n == section_id })[0] })[0] : null;
+			const zone = net ? (this.section.zones.filter(function(z) { return !!z.getNetworks().filter(function(n) { return n == section_id })[0] })[0] ||
+				this.section.zones.filter(function(z) { return z.getName() == net.getZoneName() })[0]) : null;
 
 			if (!net)
 				return;
