@@ -880,6 +880,12 @@ return view.extend({
 						}
 					}
 
+					if (L.hasSystemFeature('odhcpd')) {
+						so = ss.taboption('general', form.Value, 'hostsdir', _('Hosts directory'),
+							_('Directory to store the hosts file (IP address to hostname mapping) of this interface in, e.g. for a separate DNS server instance. If unspecified, the global hosts directory (Network &gt; DHCP &gt; odhcpd) is used. Otherwise, a subdirectory of the global one is recommended (odhcpd only).'));
+						so.optional = true;
+						so.placeholder = uci.get_first('dhcp', 'odhcpd', 'hostsdir');
+					}
 
 					const has_other_master = uci.sections('dhcp', 'dhcp').filter(function(s) {
 						return (s.interface != ifc.getName() && s.master == '1');

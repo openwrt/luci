@@ -834,8 +834,8 @@ return view.extend({
 			_('Path to a script to run each time the lease file changes.'));
 
 		o = s.taboption('general', form.Value, 'hostsdir',
-			_('Hosts file'),
-			_('Directory to store hosts files (IP address to hostname mapping) in. Used by e.g. <code>dnsmasq</code>.'));
+			_('Hosts directory'),
+			_('Global directory to store hosts files in (IP address to hostname mapping, one file per interface).'));
 
 		o = s.taboption('general', form.Value, 'piodir',
 			_('PIO directory'),
