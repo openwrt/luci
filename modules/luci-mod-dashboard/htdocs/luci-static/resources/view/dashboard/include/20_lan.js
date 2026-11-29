@@ -105,7 +105,9 @@ return baseclass.extend({
 	},
 
 	render([leases]) {
-		this.renderUpdateData(L.toArray(leases.dhcp_leases), L.toArray(leases.dhcp6_leases));
+		/* self-generated addresses are not DHCP leases */
+		this.renderUpdateData(L.toArray(leases.dhcp_leases),
+			L.toArray(leases.dhcp6_leases).filter(lease => !lease.self_generated));
 
 		return {
 			cards: [ { id: 'dhcp', node: () => this.renderKpi() } ],
