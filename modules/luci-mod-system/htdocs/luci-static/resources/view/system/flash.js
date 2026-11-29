@@ -54,11 +54,13 @@ function findStorageSize(procmtd, procpart) {
 			const size = parseInt(match[1], 10);
 
 			if (!match[2].match(/\d/) && size > 2048 && wholesize == 0)
-				wholesize = size * 1024;
+				wholesize = size;
 		}
 	});
 
-	return wholesize;
+	/* Sizes are in 1 KiB blocks, rounded down: a disk with an odd number
+	 * of 512 byte sectors holds 512 bytes more than listed. */
+	return wholesize > 0 ? wholesize * 1024 + 512 : 0;
 }
 
 
