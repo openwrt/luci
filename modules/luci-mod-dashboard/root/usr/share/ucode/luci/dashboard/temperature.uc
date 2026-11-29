@@ -120,9 +120,14 @@ export function discover(root) {
 			const channel = match(path, /\/(temp[0-9]+)_input$/)?.[1];
 			if (!channel || length(sensors) >= LIMIT)
 				continue;
+			// A faulted channel, such as an unconnected diode input, reads a placeholder.
+			const fault = `${dir}/${channel}_fault`;
+			if (text(fault) == '1')
+				continue;
 			const label = text(`${dir}/${channel}_label`);
 			push(sensors, {
-				id: `${device}/${channel}`, path, ...classify(name, device, label),
+				id: `${device}/${channel}`, path, fault: stat(fault) ? fault : null,
+				...classify(name, device, label),
 				label: label ? `${name} / ${label}` : `${name} / ${channel}`
 			});
 			found = true;
@@ -148,7 +153,7 @@ export function sample(sources) {
 	const sensors = [];
 	let valid = 0;
 	for (let source in sources) {
-		const raw = text(source.path);
+		const raw = source.fault && text(source.fault) == '1' ? null : text(source.path);
 		const value = raw != null && match(raw, /^-?[0-9]+$/) ? +raw / 1000.0 : null;
 		if (value != null)
 			valid++;
