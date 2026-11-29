@@ -9,8 +9,8 @@ msgstr ""
 "luciapplicationsshunt/ru/>\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"PO-Revision-Date: 2026-11-07 18:24+0000\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"PO-Revision-Date: 2026-11-29 07:16+0000\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:420
 msgid "%d name(s) every %ds"
@@ -28,7 +28,7 @@ msgstr ""
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:48
 msgid "%d of %d shown"
-msgstr ""
+msgstr "Показано %d из %d"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:101
 msgid "%d pkt matched"
@@ -48,7 +48,7 @@ msgstr "%d с"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:132
 msgid "(limit)"
-msgstr ""
+msgstr "(лимит)"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:257
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:127
@@ -58,7 +58,7 @@ msgstr "Действие"
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:62
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:48
 msgid "Action failed: %s"
-msgstr ""
+msgstr "Действие не выполнено: %s"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:107
 msgid "Add policy"
@@ -70,7 +70,7 @@ msgstr "Адрес"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:300
 msgid "Address begins with …"
-msgstr ""
+msgstr "Адрес начинается с …"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:524
 msgid ""
@@ -318,7 +318,7 @@ msgstr "Сохранять локальный трафик"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:507
 msgid "Learned Address Limit"
-msgstr ""
+msgstr "Лимит изученных адресов"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:443
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:171
@@ -327,7 +327,7 @@ msgstr "Изученные адреса"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:198
 msgid "Learned addresses (%d of %d shown)"
-msgstr ""
+msgstr "Изученные адреса (показано %d из %d)"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:199
 msgid "Learned addresses (%d)"
@@ -372,6 +372,12 @@ msgid ""
 "with forged DNS answers; raise it only if a policy with a very large list "
 "reaches it."
 msgstr ""
+"Максимальное число адресов, которое хранит один изученный набор, для каждой "
+"политики и семейства адресов. Адрес сверх этого лимита не изучается, пока не "
+"истекут сроки жизни более старых записей, а тем временем используется "
+"обычное вышестоящее соединение. Это ограничивает возможности хоста в "
+"наблюдаемом сегменте при использовании поддельных DNS-ответов; увеличивайте "
+"лимит, только если политика с очень большим списком достигает его."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:152
 msgid "Name has a byte outside a-z 0-9 - _"
@@ -440,6 +446,9 @@ msgid ""
 "policy with a single interface. Point to point interfaces need no gateway at "
 "all."
 msgstr ""
+"Требуется только когда шлюз, обнаруженный через netifd, неверен, и только "
+"для политики с одним интерфейсом. Для интерфейсов точка-точка шлюз вообще не "
+"нужен."
 
 #: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:23
 msgid "Overview"
@@ -654,6 +663,12 @@ msgid ""
 "and move to the next one when it goes down or, with probe targets set, stops "
 "answering; running connections stay where they started."
 msgstr ""
+"Устройство или логический интерфейс, в который направляет трафик эта "
+"политика. Имя netifd разрешается в соответствующее устройство; любое другое "
+"имя устройства используется как введено. Несколько интерфейсов используются "
+"по порядку: новые подключения идут через первый работающий и переходят на "
+"следующий, когда он отключается или, если заданы цели проверки, перестаёт "
+"отвечать; активные подключения остаются там, где начались."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:154
 msgid ""
@@ -722,6 +737,11 @@ msgid ""
 "Set is shown in part, the entries with the most traffic first - to find one "
 "address in it, enter how it begins."
 msgstr ""
+"Что сейчас содержат наборы nftables. Счётчики сбрасываются при каждом "
+"обновлении записи, поэтому они показывают недавнюю активность, а не "
+"суммарное значение за всё время. Большой набор показывается частично, "
+"сначала записи с наибольшим трафиком; чтобы найти в нём один адрес, введите "
+"его начало."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:445
 msgid "across all policies"
@@ -746,7 +766,7 @@ msgstr ""
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:221
 msgid "in use"
-msgstr ""
+msgstr "используется"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:149
 msgid "interface"
@@ -754,7 +774,7 @@ msgstr "интерфейс"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:415
 msgid "limit reached: %s"
-msgstr ""
+msgstr "достигнут лимит: %s"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:407
 msgid "n/a"
@@ -766,7 +786,7 @@ msgstr "нет ответа от внутренней службы"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:231
 msgid "no answer to the health probes since %s"
-msgstr ""
+msgstr "нет ответа на проверки работоспособности с %s"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:333
 msgid "online documentation"
