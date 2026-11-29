@@ -195,6 +195,13 @@ const methods = {
 
 				s = readfile(`/sys/class/leds/${led}/max_brightness`);
 				result[led].max_brightness = +s;
+
+				let multi_index = readfile(`/sys/class/leds/${led}/multi_index`);
+				let multi_intensity = readfile(`/sys/class/leds/${led}/multi_intensity`);
+				if (multi_index != null && multi_intensity != null) {
+					result[led].multi_index = split(trim(multi_index), /\s+/);
+					result[led].multi_intensity = map(split(trim(multi_intensity), /\s+/), v => int(v));
+				}
 			}
 
 			return result;
