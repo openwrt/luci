@@ -113,8 +113,8 @@ function iface_device(ifc) {
 }
 
 /* Label of an interface: its own description option, else the descriptions
- * of its "<proto>_<interface>" sections, which is where tunnel protocols such
- * as WireGuard keep their peers. */
+ * of its enabled "<proto>_<interface>" sections, which is where tunnel
+ * protocols such as WireGuard keep their peers. */
 function iface_description(ifname) {
 	const desc = uci.get('network', ifname, 'description');
 
@@ -127,6 +127,7 @@ function iface_description(ifname) {
 		return null;
 
 	const labels = uci.sections('network', `${proto}_${ifname}`)
+		.filter((s) => s.disabled != '1')
 		.map((s) => s.description).filter(Boolean);
 
 	return labels.length ? labels.join(', ') : null;
