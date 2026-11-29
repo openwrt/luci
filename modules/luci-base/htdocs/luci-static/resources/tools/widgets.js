@@ -460,6 +460,9 @@ const CBIIPSelect = form.ListValue.extend({
 });
 
 
+/* Style of badges for networks that don't exist (yet) */
+const unknownBadgeStyle = 'background:repeating-linear-gradient(45deg,rgba(204,204,204,0.5),rgba(204,204,204,0.5) 5px,rgba(255,255,255,0.5) 5px,rgba(255,255,255,0.5) 10px)';
+
 var CBINetworkSelect = form.ListValue.extend({
 	__name__: 'CBI.NetworkSelect',
 
@@ -494,6 +497,13 @@ var CBINetworkSelect = form.ListValue.extend({
 		return span;
 	},
 
+	/* Render the badge of a configured or typed network that doesn't exist */
+	renderUnknownBadge(name) {
+		return E('span', { 'class': 'ifacebadge', 'style': unknownBadgeStyle }, [
+			name + ': ', E('em', '(%s)'.format(this.createlabel || _('create')))
+		]);
+	},
+
 	renderWidget(section_id, option_index, cfgvalue) {
 		let values = L.toArray((cfgvalue != null) ? cfgvalue : this.default);
 		const choices = {};
@@ -505,7 +515,7 @@ var CBINetworkSelect = form.ListValue.extend({
 		values = [];
 
 		if (!this.multiple && (this.rmempty || this.optional))
-			choices[''] = E('em', _('unspecified'));
+			choices[''] = E('em', this.emptylabel || _('unspecified'));
 
 		for (let network of this.networks) {
 			const name = network.getName();
@@ -525,13 +535,25 @@ var CBINetworkSelect = form.ListValue.extend({
 			choices[name] = this.renderIfaceBadge(network);
 		}
 
+		if (this.keepunknown) {
+			for (const name in checked) {
+				if (name && !choices.hasOwnProperty(name)) {
+					const network = this.networks.find(n => n.getName() == name);
+
+					values.push(name);
+					choices[name] = network ? this.renderIfaceBadge(network)
+						: this.renderUnknownBadge(name);
+				}
+			}
+		}
+
 		const widget = new ui.Dropdown(this.multiple ? values : values[0], choices, {
 			id: this.cbid(section_id),
 			sort: true,
 			multiple: this.multiple,
 			optional: this.optional || this.rmempty,
 			disabled: (this.readonly != null) ? this.readonly : this.map.readonly,
-			select_placeholder: E('em', _('unspecified')),
+			select_placeholder: E('em', this.emptylabel || _('unspecified')),
 			display_items: this.display_size || this.size || 3,
 			dropdown_items: this.dropdown_size || this.size || 5,
 			datatype: this.multiple ? 'list(uciname)' : 'uciname',
@@ -539,7 +561,7 @@ var CBINetworkSelect = form.ListValue.extend({
 			create: !this.nocreate,
 			create_markup: '' +
 				'<li data-value="{{value}}">' +
-					'<span class="ifacebadge" style="background:repeating-linear-gradient(45deg,rgba(204,204,204,0.5),rgba(204,204,204,0.5) 5px,rgba(255,255,255,0.5) 5px,rgba(255,255,255,0.5) 10px)">' +
+					'<span class="ifacebadge" style="' + unknownBadgeStyle + '">' +
 						'{{value}}: <em>('+(this.createlabel || _('create'))+')</em>' +
 					'</span>' +
 				'</li>'
@@ -552,6 +574,7 @@ var CBINetworkSelect = form.ListValue.extend({
 		const cfgvalue = this.cfgvalue(section_id);
 		const values = L.toArray((cfgvalue != null) ? cfgvalue : this.default);
 		const rv = E([]);
+		const shown = [];
 
 		for (let network of this.networks) {
 			const name = network.getName();
@@ -563,10 +586,20 @@ var CBINetworkSelect = form.ListValue.extend({
 				L.dom.append(rv, ' ');
 
 			L.dom.append(rv, this.renderIfaceBadge(network));
+			shown.push(name);
+		}
+
+		if (this.keepunknown) {
+			for (const name of values.filter(v => !shown.includes(v))) {
+				if (rv.firstChild)
+					L.dom.append(rv, ' ');
+
+				L.dom.append(rv, this.renderUnknownBadge(name));
+			}
 		}
 
 		if (!rv.firstChild)
-			rv.appendChild(E('em', _('unspecified')));
+			rv.appendChild(E('em', this.emptylabel || _('unspecified')));
 
 		return rv;
 	},
