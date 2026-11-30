@@ -695,9 +695,13 @@ return view.extend({
 		o.value('1', _('Optional'));
 		o.value('2', _('Required'));
 		o.modalonly = true;
+		/*
+			the protection wifi-scripts use without ieee80211w: required for
+			SAE, OWE and the WPA3-EAP modes, optional for the mixed modes
+		*/
 		o.defaults = {
-			'2': [{ encryption: 'sae' }, { encryption: 'owe' }, { encryption: 'wpa3' }, { encryption: 'wpa3-mixed' }],
-			'1': [{ encryption: 'sae-mixed' }],
+			'2': [{ encryption: 'sae' }, { encryption: 'owe' }, { encryption: 'wpa3' }, { encryption: 'wpa3-192' }],
+			'1': [{ encryption: 'sae-mixed' }, { encryption: 'wpa3-mixed' }],
 			'': []
 		};
 
@@ -1214,9 +1218,13 @@ return view.extend({
 			o2.value('', _('Disabled'));
 			o2.value('1', _('Optional'));
 			o2.value('2', _('Required'));
+			/*
+				the protection wifi-scripts use without ieee80211w: required for
+				SAE, OWE and the WPA3-EAP modes, optional for the mixed modes
+			*/
 			o2.defaults = {
-				'2': [{ encryption: 'sae' }, { encryption: 'owe' }, { encryption: 'wpa3' }, { encryption: 'wpa3-mixed' }],
-				'1': [{ encryption: 'sae-mixed' }],
+				'2': [{ encryption: 'sae' }, { encryption: 'owe' }, { encryption: 'wpa3' }, { encryption: 'wpa3-192' }],
+				'1': [{ encryption: 'sae-mixed' }, { encryption: 'wpa3-mixed' }],
 				'': []
 			};
 
