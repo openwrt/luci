@@ -359,7 +359,7 @@ body{background-color:var(--fs-bg);font-family:var(--fs-font-sans)}
 .fs-sidebar ul.nav>li>a .fs-ico,.fs-sidebar ul.nav>li>a .fs-chevron{display:none}
 .fs-sidebar ul.nav ul{display:none;list-style:none;position:absolute;inset-inline:0 auto;top:calc(100% + 8px);z-index:var(--fs-z-flyout);width:max-content;min-width:200px;max-width:calc(100vw - 32px);margin:0;padding:var(--fs-space-2);background:var(--fs-panel);border:var(--fs-hairline);border-radius:var(--fs-radius-lg);box-shadow:var(--fs-shadow-pop)}
 .fs-sidebar ul.nav>li.has-sub>ul:before{content:"";position:absolute;inset-inline:0;top:-10px;height:10px}
-@media (hover:hover){.fs-sidebar ul.nav>li.has-sub:hover>ul{display:block}
+@media (hover:hover){:root:not([data-sb]):not([data-submenu-open]) .fs-sidebar ul.nav>li.has-sub:hover>ul{display:block}
 }
 .fs-sidebar ul.nav>li.has-sub.open>ul{display:block}
 .fs-sidebar ul.nav ul a{display:block;padding:var(--fs-space-2) var(--fs-space-3);border-radius:var(--fs-radius-sm);color:var(--fs-dim);font-size:var(--fs-type);font-weight:var(--fs-weight)}
@@ -410,7 +410,7 @@ body{background-color:var(--fs-bg);font-family:var(--fs-font-sans)}
 :root[data-sb][data-rail] .fs-sidebar ul.nav>li:not(.has-sub)>a:hover:after{opacity:1}
 :root[data-sb][data-rail] .fs-sidebar ul.nav>li.has-sub>ul{display:none;position:absolute;inset-inline-start:100%;top:-8px;margin-block:0;margin-inline:var(--fs-space-2-5) 0;min-width:196px;padding:var(--fs-space-2);z-index:var(--fs-z-flyout);background:var(--fs-panel);border:var(--fs-hairline);border-radius:var(--fs-radius-lg);box-shadow:var(--fs-shadow-pop);animation:fs-fade var(--fs-dur)}
 :root[data-sb][data-rail] .fs-sidebar ul.nav>li.has-sub.open>ul{display:flex}
-@media (hover:hover){:root[data-sb][data-rail] .fs-sidebar ul.nav>li.has-sub:hover>ul{display:flex}
+@media (hover:hover){:root[data-sb][data-rail]:not([data-submenu-open]) .fs-sidebar ul.nav>li.has-sub:hover>ul{display:flex}
 }
 :root[data-sb][data-rail] .fs-sidebar ul.nav>li>ul[data-title]:before{content:attr(data-title);position:static;inset:auto;height:auto;padding:var(--fs-space-1) var(--fs-space-3) var(--fs-space-2);color:var(--fs-eyebrow-color);font-size:var(--fs-type-xs);font-weight:var(--fs-eyebrow-weight);letter-spacing:var(--fs-eyebrow-tracking);text-transform:uppercase}
 :root[data-sb][data-rail] .fs-sidebar ul.nav>li.has-sub:after{content:"";position:absolute;inset-inline-start:100%;top:0;width:12px;height:100%}
