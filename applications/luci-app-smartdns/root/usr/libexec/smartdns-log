@@ -1,0 +1,23 @@
+#!/bin/sh
+
+log="$(uci -q get 'smartdns.@smartdns[0].log_file')"
+log="${log:-/var/log/smartdns/smartdns.log}"
+dir="$(readlink -f /var/log/smartdns)" || exit 1
+
+case "$log" in
+	/var/log/smartdns/*) ;;
+	*) exit 1 ;;
+esac
+
+[ -f "$log" ] || exit 2
+path="$(readlink -f "$log")" || exit 1
+case "$path" in
+	"$dir"/*) ;;
+	*) exit 1 ;;
+esac
+
+case "$1" in
+	tail) tail -n 500 "$path" ;;
+	clear) : > "$path" ;;
+	*) exit 1 ;;
+esac

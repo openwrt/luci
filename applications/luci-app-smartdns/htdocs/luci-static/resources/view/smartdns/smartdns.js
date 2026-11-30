@@ -46,10 +46,30 @@ function getServiceStatus() {
 		});
 }
 
-function smartdnsServiceStatus() {
-	return Promise.all([
-		getServiceStatus()
-	]);
+function preserveDefault(parse, sectionId) {
+	const current = this.cfgvalue(sectionId);
+	const next = this.formvalue(sectionId);
+
+	if (this.isActive(sectionId) && (current ?? this.default) === next)
+		return Promise.resolve();
+
+	return parse.call(this, sectionId);
+}
+
+function validateSpeedCheckMode(sectionId, value) {
+	if (value === '' || value === 'none')
+		return true;
+
+	for (const mode of value.split(',')) {
+		if (mode === 'ping')
+			continue;
+
+		const match = /^(?:tcp|tcp-syn):([0-9]+)$/.exec(mode);
+		if (!match || Number(match[1]) < 1 || Number(match[1]) > 65535)
+			return _('Speed check mode is invalid.');
+	}
+
+	return true;
 }
 
 function smartdnsRenderStatus(isRunning) {
@@ -86,7 +106,7 @@ return view.extend({
 			uci.load('smartdns'),
 		]);
 	},
-	render(stats) {
+	render() {
 		let m, s, o;
 		let ss, so;
 		let servers, download_files;
@@ -100,13 +120,13 @@ return view.extend({
 		s.anonymous = true;
 		s.render = function (section_id) {
 			const renderStatus = function () {
-				return L.resolveDefault(smartdnsServiceStatus()).then(function (res) {
+				return getServiceStatus().then(function (isRunning) {
 					const view = document.getElementById("service_status");
 					if (view == null) {
 						return;
 					}
 
-					view.innerHTML = smartdnsRenderStatus(res);
+					view.innerHTML = smartdnsRenderStatus(isRunning);
 				});
 			}
 
@@ -146,7 +166,6 @@ return view.extend({
 		o = s.taboption("settings", form.Value, "server_name", _("Server Name"), _("Smartdns server name"));
 		o.default = "smartdns";
 		o.datatype = "hostname";
-		o.rempty = false;
 
 		// Port;
 		o = s.taboption("settings", form.Value, "port", _("Local Port"),
@@ -154,7 +173,6 @@ return view.extend({
 		o.placeholder = 53;
 		o.default = 53;
 		o.datatype = "port";
-		o.rempty = false;
 		
 		// auto-conf-dnsmasq;
 		o = s.taboption("settings", form.Flag, "auto_set_dnsmasq", _("Automatically Set Dnsmasq"), _("Automatically set as upstream of dnsmasq when port changes."));
@@ -173,36 +191,10 @@ return view.extend({
 		o.value("ping,tcp:443,tcp:80");
 		o.value("tcp:80,tcp:443,ping");
 		o.value("tcp:443,tcp:80,ping");
+		o.value("tcp-syn:80,tcp-syn:443,ping");
+		o.value("tcp-syn:443,tcp-syn:80,ping");
 		o.value("none", _("None"));
-		o.validate = function (section_id, value) {
-			if (value == "") {
-				return true;
-			}
-
-			if (value == "none") {
-				return true;
-			}
-
-			const check_mode = value.split(",")
-			for (let cm of check_mode) {
-				if (cm == "ping") {
-					continue;
-				}
-
-				if (cm.indexOf("tcp:") == 0) {
-					const port = cm.split(":")[1];
-					if (port == "") {
-						return _("TCP port is empty");
-					}
-
-					continue;
-				}
-
-				return _("Speed check mode is invalid.");
-			}
-
-			return true;
-		}
+		o.validate = validateSpeedCheckMode;
 
 		// response mode;
 		o = s.taboption("advanced", form.ListValue, "response_mode", _("Response Mode"),
@@ -214,10 +206,57 @@ return view.extend({
 		o.value("fastest-ip", _("Fastest IP"));
 		o.value("fastest-response", _("Fastest Response"));
 
+		o = s.taboption("advanced", form.Flag, "ddr", _("DDR"),
+			_("Enable Discovery of Designated Resolvers for enabled local DNS services."));
+		o.default = o.disabled;
+		o.rmempty = true;
+
 		// Enable TCP server;
 		o = s.taboption("advanced", form.Flag, "tcp_server", _("TCP Server"), _("Enable TCP DNS Server"));
 		o.rmempty = false;
 		o.default = o.enabled;
+
+		for (const [option, title, port] of [
+			['tls_server', _('DoT server'), '853'],
+			['doh_server', _('DoH server'), '843']
+		]) {
+			o = s.taboption('advanced', form.Flag, option, title);
+			o.parse = preserveDefault.bind(o, o.parse);
+			o.default = o.disabled;
+			o.rmempty = true;
+
+			o = s.taboption('advanced', form.Value, option + '_port', _('%s port').format(title));
+			o.datatype = 'port';
+			o.default = port;
+			o.retain = true;
+			o.depends(option, '1');
+		}
+
+		for (const [option, title, path, other] of [
+			['bind_cert', _('Server certificate'), '/etc/smartdns/smartdns-cert.pem', 'bind_cert_key'],
+			['bind_cert_key', _('Server private key'), '/etc/smartdns/smartdns-key.pem', 'bind_cert']
+		]) {
+			o = s.taboption('advanced', form.Value, option, title,
+				_('Leave both certificate and key empty to generate them automatically.'));
+			o.placeholder = path;
+			o.retain = true;
+			o.depends('tls_server', '1');
+			o.depends('doh_server', '1');
+			o.validate = function (sectionId, value) {
+				return Boolean(value) === Boolean(this.section.formvalue(sectionId, other)) ||
+					_('Specify both a certificate and a private key.');
+			};
+		}
+
+		o = s.taboption('advanced', form.Value, 'bind_cert_key_pass', _('Server private key password'));
+		o.password = true;
+		o.retain = true;
+		o.depends('tls_server', '1');
+		o.depends('doh_server', '1');
+
+		o = s.taboption('advanced', form.Flag, 'mdns_lookup', _('Resolve names with mDNS'));
+		o.parse = preserveDefault.bind(o, o.parse);
+		o.default = o.disabled;
 
 		// Support IPV6;
 		o = s.taboption("advanced", form.Flag, "ipv6_server", _("IPV6 Server"), _("Enable IPV6 DNS Server"));
@@ -232,7 +271,6 @@ return view.extend({
 		// bind device name;
 		o = s.taboption("advanced", form.Value, "bind_device_name", _("Bind Device Name"), _("Name of device name listen on."));
 		o.placeholder = "default";
-		o.rempty = true;
 		o.datatype = "string";
 
 		// Support DualStack ip selection;
@@ -255,7 +293,6 @@ return view.extend({
 
 		// cache-size;
 		o = s.taboption("advanced", form.Value, "cache_size", _("Cache Size"), _("DNS domain result cache size"));
-		o.rempty = true;
 
 		// cache-persist;
 		o = s.taboption("advanced", form.Flag, "cache_persist", _("Cache Persist"), _("Write cache to disk on exit and load on startup."));
@@ -282,7 +319,6 @@ return view.extend({
 			_("Ipset name, Add domain result to ipset when speed check fails."));
 		o.rmempty = true;
 		o.datatype = "string";
-		o.rempty = true;
 		o.validate = function (section_id, value) {
 			if (value == "") {
 				return true;
@@ -290,8 +326,8 @@ return view.extend({
 
 			const ipset = value.split(",")
 			for (let ips of ipset) {
-				if (!ips.match(/^(#[4|6]:)?[a-zA-Z0-9\-_]+$/)) {
-					return _("ipset name format error, format: [#[4|6]:]ipsetname");
+				if (!ips.match(/^(#[46]:)?[a-zA-Z0-9\-_]+$/)) {
+					return _("ipset name format error, format: [#[46]:]ipsetname");
 				}
 			}
 
@@ -300,10 +336,9 @@ return view.extend({
 
 		// NFTset no speed.
 		o = s.taboption("advanced", form.Value, "nftset_no_speed", _("No Speed NFTset Name"), 
-			_("Nftset name, Add domain result to nftset when speed check fails, format: [#[4|6]:[family#table#set]]"));
+			_("Nftset name, Add domain result to nftset when speed check fails, format: [#[46]:[family#table#set]]"));
 		o.rmempty = true;
 		o.datatype = "string";
-		o.rempty = true;
 		o.validate = function (section_id, value) {
 			if (value == "") {
 				return true;
@@ -311,8 +346,8 @@ return view.extend({
 
 			const nftset = value.split(",")
 			for (let nfts of nftset) {
-				if (!nfts.match(/^#[4|6]:[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+$/)) {
-					return _("NFTset name format error, format: [#[4|6]:[family#table#set]]");
+				if (!nfts.match(/^#[46]:[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+$/)) {
+					return _("NFTset name format error, format: [#[46]:[family#table#set]]");
 				}
 			}
 
@@ -321,12 +356,10 @@ return view.extend({
 
 		// rr-ttl;
 		o = s.taboption("advanced", form.Value, "rr_ttl", _("Domain TTL"), _("TTL for all domain result."));
-		o.rempty = true;
 
 		// rr-ttl-min;
 		o = s.taboption("advanced", form.Value, "rr_ttl_min", _("Domain TTL Min"),
 			_("Minimum TTL for all domain result."));
-		o.rempty = true;
 		o.placeholder = "600";
 		o.default = 600;
 		o.optional = true;
@@ -334,18 +367,20 @@ return view.extend({
 		// rr-ttl-max;
 		o = s.taboption("advanced", form.Value, "rr_ttl_max", _("Domain TTL Max"),
 			_("Maximum TTL for all domain result."));
-		o.rempty = true;
 
 		// rr-ttl-reply-max;
 		o = s.taboption("advanced", form.Value, "rr_ttl_reply_max", _("Reply Domain TTL Max"),
 			_("Reply maximum TTL for all domain result."));
-		o.rempty = true;
 
 		// other args
 		o = s.taboption("advanced", form.Value, "server_flags", _("Additional Server Args"), 
 			_("Additional server args, refer to the help description of the bind option."))
 		o.default = ""
-		o.rempty = true
+
+		o = s.taboption('advanced', form.DynamicList, 'hosts_files', _('Additional hosts files'));
+		for (const file of uci.sections('smartdns', 'download-file'))
+			if (file.type === 'other' && file.name)
+				o.value(file.name);
 
 		// include config
 		download_files = uci.sections('smartdns', 'download-file');
@@ -370,14 +405,12 @@ return view.extend({
 		o = s.taboption("seconddns", form.Flag, "seconddns_enabled", _("Enable"),
 			_("Enable or disable second DNS server."));
 		o.default = o.disabled;
-		o.rempty = true;
 
 		// Port;
 		o = s.taboption("seconddns", form.Value, "seconddns_port", _("Local Port"), _("Smartdns local server port"));
 		o.placeholder = 6553;
 		o.default = 6553;
 		o.datatype = "port";
-		o.rempty = false;
 
 		// Enable TCP server;
 		o = s.taboption("seconddns", form.Flag, "seconddns_tcp_server", _("TCP Server"), _("Enable TCP DNS Server"));
@@ -390,7 +423,6 @@ return view.extend({
 		o.rmempty = true;
 		o.placeholder = "default";
 		o.datatype = "hostname";
-		o.rempty = true;
 
 		o = s.taboption("seconddns", form.Flag, "seconddns_no_speed_check", _("Skip Speed Check"),
 			_("Do not check speed."));
@@ -439,7 +471,6 @@ return view.extend({
 		o = s.taboption("seconddns", form.Value, "seconddns_ipset_name", _("IPset Name"), _("IPset name."));
 		o.rmempty = true;
 		o.datatype = "string";
-		o.rempty = true;
 		o.validate = function (section_id, value) {
 			if (value == "") {
 				return true;
@@ -447,18 +478,17 @@ return view.extend({
 
 			const ipset = value.split(",")
 			for (let ips of ipset) {
-				if (!ips.match(/^(#[4|6]:)?[a-zA-Z0-9\-_]+$/)) {
-					return _("ipset name format error, format: [#[4|6]:]ipsetname");
+				if (!ips.match(/^(#[46]:)?[a-zA-Z0-9\-_]+$/)) {
+					return _("ipset name format error, format: [#[46]:]ipsetname");
 				}
 			}
 
 			return true;
 		}
 
-		o = s.taboption("seconddns", form.Value, "seconddns_nftset_name", _("NFTset Name"), _("NFTset name, format: [#[4|6]:[family#table#set]]"));
+		o = s.taboption("seconddns", form.Value, "seconddns_nftset_name", _("NFTset Name"), _("NFTset name, format: [#[46]:[family#table#set]]"));
 		o.rmempty = true;
 		o.datatype = "string";
-		o.rempty = true;
 		o.validate = function (section_id, value) {
 			if (value == "") {
 				return true;
@@ -466,8 +496,8 @@ return view.extend({
 
 			const nftset = value.split(",")
 			for (let nfts of nftset) {
-				if (!nfts.match(/^#[4|6]:[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+$/)) {
-					return _("NFTset name format error, format: [#[4|6]:[family#table#set]]");
+				if (!nfts.match(/^#[46]:[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+$/)) {
+					return _("NFTset name format error, format: [#[46]:[family#table#set]]");
 				}
 			}
 
@@ -478,7 +508,6 @@ return view.extend({
 		o = s.taboption("seconddns", form.Value, "seconddns_server_flags", _("Additional Server Args"), 
 			_("Additional server args, refer to the help description of the bind option."))
 		o.default = ""
-		o.rempty = true
 
 		///////////////////////////////////////
 		// DNS64 Settings
@@ -486,7 +515,6 @@ return view.extend({
 		o = s.taboption("dns64", form.Value, "dns64", _("DNS64"));
 		o.placeholder = "64:ff9b::/96";
 		o.datatype = "ip6addr";
-		o.rempty = true;
 
 		///////////////////////////////////////
 		// download Files Settings
@@ -494,20 +522,17 @@ return view.extend({
 		o = s.taboption("files", form.Flag, "enable_auto_update", _("Enable Auto Update"), _("Enable daily auto update."));
 		o.rmempty = true;
 		o.default = o.disabled;
-		o.rempty = true;
 
 		o = s.taboption("files", form.FileUpload, "upload_conf_file", _("Upload Config File"),
 			_("Upload smartdns config file to /etc/smartdns/conf.d"));
 		o.rmempty = true
 		o.datatype = "file"
-		o.rempty = true
 		o.root_directory = "/etc/smartdns/conf.d"
 
 		o = s.taboption("files", form.FileUpload, "upload_list_file", _("Upload Domain List File"),
 			_("Upload domain list file to /etc/smartdns/domain-set"));
 		o.rmempty = true
 		o.datatype = "file"
-		o.rempty = true
 		o.root_directory = "/etc/smartdns/domain-set"
 
 		o = s.taboption('files', form.DummyValue, "_update", _("Update Files"));
@@ -517,6 +542,10 @@ return view.extend({
 				'id': 'btn_update',
 				'click': ui.createHandlerFn(this, function () {
 					return fs.exec('/etc/init.d/smartdns', ['updatefiles'])
+						.then(result => {
+							if (result.code !== 0)
+								throw new Error(result.stderr || _('Update Files failed.'));
+						})
 						.catch(function (e) { ui.addNotification(null, E('p', e.message), 'error') });
 				})
 			}, [_("Update")]);
@@ -553,8 +582,9 @@ return view.extend({
 		so = ss.option(form.ListValue, "type", _("type"), _("File Type"));
 		so.value("list", _("domain list (/etc/smartdns/domain-set)"));
 		so.value("config", _("smartdns config (/etc/smartdns/conf.d)"));
+		so.value('ip-set', _('IP set (/etc/smartdns/ip-set)'));
+		so.value('other', _('Other file (/etc/smartdns/download)'));
 		so.default = "list";
-		so.rempty = false;
 
 		so = ss.option(form.Value, 'desc', _('Description'), _('Description'));
 		so.rmempty = true;
@@ -564,6 +594,7 @@ return view.extend({
 		// Proxy server settings;
 		///////////////////////////////////////
 		o = s.taboption("proxy", form.Value, "proxy_server", _("Proxy Server"), _("Proxy Server URL, format: [socks5|http]://user:pass@ip:port."));
+		const proxyOption = o;
 		o.datatype = 'string';
 		o.validate = function (section_id, value) {
 			if (value == "") {
@@ -624,11 +655,47 @@ return view.extend({
 		o.rmempty = true
 		o.placeholder = "/var/log/smartdns/smartdns.log"
 
+		for (const [option, title] of [
+			['log_output_mode', _('Log output')],
+			['audit_log_output_mode', _('Audit log output')]
+		]) {
+			o = s.taboption('custom', form.ListValue, option, title);
+			o.parse = preserveDefault.bind(o, o.parse);
+			o.default = 'file';
+			o.value('file', _('File'));
+			o.value('syslog', _('System log'));
+		}
+
+		o = s.taboption('custom', form.Flag, 'enable_audit_log', _('Enable audit log'));
+		o.parse = preserveDefault.bind(o, o.parse);
+		o.default = o.disabled;
+
+		o = s.taboption('custom', form.Value, 'audit_log_file', _('Audit log file'));
+		o.placeholder = '/var/log/smartdns/smartdns-audit.log';
+		o.retain = true;
+		o.depends({ enable_audit_log: '1', audit_log_output_mode: 'file' });
+
+		o = s.taboption('custom', form.Value, 'audit_log_size', _('Audit log size'));
+		o.retain = true;
+		o.depends({ enable_audit_log: '1', audit_log_output_mode: 'file' });
+
+		o = s.taboption('custom', form.Value, 'audit_log_num', _('Number of audit log files'));
+		o.datatype = 'uinteger';
+		o.retain = true;
+		o.depends({ enable_audit_log: '1', audit_log_output_mode: 'file' });
+
 		////////////////
+		o = s.taboption('custom', form.DummyValue, '_view_log', _('Log viewer'),
+			_('Viewing and clearing log files requires a path under /var/log/smartdns.'));
+		o.depends('log_output_mode', 'file');
+		o.renderWidget = () => E('a', {
+			'href': L.url('admin/services/smartdns/log')
+		}, _('View log'));
+
 		// Upstream servers;
 		////////////////
 		s = m.section(form.GridSection, "server", _("Upstream Servers"),
-			_("Upstream Servers, support UDP, TCP protocol. Please configure multiple DNS servers, "
+			_("Upstream servers support UDP, TCP, DoT, DoH, DoQ and DoH3. Please configure multiple DNS servers, "
 				+ "including multiple foreign DNS servers."));
 		s.anonymous = true;
 		s.addremove = true;
@@ -655,10 +722,10 @@ return view.extend({
 		o = s.taboption("general", form.Value, "port", _("DNS Server port"));
 		o.placeholder = "default";
 		o.datatype = "port";
-		o.rempty = true;
 		o.depends("type", "udp");
 		o.depends("type", "tcp");
 		o.depends("type", "tls");
+		o.depends("type", "quic");
 
 		// type;
 		o = s.taboption("general", form.ListValue, "type", _("DNS Server type"));
@@ -667,15 +734,15 @@ return view.extend({
 		o.value("tcp", _("tcp"));
 		o.value("tls", _("tls"));
 		o.value("https", _("https"));
+		o.value("quic", _("quic"));
+		o.value("h3", _("http3"));
 		o.default = "udp";
-		o.rempty = false;
 
 		// server group
 		o = s.taboption("general", form.Value, "server_group", _("DNS Server group"))
 		o.rmempty = true;
 		o.placeholder = "default";
 		o.datatype = "hostname";
-		o.rempty = true;
 		servers = uci.sections('smartdns', 'server');
 		let groupnames = new Set();
 		for (let serv of servers) {
@@ -708,10 +775,11 @@ return view.extend({
 			_("Set TLS hostname to verify."))
 		o.default = ""
 		o.datatype = "string"
-		o.rempty = true
 		o.modalonly = true;
-		o.depends("type", "tls")
-		o.depends("type", "https")
+		o.depends("type", "tls");
+		o.depends("type", "https");
+		o.depends("type", "quic");
+		o.depends("type", "h3");
 
 		// certificate verify
 		o = s.taboption("advanced", form.Flag, "no_check_certificate", _("No check certificate"),
@@ -719,27 +787,30 @@ return view.extend({
 		o.rmempty = true
 		o.default = o.disabled
 		o.modalonly = true;
-		o.depends("type", "tls")
-		o.depends("type", "https")
+		o.depends("type", "tls");
+		o.depends("type", "https");
+		o.depends("type", "quic");
+		o.depends("type", "h3");
 
 		// SNI host name
 		o = s.taboption("advanced", form.Value, "host_name", _("TLS SNI name"),
 			_("Sets the server name indication for query. '-' for disable SNI name."))
 		o.default = ""
 		o.datatype = "hostname"
-		o.rempty = true
 		o.modalonly = true;
-		o.depends("type", "tls")
-		o.depends("type", "https")
+		o.depends("type", "tls");
+		o.depends("type", "https");
+		o.depends("type", "quic");
+		o.depends("type", "h3");
 
 		// http host
 		o = s.taboption("advanced", form.Value, "http_host", _("HTTP Host"),
 			_("Set the HTTP host used for the query. Use this parameter when the host of the URL address is an IP address."))
 		o.default = ""
 		o.datatype = "hostname"
-		o.rempty = true
 		o.modalonly = true;
-		o.depends("type", "https")
+		o.depends("type", "https");
+		o.depends("type", "h3");
 
 		// SPKI pin
 		o = s.taboption("advanced", form.Value, "spki_pin", _("TLS SPKI Pinning"),
@@ -747,16 +818,16 @@ return view.extend({
 				+ "leaving blank to indicate that the validity of TLS is not verified."))
 		o.default = ""
 		o.datatype = "string"
-		o.rempty = true
 		o.modalonly = true;
-		o.depends("type", "tls")
-		o.depends("type", "https")
+		o.depends("type", "tls");
+		o.depends("type", "https");
+		o.depends("type", "quic");
+		o.depends("type", "h3");
 
 		// mark
 		o = s.taboption("advanced", form.Value, "set_mark", _("Marking Packets"),
 			_("Set mark on packets."))
 		o.default = ""
-		o.rempty = true
 		o.datatype = "uinteger"
 		o.modalonly = true;
 
@@ -766,31 +837,105 @@ return view.extend({
 		o.default = o.disabled
 		o.modalonly = true;
 		o.optional = true;
-		o.rempty = true;
 		o.validate = function (section_id, value) {
 			const flag = this.formvalue(section_id);
 			if (flag == "0") {
 				return true;
 			}
 
-			const proxy_server = uci.sections("smartdns", "smartdns")[0].proxy_server;
+			const settings = uci.sections('smartdns', 'smartdns')[0];
+			const proxy = settings && (proxyOption.formvalue(settings['.name']) ?? settings.proxy_server);
 			const server_type = this.section.formvalue(section_id, "type");
-			if (proxy_server == "" || proxy_server == undefined) {
+			if (!proxy) {
 				return _("Please set proxy server first.");
 			}
 
-			if (server_type == "udp" && !proxy_server.match(/^(socks5):\/\//)) {
-				return _("Only socks5 proxy support udp server.");
+			if ((server_type == "udp" || server_type == "quic" || server_type == "h3") && !proxy.startsWith('socks5://')) {
+				return _("UDP, DoQ and DoH3 upstreams require a SOCKS5 proxy.");
 			}
 
 			return true;
 		}
 
+		o = s.taboption("advanced", form.Flag, "fallback", _("Fallback"),
+			_("Use this upstream only when the primary upstreams fail."));
+		o.default = o.disabled;
+		o.rmempty = true;
+		o.modalonly = true;
+
 		// other args
 		o = s.taboption("advanced", form.Value, "addition_arg", _("Additional Server Args"),
 			_("Additional Args for upstream dns servers"))
 		o.default = ""
-		o.rempty = true
+		o.modalonly = true;
+
+		////////////////
+		s = m.section(form.GridSection, 'client-rule', _('Client rules'));
+		s.anonymous = true;
+		s.addremove = true;
+
+		o = s.option(form.Flag, 'enabled', _('Enable'));
+		o.default = o.disabled;
+		o.editable = true;
+
+		o = s.option(form.DynamicList, 'client_addr', _('Client addresses'));
+		o.datatype = 'or(ipaddr,macaddr)';
+		o.modalonly = true;
+
+		o = s.option(form.FileUpload, 'client_addr_file', _('Client address file'));
+		o.root_directory = '/etc/smartdns/ip-set';
+		o.modalonly = true;
+
+		o = s.option(form.Value, 'server_group', _('Server Group'));
+		o.datatype = 'hostname';
+		for (const group of groupnames)
+			o.value(group);
+
+		o = s.option(form.Value, 'speed_check_mode', _('Speed Check Mode'));
+		o.placeholder = _('default');
+		o.value('none', _('None'));
+		o.value('ping,tcp:80,tcp:443');
+		o.value('tcp-syn:80,tcp-syn:443,ping');
+		o.validate = validateSpeedCheckMode;
+		o.modalonly = true;
+
+		o = s.option(form.Flag, 'dualstack_ip_selection', _('Dual-stack IP Selection'));
+		o.default = o.disabled;
+		o.modalonly = true;
+
+		o = s.option(form.FileUpload, 'block_domain_set_file', _('Blocked domains file'));
+		o.root_directory = '/etc/smartdns/domain-set';
+		o.modalonly = true;
+
+		s = m.section(form.GridSection, 'ip-rule', _('IP rules'));
+		s.anonymous = true;
+		s.addremove = true;
+
+		o = s.option(form.Flag, 'enabled', _('Enable'));
+		o.default = o.disabled;
+		o.editable = true;
+
+		o = s.option(form.DynamicList, 'ip_addr', _('IP addresses'));
+		o.datatype = 'ipaddr';
+		o.modalonly = true;
+
+		o = s.option(form.FileUpload, 'ip_set_file', _('IP set file'));
+		o.root_directory = '/etc/smartdns/ip-set';
+		o.modalonly = true;
+
+		for (const [option, title] of [
+			['whitelist_ip', _('Allow IP')],
+			['blacklist_ip', _('Block IP')],
+			['ignore_ip', _('Ignore IP')],
+			['bogus_nxdomain', _('Return NXDOMAIN')]
+		]) {
+			o = s.option(form.Flag, option, title);
+			o.default = o.disabled;
+			o.modalonly = true;
+		}
+
+		o = s.option(form.DynamicList, 'ip_alias', _('IP aliases'));
+		o.datatype = 'ipaddr';
 		o.modalonly = true;
 
 		////////////////
@@ -813,7 +958,6 @@ return view.extend({
 		o.rmempty = true
 		o.placeholder = "default"
 		o.datatype = "hostname"
-		o.rempty = true
 		for (const groupname of groupnames) {
 			o.value(groupname);
 		}
@@ -845,7 +989,6 @@ return view.extend({
 		o = s.taboption("forwarding", form.Value, "ipset_name", _("IPset Name"), _("IPset name."));
 		o.rmempty = true;
 		o.datatype = "string";
-		o.rempty = true;
 		o.validate = function (section_id, value) {
 			if (value == "") {
 				return true;
@@ -853,18 +996,17 @@ return view.extend({
 
 			const ipset = value.split(",")
 			for (let ips of ipset) {
-				if (!ips.match(/^(#[4|6]:)?[a-zA-Z0-9\-_]+$/)) {
-					return _("ipset name format error, format: [#[4|6]:]ipsetname");
+				if (!ips.match(/^(#[46]:)?[a-zA-Z0-9\-_]+$/)) {
+					return _("ipset name format error, format: [#[46]:]ipsetname");
 				}
 			}
 
 			return true;
 		}
 
-		o = s.taboption("forwarding", form.Value, "nftset_name", _("NFTset Name"), _("NFTset name, format: [#[4|6]:[family#table#set]]"));
+		o = s.taboption("forwarding", form.Value, "nftset_name", _("NFTset Name"), _("NFTset name, format: [#[46]:[family#table#set]]"));
 		o.rmempty = true;
 		o.datatype = "string";
-		o.rempty = true;
 		o.validate = function (section_id, value) {
 			if (value == "") {
 				return true;
@@ -872,8 +1014,8 @@ return view.extend({
 
 			const nftset = value.split(",")
 			for (let nfts of nftset) {
-				if (!nfts.match(/^#[4|6]:[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+$/)) {
-					return _("NFTset name format error, format: [#[4|6]:[family#table#set]]");
+				if (!nfts.match(/^#[46]:[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+$/)) {
+					return _("NFTset name format error, format: [#[46]:[family#table#set]]");
 				}
 			}
 
@@ -884,14 +1026,12 @@ return view.extend({
 		o = s.taboption("forwarding", form.Value, "addition_flag", _("Additional Rule Flag"),
 			_("Additional Flags for rules, read help on domain-rule for more information."))
 		o.default = ""
-		o.rempty = true
 		o.modalonly = true;
 
 		o = s.taboption("forwarding", form.FileUpload, "forwarding_domain_set_file", _("Domain List File"),
 			_("Upload domain list file, or configure auto download from Download File Setting page."));
 		o.rmempty = true
 		o.datatype = "file"
-		o.rempty = true
 		o.editable = true
 		o.root_directory = "/etc/smartdns/domain-set"
 
@@ -920,7 +1060,6 @@ return view.extend({
 		o = s.taboption("block", form.FileUpload, "block_domain_set_file", _("Domain List File"), _("Upload domain list file."));
 		o.rmempty = true
 		o.datatype = "file"
-		o.rempty = true
 		o.editable = true
 		o.root_directory = "/etc/smartdns/domain-set"
 
@@ -967,7 +1106,6 @@ return view.extend({
 		so.rmempty = true
 		so.placeholder = "default"
 		so.datatype = "hostname"
-		so.rempty = true
 		for (const groupname of groupnames) {
 			so.value(groupname);
 		}
@@ -991,7 +1129,6 @@ return view.extend({
 			_("Upload domain list file, or configure auto download from Download File Setting page."));
 		so.rmempty = true
 		so.datatype = "file"
-		so.rempty = true
 		so.root_directory = "/etc/smartdns/domain-set"
 
 		so = ss.option(form.ListValue, "block_domain_type", _("Block domain"), _("Block domain."));
@@ -1021,36 +1158,10 @@ return view.extend({
 		so.value("ping,tcp:443,tcp:80");
 		so.value("tcp:80,tcp:443,ping");
 		so.value("tcp:443,tcp:80,ping");
+		so.value("tcp-syn:80,tcp-syn:443,ping");
+		so.value("tcp-syn:443,tcp-syn:80,ping");
 		so.value("none", _("None"));
-		so.validate = function (section_id, value) {
-			if (value == "") {
-				return true;
-			}
-
-			if (value == "none") {
-				return true;
-			}
-
-			const check_mode = value.split(",")
-			for (let cm of check_mode) {
-				if (cm == "ping") {
-					continue;
-				}
-
-				if (cm.indexOf("tcp:") == 0) {
-					const port = cm.split(":")[1];
-					if (port == "") {
-						return _("TCP port is empty");
-					}
-
-					continue;
-				}
-
-				return _("Speed check mode is invalid.");
-			}
-
-			return true;
-		}
+		so.validate = validateSpeedCheckMode;
 
 		so = ss.option(form.Flag, "force_aaaa_soa", _("Force AAAA SOA"), _("Force AAAA SOA."));
 		so.rmempty = true;
@@ -1061,13 +1172,11 @@ return view.extend({
 		so = ss.option(form.Value, "ipset_name", _("IPset Name"), _("IPset name."));
 		so.rmempty = true;
 		so.datatype = "hostname";
-		so.rempty = true;
 		so.modalonly = true;
 
-		so = ss.option(form.Value, "nftset_name", _("NFTset Name"), _("NFTset name, format: [#[4|6]:[family#table#set]]"));
+		so = ss.option(form.Value, "nftset_name", _("NFTset Name"), _("NFTset name, format: [#[46]:[family#table#set]]"));
 		so.rmempty = true;
 		so.datatype = "string";
-		so.rempty = true;
 		so.modalonly = true;
 		so.validate = function (section_id, value) {
 			if (value == "") {
@@ -1076,8 +1185,8 @@ return view.extend({
 
 			const nftset = value.split(",")
 			for (let nfts of nftset) {
-				if (!nfts.match(/#[4|6]:[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+$/)) {
-					return _("NFTset name format error, format: [#[4|6]:[family#table#set]]");
+				if (!nfts.match(/^#[46]:[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+#[a-zA-Z0-9\-_]+$/)) {
+					return _("NFTset name format error, format: [#[46]:[family#table#set]]");
 				}
 			}
 
@@ -1088,7 +1197,6 @@ return view.extend({
 		so = ss.option(form.Value, "addition_flag", _("Additional Rule Flag"),
 			_("Additional Flags for rules, read help on domain-rule for more information."))
 		so.default = ""
-		so.rempty = true
 		so.modalonly = true;
 
 		///////////////////////////////////////
