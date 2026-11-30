@@ -176,8 +176,8 @@ local function _nethints(what, callback)
 	)
 
 	local v4leases = luci.util.ubus("dhcp", "ipv4leases") or { }
-	for _, dev in pairs(v4leases.device or { }) do
-		for _, lease in ipairs(dev.leases or { }) do
+	for _, iface in pairs(v4leases.interface or { }) do
+		for _, lease in ipairs(iface.leases or { }) do
 			mac = net.duid_to_mac(lease.mac)
 			if mac and lease.address then
 				_add(what, mac, lease.address, nil, _lease_hostname(lease.hostname))
@@ -186,8 +186,8 @@ local function _nethints(what, callback)
 	end
 
 	local v6leases = luci.util.ubus("dhcp", "ipv6leases") or { }
-	for _, dev in pairs(v6leases.device or { }) do
-		for _, lease in ipairs(dev.leases or { }) do
+	for _, iface in pairs(v6leases.interface or { }) do
+		for _, lease in ipairs(iface.leases or { }) do
 			mac = net.duid_to_mac(lease.duid)
 			if mac then
 				for _, addr in ipairs(lease["ipv6-addr"] or { }) do
