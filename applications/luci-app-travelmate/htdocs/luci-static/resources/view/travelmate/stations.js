@@ -1358,12 +1358,21 @@ return view.extend({
 			}
 			uci.set('wireless', new_sid, 'encryption', encryption);
 			if (encryption.includes('wpa')) {
+				/*
+					store no EAP setting equal to its default, which is what
+					wifi-scripts use without it, apart from the EAP method,
+					which has none there
+				*/
 				uci.set('wireless', new_sid, 'eap_type', eap_type);
-				uci.set('wireless', new_sid, 'auth', auth);
+				if (auth !== option('auth').default) {
+					uci.set('wireless', new_sid, 'auth', auth);
+				}
 				uci.set('wireless', new_sid, 'identity', identity);
 				uci.set('wireless', new_sid, 'anonymous_identity', anonymous_identity);
 				uci.set('wireless', new_sid, 'password', password);
-				uci.set('wireless', new_sid, 'ca_cert_usesystem', ca_cert_usesystem);
+				if (ca_cert_usesystem !== option('ca_cert_usesystem').default) {
+					uci.set('wireless', new_sid, 'ca_cert_usesystem', ca_cert_usesystem);
+				}
 				uci.set('wireless', new_sid, 'ca_cert', ca_cert);
 				if (eap_type === 'tls') {
 					uci.set('wireless', new_sid, 'client_cert', client_cert);
@@ -1373,7 +1382,10 @@ return view.extend({
 			} else {
 				uci.set('wireless', new_sid, 'key', password);
 			}
-			uci.set('wireless', new_sid, 'ieee80211w', ieee80211w);
+			/* likewise no frame protection equal to its default */
+			if (ieee80211w !== option('ieee80211w').default) {
+				uci.set('wireless', new_sid, 'ieee80211w', ieee80211w);
+			}
 			uci.set('wireless', new_sid, 'disabled', '1');
 			handleSectionsAdd(network);
 			uci.save()
