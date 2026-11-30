@@ -33,7 +33,8 @@
 		"description": "Grant access to DHCP status display",
 		"read": {
 			"ubus": {
-				"luci-rpc": [ "getDHCPLeases" ]
+				"luci-rpc": [ "getDHCPLeases" ],
+				"fingerprint": [ "fingerprint" ]
 			}
 		}
 	},
@@ -42,7 +43,8 @@
 		"description": "Grant access to wireless status display",
 		"read": {
 			"ubus": {
-				"iwinfo": [ "assoclist" ]
+				"iwinfo": [ "assoclist" ],
+				"fingerprint": [ "fingerprint" ]
 			}
 		}
 	}
