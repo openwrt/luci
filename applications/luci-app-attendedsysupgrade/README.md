@@ -63,6 +63,13 @@ uci set attendedsysupgrade.owut.repositories_mode='disable'
 uci commit attendedsysupgrade
 ```
 
+Before requesting the build, the upgrade dialog lists the requested
+packages not found in the official repositories of the selected version,
+using the same package indexes as owut. Such packages make the build fail
+unless a custom repository sent with the request provides them. In
+advanced mode they can be removed from the package list. If the build
+fails, they are listed again in the error report.
+
 > [!NOTE]
 > Following the announcement of a major OpenWrt upgrade, availability of
 > ASU servers may become limited for a few days as target builds are rolled out
