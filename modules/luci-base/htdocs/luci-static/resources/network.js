@@ -129,12 +129,15 @@ function getProtocolHandlers() {
 	});
 }
 
-function getWifiStateBySid(sid) {
+function getWifiStateBySid(sid, radioname) {
 	const s = uci.get('wireless', sid);
 
 	if (s != null && s['.type'] == 'wifi-iface') {
-		for (let radioname in _state.radios) {
-			for (let netstate of _state.radios[radioname].interfaces) {
+		for (let rname in _state.radios) {
+			if (radioname != null && rname != radioname)
+				continue;
+
+			for (let netstate of _state.radios[rname].interfaces) {
 
 				if (typeof(netstate.section) != 'string')
 					continue;
@@ -145,7 +148,7 @@ function getWifiStateBySid(sid) {
 					if (s2['.anonymous'] == false && netstate.section.charAt(0) == '@')
 						return null;
 
-					return [ radioname, _state.radios[radioname], netstate ];
+					return [ rname, _state.radios[rname], netstate ];
 				}
 			}
 		}
@@ -183,7 +186,7 @@ function getWifiSidByNetid(netid) {
 		const sections = uci.sections('wireless', 'wifi-iface');
 		let n = 0;
 		for (let s of sections) {
-			if (s.device != m[1])
+			if (L.toArray(s.device).indexOf(m[1]) == -1)
 				continue;
 
 			if (++n == +m[2])
@@ -208,15 +211,19 @@ function getWifiSidByIfname(ifname) {
 	return null;
 }
 
-function getWifiNetidBySid(sid) {
+function getWifiNetidBySid(sid, radioname) {
 	const s = uci.get('wireless', sid);
 	if (s != null && s['.type'] == 'wifi-iface') {
-		const radioname = s.device;
-		if (typeof(radioname) == 'string') {
+		const radionames = L.toArray(s.device);
+
+		if (radioname == null)
+			radioname = radionames[0];
+
+		if (typeof(radioname) == 'string' && radionames.indexOf(radioname) != -1) {
 			const sections = uci.sections('wireless', 'wifi-iface');
 			let n = 0;
 			for (let sec of sections) {
-				if (sec.device != radioname)
+				if (L.toArray(sec.device).indexOf(radioname) == -1)
 					continue;
 
 				n++;
@@ -224,7 +231,7 @@ function getWifiNetidBySid(sid) {
 				if (sec['.name'] != s['.name'])
 					continue;
 
-				return [ '%s.network%d'.format(s.device, n), s.device ];
+				return [ '%s.network%d'.format(radioname, n), radioname ];
 			}
 
 		}
@@ -1317,14 +1324,13 @@ Network = baseclass.extend(/** @lends LuCI.network.prototype */ {
 			const networkCount = {};
 
 			for (let wf_if of uciWifiIfaces) {
-				if (typeof(wf_if.device) != 'string')
-					continue;
+				for (let radioname of L.toArray(wf_if.device)) {
+					networkCount[radioname] = (networkCount[radioname] || 0) + 1;
 
-				networkCount[wf_if.device] = (networkCount[wf_if.device] || 0) + 1;
+					const netid = '%s.network%d'.format(radioname, networkCount[radioname]);
 
-				const netid = '%s.network%d'.format(wf_if.device, networkCount[wf_if.device]);
-
-				devices[netid] = this.instantiateDevice(netid);
+					devices[netid] = this.instantiateDevice(netid);
+				}
 			}
 
 			/* find uci declared devices */
@@ -1718,9 +1724,12 @@ Network = baseclass.extend(/** @lends LuCI.network.prototype */ {
 		sid = getWifiSidByNetid(netname);
 
 		if (sid != null) {
-			res        = getWifiStateBySid(sid);
+			const radio = netname.split('.')[0];
+			const shared = L.toArray(uci.get('wireless', sid, 'device')).length > 1;
+
+			res        = getWifiStateBySid(sid, shared ? radio : null);
 			netid      = netname;
-			radioname  = res ? res[0] : null;
+			radioname  = res ? res[0] : radio;
 			radiostate = res ? res[1] : null;
 			netstate   = res ? res[2] : null;
 		}
@@ -1732,7 +1741,7 @@ Network = baseclass.extend(/** @lends LuCI.network.prototype */ {
 				radiostate = res[1];
 				netstate   = res[2];
 				sid        = netstate.section;
-				netid      = L.toArray(getWifiNetidBySid(sid))[0];
+				netid      = L.toArray(getWifiNetidBySid(sid, radioname))[0];
 			}
 			else {
 				res = getWifiStateBySid(netname);
@@ -1742,7 +1751,7 @@ Network = baseclass.extend(/** @lends LuCI.network.prototype */ {
 					radiostate = res[1];
 					netstate   = res[2];
 					sid        = netname;
-					netid      = L.toArray(getWifiNetidBySid(sid))[0];
+					netid      = L.toArray(getWifiNetidBySid(sid, radioname))[0];
 				}
 				else {
 					res = getWifiNetidBySid(netname);
@@ -2905,7 +2914,9 @@ Device = baseclass.extend(/** @lends LuCI.network.Device.prototype */ {
 			const res = getWifiStateBySid(wif) || [];
 			const netid = getWifiNetidBySid(wif) || [];
 
-			this.wif    = new WifiNetwork(wif, res[0], res[1], netid[0], res[2], { ifname: device });
+			this.wif = L.toArray(uci.get('wireless', wif, 'device')).length > 1
+				? Network.prototype.lookupWifiNetwork(device)
+				: new WifiNetwork(wif, res[0], res[1], netid[0], res[2], { ifname: device });
 			this.device = this.wif.getIfname();
 		}
 
@@ -3637,21 +3648,31 @@ WifiDevice = baseclass.extend(/** @lends LuCI.network.WifiDevice.prototype */ {
 	/**
 	 * Get all wireless networks associated with this wireless radio device.
 	 *
+	 * @param {boolean} [perRadio] Resolve multi-radio networks on this radio.
 	 * @returns {Promise<Array<LuCI.network.WifiNetwork>>}
 	 * Returns a promise resolving to an array of `Network.WifiNetwork`
 	 * instances representing the wireless networks associated with this
 	 * radio device.
 	 */
-	getWifiNetworks() {
-		return Network.prototype.getWifiNetworks().then(L.bind(function(networks) {
+	getWifiNetworks(perRadio) {
+		const net = Network.prototype;
+
+		return net.getWifiNetworks().then(networks => {
 			const rv = [];
 
-			for (let n of networks)
-				if (n.getWifiDeviceName() == this.getName())
+			for (let n of networks) {
+				if (perRadio && L.toArray(n.get('device')).length > 1) {
+					const id = getWifiNetidBySid(n.getName(), this.sid);
+					if (id != null)
+						rv.push(net.lookupWifiNetwork(id[0]));
+				}
+				else if (n.getWifiDeviceName() == this.sid) {
 					rv.push(n);
+				}
+			}
 
 			return rv;
-		}, this));
+		});
 	},
 
 	/**
@@ -3920,7 +3941,7 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */ 
 	 * or `null` if it cannot be determined.
 	 */
 	getWifiDeviceName() {
-		return this.ubus('radio') || this.get('device');
+		return this.ubus('radio') || (L.toArray(this.get('device'))[0] ?? null);
 	},
 
 	/**
