@@ -298,6 +298,36 @@ function add_dependency_permutations(o, deps) {
 	res.forEach(dep => o.depends(dep));
 }
 
+// Default of the management frame protection: the one wifi-scripts use without
+// ieee80211w, i.e. required for SAE, OWE and WPA3-EAP, optional for the mixed
+// modes and, on an EHT (Wi-Fi 7) radio, for the WPA2 modes of an access point,
+// which need it for beacon protection there, disabled otherwise. Like
+// eht_compat_default(), read htmode from the radio's frequency/width widget, so
+// that the default follows a change made in the same modal.
+function ieee80211w_default(section_id) {
+	const dev = uci.get('wireless', section_id, 'device');
+	let htmode = dev ? uci.get('wireless', dev, 'htmode') : null;
+
+	const freq = dev ? this.map.lookupOption('_freq', dev) : null;
+	if (freq)
+		htmode = freq[0].formvalue(dev)?.[0] ?? htmode;
+
+	const optional = [ { encryption: 'sae-mixed' }, { encryption: 'wpa3-mixed' } ];
+
+	if (htmode && htmode.match(/^EHT/))
+		for (const mode of [ 'ap', 'ap-wds' ])
+			for (const encryption of [ 'psk2', 'psk-mixed', 'wpa2' ])
+				optional.push({ mode, encryption });
+
+	this.defaults = {
+		'2': [ { encryption: 'sae' }, { encryption: 'owe' }, { encryption: 'wpa3' } ],
+		'1': optional,
+		'0': []
+	};
+
+	return form.ListValue.prototype.updateDefaultValue.call(this, section_id);
+}
+
 // Default gcmp256/sae_ext_key like the wifi-scripts backend: on only for
 // WPA3-Personal Compatibility Mode (sae-compat) on an EHT (Wi-Fi 7) radio, off
 // otherwise. htmode is a radio property, not a wifi-iface one, so it cannot be a
@@ -2147,11 +2177,7 @@ return view.extend({
 						o.value('2', _('Required'));
 						add_dependency_permutations(o, { mode: ['ap', 'ap-wds', 'sta', 'sta-wds'], encryption: ['owe', 'psk2', 'psk-mixed', 'sae', 'sae-mixed', 'wpa2', 'wpa3', 'wpa3-mixed'] });
 
-						o.defaults = {
-							'2': [{ encryption: 'sae' }, { encryption: 'owe' }, { encryption: 'wpa3' }, { encryption: 'wpa3-mixed' }],
-							'1': [{ encryption: 'sae-mixed'}],
-							'0': []
-						};
+						o.updateDefaultValue = ieee80211w_default;
 
 						o.write = function(section_id, value) {
 							if (value != this.default)
