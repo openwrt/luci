@@ -14,6 +14,8 @@ const callMapConns = rpc.declare({
 	expect: { }
 });
 
+const isReadonlyView = !L.hasViewPermission();
+
 function formatTime(seconds, selectCount) {
 	const days = Math.floor(seconds / (60 * 60 * 24));
 	const hours = Math.floor(seconds / (60 * 60)) % 24;
@@ -222,13 +224,13 @@ function renderChildTable(connection, container) {
 				E('button', {
 					'title': _('Start'),
 					'class': 'btn cbi-button cbi-button-positive',
-					...(isDown ? {} : { 'disabled': 'disabled' }),
+					'disabled': (!isDown || isReadonlyView) ? 'disabled' : null,
 					'click': ui.createHandlerFn(null, handleChildUp, childName, container, connection.name)
 				}, [_('Start')]),
 				E('button', {
 					'title': _('Stop'),
 					'class': 'btn cbi-button cbi-button-negative',
-					...(isDown ? { 'disabled': 'disabled' } : {}),
+					'disabled': (isDown || isReadonlyView) ? 'disabled' : null,
 					'click': ui.createHandlerFn(null, handleChildDown, childName, container, connection.name)
 				}, [_('Stop')])
 			]
@@ -412,13 +414,13 @@ return view.extend({
 					E('button', {
 						'title': _('Start'),
 						'class': 'btn cbi-button cbi-button-positive',
-						...(isDown ? {} : { 'disabled': 'disabled' }),
+						'disabled': (!isDown || isReadonlyView) ? 'disabled' : null,
 						'click': ui.createHandlerFn(null, handleConnectionUp, connection.name, refresh)
 					}, [_('Start')]),
 					E('button', {
 						'title': _('Stop'),
 						'class': 'btn cbi-button cbi-button-negative',
-						...(isDown ? { 'disabled': 'disabled' } : {}),
+						'disabled': (isDown || isReadonlyView) ? 'disabled' : null,
 						'click': ui.createHandlerFn(null, handleConnectionDown, connection.name, refresh)
 					}, [_('Stop')])
 				])
