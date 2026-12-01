@@ -81,13 +81,14 @@ return baseclass.extend({
 	},
 
 	/**
-	 * Return a warning banner with an enable button.
+	 * Return a warning banner with an enable button. The button is omitted
+	 * if the banner is shown on a display-only view.
 	 */
-	disabledBanner: function (description) {
+	disabledBanner: function (description, displayOnly) {
 		return E('div', { 'class': 'alert-message warning' }, [
 			E('h4', _('The IPsec service is disabled')),
 			E('p', description),
-			E('div', { 'class': 'right' }, [
+			displayOnly ? '' : E('div', { 'class': 'right' }, [
 				E('button', {
 					'class': 'btn cbi-button cbi-button-positive',
 					'click': ui.createHandlerFn(this, 'enable')
@@ -110,11 +111,11 @@ return baseclass.extend({
 	/**
 	 * Return the banner matching the given service state, or null if the
 	 * service is running. The description is shown if the service is
-	 * disabled.
+	 * disabled. If displayOnly is set, the banner has no enable button.
 	 */
-	banner: function (state, description) {
+	banner: function (state, description, displayOnly) {
 		if (!state.enabled)
-			return this.disabledBanner(description);
+			return this.disabledBanner(description, displayOnly);
 		if (!state.running)
 			return this.notRunningBanner(state.errors);
 		return null;
