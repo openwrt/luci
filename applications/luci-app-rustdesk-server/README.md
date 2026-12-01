@@ -251,10 +251,9 @@ The public key (`id_ed25519.pub`) is generated automatically when HBBS starts fo
 ```bash
 # Scan for translatable strings
 ./build/i18n-scan.pl applications/luci-app-rustdesk-server > applications/luci-app-rustdesk-server/po/templates/rustdesk-server.pot
-
-# Update existing translations
-./build/i18n-update.pl applications/luci-app-rustdesk-server
 ```
+
+Leave the existing `.po` files alone. They are translated on Weblate, see [Translations](../../CONTRIBUTING.md#translations).
 
 ### Testing Changes
 1. Make changes to files
