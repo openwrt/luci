@@ -1,6 +1,6 @@
 {
 	"luci-app-strongswan-swanctl": {
-		"description": "Grant access to luci-app-strongswan-swanctl",
+		"description": "Grant access to luci-app-strongswan-swanctl configuration",
 		"read": {
 			"file": {
 				"/etc/config/ipsec": [ "list" ],
@@ -19,12 +19,10 @@
 				"/etc/swanctl/pkcs12": [ "list" ],
 				"/etc/swanctl/pkcs12/*": [ "stat" ],
 				"/etc/swanctl/pubkey": [ "list" ],
-				"/etc/swanctl/pubkey/*": [ "stat" ],
-				"/usr/sbin/swanmon version": [ "exec" ],
-				"/usr/sbin/swanmon stats": [ "exec" ]
+				"/etc/swanctl/pubkey/*": [ "stat" ]
 			},
 			"ubus": {
-				"luci.swanctl": [ "get-state", "list-algs", "map-conns", "read-log" ]
+				"luci.swanctl": [ "get-state", "list-algs", "read-log" ]
 			},
 			"uci": [ "ipsec" ]
 		},
@@ -39,13 +37,29 @@
 				"/etc/swanctl/ecdsa/*": [ "write" ],
 				"/etc/swanctl/pkcs8/*": [ "write" ],
 				"/etc/swanctl/pkcs12/*": [ "write" ],
-				"/etc/swanctl/pubkey/*": [ "write" ],
+				"/etc/swanctl/pubkey/*": [ "write" ]
+			},
+			"uci": [ "ipsec" ]
+		}
+	},
+	"luci-app-strongswan-swanctl-status": {
+		"description": "Grant access to luci-app-strongswan-swanctl status",
+		"read": {
+			"file": {
+				"/usr/sbin/swanmon version": [ "exec" ],
+				"/usr/sbin/swanmon stats": [ "exec" ]
+			},
+			"ubus": {
+				"luci.swanctl": [ "get-state", "map-conns" ]
+			}
+		},
+		"write": {
+			"file": {
 				"/usr/sbin/swanctl --initiate --ike *": [ "exec" ],
 				"/usr/sbin/swanctl --initiate --child *": [ "exec" ],
 				"/usr/sbin/swanctl --terminate --ike *": [ "exec" ],
 				"/usr/sbin/swanctl --terminate --child *": [ "exec" ]
-			},
-			"uci": [ "ipsec" ]
+			}
 		}
 	}
 }
