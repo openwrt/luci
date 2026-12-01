@@ -879,13 +879,10 @@ return view.extend({
 			_('Use <code>odhcp</code> for DHCPv4. This will disable DHCPv4 support in <code>dnsmasq</code>.') + '<br />' +
 			_('The DHCPv4 functionality also needs to be enabled on a per-interface basis.'));
 
-		o = s.taboption('general', form.Value, 'leasefile',
-			_('Lease file'),
-			_('File to store active DHCP leases in.'));
-
-		o = s.taboption('general', form.Value, 'leasetrigger',
-			_('Lease trigger'),
-			_('Path to a script to run each time the lease file changes.'));
+		o = s.taboption('general', form.Value, 'leasedir',
+			_('Lease directory'),
+			_('Directory to store the lease files in (one file per interface, their contents are internal to <code>odhcpd</code>).') + '<br />' +
+			_('The files are rewritten whenever a lease changes: a directory on volatile storage (e.g. under <code>/tmp</code>) avoids flash wear.'));
 
 		o = s.taboption('general', form.Value, 'hostsdir',
 			_('Hosts directory'),
