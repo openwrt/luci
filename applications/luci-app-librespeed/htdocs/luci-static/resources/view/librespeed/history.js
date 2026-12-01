@@ -66,6 +66,10 @@ return view.extend({
 			this.resolution = data[0].resolution || 'raw';
 			this.prevEntries = lscommon.byTime(data[1].entries);
 			this.prevResolution = data[1].resolution || 'raw';
+			/* The backend cuts a range that does not fit into one ubus
+			 * message down to its newest entries and says so. */
+			this.truncated = data[0].truncated === true;
+			this.prevTruncated = data[1].truncated === true;
 		}, this));
 	},
 
@@ -153,8 +157,10 @@ return view.extend({
 
 			/* Only comparable windows get compared: an average of raw samples
 			 * against an average of daily aggregates is not the same number,
-			 * and the two fetches may straddle the raw/archive boundary. */
-			if (on && st && ps && ps.avg > 0 && this.prevResolution == this.resolution) {
+			 * and the two fetches may straddle the raw/archive boundary. A
+			 * window that was cut covers less time than the other one. */
+			if (on && st && ps && ps.avg > 0 && this.prevResolution == this.resolution &&
+			    !this.truncated && !this.prevTruncated) {
 				const pct = (st.avg - ps.avg) / ps.avg * 100;
 				diff = '%s%d %% %s'.format(pct >= 0 ? '+' : '−',
 					Math.abs(Math.round(pct)), _('vs previous period'));
@@ -209,13 +215,22 @@ return view.extend({
 		this.summaryNode.appendChild(row);
 
 		if (states.length) {
-			const allStable = states.every(s => s[1] == _('stable'));
+			/* A range that was cut is not the selected period, so nothing is
+			 * said about the period as a whole. */
+			const allStable = !this.truncated && states.every(s => s[1] == _('stable'));
 			this.summaryNode.appendChild(E('p', { 'class': 'librespeed-muted', 'style': 'margin:0 0 .25em' }, [
 				allStable
 					? _('Stable over the selected period.')
 					: states.map(s => '%s: %s'.format(s[0], s[1])).join(' · ')
 			]));
 		}
+	},
+
+	/* The backend cut the range to its newest measurements, which the page
+	 * has to say wherever it shows that range. */
+	cutNote() {
+		return E('p', { 'class': 'librespeed-muted' },
+			[ _('This range holds more measurements than one reply can carry, so only the newest ones are shown.') ]);
 	},
 
 	redraw() {
@@ -247,6 +262,8 @@ return view.extend({
 				? L.url('admin', 'network', 'librespeed', 'settings')
 				: L.url('admin', 'network', 'librespeed', 'test');
 			this.emptyStart.textContent = histOff ? _('Open settings') : _('Start test');
+			/* Measurements that were cut off may still match the filters. */
+			this.emptyCut.style.display = (this.truncated && !noneAtAll) ? '' : 'none';
 			this.emptyNode.style.display = '';
 			this.dataNode.style.display = 'none';
 			return;
@@ -273,6 +290,11 @@ return view.extend({
 		else if (this.resolution == '1d')
 			this.chartNode.appendChild(E('p', { 'class': 'librespeed-muted' },
 				[ _('Daily minimum, average and maximum.') ]));
+
+		/* The averages, the chart and the table then cover only the newest
+		 * part of the range. */
+		if (this.truncated)
+			this.chartNode.appendChild(this.cutNote());
 
 		if (this.iface == UNKNOWN)
 			this.chartNode.appendChild(E('p', { 'class': 'librespeed-muted' },
@@ -449,6 +471,7 @@ return view.extend({
 			'class': 'cbi-button cbi-button-action',
 			'href': L.url('admin', 'network', 'librespeed', 'test')
 		}, [ _('Start test') ]);
+		this.emptyCut = this.cutNote();
 		this.emptyNode = E('div', {
 			'class': 'cbi-section librespeed-center',
 			'style': 'display:none; margin-top:1em'
@@ -456,6 +479,7 @@ return view.extend({
 			E('div', { 'style': 'font-size:1.4em; font-weight:600' },
 				[ _('No measurements yet') ]),
 			this.emptyText,
+			this.emptyCut,
 			this.emptyStart
 		]);
 
