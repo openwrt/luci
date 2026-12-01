@@ -7,6 +7,7 @@
 'require form';
 'require rpc';
 'require tools.password as pwtool';
+'require tools.widgets as widgets';
 
 var formData = {
 	data: {
@@ -69,37 +70,35 @@ return view.extend({
 	load: function() {
 		return Promise.all([
 			L.resolveDefault(fs.stat('/usr/sbin/uhttpd'), null),
+			widgets.getLogins(),
 			uci.load('rpcd'),
 			uci.load('luci')
 		]);
 	},
 
-	// The LuCI logins whose password this page can change, from the login
-	// sections in /etc/config/rpcd. A login either uses a Unix account's
-	// password ('$p$<user>') or keeps its own hash, which uhttpd creates.
-	accounts: function(has_uhttpd) {
+	// The LuCI logins whose password this page can change. A login either
+	// uses a Unix account's password or keeps its own hash, which only
+	// uhttpd can check.
+	accounts: function(has_uhttpd, logins) {
 		const accounts = { root: { unix: 'root' } };
 
-		for (let login of uci.sections('rpcd', 'login')) {
-			const name = login.username;
-			const pw = login.password ?? '';
-
-			if (!name || name == 'root')
+		for (let login of logins) {
+			if (login.username == 'root')
 				continue;
 
-			if (pw.startsWith('$p$'))
-				accounts[name] = { unix: pw.substring(3) };
+			if (login.unix)
+				accounts[login.username] = { unix: login.unix };
 			else if (has_uhttpd)
-				accounts[name] = { rpcd: name };
+				accounts[login.username] = { rpcd: login.username };
 		}
 
 		return accounts;
 	},
 
-	render: function([has_uhttpd]) {
+	render: function([has_uhttpd, logins]) {
 		var m, s, o;
 
-		this.accountMap = this.accounts(has_uhttpd);
+		this.accountMap = this.accounts(has_uhttpd, logins);
 		const names = Object.keys(this.accountMap);
 
 		m = new form.JSONMap(formData, _('Router Password'), names.length > 1
