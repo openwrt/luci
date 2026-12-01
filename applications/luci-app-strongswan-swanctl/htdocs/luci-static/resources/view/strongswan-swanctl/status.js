@@ -350,7 +350,7 @@ return view.extend({
 		const firstNode = node.firstElementChild;
 
 		const banner = service.banner(serviceState,
-			_('Enable the IPsec service to see the IPsec status.'));
+			_('Enable the IPsec service to see the IPsec status.'), true);
 		if (banner) {
 			firstNode.appendChild(banner);
 
