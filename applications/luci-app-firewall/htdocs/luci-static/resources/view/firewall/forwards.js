@@ -76,7 +76,11 @@ function rule_limit_txt(s) {
 	if (!l)
 		return '';
 
-	return fwtool.fmt(_('Limit matching to %{limit.inv?more than }<var>%{limit.num}</var> packets per <var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}'), { limit: l });
+	/* Insert '>' as a node: fwtool.fmt joins markup and assigns innerHTML. */
+	return fwtool.fmt(_('Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per <var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}'), {
+		limit: l,
+		gt: E('span', [ '>' ])
+	});
 }
 
 function rule_target_txt(s) {
