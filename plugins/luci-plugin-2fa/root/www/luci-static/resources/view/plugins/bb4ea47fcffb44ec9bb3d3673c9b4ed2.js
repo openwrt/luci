@@ -70,16 +70,6 @@ return baseclass.extend({
 		o.placeholder = '15';
 		o.rmempty = true;
 
-		// User configuration section
-		o = s.taboption('basic', form.SectionValue, '_users', form.TableSection, 'luci_plugins', _('User Configuration'),
-			_('Configure 2FA keys for individual users. The key must be a Base32-encoded secret.'));
-		o.depends('enabled', '1');
-
-		var ss = o.subsection;
-		ss.anonymous = true;
-		ss.addremove = false;
-		ss.nodescriptions = true;
-
 		// Since we can't easily enumerate users, provide a simple key configuration
 		o = s.taboption('basic', form.Value, 'key_root', _('Secret Key for root'),
 			_('Base32-encoded secret key for TOTP/HOTP. Generate using an authenticator app.'));
