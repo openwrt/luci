@@ -2073,6 +2073,22 @@ table table td,
 	min-width: auto;
 }
 
+.table.cbi-section-table .td[data-widget="CBI.Value"] input[type="text"],
+.table.cbi-section-table .td[data-widget="CBI.FolderSelect"] input[type="text"] {
+	min-width: 10em;
+}
+
+.table.cbi-section-table .td[data-name$="_mask"] input[type="text"] {
+	width: 5em;
+	min-width: 5em;
+}
+
+.table.cbi-section-table .td .cbi-dropdown:not(.btn):not(.cbi-button) {
+	width: 100%;
+	min-width: 8em;
+	max-width: 14em;
+}
+
 .table.cbi-section-table .td.cbi-section-table-cell {
 	white-space: nowrap;
 	text-align: right;
@@ -2086,22 +2102,28 @@ table table td,
 .td.cbi-section-actions {
 	text-align: right;
 	vertical-align: middle;
-	width: 15%;
+	width: 1%;
+	white-space: nowrap;
 }
 
 .td.cbi-section-actions > * {
 	display: flex;
+	justify-content: flex-end;
 }
 
 .td.cbi-section-actions > :not(.cbi-dropdown) > *,
 .td.cbi-section-actions > * > form > * {
-	flex: 1 1 4em;
+	flex: 0 0 auto;
 	margin: 0 1px;
 }
 
 .td.cbi-section-actions > * > form {
 	display: inline-flex;
 	margin: 0;
+}
+
+.td.cbi-section-actions .cbi-button {
+	padding: 0 8px;
 }
 
 .table.valign-middle .td {
