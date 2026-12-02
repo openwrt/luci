@@ -586,6 +586,60 @@ return L.view.extend({
 		go.rmempty = false;
 	},
 
+	populateV3TrapsSettings: function(subsection, desc, s) {
+		let g, go, o;
+
+		o = s.taboption('traps', form.SectionValue, '__traps__',
+			form.GridSection, subsection, null, desc);
+
+		g = o.subsection;
+		g.anonymous = true;
+		g.addremove = true;
+		g.nodescriptions = true;
+		g.modaltitle = desc;
+
+		go = g.option(form.Value, 'host',
+			_('Host'),
+			_('Hostname or IP address of the trap receiver'));
+		go.datatype = 'host(0)';
+		go.optional = false;
+		go.rmempty = false;
+
+		go = g.option(form.Value, 'port',
+			_('Port'));
+		go.datatype = 'port';
+		go.default = '162';
+		go.placeholder = '162';
+		go.optional = true;
+
+		go = g.option(form.Flag, 'inform',
+			_('Inform'),
+			_('Send notifications as acknowledged informs instead of traps'));
+		go.default = '0';
+		go.rmempty = false;
+
+		go = g.option(form.Value, 'username',
+			_('username'),
+			_('Define username'));
+		go.rmempty = false;
+		go.optional = false;
+
+		this.populateV3Credentials(g);
+
+		go = g.option(form.Value, 'engineid',
+			_('Engine ID'),
+			_('Engine ID in hexadecimal notation, e.g. 0x80001f8880...'));
+		go.datatype = 'string';
+		go.modalonly = true;
+		go.optional = true;
+		go.validate = function(section_id, value) {
+			if (value && !value.match(/^(0x)?[0-9a-fA-F]+$/))
+				return _('Engine ID must be a hexadecimal string');
+
+			return true;
+		};
+	},
+
 	populateLogSettings: function(tab, s) {
 		let g, go, o;
 
@@ -683,6 +737,9 @@ return L.view.extend({
 			s, 'HostName');
 		this.populateTrapsSettings('trap_HostIP', 'Traps via IP-Address',
 			s, 'HostIP');
+		if (havesslv3)
+			this.populateV3TrapsSettings('trapsess_v3',
+				_('Traps via SNMPv3'), s);
 
 		s.tab('log', _('Logging'));
 		this.populateLogSettings('log', s);
