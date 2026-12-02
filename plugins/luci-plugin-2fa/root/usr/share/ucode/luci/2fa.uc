@@ -1,0 +1,113 @@
+// Copyright (c) 2024 Christian Marangi <ansuelsmth@gmail.com>
+// Copyright (c) 2026 tokiskai galaxy <moebest@outlook.jp>
+// Licensed to the public under the Apache License 2.0.
+
+/* HOTP (RFC 4226) and TOTP (RFC 6238) helpers of the 2FA plugin */
+
+'use strict';
+
+import { sha1 } from 'digest';
+import { pack } from 'struct';
+
+const base32_decode_table = (function() {
+	let t = {};
+	for (let i = 0; i < 26; i++) { t[ord('A') + i] = i; t[ord('a') + i] = i; }
+	for (let i = 0; i < 6; i++) { t[ord('2') + i] = 26 + i; }
+	return t;
+})();
+
+function decode_base32_to_bin(string) {
+	let clean = replace(string, /[\s=]/g, "");
+	if (length(clean) == 0) return null;
+
+	let bin = "";
+	let buffer = 0;
+	let bits = 0;
+
+	for (let i = 0; i < length(clean); i++) {
+		let val = base32_decode_table[ord(clean, i)];
+		if (val == null) continue;
+
+		buffer = (buffer << 5) | val;
+		bits += 5;
+
+		if (bits >= 8) {
+			bits -= 8;
+			bin += chr((buffer >> bits) & 0xff);
+		}
+	}
+	return bin;
+}
+
+function calculate_hmac_sha1(key, message) {
+	const blocksize = 64;
+	if (length(key) > blocksize) key = hexdec(sha1(key));
+	while (length(key) < blocksize) key += chr(0);
+
+	let o_key_pad = "", i_key_pad = "";
+	for (let i = 0; i < blocksize; i++) {
+		let k = ord(key, i);
+		o_key_pad += chr(k ^ 0x5c);
+		i_key_pad += chr(k ^ 0x36);
+	}
+	let inner_hash = hexdec(sha1(i_key_pad + message));
+	return sha1(o_key_pad + inner_hash);
+}
+
+function constant_time_compare(a, b) {
+	if (length(a) != length(b))
+		return false;
+
+	let result = 0;
+	for (let i = 0; i < length(a); i++)
+		result = result | (ord(a, i) ^ ord(b, i));
+
+	return result == 0;
+}
+
+export function calculate_otp(secret_base32, counter_int) {
+	let secret_bin = decode_base32_to_bin(secret_base32);
+	if (!secret_bin) return null;
+
+	let counter_bin = pack(">Q", counter_int);
+
+	let hmac_hex = calculate_hmac_sha1(secret_bin, counter_bin);
+
+	let offset = int(substr(hmac_hex, 38, 2), 16) & 0xf;
+	let binary_code = int(substr(hmac_hex, offset * 2, 8), 16) & 0x7fffffff;
+
+	return sprintf("%06d", binary_code % 1000000);
+}
+
+/*
+ * Check a TOTP code against the current and the two adjacent
+ * time windows. Returns true on a match.
+ */
+export function verify_totp(secret, step, code) {
+	if (step <= 0)
+		step = 30;
+
+	let now = time();
+
+	for (let offset in [ 0, -1, 1 ]) {
+		let expected = calculate_otp(secret, int((now + offset * step) / step));
+
+		if (expected && constant_time_compare(expected, code))
+			return true;
+	}
+
+	return false;
+}
+
+/*
+ * Check a HOTP code against the stored counter. Returns the counter
+ * to store next on a match, otherwise null.
+ */
+export function verify_hotp(secret, counter, code) {
+	let expected = calculate_otp(secret, counter);
+
+	if (expected && constant_time_compare(expected, code))
+		return counter + 1;
+
+	return null;
+}
