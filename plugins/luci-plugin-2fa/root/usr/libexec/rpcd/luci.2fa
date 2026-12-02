@@ -206,10 +206,14 @@ function store_key(username, settings) {
 	uci.set('2fa', sid, 'key', settings.key);
 	uci.set('2fa', sid, 'type', settings.type);
 
-	if (settings.type == 'hotp')
+	if (settings.type == 'hotp') {
 		uci.delete('2fa', sid, 'step');
-	else
+		uci.set('2fa', sid, 'counter', '' + settings.counter);
+	}
+	else {
 		uci.set('2fa', sid, 'step', '' + settings.step);
+		uci.delete('2fa', sid, 'counter');
+	}
 
 	if (!uci.commit('2fa'))
 		return 'Unable to save the key';
@@ -324,6 +328,10 @@ const methods = {
 				record_failure(req);
 				return fail('Invalid code');
 			}
+
+			/* Continue the HOTP sequence after the code entered above */
+			if (settings.type == 'hotp')
+				settings.counter = result;
 
 			let error = store_key(req.user, settings);
 
