@@ -174,7 +174,8 @@ function all_users(uci) {
 		users[u.username] = {
 			username: u.username,
 			configured: true,
-			type: u.type
+			type: u.type,
+			enabled: u.enabled
 		};
 	}
 
@@ -287,7 +288,8 @@ const methods = {
 				active: active,
 				configured: !!settings,
 				type: settings?.type ?? 'totp',
-				step: settings?.step ?? 30
+				step: settings?.step ?? 30,
+				enabled: settings?.enabled ?? false
 			};
 
 			if (result.root)
@@ -430,6 +432,40 @@ const methods = {
 
 			uci.delete('2fa', settings.sid);
 			uci.commit('2fa');
+
+			return { result: true };
+		}
+	},
+
+	/*
+	 * Turn 2FA on or off for a user without removing the key. Turning
+	 * it off for the own user requires a code like removing the key.
+	 */
+	enable: {
+		args: { username: 'username', enabled: true, code: 'code' },
+		call: function(args) {
+			let req = prepare_write(args);
+
+			if (type(req) == 'string')
+				return fail(req);
+
+			if (type(args.enabled) != 'bool')
+				return fail('Invalid argument enabled');
+
+			let uci = cursor();
+			let settings = get_user(uci, req.target);
+
+			if (!settings)
+				return fail('No key configured');
+
+			if (!args.enabled && needs_current_code(req, settings) &&
+			    !check_current_code(uci, req, settings, args.code))
+				return fail('Invalid code');
+
+			uci.set('2fa', settings.sid, 'enabled', args.enabled ? '1' : '0');
+
+			if (!uci.commit('2fa'))
+				return fail('Unable to save the setting');
 
 			return { result: true };
 		}

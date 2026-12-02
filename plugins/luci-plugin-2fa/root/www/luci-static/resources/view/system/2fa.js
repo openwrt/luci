@@ -36,6 +36,12 @@ var rpcMethods = {
 		method: 'remove',
 		params: { username: null, code: null },
 		reject: true
+	}),
+	enable: rpc.declare({
+		object: 'luci.2fa',
+		method: 'enable',
+		params: { username: null, enabled: null, code: null },
+		reject: true
 	})
 };
 
@@ -337,6 +343,9 @@ return view.extend({
 					state = _('HOTP (Counter-based)');
 				else
 					state = _('TOTP (Time-based)');
+
+				if (!user.enabled)
+					state = E('span', {}, [ state, ' ', _('(disabled)') ]);
 			}
 
 			if (user.configured && user.username != 'root') {
@@ -421,11 +430,7 @@ return view.extend({
 		body.push(E('div', { 'class': 'cbi-section' }, [
 			E('div', { 'class': 'cbi-value' }, [
 				E('label', { 'class': 'cbi-value-title' }, [ _('Status') ]),
-				E('div', { 'class': 'cbi-value-field' }, [
-					status.configured
-						? _('A key is configured.')
-						: _('No key is configured.')
-				])
+				E('div', { 'class': 'cbi-value-field' }, this.renderState(status))
 			]),
 			E('div', { 'class': 'cbi-value' }, [
 				E('label', { 'class': 'cbi-value-title' }, [ _('OTP Type') ]),
@@ -467,6 +472,11 @@ return view.extend({
 				' ',
 				E('button', {
 					'class': 'btn cbi-button-action',
+					'click': ui.createHandlerFn(this, 'handleToggle', status)
+				}, [ status.enabled ? _('Disable OTP') : _('Enable OTP') ]),
+				' ',
+				E('button', {
+					'class': 'btn cbi-button-action',
 					'click': ui.createHandlerFn(this, generateHandler)
 				}, [ _('Generate new key') ])
 			]));
@@ -484,6 +494,41 @@ return view.extend({
 			body.push(this.renderUsers(status));
 
 		return body;
+	},
+
+	/* Status text of the shown user: key configured and enabled */
+	renderState(status) {
+		if (!status.configured)
+			return [ _('No key is configured.') ];
+
+		if (!status.enabled)
+			return [ _('A key is configured.'), ' ', _('OTP is disabled for this user.') ];
+
+		return [ _('A key is configured.'), ' ', _('OTP is enabled for this user.') ];
+	},
+
+	/*
+	 * Turn OTP on or off for the shown user. Turning it off for the own
+	 * user requires a code from the key, like removing it.
+	 */
+	handleToggle(status) {
+		var enable = !status.enabled;
+		var run = L.bind(function(code) {
+			var params = { username: status.username, enabled: enable };
+
+			if (code != null)
+				params.code = code;
+
+			return callAction('enable', params).then(L.bind(function() {
+				ui.hideModal();
+				return this.reload(status.username);
+			}, this)).catch(L.bind(this.showError, this));
+		}, this);
+
+		if (!enable && status.self)
+			return this.askCurrentCode(status, _('Disable OTP'), run);
+
+		return run(null);
 	},
 
 	render(status) {

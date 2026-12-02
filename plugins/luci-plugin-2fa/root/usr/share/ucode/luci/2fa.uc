@@ -208,11 +208,15 @@ export function get_user(uci, username) {
 		key: s.key,
 		type: (s.type == 'hotp') ? 'hotp' : 'totp',
 		step: step,
-		counter: counter
+		counter: counter,
+		enabled: (s.enabled != '0')
 	};
 }
 
-/* Return the names and OTP types of all users with a key */
+/*
+ * Return the names, OTP types and enabled states of all users with a
+ * key
+ */
 export function list_users(uci) {
 	let users = [];
 
@@ -222,7 +226,8 @@ export function list_users(uci) {
 
 		push(users, {
 			username: s.username,
-			type: (s.type == 'hotp') ? 'hotp' : 'totp'
+			type: (s.type == 'hotp') ? 'hotp' : 'totp',
+			enabled: (s.enabled != '0')
 		});
 	});
 
