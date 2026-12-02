@@ -1044,7 +1044,14 @@ dispatch = function(_http, path) {
 				    cookie_secure = (http.getenv('HTTPS') == 'on') ? '; secure' : '';
 
 				http.header('Set-Cookie', `${cookie_name}=${session.sid}; path=${build_url()}; SameSite=strict; HttpOnly${cookie_secure}`);
-				http.redirect(build_url(...(length(resolved.ctx.request_path) ? resolved.ctx.request_path : resolved.ctx.path)));
+
+				/*
+				 * Redirect to the requested path only. Without a path the
+				 * firstchild resolution above ran without a session and
+				 * did not check the ACLs, so let the next request resolve
+				 * the start page for the logged in user.
+				 */
+				http.redirect(build_url(...resolved.ctx.request_path));
 
 				return;
 			}
