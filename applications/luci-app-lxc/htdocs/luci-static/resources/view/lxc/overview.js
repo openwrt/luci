@@ -56,7 +56,7 @@ return L.view.extend({
 
 			loading(loader_add);
 
-			new window.XHR().get(`/cgi-bin/luci/admin/services/lxc/lxc_create/${lxc_name}/${lxc_template}`, null,
+			L.get(`/cgi-bin/luci/admin/services/lxc/lxc_create/${lxc_name}/${lxc_template}`, null,
 			function(x) {
 				bt_create.disabled = false;
 				loading(loader_add, 0);
@@ -141,7 +141,7 @@ return L.view.extend({
 			if (action == 'stop') {
 				loading(loader);
 
-				new window.XHR().get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name)), null,
+				L.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name)), null,
 				function(x, ec) {
 					loading(loader, 0);
 					bt_action.disabled = false;
@@ -155,7 +155,7 @@ return L.view.extend({
 			else if (action == 'start') {
 				loading(loader);
 
-				new window.XHR().get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name)), null,
+				L.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name)), null,
 				function(x, data) {
 					loading(loader, 0);
 					bt_action.disabled = false;
@@ -181,7 +181,7 @@ return L.view.extend({
 				}
 				loading(loader);
 
-				new window.XHR().get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name)), null,
+				L.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name)), null,
 				function(x, ec) {
 					loading(loader, 0);
 					bt_action.disabled = false;
@@ -201,7 +201,7 @@ return L.view.extend({
 			const lxc_name = textarea.dataset['id'];
 			const lxc_conf = textarea.value;
 
-			new window.XHR().post(L.url('admin/services/lxc/lxc_configuration_set/' + lxc_name), {'lxc_conf': encodeURIComponent(lxc_conf)},
+			L.post(L.url('admin/services/lxc/lxc_configuration_set/' + lxc_name), {'lxc_conf': encodeURIComponent(lxc_conf)},
 			function(x) {
 				if (!x || x.responseText != '0') {
 					return info_message(output_list, _('Action failed!'), 2000);
@@ -246,7 +246,7 @@ return L.view.extend({
 						div1.parentNode.removeChild(next_div);
 					}
 
-					new window.XHR().get(L.url('admin/services/lxc/lxc_configuration_get/' + lxc_name), null,
+					L.get(L.url('admin/services/lxc/lxc_configuration_get/' + lxc_name), null,
 					function(x) {
 						div0.appendChild(lxc_configure_template(lxc_name, x.responseText));
 						div0.setAttribute('data-action','');
@@ -262,7 +262,7 @@ return L.view.extend({
 
 					loading(loader);
 
-					new window.XHR().get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name)), null,
+					L.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name)), null,
 					function(x, ec) {
 						loading(loader, 0)
 						if (!x || ec) {
@@ -280,7 +280,7 @@ return L.view.extend({
 
 					loading(loader);
 
-					new window.XHR().get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name)), null,
+					L.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name)), null,
 					function(x, ec) {
 						loading(loader, 0);
 						if (!x || ec) {
@@ -302,7 +302,7 @@ return L.view.extend({
 
 					loading(loader);
 
-					new window.XHR().get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name)), null,
+					L.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name)), null,
 					function(x, ec) {
 						loading(loader, 0)
 						if (!x || ec) {
@@ -325,7 +325,7 @@ return L.view.extend({
 		}
 
 		function lxc_list_update() {
-			window.XHR.poll(4, L.url('admin/services/lxc/lxc_action/list'), null,
+			L.poll(4, L.url('admin/services/lxc/lxc_action/list'), null,
 			function(x, data) {
 				if (!x || !data)
 				{
@@ -407,7 +407,7 @@ return L.view.extend({
 			}
 		}
 
-		new window.XHR().get(L.url('admin/services/lxc/lxc_get_downloadable'), null,
+		L.get(L.url('admin/services/lxc/lxc_get_downloadable'), null,
 		function(x, data) {
 			if (!x) return;
 
