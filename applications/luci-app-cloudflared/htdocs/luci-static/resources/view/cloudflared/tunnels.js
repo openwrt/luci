@@ -12,10 +12,16 @@ function listTunnels() {
 	let commandArgs = ['tunnel', 'list', '-o', 'json'];
 	return fs.exec(command, commandArgs).then(function (res) {
 		if (res.code === 0) {
-			return JSON.parse(res.stdout);
-		} else {
-			throw new Error(res.stdout + ' ' + res.stderr);
+			const tunnels = JSON.parse(res.stdout);
+
+			return { tunnels: Array.isArray(tunnels) ? tunnels : null };
 		}
+
+		const detail = ((res.stdout || '') + ' ' + (res.stderr || '')).trim();
+
+		return { tunnels: null, listError: detail };
+	}).catch(function (err) {
+		return { tunnels: null, listError: err.message };
 	});
 }
 
@@ -31,7 +37,24 @@ return view.extend({
 	},
 
 	render: function (data) {
-		var tunnels = data[0];
+		var result = data[0];
+
+		if (result.tunnels == null) {
+			const msg = result.listError || '';
+			const tokenOnly = /origin cert|cert\.pem|origincert/i.test(msg);
+			const note = tokenOnly
+				? _('Listing Cloudflare tunnels requires an account origin certificate (cert.pem). Token-only remotely managed tunnels do not provide one; use the Configuration tab for tunnel status.')
+				: _('Tunnel listing is unavailable (%s). Use the Configuration tab for service status.').format(msg || _('unknown error'));
+
+			return E('div', { 'class': 'cbi-map' }, [
+				E('h2', { 'class': 'section-title' }, _('Tunnels')),
+				E('div', { 'class': 'cbi-section' }, [
+					E('div', { 'class': 'alert-message warning' }, [ note ])
+				])
+			]);
+		}
+
+		var tunnels = result.tunnels;
 
 		var tunnelRows = tunnels.map(function (tunnel, index) {
 			var rowClass = index % 2 === 0 ? 'cbi-rowstyle-1' : 'cbi-rowstyle-2';
