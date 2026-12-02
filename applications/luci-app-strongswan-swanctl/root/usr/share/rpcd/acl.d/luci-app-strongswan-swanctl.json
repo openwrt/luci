@@ -22,6 +22,7 @@
 				"/etc/swanctl/pubkey/*": [ "stat" ]
 			},
 			"ubus": {
+				"file": [ "stat" ],
 				"luci.swanctl": [ "get-state", "list-algs", "read-log" ]
 			},
 			"uci": [ "ipsec" ]
@@ -38,6 +39,9 @@
 				"/etc/swanctl/pkcs8/*": [ "write" ],
 				"/etc/swanctl/pkcs12/*": [ "write" ],
 				"/etc/swanctl/pubkey/*": [ "write" ]
+			},
+			"ubus": {
+				"file": [ "exec" ]
 			},
 			"uci": [ "ipsec" ]
 		}
