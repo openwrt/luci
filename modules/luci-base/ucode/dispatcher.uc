@@ -18,6 +18,9 @@ let uci = cursor();
 
 let indexcache = "/tmp/luci-indexcache";
 
+/* Seconds to answer the auth plugin challenges after the password check */
+const CHALLENGE_TIMEOUT = 300;
+
 let http, runtime, tree, luabridge;
 
 function error404(msg) {
@@ -474,6 +477,7 @@ function session_retrieve(sid, allowed_users) {
 	let sacl = ubus.call("session", "access", { ubus_rpc_session: sid });
 
 	if (type(sdat?.values?.token) == 'string' &&
+	    type(sdat?.values?.pending_auth_plugins) != 'array' &&
 	    (!length(allowed_users) || sdat?.values?.username in allowed_users)) {
 		// uci:set_session_id(sid)
 		return {
@@ -750,6 +754,114 @@ function build_url(...path) {
 	return join('', url);
 }
 
+function challenge_cookie_name() {
+	if (http.getenv('HTTPS') == 'on')
+		return 'sysauth_challenge_https';
+
+	return 'sysauth_challenge_http';
+}
+
+/*
+ * The login session stays on the server until all auth plugins are
+ * verified. The browser only gets the id of a challenge session without
+ * any ACLs, which refers to the login session.
+ */
+function challenge_setup(session, plugin_ids) {
+	let challenge = ubus.call("session", "create", {
+		timeout: CHALLENGE_TIMEOUT
+	});
+
+	if (type(challenge?.ubus_rpc_session) != 'string')
+		return null;
+
+	set_auth_required_plugins(session, plugin_ids);
+
+	ubus.call("session", "set", {
+		ubus_rpc_session: challenge.ubus_rpc_session,
+		values: { login_session: session.sid }
+	});
+
+	let secure = (http.getenv('HTTPS') == 'on') ? '; secure' : '';
+
+	http.header('Set-Cookie', `${challenge_cookie_name()}=${challenge.ubus_rpc_session}; path=${build_url()}; SameSite=strict; HttpOnly${secure}`);
+
+	return challenge.ubus_rpc_session;
+}
+
+function challenge_cookie_clear() {
+	http.header('Set-Cookie', `${challenge_cookie_name()}=; expires=Thu, 01 Jan 1970 01:00:00 GMT; path=${build_url()}`);
+}
+
+function challenge_destroy(challenge, keep_login) {
+	ubus.call("session", "destroy", { ubus_rpc_session: challenge.sid });
+
+	if (!keep_login)
+		ubus.call("session", "destroy", {
+			ubus_rpc_session: challenge.login_sid
+		});
+}
+
+function challenge_retrieve(sid) {
+	if (!sid)
+		return null;
+
+	let cdat = ubus.call("session", "get", { ubus_rpc_session: sid });
+	let login_sid = cdat?.values?.login_session;
+
+	if (type(login_sid) != 'string')
+		return null;
+
+	let ldat = ubus.call("session", "get", { ubus_rpc_session: login_sid });
+	let challenge = {
+		sid,
+		login_sid,
+		user: ldat?.values?.username,
+		plugin_ids: ldat?.values?.pending_auth_plugins
+	};
+
+	if (type(challenge.user) != 'string' ||
+	    type(challenge.plugin_ids) != 'array') {
+		challenge_destroy(challenge);
+		return null;
+	}
+
+	return challenge;
+}
+
+function render_sysauth(ctx, scope) {
+	ctx.path = [];
+
+	http.status(403, 'Forbidden');
+	http.header('X-LuCI-Login-Required', 'yes');
+
+	let theme_sysauth = `themes/${basename(runtime.env.media)}/sysauth`;
+
+	if (runtime.is_ucode_template(theme_sysauth) || runtime.is_lua_template(theme_sysauth)) {
+		try {
+			return runtime.render(theme_sysauth, scope);
+		}
+		catch (e) {
+			runtime.env.media_error = `${e}`;
+		}
+	}
+
+	return runtime.render('sysauth', scope);
+}
+
+function render_challenge(ctx, user, message) {
+	let auth_check = get_challenges(http, user);
+
+	return render_sysauth(ctx, {
+		fuser: null,
+		auth_challenge: true,
+		auth_plugin: length(auth_check.challenges) ? auth_check.challenges[0].name : null,
+		auth_fields: auth_check.fields,
+		auth_message: message ?? auth_check.message,
+		auth_html: auth_check.html,
+		auth_assets: auth_check.assets
+	});
+}
+
 function lookup(...segments) {
 	let node = menu_json();
 	let path = [];
@@ -940,104 +1052,71 @@ dispatch = function(_http, path) {
 			if (!session && resolved.ctx.auth.login) {
 				let user = http.getenv('HTTP_AUTH_USER');
 				let pass = http.getenv('HTTP_AUTH_PASS');
+				let form_login = false;
 
 				if (user == null && pass == null) {
 					user = http.formvalue('luci_username');
 					pass = http.formvalue('luci_password');
+					form_login = (user != null && pass != null);
 				}
 
-				let auth_check = get_challenges(http, user ?? 'root');
-				let auth_fields = null;
-				let auth_message = null;
-				let auth_html = null;
-				let auth_assets = null;
+				let challenge_sid = http.getcookie(challenge_cookie_name());
+				let challenge = challenge_retrieve(challenge_sid);
 
-				if (auth_check.pending) {
-					auth_fields = auth_check.fields;
-					auth_message = auth_check.message;
-					auth_html = auth_check.html;
-					auth_assets = auth_check.assets;
+				// A challenge cookie without challenge has timed out
+				let challenge_expired = (challenge_sid != null && challenge == null);
+
+				// Drop a pending challenge on cancel or new credentials
+				if (challenge && (form_login || http.formvalue('luci_cancel'))) {
+					challenge_destroy(challenge);
+					challenge = null;
+
+					if (!form_login)
+						user = pass = null;
 				}
 
-				if (user != null && pass != null)
+				if (challenge) {
+					// Show the challenge again without counting an attempt
+					if (http.getenv('REQUEST_METHOD') != 'POST')
+						return render_challenge(resolved.ctx, challenge.user);
+
+					// Verify exactly the plugin list bound to the login session
+					let auth_verify = verify(http, challenge.user, challenge.plugin_ids);
+
+					if (!auth_verify.success)
+						return render_challenge(resolved.ctx, challenge.user, auth_verify.message);
+
+					set_auth_required_plugins({ sid: challenge.login_sid }, null);
+					challenge_destroy(challenge, true);
+
+					session = session_retrieve(challenge.login_sid);
+				}
+				else if (user != null && pass != null) {
 					session = session_setup(user, pass, resolved.ctx.request_path);
 
-				if (!session) {
-					resolved.ctx.path = [];
+					let auth_user = session?.data?.username ?? user;
+					let auth_check = session ? get_challenges(http, auth_user) : null;
 
-					http.status(403, 'Forbidden');
-					http.header('X-LuCI-Login-Required', 'yes');
+					if (auth_check?.pending) {
+						let plugin_ids = map(auth_check.challenges, c => c.uuid);
 
-					// Show login form with 2FA fields if required
-					let scope = {
-						duser: 'root',
-						fuser: user,
-						auth_fields: auth_fields,
-						auth_message: auth_message,
-						auth_html: auth_html,
-						auth_assets: auth_assets
-					};
-					let theme_sysauth = `themes/${basename(runtime.env.media)}/sysauth`;
+						if (challenge_setup(session, plugin_ids))
+							return render_challenge(resolved.ctx, auth_user);
 
-					if (runtime.is_ucode_template(theme_sysauth) || runtime.is_lua_template(theme_sysauth)) {
-						try {
-							return runtime.render(theme_sysauth, scope);
-						}
-						catch (e) {
-							runtime.env.media_error = `${e}`;
-						}
+						ubus.call("session", "destroy", { ubus_rpc_session: session.sid });
+						session = null;
 					}
-
-					return runtime.render('sysauth', scope);
 				}
 
-				let auth_user = session.data?.username;
-				if (!auth_user)
-					auth_user = user;
+				if (!session) {
+					if (challenge_sid)
+						challenge_cookie_clear();
 
-				// Compute required plugin list once for authenticated user and bind it to the temporary session.
-				auth_check = get_challenges(http, auth_user);
-				if (auth_check.pending) {
-					let required_plugin_ids = map(auth_check.challenges, c => c.uuid);
-					set_auth_required_plugins(session, required_plugin_ids);
-
-					// Verify exactly the plugin list stored in this temporary session
-					let auth_verify = verify(http, auth_user, required_plugin_ids);
-
-					if (!auth_verify.success) {
-						// Additional auth failed or not provided
-						// Destroy the temporary session to prevent bypass
-						ubus.call("session", "destroy", { ubus_rpc_session: session.sid });
-
-						resolved.ctx.path = [];
-						http.status(403, 'Forbidden');
-						http.header('X-LuCI-Login-Required', 'yes');
-
-						let scope = {
-							duser: 'root',
-							fuser: user,
-							auth_plugin: length(auth_check.challenges) ? auth_check.challenges[0].name : null,
-							auth_fields: auth_check.fields,
-							auth_message: auth_verify.message ?? auth_check.message,
-							auth_html: auth_check.html,
-							auth_assets: auth_check.assets
-						};
-
-						let theme_sysauth = `themes/${basename(runtime.env.media)}/sysauth`;
-
-						if (runtime.is_ucode_template(theme_sysauth) || runtime.is_lua_template(theme_sysauth)) {
-							try {
-								return runtime.render(theme_sysauth, scope);
-							}
-							catch (e) {
-								runtime.env.media_error = `${e}`;
-							}
-						}
-
-						return runtime.render('sysauth', scope);
-					}
-
-					set_auth_required_plugins(session, null);
+					return render_sysauth(resolved.ctx, {
+						duser: 'root',
+						fuser: user,
+						auth_expired: (challenge_expired && user == null)
+					});
 				}
 
 				let cookie_name = (http.getenv('HTTPS') == 'on') ? 'sysauth_https' : 'sysauth_http',
@@ -1055,6 +1134,10 @@ dispatch = function(_http, path) {
 
 				return;
 			}
+
+			// Remove the challenge cookie left over from the login
+			if (http.getcookie(challenge_cookie_name()))
+				challenge_cookie_clear();
 
 			resolved.ctx.authsession ??= session.sid;
 			resolved.ctx.authtoken ??= session.data?.token;
