@@ -412,8 +412,7 @@ return view.extend({
 		*/
 		o = s.taboption('general', form.DummyValue, '_sub');
 		o.rawhtml = true;
-		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs an adblock service restart to take effect.') + '</em>'
-			+ '<hr style="width: 200px; height: 1px;" />';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs an adblock service restart to take effect.') + '</em>';
 
 		o = s.taboption('general', form.Flag, 'adb_enabled', _('Enabled'), _('Enable the adblock service.'));
 		o.rmempty = false;
@@ -464,8 +463,7 @@ return view.extend({
 		*/
 		o = s.taboption('additional', form.DummyValue, '_sub');
 		o.rawhtml = true;
-		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs an adblock service restart to take effect.') + '</em>'
-			+ '<hr style="width: 200px; height: 1px;" />';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs an adblock service restart to take effect.') + '</em>';
 
 		o = s.taboption('additional', form.Flag, 'adb_debug', _('Verbose Debug Logging'), _('Enable verbose debug logging in case of any processing errors.'));
 		o.rmempty = false;
@@ -530,11 +528,13 @@ return view.extend({
 		/*
 			firewall settings tab
 		*/
+		o = s.taboption('firewall', form.DummyValue, '_fw_hint');
+		o.rawhtml = true;
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs an adblock service restart to take effect.') + '</em>';
+
 		o = s.taboption('firewall', form.DummyValue, '_fw_sub1');
 		o.rawhtml = true;
-		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs an adblock service restart to take effect.') + '</em>'
-			+ '<hr style="width: 200px; height: 1px;" />'
-			+ '<em style="color:#37c;font-weight:bold;">' + _('External Unfiltered DNS Policy (MAC-/Interface‑based DNS bypass)') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('External Unfiltered DNS Policy (MAC-/Interface‑based DNS bypass)') + '</em>';
 
 		o = s.taboption('firewall', form.Flag, 'adb_nftallow', _('Enable Unfiltered DNS Routing'), _('Routes selected MACs or interfaces to an unfiltered external DNS resolver, bypassing local adblock.'));
 		o.rmempty = false;
@@ -625,7 +625,7 @@ return view.extend({
 
 		o = s.taboption('firewall', form.DummyValue, '_fw_sub2');
 		o.rawhtml = true;
-		o.default = '<hr style="width: 200px; height: 1px;" /><em style="color:#37c;font-weight:bold;">' + _('External Filtered DNS Policy (MAC-/Interface‑based DNS bypass)') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('External Filtered DNS Policy (MAC-/Interface‑based DNS bypass)') + '</em>';
 
 		o = s.taboption('firewall', form.Flag, 'adb_nftblock', _('Enable Filtered DNS Routing'), _('Routes selected MACs or interfaces to a filtered external DNS resolver, bypassing local adblock.'));
 		o.rmempty = false;
@@ -661,7 +661,7 @@ return view.extend({
 
 		o = s.taboption('firewall', form.DummyValue, '_fw_sub3');
 		o.rawhtml = true;
-		o.default = '<hr style="width: 200px; height: 1px;" /><em style="color:#37c;font-weight:bold;">' + _('External Remote DNS Policy (temporary MAC‑based remote DNS bypass)') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('External Remote DNS Policy (temporary MAC‑based remote DNS bypass)') + '</em>';
 
 		o = s.taboption('firewall', form.Flag, 'adb_nftremote', _('Enable Remote DNS Routing'), _('Allows temporary access to an unfiltered external DNS resolver, bypassing local adblock.'));
 		o.rmempty = false;
@@ -714,7 +714,7 @@ return view.extend({
 
 		o = s.taboption('firewall', form.DummyValue, '_fw_sub4');
 		o.rawhtml = true;
-		o.default = '<hr style="width: 200px; height: 1px;" /><em style="color:#37c;font-weight:bold;">' + _('External DNS Bridge (Zero‑Downtime during DNS Restarts)') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('External DNS Bridge (Zero‑Downtime during DNS Restarts)') + '</em>';
 
 		o = s.taboption('firewall', form.Flag, 'adb_nftbridge', _('Enable DNS Bridge'), _('Enables a temporary DNS bridge to an external DNS resolver during local DNS restarts.'));
 		o.rmempty = false;
@@ -735,7 +735,7 @@ return view.extend({
 
 		o = s.taboption('firewall', form.DummyValue, '_fw_sub5');
 		o.rawhtml = true;
-		o.default = '<hr style="width: 200px; height: 1px;" /><em style="color:#37c;font-weight:bold;">' + _('Local DNS Enforcement') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Local DNS Enforcement') + '</em>';
 
 		o = s.taboption('firewall', form.Flag, 'adb_nftforce', _('Force Local DNS'), _('Redirect all local DNS queries from specified LAN zones to the local DNS resolver, applies to UDP and TCP protocol.'));
 		o.rmempty = false;
@@ -762,8 +762,7 @@ return view.extend({
 		*/
 		o = s.taboption('adv_dns', form.DummyValue, '_sub');
 		o.rawhtml = true;
-		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs an adblock service restart to take effect.') + '</em>'
-			+ '<hr style="width: 200px; height: 1px;" />';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs an adblock service restart to take effect.') + '</em>';
 
 		o = s.taboption('adv_dns', form.ListValue, 'adb_dns', _('DNS Backend'), _('List of supported DNS backends.'));
 		o.value('dnsmasq', _('dnsmasq'));
@@ -811,8 +810,7 @@ return view.extend({
 		*/
 		o = s.taboption('adv_report', form.DummyValue, '_sub');
 		o.rawhtml = true;
-		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs an adblock service restart to take effect.') + '</em>'
-			+ '<hr style="width: 200px; height: 1px;" />';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs an adblock service restart to take effect.') + '</em>';
 
 		o = s.taboption('adv_report', widgets.DeviceSelect, 'adb_repiface', _('Report Interface'), _('List of available network devices used by tcpdump.'));
 		o.nocreate = false;
@@ -862,8 +860,7 @@ return view.extend({
 		*/
 		o = s.taboption('adv_email', form.DummyValue, '_sub');
 		o.rawhtml = true;
-		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs an adblock service restart to take effect.') + '</em>'
-			+ '<hr style="width: 200px; height: 1px;" />';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs an adblock service restart to take effect.') + '</em>';
 
 		o = s.taboption('adv_email', form.Value, 'adb_mailsender', _('E-Mail Sender Address'), _('Sender address for adblock notification E-Mails.'));
 		o.placeholder = 'no-reply@adblock';
@@ -898,11 +895,13 @@ return view.extend({
 			}
 		}
 
+		o = s.taboption('feeds', form.DummyValue, '_feeds_hint');
+		o.rawhtml = true;
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs an adblock service reload to take effect.') + '</em>';
+
 		o = s.taboption('feeds', form.DummyValue, '_sub');
 		o.rawhtml = true;
-		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs an adblock service reload to take effect.') + '</em>'
-			+ '<hr style="width: 200px; height: 1px;" />'
-			+ '<em style="color:#37c;font-weight:bold;">' + _('External Blocklist Feeds') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('External Blocklist Feeds') + '</em>';
 
 		if (feeds && Object.keys(feeds).length) {
 			o = s.taboption('feeds', form.MultiValue, 'adb_feed', _('Blocklist Feed'));
@@ -933,7 +932,7 @@ return view.extend({
 
 		o = s.taboption('feeds', form.DummyValue, '_feeds2');
 		o.rawhtml = true;
-		o.default = '<hr style="width: 200px; height: 1px;" /><em style="color:#37c;font-weight:bold;">' + _('Hagezi List Selection') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Hagezi List Selection') + '</em>';
 
 		o = s.taboption('feeds', form.DynamicList, 'adb_hag_feed', _('Categories'));
 		addCategoryOptions(o, 'hag');
@@ -942,7 +941,7 @@ return view.extend({
 
 		o = s.taboption('feeds', form.DummyValue, '_feeds3');
 		o.rawhtml = true;
-		o.default = '<hr style="width: 200px; height: 1px;" /><em style="color:#37c;font-weight:bold;">' + _('IPFire List Selection') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('IPFire List Selection') + '</em>';
 
 		o = s.taboption('feeds', form.DynamicList, 'adb_ipf_feed', _('Categories'));
 		addCategoryOptions(o, 'ipf');
@@ -951,7 +950,7 @@ return view.extend({
 
 		o = s.taboption('feeds', form.DummyValue, '_feeds4');
 		o.rawhtml = true;
-		o.default = '<hr style="width: 200px; height: 1px;" /><em style="color:#37c;font-weight:bold;">' + _('StevenBlack List Selection') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('StevenBlack List Selection') + '</em>';
 
 		o = s.taboption('feeds', form.DynamicList, 'adb_stb_feed', _('Categories'));
 		addCategoryOptions(o, 'stb');
@@ -960,12 +959,31 @@ return view.extend({
 
 		o = s.taboption('feeds', form.DummyValue, '_feeds5');
 		o.rawhtml = true;
-		o.default = '<hr style="width: 200px; height: 1px;" /><em style="color:#37c;font-weight:bold;">' + _('UTCapitole Archive Selection') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('UTCapitole Archive Selection') + '</em>';
 
 		o = s.taboption('feeds', form.DynamicList, 'adb_utc_feed', _('Categories'));
 		addCategoryOptions(o, 'utc');
 		o.optional = true;
 		o.rmempty = true;
+
+		o = s.taboption('feeds', form.DummyValue, '_feeds6');
+		o.rawhtml = true;
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('External Allowlist Feeds') + '</em>';
+
+		o = s.taboption('feeds', form.DynamicList, 'adb_allowurl', _('Allowlist Feed URLs'), _('Plain domain lists, merged with the local allowlist. Allowlisted domains also cover their subdomains.'));
+		o.value('https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/whitelist-referral-onlydomains.txt', _('hagezi Referral Allowlist'));
+		o.placeholder = _('-- Please choose --');
+		o.optional = true;
+		o.rmempty = true;
+		o.validate = function (section_id, value) {
+			if (!value) {
+				return true;
+			}
+			if (!value.match(/^(https:\/\/)[A-Za-z0-9-]+\.[A-Za-z0-9.-]+(:[0-9]+)?(\/[A-Za-z0-9._\-\/?&+=:~#%]*)?$/)) {
+				return _('Invalid URL format, only https URLs are allowed');
+			}
+			return true;
+		};
 
 		/*
 			action buttons
