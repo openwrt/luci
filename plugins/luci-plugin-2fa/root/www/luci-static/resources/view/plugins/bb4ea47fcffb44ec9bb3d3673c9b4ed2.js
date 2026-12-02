@@ -1,44 +1,7 @@
 'use strict';
 'require baseclass';
 'require form';
-'require uci';
 'require rpc';
-'require uqr';
-
-var CBIQRCode = form.DummyValue.extend({
-	renderWidget(section_id) {
-		var key = uci.get('luci_plugins', section_id, 'key_root') || '';
-		var type = uci.get('luci_plugins', section_id, 'type_root') || 'totp';
-
-		if (!key)
-			return E('em', {}, _('Set and save the secret key first to display a QR code.'));
-
-		var issuer = 'OpenWrt';
-		var label = 'root';
-		var option;
-
-		if (type == 'hotp') {
-			var counter = uci.get('luci_plugins', section_id, 'counter_root') || '0';
-			option = 'counter=' + counter;
-		}
-		else {
-			var step = uci.get('luci_plugins', section_id, 'step_root') || '30';
-			option = 'period=' + step;
-		}
-
-		var otpAuth = 'otpauth://' + type + '/' + encodeURIComponent(issuer) + ':' + encodeURIComponent(label) +
-			'?secret=' + key + '&issuer=' + encodeURIComponent(issuer) + '&' + option;
-		var svg = uqr.renderSVG(otpAuth, { pixelSize: 4 });
-
-		return E('div', {}, [
-			E('div', { 'style': 'max-width:260px' }, [ E(svg) ]),
-			E('br'),
-			E('em', {}, _('Scan this QR code with your authenticator app.')),
-			E('br'),
-			E('code', { 'style': 'word-break:break-all;font-size:10px;' }, otpAuth)
-		]);
-	}
-});
 
 return baseclass.extend({
 	class: 'auth',
@@ -69,38 +32,6 @@ return baseclass.extend({
 		o.datatype = 'integer';
 		o.placeholder = '15';
 		o.rmempty = true;
-
-		// Since we can't easily enumerate users, provide a simple key configuration
-		o = s.taboption('basic', form.Value, 'key_root', _('Secret Key for root'),
-			_('Base32-encoded secret key for TOTP/HOTP. Generate using an authenticator app.'));
-		o.depends('enabled', '1');
-		o.password = true;
-		o.rmempty = true;
-		o.validate = function(section_id, value) {
-			if (!value || value === '')
-				return true;
-			// Validate Base32 format
-			if (!/^[A-Z2-7]+=*$/i.test(value.replace(/\s/g, '')))
-				return _('Invalid Base32 format. Use only A-Z and 2-7 characters.');
-			return true;
-		};
-
-		o = s.taboption('basic', form.ListValue, 'type_root', _('OTP Type for root'),
-			_('TOTP (Time-based) is recommended. HOTP (Counter-based) is for special cases.'));
-		o.depends('enabled', '1');
-		o.value('totp', _('TOTP (Time-based)'));
-		o.value('hotp', _('HOTP (Counter-based)'));
-		o.default = 'totp';
-
-		o = s.taboption('basic', form.Value, 'step_root', _('TOTP Time Step'),
-			_('Time step in seconds for TOTP. Default is 30 seconds.'));
-		o.depends({ 'enabled': '1', 'type_root': 'totp' });
-		o.placeholder = '30';
-		o.datatype = 'uinteger';
-		o.rmempty = true;
-
-		o = s.taboption('basic', CBIQRCode, '_qrcode', _('Authenticator QR Code'));
-		o.depends('enabled', '1');
 
 		// Tab: Security
 		s.tab('security', _('Security'));
@@ -163,9 +94,6 @@ return baseclass.extend({
 			return null;
 
 		var summary = [];
-		
-		if (section.key_root)
-			summary.push(_('root user configured'));
 		
 		if (section.rate_limit_enabled == '1')
 			summary.push(_('rate limiting on'));

@@ -1,8 +1,12 @@
 // Copyright (c) 2024 Christian Marangi <ansuelsmth@gmail.com>
 // Copyright (c) 2026 tokiskai galaxy <moebest@outlook.jp>
+// Copyright 2026 Florian Eckert <fe@dev.tdt.de>
 // Licensed to the public under the Apache License 2.0.
 
-/* HOTP (RFC 4226) and TOTP (RFC 6238) helpers of the 2FA plugin */
+/*
+ * Helpers of the 2FA plugin: HOTP (RFC 4226) and TOTP (RFC 6238)
+ * codes and the user settings in /etc/config/2fa
+ */
 
 'use strict';
 
@@ -110,4 +114,60 @@ export function verify_hotp(secret, counter, code) {
 		return counter + 1;
 
 	return null;
+}
+
+/*
+ * Access to the 2FA user settings in /etc/config/2fa. Every user has
+ * an anonymous section of type user with the option username.
+ */
+
+/* Return the name of the section of the given user or null */
+export function find_user(uci, username) {
+	let sid = null;
+
+	if (type(username) != 'string' || username == '')
+		return null;
+
+	uci.foreach('2fa', 'user', (s) => {
+		if (s.username == username) {
+			sid = s['.name'];
+			return false;
+		}
+	});
+
+	return sid;
+}
+
+/*
+ * Return the settings of the given user or null if the user has no
+ * key configured.
+ */
+export function get_user(uci, username) {
+	let sid = find_user(uci, username);
+
+	if (!sid)
+		return null;
+
+	let s = uci.get_all('2fa', sid);
+
+	if (!s?.key)
+		return null;
+
+	let step = int(s.step ?? 30);
+	let counter = int(s.counter ?? 0);
+
+	if (!(step > 0))
+		step = 30;
+
+	if (!(counter >= 0))
+		counter = 0;
+
+	return {
+		sid: sid,
+		username: username,
+		key: s.key,
+		type: (s.type == 'hotp') ? 'hotp' : 'totp',
+		step: step,
+		counter: counter
+	};
 }
