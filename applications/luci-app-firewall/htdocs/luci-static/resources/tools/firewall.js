@@ -361,12 +361,12 @@ return baseclass.extend({
 				return true;
 
 			const raw = String(value).replace(/^[ \t]*!/, '').trim();
-			const m = raw.match(/^[0-9]{1,10}\/([a-z]+)$/);
+			const m = raw.match(/^([0-9]{1,10})\/([a-z]+)$/);
 			const units = ['second', 'minute', 'hour', 'day'];
 
-			if (m)
+			if (m && Number(m[1]) > 0)
 				for (let i = 0; i < units.length; i++)
-					if (units[i].indexOf(m[1]) == 0)
+					if (units[i].indexOf(m[2]) == 0)
 						return true;
 
 			return _('Invalid limit value');
