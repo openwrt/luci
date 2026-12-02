@@ -761,6 +761,188 @@ var CBIDeviceSelect = form.ListValue.extend({
 	},
 });
 
+var CBIFolderSelect = form.Value.extend({
+	__name__: 'CBI.FolderSelect',
+
+	rootPath: '/',
+	allowCreate: true,
+
+	renderWidget(section_id, option_index, cfgvalue) {
+		var inputEl = this.super('renderWidget', [section_id, option_index, cfgvalue]);
+
+		inputEl.style.flex = '1 1 auto';
+		inputEl.style.minWidth = '0';
+		if (inputEl.tagName !== 'INPUT') {
+			var textInput = inputEl.querySelector('input[type="text"]');
+			if (textInput)
+				textInput.style.width = '100%';
+		}
+
+		var browseBtn = E('button', {
+			'type': 'button',
+			'class': 'cbi-button cbi-button-action',
+			'title': _('Browse…'),
+			'aria-label': _('Browse…'),
+			'style': 'flex: 0 0 auto; padding: 0 .6em;',
+			'click': ui.createHandlerFn(this, function() {
+				var uiEl = this.getUIElement(section_id);
+				var currentVal = ((uiEl ? uiEl.getValue() : '') || '').trim();
+				var startPath = currentVal || this.rootPath || '/';
+
+				this.openBrowserModal(startPath, function(selectedPath) {
+					if (uiEl)
+						uiEl.setValue(selectedPath);
+				});
+			})
+		}, _('…'));
+
+		return E('div', { 'style': 'display: flex; align-items: center; gap: 4px; width: 100%;' }, [
+			inputEl,
+			browseBtn
+		]);
+	},
+
+	openBrowserModal(initialPath, onSelect) {
+		var self = this;
+		var currentPath = initialPath;
+		var prevModal = document.body.classList.contains('modal-overlay-active')
+			? document.querySelector('#modal_overlay .modal') : null;
+		var prevChildren = prevModal ? Array.prototype.slice.call(prevModal.childNodes) : null;
+		var prevClass = prevModal ? prevModal.className : null;
+		var prevStyle = prevModal ? prevModal.getAttribute('style') : null;
+
+		var restoreOrHideModal = function() {
+			if (prevChildren && prevModal) {
+				prevModal.className = prevClass;
+				if (prevStyle !== null)
+					prevModal.setAttribute('style', prevStyle);
+				else
+					prevModal.removeAttribute('style');
+
+				while (prevModal.firstChild)
+					prevModal.removeChild(prevModal.firstChild);
+				prevChildren.forEach(function(node) {
+					prevModal.appendChild(node);
+				});
+			} else {
+				ui.hideModal();
+			}
+		};
+
+		var listContainer = E('div', {
+			'class': 'cbi-section',
+			'style': 'max-height: 300px; overflow-y: auto; border: 1px solid var(--border-color-medium, #ccc); margin: 8px 0;'
+		});
+		var pathDisplay = E('code', {}, currentPath);
+
+		var renderDirectory = function(targetPath) {
+			return fs.list(targetPath).catch(function() {
+				targetPath = self.rootPath || '/';
+				return fs.list(targetPath);
+			}).then(function(entries) {
+				currentPath = targetPath;
+				pathDisplay.textContent = currentPath;
+
+				var resolved = entries.filter(function(e) {
+					return e.type === 'directory' ||
+						(e.type === 'symlink' && e.target && e.target.type === 'directory');
+				});
+
+				var items = [];
+
+				if (currentPath !== '/') {
+					var parentPath = currentPath.replace(/\/+$/, '').replace(/\/[^/]+$/, '') || '/';
+					items.push(E('div', {
+						'style': 'padding: 6px 10px; cursor: pointer; border-bottom: 1px solid var(--border-color-low, #eee);',
+						'click': function() { renderDirectory(parentPath); }
+					}, '..'));
+				}
+
+				var dirs = resolved
+					.sort(function(a, b) { return a.name.localeCompare(b.name); });
+
+				if (dirs.length === 0) {
+					items.push(E('div', {
+						'style': 'padding: 8px 10px; opacity: 0.6;'
+					}, _('No subdirectories')));
+				}
+
+				dirs.forEach(function(dir) {
+					var nextPath = (currentPath === '/' ? '' : currentPath) + '/' + dir.name;
+					items.push(E('div', {
+						'style': 'padding: 6px 10px; cursor: pointer; border-bottom: 1px solid var(--border-color-low, #eee);',
+						'click': function() { renderDirectory(nextPath); }
+					}, dir.name + '/'));
+				});
+
+				while (listContainer.firstChild)
+					listContainer.removeChild(listContainer.firstChild);
+
+				items.forEach(function(item) {
+					listContainer.appendChild(item);
+				});
+			});
+		};
+
+		var modalContent = [
+			E('p', {}, [ _('Current directory: '), pathDisplay ]),
+			listContainer
+		];
+
+		if (this.allowCreate) {
+			var newDirInput = E('input', {
+				'type': 'text',
+				'class': 'cbi-input-text',
+				'placeholder': _('New folder name')
+			});
+			var createBtn = E('button', {
+				'type': 'button',
+				'class': 'cbi-button cbi-button-add',
+				'click': ui.createHandlerFn(this, function() {
+					var name = newDirInput.value.trim();
+					if (!name || name === '.' || name === '..' || name.indexOf('/') !== -1)
+						return;
+					var fullPath = (currentPath === '/' ? '' : currentPath) + '/' + name;
+					return fs.exec('/bin/mkdir', ['-p', fullPath]).then(function(res) {
+						if (res.code !== 0) {
+							ui.addNotification(null, E('p', {}, _('Failed to create directory: %s').format(res.stderr || _('Unknown error'))), 'danger');
+							return;
+						}
+						newDirInput.value = '';
+						return renderDirectory(fullPath);
+					});
+				})
+			}, _('Create Folder'));
+
+			modalContent.push(E('div', { 'style': 'display: flex; gap: 6px; margin-top: 8px;' }, [
+				newDirInput,
+				createBtn
+			]));
+		}
+
+		modalContent.push(E('div', { 'class': 'right', 'style': 'margin-top: 12px;' }, [
+			E('button', {
+				'type': 'button',
+				'class': 'btn',
+				'click': restoreOrHideModal
+			}, _('Cancel')),
+			' ',
+			E('button', {
+				'type': 'button',
+				'class': 'btn cbi-button-positive',
+				'click': function() {
+					restoreOrHideModal();
+					onSelect(currentPath);
+				}
+			}, _('Select Folder'))
+		]));
+
+		renderDirectory(initialPath).then(function() {
+			ui.showModal(_('Select Directory'), modalContent);
+		});
+	}
+});
+
 var CBIUserSelect = form.ListValue.extend({
 	__name__: 'CBI.UserSelect',
 
@@ -845,6 +1027,7 @@ return L.Class.extend({
 	IPSelect: CBIIPSelect,
 	NetworkSelect: CBINetworkSelect,
 	DeviceSelect: CBIDeviceSelect,
+	FolderSelect: CBIFolderSelect,
 	UserSelect: CBIUserSelect,
 	GroupSelect: CBIGroupSelect,
 });
