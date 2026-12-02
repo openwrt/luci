@@ -33,6 +33,12 @@ var rpcMethods = {
 		method: 'remove',
 		params: { code: null },
 		reject: true
+	}),
+	enable: rpc.declare({
+		object: 'luci.2fa',
+		method: 'enable',
+		params: { enabled: null, code: null },
+		reject: true
 	})
 };
 
@@ -298,11 +304,7 @@ return view.extend({
 		body.push(E('div', { 'class': 'cbi-section' }, [
 			E('div', { 'class': 'cbi-value' }, [
 				E('label', { 'class': 'cbi-value-title' }, [ _('Status') ]),
-				E('div', { 'class': 'cbi-value-field' }, [
-					status.configured
-						? _('A key is configured.')
-						: _('No key is configured.')
-				])
+				E('div', { 'class': 'cbi-value-field' }, this.renderState(status))
 			]),
 			E('div', { 'class': 'cbi-value' }, [
 				E('label', { 'class': 'cbi-value-title' }, [ _('OTP Type') ]),
@@ -335,6 +337,11 @@ return view.extend({
 				' ',
 				E('button', {
 					'class': 'btn cbi-button-action',
+					'click': ui.createHandlerFn(this, 'handleToggle', status)
+				}, [ status.enabled ? _('Disable OTP') : _('Enable OTP') ]),
+				' ',
+				E('button', {
+					'class': 'btn cbi-button-action',
 					'click': ui.createHandlerFn(this, generateHandler)
 				}, [ _('Generate new key') ])
 			]));
@@ -349,6 +356,41 @@ return view.extend({
 		}
 
 		return body;
+	},
+
+	/* Status text: key configured and enabled */
+	renderState(status) {
+		if (!status.configured)
+			return [ _('No key is configured.') ];
+
+		if (!status.enabled)
+			return [ _('A key is configured.'), ' ', _('OTP is disabled for this user.') ];
+
+		return [ _('A key is configured.'), ' ', _('OTP is enabled for this user.') ];
+	},
+
+	/*
+	 * Turn OTP on or off for the own user. Turning it off requires a
+	 * code from the key, like removing it.
+	 */
+	handleToggle(status) {
+		var enable = !status.enabled;
+		var run = L.bind(function(code) {
+			var params = { enabled: enable };
+
+			if (code != null)
+				params.code = code;
+
+			return callAction('enable', params).then(L.bind(function() {
+				ui.hideModal();
+				return this.reload();
+			}, this)).catch(L.bind(this.showError, this));
+		}, this);
+
+		if (!enable)
+			return this.askCurrentCode(status, _('Disable OTP'), run);
+
+		return run(null);
 	},
 
 	render(status) {
