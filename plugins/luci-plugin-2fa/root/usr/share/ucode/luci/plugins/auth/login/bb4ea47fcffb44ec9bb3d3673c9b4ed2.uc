@@ -14,7 +14,7 @@ import { popen, readfile, writefile, open } from 'fs';
 import { connect } from 'ubus';
 import { cursor } from 'uci';
 import { syslog, LOG_INFO, LOG_WARNING, LOG_AUTHPRIV } from 'log';
-import { verify_totp, verify_hotp } from 'luci.2fa';
+import { verify_totp, verify_hotp, get_user } from 'luci.2fa';
 
 const PLUGIN_UUID = 'bb4ea47fcffb44ec9bb3d3673c9b4ed2';
 
@@ -467,8 +467,8 @@ function clear_rate_limit(user, ip) {
 	unlock_rate_limit_state();
 }
 
-// Check if 2FA is enabled for a user
-// Configuration keys: key_<username>, type_<username>, step_<username>, counter_<username>
+// Check if 2FA is enabled for a user, the user settings are in
+// /etc/config/2fa
 function is_2fa_enabled(username) {
 	let ctx = cursor();
 
@@ -481,12 +481,7 @@ function is_2fa_enabled(username) {
 	if (!safe_username)
 		return false;
 
-	// Check if user has a key configured (key_<username>)
-	let key = ctx.get('luci_plugins', PLUGIN_UUID, 'key_' + safe_username);
-	if (!key || key == '')
-		return false;
-
-	return true;
+	return get_user(ctx, safe_username) != null;
 }
 
 // Verify OTP for user
@@ -505,29 +500,23 @@ function verify_otp(username, otp) {
 	if (!match(otp, /^[0-9]{6}$/))
 		return { success: false };
 
-	let key = ctx.get('luci_plugins', PLUGIN_UUID, 'key_' + safe_username);
-	if (!key)
+	let user = get_user(ctx, safe_username);
+	if (!user)
 		return { success: false };
 
-	// Get OTP type (type_<username>)
-	let otp_type = ctx.get('luci_plugins', PLUGIN_UUID, 'type_' + safe_username) || 'totp';
-
-	if (otp_type == 'hotp') {
-		let counter = int(ctx.get('luci_plugins', PLUGIN_UUID, 'counter_' + safe_username) || '0');
-		let next = verify_hotp(key, counter, otp);
+	if (user.type == 'hotp') {
+		let next = verify_hotp(user.key, user.counter, otp);
 
 		if (next == null)
 			return { success: false };
 
 		// OTP matches, continue after the matched counter
-		ctx.set('luci_plugins', PLUGIN_UUID, 'counter_' + safe_username, '' + next);
-		ctx.commit('luci_plugins');
+		ctx.set('2fa', user.sid, 'counter', '' + next);
+		ctx.commit('2fa');
 		return { success: true };
 	}
 
-	let step = int(ctx.get('luci_plugins', PLUGIN_UUID, 'step_' + safe_username) || '30');
-
-	return { success: verify_totp(key, step, otp) };
+	return { success: verify_totp(user.key, user.step, otp) };
 }
 
 // Get client IP from HTTP request. REMOTE_ADDR only: the caller has no way to
@@ -572,7 +561,7 @@ return {
 			// Check time calibration for TOTP
 			let ctx = cursor();
 			let safe_username = sanitize_username(user);
-			let otp_type = ctx.get('luci_plugins', PLUGIN_UUID, 'type_' + safe_username) || 'totp';
+			let otp_type = get_user(ctx, safe_username)?.type ?? 'totp';
 
 			if (otp_type == 'totp') {
 				let time_check = check_time_calibration();
