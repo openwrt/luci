@@ -5,6 +5,7 @@
 'require uci';
 'require rpc';
 'require form';
+'require tools.widgets as widgets';
 
 const callBlockDevices = rpc.declare({
 	object: 'luci',
@@ -302,7 +303,8 @@ return view.extend({
 				o.value(dev.dev);
 		}
 
-		o = s.taboption('general', form.Value, 'target', _('Mount point'), _('Specifies the directory the device is attached to'));
+		o = s.taboption('general', widgets.FolderSelect, 'target', _('Mount point'), _('Specifies the directory the device is attached to'));
+		o.rootPath = '/mnt';
 		o.value('/', _('Use as root filesystem (/)'));
 		o.value('/overlay', _('Use as external overlay (/overlay)'));
 		o.rmempty = false;
