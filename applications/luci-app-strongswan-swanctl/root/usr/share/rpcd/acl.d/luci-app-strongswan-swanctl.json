@@ -46,6 +46,7 @@
 	"luci-app-strongswan-swanctl-status": {
 		"description": "Grant access to luci-app-strongswan-swanctl status",
 		"read": {
+			"cgi-io": [ "exec" ],
 			"file": {
 				"/usr/sbin/swanmon version": [ "exec" ],
 				"/usr/sbin/swanmon stats": [ "exec" ]
@@ -62,6 +63,9 @@
 				"/usr/sbin/swanctl --initiate --child *": [ "exec" ],
 				"/usr/sbin/swanctl --terminate --ike *": [ "exec" ],
 				"/usr/sbin/swanctl --terminate --child *": [ "exec" ]
+			},
+			"ubus": {
+				"file": [ "exec" ]
 			}
 		}
 	}
