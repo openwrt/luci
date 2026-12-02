@@ -16,6 +16,9 @@ import { pack } from 'struct';
 
 const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
+/* Number of HOTP counter values accepted ahead of the stored counter */
+export const HOTP_LOOKAHEAD = 10;
+
 const base32_decode_table = (function() {
 	let t = {};
 	for (let i = 0; i < 26; i++) { t[ord('A') + i] = i; t[ord('a') + i] = i; }
@@ -144,14 +147,17 @@ export function verify_totp(secret, step, code) {
 }
 
 /*
- * Check a HOTP code against the stored counter. Returns the counter
- * to store next on a match, otherwise null.
+ * Check a HOTP code against the stored counter and the following
+ * HOTP_LOOKAHEAD values. Returns the counter to store next on a
+ * match, otherwise null.
  */
 export function verify_hotp(secret, counter, code) {
-	let expected = calculate_otp(secret, counter);
+	for (let i = 0; i < HOTP_LOOKAHEAD; i++) {
+		let expected = calculate_otp(secret, counter + i);
 
-	if (expected && constant_time_compare(expected, code))
-		return counter + 1;
+		if (expected && constant_time_compare(expected, code))
+			return counter + i + 1;
+	}
 
 	return null;
 }
