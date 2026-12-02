@@ -42,12 +42,42 @@ init_plugin() {
 	uci set "${cfg}.min_valid_time=1767225600"
 }
 
+# Move the options key_<user>, type_<user>, step_<user> and
+# counter_<user> of the plugin section to a user section in 2fa
+migrate_users() {
+	local cfg="luci_plugins.${PLUGIN_UUID}"
+	local prefix="luci_plugins\.${PLUGIN_UUID}\.key_"
+	local user sid opt value
+
+	for user in $(uci -q show "$cfg" | \
+		sed -n "s/^${prefix}\([A-Za-z0-9_]*\)=.*/\1/p"); do
+		uci -q show 2fa | grep -q "\.username='${user}'$" || {
+			sid="$(uci add 2fa user)"
+			uci set "2fa.${sid}.username=${user}"
+
+			for opt in key type step counter; do
+				value="$(uci -q get "${cfg}.${opt}_${user}")" ||
+					continue
+				uci set "2fa.${sid}.${opt}=${value}"
+			done
+		}
+
+		for opt in key type step counter; do
+			uci -q delete "${cfg}.${opt}_${user}"
+		done
+	done
+
+	uci commit 2fa
+}
+
 main() {
-	# Ensure the config file exists
+	# Ensure the config files exist
 	touch /etc/config/luci_plugins
+	touch /etc/config/2fa
 
 	init_global
 	init_plugin
+	migrate_users
 
 	uci commit luci_plugins
 
