@@ -50,7 +50,7 @@ function TablePooler (time, jsonurl, getparams, div_id, callback) {
 	this.time = time;
 
 	this.start = function(){
-		XHR.poll(this.time, this.jsonurl, this.getparams, function(x, st){
+		L.poll(this.time, this.jsonurl, this.getparams, function(x, st){
 			let data = this.callback(st);
 			let content, rowDiv, rowId, cellDiv, cellId;
 			for (let i = 0; i < data.length; i++){
