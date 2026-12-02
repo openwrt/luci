@@ -14,6 +14,7 @@ import { popen, readfile, writefile, open } from 'fs';
 import { connect } from 'ubus';
 import { cursor } from 'uci';
 import { syslog, LOG_INFO, LOG_WARNING, LOG_AUTHPRIV } from 'log';
+import { verify_totp, verify_hotp } from 'luci.2fa';
 
 const PLUGIN_UUID = 'bb4ea47fcffb44ec9bb3d3673c9b4ed2';
 
@@ -77,19 +78,7 @@ function check_time_calibration() {
 	};
 }
 
-// Constant-time string comparison to prevent timing attacks
-function constant_time_compare(a, b) {
-	if (length(a) != length(b))
-		return false;
-
-	let result = 0;
-	for (let i = 0; i < length(a); i++) {
-		result = result | (ord(a, i) ^ ord(b, i));
-	}
-	return result == 0;
-}
-
-// Sanitize username to prevent command injection
+// Sanitize username, only accept the expected characters
 function sanitize_username(username) {
 	if (!match(username, /^[a-zA-Z0-9_.+-]+$/))
 		return null;
@@ -516,56 +505,29 @@ function verify_otp(username, otp) {
 	if (!match(otp, /^[0-9]{6}$/))
 		return { success: false };
 
+	let key = ctx.get('luci_plugins', PLUGIN_UUID, 'key_' + safe_username);
+	if (!key)
+		return { success: false };
+
 	// Get OTP type (type_<username>)
 	let otp_type = ctx.get('luci_plugins', PLUGIN_UUID, 'type_' + safe_username) || 'totp';
 
 	if (otp_type == 'hotp') {
-		// HOTP verification
-		let fd = popen('/usr/libexec/generate_otp.uc ' + safe_username + ' --no-increment --plugin=' + PLUGIN_UUID, 'r');
-		if (!fd)
+		let counter = int(ctx.get('luci_plugins', PLUGIN_UUID, 'counter_' + safe_username) || '0');
+		let next = verify_hotp(key, counter, otp);
+
+		if (next == null)
 			return { success: false };
 
-		let expected_otp = fd.read('all');
-		fd.close();
-		expected_otp = trim(expected_otp);
-
-		if (!match(expected_otp, /^[0-9]{6}$/))
-			return { success: false };
-
-		if (constant_time_compare(expected_otp, otp)) {
-			// OTP matches, increment the counter
-			let counter = int(ctx.get('luci_plugins', PLUGIN_UUID, 'counter_' + safe_username) || '0');
-			ctx.set('luci_plugins', PLUGIN_UUID, 'counter_' + safe_username, '' + (counter + 1));
-			ctx.commit('luci_plugins');
-			return { success: true };
-		}
-		return { success: false };
-	} else {
-		// TOTP verification
-		let step = int(ctx.get('luci_plugins', PLUGIN_UUID, 'step_' + safe_username) || '30');
-		if (step <= 0) step = 30;
-		let current_time = time();
-
-		// Check current window and adjacent windows
-		for (let offset in [0, -1, 1]) {
-			let check_time = int(current_time + (offset * step));
-			let fd = popen('/usr/libexec/generate_otp.uc ' + safe_username + ' --no-increment --time=' + check_time + ' --plugin=' + PLUGIN_UUID, 'r');
-			if (!fd)
-				continue;
-
-			let expected_otp = fd.read('all');
-			fd.close();
-			expected_otp = trim(expected_otp);
-
-			if (!match(expected_otp, /^[0-9]{6}$/))
-				continue;
-
-			if (constant_time_compare(expected_otp, otp)) {
-				return { success: true };
-			}
-		}
-		return { success: false };
+		// OTP matches, continue after the matched counter
+		ctx.set('luci_plugins', PLUGIN_UUID, 'counter_' + safe_username, '' + next);
+		ctx.commit('luci_plugins');
+		return { success: true };
 	}
+
+	let step = int(ctx.get('luci_plugins', PLUGIN_UUID, 'step_' + safe_username) || '30');
+
+	return { success: verify_totp(key, step, otp) };
 }
 
 // Get client IP from HTTP request. REMOTE_ADDR only: the caller has no way to
