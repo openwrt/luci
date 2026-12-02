@@ -850,8 +850,11 @@ return view.extend({
 		so.placeholder = 'fw4';
 		so.rmempty = true;
 
-		so = ss.option(form.ListValue, 'table_family', _('Table IP family'), _('Defaults to IPv4+6.') + ' ' + _('Can be hinted by adding 4 or 6 to the name.') + '<br />' +
-			_('Adding an IPv6 to an IPv4 set and vice-versa silently fails.'));
+		so = ss.option(form.ListValue, 'table_family', _('Table IP family'),
+			_('Must match the nft table family that holds the set, as shown by nft list sets.') + ' ' +
+			_('The default fw4 table uses inet (IPv4+6).') + '<br />' +
+			_('With inet, dnsmasq uses the UCI family option if set, otherwise infers it from the set name or type.') + ' ' +
+			_('With ip or ip6, dnsmasq adds only IPv4 or IPv6 addresses to the set, respectively.'));
 		so.editable = false;
 		so.rmempty = true;
 		so.value('inet', _('IPv4+6'));
