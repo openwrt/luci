@@ -208,6 +208,7 @@ export function get_user(uci, username) {
 		key: s.key,
 		type: (s.type == 'hotp') ? 'hotp' : 'totp',
 		step: step,
-		counter: counter
+		counter: counter,
+		enabled: (s.enabled != '0')
 	};
 }

@@ -481,7 +481,9 @@ function is_2fa_enabled(username) {
 	if (!safe_username)
 		return false;
 
-	return get_user(ctx, safe_username) != null;
+	// The option enabled of the user turns 2FA off without removing the
+	// key, a missing option means enabled
+	return get_user(ctx, safe_username)?.enabled == true;
 }
 
 // Verify OTP for user
