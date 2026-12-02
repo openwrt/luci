@@ -430,24 +430,8 @@ return L.view.extend({
 		}
 	},
 
-	populateV3Settings: function(tab, s){
-		let g, go, o;
-
-		o = s.taboption(tab, form.SectionValue, '__v3__',
-			form.GridSection, 'v3',
-			null, _('Here you can configure SNMPv3 settings'));
-
-		g = o.subsection;
-		g.anonymous = true;
-		g.addremove = true;
-		g.nodescriptions = true;
-		g.modaltitle = 'SNMPv3';
-
-		go = g.option(form.Value, 'username',
-			_('username'),
-			_('Define username'));
-		go.rmempty = false;
-		go.optional = false;
+	populateV3Credentials: function(g) {
+		let go;
 
 		go = g.option(form.ListValue, 'security_level',
 			_('Security level'),
@@ -510,6 +494,28 @@ return L.view.extend({
 		go.optional = false;
 		go.validate = this.testPassLength;
 		go.depends('security_level', 'authPriv');
+	},
+
+	populateV3Settings: function(tab, s){
+		let g, go, o;
+
+		o = s.taboption(tab, form.SectionValue, '__v3__',
+			form.GridSection, 'v3',
+			null, _('Here you can configure SNMPv3 settings'));
+
+		g = o.subsection;
+		g.anonymous = true;
+		g.addremove = true;
+		g.nodescriptions = true;
+		g.modaltitle = 'SNMPv3';
+
+		go = g.option(form.Value, 'username',
+			_('username'),
+			_('Define username'));
+		go.rmempty = false;
+		go.optional = false;
+
+		this.populateV3Credentials(g);
 
 		go = g.option(form.ListValue, 'RestrictOID',
 			_('OID-Restriction'));
