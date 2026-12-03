@@ -170,13 +170,13 @@ function addKey(ev) {
 	if (keys.indexOf(key) !== -1) {
 		ui.showModal(_('Add key'), [
 			E('div', { class: 'alert-message warning' }, _('The given SSH public key has already been added.')),
-			E('div', { class: 'right' }, E('div', { class: 'btn', click: L.hideModal }, _('Close')))
+			E('div', { class: 'right' }, E('div', { class: 'btn', click: ui.hideModal }, _('Close')))
 		]);
 	}
 	else if (!pubkey) {
 		ui.showModal(_('Add key'), [
 			E('div', { class: 'alert-message warning' }, _('The given SSH public key is invalid. Please supply proper public RSA, ED25519 or ECDSA keys.')),
-			E('div', { class: 'right' }, E('div', { class: 'btn', click: L.hideModal }, _('Close')))
+			E('div', { class: 'right' }, E('div', { class: 'btn', click: ui.hideModal }, _('Close')))
 		]);
 	}
 	else {
@@ -202,11 +202,11 @@ function removeKey(ev) {
 			keys.push(key);
 	});
 
-	L.showModal(_('Delete key'), [
+	ui.showModal(_('Delete key'), [
 		E('div', _('Do you really want to delete the following SSH key?')),
 		E('pre', [ delkey ]),
 		E('div', { class: 'right' }, [
-			E('div', { class: 'btn', click: L.hideModal }, _('Cancel')),
+			E('div', { class: 'btn', click: ui.hideModal }, _('Cancel')),
 			' ',
 			E('div', { class: 'btn danger', click: ui.createHandlerFn(this, saveKeys, keys) }, _('Delete key')),
 		])

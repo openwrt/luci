@@ -16,8 +16,8 @@ const check_setting = [ 'attendedsysupgrade', 'client', 'login_check_for_upgrade
 function setSetUpgradeCheck(pref) {
 	uci.set(...check_setting, pref);
 	return uci.save()
-		.then(L.bind(L.ui.changes.init, L.ui.changes))
-		.then(L.bind(L.ui.changes.displayChanges, L.ui.changes));
+		.then(L.bind(ui.changes.init, ui.changes))
+		.then(L.bind(ui.changes.displayChanges, ui.changes));
 }
 
 function showUpgradeNotification(type, boardinfo, version, upgrade_info)

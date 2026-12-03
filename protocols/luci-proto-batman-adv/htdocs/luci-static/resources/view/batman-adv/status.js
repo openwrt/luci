@@ -25,7 +25,7 @@ function msToStr(milliseconds){
 }
 
 function renderNeighborTable(instanceName, neighbors, hostnames) {
-	var t = new L.ui.Table(
+	var t = new ui.Table(
 		[
 			_('Neighbor'),
 			_('Last seen'),
@@ -54,7 +54,7 @@ function renderNeighborTable(instanceName, neighbors, hostnames) {
 }
 
 function renderHardifTable(instanceName, hardifs) {
-	var t = new L.ui.Table(
+	var t = new ui.Table(
 		[
 			_('Interface'),
 			_('Address'),

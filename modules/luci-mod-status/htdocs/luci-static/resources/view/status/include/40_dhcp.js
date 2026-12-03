@@ -36,8 +36,8 @@ return baseclass.extend({
 		uci.set('dhcp', cfg, 'mac', [lease.macaddr.toLowerCase()]);
 
 		return uci.save()
-			.then(L.bind(L.ui.changes.init, L.ui.changes))
-			.then(L.bind(L.ui.changes.displayChanges, L.ui.changes));
+			.then(L.bind(ui.changes.init, ui.changes))
+			.then(L.bind(ui.changes.displayChanges, ui.changes));
 	},
 
 	handleCreateStaticLease6(lease, ev) {
@@ -65,8 +65,8 @@ return baseclass.extend({
 			uci.set('dhcp', cfg, 'hostid', hostid.length % 2 ? `0${hostid}` : hostid);
 
 		return uci.save()
-			.then(L.bind(L.ui.changes.init, L.ui.changes))
-			.then(L.bind(L.ui.changes.displayChanges, L.ui.changes));
+			.then(L.bind(ui.changes.init, ui.changes))
+			.then(L.bind(ui.changes.displayChanges, ui.changes));
 	},
 
 	handleRemoveLease(lease, forget, ev) {

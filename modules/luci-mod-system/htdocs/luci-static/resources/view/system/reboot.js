@@ -39,24 +39,24 @@ return view.extend({
 	handleReboot: function(ev) {
 		return callReboot().then(function(res) {
 			if (res != 0) {
-				L.ui.addNotification(null, E('p', _('The reboot command failed with code %d').format(res)));
+				ui.addNotification(null, E('p', _('The reboot command failed with code %d').format(res)));
 				L.raise('Error', 'Reboot failed');
 			}
 
-			L.ui.showModal(_('Rebooting…'), [
+			ui.showModal(_('Rebooting…'), [
 				E('p', { 'class': 'spinning' }, _('Waiting for device...'))
 			]);
 
 			window.setTimeout(function() {
-				L.ui.showModal(_('Rebooting…'), [
+				ui.showModal(_('Rebooting…'), [
 					E('p', { 'class': 'spinning alert-message warning' },
 						_('Device unreachable! Still waiting for device...'))
 				]);
 			}, 150000);
 
-			L.ui.awaitReconnect();
+			ui.awaitReconnect();
 		})
-		.catch(function(e) { L.ui.addNotification(null, E('p', e.message)) });
+		.catch(function(e) { ui.addNotification(null, E('p', e.message)) });
 	},
 
 	handleSaveApply: null,

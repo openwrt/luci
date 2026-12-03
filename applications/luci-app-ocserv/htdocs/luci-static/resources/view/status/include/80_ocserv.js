@@ -1,6 +1,7 @@
 'use strict';
 'require baseclass';
 'require fs';
+'require ui';
 
 /* OpenConnect VPN Status Widget for LuCI 
    Converted from Lua to JavaScript by @systemcrash
@@ -66,11 +67,11 @@ return baseclass.extend({
 			fs.exec('/usr/bin/occtl', ['disconnect', 'id', id]),
 			null
 		).then(() => {
-			L.ui.addNotification(null, E('p', _('User %s has been disconnected.').format(id)), 'info');
+			ui.addNotification(null, E('p', _('User %s has been disconnected.').format(id)), 'info');
 			// Trigger refresh
 			this.load();
 		}).catch(function(e) {
-			L.ui.addNotification(null, E('p', _('Failed to disconnect user: %s').format(e.message)), 'error');
+			ui.addNotification(null, E('p', _('Failed to disconnect user: %s').format(e.message)), 'error');
 		});
 	},
 

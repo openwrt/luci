@@ -6,6 +6,7 @@
 'require fs';
 'require rpc';
 'require firewall';
+'require ui';
 
 return baseclass.extend({
 	title: _('Wireless'),
@@ -72,8 +73,8 @@ return baseclass.extend({
 			uci.set('wireless', wifinet.sid, 'maclist', wifinet.maclist);
 
 			return uci.save()
-				.then(L.bind(L.ui.changes.init, L.ui.changes))
-				.then(L.bind(L.ui.changes.displayChanges, L.ui.changes));
+				.then(L.bind(ui.changes.init, ui.changes))
+				.then(L.bind(ui.changes.displayChanges, ui.changes));
 		}
 	},
 
@@ -177,7 +178,7 @@ return baseclass.extend({
 			E('div', { class: 'ifacebox-head center ' + (radio.isUp() ? 'active' : '') },
 				E('strong', radio.getName())),
 			E('div', { class: 'ifacebox-body left' }, [
-				L.itemlist(E('span'), [
+				ui.itemlist(E('span'), [
 					_('Type'), radio.getI18n().replace(/^Generic | Wireless Controller .+$/g, ''),
 					_('Bitrate'), rate ? '%d %s'.format(rate, _('Mbit/s')) : null,
 					_('Channel'), chan ? '%d (%.3f %s)'.format(chan, freq, _('GHz')) : null,
@@ -368,7 +369,7 @@ return baseclass.extend({
 						assoclist.firstElementChild.appendChild(E('th', { 'class': 'th cbi-section-actions' }));
 
 					if (macfilter != null && macfilter != 'disable' && !maclist[bss.mac]) {
-						row.push(new L.ui.ComboButton('button', {
+						row.push(new ui.ComboButton('button', {
 								'addlist': macfilter == 'allow' ?  _('Add to Whitelist') : _('Add to Blacklist'),
 								'disconnect': _('Disconnect')
 							}, {
