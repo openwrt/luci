@@ -2263,12 +2263,12 @@ return view.extend({
 					'style': 'max-height:60vh;overflow:auto'
 				}, table),
 				E('div', { 'class': 'right' }, [
-					stop,
-					' ',
 					E('button', {
 						'class': 'btn',
 						'click': L.bind(this.handleScanAbort, this)
-					}, _('Dismiss'))
+					}, _('Dismiss')),
+					' ',
+					stop
 				])
 			]);
 
