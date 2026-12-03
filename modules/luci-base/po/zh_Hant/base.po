@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"PO-Revision-Date: 2026-11-22 19:11+0000\n"
+"PO-Revision-Date: 2026-12-03 13:54+0000\n"
 "Last-Translator: 加尼瑪空格把變數都破壞了！ "
 "<roc_fe@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:212
 msgid "!known (not known)"
@@ -4193,7 +4193,7 @@ msgstr "啟用"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:491
 msgid "Enable / Disable peer. Restart wireguard interface to apply changes."
-msgstr "啟用/停用對等點。重啟 wireguard 介面以套用變更。"
+msgstr "啟用/停用對等點，重啟 WireGuard 介面以套用變更。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1065
 msgid ""
@@ -8679,7 +8679,7 @@ msgstr "無加密"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:161
 msgid "No Host Routes"
-msgstr "無主機路由"
+msgstr "停用主機路由"
 
 #: protocols/luci-proto-vpnc/htdocs/luci-static/resources/protocol/vpnc.js:89
 msgid "No NAT-T"
@@ -9339,8 +9339,7 @@ msgstr ""
 msgid ""
 "Optional. Base64-encoded preshared key. Adds in an additional layer of "
 "symmetric-key cryptography for post-quantum resistance."
-msgstr ""
-"可選。Base64 編碼的預先共用金鑰。新增額外的對稱金鑰加密層以實現後量子抵抗。"
+msgstr "可選，Base64 編碼的預先共用金鑰。新增額外的對稱金鑰加密層以實現後量子抵抗。"
 
 #: protocols/luci-proto-xfrm/htdocs/luci-static/resources/protocol/xfrm.js:43
 msgid "Optional. Bind to a specific interface."
@@ -9348,7 +9347,7 @@ msgstr "可選。繫結至指定介面。"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:635
 msgid "Optional. Create routes for Allowed IPs for this peer."
-msgstr "可選。為對等點允許的IP建立路由。"
+msgstr "可選，為允許的 IP 建立路由。"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:164
 msgid ""
@@ -9356,14 +9355,14 @@ msgid ""
 "interface with the most specific route to the peer endpoint is used, usually "
 "the WAN. It must have a route for the address family of the peer endpoints."
 msgstr ""
-"可選，透過此介面建立通往對等點的主機路由。若留空，則使用與對等點之間路由最精"
-"確的介面，通常為 WAN。該介面必須具備對等點 IP 版本的路由。"
+"可選，透過此介面建立通往對等點的主機路由。若留空，則使用與對等端點之間路由最"
+"精確的介面，通常為 WAN。該介面必須具備對等端點 IP 版本的路由。"
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:196
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:196
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:496
 msgid "Optional. Description of peer."
-msgstr "可選。對等點描述。"
+msgstr "可選，對等點描述。"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:161
 msgid "Optional. Do not create host routes to peers."
@@ -9373,7 +9372,7 @@ msgstr "可選。不建立至對等點的主機路由。"
 msgid ""
 "Optional. Host of peer. Names are resolved prior to bringing up the "
 "interface."
-msgstr "可選。對等節主機。名稱在啟動介面前已解析。"
+msgstr "可選，對等點主機，名稱在啟動介面前已解析。"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:600
 msgid ""
@@ -9381,7 +9380,7 @@ msgid ""
 "the tunnel. Usually the peer's tunnel IP addresses and the networks the peer "
 "routes through the tunnel."
 msgstr ""
-"可選。允許此對等點在隧道內使用的 IP 位址和首碼。通常是對等點的隧道 IP 位址和"
+"可選，允許此對等點在隧道內使用的 IP 位址和首碼。通常是對等點的隧道 IP 位址和"
 "對等點通過隧道路由的網路。"
 
 #: protocols/luci-proto-xfrm/htdocs/luci-static/resources/protocol/xfrm.js:47
@@ -9394,7 +9393,7 @@ msgstr "可選。隧道介面的最大傳輸單元。"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:654
 msgid "Optional. Port of peer."
-msgstr "可選。對等點連接埠。"
+msgstr "可選，對等點連接埠。"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:569
 msgid ""
@@ -9403,16 +9402,16 @@ msgid ""
 "code if available. It can be removed after the configuration has been "
 "exported."
 msgstr ""
-"可選。WireGuard 對等點私鑰。建立連線不需要此金鑰，但允許產生對等點配置或 QR "
-"碼 (若可用)。匯出配置後可將其移除。"
+"可選，WireGuard 對等點私鑰。建立連線不需要此金鑰，但允許產生對等點配置或 QR "
+"碼 (若可用)，匯出配置後可將其移除。"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:659
 msgid ""
 "Optional. Seconds between keep alive messages. Default is 0 (disabled). "
 "Recommended value if this device is behind a NAT is 25."
 msgstr ""
-"可選。保持活動訊息之間的秒數。預設為 0 (停用)。若此裝置位於 NAT 之後，則建議"
-"值為 25。"
+"可選，Keepalive 訊息的傳送間隔 (秒)。預設值為 0 (停用)。若此裝置位於 NAT 後，"
+"建議設為 25。"
 
 #: protocols/luci-proto-openfortivpn/htdocs/luci-static/resources/protocol/openfortivpn.js:176
 msgid ""
@@ -9856,8 +9855,8 @@ msgid ""
 "another system below to create a matching peer entry allowing that system to "
 "connect to the local WireGuard interface."
 msgstr ""
-"從下面的另一個系統貼上或拖曳 WireGuard 配置 (通常是 <em>wg0.conf</em>)，以建"
-"立匹配的對等點條目，允許該系統連線至本地 WireGuard 介面。"
+"將另一個系統的 WireGuard 配置 (通常為 <em>wg0.conf</em>) 貼上或拖曳至下方，以"
+"建立對應的對等點條目，允許該系統連線至本機 WireGuard 介面。"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/repokeys.js:275
 msgid "Paste or drag repository public key"
@@ -11131,7 +11130,7 @@ msgstr "必需。此介面的 .yml 配置檔路徑。"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:564
 msgid "Required. Public key of the WireGuard peer."
-msgstr "必需。WireGuard 對等點公鑰。"
+msgstr "必需，WireGuard 對等點公鑰。"
 
 #: protocols/luci-proto-xfrm/htdocs/luci-static/resources/protocol/xfrm.js:39
 msgid "Required. XFRM interface ID to be used for SA."
@@ -11465,7 +11464,7 @@ msgstr "圓角"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:635
 msgid "Route Allowed IPs"
-msgstr "路由允許的 IP"
+msgstr "為允許的 IP 建立路由"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:654
 msgid "Route action chain \"%h\""

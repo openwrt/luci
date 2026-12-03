@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-27 20:02+0000\n"
+"PO-Revision-Date: 2026-12-01 12:02+0000\n"
 "Last-Translator: Hyeonjeong Lee <hayden@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationsnlbwmon/ko/>\n"
@@ -145,6 +145,8 @@ msgid ""
 "Changing the accounting interval type will invalidate existing databases!"
 "<br /><strong><a href=\"%s\">Download backup</a></strong>."
 msgstr ""
+"집계 간격 유형을 변경하면 기존 데이터베이스가 무효화됩니다!<br /><strong><a "
+"href=\"%s\">백업 다운로드</a></strong>."
 
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/config.js:64
 msgid ""
@@ -152,6 +154,9 @@ msgid ""
 "specific date, e.g. every 3rd. Choose \"Fixed interval\" to restart the "
 "accounting period exactly every N days, beginning at a given date."
 msgstr ""
+"매월 특정 날짜 (예: 매월 3일)에 집계 주기를 다시 시작하려면 \"매월 "
+"특정일\"을 선택하세요. 지정한 날짜부터 정확히 N일마다 집계 주기를 다시 "
+"시작하려면 \"고정 간격\"을 선택하세요."
 
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/display.js:887
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/display.js:933
@@ -314,15 +319,15 @@ msgstr "luci-app-nlbwmon에 UCI 접근 권한 부여"
 
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/display.js:1005
 msgid "Grouped by IP (CSV)"
-msgstr "IP별 그룹화 (CSV)"
+msgstr "IP 주소별 집계 (CSV)"
 
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/display.js:996
 msgid "Grouped by MAC (CSV)"
-msgstr "MAC별 그룹화 (CSV)"
+msgstr "MAC 주소별 집계 (CSV)"
 
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/display.js:1014
 msgid "Grouped by protocol (CSV)"
-msgstr "프로토콜별 그룹화 (CSV)"
+msgstr "프로토콜별 집계 (CSV)"
 
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/display.js:877
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/display.js:970
@@ -339,7 +344,7 @@ msgstr "IPv4"
 
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/display.js:949
 msgid "IPv4 vs. IPv6"
-msgstr ""
+msgstr "IPv4 vs. IPv6"
 
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/display.js:526
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/display.js:946
@@ -363,6 +368,8 @@ msgid ""
 "Interval at which traffic counters of still established connections are "
 "refreshed from netlink information."
 msgstr ""
+"아직 확립되어 있는 연결의 트래픽 카운터를 netlink 정보에서 새로 고치는 "
+"주기입니다."
 
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/config.js:112
 msgid "Length of accounting interval in days."
@@ -418,10 +425,12 @@ msgstr "아직 기록된 데이터 없음."
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/config.js:124
 msgid "Only conntrack streams from or to any of these networks are counted."
 msgstr ""
+"이 네트워크에서 출발하거나 이 네트워크로 향하는 conntrack 스트림만 "
+"집계합니다."
 
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/config.js:133
 msgid "Only conntrack streams from or to any of these subnets are counted."
-msgstr ""
+msgstr "이 서브넷에서 출발하거나 이 서브넷으로 향하는 conntrack 스트림만 집계합니다."
 
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/config.js:147
 msgid "Preallocate database"
@@ -441,6 +450,9 @@ msgid ""
 "line. The first value specifies the IP protocol, the second value the port "
 "number and the third column is the name of the mapped protocol."
 msgstr ""
+"호스트별 트래픽 유형을 구분하기 위한 프로토콜 매핑입니다. 매핑은 한 줄에 한 "
+"개씩입니다. 첫 번째 항목은 IP 프로토콜, 두 번째 항목은 포트 번호, 세 번째 "
+"항목은 매핑된 프로토콜 이름입니다."
 
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/config.js:165
 msgid "Refresh interval"
@@ -557,6 +569,9 @@ msgid ""
 "makes accessing old data slightly slower but helps to reduce storage "
 "requirements."
 msgstr ""
+"아카이브 데이터베이스를 gzip 압축할지 여부입니다. 데이터베이스 파일을 "
+"압축하면 오래된 데이터에 접근하는 속도는 약간 느려지지만 저장 공간 요구량을 "
+"줄이는 데 도움이 됩니다."
 
 #: applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/config.js:148
 msgid ""

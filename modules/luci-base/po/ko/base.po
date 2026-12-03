@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2009-06-10 03:40+0200\n"
-"PO-Revision-Date: 2026-11-24 04:54+0000\n"
+"PO-Revision-Date: 2026-12-01 19:06+0000\n"
 "Last-Translator: Hyeonjeong Lee <hayden@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/openwrt/luci/ko/>"
 "\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:212
 msgid "!known (not known)"
@@ -84,9 +84,8 @@ msgid ""
 "over Yggdrasil network transparently, utilizing NAT traversal to bypass "
 "intermediary nodes."
 msgstr ""
-"%s 은/는 Yggdrasil network를 통한 연결 지연을 투명하게 줄이는 것을 목표로 하"
-"는 독립적인 프로젝트로서, 중개 노드를 우회하기 위해서 NAT traversal을 활용합"
-"니다."
+"%s는 Yggdrasil 네트워크 연결의 지연 시간을 투명하게 줄이는 것을 목표로 하는 "
+"독립 프로젝트입니다. NAT 트래버설(통과)을 활용하여 중계 노드를 우회합니다."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch.js:35
 msgid "%s is untagged in multiple VLANs!"
@@ -1164,11 +1163,12 @@ msgid ""
 "interfaces. Choose an acceptable URI <code>tls://</code>, <code>tcp://</"
 "code>, <code>unix://</code> or <code>quic://</code>"
 msgstr ""
-"로컬이 아닌 노드로부터의 피어링 요청을 수락하려면 리스너를 추가하세요. 멀티캐"
-"스트 피어 탐색은 여기에 설정된 리스너와 관계없이 작동합니다. URI 형식: 모든 "
-"인터페이스에서 수신 대기하려면 <code>tls://0.0.0.0:0</code> 또는 <code>tls://"
-"[::]:0</code>을 사용하세요. 허용되는 URI <code>tls://</code>, <code>tcp://</"
-"code>, <code>unix://</code>, <code>quic://</code> 중 1개를 선택하세요"
+"로컬이 아닌 노드로부터의 피어링 요청을 수락하려면 수신 대기 항목을 "
+"추가하세요. 멀티캐스트 피어 탐색은 여기에 설정된 수신 대기와 관계없이 "
+"작동합니다. URI 형식: 모든 인터페이스에서 수신 대기하려면 <code>tls://"
+"0.0.0.0:0</code> 또는 <code>tls://[::]:0</code>을 사용하세요. 허용되는 URI "
+"<code>tls://</code>, <code>tcp://</code>, <code>unix://</code>, <code>quic://"
+"</code> 중 1개를 선택하세요"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:219
 msgid "Add local domain suffix to names served from hosts files."
@@ -1718,7 +1718,7 @@ msgstr "아키텍처"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/diagnostics.js:147
 msgid "Arp-scan"
-msgstr "주변 장치 검색"
+msgstr "ARP 검색"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:799
 msgid "As DHCP-Options; send unsolicited (dnsmasq only)."
@@ -2148,7 +2148,7 @@ msgstr "비트레이트"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:485
 msgctxt "footstrap"
 msgid "Blur"
-msgstr ""
+msgstr "흐림"
 
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/protocol/batadv.js:65
 msgid "Bonding Mode"
@@ -2702,7 +2702,7 @@ msgstr "충돌 감지"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:310
 msgctxt "footstrap"
 msgid "Colour scheme"
-msgstr ""
+msgstr "색상 구성"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:398
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:650
@@ -2713,7 +2713,7 @@ msgstr "색상"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:493
 msgctxt "footstrap"
 msgid "Colours the page so you can tell routers apart."
-msgstr ""
+msgstr "페이지 색상을 지정하여 라우터를 구분합니다."
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/processes.js:67
 msgid "Command"
@@ -4528,6 +4528,8 @@ msgid ""
 "sent back. Otherwise defaults including the platform, architecture and "
 "Yggdrasil version are included."
 msgstr ""
+"노드 정보 프라이버시를 활성화하면 “노드 정보”에 지정된 항목만 반환됩니다. "
+"비활성화하면 플랫폼, 아키텍처, Yggdrasil 버전 같은 기본값이 포함됩니다."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:804
 msgid "Enable or disable DHCPv4 services on this interface."
@@ -6032,7 +6034,7 @@ msgstr "LED가 켜진 상태로 유지되는 시간 (밀리초 단위)"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/iptables.js:279
 msgid "Human-readable counters"
-msgstr ""
+msgstr "읽기 쉬운 카운터"
 
 #: protocols/luci-proto-hnet/htdocs/luci-static/resources/protocol/hnet.js:24
 msgid "Hybrid"
@@ -7113,11 +7115,11 @@ msgstr "네트워크 연결"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2255
 msgid "Join Network: Wireless Scan"
-msgstr "네트워크 연결: 무선 스캔 결과"
+msgstr "네트워크 연결: 무선 검색"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2559
 msgid "Joining Network: %q"
-msgstr "네트워크 접속: %q"
+msgstr "네트워크 연결 중: %q"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/routes.js:187
 msgid "Jump to rule"
@@ -7314,7 +7316,7 @@ msgstr ""
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:147
 msgid "Last Error"
-msgstr ""
+msgstr "마지막 오류"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1102
 msgid "Last member interval"
@@ -7322,7 +7324,7 @@ msgstr "최종 멤버 간격"
 
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:31
 msgid "Last seen"
-msgstr ""
+msgstr "마지막 확인"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:143
 msgid "Latency"
@@ -7573,7 +7575,7 @@ msgstr "수신 대기 주소"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:260
 msgid "Listen for peers"
-msgstr ""
+msgstr "피어 수신 대기"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:430
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:274
@@ -9097,7 +9099,7 @@ msgstr "노드 정보"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:250
 msgid "Node info privacy"
-msgstr ""
+msgstr "노드 정보 프라이버시"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:65
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:92
@@ -10893,7 +10895,7 @@ msgstr "RSN 사전 인증"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1093
 msgid "RSSI threshold for joining mesh"
-msgstr "Mesh 참여 RSSI 임계값"
+msgstr "Mesh 연결 RSSI 임계값"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1048
 msgid "RTS/CTS Threshold"
@@ -11529,12 +11531,14 @@ msgstr "기본값으로 초기화"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:539
 msgctxt "footstrap"
 msgid "Reset to router"
-msgstr ""
+msgstr "라우터 설정으로 초기화"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:634
 msgctxt "footstrap"
 msgid "Reset to router — drop this browser's changes and follow the router."
 msgstr ""
+"라우터 설정으로 초기화 — 이 브라우저의 변경 사항을 버리고 라우터 설정을 "
+"따릅니다."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:204
 msgid "Resolv &amp; Hosts Files"
@@ -11609,7 +11613,7 @@ msgstr ""
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:369
 msgid ""
 "Retrieve the listener addresses from the Yggdrasil interface configuration."
-msgstr ""
+msgstr "Yggdrasil 인터페이스 설정에서 수신 대기 주소를 가져옵니다."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1524
 msgid "Retry indefinitely on HTTP proxy errors"
@@ -12011,8 +12015,8 @@ msgid ""
 "Save to router — store this look on the router. Browsers with a look of "
 "their own keep it."
 msgstr ""
-"라우터에 저장 — 이 테마 외관을 라우터에 저장합니다. 자체 외관을 사용하는 브라"
-"우저는 그대로 유지합니다."
+"라우터에 저장 — 현재 외관을 라우터에 저장합니다. 자체 외관을 사용하는 "
+"브라우저는 그대로 유지합니다."
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:564
 msgctxt "footstrap"
@@ -12031,7 +12035,7 @@ msgstr "크기"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:960
 msgid "Scan"
-msgstr "스캔"
+msgstr "검색"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1613
 msgid "Scan this QR code with the client device."
@@ -12448,7 +12452,7 @@ msgstr "빈 체인 표시"
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/iptables.js:279
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/iptables.js:341
 msgid "Show raw counters"
-msgstr "원시 데이터 표시"
+msgstr "원시 카운터 표시"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:580
 msgid "Shutdown this interface"
@@ -12924,12 +12928,12 @@ msgstr "검색어를 입력하세요"
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:5777
 msgid "Starting configuration apply…"
-msgstr "구성 적용 시작하는 중…"
+msgstr "설정 적용 시작 중…"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2253
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/channel_analysis.js:487
 msgid "Starting wireless scan..."
-msgstr "무선 스캔 시작하는 중..."
+msgstr "무선 검색 시작 중..."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/startup.js:109
 #: modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json:113
@@ -13665,7 +13669,7 @@ msgstr "LuCI가 정상적으로 작동하려면 기존 네트워크 설정을 �
 msgid ""
 "The existing wireless configuration needs to be changed for LuCI to function "
 "properly."
-msgstr "LuCI가 제대로 작동하려면 기존 무선 구성이 변경되어야 합니다."
+msgstr "LuCI가 정상적으로 작동하려면 기존 무선 설정을 변경해야 합니다."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/flash.js:222
 msgid ""
@@ -13953,11 +13957,14 @@ msgid ""
 "the router's opacity is not used here. Set it in this browser to turn the "
 "glass on anyway."
 msgstr ""
+"시스템에서 투명도 감소를 요청하고 있으므로 (Windows의 경우: 투명 효과) "
+"여기서는 라우터의 불투명도 설정을 사용하지 않습니다. 유리 효과를 켜려면 이 "
+"브라우저에서 직접 설정하세요."
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:295
 msgctxt "footstrap"
 msgid "The system asks for more contrast, so surfaces stay solid."
-msgstr ""
+msgstr "시스템에서 고대비를 요청하고 있으므로 표면이 불투명하게 유지됩니다."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/flash.js:98
 msgid ""
@@ -14094,6 +14101,9 @@ msgid ""
 "here lasts until you reload. Saving to the router still works and applies to "
 "every browser."
 msgstr ""
+"이 브라우저는 설정을 저장하지 않으므로 (사이트 데이터가 차단됨) 변경 사항이 "
+"새로 고침할 때까지만 유지됩니다. 라우터에 저장하는 기능은 정상 작동하며 모든 "
+"브라우저에 적용됩니다."
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:48
 #: protocols/luci-proto-openfortivpn/htdocs/luci-static/resources/protocol/openfortivpn.js:56
@@ -15698,7 +15708,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:282
 msgctxt "footstrap"
 msgid "Your own surface colours on the Colours tab override the palette."
-msgstr ""
+msgstr "색상 탭에서 직접 지정한 표면 색상이 팔레트보다 우선 적용됩니다."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/system.js:215
 msgid "ZRam Compression Algorithm"
@@ -15963,7 +15973,7 @@ msgstr "전이중"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:169
 msgid "goto"
-msgstr ""
+msgstr "이동"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:88
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch.js:84
