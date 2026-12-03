@@ -14,7 +14,8 @@ const COMPONENTS = {
 		label: _('CPU'),
 		names: [
 			[/^cpu[0-9]*-thermal$/, 3], [/^cpu-die-thermal$/, 4], [/^cpu-top-thermal$/, 5],
-			[/^(cpuss[0-9]+|cluster)-thermal$/, 6], [/^(bigcore[0-9]+|littlecore)-thermal$/, 7]
+			[/^(cpuss[0-9]+|cluster)-thermal$/, 6], [/^(bigcore[0-9]+|littlecore)-thermal$/, 7],
+			[/^[0-9a-f]{8}\.thermal$/, 5]
 		],
 		drivers: [[/^(coretemp|k10temp|k8temp)$/, 2]],
 		channels: [[/^(package\s+id\s+[0-9]+|tdie)$/, 0], [/^tctl$/, 1]]
@@ -41,7 +42,7 @@ const COMPONENTS = {
 	gbe: { label: _('GbE'), names: [[/^gbe-thermal$/]] },
 	// A bare PHY name does not distinguish Ethernet from other PHY types.
 	phy: { label: _('PHY'), names: [[/^(cp[0-9]+-)?phy[0-9]+-thermal$/]] },
-	chassis: { label: _('Chassis'), names: [[/^chassis[0-9]*-thermal$/]] },
+	chassis: { label: _('Chassis'), names: [[/^chassis[0-9]*(-thermal)?$/]] },
 	system: { label: _('System'), names: [[/^sys-thermal$/]] },
 	switch: { label: _('Switch'), names: [[/^switch-thermal$/]] },
 	// Preserve these identifiers rather than guessing CPU, radio or port roles.
