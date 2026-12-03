@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"PO-Revision-Date: 2026-10-13 13:19+0000\n"
-"Last-Translator: Pavel Borecki <pavelbo@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-02 15:05+0000\n"
+"Last-Translator: semih <str@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationsfirewall/tr/>\n"
 "Language: tr\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:48
 msgid ""
@@ -63,8 +63,8 @@ msgstr "1024"
 msgid ""
 "<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
 msgstr ""
-"<var data-tooltip=\"ACCEPT\">KABUL ET</var> %{src?%{dest?"
-"forward:input}:output}"
+"<var data-tooltip=\"ACCEPT\">Kabul et</var> %{src?%{dest?forward:input}"
+":output}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:93
 msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
@@ -76,29 +76,29 @@ msgid ""
 "<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
 "{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
 msgstr ""
-"<var data-tooltip=\"DNAT\">Yönlendir</var> to %{dest}%{dest_ip? IP <var>%"
+"<var data-tooltip=\"DNAT\">Yönlendir</var>: %{dest}%{dest_ip? IP <var>%"
 "{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:115
 msgid ""
 "<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
 msgstr ""
-"<var data-tooltip=\"DROP\">Reddet</var> %{src?%{dest?forward:input}:output}"
+"<var data-tooltip=\"DROP\">Düşür</var> %{src?%{dest?forward:input}:output}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:133
 msgid ""
 "<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
 "</var>"
 msgstr ""
-"<var data-tooltip=\"DSCP\">DSCP tanımla</var> classification <var>%{set_dscp}"
-"</var>"
+"<var data-tooltip=\"DSCP\">DSCP sınıflandırması ata</var>: <var>%{set_dscp}</"
+"var>"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:127
 msgid ""
 "<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
 "{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
 msgstr ""
-"<var data-tooltip=\"HELPER\">Bağlantı atama </var> yardımcı <var%"
+"<var data-tooltip=\"HELPER\">Conntrack yardımcısı ata</var>: <var%"
 "{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:130
@@ -112,7 +112,7 @@ msgstr ""
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:90
 msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
 msgstr ""
-"Kaynak IP'sini<var data-tooltip=\"MASQUERADE\">Otomatik olarak yeniden yaz</"
+"Kaynak IP'sini <var data-tooltip=\"MASQUERADE\">otomatik olarak yeniden yaz</"
 "var>"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:124
@@ -127,7 +127,7 @@ msgstr ""
 msgid ""
 "<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
 msgstr ""
-"<var data-tooltip=\"REJECT\">REDDET</var> %{src?%{dest?forward:input}:output}"
+"<var data-tooltip=\"REJECT\">Reddet</var> %{src?%{dest?forward:input}:output}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:87
 msgid ""
@@ -379,7 +379,7 @@ msgstr ""
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:212
 msgid "Enabled"
-msgstr "Etkinleştirildi"
+msgstr "Etkin"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:206
 msgid "Enables packet and byte count tracking for the set."
@@ -474,12 +474,12 @@ msgid ""
 "tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
 "</var>}"
 msgstr ""
-"İletilen %{ipv6?%{ipv4?<var>IPv4</var> ve <var>IPv6</var>:<var>IPv6</var>}:"
-"<var>IPv4</var>}%{proto? , protokol %{proto#%{sonraki?, ><var>%{item.name</"
-"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"%{mark.num}%{mark.mask? "
-"dışındaki fwmark'ları %{mark.mask}} maskesiyle eşleştir.\":%{mark.mask? data-"
-"tooltip=\"Karşılaştırmadan önce fwmark değerini %{mark.mask} ile maskeleyin."
-"\"}}>%{mark.val</var>}"
+"İletilen %{ipv6?%{ipv4?<var>IPv4</var> ve <var>IPv6</var>:<var>IPv6</var>}"
+":<var>IPv4</var>}%{proto?, protokol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"%{mark.num}%{mark.mask? (%"
+"{mark.mask} maskesiyle)} dışındaki fwmark'larla eşleş.\":%{mark.mask? data-"
+"tooltip=\"Karşılaştırmadan önce fwmark değerini %{mark.mask} ile "
+"maskele.\"}}>%{mark.val}</var>}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:489
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:359
@@ -554,7 +554,7 @@ msgstr "Güvenlik duvarı yapılandırmasına erişim ver"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:83
 msgid "Hardware based offloading for routing with/without NAT."
-msgstr "NAT’lı veya NAT’sız yönlendirme için donanım tabanlı yük boşaltma."
+msgstr "NAT'lı veya NAT'sız yönlendirme için donanım tabanlı yük boşaltma."
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:83
 msgid "Hardware flow offloading"
@@ -636,17 +636,17 @@ msgid ""
 "tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
 "</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
 msgstr ""
-"Gelen %{ipv6?%{ipv4?<var>IPv4</var> ve <var>IPv6</var>:<var>IPv6</var>}:"
-"<var>IPv4</var>}%{proto? , protokol %{proto#%{sonraki?, }%{item.types?<var "
-"class=\"cbi-tooltip-container\">%{item.name><span class=\"cbi-tooltip\">% "
-"türleriyle ICMP {item.types#%{sonraki?, ><var>%{item</var></span></var>:"
-"<var>%{item.name</var>}}}%{ mark?, mark <var%{mark.inv? data-tooltip=\"%"
-"{mark.num}%{mark.mask? dışındaki fwmark'ları %{mark.mask}} maskesiyle "
-"eşleştir.\":%{mark.mask? data-tooltip=\"Karşılaştırmadan önce fwmark "
-"değerini %{mark.mask} ile maskeleyin.\"}}>%{mark.val</var>}%{helper?, helper "
-"%{helper.inv?<var data-tooltip =\"&quot;%{helper.name}&quot;\">%{helper.val</"
-"var> dışındaki herhangi bir yardımcıyla eşleştir:<var data-tooltip=\"%"
-"{helper.name}\">%{helper.val} </var>}}"
+"Gelen %{ipv6?%{ipv4?<var>IPv4</var> ve <var>IPv6</var>:<var>IPv6</var>}:<var>"
+"IPv4</var>}%{proto?, protokol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">Şu "
+"türlerde ICMP: %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"%{mark.num}%"
+"{mark.mask? (%{mark.mask} maskesiyle)} dışındaki fwmark'larla eşleş.\":%"
+"{mark.mask? data-tooltip=\"Karşılaştırmadan önce fwmark değerini %"
+"{mark.mask} ile maskele.\"}}>%{mark.val}</var>}%{helper?, yardımcı %"
+"{helper.inv?<var data-tooltip=\"&quot;%{helper.name}&quot; dışındaki "
+"herhangi bir yardımcıyla eşleş\">%{helper.val}</var>:<var data-tooltip=\"%"
+"{helper.name}\">%{helper.val}</var>}}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:181
 msgid "Initial Hash Size"
@@ -721,13 +721,13 @@ msgstr "Belirtilen oranla eşleşen trafiği sınırlar."
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:297
 msgid "Log matched packets on the selected tables to syslog."
-msgstr "Seçilen tablolardaki eşleşen paketleri syslog’a kaydedin."
+msgstr "Seçilen tablolardaki eşleşen paketleri syslog'a kaydedin."
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:346
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:465
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:339
 msgid "Log matched packets to syslog."
-msgstr "Eşleşen paketleri syslog’a kaydedin."
+msgstr "Eşleşen paketleri syslog'a kaydedin."
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:309
 msgid "Loopback source IP"
@@ -822,7 +822,7 @@ msgstr "Maks Girişler"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:173
 msgid "Max Length"
-msgstr "Azami Uzunluk"
+msgstr "Maksimum Uzunluk"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:383
 msgid ""
@@ -866,7 +866,7 @@ msgstr "Ad"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:167
 msgid "Netmask"
-msgstr "Netmask"
+msgstr "Ağ maskesi"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:81
 msgid "None"
@@ -1083,7 +1083,7 @@ msgstr "Kaynak adresi"
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:384
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:260
 msgid "Source port"
-msgstr "Kaynak portu"
+msgstr "Kaynak bağlantı noktası"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:239
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:367

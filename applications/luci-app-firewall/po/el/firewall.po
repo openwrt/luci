@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2010-03-30 17:00+0200\n"
-"PO-Revision-Date: 2025-05-03 17:07+0000\n"
-"Last-Translator: george kitsoukakis <norhorn@gmail.com>\n"
+"PO-Revision-Date: 2026-11-29 23:37+0000\n"
+"Last-Translator: Sotiris Zampras <sotiris@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Greek <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationsfirewall/el/>\n"
 "Language: el\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12-dev\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:48
 msgid ""
@@ -30,6 +30,20 @@ msgid ""
 "&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
 "{helper.val}</var>}}"
 msgstr ""
+"%{src?%{dest?Προωθούμενη:Εισερχόμενη}:Εξερχόμενη} %{ipv6?%{ipv4?<var>IPv4</"
+"var> και <var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, "
+"πρωτόκολλο %{proto#%{next?, }%{item.types?<var class=\"cbi-tooltip-"
+"container\">%{item.name}<span class=\"cbi-tooltip\">ICMP με τύπους %"
+"{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%{item.name}</"
+"var>}}}%{mark?, σήμανση <var%{mark.inv? data-tooltip=\"Αντιστοίχιση "
+"σημάνσεων τείχους προστασίας εκτός από %{mark.num}%{mark.mask? με μάσκα %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Εφαρμογή μάσκας στη σήμανση "
+"τείχους προστασίας με %{mark.mask} πριν από τη σύγκριση.\"}}>%{mark.val}</"
+"var>}%{dscp?, DSCP %{dscp.inv?<var data-tooltip=\"Αντιστοίχιση κατηγοριών "
+"DSCP εκτός από %{dscp.num?:%{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}"
+"</var>}}%{helper?, βοηθός %{helper.inv?<var data-tooltip=\"Αντιστοίχιση "
+"οποιουδήποτε βοηθού εκτός από &quot;%{helper.name}&quot;\">%{helper.val}</"
+"var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:462
 msgid "-- add IP --"
@@ -41,22 +55,23 @@ msgstr "-- προσθήκη MAC --"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:200
 msgid "0"
-msgstr ""
+msgstr "0"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:183
 msgid "1024"
-msgstr ""
+msgstr "1024"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:118
 msgid ""
 "<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
 msgstr ""
-"<var data-tooltip=\"ΑΠΟΔΕΧΟΜΑΙ\">Accept</var> %{src?%{dest?"
-"forward:input}:output}"
+"<var data-tooltip=\"ACCEPT\">Αποδοχή</var> %{src?%{dest?προώθησης:εισόδου}"
+":εξόδου}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:93
 msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
-msgstr "<var data-tooltip=\"ΑΠΟΔΕΧΟΜΑΙ\">Prevent source rewrite</var>"
+msgstr ""
+"<var data-tooltip=\"ACCEPT\">Αποτροπή αλλαγής της διεύθυνσης προέλευσης</var>"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:85
 msgid ""
@@ -122,7 +137,7 @@ msgstr ""
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:203
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:286
 msgid "Action"
-msgstr "Δράση"
+msgstr "Ενέργεια"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:335
 msgid ""
@@ -136,10 +151,14 @@ msgid ""
 "Additional raw <em>iptables</em> arguments to classify zone source traffic, "
 "e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
 msgstr ""
+"Πρόσθετα ορίσματα <em>iptables</em> για την ταξινόμηση της κίνησης από τη "
+"ζώνη προέλευσης. Για παράδειγμα, το <code>-p tcp --sport 443</code> "
+"αντιστοιχεί μόνο σε εισερχόμενη κίνηση HTTPS."
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:107
 msgid "Address family, Internal IP address must match"
 msgstr ""
+"Η οικογένεια διευθύνσεων πρέπει να συμφωνεί με την εσωτερική διεύθυνση IP"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:135
 msgid ""
@@ -152,11 +171,11 @@ msgstr ""
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:181
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:113
 msgid "Advanced Settings"
-msgstr "Ρυθμίσεις για προχωρημένους"
+msgstr "Προχωρημένες ρυθμίσεις"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:284
 msgid "Allow \"invalid\" traffic"
-msgstr ""
+msgstr "Να επιτρέπεται η μη έγκυρη κίνηση (invalid)"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:398
 msgid "Allow forward from <em>source zones</em>:"
@@ -204,11 +223,11 @@ msgstr ""
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:61
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:62
 msgid "Comment"
-msgstr ""
+msgstr "Σχόλιο"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:114
 msgid "Conntrack Settings"
-msgstr ""
+msgstr "Ρυθμίσεις παρακολούθησης συνδέσεων"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:291
 msgid "Conntrack helpers"
@@ -296,9 +315,8 @@ msgid "Enable"
 msgstr "Ενεργοποίηση"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:304
-#, fuzzy
 msgid "Enable NAT Loopback"
-msgstr "Ενεργοποιήστε το NAT Loopback"
+msgstr "Ενεργοποίηση αναδίπλωσης NAT"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:43
 msgid "Enable SYN-flood protection"
@@ -309,7 +327,7 @@ msgstr "Ενεργοποιήστε την προστασία SYN-flood"
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:339
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:297
 msgid "Enable logging"
-msgstr ""
+msgstr "Ενεργοποίηση καταγραφής"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:170
 msgid ""
@@ -326,7 +344,7 @@ msgstr ""
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:212
 msgid "Enabled"
-msgstr ""
+msgstr "Ενεργό"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:206
 msgid "Enables packet and byte count tracking for the set."
@@ -420,6 +438,13 @@ msgid ""
 "tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
 "</var>}"
 msgstr ""
+"Προωθούμενη %{ipv6?%{ipv4?<var>IPv4</var> και <var>IPv6</var>:<var>IPv6</"
+"var>}:<var>IPv4</var>}%{proto?, πρωτόκολλο %{proto#%{next?, }<var>%"
+"{item.name}</var>}}%{mark?, σήμανση <var%{mark.inv? data-"
+"tooltip=\"Αντιστοίχιση σημάνσεων τείχους προστασίας εκτός από %{mark.num}%"
+"{mark.mask? με μάσκα %{mark.mask}}.\":%{mark.mask? data-tooltip=\"Εφαρμογή "
+"μάσκας στη σήμανση τείχους προστασίας με %{mark.mask} πριν από τη "
+"σύγκριση.\"}}>%{mark.val}</var>}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:489
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:359
@@ -434,6 +459,11 @@ msgid ""
 "<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
 "{item.ival}</var>}}"
 msgstr ""
+"Από %{src}%{src_device?, διεπαφή <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Αντιστοίχιση διευθύνσεων IP "
+"εκτός από %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, θύρα %{src_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Αντιστοίχιση θυρών εκτός από %"
+"{item.val}.\"}>%{item.ival}</var>}}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:64
 msgid ""
@@ -446,6 +476,14 @@ msgid ""
 "{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
 "{item.ival}</var>}}"
 msgstr ""
+"Από %{src}%{src_device?, διεπαφή <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Αντιστοίχιση διευθύνσεων IP "
+"εκτός από %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, θύρα %{src_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Αντιστοίχιση θυρών εκτός από %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%"
+"{item.inv? data-tooltip=\"Αντιστοίχιση διευθύνσεων MAC εκτός από %{item.val}%"
+"{item.hint.name? γνωστό και ως %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:52
 msgid ""
@@ -457,6 +495,14 @@ msgid ""
 "{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
 "tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
 msgstr ""
+"Από %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Αντιστοίχιση διευθύνσεων IP εκτός από %{item.val}.\"}>%{item.ival}"
+"</var>}}%{src_port?, θύρα %{src_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Αντιστοίχιση θυρών εκτός από %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Αντιστοίχιση διευθύνσεων MAC εκτός από %{item.val}%"
+"{item.hint.name? γνωστό και ως %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:159
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:181
@@ -490,15 +536,15 @@ msgstr ""
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:153
 msgid "IPs/Networks"
-msgstr ""
+msgstr "IPs/Networks"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:108
 msgid "IPs/Networks/MACs"
-msgstr ""
+msgstr "IPs/Networks/MACs"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:69
 msgid "IPv4"
-msgstr ""
+msgstr "IPv4"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:169
 msgid "IPv4 Masquerading"
@@ -521,7 +567,7 @@ msgstr "Μόνο IPv4"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:70
 msgid "IPv6"
-msgstr ""
+msgstr "IPv6"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:243
 msgid "IPv6 Masquerading"
@@ -555,6 +601,18 @@ msgid ""
 "tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
 "</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
 msgstr ""
+"Εισερχόμενη %{ipv6?%{ipv4?<var>IPv4</var> και <var>IPv6</var>:<var>IPv6</"
+"var>}:<var>IPv4</var>}%{proto?, πρωτόκολλο %{proto#%{next?, }%"
+"{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP με τύπους %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, σήμανση <var%"
+"{mark.inv? data-tooltip=\"Αντιστοίχιση σημάνσεων τείχους προστασίας εκτός "
+"από %{mark.num}%{mark.mask? με μάσκα %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Εφαρμογή μάσκας στη σήμανση τείχους προστασίας με %{mark.mask} "
+"πριν από τη σύγκριση.\"}}>%{mark.val}</var>}%{helper?, βοηθός %"
+"{helper.inv?<var data-tooltip=\"Αντιστοίχιση οποιουδήποτε βοηθού εκτός από "
+"&quot;%{helper.name}&quot;\">%{helper.val}</var>:<var data-tooltip=\"%"
+"{helper.name}\">%{helper.val}</var>}}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:181
 msgid "Initial Hash Size"
@@ -571,9 +629,8 @@ msgid "Internal IP address"
 msgstr "Εσωτερική διεύθυνση IP"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:295
-#, fuzzy
 msgid "Internal port"
-msgstr "Εξωτερική θύρα"
+msgstr "Εσωτερική θύρα"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:285
 msgid "Internal zone"
@@ -645,7 +702,6 @@ msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
 msgstr ""
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:182
-#, fuzzy
 msgid "MSS clamping"
 msgstr "Περιορισμός MSS"
 
@@ -763,11 +819,11 @@ msgstr "Ονομα"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:167
 msgid "Netmask"
-msgstr ""
+msgstr "Μάσκα δικτύου"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:81
 msgid "None"
-msgstr ""
+msgstr "Κανένα"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:75
 msgid "Not fully compatible with QoS/SQM."
@@ -942,32 +998,29 @@ msgid "Software flow offloading"
 msgstr ""
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:258
-#, fuzzy
 msgid "Source IP address"
-msgstr "Διεύθυνση MAC πηγής"
+msgstr "Διεύθυνση IP προέλευσης"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:253
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:381
 msgid "Source MAC address"
-msgstr ""
+msgstr "Διεύθυνση MAC προέλευσης"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:382
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:252
-#, fuzzy
 msgid "Source address"
-msgstr "Διεύθυνση MAC πηγής"
+msgstr "Διεύθυνση προέλευσης"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:263
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:384
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:260
 msgid "Source port"
-msgstr "Θύρα πηγής"
+msgstr "Θύρα προέλευσης"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:239
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:367
-#, fuzzy
 msgid "Source zone"
-msgstr "Θύρα πηγής"
+msgstr "Ζώνη προέλευσης"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:265
 msgid ""
@@ -1065,7 +1118,7 @@ msgstr "Οι χρονικοί περιορισμοί είναι ενεργοπο
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:197
 msgid "Timeout"
-msgstr "Τέλος χρόνου"
+msgstr "Χρονικό όριο"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:77
 msgid ""
@@ -1075,6 +1128,11 @@ msgid ""
 "<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
 "{item.ival}</var>}}"
 msgstr ""
+"Προς %{dest}%{dest_device?, διεπαφή <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Αντιστοίχιση διευθύνσεων "
+"IP εκτός από %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, θύρα %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Αντιστοίχιση θυρών εκτός "
+"από %{item.val}.\"}>%{item.ival}</var>}}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:55
 msgid ""
@@ -1084,6 +1142,11 @@ msgid ""
 "{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
 "{item.val}.\"}>%{item.ival}</var>}}"
 msgstr ""
+"Προς %{dest}%{dest_device?, μέσω διεπαφής <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Αντιστοίχιση διευθύνσεων IP εκτός από %{item.val}.\"}>%{item.ival}"
+"</var>}}%{dest_port?, θύρα %{dest_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Αντιστοίχιση θυρών εκτός από %{item.val}.\"}>%{item.ival}</var>}}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:61
 msgid ""
@@ -1092,6 +1155,10 @@ msgid ""
 "{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
 "ports except %{item.val}.\"}>%{item.ival}</var>}}"
 msgstr ""
+"Προς %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Αντιστοίχιση διευθύνσεων IP εκτός από %{item.val}.\"}>%{item.ival}"
+"</var>}}%{dest_port?, θύρα %{dest_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Αντιστοίχιση θυρών εκτός από %{item.val}.\"}>%{item.ival}</var>}}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:435
 msgid "Tracking helper"
@@ -1268,7 +1335,7 @@ msgstr ""
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:293
 msgid "any/all"
-msgstr ""
+msgstr "any/all"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:415
 msgid "apply firewall mark"
@@ -1281,7 +1348,7 @@ msgstr ""
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:192
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:221
 msgid "automatic"
-msgstr ""
+msgstr "αυτόματο"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:132
 msgid "bitmap"
@@ -1340,7 +1407,7 @@ msgstr ""
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:160
 msgid "fromport-toport"
-msgstr ""
+msgstr "fromport-toport"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:133
 msgid "hash"
@@ -1354,11 +1421,11 @@ msgstr ""
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:82
 msgid "ip: IP addr"
-msgstr ""
+msgstr "ip: διεύθυνση IP"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:154
 msgid "ip[/cidr]<br />"
-msgstr ""
+msgstr "ip[/cidr]<br />"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:146
 msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
@@ -1443,11 +1510,11 @@ msgstr ""
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:353
 msgid "unlimited"
-msgstr ""
+msgstr "απεριόριστα"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:246
 msgid "unspecified"
-msgstr ""
+msgstr "μη-καθορισμένο"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:115
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:174

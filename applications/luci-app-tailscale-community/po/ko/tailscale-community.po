@@ -7,12 +7,12 @@ msgstr ""
 "Language-Team: Korean <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationstailscale-community/ko/>\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"PO-Revision-Date: 2026-11-24 14:53+0000\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"PO-Revision-Date: 2026-12-01 19:06+0000\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:70
 msgid "%s failed"
-msgstr ""
+msgstr "%s 실패"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:94
 msgid "(Experimental) Reduce Memory Usage"
@@ -20,36 +20,40 @@ msgstr "(실험적 기능) 메모리 사용량 줄이기"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:763
 msgid "1. Enable \"Advertise Exit Node\"."
-msgstr ""
+msgstr "1. \"출구 노드 광고\"를 활성화하세요."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:745
 msgid "1. Select \"Accept Routes\" (to access remote devices)."
-msgstr ""
+msgstr "1. \"경로 수락\"를 선택하세요. (원격 장치에 접근하기 위해)"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:764
 msgid ""
 "2. Click \"Auto Configure Firewall\" (it forwards Tailscale traffic to WAN)."
-msgstr ""
+msgstr "2. \"방화벽 자동 설정\"을 클릭하세요. (Tailscale 트래픽을 WAN으로 전달합니다)"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:746
 msgid ""
 "2. In \"Advertise Routes\", select your local subnet (to allow remote "
 "devices to access this LAN)."
 msgstr ""
+"2. \"경로 광고\"에서 로컬 서브넷을 선택하세요. (원격 장치가 이 LAN에 접근할 "
+"수 있도록 허용하기 위해)"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:747
 msgid "3. Click \"Auto Configure Firewall\" (to allow traffic forwarding)."
-msgstr ""
+msgstr "3. \"방화벽 자동 설정\"을 클릭하세요. (트래픽 전달을 허용하기 위해)"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:765
 msgid ""
 "3. In the Tailscale admin console, edit this device under the route settings "
 "and approve it as an Exit Node."
 msgstr ""
+"3. Tailscale 관리 콘솔에 접속하여 경로 설정에서 이 장치를 편집하고 출구 "
+"노드로 승인하세요."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:770
 msgid "4. On the client, set this device as its exit node."
-msgstr ""
+msgstr "4. 클라이언트에서 이 장치를 출구 노드로 설정하세요."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:78
 msgid "Accept Routes"
@@ -65,13 +69,15 @@ msgstr "출구 노드 광고"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:678
 msgid "Advertise Routes"
-msgstr ""
+msgstr "경로 광고"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:678
 msgid ""
 "Advertise subnet routes behind this device. Select from the detected subnets "
 "below or enter custom routes (comma-separated)."
 msgstr ""
+"이 장치 뒤의 서브넷 경로를 알립니다. 아래 감지된 서브넷에서 선택하거나 "
+"사용자 정의 경로를 입력하세요. (쉼표로 구분)"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:80
 msgid "Allow LAN Access"
@@ -129,6 +135,8 @@ msgid ""
 "Configuration committed, reloading network and firewall. This can take a "
 "moment."
 msgstr ""
+"설정이 커밋되었습니다. 네트워크 및 방화벽을 다시 불러오는 중입니다. 시간이 "
+"조금 걸릴 수 있습니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:715
 msgid "Configuring firewall"
@@ -151,6 +159,8 @@ msgid ""
 "Could not open a new tab. Please check if your browser or an extension "
 "blocked the pop-up."
 msgstr ""
+"새 탭을 열 수 없습니다. 브라우저나 확장 프로그램이 팝업을 차단했는지 "
+"확인하세요."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:786
 msgid "Custom Login Server"
@@ -185,10 +195,12 @@ msgid ""
 "Disable Source NAT (SNAT) for traffic to advertised routes. Most users "
 "should leave this unchecked."
 msgstr ""
+"광고된 경로로 향하는 트래픽에 대한 출발지 NAT (SNAT)를 비활성화합니다. "
+"일반적으로 체크 해제 상태로 두는 것이 좋습니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:86
 msgid "Disable Tailscale netfilter auto-configuration (--netfilter-mode=off)."
-msgstr ""
+msgstr "Tailscale netfilter 자동 설정을 비활성화합니다. (--netfilter-mode=off)"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:85
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:411
@@ -201,11 +213,11 @@ msgstr "비활성화: 시스템 DNS만 사용."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:803
 msgid "Disconnect from Tailscale and expire current node key."
-msgstr ""
+msgstr "Tailscale 연결을 해제하고 현재 노드 키를 만료 처리합니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:64
 msgid "Empty reply from server"
-msgstr ""
+msgstr "서버 응답이 비어 있음"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:87
 msgid "Enable Peer Relay"
@@ -228,12 +240,16 @@ msgid ""
 "Enable or disable the Tailscale service. Turning it off here stops the "
 "daemon and disables autostart; turning it back on starts it again."
 msgstr ""
+"Tailscale 서비스를 활성화하거나 비활성화합니다. 여기서 서비스를 끄면 데몬이 "
+"중지되고 자동 시작이 해제됩니다. 다시 켜면 시작됩니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:87
 msgid ""
 "Enable this device as a Peer Relay server. Requires a public IP and an UDP "
 "port open on the router."
 msgstr ""
+"이 장치를 피어 릴레이 서버로 활성화합니다. 공인 IP가 필요하며, 라우터에서 "
+"UDP 포트를 열어야 합니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:411
 msgid "Enabled"
@@ -267,7 +283,7 @@ msgstr "캐시된 DERP 지역 맵 읽기 오류: %s"
 msgid ""
 "Essential configuration for Subnet Routing (Site-to-Site) and Exit Node "
 "features."
-msgstr ""
+msgstr "서브넷 라우팅 (Site-to-Site) 및 출구 노드 기능에 필수적인 설정입니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:486
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:654
@@ -278,6 +294,8 @@ msgstr "출구 노드"
 msgid ""
 "Expose a web interface on port 5252 for managing this node over Tailscale."
 msgstr ""
+"Tailscale을 통해 이 노드를 관리할 수 있도록 포트 5252에 웹 인터페이스를 "
+"노출합니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:735
 msgid "Failed to configure firewall: %s"
@@ -285,7 +303,7 @@ msgstr "방화벽 설정 실패: %s"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:840
 msgid "Failed to get login URL. You may close this tab."
-msgstr ""
+msgstr "로그인 URL 가져오기 실패. 이 탭을 닫으셔도 됩니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:841
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:845
@@ -298,7 +316,7 @@ msgstr "로그 불러오기 실패: %s"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:549
 msgid "Filter peers by name, IP, or OS..."
-msgstr ""
+msgstr "이름, IP, OS로 피어 필터링..."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:566
 msgid "Filter:"
@@ -347,6 +365,8 @@ msgid ""
 "If you are using custom login server but not providing an Auth Key, will "
 "redirect to the login page without pre-filling the key."
 msgstr ""
+"사용자 정의 로그인 서버를 사용하지만 인증 키를 지정하지 않으면, 키의 사전 "
+"입력 없이 로그인 페이지로 리다이렉트됩니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:275
 msgid "Invalid Date"
@@ -354,13 +374,15 @@ msgstr "잘못된 날짜"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:841
 msgid "Invalid response from server."
-msgstr ""
+msgstr "서버에서 잘못된 응답을 받았습니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:688
 msgid ""
 "It creates the tailscale interface, adds it to a firewall zone, and sets up "
 "forwarding between LAN and Tailscale, plus Tailscale to WAN."
 msgstr ""
+"tailscale 인터페이스를 생성하고 방화벽 영역에 추가한 뒤, LAN과 Tailscale 간 "
+"전달 및 Tailscale에서 WAN으로의 전달을 설정합니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:278
 msgid "Just now"
@@ -372,7 +394,7 @@ msgstr "로그아웃됨"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:517
 msgid "Last Seen"
-msgstr "최근 연결"
+msgstr "마지막 확인"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:788
 msgid "Leave blank for default Tailscale control plane."
@@ -413,14 +435,16 @@ msgid ""
 "Masquerading and MSS Clamping (MTU fix) are enabled to keep connections "
 "stable."
 msgstr ""
+"연결 안정성을 유지하기 위해 마스커레이딩과 MSS 클램핑 (MTU 보정)이 "
+"활성화됩니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:272
 msgid "N/A"
-msgstr ""
+msgstr "없음"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:401
 msgid "NOT RUNNING"
-msgstr "중지됨"
+msgstr "실행 중 아님"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:501
 msgid "No matching peer devices found."
@@ -432,7 +456,7 @@ msgstr "피어 장치를 찾을 수 없음."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:428
 msgid "No tailscale-related logs found."
-msgstr ""
+msgstr "Tailscale 관련 로그를 찾을 수 없음."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:655
 msgid "None"
@@ -464,7 +488,7 @@ msgstr "OpenWrt 전달: dnsmasq 전달을 통한 MagicDNS.(ts.net만 지원)"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:62
 msgid "Operation"
-msgstr ""
+msgstr "작업"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:787
 msgid ""
@@ -526,13 +550,15 @@ msgid ""
 "Select an exit node from the list. If enabled, Allow LAN Access is enabled "
 "implicitly."
 msgstr ""
+"목록에서 출구 노드를 선택하세요. 활성화하면 ‘LAN 접근 허용’이 함께 "
+"활성화됩니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:77
 msgid ""
 "Select the firewall backend for Tailscale to use. Requires service restart "
 "to take effect."
 msgstr ""
-"Tailscale에서 사용할 방화벽 백엔드를 선택합니다. 적용하려면 서비스 재시작이 "
+"Tailscale에서 사용할 방화벽 백엔드를 선택하세요. 적용하려면 서비스 재시작이 "
 "필요합니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:380
@@ -613,6 +639,8 @@ msgid ""
 "The Tailscale to WAN forwarding is what lets clients send their internet "
 "traffic through this device as an Exit Node."
 msgstr ""
+"Tailscale에서 WAN으로의 전달은 클라이언트가 이 장치를 출구 노드로 사용하여 "
+"인터넷 트래픽을 전송할 수 있도록 합니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:822
 msgid "This can take up to 30 seconds."
@@ -666,17 +694,21 @@ msgid ""
 "You have unapplied changes. Save & Apply them first so the firewall matches "
 "the form."
 msgstr ""
+"적용하지 않은 변경 사항이 있습니다. 먼저 저장 및 적용하여 방화벽을 설정 "
+"내용과 일치시키세요."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:748
 msgid ""
 "[Important] Log in to the Tailscale admin console and manually enable "
 "\"Subnet Routes\" for this device."
 msgstr ""
+"[중요] Tailscale 관리 콘솔에 로그인하여 이 장치의 \"서브넷 경로\"를 수동으로 "
+"활성화하세요."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:771
 msgid ""
 "[Important] Step 3 cannot be done here: it needs your Tailscale account."
-msgstr ""
+msgstr "[중요] 3단계는 여기서 수행할 수 없습니다. Tailscale 계정이 필요합니다."
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:281
 msgid "ago"

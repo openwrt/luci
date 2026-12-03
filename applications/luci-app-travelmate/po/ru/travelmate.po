@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LuCI: travelmate\n"
 "POT-Creation-Date: 2017-12-07 21:00+0300\n"
-"PO-Revision-Date: 2026-11-07 18:19+0000\n"
+"PO-Revision-Date: 2026-12-01 12:02+0000\n"
 "Last-Translator: SnIPeRSnIPeR <snipersniper@users.noreply.hosted.weblate.org>"
 "\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/openwrt/"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 "Project-Info: Это технический перевод, не дословный. Главное-удобный русский "
 "интерфейс, все проверялось в графическом режиме, совместим с другими apps\n"
 
@@ -97,7 +97,7 @@ msgid ""
 "Automatically add open uplinks like hotel captive portals to your wireless "
 "config."
 msgstr ""
-"Автоматически добавлять открытые точки доступа, например Captive Portal "
+"Автоматически добавлять открытые точки доступа, например Captive-портал "
 "отелей, в настройки беспроводной сети."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:830
@@ -123,11 +123,11 @@ msgstr "CHAP"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:634
 msgid "Captive Portal Detection"
-msgstr "Обнаружение Captive Portal"
+msgstr "Обнаружение Captive-порталов"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:732
 msgid "Captive Portal URL"
-msgstr "URL-адрес Captive Portal"
+msgstr "URL-адрес Captive-портала"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:757
 msgid "Changes on this tab needs a travelmate service restart to take effect."
@@ -144,8 +144,8 @@ msgid ""
 "Check the internet availability, handle captive portal redirections and keep "
 "the uplink connection 'alive'."
 msgstr ""
-"Проверять доступность Интернета, обрабатывать перенаправления Captive Portal "
-"и поддерживать активное подключение к точке доступа."
+"Проверять доступность Интернета, обрабатывать перенаправления Captive-"
+"порталов и поддерживать активное подключение к точке доступа."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:352
 msgid ""
@@ -299,6 +299,8 @@ msgid ""
 "External ucode script (/etc/travelmate/*.uc) which will be called for "
 "automated captive portal logins."
 msgstr ""
+"Внешний скрипт ucode (/etc/travelmate/*.uc), который будет вызываться для "
+"автоматического входа на Captive-портал."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:607
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:1117
@@ -404,6 +406,9 @@ msgid ""
 "openvpn interfaces and all vpn interfaces referenced by an uplink are "
 "processed."
 msgstr ""
+"Ограничить обработку VPN определёнными интерфейсами. По умолчанию "
+"обрабатываются все интерфейсы WireGuard и OpenVPN, а также все VPN-"
+"интерфейсы, на которые ссылается подключение."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:673
 msgid ""
@@ -836,13 +841,15 @@ msgid ""
 "The logical vpn network interface like 'wg0', the vpn service follows its "
 "protocol."
 msgstr ""
+"Логический сетевой интерфейс VPN, например 'wg0'; VPN-служба использует его "
+"протокол."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:732
 msgid ""
 "The selected URL will be used for connectivity- and captive portal checks."
 msgstr ""
 "Выбранный URL-адрес будет использоваться для проверки подключения и наличия "
-"Captive Portal."
+"Captive-портала."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:697
 msgid "The selected priority will be used for travelmate processes."
@@ -853,8 +860,8 @@ msgid ""
 "The selected user agent will be used for connectivity- and captive portal "
 "checks."
 msgstr ""
-"Для применения изменений на этой вкладке необходимо перезапустить службу "
-"Travelmate."
+"Выбранный User-Agent будет использоваться для проверки подключения и Captive-"
+"портала."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:42
 msgid "The syslog output, pre-filtered for messages related to: %s"
@@ -866,6 +873,8 @@ msgid ""
 "The uplink interface could not be set up, please check the system log for "
 "details!"
 msgstr ""
+"Не удалось настроить интерфейс вышестоящего подключения. Подробности см. в "
+"системном журнале!"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:82
 msgid "The uplink interface name"
@@ -906,7 +915,7 @@ msgid ""
 "Treat missing internet availability as an error. A detected captive portal "
 "does not count as an error."
 msgstr ""
-"Считать отсутствие доступа к Интернету ошибкой. Обнаружение Captive Portal "
+"Считать отсутствие доступа к Интернету ошибкой. Обнаружение Captive-портала "
 "ошибкой не считается."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:707
@@ -924,7 +933,7 @@ msgstr "Не удалось остановить службу Travelmate: %s"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:1014
 msgid "Unsupported"
-msgstr ""
+msgstr "Не поддерживается"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:560
 msgid "Uplink"
