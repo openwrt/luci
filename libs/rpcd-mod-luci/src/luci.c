@@ -372,6 +372,8 @@ struct lease_entry {
 	bool is_static;
 	bool accept_reconf;
 	bool reconfiguring;
+	/* the type to remove a DHCPv6 lease with: na, pd or self-generated */
+	const char *type;
 	char *uci_section;
 	char iid_buf[17];
 	char *iid;
@@ -753,6 +755,8 @@ parse_odhcpd_lease(struct lease_entry *e, struct odhcpd_lease *l)
 	else {
 		addrs = tb[ODHCPD_L_IPV6_ADDR] ? tb[ODHCPD_L_IPV6_ADDR]
 		                               : tb[ODHCPD_L_IPV6_PREFIX];
+		e->type = e->self_generated ? "self-generated"
+		        : tb[ODHCPD_L_IPV6_ADDR] ? "na" : "pd";
 		e->mask = 128;
 
 		blobmsg_for_each_attr(cur, addrs, rem) {
@@ -2318,6 +2322,9 @@ rpc_luci_get_dhcp_leases_reply(struct reply_context *rctx)
 				blobmsg_add_u8(&rctx->blob, "static", lease->is_static);
 				blobmsg_add_u8(&rctx->blob, "accept_reconf", lease->accept_reconf);
 				blobmsg_add_u8(&rctx->blob, "reconfiguring", lease->reconfiguring);
+
+				if (lease->type)
+					blobmsg_add_string(&rctx->blob, "type", lease->type);
 			}
 
 			if (lease->uci_section)
