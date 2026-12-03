@@ -133,15 +133,23 @@ export function discover(root) {
 			});
 			found = true;
 		}
-		if (found)
+		if (found) {
 			covered[device] = true;
+			const phandle = readfile(`${dir}/device/of_node/phandle`, 4);
+			if (length(phandle) == 4)
+				covered[`phandle:${hexenc(phandle)}`] = true;
+		}
 	}
 
 	for (let dir in sort(glob(`${root}/class/thermal/thermal_zone*`) ?? [])) {
 		const device = realpath(dir) || dir;
-		if (covered[device] || length(sensors) >= LIMIT || !stat(`${dir}/temp`))
-			continue;
 		const name = text(`${dir}/type`) || 'thermal';
+		const sensor = !match(name, /\//) && name != '.' && name != '..'
+			? readfile(`${root}/firmware/devicetree/base/thermal-zones/${name}/thermal-sensors`, 4)
+			: null;
+		if (covered[device] || (length(sensor) == 4 && covered[`phandle:${hexenc(sensor)}`]) ||
+		    length(sensors) >= LIMIT || !stat(`${dir}/temp`))
+			continue;
 		push(sensors, {
 			id: `${device}/temp`, path: `${dir}/temp`,
 			label: name, ...classify(name, device)
