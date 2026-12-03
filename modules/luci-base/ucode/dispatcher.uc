@@ -642,8 +642,10 @@ function resolve_page(tree, request_path) {
 	for (let i, s in request_path) {
 		node = node.children?.[s];
 
-		if (!node?.satisfied)
+		if (!node?.satisfied) {
+			node = null;
 			break;
+		}
 
 		ctx_append(ctx, s, node);
 
