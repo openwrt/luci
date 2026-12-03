@@ -46,7 +46,9 @@
 			legend.style.display = 'inline';
 
 			var options = field ? { query: { args: field.value } } : null;
-			L.Request.get(L.url('admin/system/commands/run', id), options).then(function(reply) {
+			L.require('request').then(function(request) {
+				return request.get(L.url('admin/system/commands/run', id), options);
+			}).then(function(reply) {
 				var st = reply.json();
 
 				if (st.binary)

@@ -5,6 +5,7 @@
 'require fs';
 'require ui';
 'require view';
+'require baseclass';
 
 /* Note that any view implementing this log reader requires the log read
 acl permission */
@@ -17,7 +18,7 @@ const callLogRead = rpc.declare({
 });
 
 var CBILogreadBox = function(logtag, name) {
-	return L.view.extend({
+	return view.extend({
 
 		logFacilityFilter: 'any',
 		invertLogFacilitySearch: false,
@@ -290,6 +291,6 @@ var CBILogreadBox = function(logtag, name) {
 	});
 };
 
-return L.Class.extend({
+return baseclass.extend({
 	LogreadBox: CBILogreadBox,
 });

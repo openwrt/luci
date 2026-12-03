@@ -17,7 +17,7 @@ function subst(str, val) {
 	});
 }
 
-const i18n = L.Class.singleton({
+const i18n = baseclass.singleton({
 	title(host, plugin, pinst, dtype, dinst, user_title) {
 		const title = user_title || 'p=%s/pi=%s/dt=%s/di=%s'.format(
 			plugin,
@@ -66,7 +66,7 @@ const i18n = L.Class.singleton({
 	}
 });
 
-const colors = L.Class.singleton({
+const colors = baseclass.singleton({
 	fromString(s) {
 		if (typeof(s) != 'string' || !s.match(/^[0-9a-fA-F]{6}$/))
 			return null;

@@ -2,8 +2,9 @@
 'require form';
 'require network';
 'require tools.widgets as widgets';
+'require view';
 
-return L.view.extend({
+return view.extend({
 
 	addLocalDeviceIPs: function(o, devices) {
 		L.sortedKeys(devices, 'name').forEach(function(dev) {

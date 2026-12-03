@@ -11,6 +11,7 @@
 'require network';
 'require session';
 'require uci';
+'require baseclass';
 
 /*
  *	Filter neighbors (-H)
@@ -218,7 +219,7 @@ function init() {
 	});
 }
 
-return L.Class.extend({
+return baseclass.extend({
 	cbiFilterSelect: cbiFilterSelect,
 	CBIMultiIOSelect: CBIMultiIOSelect,
 	init: init,

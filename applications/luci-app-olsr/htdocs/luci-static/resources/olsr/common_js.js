@@ -2,6 +2,7 @@
 'require rpc';
 'require uci';
 'require view';
+'require baseclass';
 
 function etx_color(etx) {
 	let color = '#bb3333';
@@ -151,7 +152,7 @@ const olsrview = view.extend({
 
 });
 
-return L.Class.extend({
+return baseclass.extend({
 	olsrview: olsrview,
 	etx_color: etx_color,
 	snr_colors: snr_colors,

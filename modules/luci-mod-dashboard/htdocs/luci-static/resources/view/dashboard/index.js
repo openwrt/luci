@@ -4,6 +4,7 @@
 'require ui';
 'require network';
 'require view.dashboard.lib.widgets as widgets';
+'require dom';
 
 document.querySelector('head').appendChild(E('link', {
 	'rel': 'stylesheet',
@@ -220,7 +221,7 @@ function updateTabs(tabMap, tabGroup, items, form) {
 			const contentNode = (typeof(tab.content) == 'function') ? tab.content() : tab.content;
 			if (contentNode) {
 				if (pane.childNodes.length !== 1 || pane.firstChild !== contentNode)
-					L.dom.content(pane, contentNode);
+					dom.content(pane, contentNode);
 			}
 		});
 	}
@@ -232,7 +233,7 @@ function startPolling(includes, layout, root, form) {
 	const showForm = () => {
 		loading ??= L.require('view.dashboard.lib.layout')
 			.then(layoutForm => layoutForm.render(includes))
-			.then(node => L.dom.content(form, node));
+			.then(node => dom.content(form, node));
 	};
 
 	if (form)
@@ -272,7 +273,7 @@ function startPolling(includes, layout, root, form) {
 				updateTabs(tabMap, tabGroup, sections.tabs, form);
 
 			if (sections.extra.length)
-				L.dom.content(extraContainer, sections.extra);
+				dom.content(extraContainer, sections.extra);
 
 			root.classList.add('fade-in');
 		});

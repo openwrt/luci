@@ -2,6 +2,7 @@
 'require form';
 'require fs';
 'require tools.widgets as widgets';
+'require view';
 
 /* 
 Copyright 2026
@@ -11,7 +12,7 @@ LICENSE: GPLv2.0
 */
 
 
-return L.view.extend({
+return view.extend({
 	render() {
 		const m = new form.Map('dockerd', _('Docker - Configuration'),
 			_('DockerMan is a simple docker manager client for LuCI'));

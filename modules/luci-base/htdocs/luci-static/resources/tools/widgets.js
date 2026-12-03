@@ -5,6 +5,8 @@
 'require firewall';
 'require fs';
 'require uci';
+'require baseclass';
+'require dom';
 
 /**
  * Get users found in `/etc/passwd`.
@@ -192,16 +194,16 @@ var CBIZoneSelect = form.ListValue.extend({
 				const label = document.querySelector('label[for="widget.%s"]'.format(cbid));
 				const node = document.getElementById(cbid);
 
-				L.dom.content(label, val == '' ? _('Output zone') : _('Destination zone'));
+				dom.content(label, val == '' ? _('Output zone') : _('Destination zone'));
 
 				if (val == '') {
-					if (L.dom.callClassMethod(node, 'getValue') == '')
-						L.dom.callClassMethod(node, 'setValue', '*');
+					if (dom.callClassMethod(node, 'getValue') == '')
+						dom.callClassMethod(node, 'setValue', '*');
 
 					const emptyval = node.querySelector('[data-value=""]');
 					const anyval = node.querySelector('[data-value="*"]');
 
-					L.dom.content(anyval.querySelector('span'), E('strong', _('Any zone')));
+					dom.content(anyval.querySelector('span'), E('strong', _('Any zone')));
 
 					if (emptyval != null)
 						emptyval.parentNode.removeChild(emptyval);
@@ -218,11 +220,11 @@ var CBIZoneSelect = form.ListValue.extend({
 					}
 
 					if (opt[0]?.allowlocal && emptyval)
-						L.dom.content(emptyval.querySelector('span'), [
+						dom.content(emptyval.querySelector('span'), [
 							E('strong', _('Device')), E('span', ' (%s)'.format(_('input')))
 						]);
 					if (opt[0]?.allowany && anyval && emptyval) {
-						L.dom.content(anyval.querySelector('span'), [
+						dom.content(anyval.querySelector('span'), [
 							E('strong', _('Any zone')), E('span', ' (%s)'.format(_('forward')))
 						]);
 
@@ -583,18 +585,18 @@ var CBINetworkSelect = form.ListValue.extend({
 				continue;
 
 			if (rv.firstChild)
-				L.dom.append(rv, ' ');
+				dom.append(rv, ' ');
 
-			L.dom.append(rv, this.renderIfaceBadge(network));
+			dom.append(rv, this.renderIfaceBadge(network));
 			shown.push(name);
 		}
 
 		if (this.keepunknown) {
 			for (const name of values.filter(v => !shown.includes(v))) {
 				if (rv.firstChild)
-					L.dom.append(rv, ' ');
+					dom.append(rv, ' ');
 
-				L.dom.append(rv, this.renderUnknownBadge(name));
+				dom.append(rv, this.renderUnknownBadge(name));
 			}
 		}
 
@@ -666,7 +668,7 @@ var CBIDeviceSelect = form.ListValue.extend({
 			const networks = device.getNetworks();
 
 			if (networks.length > 0)
-				L.dom.append(item.lastChild, [ ' (', networks.map(function(n) { return n.getName() }).join(', '), ')' ]);
+				dom.append(item.lastChild, [ ' (', networks.map(function(n) { return n.getName() }).join(', '), ')' ]);
 
 			if (checked[name])
 				values.push(name);
@@ -1629,7 +1631,7 @@ var CBIPasswordConfirm = form.Value.extend({
 	remove: function() {}
 });
 
-return L.Class.extend({
+return baseclass.extend({
 	ZoneSelect: CBIZoneSelect,
 	ZoneForwards: CBIZoneForwards,
 	IPSelect: CBIIPSelect,

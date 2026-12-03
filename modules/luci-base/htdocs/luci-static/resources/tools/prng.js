@@ -1,4 +1,5 @@
 'use strict';
+'require baseclass';
 
 var s = [0x0000, 0x0000, 0x0000, 0x0000];
 
@@ -87,7 +88,7 @@ function shr(a, n) {
 	return r;
 }
 
-return L.Class.extend({
+return baseclass.extend({
 	/**
 	 * Seed the PRNG state.
 	 *

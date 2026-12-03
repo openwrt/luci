@@ -1,5 +1,7 @@
 // hexedit.js based on https://github.com/dnlmlr/hexedit-js
 
+'require baseclass';
+
 const _NON_PRINTABLE_CHAR = "\u00B7";
 
 /**
@@ -1294,7 +1296,7 @@ function _keyShouldApply(event) {
 
 // Return the HexEditor constructor
 
-return L.Class.extend({
+return baseclass.extend({
 	/**
 	 * Initializing new instance of HexEditor.
 	 *

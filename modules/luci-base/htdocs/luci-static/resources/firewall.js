@@ -2,6 +2,7 @@
 'require uci';
 'require rpc';
 'require tools.prng as random';
+'require baseclass';
 
 
 /**
@@ -87,7 +88,7 @@ function getColorForName(forName) {
 }
 
 
-Firewall = L.Class.extend({
+Firewall = baseclass.extend({
 	getDefaults: function() {
 		return initFirewallState().then(function() {
 			return new Defaults();
@@ -266,7 +267,7 @@ Firewall = L.Class.extend({
 });
 
 
-AbstractFirewallItem = L.Class.extend({
+AbstractFirewallItem = baseclass.extend({
 	get: function(option) {
 		return uci.get('firewall', this.sid, option);
 	},

@@ -1,6 +1,7 @@
 'use strict';
 'require uci';
 'require network';
+'require baseclass';
 
 /*
 Copyright 2026
@@ -506,7 +507,7 @@ const apiAvailabilityPromise = loadPromise.then(() => {
 });
 
 
-return L.Class.extend({
+return baseclass.extend({
 	js_api_available: () => apiAvailabilityPromise.then(() => [js_api_available, dockerHost]),
 	container_attach_ws: container_methods.attach_ws.call,
 	container_changes: container_methods.changes.call,
