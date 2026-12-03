@@ -7,13 +7,15 @@
 {% if (rollback || trigger_apply || trigger_revert): %}
 	<script>
 		document.addEventListener("luci-loaded", function() {
-			{% if (trigger_apply): %}
-				L.ui.changes.apply(true);
-			{% elif (trigger_revert): %}
-				L.ui.changes.revert();
-			{% else %}
-				L.ui.changes.confirm(true, Date.now() + {{rollback.remaining * 1000}}, {{sprintf('%J', rollback.token)}});
-			{% endif %}
+			L.require('ui').then(function(ui) {
+				{% if (trigger_apply): %}
+					ui.changes.apply(true);
+				{% elif (trigger_revert): %}
+					ui.changes.revert();
+				{% else %}
+					ui.changes.confirm(true, Date.now() + {{rollback.remaining * 1000}}, {{sprintf('%J', rollback.token)}});
+				{% endif %}
+			});
 		});
 	</script>
 {% endif %}

@@ -944,17 +944,17 @@ function cbi_dropdown_init(sb) {
 
 
 document.addEventListener('DOMContentLoaded', function() {
-	document.addEventListener('validation-failure', function(ev) {
-		if (ev.target === document.activeElement)
-			L.showTooltip(ev);
-	});
-
-	document.addEventListener('validation-success', function(ev) {
-		if (ev.target === document.activeElement)
-			L.hideTooltip(ev);
-	});
-
 	L.require('ui').then(function(ui) {
+		document.addEventListener('validation-failure', function(ev) {
+			if (ev.target === document.activeElement)
+				ui.showTooltip(ev);
+		});
+
+		document.addEventListener('validation-success', function(ev) {
+			if (ev.target === document.activeElement)
+				ui.hideTooltip(ev);
+		});
+
 		document.querySelectorAll('.table').forEach(cbi_update_table);
 	});
 });
