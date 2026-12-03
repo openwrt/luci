@@ -9,6 +9,8 @@
 'require network';
 'require uci';
 'require tools.widgets as widgets';
+'require request';
+'require poll';
 
 return L.view.extend({
 	load() {
@@ -34,6 +36,15 @@ return L.view.extend({
 		info_message(output_add, _('Template download in progress, please be patient!'));
 		bt_create.addEventListener('click', lxc_create);
 
+		function res_json(res) {
+			try {
+				return res.json();
+			}
+			catch (e) {
+				return null;
+			}
+		}
+
 		function lxc_create() {
 			const lxc_name     = div_create.querySelector('#tx_name').value.replace(/[\s!@#$%^&*()+=[\]{};':'\\|,<>/?]/g,'');
 			const lxc_template = div_create.querySelector('#s_template').value;
@@ -56,12 +67,11 @@ return L.view.extend({
 
 			loading(loader_add);
 
-			new window.XHR().get(`/cgi-bin/luci/admin/services/lxc/lxc_create/${lxc_name}/${lxc_template}`, null,
-			function(x) {
+			request.get(`/cgi-bin/luci/admin/services/lxc/lxc_create/${lxc_name}/${lxc_template}`).then(function(res) {
 				bt_create.disabled = false;
 				loading(loader_add, 0);
 
-				if (!x) {
+				if (!res.ok || res.text() != '0') {
 					info_message(output_add, _('Container creation failed!'), 2000);
 				}
 			})
@@ -141,12 +151,13 @@ return L.view.extend({
 			if (action == 'stop') {
 				loading(loader);
 
-				new window.XHR().get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name)), null,
-				function(x, ec) {
+				request.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name))).then(function(res) {
+					const ec = res_json(res);
+
 					loading(loader, 0);
 					bt_action.disabled = false;
 
-					if (!x || ec) {
+					if (!res.ok || ec) {
 						return info_message(output_list, _('Action failed!'), 2000);
 					}
 					set_status(status_img, 'red');
@@ -155,12 +166,13 @@ return L.view.extend({
 			else if (action == 'start') {
 				loading(loader);
 
-				new window.XHR().get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name)), null,
-				function(x, data) {
+				request.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name))).then(function(res) {
+					const data = res_json(res);
+
 					loading(loader, 0);
 					bt_action.disabled = false;
 
-					if (!x || data) {
+					if (!res.ok || data) {
 						return info_message(output_list, _('Action failed!'), 2000);
 					}
 					set_status(status_img, 'green');
@@ -181,12 +193,13 @@ return L.view.extend({
 				}
 				loading(loader);
 
-				new window.XHR().get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name)), null,
-				function(x, ec) {
+				request.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name))).then(function(res) {
+					const ec = res_json(res);
+
 					loading(loader, 0);
 					bt_action.disabled = false;
 
-					if (!x || ec) {
+					if (!res.ok || ec) {
 						return info_message(output_list, _('Action failed!'), 2000);
 					}
 					const div = self.parentNode.parentNode;
@@ -201,9 +214,13 @@ return L.view.extend({
 			const lxc_name = textarea.dataset['id'];
 			const lxc_conf = textarea.value;
 
-			new window.XHR().post(L.url('admin/services/lxc/lxc_configuration_set/' + lxc_name), {'lxc_conf': encodeURIComponent(lxc_conf)},
-			function(x) {
-				if (!x || x.responseText != '0') {
+			const postdata = 'token=%s&lxc_conf=%s'
+				.format(encodeURIComponent(L.env.token), encodeURIComponent(encodeURIComponent(lxc_conf)));
+
+			request.post(L.url('admin/services/lxc/lxc_configuration_set/' + lxc_name), postdata, {
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+			}).then(function(res) {
+				if (!res.ok || res.text() != '0') {
 					return info_message(output_list, _('Action failed!'), 2000);
 				}
 				info_message(output_list, _('LXC configuration updated'), 2000);
@@ -246,9 +263,11 @@ return L.view.extend({
 						div1.parentNode.removeChild(next_div);
 					}
 
-					new window.XHR().get(L.url('admin/services/lxc/lxc_configuration_get/' + lxc_name), null,
-					function(x) {
-						div0.appendChild(lxc_configure_template(lxc_name, x.responseText));
+					request.get(L.url('admin/services/lxc/lxc_configuration_get/' + lxc_name)).then(function(res) {
+						if (!res.ok)
+							return info_message(output_list, _('Action failed!'), 2000);
+
+						div0.appendChild(lxc_configure_template(lxc_name, res.text()));
 						div0.setAttribute('data-action','');
 						div1.parentNode.insertBefore(div0, div1.nextSibling);
 					})
@@ -262,10 +281,11 @@ return L.view.extend({
 
 					loading(loader);
 
-					new window.XHR().get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name)), null,
-					function(x, ec) {
+					request.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name))).then(function(res) {
+						const ec = res_json(res);
+
 						loading(loader, 0)
-						if (!x || ec) {
+						if (!res.ok || ec) {
 							return info_message(output_list, _('Action failed!'), 2000);
 						}
 						set_status(img, 'blue');
@@ -280,10 +300,11 @@ return L.view.extend({
 
 					loading(loader);
 
-					new window.XHR().get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name)), null,
-					function(x, ec) {
+					request.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name))).then(function(res) {
+						const ec = res_json(res);
+
 						loading(loader, 0);
-						if (!x || ec) {
+						if (!res.ok || ec) {
 							return info_message(output_list, _('Action failed!'), 2000);
 						}
 						set_status(img, 'green');
@@ -302,10 +323,11 @@ return L.view.extend({
 
 					loading(loader);
 
-					new window.XHR().get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name)), null,
-					function(x, ec) {
+					request.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name))).then(function(res) {
+						const ec = res_json(res);
+
 						loading(loader, 0)
-						if (!x || ec) {
+						if (!res.ok || ec) {
 							return info_message(output_list, _('Action failed!'), 2000);
 						}
 						info_message(output_list, _('LXC container rebooted'), 2000);
@@ -325,9 +347,10 @@ return L.view.extend({
 		}
 
 		function lxc_list_update() {
-			window.XHR.poll(4, L.url('admin/services/lxc/lxc_action/list'), null,
-			function(x, data) {
-				if (!x || !data)
+			poll.add(() => request.get(L.url('admin/services/lxc/lxc_action/list')).then(function(res) {
+				const data = res_json(res);
+
+				if (!res.ok || !data)
 				{
 					return;
 				}
@@ -362,7 +385,7 @@ return L.view.extend({
 						set_status(lxc_name_div[lxc_name], state);
 					}
 				}
-			})
+			}), 4);
 		}
 
 		function loading(elem, state) {
@@ -407,9 +430,10 @@ return L.view.extend({
 			}
 		}
 
-		new window.XHR().get(L.url('admin/services/lxc/lxc_get_downloadable'), null,
-		function(x, data) {
-			if (!x) return;
+		request.get(L.url('admin/services/lxc/lxc_get_downloadable')).then(function(res) {
+			const data = res_json(res);
+
+			if (!res.ok) return;
 
 			if (!data) return set_no_template();
 
