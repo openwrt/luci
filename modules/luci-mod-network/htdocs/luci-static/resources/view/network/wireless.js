@@ -634,8 +634,16 @@ var CBIWifiTxPowerValue = form.ListValue.extend({
 
 	load: function(section_id) {
 		return this.callTxPowerList(section_id).then(L.bind(function(pwrlist) {
+			this.isMlo = this.wifiNetwork?.get('mlo') === '1';
 			this.powerval = this.wifiNetwork ? this.wifiNetwork.getTXPower() : null;
 			this.poweroff = this.wifiNetwork ? this.wifiNetwork.getTXPowerOffset() : null;
+
+			if (this.isMlo && this.powerval === 0)
+				this.powerval = null;
+
+			const configured = uci.get('wireless', section_id, 'txpower');
+			this.powercfg = (this.isMlo && typeof(configured) === 'string' && /^-?\d+$/.test(configured))
+				? Number(configured) : null;
 
 			this.value('', _('driver default'));
 
@@ -654,8 +662,14 @@ var CBIWifiTxPowerValue = form.ListValue.extend({
 		dom.append(widget, E('span', [
 			' - ', _('Current power'), ': ',
 			E('span', [ this.powerval != null ? `${this.powerval} dBm` : E('em', _('unknown')) ]),
-			this.poweroff ? ` + ${this.poweroff} dB offset = ${this.powerval != null ? this.powerval + this.poweroff : '?'} dBm` : ''
+			this.powerval != null && this.poweroff ? ` + ${this.poweroff} dB offset = ${this.powerval + this.poweroff} dBm` : ''
 		]));
+
+		if (this.isMlo && this.powerval == null && Number.isFinite(this.powercfg))
+			dom.append(widget, E('span', [
+				' - ', _('Configured limit'), ': ',
+				`${this.powercfg} dBm`
+			]));
 
 		return widget;
 	}
