@@ -2,12 +2,12 @@
 'require dom';
 'require view';
 'require poll';
-'require fs';
 'require ui';
 'require uci';
 'require rpc';
 'require form';
 'require tools.widgets as widgets';
+'require shunt.common as common';
 
 const getStatus = rpc.declare({
 	object: 'luci.shunt',
@@ -20,55 +20,6 @@ const getPackages = rpc.declare({
 	params: ['all'],
 	expect: { packages: {} }
 });
-
-function handleAction(ev) {
-	if (ev === 'restart') {
-		const map = document.querySelector('.cbi-map');
-
-		return dom.callClassMethod(map, 'save')
-			.then(function () {
-				return Promise.all([
-					uci.changes(),
-					fs.exec('/etc/init.d/shunt', ['running'])
-				]);
-			})
-			.then(function (res) {
-				const pending = res[0] && Object.keys(res[0]).length;
-				const running = res[1] && res[1].code === 0;
-
-				if (pending && running) {
-					L.bind(ui.changes.apply, ui.changes)();
-					return null;
-				}
-
-				if (pending) {
-					return uci.apply().then(function () {
-						if (ui.changes.setIndicator) {
-							ui.changes.setIndicator(0);
-						}
-						return fs.exec_direct('/etc/init.d/shunt', [ev]);
-					});
-				}
-				return fs.exec_direct('/etc/init.d/shunt', [ev]);
-			})
-			.catch(function (e) {
-				ui.addNotification(null,
-					E('p', {}, [_('Apply failed: %s').format(e)]), 'error');
-			});
-	}
-	return fs.exec_direct('/etc/init.d/shunt', [ev])
-		.catch(function (e) {
-			ui.addNotification(null,
-				E('p', {}, [_('Action failed: %s').format(e)]), 'error');
-		});
-}
-
-// What the session may not do, it is not offered: the buttons below save
-// the form and run the init script, both of which need the write half of
-// the ACL. LuCI's own Save & Apply goes by the same check.
-function readOnly(m) {
-	return !!m.readonly || L.hasViewPermission() === false;
-}
 
 function fmtMark(mark) {
 	if (mark == null) {
@@ -136,6 +87,7 @@ function renderState(st) {
 // The observer's verdict identifiers are module contract - translated for
 // display only, with the raw key kept beside each label.
 const DROP_LABEL = {
+	'inbound': _('Sent into the router, not an answer to a client'),
 	'nomatch': _('Domain is in no policy'),
 	'qtype': _('Not an address query'),
 	'noaddr': _('Answer carried no usable address'),
@@ -529,7 +481,7 @@ return view.extend({
 		s.anonymous = true;
 		s.addremove = false;
 		s.render = L.bind(function () {
-			const ro = readOnly(m) || null;
+			const ro = common.readOnly(m) || null;
 
 			return E('div', { 'class': 'cbi-page-actions' }, [
 				E('button', {
@@ -537,7 +489,7 @@ return view.extend({
 					'style': 'float:none;margin-right:.4em;',
 					'disabled': ro,
 					'click': ui.createHandlerFn(this, function () {
-						return handleAction('stop');
+						return common.handleAction('stop');
 					})
 				}, [_('Stop')]),
 				E('button', {
@@ -545,7 +497,7 @@ return view.extend({
 					'style': 'float:none',
 					'disabled': ro,
 					'click': ui.createHandlerFn(this, function () {
-						return handleAction('restart');
+						return common.handleAction('restart');
 					})
 				}, [_('Save & Restart')])
 			]);
