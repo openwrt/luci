@@ -78,7 +78,7 @@ function handlePeerDetails(peer) {
 }
 
 function renderPeerTable(instanceName, peers) {
-	var t = new L.ui.Table(
+	var t = new ui.Table(
 		[
 			_('Peer'),
 			_('Endpoint'),

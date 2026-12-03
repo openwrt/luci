@@ -67,11 +67,11 @@ function saveKeyFile(keyContent, file, fileContent) {
 }
 
 function removeKey(ev, key) {
-	L.showModal(_('Delete key'), [
+	ui.showModal(_('Delete key'), [
 		E('div', _('Really delete the following software repository public key?')),
 		E('pre', [ key.filename ]),
 		E('div', { class: 'right' }, [
-			E('div', { class: 'btn', click: L.hideModal }, _('Cancel')),
+			E('div', { class: 'btn', click: ui.hideModal }, _('Cancel')),
 			' ',
 			E('div', {
 				class: 'btn danger',

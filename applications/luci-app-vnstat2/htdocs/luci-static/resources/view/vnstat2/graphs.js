@@ -51,7 +51,7 @@ function IfacesResetData(ev) {
 		E('div', { 'class': 'right' }, [
 			E('div', {
 				'class': 'btn',
-				'click': L.hideModal
+				'click': ui.hideModal
 			}, _('Cancel')),
 			' ',
 			E('div', {

@@ -13,6 +13,8 @@
 </div>
 
 <script>
+let statusUI = null;
+
 function progressbar(query, value, max, byte)
 {
 	var pg = document.querySelector(query),
@@ -30,7 +32,7 @@ function progressbar(query, value, max, byte)
 
 function renderBox(title, active, childs) {
 	childs = childs || [];
-	childs.unshift(L.itemlist(E('span'), [].slice.call(arguments, 3)));
+	childs.unshift(statusUI.itemlist(E('span'), [].slice.call(arguments, 3)));
 
 	return E('div', { class: 'ifacebox' }, [
 		E('div', { class: 'ifacebox-head center ' + (active ? 'active' : '') },
@@ -42,7 +44,7 @@ function renderBox(title, active, childs) {
 function renderBadge(icon, title) {
 	return E('span', { class: 'ifacebadge' }, [
 		E('img', { src: icon, title: title || '' }),
-		L.itemlist(E('span'), [].slice.call(arguments, 2))
+		statusUI.itemlist(E('span'), [].slice.call(arguments, 2))
 	]);
 }
 
@@ -62,6 +64,7 @@ function renderBadge(icon, title) {
 
 <script>
 	L.require('ui').then(function(ui) {
+		statusUI = ui;
 		ui.instantiateView('status/index');
 	});
 </script>

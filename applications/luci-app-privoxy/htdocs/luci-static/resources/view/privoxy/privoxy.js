@@ -5,6 +5,7 @@
 'require tools.widgets as widgets';
 'require fs';
 'require view';
+'require ui';
 
 const callRcInit = rpc.declare({
 	object: 'rc',
@@ -287,7 +288,7 @@ return view.extend({
 				a.remove();
 				URL.revokeObjectURL(url);
 			}).catch(function(err) {
-				L.ui.addNotification(null, E('p', {}, _('Failed to read certificate file: ') + err.message), 'error');
+				ui.addNotification(null, E('p', {}, _('Failed to read certificate file: ') + err.message), 'error');
 			});
 		}, this);
 
@@ -302,9 +303,9 @@ return view.extend({
 				return fs.write('/etc/privoxy/regenerate_ca', '1').then(function() {
 					return callRcInit('privoxy', 'reload');
 				}).then(function() {
-					L.ui.addNotification(null, E('p', {}, _('CA certificate has been regenerated.')), 'info');
+					ui.addNotification(null, E('p', {}, _('CA certificate has been regenerated.')), 'info');
 				}).catch(function(err) {
-					L.ui.addNotification(null, E('p', {}, _('Failed to regenerate CA certificate: ') + err.message), 'error');
+					ui.addNotification(null, E('p', {}, _('Failed to regenerate CA certificate: ') + err.message), 'error');
 				});
 			}
 		}, this);

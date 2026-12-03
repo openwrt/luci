@@ -132,7 +132,7 @@ function render_radio_status(radioDev, wifiNets) {
 	});
 
 	if (radioDev.isUp())
-		L.itemlist(node.lastElementChild, [
+		ui.itemlist(node.lastElementChild, [
 			_('Channel'), `${channel || '?'} (${frequency || '?'} ${_('GHz')})`,
 			_('Bitrate'), `${bitrate || '?'} ${_('Mbit/s')}`
 		], ' | ');
@@ -160,7 +160,7 @@ function render_network_status(radioNet) {
 	else if (!is_assoc)
 		status_text = E('em', disabled ? _('Wireless is disabled') : _('Wireless is not associated'));
 
-	return L.itemlist(E('div'), [
+	return ui.itemlist(E('div'), [
 		is_mesh ? _('Mesh ID') : _('SSID'), (is_mesh ? radioNet.getMeshID() : radioNet.getSSID()) ?? '?',
 		_('Mode'),       mode,
 		_('BSSID'),      (!changecount && is_assoc) ? bssid : null,
@@ -186,7 +186,7 @@ function render_modal_status(node, radioNet) {
 		disabled ? -1 : radioNet.getSignalPercent(),
 		radioNet.getSignal(), noise, true, radioNet.getMode()));
 
-	L.itemlist(node.lastElementChild, [
+	ui.itemlist(node.lastElementChild, [
 		_('Mode'),       mode,
 		_('SSID'),       radioNet.getSSID() ?? '?',
 		_('BSSID'),      is_assoc ? bssid : null,

@@ -3,6 +3,8 @@
 'require fs';
 'require rpc';
 'require view';
+'require uci';
+'require ui';
 
 /* OpenConnect VPN JavaScript for LuCI 
    Converted from Lua to JavaScript by @systemcrash
@@ -193,7 +195,6 @@ return view.extend({
 			const mapNode = document.querySelector('[data-name="ocserv"]');
 			if (!mapNode) return;
 
-			const uci = L.uci;
 			return uci.load('ocserv').then(() => {
 				const enable = uci.get('ocserv', 'config', 'enable');
 				
@@ -210,9 +211,9 @@ return view.extend({
 				}
 			});
 		}).then(() => {
-			L.ui.addNotification(null, E('p', _('Configuration has been applied.')), 'info');
+			ui.addNotification(null, E('p', _('Configuration has been applied.')), 'info');
 		}).catch(function(e) {
-			L.ui.addNotification(null, E('p', _('Failed to apply configuration: %s').format(e.message)), 'error');
+			ui.addNotification(null, E('p', _('Failed to apply configuration: %s').format(e.message)), 'error');
 		});
 	}
 });

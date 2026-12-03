@@ -3,6 +3,7 @@
 'require fs';
 'require uci';
 'require dockerman.common as dm2';
+'require ui';
 
 /*
 Copyright 2026
@@ -87,7 +88,7 @@ return dm2.dv.extend({
 
 			return true;
 		}).catch(function(e) {
-			L.ui.addTimeLimitedNotification(null, E('p', _('Failed to execute "/etc/init.d/%s %s" action: %s').format(name, action, e)), 5000, 'warning');
+			ui.addTimeLimitedNotification(null, E('p', _('Failed to execute "/etc/init.d/%s %s" action: %s').format(name, action, e)), 5000, 'warning');
 		});
 	},
 
@@ -157,7 +158,7 @@ return dm2.dv.extend({
 			]));
 
 		// Create the info table
-		const summaryTable = new L.ui.Table(
+		const summaryTable = new ui.Table(
 			[_('Info'), ''],
 			{ id: 'containers-table', style: 'width: 100%; table-layout: auto;' },
 			[]

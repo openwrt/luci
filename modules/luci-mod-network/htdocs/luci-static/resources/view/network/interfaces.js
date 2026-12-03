@@ -83,7 +83,7 @@ function render_iface(dev, alias) {
 		E('span', { 'class': 'cbi-tooltip ifacebadge large' }, [
 			E('img', { 'src': L.resource('icons/%s%s.svg').format(
 				type, up ? '' : '_disabled') }),
-			L.itemlist(E('span', { 'class': 'left' }), [
+			ui.itemlist(E('span', { 'class': 'left' }), [
 				_('Type'),      dev ? dev.getTypeI18n() : null,
 				_('Device'),    dev ? dev.getName() : _('Not present'),
 				_('Connected'), up ? _('yes') : _('no'),
@@ -142,7 +142,7 @@ function render_status(node, ifc, with_device) {
 	else if (ifc.isAlias())
 		desc = _('Alias Interface');
 	else if (!uci.get('network', ifc.getName()))
-		return L.itemlist(node, [
+		return ui.itemlist(node, [
 			null, E('em', _('Interface is marked for deletion'))
 		]);
 
@@ -160,7 +160,7 @@ function render_status(node, ifc, with_device) {
 		return Array.isArray(array) ? array.flatMap((item) => [label, item]) : [label, null];
 	}
 
-	return L.itemlist(node, [
+	return ui.itemlist(node, [
 		_('Protocol'), with_device ? null : (desc || '?'),
 		_('Device'), with_device ? (maindev ? maindev.getShortName() : E('em', _('Not present'))) : null,
 		_('Carrier'), (cond02) ? (carrier ? _('Present') : _('Absent')) : null,

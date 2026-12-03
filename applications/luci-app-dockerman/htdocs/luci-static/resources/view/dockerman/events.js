@@ -2,6 +2,7 @@
 'require form';
 'require fs';
 'require dockerman.common as dm2';
+'require ui';
 
 /*
 Copyright 2026
@@ -245,7 +246,7 @@ return dm2.dv.extend({
 			view.insertOutput(view.outputText);
 
 			if (!eventsTable) {
-				eventsTable = new L.ui.Table(
+				eventsTable = new ui.Table(
 					[_('Time'), _('Type'), _('Action'), _('Actor'), _('Scope')],
 					{ id: 'events-table', style: 'width: 100%; table-layout: auto;' },
 					E('em', [_('No events found')])

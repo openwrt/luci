@@ -799,7 +799,7 @@ return dm2.dv.extend({
 				) : E('div', {}, _('CPU usage data unavailable'))
 			]);
 
-			const statsTable = new L.ui.Table(
+			const statsTable = new ui.Table(
 				[_('Metric'), _('Value')],
 				{ id: 'stats-table' },
 				E('em', [_('No statistics available')])
@@ -822,14 +822,14 @@ return dm2.dv.extend({
 			]);
 		};
 
-		// Create custom table for stats using L.ui.Table
+		// Create custom table for stats using ui.Table
 		o = s.taboption('stats', form.DummyValue, '_stats_table', _('Container Statistics'));
 		o.render = L.bind(() => { return updateStats(stats_data)}, this);
 
 		// PROCESS TAB
 		s.tab('ps', _('Processes'));
 
-		// Create custom table for processes using L.ui.Table
+		// Create custom table for processes using ui.Table
 		o = s.taboption('ps', form.DummyValue, '_ps_table', _('Running Processes'));
 		o.render = L.bind(() => {
 			const status = this.getContainerStatus(this_container);
@@ -849,7 +849,7 @@ return dm2.dv.extend({
 			// Store raw titles (without translation) for comparison in poll
 			this.psTitles = titles;
 
-			const psTable = new L.ui.Table(
+			const psTable = new ui.Table(
 				titles.map(t => _(t)),
 				{ id: 'ps-table' },
 				E('em', [_('No processes running')])
@@ -889,10 +889,10 @@ return dm2.dv.extend({
 		// CHANGES TAB
 		s.tab('changes', _('Changes'));
 
-		// Create custom table for changes using L.ui.Table
+		// Create custom table for changes using ui.Table
 		o = s.taboption('changes', form.DummyValue, '_changes_table', _('Filesystem Changes'));
 		o.render = L.bind(() => {
-			const changesTable = new L.ui.Table(
+			const changesTable = new ui.Table(
 				[_('Kind'), _('Path')],
 				{ id: 'changes-table' },
 				E('em', [_('No filesystem changes detected')])
@@ -1222,7 +1222,7 @@ return dm2.dv.extend({
 					return dm2.container_changes({ id: this_container.Id })
 						.then(L.bind(function(res) {
 							if (res.code < 300 && Array.isArray(res.body)) {
-								// Update changes table using L.ui.Table.update()
+								// Update changes table using ui.Table.update()
 								if (this.changesTable) {
 									const rows = res.body.map(change => change ? [
 										ChangeTypes[change?.Kind] || change?.Kind,
@@ -1275,7 +1275,7 @@ return dm2.dv.extend({
 									this.psTitles = res.body.Titles;
 									const psTableEl = document.getElementById('ps-table');
 									if (psTableEl && psTableEl.parentNode) {
-										const newTable = new L.ui.Table(
+										const newTable = new ui.Table(
 											res.body.Titles.map(t => _(t)),
 											{ id: 'ps-table' },
 											E('em', [_('No processes running')])

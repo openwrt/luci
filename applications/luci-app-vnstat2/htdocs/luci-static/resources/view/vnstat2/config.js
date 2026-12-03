@@ -12,12 +12,12 @@ var isReadonlyView = !L.hasViewPermission() || null;
 
 return view.extend({
 	handleDeleteModal: function(m, iface, ev) {
-		L.showModal(_('Delete interface <em>%h</em>').format(iface), [
+		ui.showModal(_('Delete interface <em>%h</em>').format(iface), [
 			E('p', _('The interface will be removed from the database permanently. This cannot be undone.')),
 			E('div', { 'class': 'right' }, [
 				E('div', {
 					'class': 'btn',
-					'click': L.hideModal
+					'click': ui.hideModal
 				}, _('Cancel')),
 				' ',
 				E('div', {
@@ -34,7 +34,7 @@ return view.extend({
 			.catch(function(e) {
 				ui.addNotification(null, E('p', e.message));
 			})
-			.finally(L.hideModal);
+			.finally(ui.hideModal);
 	},
 
 	render: function() {

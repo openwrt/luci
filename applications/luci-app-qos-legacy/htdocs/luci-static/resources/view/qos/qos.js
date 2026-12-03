@@ -3,6 +3,7 @@
 'require network';
 'require tools.widgets as widgets';
 'require view';
+'require uci';
 
 return view.extend({
 	load() {
@@ -60,7 +61,7 @@ return view.extend({
 		o.value('Normal', _('normal'));
 		o.value('Low', _('low'));
 
-		Object.values(L.uci.sections('qos', 'class')).forEach(function(val, index) {
+		Object.values(uci.sections('qos', 'class')).forEach(function(val, index) {
 			const n = val['.name'];
 			if (!n.endsWith('_down'))
 				o.value(n);
