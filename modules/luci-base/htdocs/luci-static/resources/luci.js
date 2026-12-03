@@ -3502,6 +3502,58 @@
 	XHR.run = Request.poll.start.bind(Request.poll);
 	XHR.running = Request.poll.active.bind(Request.poll);
 
+	/**
+	 * Return the element for input which may be an element or an id.
+	 * @param {Element|string} e - Element or id.
+	 * @returns {HTMLElement|null}
+	 */
+	window.isElem = (e) => DOM.elem(e);
+
+	/**
+	 * Test whether node matches a CSS selector.
+	 * @param {Node} node - Node to test.
+	 * @param {string} selector - CSS selector.
+	 * @returns {boolean}
+	 */
+	window.matchesElem = (node, selector) => DOM.matches(node, selector);
+
+	/**
+	 * Find the parent matching selector from node upwards.
+	 * @param {Node} node - Starting node.
+	 * @param {string} selector - CSS selector to match ancestor.
+	 * @returns {HTMLElement|null}
+	 */
+	window.findParent = (node, selector) => DOM.parent(node, selector);
+
+	/**
+	 * Create DOM elements using {@link LuCI.dom#create dom.create()}.
+	 * @param {...*} args - The arguments for dom.create().
+	 * @returns {HTMLElement}
+	 */
+	window.E = (...args) => DOM.create(...args);
+
+	/**
+	 * Update or initialize a table UI widget with new data.
+	 * @param {HTMLElement|string} table - Table element or selector.
+	 * @param {...Node[]} data - Data to update the table with.
+	 * @param {string} [placeholder] - Placeholder text when empty.
+	 */
+	window.cbi_update_table = (table, data, placeholder) => {
+		const target = DOM.elem(table) ? table : document.querySelector(table);
+
+		if (!DOM.elem(target))
+			return;
+
+		let t = DOM.findClassInstance(target);
+
+		if (!(t instanceof classes.ui.Table)) {
+			t = new classes.ui.Table(target);
+			DOM.bindClassInstance(target, t);
+		}
+
+		t.update(data, placeholder);
+	};
+
 	window.XHR = XHR;
 	window.LuCI = LuCI;
 })(window, document);
