@@ -76,7 +76,7 @@ function getDawnServiceNotRunningErrorMessage() {
 	]);
 }
 
-return L.Class.extend({
+return baseclass.extend({
 	callDawnGetNetwork: callDawnGetNetwork, 
 	callDawnGetHearingMap: callDawnGetHearingMap,
 	isDawnRPCAvailable: isDawnRPCAvailable,

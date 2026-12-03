@@ -4,6 +4,7 @@
 'require network';
 'require ui';
 'require tools.widgets as widgets';
+'require dom';
 
 const CBIBindSelect = form.ListValue.extend({
 	__name__: 'CBI.CBIBindSelect',
@@ -66,7 +67,7 @@ const CBIBindSelect = form.ListValue.extend({
 			const networks = device.getNetworks();
 
 			if (networks.length > 0)
-				L.dom.append(item.lastChild, [ ' (', networks.map(function(n) { return n.getName() }).join(', '), ')' ]);
+				dom.append(item.lastChild, [ ' (', networks.map(function(n) { return n.getName() }).join(', '), ')' ]);
 
 			if (checked[name])
 				values.push(name);

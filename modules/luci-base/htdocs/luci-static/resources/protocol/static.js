@@ -2,6 +2,7 @@
 'require form';
 'require network';
 'require validation';
+'require dom';
 
 /**
  * Determine whether a provided value is a CIDR format IP string.
@@ -98,8 +99,8 @@ return network.registerProtocol('static', {
 
 			this.datatype = 'ip4addr(0,"netmask")';
 
-			let parent = L.dom.parent(ev.target, '.cbi-value-field');
-			L.dom.content(parent, form.DynamicList.prototype.renderWidget.apply(this, [
+			let parent = dom.parent(ev.target, '.cbi-value-field');
+			dom.content(parent, form.DynamicList.prototype.renderWidget.apply(this, [
 				section_id,
 				option_index,
 				addrval ? '%s/%d'.format(addrval, prefix) : ''
@@ -107,7 +108,7 @@ return network.registerProtocol('static', {
 
 			const masknode = this.map.findElement('id', maskopt[0].cbid(section_id));
 			if (masknode) {
-				parent = L.dom.parent(masknode, '.cbi-value');
+				parent = dom.parent(masknode, '.cbi-value');
 				parent.parentNode.removeChild(parent);
 			}
 		},
@@ -126,7 +127,7 @@ return network.registerProtocol('static', {
 			const node = form[widget].prototype.renderWidget.apply(this, [ section_id, option_index, cfgvalue ]);
 
 			if (widget == 'Value')
-				L.dom.append(node, E('button', {
+				dom.append(node, E('button', {
 					'class': 'cbi-button cbi-button-neutral',
 					'title': _('Switch to CIDR list notation'),
 					'aria-label': _('Switch to CIDR list notation'),

@@ -3,6 +3,7 @@
 'require form';
 'require rpc';
 'require tools.widgets as widgets';
+'require poll';
 
 /*
  * Important:
@@ -973,7 +974,7 @@ return view.extend({
 		s = m.section(form.NamedSection, '_status');
 		s.anonymous = true;
 		s.render = function (section_id) {
-			L.Poll.add(function () {
+			poll.add(function () {
 				return L.resolveDefault(getServiceStatus()).then(function (res) {
 					const view = document.getElementById('service_status');
 

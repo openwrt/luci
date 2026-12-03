@@ -116,7 +116,7 @@ return view.extend({
 	},
 
 	kpi(id, val1, val2, val3) {
-		const e = L.dom.elem(id) ? id : document.getElementById(id);
+		const e = dom.elem(id) ? id : document.getElementById(id);
 
 		if (val1 && val2 && val3)
 			e.innerHTML = _('%s, %s and %s').format(val1, val2, val3);
@@ -154,8 +154,8 @@ return view.extend({
 			}
 		}
 
-		const node = L.dom.elem(id) ? id : document.getElementById(id);
-		const key = L.dom.elem(id) ? id.id : id;
+		const node = dom.elem(id) ? id : document.getElementById(id);
+		const key = dom.elem(id) ? id.id : id;
 		const ctx = node.getContext('2d');
 
 		if (chartRegistry.hasOwnProperty(key))

@@ -1,7 +1,8 @@
 'use strict';
 'require form';
+'require view';
 
-return L.view.extend({
+return view.extend({
 	render: function() {
 		let m, s, o;
 

@@ -1,6 +1,9 @@
 'use strict';
 'require rpc';
 'require fs';
+'require baseclass';
+'require poll';
+'require view';
 
 const callLogRead = rpc.declare({
 	object: 'log',
@@ -10,7 +13,7 @@ const callLogRead = rpc.declare({
 });
 
 function Logview(logtag, name) {
-	return L.view.extend({
+	return view.extend({
 		load: () => Promise.resolve(),
 
 		render: function () {
@@ -51,7 +54,7 @@ function Logview(logtag, name) {
 			};
 
 			this._pollFn = pollFn;
-			L.Poll.add(pollFn);
+			poll.add(pollFn);
 
 			return E('div', { class: 'cbi-map' }, [
 				E('div', { class: 'cbi-section' }, [
@@ -69,7 +72,7 @@ function Logview(logtag, name) {
 
 		unload: function () {
 			if (this._pollFn) {
-				L.Poll.remove(this._pollFn);
+				poll.remove(this._pollFn);
 				this._pollFn = null;
 			}
 		},
@@ -80,4 +83,4 @@ function Logview(logtag, name) {
 	});
 }
 
-return L.Class.extend({ Logview });
+return baseclass.extend({ Logview });

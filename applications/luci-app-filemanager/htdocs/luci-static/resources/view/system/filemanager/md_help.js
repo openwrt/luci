@@ -1,4 +1,6 @@
-return L.Class.extend({
+'require baseclass';
+
+return baseclass.extend({
 	// Define the Help content in Markdown format
 	helpContentMarkdown: `
 # LuCI OpenWrt File Manager Application Help

@@ -34,7 +34,7 @@ return view.extend({
 
 	render([logread, uc, stats, data, zones, cache]) {
 
-		L.Poll.add(() => {
+		poll.add(() => {
 			return L.resolveDefault(fs.exec_direct(logread.path, ['-e', 'unbound:'])).then(function(res) {
 				const log = document.getElementById("logfile");
 				log.value = res ? res.trim() : _('No related logs yet!');
@@ -44,14 +44,14 @@ return view.extend({
 
 		if (uc.path) {
 			// Stats
-			L.Poll.add(() => {
+			poll.add(() => {
 				return L.resolveDefault(fs.exec_direct('/usr/sbin/unbound-control', ['-c', '/var/lib/unbound/unbound.conf', 'stats_noreset'])).then(function(res) {
 					const stats = document.getElementById("stats");
 					stats.value = res ? res.trim() : _('No stats yet!');
 				});
 			});
 			// Local Data
-			L.Poll.add(() => {
+			poll.add(() => {
 				return L.resolveDefault(fs.exec_direct('/usr/sbin/unbound-control', ['-c', '/var/lib/unbound/unbound.conf', 'list_local_data'])).then(function(res) {
 					const ld = document.getElementById("local_data");
 					ld.value = res ? res.trim() : _('No local data yet!');
@@ -59,7 +59,7 @@ return view.extend({
 				});
 			});
 			// Zones Data
-			L.Poll.add(() => {
+			poll.add(() => {
 				return L.resolveDefault(fs.exec_direct('/usr/sbin/unbound-control', ['-c', '/var/lib/unbound/unbound.conf', 'list_local_zones'])).then(function(res) {
 					const zd = document.getElementById("zones_data");
 					zd.value = res ? res.trim() :_('No zones data yet!');
@@ -67,7 +67,7 @@ return view.extend({
 				});
 			});
 			// Cache Dump
-			L.Poll.add(() => {
+			poll.add(() => {
 				return L.resolveDefault(fs.exec_direct('/usr/sbin/unbound-control', ['-c', '/var/lib/unbound/unbound.conf', 'dump_cache'])).then(function(res) {
 					const dc = document.getElementById("cache_dump");
 					dc.value = res ? (res.length > 262144 ? _('Unbound cache is too large to display in LuCI.') : res.trim()) : _('No cache dump yet!');

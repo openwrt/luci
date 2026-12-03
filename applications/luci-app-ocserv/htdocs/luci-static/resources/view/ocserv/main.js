@@ -2,6 +2,7 @@
 'require form';
 'require fs';
 'require rpc';
+'require view';
 
 /* OpenConnect VPN JavaScript for LuCI 
    Converted from Lua to JavaScript by @systemcrash
@@ -15,7 +16,7 @@ const callRcInit = rpc.declare({
 	params: [ 'name', 'action' ],
 });
 
-return L.view.extend({
+return view.extend({
 	load() {
 		return Promise.all([
 			L.resolveDefault(fs.read('/proc/net/ipv6_route'), null),

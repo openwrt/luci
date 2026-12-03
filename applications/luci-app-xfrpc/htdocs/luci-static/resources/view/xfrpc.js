@@ -4,6 +4,7 @@
 'require form';
 'require rpc';
 'require tools.widgets as widgets';
+'require poll';
 
 const callServiceList = rpc.declare({
 	object: 'service',
@@ -45,7 +46,7 @@ return view.extend({
 		s = m.section(form.NamedSection, '_status');
 		s.anonymous = true;
 		s.render = function (section_id) {
-			L.Poll.add(function () {
+			poll.add(function () {
 				return L.resolveDefault(getServiceStatus()).then(function(res) {
 					var view = document.getElementById("service_status");
 					view.innerHTML = renderStatus(res);

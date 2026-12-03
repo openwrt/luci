@@ -1,4 +1,6 @@
 // See https://github.com/acmesh-official/acme.sh/wiki/DNS-API-Structural-Info-description
+'require baseclass';
+
 class DnsApiInfo {
 	Id = '';
 	Name = '';
@@ -105,6 +107,6 @@ function fieldMultiLines(lines, fieldVal) {
 	return fieldVal;
 }
 
-return L.Class.extend({
+return baseclass.extend({
 	parseFile: parseFile,
 });

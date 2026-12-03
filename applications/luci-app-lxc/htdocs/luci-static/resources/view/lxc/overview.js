@@ -11,8 +11,9 @@
 'require tools.widgets as widgets';
 'require request';
 'require poll';
+'require view';
 
-return L.view.extend({
+return view.extend({
 	load() {
 		return Promise.all([
 

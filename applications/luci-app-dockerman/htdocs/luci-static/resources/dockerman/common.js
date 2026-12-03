@@ -6,6 +6,7 @@
 'require rpc';
 'require view';
 'require dockerman.api as jsapi';
+'require baseclass';
 
 /*
 Copyright 2026
@@ -1398,7 +1399,7 @@ const preferApi = (apiMethod, rpcMethod) => (...args) => {
 	return apiReady.then(([ok, host]) => ok ? apiMethod(...args) : rpcMethod(...args));
 };
 
-return L.Class.extend({
+return baseclass.extend({
 	Types: Types,
 	ActionTypes: ActionTypes,
 	ansiToHtml: ansiToHtml,

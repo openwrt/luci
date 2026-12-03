@@ -5,6 +5,7 @@
 'require ui';
 'require uci';
 'require tools.widgets as widgets';
+'require poll';
 
 const callGetStatus = rpc.declare({ object: 'tailscale', method: 'get_status' });
 const callGetSettings = rpc.declare({ object: 'tailscale', method: 'get_settings' });
@@ -168,7 +169,7 @@ function ensureStatusPoller() {
 		return;
 
 	statusPollerRegistered = true;
-	L.Poll.add(function () { return pollRunningStatus(); }, 10);
+	poll.add(function () { return pollRunningStatus(); }, 10);
 }
 
 // Poll the background firewall job until it finishes. A poll that fails
@@ -186,7 +187,7 @@ function pollFirewallJob(runId, timeoutSec) {
 				return false;
 			finished = true;
 			clearTimeout(timer);
-			L.Poll.remove(poll);
+			poll.remove(tick);
 			return true;
 		}
 
@@ -239,7 +240,7 @@ function pollFirewallJob(runId, timeoutSec) {
 			});
 		}
 
-		function poll() {
+		function tick() {
 			if (finished)
 				return Promise.resolve();
 			// a dropped connection during the reload is expected: leave it to
@@ -247,15 +248,15 @@ function pollFirewallJob(runId, timeoutSec) {
 			return check().catch(function() {});
 		}
 
-		// L.Poll skips a tick while the previous call is still pending, so a
+		// The poll class skips a tick while the previous call is still pending, so a
 		// request that never settles would stop the polling loop entirely.
 		// The timer is what actually ends the wait.
 		const timer = setTimeout(function() {
 			giveUp(_('Timed out waiting for the firewall reload'));
 		}, (timeoutSec || 30) * 1000);
 
-		L.Poll.add(poll, 2);
-		poll();
+		poll.add(tick, 2);
+		tick();
 	});
 }
 

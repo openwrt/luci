@@ -21,7 +21,7 @@ var testsnmptrapd = function() {
 	});
 };
 
-return L.view.extend({
+return view.extend({
 	load: function() {
 		return Promise.all([
 			testlibssl(),

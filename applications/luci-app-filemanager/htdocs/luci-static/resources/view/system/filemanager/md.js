@@ -1,3 +1,4 @@
+'require baseclass';
 
 /**
  * Parses a limited subset of Markdown and converts it to HTML.
@@ -151,6 +152,6 @@ function escapeHtml(text) {
 	});
 }
 
-return L.Class.extend({
+return baseclass.extend({
 	parseMarkdown: parseMarkdown,
 });

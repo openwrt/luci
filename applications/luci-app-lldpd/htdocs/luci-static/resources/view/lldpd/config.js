@@ -13,6 +13,7 @@
 'require ui';
 'require uci';
 'require tools.widgets as widgets';
+'require view';
 
 const callInitList = rpc.declare({
 	object: 'luci',
@@ -55,7 +56,7 @@ const validateioentries = function(section_id, value) {
 	return true;
 };
 
-return L.view.extend({
+return view.extend({
 	__init__() {
 		this.super('__init__', arguments);
 

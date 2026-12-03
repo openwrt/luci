@@ -4,6 +4,7 @@
 'require uci';
 'require view.dashboard.lib.charts as charts';
 'require view.dashboard.lib.history as history';
+'require dom';
 
 const read = rpc.declare({ object: 'luci.dashboard.temperature', method: 'read', params: [ 'since', 'id' ], expect: { '': {} } });
 const temperature = value => Number.isFinite(value) ? '%.1f °C'.format(value) : '—';
@@ -374,8 +375,8 @@ return baseclass.extend({
 			series
 		});
 		if (h.plot.firstChild !== h.lines)
-			L.dom.content(h.plot, h.lines);
-		L.dom.content(h.legend, charts.legend(legend));
+			dom.content(h.plot, h.lines);
+		dom.content(h.legend, charts.legend(legend));
 		h.message.textContent = (!fresh && !fanFresh) ? _('Temperature temporarily unavailable')
 			: !series.length ? _('Selected sensors are unavailable') : '';
 		return h.node;

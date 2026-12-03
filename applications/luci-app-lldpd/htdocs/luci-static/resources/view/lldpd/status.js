@@ -11,6 +11,7 @@
 'require lldpd';
 'require dom';
 'require poll';
+'require view';
 
 const callLLDPStatus = rpc.declare({
 	object: 'luci.lldpd',
@@ -28,7 +29,7 @@ const dataMap = {
 	},
 };
 
-return L.view.extend({
+return view.extend({
 	__init__() {
 		this.super('__init__', arguments);
 

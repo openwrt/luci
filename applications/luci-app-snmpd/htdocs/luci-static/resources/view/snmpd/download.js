@@ -15,7 +15,7 @@ var mibDownload = rpc.declare({
 	reject: true
 });
 
-return L.view.extend({
+return view.extend({
 	handleMIB: function(name) {
 		const base = '/usr/share/snmp/mibs/';
 		const fileName = name;
