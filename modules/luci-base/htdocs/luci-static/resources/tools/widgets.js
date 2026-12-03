@@ -4,6 +4,7 @@
 'require network';
 'require firewall';
 'require fs';
+'require uci';
 
 
 /**
@@ -13,6 +14,29 @@
 function getUsers() {
     return fs.lines('/etc/passwd').then(function(lines) {
         return lines.map(function(line) { return line.split(/:/)[0] });
+    });
+}
+
+/**
+ * Get the LuCI logins from the login sections in `/etc/config/rpcd`.
+ * A login whose password is `$p$<user>` uses that Unix account's
+ * password; `unix` names the account, and is null for a login that
+ * keeps its own password hash. The caller's ACL must allow reading the
+ * rpcd uci config.
+ * @returns {Promise<{username: string, unix: ?string}[]>}
+ */
+function getLogins() {
+    return uci.load('rpcd').then(function() {
+        return uci.sections('rpcd', 'login').filter(function(s) {
+            return s.username;
+        }).map(function(s) {
+            var pw = s.password ?? '';
+
+            return {
+                username: s.username,
+                unix: pw.startsWith('$p$') ? pw.substring(3) : null
+            };
+        });
     });
 }
 
@@ -733,7 +757,11 @@ var CBIUserSelect = form.ListValue.extend({
 
 	load(section_id) {
 		return Promise.all([
-			getUsers(),
+			this.userlist == 'rpcd'
+				? getLogins().then(function(logins) {
+					return logins.map(function(l) { return l.username });
+				})
+				: getUsers(),
 			this.groups ? getGroups() : []
 		]).then(L.bind(function(res) {
 			var users = res[0],
@@ -814,4 +842,5 @@ return L.Class.extend({
 	DeviceSelect: CBIDeviceSelect,
 	UserSelect: CBIUserSelect,
 	GroupSelect: CBIGroupSelect,
+	getLogins: getLogins,
 });
