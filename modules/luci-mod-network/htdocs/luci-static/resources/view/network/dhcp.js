@@ -89,6 +89,26 @@ const CBILease6Status = form.DummyValue.extend({
 	}
 });
 
+const CBISelfGeneratedStatus = form.DummyValue.extend({
+	renderWidget(section_id, option_id, cfgvalue) {
+		return E([
+			E('h4', _('Self-generated IPv6 Addresses')),
+			E('table', { 'id': 'self_generated_status_table', 'class': 'table' }, [
+				E('tr', { 'class': 'tr table-titles' }, [
+					E('th', { 'class': 'th' }, _('Interface')),
+					E('th', { 'class': 'th' }, _('Hostname')),
+					E('th', { 'class': 'th' }, _('IPv6 addresses')),
+					E('th', { 'class': 'th' }, _('DUID')),
+					E('th', { 'class': 'th' }, _('Remaining time'))
+				]),
+				E('tr', { 'class': 'tr placeholder' }, [
+					E('td', { 'class': 'td' }, E('em', _('Collecting data...')))
+				])
+			])
+		]);
+	}
+});
+
 function calculateNetwork(addr, mask) {
 	addr = validation.parseIPv4(String(addr));
 
@@ -300,43 +320,55 @@ return view.extend({
 						E('em', _('There are no active leases'))
 					);
 
+					const lease6Columns = function(lease, self_generated) {
+						let exp;
+
+						if (lease.expires === false)
+							exp = E('em', _('unlimited'));
+						else if (lease.expires <= 0)
+							exp = E('em', _('expired'));
+						else
+							exp = '%t'.format(lease.expires);
+
+						const hint = lease.macaddr ? hosts[lease.macaddr] : null;
+						const name = hint ? (hint.name || L.toArray(hint.ipaddrs || hint.ipv4)[0] || L.toArray(hint.ip6addrs || hint.ipv6)[0]) : null;
+						let host = null;
+
+						if (name && lease.hostname && lease.hostname != name && lease.ip6addr != name)
+							host = '%s (%s)'.format(lease.hostname, name);
+						else if (lease.hostname)
+							host = lease.hostname;
+						else if (name)
+							host = name;
+
+						const columns = [
+							'%h'.format(host || '-'),
+							lease.ip6addrs ? lease.ip6addrs.join('<br />') : lease.ip6addr,
+							lease.duid,
+							exp
+						];
+
+						if (!self_generated)
+							columns.splice(3, 0, lease.iaid);
+
+						if (L.hasSystemFeature('odhcpd', 'dhcpv6'))
+							columns.unshift(lease.interface || '-');
+
+						return columns;
+					};
+
 					cbi_update_table('#lease6_status_table',
-						leases6.map(function(lease) {
-							let exp;
-
-							if (lease.expires === false)
-								exp = E('em', _('unlimited'));
-							else if (lease.expires <= 0)
-								exp = E('em', _('expired'));
-							else
-								exp = '%t'.format(lease.expires);
-
-							const hint = lease.macaddr ? hosts[lease.macaddr] : null;
-							const name = hint ? (hint.name || L.toArray(hint.ipaddrs || hint.ipv4)[0] || L.toArray(hint.ip6addrs || hint.ipv6)[0]) : null;
-							let host = null;
-
-							if (name && lease.hostname && lease.hostname != name && lease.ip6addr != name)
-								host = '%s (%s)'.format(lease.hostname, name);
-							else if (lease.hostname)
-								host = lease.hostname;
-							else if (name)
-								host = name;
-
-							const columns = [
-								'%h'.format(host || '-'),
-								lease.ip6addrs ? lease.ip6addrs.join('<br />') : lease.ip6addr,
-								lease.duid,
-								lease.iaid,
-								exp
-							];
-
-							if (L.hasSystemFeature('odhcpd', 'dhcpv6'))
-								columns.unshift(lease.interface || '-');
-
-							return columns;
-						}),
+						leases6.filter(lease => !lease.self_generated)
+							.map(lease => lease6Columns(lease, false)),
 						E('em', _('There are no active leases'))
 					);
+
+					if (L.hasSystemFeature('odhcpd', 'dhcpv6'))
+						cbi_update_table('#self_generated_status_table',
+							leases6.filter(lease => lease.self_generated)
+								.map(lease => lease6Columns(lease, true)),
+							E('em', _('There are no self-generated addresses'))
+						);
 				});
 			});
 
@@ -1119,5 +1151,8 @@ return view.extend({
 
 		if (has_dhcpv6)
 			s.option(CBILease6Status, '__status6__');
+
+		if (L.hasSystemFeature('odhcpd', 'dhcpv6'))
+			s.option(CBISelfGeneratedStatus, '__status6_self_generated__');
 	}
 });
