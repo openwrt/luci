@@ -30,9 +30,9 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: latest
+          node-version: 26
 
-      # ESLint and its plugins in the versions package.json asks for
+      # ESLint and its plugins in the versions package.json pins
       - name: Install ESLint
         run: npm install --no-audit --no-fund
 
