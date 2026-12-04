@@ -7,31 +7,34 @@
 
 /*
  * Page to manage the 2FA keys. Every call goes to the rpcd object
- * luci.2fa, which works on the user of the current session.
+ * luci.2fa, which works on the user of the current session. Only root
+ * gets the list of all users and may select one of them to set up or
+ * remove the key.
  */
 
 var rpcMethods = {
 	status: rpc.declare({
 		object: 'luci.2fa',
 		method: 'status',
+		params: { username: null },
 		reject: true
 	}),
 	generate: rpc.declare({
 		object: 'luci.2fa',
 		method: 'generate',
-		params: { type: null, step: null, code: null },
+		params: { username: null, type: null, step: null, code: null },
 		reject: true
 	}),
 	confirm: rpc.declare({
 		object: 'luci.2fa',
 		method: 'confirm',
-		params: { code: null },
+		params: { username: null, code: null },
 		reject: true
 	}),
 	remove: rpc.declare({
 		object: 'luci.2fa',
 		method: 'remove',
-		params: { code: null },
+		params: { username: null, code: null },
 		reject: true
 	})
 };
@@ -104,11 +107,14 @@ return view.extend({
 	},
 
 	/*
-	 * Show the settings again. Scroll to the top, as the error messages
-	 * are there.
+	 * Show the settings of the given user again. Scroll to the top, as
+	 * the form and error messages are there, while the user table of
+	 * root is at the bottom.
 	 */
-	reload() {
-		return callAction('status').then(L.bind(function(status) {
+	reload(username) {
+		return callAction('status', {
+			username: username
+		}).then(L.bind(function(status) {
 			dom.content(this.node, this.renderPage(status));
 		}, this)).catch(L.bind(this.showError, this)).finally(function() {
 			window.scrollTo(0, 0);
@@ -146,6 +152,7 @@ return view.extend({
 
 	handleGenerate(status, code) {
 		var params = {
+			username: status.username,
 			type: document.getElementById('tfa-type').value,
 			step: +(document.getElementById('tfa-step').value || 30)
 		};
@@ -155,7 +162,11 @@ return view.extend({
 
 		return callAction('generate', params).then(L.bind(function(data) {
 			ui.hideModal();
-			this.showPending(data);
+
+			if (data.stored)
+				this.showStored(data);
+			else
+				this.showPending(data);
 		}, this)).catch(L.bind(this.showError, this));
 	},
 
@@ -173,6 +184,28 @@ return view.extend({
 				E('code', { 'style': 'word-break:break-all' }, uri)
 			])
 		];
+	},
+
+	/*
+	 * Root has set up the key of another user, it is stored already.
+	 * Show it, so it can be handed over to the user.
+	 */
+	showStored(data) {
+		ui.showModal(_('Key stored'), [
+			E('p', {}, _('The new key of the user %s is stored.').format(data.username)),
+			E('p', {}, _('Give the QR code, the URL or the secret key to the user to add the key to the authenticator app.')),
+			E('p', {}, _('The user needs a code from this key at the next login.')),
+			...this.renderKey(data),
+			E('div', { 'class': 'right' }, [
+				E('button', {
+					'class': 'btn',
+					'click': ui.createHandlerFn(this, function() {
+						ui.hideModal();
+						return this.reload(data.username);
+					})
+				}, [ _('Close') ])
+			])
+		]);
 	},
 
 	/*
@@ -210,10 +243,11 @@ return view.extend({
 					'class': 'btn cbi-button-positive',
 					'click': ui.createHandlerFn(this, function() {
 						return callAction('confirm', {
+							username: data.username,
 							code: input.value.trim()
 						}).then(L.bind(function() {
 							ui.hideModal();
-							return this.reload();
+							return this.reload(data.username);
 						}, this)).catch(L.bind(this.showError, this));
 					})
 				}, [ _('Activate') ])
@@ -223,16 +257,105 @@ return view.extend({
 		input.focus();
 	},
 
-	handleRemove(code) {
-		var params = {};
+	handleRemove(username, code) {
+		var params = { username: username };
 
 		if (code != null)
 			params.code = code;
 
 		return callAction('remove', params).then(L.bind(function() {
 			ui.hideModal();
-			return this.reload();
+			return this.reload(username);
 		}, this)).catch(L.bind(this.showError, this));
+	},
+
+	/* Root removes the key of another user without a code */
+	confirmRemove(username) {
+		ui.showModal(_('Remove key'), [
+			E('p', {}, _('Remove the key of the user %s?').format(username)),
+			E('p', {}, _('The user can log in without a code afterwards.')),
+			E('div', { 'class': 'right' }, [
+				E('button', { 'class': 'btn', 'click': ui.hideModal }, [ _('Cancel') ]),
+				' ',
+				E('button', {
+					'class': 'btn cbi-button-negative',
+					'click': ui.createHandlerFn(this, 'handleRemove', username, null)
+				}, [ _('Remove key') ])
+			])
+		]);
+	},
+
+	/*
+	 * Root replaces the key of another user, the new key is stored
+	 * right away
+	 */
+	confirmReplace(status) {
+		ui.showModal(_('Generate new key'), [
+			E('p', {}, _('Replace the key of the user %s?').format(status.username)),
+			E('p', {}, _('The old key stops working right away.')),
+			E('div', { 'class': 'right' }, [
+				E('button', { 'class': 'btn', 'click': ui.hideModal }, [ _('Cancel') ]),
+				' ',
+				E('button', {
+					'class': 'btn cbi-button-negative',
+					'click': ui.createHandlerFn(this, 'handleGenerate', status, null)
+				}, [ _('Replace') ])
+			])
+		]);
+	},
+
+	/*
+	 * List all users for root, with buttons to select a user and to
+	 * remove the key of a user who lost access to the app.
+	 */
+	renderUsers(status) {
+		var table = E('table', { 'class': 'table' }, [
+			E('tr', { 'class': 'tr table-titles' }, [
+				E('th', { 'class': 'th' }, [ _('User') ]),
+				E('th', { 'class': 'th' }, [ _('Status') ]),
+				E('th', { 'class': 'th cbi-section-actions' }, [ ' ' ])
+			])
+		]);
+		var rows = (status.users || []).map(L.bind(function(user) {
+			var state = _('No key');
+			var selected = (user.username == status.username);
+			var name = user.username;
+			var actions = [
+				E('button', {
+					'class': 'btn cbi-button-edit',
+					'disabled': selected || null,
+					'click': ui.createHandlerFn(this, 'reload', user.username)
+				}, [ _('Edit') ])
+			];
+
+			/* Mark the user whose settings are shown above */
+			if (selected)
+				name = E('strong', {}, user.username);
+
+			if (user.configured) {
+				if (user.type == 'hotp')
+					state = _('HOTP (Counter-based)');
+				else
+					state = _('TOTP (Time-based)');
+			}
+
+			if (user.configured && user.username != 'root') {
+				actions.push(' ');
+				actions.push(E('button', {
+					'class': 'btn cbi-button-negative',
+					'click': ui.createHandlerFn(this, 'confirmRemove', user.username)
+				}, [ _('Remove key') ]));
+			}
+
+			return [ name, state, E('div', {}, actions) ];
+		}, this));
+
+		cbi_update_table(table, rows, E('em', {}, _('No users found.')));
+
+		return E('div', { 'class': 'cbi-section' }, [
+			E('h3', {}, _('Users')),
+			table
+		]);
 	},
 
 	renderPage(status) {
@@ -311,17 +434,26 @@ return view.extend({
 			stepRow
 		]));
 
-		/* Replacing or removing the own key requires a code from it */
-		if (status.configured) {
+		/*
+		 * Replacing or removing the own key requires a code from it,
+		 * root works on other users without their code.
+		 */
+		if (status.configured && status.self) {
 			removeHandler = function() {
-				this.askCurrentCode(status, _('Remove key'), L.bind(this.handleRemove, this));
+				this.askCurrentCode(status, _('Remove key'), L.bind(this.handleRemove, this, status.username));
 			};
 			generateHandler = function() {
 				this.askCurrentCode(status, _('Generate new key'), L.bind(this.handleGenerate, this, status));
 			};
 		}
 		else {
+			removeHandler = function() {
+				this.confirmRemove(status.username);
+			};
 			generateHandler = function() {
+				if (status.configured)
+					return this.confirmReplace(status);
+
 				return this.handleGenerate(status, null);
 			};
 		}
@@ -347,6 +479,9 @@ return view.extend({
 				}, [ _('Generate new key') ])
 			]));
 		}
+
+		if (status.root)
+			body.push(this.renderUsers(status));
 
 		return body;
 	},

@@ -6,7 +6,8 @@
 /*
  * rpcd backend of the page to manage the 2FA keys. A user works on the
  * own key only, the user is taken from the session of the call
- * (ubus_rpc_session).
+ * (ubus_rpc_session). Only root may name another user with the
+ * argument username, to set up or remove the key of any user.
  *
  * This is an exec plugin on purpose: it runs as own process, so it can
  * look up the session at rpcd while rpcd waits for the reply.
@@ -20,10 +21,11 @@ import { connect } from 'ubus';
 import { syslog, LOG_ERR } from 'log';
 import {
 	generate_secret, verify_totp, verify_hotp,
-	find_user, get_user
+	find_user, get_user, list_users
 } from 'luci.2fa';
 
 const PLUGIN_UUID = 'bb4ea47fcffb44ec9bb3d3673c9b4ed2';
+const ROOT_USER = 'root';
 const CONFIG_FILE = '/etc/config/2fa';
 
 /* Failed code checks per session before the actions are locked */
@@ -71,8 +73,24 @@ function session_unset(sid, keys) {
 }
 
 /*
- * Common checks of all calls: a session with a valid user. Returns the
- * request or a string with the error.
+ * Return the user to work on. This is the session user unless root
+ * names another user with the argument username. Returns null if the
+ * call is not allowed.
+ */
+function target_user(user, name) {
+	if (name == null || name == '' || name == user)
+		return user;
+
+	if (user != ROOT_USER || !valid_username(name))
+		return null;
+
+	return name;
+}
+
+/*
+ * Common checks of all calls: a session with a valid user and an
+ * allowed target user. Returns the request or a string with the
+ * error.
  */
 function prepare(args) {
 	let sid = args.ubus_rpc_session;
@@ -86,7 +104,12 @@ function prepare(args) {
 	if (!valid_username(user))
 		return 'Unsupported user name';
 
-	return { sid, user, values };
+	let target = target_user(user, args.username);
+
+	if (!target)
+		return 'Permission denied';
+
+	return { sid, user, target, values };
 }
 
 function locked_seconds(values) {
@@ -136,6 +159,29 @@ function clear_failures(req) {
 }
 
 /*
+ * Return all users root can manage: the LuCI logins from the rpcd
+ * config and every user with a key.
+ */
+function all_users(uci) {
+	let users = {};
+
+	uci.foreach('rpcd', 'login', (s) => {
+		if (valid_username(s.username))
+			users[s.username] = { username: s.username, configured: false };
+	});
+
+	for (let u in list_users(uci)) {
+		users[u.username] = {
+			username: u.username,
+			configured: true,
+			type: u.type
+		};
+	}
+
+	return map(sort(keys(users)), (name) => users[name]);
+}
+
+/*
  * Check a code against the given settings. Returns null if the code
  * does not match. On a match returns the HOTP counter to store next,
  * or true for TOTP.
@@ -154,11 +200,12 @@ function check_code(settings, code) {
 }
 
 /*
- * Changing an existing key requires a code from that key, so a taken
- * over session can not replace or remove it.
+ * Changing an existing key of the own user requires a code from that
+ * key, so a taken over session can not replace or remove it. Root
+ * works on other users without their code.
  */
 function needs_current_code(req, settings) {
-	return settings != null;
+	return settings != null && req.target == req.user;
 }
 
 /*
@@ -219,7 +266,7 @@ function store_key(username, settings) {
 
 const methods = {
 	status: {
-		args: {},
+		args: { username: 'username' },
 		call: function(args) {
 			let req = prepare(args);
 
@@ -227,31 +274,38 @@ const methods = {
 				return fail(req);
 
 			let uci = cursor();
-			let settings = get_user(uci, req.user);
+			let settings = get_user(uci, req.target);
 			let active = (
 				uci.get('luci_plugins', 'global', 'enabled') == '1' &&
 				uci.get('luci_plugins', 'global', 'auth_login_enabled') == '1' &&
 				uci.get('luci_plugins', PLUGIN_UUID, 'enabled') == '1'
 			);
-
-			return {
-				username: req.user,
+			let result = {
+				username: req.target,
+				self: (req.target == req.user),
+				root: (req.user == ROOT_USER),
 				active: active,
 				configured: !!settings,
 				type: settings?.type ?? 'totp',
 				step: settings?.step ?? 30
 			};
+
+			if (result.root)
+				result.users = all_users(uci);
+
+			return result;
 		}
 	},
 
 	/*
-	 * Create a new key. The key is kept in the session only and written
-	 * to the config by confirm once a code from the new key was
-	 * entered, so a key that never reached the app can not lock the
-	 * user out.
+	 * Create a new key. The key of the own user is kept in the session
+	 * only and written to the config by confirm once a code from the
+	 * new key was entered, so a key that never reached the app can not
+	 * lock the user out. Root sets up the key of another user without
+	 * the app of that user, so it is stored right away.
 	 */
 	generate: {
-		args: { type: 'totp', step: 30, code: 'code' },
+		args: { username: 'username', type: 'totp', step: 30, code: 'code' },
 		call: function(args) {
 			let req = prepare_write(args);
 
@@ -268,7 +322,7 @@ const methods = {
 				return fail('Invalid time step');
 
 			let uci = cursor();
-			let settings = get_user(uci, req.user);
+			let settings = get_user(uci, req.target);
 
 			if (needs_current_code(req, settings) &&
 			    !check_current_code(uci, req, settings, args.code))
@@ -279,9 +333,29 @@ const methods = {
 			if (!key)
 				return fail('Unable to generate key');
 
+			if (req.target != req.user) {
+				let error = store_key(req.target, {
+					key: key,
+					type: otp_type,
+					step: step,
+					counter: 0
+				});
+
+				if (error)
+					return fail(error);
+
+				return {
+					username: req.target,
+					key: key,
+					type: otp_type,
+					step: step,
+					stored: true
+				};
+			}
+
 			session_set(req.sid, {
 				tfa_pending: {
-					username: req.user,
+					username: req.target,
 					key: key,
 					type: otp_type,
 					step: step
@@ -289,7 +363,7 @@ const methods = {
 			});
 
 			return {
-				username: req.user,
+				username: req.target,
 				key: key,
 				type: otp_type,
 				step: step
@@ -298,7 +372,7 @@ const methods = {
 	},
 
 	confirm: {
-		args: { code: 'code' },
+		args: { username: 'username', code: 'code' },
 		call: function(args) {
 			let req = prepare_write(args);
 
@@ -308,7 +382,7 @@ const methods = {
 			let pending = req.values.tfa_pending;
 
 			if (type(pending) != 'object' || !pending.key ||
-			    pending.username != req.user)
+			    pending.username != req.target)
 				return fail('No pending key');
 
 			let settings = {
@@ -324,7 +398,7 @@ const methods = {
 				return fail('Invalid code');
 			}
 
-			let error = store_key(req.user, settings);
+			let error = store_key(req.target, settings);
 
 			if (error)
 				return fail(error);
@@ -337,7 +411,7 @@ const methods = {
 	},
 
 	remove: {
-		args: { code: 'code' },
+		args: { username: 'username', code: 'code' },
 		call: function(args) {
 			let req = prepare_write(args);
 
@@ -345,7 +419,7 @@ const methods = {
 				return fail(req);
 
 			let uci = cursor();
-			let settings = get_user(uci, req.user);
+			let settings = get_user(uci, req.target);
 
 			if (!settings)
 				return fail('No key configured');

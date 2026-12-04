@@ -211,3 +211,20 @@ export function get_user(uci, username) {
 		counter: counter
 	};
 }
+
+/* Return the names and OTP types of all users with a key */
+export function list_users(uci) {
+	let users = [];
+
+	uci.foreach('2fa', 'user', (s) => {
+		if (!s.username || !s.key)
+			return;
+
+		push(users, {
+			username: s.username,
+			type: (s.type == 'hotp') ? 'hotp' : 'totp'
+		});
+	});
+
+	return users;
+}
