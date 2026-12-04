@@ -79,7 +79,9 @@ return view.extend({
 		s.addremove = true;
 
 		s.option(form.Value, 'name', _('Name'));
-		o = s.option(form.Value, 'path', _('Path'));
+
+		o = s.option(widgets.FolderSelect, 'path', _('Path'));
+		o.rootPath = '/mnt';
 		if (stats[0] && stats[1]) {
 			o.titleref = L.url('admin', 'system', 'mounts');
 		}
