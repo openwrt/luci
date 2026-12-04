@@ -5,10 +5,6 @@
 'require rpc';
 'require librespeed.common as lscommon';
 
-/* The alias comes from the require above; the repo eslint config only
- * knows the stock module names. */
-/* global lscommon */
-
 const callStart = rpc.declare({
 	object: 'librespeed',
 	method: 'start',
