@@ -26,6 +26,10 @@ import {
 const PLUGIN_UUID = 'bb4ea47fcffb44ec9bb3d3673c9b4ed2';
 const CONFIG_FILE = '/etc/config/2fa';
 
+/* Failed code checks per session before the actions are locked */
+const MAX_FAILURES = 5;
+const LOCKOUT_SECONDS = 300;
+
 let ubus = connect();
 
 function fail(message) {
@@ -85,6 +89,52 @@ function prepare(args) {
 	return { sid, user, values };
 }
 
+function locked_seconds(values) {
+	let until = +(values.tfa_locked_until ?? 0);
+	let now = time();
+
+	if (until > now)
+		return until - now;
+
+	return 0;
+}
+
+/*
+ * Common checks of all write calls, additionally to prepare(): no
+ * running lockout. Returns the request or a string with the error.
+ */
+function prepare_write(args) {
+	let req = prepare(args);
+
+	if (type(req) == 'string')
+		return req;
+
+	let wait = locked_seconds(req.values);
+
+	if (wait > 0)
+		return sprintf('Too many failed attempts, retry in %d seconds', wait);
+
+	return req;
+}
+
+function record_failure(req) {
+	let failures = +(req.values.tfa_failures ?? 0) + 1;
+
+	if (failures >= MAX_FAILURES) {
+		session_set(req.sid, {
+			tfa_failures: 0,
+			tfa_locked_until: time() + LOCKOUT_SECONDS
+		});
+		return;
+	}
+
+	session_set(req.sid, { tfa_failures: failures });
+}
+
+function clear_failures(req) {
+	session_set(req.sid, { tfa_failures: 0, tfa_locked_until: 0 });
+}
+
 /*
  * Check a code against the given settings. Returns null if the code
  * does not match. On a match returns the HOTP counter to store next,
@@ -118,14 +168,17 @@ function needs_current_code(req, settings) {
 function check_current_code(uci, req, settings, code) {
 	let result = check_code(settings, code);
 
-	if (result == null)
+	if (result == null) {
+		record_failure(req);
 		return false;
+	}
 
 	if (settings.type == 'hotp') {
 		uci.set('2fa', settings.sid, 'counter', '' + result);
 		uci.commit('2fa');
 	}
 
+	clear_failures(req);
 	return true;
 }
 
@@ -200,7 +253,7 @@ const methods = {
 	generate: {
 		args: { type: 'totp', step: 30, code: 'code' },
 		call: function(args) {
-			let req = prepare(args);
+			let req = prepare_write(args);
 
 			if (type(req) == 'string')
 				return fail(req);
@@ -247,7 +300,7 @@ const methods = {
 	confirm: {
 		args: { code: 'code' },
 		call: function(args) {
-			let req = prepare(args);
+			let req = prepare_write(args);
 
 			if (type(req) == 'string')
 				return fail(req);
@@ -266,14 +319,17 @@ const methods = {
 			};
 			let result = check_code(settings, args.code);
 
-			if (result == null)
+			if (result == null) {
+				record_failure(req);
 				return fail('Invalid code');
+			}
 
 			let error = store_key(req.user, settings);
 
 			if (error)
 				return fail(error);
 
+			clear_failures(req);
 			session_unset(req.sid, [ 'tfa_pending' ]);
 
 			return { result: true };
@@ -283,7 +339,7 @@ const methods = {
 	remove: {
 		args: { code: 'code' },
 		call: function(args) {
-			let req = prepare(args);
+			let req = prepare_write(args);
 
 			if (type(req) == 'string')
 				return fail(req);
