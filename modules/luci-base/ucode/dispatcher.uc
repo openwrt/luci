@@ -612,6 +612,9 @@ function resolve_firstchild(node, session, login_allowed, ctx) {
 							candidate = child;
 							candidate_ctx = child_ctx;
 						}
+						else if (child_ctx.acl_denied) {
+							ctx.acl_denied = true;
+						}
 					}
 				}
 				else if (!child.firstchild_ineligible) {
@@ -621,6 +624,14 @@ function resolve_firstchild(node, session, login_allowed, ctx) {
 					}
 				}
 			}
+		}
+		else if (session && child.title && !child.firstchild_ineligible) {
+			/*
+			 * Remember that a page exists but is not accessible for
+			 * the logged in user, to tell this apart from a missing
+			 * page.
+			 */
+			ctx.acl_denied = true;
 		}
 	}
 
@@ -873,6 +884,12 @@ function run_action(request_path, lang, tree, resolved, action) {
 			error404("No root node was registered, this usually happens if no module was installed.\n" +
 			         "Install luci-mod-admin-full and retry. " +
 			         "If the module is already installed, try removing the /tmp/luci-indexcache file.");
+			break;
+		}
+
+		if (resolved.ctx.acl_denied) {
+			http.status(403, 'Forbidden');
+			runtime.render('error403', {});
 			break;
 		}
 
