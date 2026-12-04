@@ -166,6 +166,15 @@ return network.registerProtocol('wireguard', {
 		o.nocreate = true;
 		o.optional = true;
 
+		o = s.taboption('general', form.Flag, 'watchdog', _('Watchdog'), _('Optional. Periodically checks peer domain names and automatically updates their endpoints when the resolved IP addresses change.'));
+		o.optional = true;
+
+		o = s.taboption('general', form.Value, 'watchdog_interval', _('Watchdog Interval'), _('Optional. The interval between watchdog checks in seconds. Defaults to 60.'));
+		o.datatype = 'and(uinteger,min(10))';
+		o.default = '60';
+		o.depends('watchdog', '1');
+		o.optional = true;
+
 		o = s.taboption('general', form.Button, '_import', _('Import configuration'), _('Imports settings from an existing WireGuard configuration file'));
 		o.inputtitle = _('Load configuration…');
 		o.onclick = function() {
