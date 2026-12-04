@@ -8,16 +8,7 @@
 			"file": {
 				"/usr/sbin/mwan3 status": [
 					"exec"
-				]
-			},
-			"ubus": {
-				"mwan3": [
-					"status"
-				]
-			}
-		},
-		"write": {
-			"file": {
+				],
 				"/usr/libexec/luci-mwan3 diag gateway *": [
 					"exec"
 				],
@@ -32,16 +23,26 @@
 				],
 				"/usr/sbin/mwan3 internal ipv4": [
 					"exec"
-				],
-				"/usr/sbin/mwan3 ifup *": [
-					"exec"
-				],
-				"/usr/sbin/mwan3 ifdown *": [
-					"exec"
 				]
 			},
 			"ubus": {
 				"file": [
+					"exec"
+				],
+				"mwan3": [
+					"status"
+				]
+			},
+			"uci": [
+				"mwan3"
+			]
+		},
+		"write": {
+			"file": {
+				"/usr/sbin/mwan3 ifup *": [
+					"exec"
+				],
+				"/usr/sbin/mwan3 ifdown *": [
 					"exec"
 				]
 			}
@@ -57,22 +58,14 @@
 				"/etc/mwan3.user": [
 					"read"
 				],
-				"/usr/bin/httping": [
-					"list"
-				],
-				"/usr/bin/nping": [
-					"list"
-				],
-				"/usr/bin/arping": [
-					"list"
-				],
 				"/usr/libexec/luci-mwan3 ipset dump": [
 					"exec"
 				]
 			},
 			"ubus": {
-				"mwan3": [
-					"status"
+				"file": [
+					"read",
+					"stat"
 				]
 			},
 			"uci": [
@@ -83,6 +76,11 @@
 		"write": {
 			"file": {
 				"/etc/mwan3.user": [
+					"write"
+				]
+			},
+			"ubus": {
+				"file": [
 					"write"
 				]
 			},
