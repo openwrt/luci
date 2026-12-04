@@ -180,7 +180,7 @@ function render_modal_status(node, radioNet) {
 	const is_assoc = (bssid && bssid != '00:00:00:00:00:00' && channel && mode != 'Unknown' && !disabled);
 
 	if (node == null)
-		node = E('span', { 'class': 'ifacebadge large', 'data-network': radioNet.getName() }, [ E('small'), E('span') ]);
+		node = E('span', { 'class': 'ifacebadge large', 'data-network': wifi_row_id(radioNet) }, [ E('small'), E('span') ]);
 
 	dom.content(node.firstElementChild, render_signal_badge(
 		disabled ? -1 : radioNet.getSignalPercent(),
@@ -248,6 +248,14 @@ function radio_restart(id, ev) {
 	dom.content(dsc, E('em', _('Device is restarting…')));
 }
 
+function is_shared_network(wifi) {
+	return L.toArray(wifi.get('device')).length > 1;
+}
+
+function wifi_row_id(wifi) {
+	return is_shared_network(wifi) ? wifi.getID() : wifi.getName();
+}
+
 function network_updown(id, map, ev) {
 	const radio = uci.get('wireless', id, 'device');
 	const disabled = (uci.get('wireless', id, 'disabled') == '1') ||
@@ -304,11 +312,14 @@ function add_dependency_permutations(o, deps) {
 // same-section o.defaults dependency. Read the currently selected htmode from the
 // radio's frequency/width widget so the default reacts to changes made in the
 // same modal, and only fall back to the saved config if that widget is not
-// available. On EHT the base updateDefaultValue picks the default from the
-// encryption mode (sae-compat -> on, sae/sae-mixed -> off); otherwise force off.
+// available. A section shared by several radios uses the radio being edited,
+// as wifi-scripts decides this per radio. On EHT the base updateDefaultValue
+// picks the default from the encryption mode (sae-compat -> on, sae/sae-mixed
+// -> off); otherwise force off.
 // Both paths go through the base method so the checkbox is updated reactively.
 function eht_compat_default(section_id) {
-	const dev = uci.get('wireless', section_id, 'device');
+	const devs = L.toArray(uci.get('wireless', section_id, 'device'));
+	const dev = devs.find(d => this.map.lookupOption('_freq', d)) ?? devs[0];
 	let htmode = dev ? uci.get('wireless', dev, 'htmode') : null;
 
 	const freq = dev ? this.map.lookupOption('_freq', dev) : null;
@@ -702,18 +713,16 @@ return view.extend({
 		rows.forEach(row => {
 			const section_id = row.getAttribute('data-sid');
 			const radioDev = data[1].filter(function(d) { return d.getName() == section_id; })[0];
-			const radioNet = data[2].filter(function(n) { return n.getName() == section_id; })[0];
+			const radioNet = data[2].find(n => wifi_row_id(n) == section_id);
 			const badge = row.querySelector('[data-name="_badge"] > div');
 			const stat = row.querySelector('[data-name="_stat"]');
 			const btns = row.querySelectorAll('.cbi-section-actions button');
-			if (btns.length < 3) return;
-			const busy = btns[0].classList.contains('spinning') || btns[1].classList.contains('spinning') || btns[2].classList.contains('spinning');
 
 			if (radioDev) {
 				dom.content(badge, render_radio_badge(radioDev));
 				dom.content(stat, render_radio_status(radioDev, data[2].filter(function(n) { return n.getWifiDeviceName() == radioDev.getName(); })));
 			}
-			else {
+			else if (radioNet) {
 				dom.content(badge, render_network_badge(radioNet));
 				dom.content(stat, render_network_status(radioNet));
 			}
@@ -721,6 +730,10 @@ return view.extend({
 			if (stat.hasAttribute('restart'))
 				dom.content(stat, E('em', _('Device is restarting…')));
 
+			if (btns.length < 3)
+				return;
+
+			const busy = btns[0].classList.contains('spinning') || btns[1].classList.contains('spinning') || btns[2].classList.contains('spinning');
 			btns[0].disabled = isReadonlyView || busy;
 			btns[1].disabled = (isReadonlyView && radioDev) || busy;
 			btns[2].disabled = isReadonlyView || busy;
@@ -819,7 +832,7 @@ return view.extend({
 		const status = document.querySelector('.cbi-modal [data-name="_wifistat_modal"] .ifacebadge.large');
 
 		if (status)
-			render_modal_status(status, data[2].filter(function(n) { return n.getName() == status.getAttribute('data-network'); })[0]);
+			render_modal_status(status, data[2].find(n => wifi_row_id(n) == status.dataset.network));
 
 		return network.flushCache();
 	},
@@ -900,7 +913,7 @@ return view.extend({
 				const tasks = [];
 
 				radios.forEach(radio => {
-					tasks.push(radio.getWifiNetworks());
+					tasks.push(radio.getWifiNetworks(true));
 				});
 
 				return Promise.all(tasks);
@@ -920,8 +933,10 @@ return view.extend({
 				rv.push(radio.getName());
 
 				this.wifis.forEach(wifi => {
-					if (wifi.getWifiDeviceName() == radio.getName())
-						rv.push(wifi.getName());
+					if (wifi.getWifiDeviceName() != radio.getName())
+						return;
+
+					rv.push(wifi_row_id(wifi));
 				});
 			});
 
@@ -929,8 +944,15 @@ return view.extend({
 		};
 
 		s.modaltitle = function(section_id) {
-			const radioNet = this.wifis.filter(function(w) { return w.getName() == section_id; })[0];
+			const radioNet = this.editWifiNetwork || this.wifis.find(w => w.getName() == section_id);
 			return radioNet ? radioNet.getI18n() : _('Edit wireless network');
+		};
+
+		s.renderMoreOptionsModal = function(section_id, ev) {
+			const inst = this.lookupRadioOrNetwork(section_id);
+
+			this.editWifiNetwork = inst && !inst.getWifiNetworks && is_shared_network(inst) ? inst : null;
+			return form.GridSection.prototype.renderMoreOptionsModal.call(this, this.editWifiNetwork?.getName() ?? section_id, ev);
 		};
 
 		s.lookupRadioOrNetwork = function(section_id) {
@@ -938,7 +960,7 @@ return view.extend({
 			if (radioDev)
 				return radioDev;
 
-			const radioNet = this.wifis.filter(function(w) { return w.getName() == section_id; })[0];
+			const radioNet = this.wifis.find(w => wifi_row_id(w) == section_id);
 			if (radioNet)
 				return radioNet;
 
@@ -989,13 +1011,16 @@ return view.extend({
 						'click': ui.createHandlerFn(this, 'handleRemove', section_id)
 					}, _('Remove'))
 				];
+
+				if (is_shared_network(inst))
+					btns = [btns[1]];
 			}
 
 			return E('td', { 'class': 'td middle cbi-section-actions' }, E('div', btns));
 		};
 
 		s.addModalOptions = function(s) {
-			return network.getWifiNetwork(s.section).then(function(radioNet) {
+			return Promise.resolve(this.editWifiNetwork ?? network.getWifiNetwork(s.section)).then(function(radioNet) {
 				const hwtype = uci.get('wireless', radioNet.getWifiDeviceName(), 'type');
 				const have_mesh = L.hasSystemFeature('hostapd', 'mesh') || L.hasSystemFeature('wpasupplicant', 'mesh');
 				let o, ss;
@@ -1016,10 +1041,12 @@ return view.extend({
 				}, this, radioNet);
 				o.write = function() {};
 
-				o = ss.taboption('general', form.Button, '_toggle', isDisabled ? _('Wireless network is disabled') : _('Wireless network is enabled'));
-				o.inputstyle = isDisabled ? 'apply' : 'reset';
-				o.inputtitle = isDisabled ? _('Enable') : _('Disable');
-				o.onclick = ui.createHandlerFn(s, network_updown, s.section, s.map);
+				if (!is_shared_network(radioNet)) {
+					o = ss.taboption('general', form.Button, '_toggle', isDisabled ? _('Wireless network is disabled') : _('Wireless network is enabled'));
+					o.inputstyle = isDisabled ? 'apply' : 'reset';
+					o.inputtitle = isDisabled ? _('Enable') : _('Disable');
+					o.onclick = ui.createHandlerFn(s, network_updown, s.section, s.map);
+				}
 
 				o = ss.taboption('general', CBIWifiFrequencyValue, '_freq', '<br />' + _('Operating frequency'), _('Some channels may be restricted to Indoor Only use by your Regulatory Domain. Make sure to follow this advice if a channel is reported as such.'));
 				o.ucisection = s.section;
@@ -2646,7 +2673,7 @@ return view.extend({
 					.then(L.bind(function(hosts_radios) {
 						const tasks = [];
 
-						hosts_radios[1].forEach(r => tasks.push(r.getWifiNetworks()) );
+						hosts_radios[1].forEach(r => tasks.push(r.getWifiNetworks(true)));
 
 						return Promise.all(tasks).then(function(data) {
 							hosts_radios[2] = [];
@@ -2658,9 +2685,14 @@ return view.extend({
 						});
 					}, network))
 					.then(L.bind(function(hosts_radios_wifis) {
-						const tasks = [];
-
-						hosts_radios_wifis[2].forEach(hrw => tasks.push(hrw.getAssocList()) );
+						const seen = new Set();
+						const tasks = hosts_radios_wifis[2].map(wifi => {
+							const key = `${wifi.getName()}:${wifi.getIfname()}`;
+							if (seen.has(key))
+								return [];
+							seen.add(key);
+							return wifi.getAssocList();
+						});
 
 						return Promise.all(tasks).then(function(data) {
 							hosts_radios_wifis[3] = [];
