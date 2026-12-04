@@ -1,0 +1,378 @@
+#!/usr/bin/ucode
+
+// Copyright 2026 Florian Eckert <fe@dev.tdt.de>
+// Licensed to the public under the Apache License 2.0.
+
+/*
+ * rpcd backend of the page to manage the 2FA keys. A user works on the
+ * own key only, the user is taken from the session of the call
+ * (ubus_rpc_session).
+ *
+ * This is an exec plugin on purpose: it runs as own process, so it can
+ * look up the session at rpcd while rpcd waits for the reply.
+ */
+
+'use strict';
+
+import { access, writefile, stdin } from 'fs';
+import { cursor } from 'uci';
+import { connect } from 'ubus';
+import { syslog, LOG_ERR } from 'log';
+import {
+	generate_secret, verify_totp, verify_hotp,
+	find_user, get_user
+} from 'luci.2fa';
+
+const PLUGIN_UUID = 'bb4ea47fcffb44ec9bb3d3673c9b4ed2';
+const CONFIG_FILE = '/etc/config/2fa';
+
+let ubus = connect();
+
+function fail(message) {
+	return { error: message };
+}
+
+/*
+ * The config file is created by the uci-defaults script of the
+ * package. Create it here as well, so storing the first key does not
+ * fail if the file is missing. Returns false if it can not be created.
+ */
+function ensure_config() {
+	if (access(CONFIG_FILE))
+		return true;
+
+	return writefile(CONFIG_FILE, '') != null;
+}
+
+/*
+ * Only names accepted by sanitize_username() of the login plugin are
+ * allowed, otherwise the key would never be checked at login.
+ */
+function valid_username(name) {
+	return type(name) == 'string' && match(name, /^[a-zA-Z0-9_.+-]+$/);
+}
+
+function session_values(sid) {
+	let res = ubus.call('session', 'get', { ubus_rpc_session: sid });
+
+	return res?.values ?? {};
+}
+
+function session_set(sid, values) {
+	ubus.call('session', 'set', { ubus_rpc_session: sid, values: values });
+}
+
+function session_unset(sid, keys) {
+	ubus.call('session', 'unset', { ubus_rpc_session: sid, keys: keys });
+}
+
+/*
+ * Common checks of all calls: a session with a valid user. Returns the
+ * request or a string with the error.
+ */
+function prepare(args) {
+	let sid = args.ubus_rpc_session;
+
+	if (type(sid) != 'string')
+		return 'No session';
+
+	let values = session_values(sid);
+	let user = values.username;
+
+	if (!valid_username(user))
+		return 'Unsupported user name';
+
+	return { sid, user, values };
+}
+
+/*
+ * Check a code against the given settings. Returns null if the code
+ * does not match. On a match returns the HOTP counter to store next,
+ * or true for TOTP.
+ */
+function check_code(settings, code) {
+	if (type(code) != 'string' || !match(code, /^[0-9]{6}$/))
+		return null;
+
+	if (settings.type == 'hotp')
+		return verify_hotp(settings.key, settings.counter, code);
+
+	if (verify_totp(settings.key, settings.step, code))
+		return true;
+
+	return null;
+}
+
+/*
+ * Changing an existing key requires a code from that key, so a taken
+ * over session can not replace or remove it.
+ */
+function needs_current_code(req, settings) {
+	return settings != null;
+}
+
+/*
+ * Check the code of the key stored for the user. Advances the HOTP
+ * counter on success, so a code can not be used twice.
+ */
+function check_current_code(uci, req, settings, code) {
+	let result = check_code(settings, code);
+
+	if (result == null)
+		return false;
+
+	if (settings.type == 'hotp') {
+		uci.set('2fa', settings.sid, 'counter', '' + result);
+		uci.commit('2fa');
+	}
+
+	return true;
+}
+
+/*
+ * Write the key of the given user to the config, a user section is
+ * added if needed. Returns null on success or a string with the
+ * error.
+ */
+function store_key(username, settings) {
+	if (!ensure_config())
+		return 'Unable to create the config file';
+
+	let uci = cursor();
+	let sid = find_user(uci, username);
+
+	if (!sid) {
+		sid = uci.add('2fa', 'user');
+
+		if (!sid)
+			return 'Unable to add the user section';
+
+		uci.set('2fa', sid, 'username', username);
+	}
+
+	uci.set('2fa', sid, 'key', settings.key);
+	uci.set('2fa', sid, 'type', settings.type);
+
+	if (settings.type == 'hotp')
+		uci.delete('2fa', sid, 'step');
+	else
+		uci.set('2fa', sid, 'step', '' + settings.step);
+
+	if (!uci.commit('2fa'))
+		return 'Unable to save the key';
+
+	return null;
+}
+
+const methods = {
+	status: {
+		args: {},
+		call: function(args) {
+			let req = prepare(args);
+
+			if (type(req) == 'string')
+				return fail(req);
+
+			let uci = cursor();
+			let settings = get_user(uci, req.user);
+			let active = (
+				uci.get('luci_plugins', 'global', 'enabled') == '1' &&
+				uci.get('luci_plugins', 'global', 'auth_login_enabled') == '1' &&
+				uci.get('luci_plugins', PLUGIN_UUID, 'enabled') == '1'
+			);
+
+			return {
+				username: req.user,
+				active: active,
+				configured: !!settings,
+				type: settings?.type ?? 'totp',
+				step: settings?.step ?? 30
+			};
+		}
+	},
+
+	/*
+	 * Create a new key. The key is kept in the session only and written
+	 * to the config by confirm once a code from the new key was
+	 * entered, so a key that never reached the app can not lock the
+	 * user out.
+	 */
+	generate: {
+		args: { type: 'totp', step: 30, code: 'code' },
+		call: function(args) {
+			let req = prepare(args);
+
+			if (type(req) == 'string')
+				return fail(req);
+
+			let otp_type = args.type ?? 'totp';
+			let step = +(args.step ?? 30);
+
+			if (otp_type != 'totp' && otp_type != 'hotp')
+				return fail('Invalid OTP type');
+
+			if (!(step >= 10 && step <= 300))
+				return fail('Invalid time step');
+
+			let uci = cursor();
+			let settings = get_user(uci, req.user);
+
+			if (needs_current_code(req, settings) &&
+			    !check_current_code(uci, req, settings, args.code))
+				return fail('Invalid code');
+
+			let key = generate_secret();
+
+			if (!key)
+				return fail('Unable to generate key');
+
+			session_set(req.sid, {
+				tfa_pending: {
+					username: req.user,
+					key: key,
+					type: otp_type,
+					step: step
+				}
+			});
+
+			return {
+				username: req.user,
+				key: key,
+				type: otp_type,
+				step: step
+			};
+		}
+	},
+
+	confirm: {
+		args: { code: 'code' },
+		call: function(args) {
+			let req = prepare(args);
+
+			if (type(req) == 'string')
+				return fail(req);
+
+			let pending = req.values.tfa_pending;
+
+			if (type(pending) != 'object' || !pending.key ||
+			    pending.username != req.user)
+				return fail('No pending key');
+
+			let settings = {
+				key: pending.key,
+				type: pending.type,
+				step: +pending.step,
+				counter: 0
+			};
+			let result = check_code(settings, args.code);
+
+			if (result == null)
+				return fail('Invalid code');
+
+			let error = store_key(req.user, settings);
+
+			if (error)
+				return fail(error);
+
+			session_unset(req.sid, [ 'tfa_pending' ]);
+
+			return { result: true };
+		}
+	},
+
+	remove: {
+		args: { code: 'code' },
+		call: function(args) {
+			let req = prepare(args);
+
+			if (type(req) == 'string')
+				return fail(req);
+
+			let uci = cursor();
+			let settings = get_user(uci, req.user);
+
+			if (!settings)
+				return fail('No key configured');
+
+			if (needs_current_code(req, settings) &&
+			    !check_current_code(uci, req, settings, args.code))
+				return fail('Invalid code');
+
+			uci.delete('2fa', settings.sid);
+			uci.commit('2fa');
+
+			return { result: true };
+		}
+	}
+};
+
+/*
+ * rpcd exec plugin protocol: "list" prints the methods with their
+ * argument signatures, "call <method>" reads the arguments as JSON
+ * from stdin and prints the result as JSON.
+ */
+function list() {
+	let signatures = {};
+
+	for (let name, method in methods)
+		signatures[name] = method.args;
+
+	return signatures;
+}
+
+/* Write an exception of the given method to the syslog */
+function log_exception(name, e) {
+	let where = e?.stacktrace?.[0];
+	let location = '';
+
+	if (where?.filename)
+		location = sprintf(' at %s:%d', where.filename, where.line);
+
+	syslog(LOG_ERR, sprintf('luci.2fa: %s: %s: %s%s',
+		name, e?.type ?? 'Exception', e?.message ?? e, location));
+}
+
+function call(name) {
+	let method = methods[name];
+	let args = null;
+
+	if (!method)
+		return fail('Unknown method');
+
+	try {
+		args = json(stdin.read('all') || '{}');
+	}
+	catch (e) {
+		return fail('Invalid arguments');
+	}
+
+	if (type(args) != 'object')
+		return fail('Invalid arguments');
+
+	/*
+	 * rpcd drops the stderr of exec plugins and only reports "no data"
+	 * if a method dies. Log the exception and return an error instead,
+	 * the details stay in the log and are not sent to the browser.
+	 */
+	try {
+		return method.call(args);
+	}
+	catch (e) {
+		log_exception(name, e);
+		return fail('Internal error, see the system log');
+	}
+}
+
+function main(argv) {
+	switch (argv[0]) {
+	case 'list':
+		printf('%J\n', list());
+		break;
+
+	case 'call':
+		printf('%J\n', call(argv[1]));
+		break;
+	}
+}
+
+main(ARGV);
