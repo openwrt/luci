@@ -33,6 +33,15 @@ return baseclass.extend({
 		o.placeholder = '15';
 		o.rmempty = true;
 
+		o = s.taboption('basic', form.DummyValue, '_keys', _('User Keys'),
+			_('Every user sets up the own key on this page.'));
+		o.depends('enabled', '1');
+		o.rawhtml = true;
+		o.cfgvalue = function() {
+			return '<a href="%s">%s</a>'.format(L.url('admin/system/admin/2fa'),
+				_('Two-Factor Authentication'));
+		};
+
 		// Tab: Security
 		s.tab('security', _('Security'));
 
