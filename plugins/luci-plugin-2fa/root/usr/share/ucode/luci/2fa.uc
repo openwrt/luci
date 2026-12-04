@@ -10,8 +10,11 @@
 
 'use strict';
 
+import { open } from 'fs';
 import { sha1 } from 'digest';
 import { pack } from 'struct';
+
+const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
 const base32_decode_table = (function() {
 	let t = {};
@@ -41,6 +44,24 @@ function decode_base32_to_bin(string) {
 		}
 	}
 	return bin;
+}
+
+function encode_bin_to_base32(bin) {
+	let out = '';
+	let buffer = 0;
+	let bits = 0;
+
+	for (let i = 0; i < length(bin); i++) {
+		buffer = ((buffer << 8) | ord(bin, i)) & 0xfff;
+		bits += 8;
+
+		while (bits >= 5) {
+			bits -= 5;
+			out += substr(BASE32_ALPHABET, (buffer >> bits) & 0x1f, 1);
+		}
+	}
+
+	return out;
 }
 
 function calculate_hmac_sha1(key, message) {
@@ -81,6 +102,25 @@ export function calculate_otp(secret_base32, counter_int) {
 	let binary_code = int(substr(hmac_hex, offset * 2, 8), 16) & 0x7fffffff;
 
 	return sprintf("%06d", binary_code % 1000000);
+}
+
+/*
+ * Generate a random 160 bit secret as recommended by RFC 4226 and
+ * return it Base32 encoded. 20 bytes give exactly 32 characters, so
+ * no padding is needed.
+ */
+export function generate_secret() {
+	let fd = open('/dev/urandom', 'r');
+	if (!fd)
+		return null;
+
+	let bin = fd.read(20);
+	fd.close();
+
+	if (length(bin) != 20)
+		return null;
+
+	return encode_bin_to_base32(bin);
 }
 
 /*
