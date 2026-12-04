@@ -14,10 +14,17 @@ var testlibsslv3 = function() {
 	});
 };
 
+var testsnmptrapd = function() {
+	return L.resolveDefault(fs.stat('/usr/sbin/snmptrapd'), null).then(function(st) {
+		return st != null;
+	});
+};
+
 return L.view.extend({
 	load: function() {
 		return Promise.all([
 			testlibsslv3(),
+			testsnmptrapd(),
 			uci.load('snmpd'),
 		]);
 	},
@@ -430,24 +437,8 @@ return L.view.extend({
 		}
 	},
 
-	populateV3Settings: function(tab, s){
-		let g, go, o;
-
-		o = s.taboption(tab, form.SectionValue, '__v3__',
-			form.GridSection, 'v3',
-			null, _('Here you can configure SNMPv3 settings'));
-
-		g = o.subsection;
-		g.anonymous = true;
-		g.addremove = true;
-		g.nodescriptions = true;
-		g.modaltitle = 'SNMPv3';
-
-		go = g.option(form.Value, 'username',
-			_('username'),
-			_('Define username'));
-		go.rmempty = false;
-		go.optional = false;
+	populateV3Credentials: function(g) {
+		let go;
 
 		go = g.option(form.ListValue, 'security_level',
 			_('Security level'),
@@ -510,6 +501,28 @@ return L.view.extend({
 		go.optional = false;
 		go.validate = this.testPassLength;
 		go.depends('security_level', 'authPriv');
+	},
+
+	populateV3Settings: function(tab, s){
+		let g, go, o;
+
+		o = s.taboption(tab, form.SectionValue, '__v3__',
+			form.GridSection, 'v3',
+			null, _('Here you can configure SNMPv3 settings'));
+
+		g = o.subsection;
+		g.anonymous = true;
+		g.addremove = true;
+		g.nodescriptions = true;
+		g.modaltitle = 'SNMPv3';
+
+		go = g.option(form.Value, 'username',
+			_('username'),
+			_('Define username'));
+		go.rmempty = false;
+		go.optional = false;
+
+		this.populateV3Credentials(g);
 
 		go = g.option(form.ListValue, 'RestrictOID',
 			_('OID-Restriction'));
@@ -580,6 +593,60 @@ return L.view.extend({
 		go.rmempty = false;
 	},
 
+	populateV3TrapsSettings: function(subsection, desc, s) {
+		let g, go, o;
+
+		o = s.taboption('traps', form.SectionValue, '__traps__',
+			form.GridSection, subsection, null, desc);
+
+		g = o.subsection;
+		g.anonymous = true;
+		g.addremove = true;
+		g.nodescriptions = true;
+		g.modaltitle = desc;
+
+		go = g.option(form.Value, 'host',
+			_('Host'),
+			_('Hostname or IP address of the trap receiver'));
+		go.datatype = 'host(0)';
+		go.optional = false;
+		go.rmempty = false;
+
+		go = g.option(form.Value, 'port',
+			_('Port'));
+		go.datatype = 'port';
+		go.default = '162';
+		go.placeholder = '162';
+		go.optional = true;
+
+		go = g.option(form.Flag, 'inform',
+			_('Inform'),
+			_('Send notifications as acknowledged informs instead of traps'));
+		go.default = '0';
+		go.rmempty = false;
+
+		go = g.option(form.Value, 'username',
+			_('username'),
+			_('Define username'));
+		go.rmempty = false;
+		go.optional = false;
+
+		this.populateV3Credentials(g);
+
+		go = g.option(form.Value, 'engineid',
+			_('Engine ID'),
+			_('Engine ID in hexadecimal notation, e.g. 0x80001f8880...'));
+		go.datatype = 'string';
+		go.modalonly = true;
+		go.optional = true;
+		go.validate = function(section_id, value) {
+			if (value && !value.match(/^(0x)?[0-9a-fA-F]+$/))
+				return _('Engine ID must be a hexadecimal string');
+
+			return true;
+		};
+	},
+
 	populateLogSettings: function(tab, s) {
 		let g, go, o;
 
@@ -641,7 +708,112 @@ return L.view.extend({
 		go.depends('log_syslog', '1');
 	},
 
-	render: function([havesslv3]) {
+	populateTrapdV3Settings: function(tab, s) {
+		let g, go, o;
+
+		o = s.taboption(tab, form.SectionValue, '__trapd_v3__',
+			form.GridSection, 'snmptrapd_v3', null,
+			_('Here you can configure SNMPv3 users which are accepted by the trap receiver'));
+
+		g = o.subsection;
+		g.anonymous = true;
+		g.addremove = true;
+		g.nodescriptions = true;
+		g.modaltitle = _('Trap receiver SNMPv3 user');
+
+		go = g.option(form.Value, 'username',
+			_('username'),
+			_('Define username'));
+		go.rmempty = false;
+		go.optional = false;
+
+		this.populateV3Credentials(g);
+
+		go = g.option(form.Value, 'engineid',
+			_('Engine ID'),
+			_('Engine ID of the sending agent in hexadecimal notation, required to receive traps but not informs'));
+		go.datatype = 'string';
+		go.modalonly = true;
+		go.optional = true;
+		go.validate = function(section_id, value) {
+			if (value && !value.match(/^(0x)?[0-9a-fA-F]+$/))
+				return _('Engine ID must be a hexadecimal string');
+
+			return true;
+		};
+
+		go = g.option(form.MultiValue, 'access',
+			_('Access'),
+			_('Actions allowed for notifications received from this user'));
+		go.value('log', _('Log'));
+		go.value('execute', _('Execute'));
+		go.value('net', _('Forward'));
+		go.default = 'log execute net';
+		go.rmempty = false;
+		go.cfgvalue = function(section_id) {
+			const access = uci.get('snmpd', section_id, 'access');
+			return access ? access.split(',') : null;
+		};
+		go.write = function(section_id, value) {
+			return uci.set('snmpd', section_id, 'access',
+				L.toArray(value).join(','));
+		};
+	},
+
+	populateTrapdLogSettings: function(tab, s) {
+		let g, go, o;
+
+		o = s.taboption(tab, form.SectionValue, '__trapd_log__',
+			form.GridSection, 'snmptrapd_logging', null,
+			_('Here you can configure logging of received notifications'));
+
+		g = o.subsection;
+		g.anonymous = true;
+		g.addremove = true;
+		g.nodescriptions = true;
+
+		go = g.option(form.Value, 'log_file',
+			_('Path to log file'),
+			_('Empty to disable logging to file'));
+		go.placeholder = '/var/log/snmptrapd.log';
+
+		go = g.option(form.ListValue, 'log_file_priority',
+			_('Priority for file logging'),
+			_('Will log messages of selected priority and above.'));
+		go.default = 'i';
+		go.value('!', 'LOG_EMERG');
+		go.value('a', 'LOG_ALERT');
+		go.value('c', 'LOG_CRIT');
+		go.value('e', 'LOG_ERR');
+		go.value('w', 'LOG_WARNING');
+		go.value('n', 'LOG_NOTICE');
+		go.value('i', 'LOG_INFO');
+		go.value('d', 'LOG_DEBUG');
+		go.depends({'log_file': '', '!reverse': true});
+
+		go = g.option(form.Flag, 'log_syslog',
+			_('Enable logging to syslog'));
+		go.default = '0';
+		go.rmempty = false;
+		go.optional = false;
+
+		go = g.option(form.ListValue, 'log_syslog_facility',
+			_('Syslog facility'));
+		go.default = 'd';
+		go.value('d', 'LOG_DAEMON');
+		go.value('u', 'LOG_USER');
+		go.value('0', 'LOG_LOCAL0');
+		go.value('1', 'LOG_LOCAL1');
+		go.value('2', 'LOG_LOCAL2');
+		go.value('3', 'LOG_LOCAL3');
+		go.value('4', 'LOG_LOCAL4');
+		go.value('5', 'LOG_LOCAL5');
+		go.value('6', 'LOG_LOCAL6');
+		go.value('7', 'LOG_LOCAL7');
+		go.depends('log_syslog', '1');
+	},
+
+	render: function([havesslv3, havesnmptrapd]) {
 		let m, s, o, g, go;
 
 		m = new form.Map('snmpd',
@@ -677,9 +849,19 @@ return L.view.extend({
 			s, 'HostName');
 		this.populateTrapsSettings('trap_HostIP', 'Traps via IP-Address',
 			s, 'HostIP');
+		if (havesslv3)
+			this.populateV3TrapsSettings('trapsess_v3',
+				_('Traps via SNMPv3'), s);
 
 		s.tab('log', _('Logging'));
 		this.populateLogSettings('log', s);
+
+		if (havesnmptrapd) {
+			s.tab('trapd', _('Trap Receiver'));
+			if (havesslv3)
+				this.populateTrapdV3Settings('trapd', s);
+			this.populateTrapdLogSettings('trapd', s);
+		}
 
 		return m.render();
 	}
