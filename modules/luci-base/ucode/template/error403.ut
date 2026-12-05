@@ -1,0 +1,13 @@
+{#
+ Copyright 2026 Florian Eckert <fe@dev.tdt.de>
+ Licensed to the public under the Apache License 2.0.
+-#}
+
+{% include('header') %}
+
+<h2 name="content">403 {{ _('Forbidden') }}</h2>
+<p>{{ _('You do not have access to any page of this menu.') }}</p>
+<p>{{ _('Please contact your administrator.') }}</p>
+<p><a href="{{ dispatcher.build_url('admin/logout') }}">{{ _('Log out') }}</a></p>
+
+{% include('footer') %}
