@@ -31,6 +31,18 @@
 		}
 	},
 
+	"admin/system/admin/persistent": {
+		"title": "Remembered Logins",
+		"order": 2,
+		"action": {
+			"type": "view",
+			"path": "system/persistent"
+		},
+		"depends": {
+			"acl": [ "luci-mod-system-persistent" ]
+		}
+	},
+
 	"admin/system/admin/dropbear": {
 		"title": "SSH Access",
 		"order": 2,
