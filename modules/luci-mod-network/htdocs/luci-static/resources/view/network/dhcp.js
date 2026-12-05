@@ -129,20 +129,10 @@ function validateHostname(sid, s) {
 }
 
 function validateDUIDIAID(sid, s) {
-	if (!s) return true;
+	if (!s || dhcptools.parseDUIDIAID(s))
+		return true;
 
-	const parts = s.split('%');
-	if (parts.length > 2)
-		return _('Expecting: %s').format(_('maximum one "%"'));
-
-	// DUID_MAX_LEN = 130 => 260 hex chars
-	if (parts[0].length < 20 || parts[0].length > 260 || !parts[0].match(/^([a-f0-9]{2})+$/i))
-		return _('Expecting: %s').format(_('DUID with an even number (20 to 260) of hexadecimal characters'));
-
-	if (parts.length == 2 && (parts[1].length < 1 || parts[1].length > 8 || !parts[1].match(/^[a-f0-9]+$/i)))
-		return _('Expecting: %s').format(_('IAID of 1 to 8 hexadecimal characters'));
-
-	return true;
+	return _('Expecting: %s').format(_('a DUID of an even number (20 to 260) of hexadecimal characters, optionally followed by "%" and an IAID of 1 to 8 hexadecimal characters'));
 };
 
 function expandAndFormatMAC(macs) {
