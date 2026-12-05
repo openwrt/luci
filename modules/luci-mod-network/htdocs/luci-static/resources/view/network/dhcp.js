@@ -44,8 +44,8 @@ function leaseStatus(makeTable, title, id) {
 	});
 }
 
-const CBILeaseStatus = leaseStatus(attrs => dhcptools.leaseTable4(attrs),
-	_('Active DHCPv4 Leases'), 'lease_status_table');
+const CBILease4Status = leaseStatus(attrs => dhcptools.leaseTable4(attrs),
+	_('Active DHCPv4 Leases'), 'lease4_status_table');
 const CBILease6Status = leaseStatus(attrs => dhcptools.leaseTable6(attrs),
 	_('Active DHCPv6 Leases'), 'lease6_status_table');
 const CBISelfGeneratedStatus = leaseStatus(attrs => dhcptools.selfGeneratedTable(attrs),
@@ -259,11 +259,11 @@ return view.extend({
 		return m.render().then(function(mapEl) {
 			poll.add(function() {
 				return dhcptools.getLeases().then(function(leaseinfo) {
-					const leases = leaseinfo.dhcp_leases4;
+					const leases4 = leaseinfo.dhcp_leases4;
 					const leases6 = leaseinfo.dhcp_leases6;
 
-					cbi_update_table('#lease_status_table',
-						leases.map(lease => dhcptools.leaseColumns4(lease, hosts, macdata)),
+					cbi_update_table('#lease4_status_table',
+						leases4.map(lease => dhcptools.leaseColumns4(lease, hosts, macdata)),
 						E('em', _('There are no active leases'))
 					);
 
@@ -1133,7 +1133,7 @@ return view.extend({
 				_('Add static forward and reverse DNS entries for this host.'));
 		}
 
-		s.option(CBILeaseStatus, '__status__');
+		s.option(CBILease4Status, '__status4__');
 
 		if (has_dhcpv6)
 			s.option(CBILease6Status, '__status6__');
