@@ -1,0 +1,15 @@
+{
+	"luci-app-cloudflared-lite": {
+		"description": "Grant access to Cloudflared configuration",
+		"read": {
+			"uci": [ "cloudflared" ],
+			"ubus": {
+				"service": [ "list" ]
+			}
+		},
+		"write": {
+			"uci": [ "cloudflared" ]
+		}
+	}
+}
+
