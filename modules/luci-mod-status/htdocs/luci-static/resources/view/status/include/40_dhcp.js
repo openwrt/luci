@@ -17,14 +17,14 @@ return baseclass.extend({
 		]);
 	},
 
-	render([dhcp_leases, host_hints, ufp_list]) {
+	render([leaseinfo, host_hints, ufp_list]) {
 		if (dhcptools.hasDHCPServer())
-			return this.renderLeases(dhcp_leases, host_hints, ufp_list);
+			return this.renderLeases(leaseinfo, host_hints, ufp_list);
 
 		return null;
 	},
 
-	handleCreateStaticLease(lease, ev) {
+	handleCreateStaticLease4(lease, ev) {
 		ev.currentTarget.classList.add('spinning');
 		ev.currentTarget.disabled = true;
 		ev.currentTarget.blur();
@@ -64,24 +64,24 @@ return baseclass.extend({
 			.then(L.bind(L.ui.changes.displayChanges, L.ui.changes));
 	},
 
-	renderLeases(dhcp_leases, hosts, macaddr) {
-		const leases = dhcp_leases.dhcp_leases4;
-		const leases6 = dhcp_leases.dhcp_leases6;
-		if (leases.length == 0 && leases6.length == 0)
+	renderLeases(leaseinfo, hosts, macaddr) {
+		const leases4 = leaseinfo.dhcp_leases4;
+		const leases6 = leaseinfo.dhcp_leases6;
+		if (leases4.length == 0 && leases6.length == 0)
 			return E('em', _('No active leases found'));
 		const isReadonlyView = !L.hasViewPermission();
 
 		const actions = () => isReadonlyView ? [] : [ E('th', { 'class': 'th cbi-section-actions' }, _('Static Lease')) ];
 
-		const table = dhcptools.leaseTable4({ 'id': 'status_leases', 'class': 'table leases' }, actions());
+		const table4 = dhcptools.leaseTable4({ 'id': 'status_leases4', 'class': 'table leases' }, actions());
 
-		cbi_update_table(table, leases.map(L.bind(function(lease) {
+		cbi_update_table(table4, leases4.map(L.bind(function(lease) {
 			const columns = dhcptools.leaseColumns4(lease, hosts, macaddr);
 
 			if (!isReadonlyView && lease.macaddr != null) {
 				columns.push(E('button', {
 					'class': 'cbi-button cbi-button-apply',
-					'click': L.bind(this.handleCreateStaticLease, this, lease),
+					'click': L.bind(this.handleCreateStaticLease4, this, lease),
 					'data-tooltip': _('Reserve a specific IP address for this device'),
 					'disabled': dhcptools.hasStaticLease4(lease) || null
 				}, [ _('Reserve IP') ]));
@@ -125,7 +125,7 @@ return baseclass.extend({
 
 		return E([
 			E('h3', _('Active DHCPv4 Leases')),
-			table,
+			table4,
 			E('h3', _('Active DHCPv6 Leases')),
 			table6,
 			self_generated

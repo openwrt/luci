@@ -217,9 +217,9 @@ return view.extend({
 			}
 
 			// 1. DHCP Leases
-			const leases = await softFailure(() => dhcptools.getLeases());
-			if (leases) {
-					for (const lease of [...leases.dhcp_leases4, ...leases.dhcp_leases6]) {
+			const leaseinfo = await softFailure(() => dhcptools.getLeases());
+			if (leaseinfo) {
+					for (const lease of [...leaseinfo.dhcp_leases4, ...leaseinfo.dhcp_leases6]) {
 							const addr = lease.ipaddr || lease.ip6addr;
 							updateDnsCache(addr, lease.hostname);
 					}
