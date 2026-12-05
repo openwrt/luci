@@ -47,6 +47,9 @@ return baseclass.extend({
 		const cfg = uci.add('dhcp', 'host');
 		const ip6addr = lease.ip6addrs?.[0]?.replace(/\/128$/, '');
 		const ip6arr = ip6addr ? validation.parseIPv6(ip6addr) : null;
+		// odhcpd reports the assigned IID, otherwise derive it from the address
+		const hostid = lease.iid ??
+			(ip6arr ? (ip6arr[6] * 0x10000 + ip6arr[7]).toString(16) : null);
 
 		// Combine DUID and IAID if both available
 		const id = dhcptools.leaseDUIDIAID(lease);
@@ -56,12 +59,38 @@ return baseclass.extend({
 			uci.set('dhcp', cfg, 'duid', [ id.iaid ? `${id.duid}%${id.iaid}` : id.duid ]);
 		if (lease.macaddr)
 			uci.set('dhcp', cfg, 'mac', [lease.macaddr.toLowerCase()]);
-		if (ip6arr)
-			uci.set('dhcp', cfg, 'hostid', (ip6arr[6] * 0x10000 + ip6arr[7]).toString(16));
+		if (hostid)
+			uci.set('dhcp', cfg, 'hostid', hostid);
 
 		return uci.save()
 			.then(L.bind(L.ui.changes.init, L.ui.changes))
 			.then(L.bind(L.ui.changes.displayChanges, L.ui.changes));
+	},
+
+	/* "Edit static lease" for static leases, "Reserve IP" otherwise */
+	renderStaticLeaseAction(lease, handler, isStatic) {
+		const sid = dhcptools.staticLeaseSection(lease);
+
+		if (sid)
+			return E('button', {
+				'class': 'cbi-button cbi-button-edit',
+				'click': () => { location.href = L.url('admin/network/dhcp') + '#host=' + sid },
+				'data-tooltip': _('Edit the static lease of this device')
+			}, [ _('Edit static lease') ]);
+
+		/* static, but not from (or no longer matching) a UCI host section */
+		if (lease.static)
+			return E('em', {
+				'data-tooltip': _('This lease is static, but its configuration was not found')
+			}, [ _('Static') ]);
+
+		return E('button', {
+			'class': 'cbi-button cbi-button-apply',
+			'click': L.bind(handler, this, lease),
+			'data-tooltip': _('Reserve a specific IP address for this device'),
+			// Note: "disabled: false" doesn't work
+			'disabled': isStatic || null
+		}, [ _('Reserve IP') ]);
 	},
 
 	renderLeases(leaseinfo, hosts, macaddr) {
@@ -78,14 +107,8 @@ return baseclass.extend({
 		cbi_update_table(table4, leases4.map(L.bind(function(lease) {
 			const columns = dhcptools.leaseColumns4(lease, hosts, macaddr);
 
-			if (!isReadonlyView && lease.macaddr != null) {
-				columns.push(E('button', {
-					'class': 'cbi-button cbi-button-apply',
-					'click': L.bind(this.handleCreateStaticLease4, this, lease),
-					'data-tooltip': _('Reserve a specific IP address for this device'),
-					'disabled': dhcptools.hasStaticLease4(lease) || null
-				}, [ _('Reserve IP') ]));
-			}
+			if (!isReadonlyView && lease.macaddr != null)
+				columns.push(this.renderStaticLeaseAction(lease, this.handleCreateStaticLease4, dhcptools.hasStaticLease4(lease)));
 
 			return columns;
 		}, this)), E('em', _('No active leases found')));
@@ -95,15 +118,8 @@ return baseclass.extend({
 		cbi_update_table(table6, leases6.filter(lease => !lease.self_generated).map(L.bind(function(lease) {
 			const columns = dhcptools.leaseColumns6(lease, hosts);
 
-			if (!isReadonlyView && lease.duid) {
-				columns.push(E('button', {
-					'class': 'cbi-button cbi-button-apply',
-					'click': L.bind(this.handleCreateStaticLease6, this, lease),
-					'data-tooltip': _('Reserve a specific IP address for this device'),
-					// Note: "disabled: false" doesn't work
-					'disabled': dhcptools.hasStaticLease6(lease) || null
-				}, [ _('Reserve IP') ]));
-			}
+			if (!isReadonlyView && lease.duid)
+				columns.push(this.renderStaticLeaseAction(lease, this.handleCreateStaticLease6, dhcptools.hasStaticLease6(lease)));
 
 			return columns;
 		}, this)), E('em', _('No active leases found')));

@@ -198,6 +198,21 @@ return baseclass.extend({
 		return uci.sections('dhcp', 'host').some(host => hostHasDUID(host, lease));
 	},
 
+	/*
+	 * Return the host section odhcpd reports for a static lease, or null. Anonymous section
+	 * names depend on their position, so until odhcpd has reloaded a changed config the name
+	 * can refer to another section: only return it if the section matches the lease.
+	 */
+	staticLeaseSection(lease) {
+		const sid = lease.uci_section;
+		const host = sid ? uci.get('dhcp', sid) : null;
+
+		if (host?.['.type'] != 'host')
+			return null;
+
+		return (hostHasMAC(host, lease) || hostHasDUID(host, lease)) ? sid : null;
+	},
+
 	/* Return a DHCPv4 lease table with its header row; extra are the headers of the caller's own columns */
 	leaseTable4(attrs, extra) {
 		return leaseTable(attrs, [
