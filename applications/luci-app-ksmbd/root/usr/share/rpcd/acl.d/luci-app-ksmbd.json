@@ -2,6 +2,9 @@
 	"luci-app-ksmbd": {
 		"description": "Grant access to LuCI app ksmbd",
 		"read": {
+			"ubus": {
+				"luci.ksmbd": [ "listUsers" ]
+			},
 			"file": {
 				"/etc/ksmbd/ksmbd.conf.template": [ "read" ],
 				"/usr/sbin/ksmbd.mountd": [ "exec" ],
@@ -12,6 +15,9 @@
 			"uci": [ "ksmbd" ]
 		},
 		"write": {
+			"ubus": {
+				"luci.ksmbd": [ "setUser", "deleteUser" ]
+			},
 			"file": {
 				"/bin/mkdir": [ "exec" ],
 				"/etc/ksmbd/ksmbd.conf.template": [ "write" ]
