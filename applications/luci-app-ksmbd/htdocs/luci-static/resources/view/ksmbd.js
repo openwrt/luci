@@ -122,17 +122,7 @@ return view.extend({
 		o.disabled = 'no';
 		o.default = 'yes';
 
-		o = s.option(form.Value, 'create_mask', _('Create mask'));
-		o.maxlength = 4;
-		o.default = '0666'; // ksmbd.conf default is '0744'
-		o.placeholder = '0666';
-		o.rmempty = false;
-
-		o = s.option(form.Value, 'dir_mask', _('Directory mask'));
-		o.maxlength = 4;
-		o.default = '0777'; // ksmbd.conf default is '0755'
-		o.placeholder = '0777';
-		o.rmempty = false;
+		o = s.option(widgets.FilePermissions, '_permissions', _('Permissions'));
 
 		return m.render();
 	}
