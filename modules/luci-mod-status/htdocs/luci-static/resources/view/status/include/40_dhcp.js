@@ -4,6 +4,7 @@
 'require uci';
 'require network';
 'require validation';
+'require tools.dhcp as dhcptools';
 
 const callLuciDHCPLeases = rpc.declare({
 	object: 'luci-rpc',
@@ -33,7 +34,7 @@ return baseclass.extend({
 	},
 
 	render([dhcp_leases, host_hints, ufp_list]) {
-		if (L.hasSystemFeature('dnsmasq') || L.hasSystemFeature('odhcpd'))
+		if (dhcptools.hasDHCPServer())
 			return this.renderLeases(dhcp_leases, host_hints, ufp_list);
 
 		return null;
@@ -109,7 +110,7 @@ return baseclass.extend({
 
 		const table = E('table', { 'id': 'status_leases', 'class': 'table leases' }, [
 			E('tr', { 'class': 'tr table-titles' }, [
-				L.hasSystemFeature('odhcpd', 'dhcpv4') ? E('th', { 'class': 'th' }, _('Interface')) : E([]),
+				dhcptools.odhcpdServesDHCPv4() ? E('th', { 'class': 'th' }, _('Interface')) : E([]),
 				E('th', { 'class': 'th' }, _('Hostname')),
 				E('th', { 'class': 'th' }, _('IPv4 address')),
 				E('th', { 'class': 'th' }, _('MAC address')),
@@ -151,7 +152,7 @@ return baseclass.extend({
 				exp,
 			];
 
-			if (L.hasSystemFeature('odhcpd', 'dhcpv4'))
+			if (dhcptools.odhcpdServesDHCPv4())
 				columns.unshift(lease.interface || '-');
 
 			if (!isReadonlyView && lease.macaddr != null) {
@@ -168,7 +169,7 @@ return baseclass.extend({
 
 		const table6 = E('table', { 'id': 'status_leases6', 'class': 'table leases6' }, [
 			E('tr', { 'class': 'tr table-titles' }, [
-				L.hasSystemFeature('odhcpd', 'dhcpv6') ? E('th', { 'class': 'th' }, _('Interface')) : E([]),
+				dhcptools.odhcpdServesDHCPv6() ? E('th', { 'class': 'th' }, _('Interface')) : E([]),
 				E('th', { 'class': 'th' }, _('Hostname')),
 				E('th', { 'class': 'th' }, _('IPv6 addresses')),
 				E('th', { 'class': 'th' }, _('DUID')),
@@ -220,7 +221,7 @@ return baseclass.extend({
 			if (!self_generated)
 				columns.splice(3, 0, iaid || '-');
 
-			if (L.hasSystemFeature('odhcpd', 'dhcpv6'))
+			if (dhcptools.odhcpdServesDHCPv6())
 				columns.unshift(lease.interface || '-');
 
 			if (!isReadonlyView && lease.duid && !self_generated) {
@@ -240,7 +241,7 @@ return baseclass.extend({
 
 		let self_generated = E([]);
 
-		if (L.hasSystemFeature('odhcpd', 'dhcpv6')) {
+		if (dhcptools.odhcpdServesDHCPv6()) {
 			const table_sg = E('table', { 'id': 'status_self_generated', 'class': 'table leases6' }, [
 				E('tr', { 'class': 'tr table-titles' }, [
 					E('th', { 'class': 'th' }, _('Interface')),

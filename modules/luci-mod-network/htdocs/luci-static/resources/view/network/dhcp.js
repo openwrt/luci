@@ -9,6 +9,7 @@
 'require network';
 'require validation';
 'require tools.widgets as widgets';
+'require tools.dhcp as dhcptools';
 
 const callHostHints = rpc.declare({
 	object: 'luci-rpc',
@@ -52,7 +53,7 @@ const CBILeaseStatus = form.DummyValue.extend({
 			E('h4', _('Active DHCPv4 Leases')),
 			E('table', { 'id': 'lease_status_table', 'class': 'table' }, [
 				E('tr', { 'class': 'tr table-titles' }, [
-					L.hasSystemFeature('odhcpd', 'dhcpv4') ? E('th', { 'class': 'th' }, _('Interface')) : E([]),
+					dhcptools.odhcpdServesDHCPv4() ? E('th', { 'class': 'th' }, _('Interface')) : E([]),
 					E('th', { 'class': 'th' }, _('Hostname')),
 					E('th', { 'class': 'th' }, _('IPv4 address')),
 					E('th', { 'class': 'th' }, _('MAC address')),
@@ -74,7 +75,7 @@ const CBILease6Status = form.DummyValue.extend({
 			E('h4', _('Active DHCPv6 Leases')),
 			E('table', { 'id': 'lease6_status_table', 'class': 'table' }, [
 				E('tr', { 'class': 'tr table-titles' }, [
-					L.hasSystemFeature('odhcpd', 'dhcpv6') ? E('th', { 'class': 'th' }, _('Interface')) : E([]),
+					dhcptools.odhcpdServesDHCPv6() ? E('th', { 'class': 'th' }, _('Interface')) : E([]),
 					E('th', { 'class': 'th' }, _('Hostname')),
 					E('th', { 'class': 'th' }, _('IPv6 addresses')),
 					E('th', { 'class': 'th' }, _('DUID')),
@@ -366,7 +367,7 @@ return view.extend({
 								exp
 							];
 
-							if (L.hasSystemFeature('odhcpd', 'dhcpv4'))
+							if (dhcptools.odhcpdServesDHCPv4())
 								columns.unshift(lease.interface || '-');
 
 							return columns;
@@ -405,7 +406,7 @@ return view.extend({
 						if (!self_generated)
 							columns.splice(3, 0, lease.iaid);
 
-						if (L.hasSystemFeature('odhcpd', 'dhcpv6'))
+						if (dhcptools.odhcpdServesDHCPv6())
 							columns.unshift(lease.interface || '-');
 
 						return columns;
@@ -417,7 +418,7 @@ return view.extend({
 						E('em', _('There are no active leases'))
 					);
 
-					if (L.hasSystemFeature('odhcpd', 'dhcpv6'))
+					if (dhcptools.odhcpdServesDHCPv6())
 						cbi_update_table('#self_generated_status_table',
 							leases6.filter(lease => lease.self_generated)
 								.map(lease => lease6Columns(lease, true)),
@@ -998,16 +999,13 @@ return view.extend({
 	},
 
 	add_leases_cfg(m, hosts, duids, pools, macdata) {
-		const has_dhcpv6 = L.hasSystemFeature('dnsmasq', 'dhcpv6') || L.hasSystemFeature('odhcpd');
-		/* Where odhcpd serves DHCP ('ignore' is dnsmasq-only, a hybrid downstream acts as server) */
+		const has_dhcpv6 = dhcptools.hasDHCPv6Server();
+		/* Where odhcpd serves DHCP ('ignore' is dnsmasq-only) */
 		const dhcp_sections = uci.sections('dhcp', 'dhcp');
-		const odhcpd_v4_on = (s) => L.hasSystemFeature('odhcpd', 'dhcpv4') &&
-			uci.get('dhcp', 'odhcpd', 'maindhcp') == '1' && s.dhcpv4 == 'server';
-		const odhcpd_v6_on = (s) => L.hasSystemFeature('odhcpd') &&
-			(s.dhcpv6 == 'server' || (s.dhcpv6 == 'hybrid' && s.master != '1'));
-		const odhcpd_v4 = dhcp_sections.some(odhcpd_v4_on);
-		const odhcpd_v6 = dhcp_sections.some(odhcpd_v6_on);
-		const dhcp_ifaces = dhcp_sections.filter(s => odhcpd_v4_on(s) || odhcpd_v6_on(s))
+		const odhcpd_v4 = dhcp_sections.some(s => dhcptools.odhcpdServesDHCPv4(s));
+		const odhcpd_v6 = dhcp_sections.some(s => dhcptools.odhcpdServesDHCPv6(s));
+		const dhcp_ifaces = dhcp_sections
+			.filter(s => dhcptools.odhcpdServesDHCP(s))
 			.map(dhcpSectionIface);
 		let s, o, ss, so;
 
@@ -1258,7 +1256,7 @@ return view.extend({
 		if (has_dhcpv6)
 			s.option(CBILease6Status, '__status6__');
 
-		if (L.hasSystemFeature('odhcpd', 'dhcpv6'))
+		if (dhcptools.odhcpdServesDHCPv6())
 			s.option(CBISelfGeneratedStatus, '__status6_self_generated__');
 	}
 });

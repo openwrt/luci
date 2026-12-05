@@ -3,6 +3,7 @@
 'require rpc';
 'require network';
 'require view.dashboard.lib.charts as charts';
+'require tools.dhcp as dhcptools';
 
 var callLuciDHCPLeases = rpc.declare({
 	object: 'luci-rpc',
@@ -21,7 +22,7 @@ return baseclass.extend({
 	],
 
 	available() {
-		return L.hasSystemFeature('dnsmasq') || L.hasSystemFeature('odhcpd');
+		return dhcptools.hasDHCPServer();
 	},
 
 	load() {
