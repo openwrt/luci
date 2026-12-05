@@ -166,7 +166,7 @@ function S(tag, attrs, children) {
 }
 
 // Honour System -> System -> Time Format (clock_hourcycle), 24-hour if unset
-function fmtTime(t, withSeconds) {
+// Honour System -> System -> Time Format (clock_hourcycle), locale default if unset
 	const hc = uci.get('system', '@system[0]', 'clock_hourcycle');
 	return new Intl.DateTimeFormat(undefined, {
 		hour: '2-digit', minute: '2-digit', second: withSeconds ? '2-digit' : undefined,
