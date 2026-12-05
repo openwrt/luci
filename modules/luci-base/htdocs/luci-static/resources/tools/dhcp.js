@@ -26,6 +26,39 @@ function dhcpv6Server() {
 	return L.hasSystemFeature('dnsmasq', 'dhcpv6') ? 'dnsmasq' : null;
 }
 
+/*
+ * Return the lowercase DUID and IAID (or null) of a '<duid>[%<iaid>]' value: a DUID of 10 to
+ * 130 bytes (DUID_MAX_LEN) in hex, an IAID of 1 to 8 hex digits; null if the value is invalid
+ */
+function parseDUIDIAID(value) {
+	const m = String(value ?? '').toLowerCase().match(/^((?:[0-9a-f]{2}){10,130})(?:%([0-9a-f]{1,8}))?$/);
+
+	return m ? { duid: m[1], iaid: m[2] ?? null } : null;
+}
+
+/* Return the DUID and IAID of a lease like parseDUIDIAID(), or null */
+function leaseDUIDIAID(lease) {
+	return parseDUIDIAID(lease.iaid ? `${lease.duid}%${lease.iaid}` : lease.duid);
+}
+
+/* Return whether a host section (static lease) lists the MAC address of a lease */
+function hostHasMAC(host, lease) {
+	const mac = lease.macaddr?.toLowerCase();
+
+	return !!mac && L.toArray(host.mac).some(m => m.toLowerCase() == mac);
+}
+
+/* Return whether a host section (static lease) lists the DUID of a lease, without or with its IAID */
+function hostHasDUID(host, lease) {
+	const id = leaseDUIDIAID(lease);
+
+	return !!id && L.toArray(host.duid).some(v => {
+		const entry = parseDUIDIAID(v);
+
+		return entry?.duid == id.duid && (entry.iaid == null || entry.iaid == id.iaid);
+	});
+}
+
 /* Return the remaining time of a lease */
 function formatExpiry(lease) {
 	if (lease.expires === false)
@@ -132,6 +165,26 @@ return baseclass.extend({
 			dhcp_leases4: Array.isArray(reply.dhcp_leases) ? reply.dhcp_leases : [],
 			dhcp_leases6: Array.isArray(reply.dhcp6_leases) ? reply.dhcp6_leases : []
 		}));
+	},
+
+	/* Return the DUID and IAID of a '<duid>[%<iaid>]' value, see parseDUIDIAID() above */
+	parseDUIDIAID(value) {
+		return parseDUIDIAID(value);
+	},
+
+	/* Return the DUID and IAID of a lease, see leaseDUIDIAID() above */
+	leaseDUIDIAID(lease) {
+		return leaseDUIDIAID(lease);
+	},
+
+	/* Return whether a static lease (host section) lists the MAC address of a DHCPv4 lease */
+	hasStaticLease4(lease) {
+		return uci.sections('dhcp', 'host').some(host => hostHasMAC(host, lease));
+	},
+
+	/* Return whether a static lease (host section) lists the DUID of a DHCPv6 lease */
+	hasStaticLease6(lease) {
+		return uci.sections('dhcp', 'host').some(host => hostHasDUID(host, lease));
 	},
 
 	/* Return a DHCPv4 lease table with its header row; extra are the headers of the caller's own columns */
