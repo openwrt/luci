@@ -389,11 +389,6 @@ function getCipherAKM() {
 }
 
 return view.extend({
-	callHostHints: rpc.declare({
-		object: 'luci-rpc',
-		method: 'getHostHints',
-		expect: {'': {}}
-	}),
 	callGetRemotehosts: rpc.declare({
 		object: 'usteer',
 		method: 'remote_hosts',
@@ -417,7 +412,7 @@ return view.extend({
 	load() {
 		return Promise.all([
 			rpc.list('usteer'),
-			this.callHostHints().catch (function (){return null;}),
+			network.fetchHostHints().catch (function (){return null;}),
 			this.callGetRemotehosts().catch (function (){return null;}),
 			this.callGetRemoteinfo().catch (function (){return null;}),
 			this.callGetLocalinfo().catch (function (){return null;}),
@@ -782,7 +777,7 @@ return view.extend({
 			poll.add(L.bind(function() {
 				return Promise.all([
 				rpc.list('usteer'),
-				this.callHostHints().catch (function (){return null;}),
+				network.fetchHostHints().catch (function (){return null;}),
 				this.callGetRemotehosts().catch (function (){return null;}),
 				this.callGetRemoteinfo().catch (function (){return null;}),
 				this.callGetLocalinfo().catch (function (){return null;}),

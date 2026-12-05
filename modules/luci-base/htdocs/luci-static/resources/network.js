@@ -1812,6 +1812,20 @@ Network = baseclass.extend(/** @lends LuCI.network.prototype */ {
 	},
 
 	/**
+	 * Fetches the current host hints, without loading the network state.
+	 *
+	 * Unlike {@link LuCI.network#getHostHints getHostHints()}, this
+	 * queries the hints anew on every call and returns them as received.
+	 *
+	 * @returns {Promise<Object<string, Object>>}
+	 * Returns an object with the hints of each known host by MAC address,
+	 * each with the properties `name`, `ipaddrs` and `ip6addrs` when known.
+	 */
+	fetchHostHints() {
+		return callLuciHostHints();
+	},
+
+	/**
 	 * Fetches the device fingerprints of ufpd, if it is installed.
 	 *
 	 * @returns {Promise<null|Object<string, Object>>}
