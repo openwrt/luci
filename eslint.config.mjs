@@ -140,6 +140,7 @@ export default defineConfig([
 				renderBadge: 'readonly', // found in theme templates
 				/* modules */
 				baseclass: 'readonly',
+				dhcptools: 'readonly',
 				dom: 'readonly',
 				firewall: 'readonly',
 				fwtool: 'readonly',
