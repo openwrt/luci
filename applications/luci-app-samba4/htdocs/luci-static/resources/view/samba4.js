@@ -140,17 +140,7 @@ return view.extend({
 		o.disabled = 'no';
 		o.default = 'no';
 
-		o = s.option(form.Value, 'create_mask', _('Create mask'));
-		o.maxlength = 4;
-		o.default = '0666'; // smb.conf default is '0744'
-		o.placeholder = '0666';
-		o.rmempty = false;
-
-		o = s.option(form.Value, 'dir_mask', _('Directory mask'));
-		o.maxlength = 4;
-		o.default = '0777'; // smb.conf default is '0755'
-		o.placeholder = '0777';
-		o.rmempty = false;
+		o = s.option(widgets.FilePermissions, '_permissions', _('Permissions'));
 
 		o = s.option(form.Value, 'vfs_objects', _('Vfs objects'));
 		o.rmempty = true;
