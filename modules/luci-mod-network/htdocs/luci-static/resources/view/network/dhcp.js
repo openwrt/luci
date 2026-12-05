@@ -432,6 +432,8 @@ return view.extend({
 	},
 
 	add_dnsmasq_cfg(m, networks, devices, services) {
+		const dnsmasq_dhcp = dhcptools.dnsmasqServesDHCP();
+		const dnsmasq_dhcpv4 = dhcptools.dnsmasqServesDHCPv4();
 		let s, o, ss, so, tagstab;
 
 		s = m.section(form.TypedSection, 'dnsmasq', _('dnsmasq'));
@@ -474,30 +476,38 @@ return view.extend({
 		s.tab('general', _('General'));
 		s.tab('devices', _('Devices &amp; Ports'));
 		s.tab('logging', _('Log'));
-		s.tab('files', _('Files'));
+		if (dnsmasq_dhcp)
+			s.tab('files', _('Files'));
 		s.tab('relay', _('Relay'));
-		s.tab('tagsparent', _('Tags'));
+		if (dnsmasq_dhcp)
+			s.tab('tagsparent', _('Tags'));
 
 		// Begin general
-		s.taboption('general', form.Flag, 'authoritative',
-			_('Authoritative'),
-			_('This is the only DHCP server in the local network.'));
+		if (dnsmasq_dhcp) {
+			s.taboption('general', form.Flag, 'authoritative',
+				_('Authoritative'),
+				_('This is the only DHCP server in the local network.'));
+		}
 
 		s.taboption('general', form.Value, 'domain',
 			_('Local domain'),
 			_('Local domain suffix appended to DHCP names and hosts file entries.'));
 
-		o = s.taboption('general', form.Flag, 'sequential_ip',
-			_('Allocate IPs sequentially'),
-			_('Allocate IP addresses sequentially, starting from the lowest available address.'));
-		o.optional = true;
+		if (dnsmasq_dhcpv4) {
+			o = s.taboption('general', form.Flag, 'sequential_ip',
+				_('Allocate IPs sequentially'),
+				_('Allocate IP addresses sequentially, starting from the lowest available address.'));
+			o.optional = true;
+		}
 
-		o = s.taboption('general', form.Value, 'dhcpleasemax',
-			_('Max. DHCP leases'),
-			_('Maximum allowed number of active DHCP leases.'));
-		o.optional = true;
-		o.datatype = 'uinteger';
-		o.placeholder = 150;
+		if (dnsmasq_dhcp) {
+			o = s.taboption('general', form.Value, 'dhcpleasemax',
+				_('Max. DHCP leases'),
+				_('Maximum allowed number of active DHCP leases.'));
+			o.optional = true;
+			o.datatype = 'uinteger';
+			o.placeholder = 150;
+		}
 
 		o = s.taboption('general', form.Flag, 'address_as_local',
 			_('Resolve addresses locally'),
@@ -533,10 +543,12 @@ return view.extend({
 		// End devices
 
 		// Begin logging
-		o = s.taboption('logging', form.Flag, 'logdhcp',
-			_('Extra DHCP logging'),
-			_('Log all options sent to DHCP clients and the tags used to determine them.'));
-		o.optional = true;
+		if (dnsmasq_dhcp) {
+			o = s.taboption('logging', form.Flag, 'logdhcp',
+				_('Extra DHCP logging'),
+				_('Log all options sent to DHCP clients and the tags used to determine them.'));
+			o.optional = true;
+		}
 
 		o = s.taboption('logging', form.Value, 'logfacility',
 			_('Log facility'),
@@ -561,21 +573,27 @@ return view.extend({
 		o.value('LOCAL7');
 		o.value('-', _('stderr'));
 
-		o = s.taboption('logging', form.Flag, 'quietdhcp',
-			_('Suppress logging'),
-			_('Suppress logging of the routine operation for the DHCP protocol.'));
-		o.optional = true;
-		o.depends('logdhcp', '0');
+		if (dnsmasq_dhcp) {
+			o = s.taboption('logging', form.Flag, 'quietdhcp',
+				_('Suppress logging'),
+				_('Suppress logging of the routine operation for the DHCP protocol.'));
+			o.optional = true;
+			o.depends('logdhcp', '0');
+		}
 		// End logging
 
 		// Begin files
-		s.taboption('files', form.Flag, 'readethers',
-			_('Use %s').format('<code>/etc/ethers</code>'),
-			_('Read %s to configure the DHCP server.').format('<code>/etc/ethers</code>'));
+		if (dnsmasq_dhcpv4) {
+			s.taboption('files', form.Flag, 'readethers',
+				_('Use %s').format('<code>/etc/ethers</code>'),
+				_('Read %s to configure the DHCP server.').format('<code>/etc/ethers</code>'));
+		}
 
-		s.taboption('files', form.Value, 'leasefile',
-			_('Lease file'),
-			_('File to store DHCP lease information.'));
+		if (dnsmasq_dhcp) {
+			s.taboption('files', form.Value, 'leasefile',
+				_('Lease file'),
+				_('File to store DHCP lease information.'));
+		}
 		// End files
 
 		// Begin relay
@@ -643,68 +661,73 @@ return view.extend({
 		o.optional = true;
 		o.placeholder = '/';
 
-		o = s.taboption('pxe_tftp', form.Value, 'dhcp_boot',
-			_('Network boot image'),
-			_('Filename of the boot image advertised to clients.'));
-		o.depends('enable_tftp', '1');
-		o.optional = true;
-		o.placeholder = 'pxelinux.0';
+		if (dnsmasq_dhcpv4) {
+			o = s.taboption('pxe_tftp', form.Value, 'dhcp_boot',
+				_('Network boot image'),
+				_('Filename of the boot image advertised to clients.'));
+			o.depends('enable_tftp', '1');
+			o.optional = true;
+			o.placeholder = 'pxelinux.0';
 
-		// PXE - https://openwrt.org/docs/guide-user/base-system/dhcp#booting_options
-		o = s.taboption('pxe_tftp', form.SectionValue, '__pxe__', form.GridSection, 'boot', null,
-			_('Special <abbr title="Preboot eXecution Environment">PXE</abbr> boot options for Dnsmasq.'));
-		ss = o.subsection;
-		ss.addremove = true;
-		ss.anonymous = true;
-		ss.modaltitle = _('Edit PXE/TFTP/BOOTP Host');
-		ss.nodescriptions = true;
+			// PXE - https://openwrt.org/docs/guide-user/base-system/dhcp#booting_options
+			o = s.taboption('pxe_tftp', form.SectionValue, '__pxe__', form.GridSection, 'boot', null,
+				_('Special <abbr title="Preboot eXecution Environment">PXE</abbr> boot options for Dnsmasq.'));
+			ss = o.subsection;
+			ss.addremove = true;
+			ss.anonymous = true;
+			ss.modaltitle = _('Edit PXE/TFTP/BOOTP Host');
+			ss.nodescriptions = true;
 
-		so = ss.option(form.Value, 'filename',
-			_('Filename'),
-			_('Host requests this filename from the boot server.'));
-		so.optional = false;
-		so.placeholder = 'pxelinux.0';
+			so = ss.option(form.Value, 'filename',
+				_('Filename'),
+				_('Host requests this filename from the boot server.'));
+			so.optional = false;
+			so.placeholder = 'pxelinux.0';
 
-		so = ss.option(form.Value, 'servername',
-			_('Server name'),
-			_('The hostname of the boot server'));
-		so.optional = false;
-		so.placeholder = 'myNAS';
+			so = ss.option(form.Value, 'servername',
+				_('Server name'),
+				_('The hostname of the boot server'));
+			so.optional = false;
+			so.placeholder = 'myNAS';
 
-		so = ss.option(form.Value, 'serveraddress',
-			_('Server address'),
-			_('The IP address of the boot server'));
-		so.optional = false;
-		so.placeholder = '192.168.1.2';
+			so = ss.option(form.Value, 'serveraddress',
+				_('Server address'),
+				_('The IP address of the boot server'));
+			so.optional = false;
+			so.placeholder = '192.168.1.2';
 
-		so = ss.option(form.DynamicList, 'dhcp_option',
-			_('DHCP Options'),
-			_('Additional options to send to the below match tags.') + '<br />' +
-			_('%s means "the address of the system running dnsmasq".').format('<code>0.0.0.0</code>'));
-		so.optional = true;
-		so.placeholder = 'option:root-path,192.168.1.2:/data/netboot/root';
+			so = ss.option(form.DynamicList, 'dhcp_option',
+				_('DHCP Options'),
+				_('Additional options to send to the below match tags.') + '<br />' +
+				_('%s means "the address of the system running dnsmasq".').format('<code>0.0.0.0</code>'));
+			so.optional = true;
+			so.placeholder = 'option:root-path,192.168.1.2:/data/netboot/root';
 
-		so = ss.option(form.Value, 'networkid',
-			_('Match this Tag'),
-			_('Only DHCP Clients with this tag are sent this boot option.'));
-		so.optional = true;
-		so.noaliases = true;
+			so = ss.option(form.Value, 'networkid',
+				_('Match this Tag'),
+				_('Only DHCP Clients with this tag are sent this boot option.'));
+			so.optional = true;
+			so.noaliases = true;
 
-		so = ss.option(form.Flag, 'force',
-			_('Force'),
-			_('Always send the chosen DHCP options. Sometimes needed, with e.g. PXELinux.'));
-		so.optional = true;
+			so = ss.option(form.Flag, 'force',
+				_('Force'),
+				_('Always send the chosen DHCP options. Sometimes needed, with e.g. PXELinux.'));
+			so.optional = true;
 
-		so = ss.option(form.Value, 'instance',
-			_('Instance'),
-			_('Dnsmasq instance to which this boot section is bound. If unspecified, the section is valid for all dnsmasq instances.'));
-		so.optional = true;
+			so = ss.option(form.Value, 'instance',
+				_('Instance'),
+				_('Dnsmasq instance to which this boot section is bound. If unspecified, the section is valid for all dnsmasq instances.'));
+			so.optional = true;
 
-		Object.values(L.uci.sections('dhcp', 'dnsmasq')).forEach(function(val, index) {
-			const [name, display_str] = generateDnsmasqInstanceEntry(val);
-			so.value(name, display_str);
-		});
+			Object.values(L.uci.sections('dhcp', 'dnsmasq')).forEach(function(val, index) {
+				const [name, display_str] = generateDnsmasqInstanceEntry(val);
+				so.value(name, display_str);
+			});
+		}
 		// End pxe_tftp
+
+		if (!dnsmasq_dhcp)
+			return s;
 
 		// Tags
 
@@ -1007,6 +1030,8 @@ return view.extend({
 		const dhcp_ifaces = dhcp_sections
 			.filter(s => dhcptools.odhcpdServesDHCP(s))
 			.map(dhcpSectionIface);
+		const dnsmasq_dhcp = dhcptools.dnsmasqServesDHCP();
+		const dnsmasq_dhcpv4 = dhcptools.dnsmasqServesDHCPv4();
 		let s, o, ss, so;
 
 		s = m.section(form.TypedSection, '__leases__', _('Leases'));
@@ -1198,24 +1223,26 @@ return view.extend({
 			.format('https://datatracker.ietf.org/doc/html/draft-chown-6man-tokenised-ipv6-identifiers-02'));
 		so.datatype = 'and(rangelength(0,16),hexstring)';
 
-		so = ss.option(form.DynamicList, 'tag',
-			_('Set Tag'),
-			_('Additional tags for this host.'));
-		so.validate = validateTags;
-		uci.sections('dhcp', 'tag').map(s => s['.name']).forEach(tag => {
-			so.value(tag);
-			so.value('!' + tag);
-		});
+		if (dnsmasq_dhcp) {
+			so = ss.option(form.DynamicList, 'tag',
+				_('Set Tag'),
+				_('Additional tags for this host.'));
+			so.validate = validateTags;
+			uci.sections('dhcp', 'tag').map(s => s['.name']).forEach(tag => {
+				so.value(tag);
+				so.value('!' + tag);
+			});
 
-		so = ss.option(form.DynamicList, 'match_tag',
-			_('Match Tag'),
-			_('When a host matches an entry then the special tag %s is set. Use %s to match all known hosts.').format('<code>known</code>', '<code>known</code>') + '<br /><br />' +
-			_('Ignore requests from unknown machines using %s.').format('<code>!known</code>') + '<br /><br />' +
-			_('If a host matches an entry which cannot be used because it specifies an address on a different subnet, the tag %s is set.').format('<code>known-othernet</code>'));
-		for (const [key, value] of Object.entries(reservedTags)) {
-			so.value(key, value);
+			so = ss.option(form.DynamicList, 'match_tag',
+				_('Match Tag'),
+				_('When a host matches an entry then the special tag %s is set. Use %s to match all known hosts.').format('<code>known</code>', '<code>known</code>') + '<br /><br />' +
+				_('Ignore requests from unknown machines using %s.').format('<code>!known</code>') + '<br /><br />' +
+				_('If a host matches an entry which cannot be used because it specifies an address on a different subnet, the tag %s is set.').format('<code>known-othernet</code>'));
+			for (const [key, value] of Object.entries(reservedTags)) {
+				so.value(key, value);
+			}
+			so.optional = true;
 		}
-		so.optional = true;
 
 		if (L.hasSystemFeature('dnsmasq')) {
 			so = ss.option(form.Value, 'instance',
@@ -1243,13 +1270,17 @@ return view.extend({
 			so.onchange = revalidateMAC;
 		}
 
-		so = ss.option(form.Flag, 'broadcast',
-			_('Broadcast'),
-			_('Force broadcast DHCP response.'));
+		if (dnsmasq_dhcpv4) {
+			so = ss.option(form.Flag, 'broadcast',
+				_('Broadcast'),
+				_('Force broadcast DHCP response.'));
+		}
 
-		so = ss.option(form.Flag, 'dns',
-			_('Forward/reverse DNS'),
-			_('Add static forward and reverse DNS entries for this host.'));
+		if (L.hasSystemFeature('dnsmasq')) {
+			so = ss.option(form.Flag, 'dns',
+				_('Forward/reverse DNS'),
+				_('Add static forward and reverse DNS entries for this host.'));
+		}
 
 		s.option(CBILeaseStatus, '__status__');
 
