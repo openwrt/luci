@@ -1,14 +1,14 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-09-23 19:06+0000\n"
-"Last-Translator: ozantopoglu <ozantopoglu@yahoo.com>\n"
+"PO-Revision-Date: 2026-12-02 13:06+0000\n"
+"Last-Translator: semih <str@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationsacme/tr/>\n"
 "Language: tr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:227
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:235
@@ -61,7 +61,7 @@ msgstr "Diğer DNS API seçenekleri"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:427
 msgid "Cancel"
-msgstr "Vazgeç"
+msgstr "İptal"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:48
 msgid "Cert files are stored in"
@@ -231,11 +231,11 @@ msgstr "Anahtar boyutu"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:229
 msgid "LUCI only supports one challenge alias per certificate."
-msgstr ""
+msgstr "LuCI, sertifika başına yalnızca bir challenge takma adını destekler."
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:237
 msgid "LUCI only supports one challenge domain per certificate."
-msgstr ""
+msgstr "LuCI, sertifika başına yalnızca bir challenge alan adını destekler."
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:115
 msgid "Listen port"
@@ -254,12 +254,16 @@ msgid ""
 "Note that the domain names in the certificate must already be configured to "
 "point at the router's public IP address."
 msgstr ""
+"Sertifikadaki alan adları önceden yönlendiricinin genel IP adresini "
+"gösterecek şekilde yapılandırılmış olmalıdır."
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:46
 msgid ""
 "Once configured, issuing certificates can take a while. Check the logs for "
 "progress and any errors."
 msgstr ""
+"Yapılandırmadan sonra sertifikanın verilmesi biraz sürebilir. İlerleme ve "
+"hatalar için günlüklere bakın."
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:106
 msgid "Package is not installed"
@@ -270,10 +274,12 @@ msgid ""
 "Port where to listen for ACME challenge requests. The port will be "
 "temporarily open during validation."
 msgstr ""
+"ACME challenge isteklerinin dinleneceği bağlantı noktası. Bu bağlantı "
+"noktası doğrulama sırasında geçici olarak açılır."
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:525
 msgid "Private Key"
-msgstr "Özel anahtar"
+msgstr "Özel Anahtar"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:526
 msgid "Public Certificate"
@@ -335,7 +341,7 @@ msgstr ""
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:226
 msgid "The challenge alias to use for ALL domains."
-msgstr ""
+msgstr "TÜM alan adları için kullanılacak challenge takma adı."
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:217
 msgid "The credentials for the DNS API mode selected above."
@@ -346,10 +352,12 @@ msgid ""
 "The domain %s in DDNS %s is already configured in %s. Please check it after "
 "the importing."
 msgstr ""
+"%s alan adı (DDNS %s) zaten %s içinde yapılandırılmış. Lütfen içe aktarmadan "
+"sonra kontrol edin."
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:234
 msgid "The domain alias to use for ALL domains."
-msgstr ""
+msgstr "TÜM alan adları için kullanılacak alan adı takma adı."
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:41
 msgid ""
@@ -358,7 +366,7 @@ msgid ""
 "certificates for the web interface."
 msgstr ""
 "Bu, ACME (Letsencrypt) otomatik sertifika kurulumunu yapılandırır. "
-"Yönlendiricinin web arayüzünün Let’s Encrypt tarafından verilen "
+"Yönlendiricinin web arayüzünün Let's Encrypt tarafından verilen "
 "sertifikalarla yapılandırılmasını sağlamak için bu formu doldurmanız "
 "yeterlidir."
 
@@ -373,6 +381,8 @@ msgid ""
 "To use DNS mode to issue certificates, set this to the name of a DNS API "
 "supported by acme.sh."
 msgstr ""
+"Sertifikaları DNS moduyla almak için bunu acme.sh'in desteklediği bir DNS "
+"API'sinin adına ayarlayın."
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:282
 msgid "Use a custom CA instead of Let's Encrypt."
@@ -384,11 +394,11 @@ msgstr "Aşama sunucusu kullan"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:169
 msgid "Using this mode requires the acme-dnsapi package to be installed."
-msgstr ""
+msgstr "Bu mod acme-dnsapi paketinin kurulu olmasını gerektirir."
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:93
 msgid "Validate via TLS port 443."
-msgstr ""
+msgstr "TLS bağlantı noktası 443 üzerinden doğrula."
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:89
 msgid "Validation method"
@@ -398,7 +408,7 @@ msgstr "Doğrulama yöntemi"
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:99
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:120
 msgid "Validation via TLS ALPN"
-msgstr ""
+msgstr "TLS ALPN ile doğrulama"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:241
 msgid "Wait for DNS update"
@@ -426,4 +436,4 @@ msgstr ""
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:147
 msgid "wildcards * require Validation method: DNS"
-msgstr ""
+msgstr "* joker karakterleri DNS doğrulama yöntemini gerektirir"

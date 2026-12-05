@@ -1,14 +1,14 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2024-11-09 08:59+0000\n"
-"Last-Translator: Mac Mac <nofxmac@gmail.com>\n"
+"PO-Revision-Date: 2026-11-29 23:37+0000\n"
+"Last-Translator: Sotiris Zampras <sotiris@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Greek <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationsaria2/el/>\n"
 "Language: el\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.8.2\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:433
 msgid "<abbr title=\"Local Peer Discovery\">LPD</abbr> enabled"
@@ -170,7 +170,7 @@ msgstr ""
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:206
 msgid "Enabled"
-msgstr "Ενεργοποιήθηκε"
+msgstr "Ενεργό"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:234
 msgid "Error"
@@ -255,7 +255,7 @@ msgstr ""
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:231
 msgid "Info"
-msgstr ""
+msgstr "Πληροφορίες"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:41
 msgid "Installed web interface:"
@@ -263,7 +263,7 @@ msgstr ""
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:301
 msgid "Json-RPC URL"
-msgstr ""
+msgstr "Διεύθυνση URL JSON-RPC"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:488
 msgid "Keep in memory"
@@ -297,7 +297,7 @@ msgstr "Φόρτωση"
 
 #: applications/luci-app-aria2/root/usr/share/luci/menu.d/luci-app-aria2.json:33
 msgid "Log"
-msgstr ""
+msgstr "Καταγραφή"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/log.js:58
 msgid "Log Data"
@@ -370,11 +370,11 @@ msgstr ""
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:591
 msgid "None"
-msgstr ""
+msgstr "Κανένα"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:232
 msgid "Notice"
-msgstr ""
+msgstr "Επισήμανση"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:242
 msgid "Pause"
@@ -402,7 +402,7 @@ msgstr ""
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:341
 msgid "Private key"
-msgstr ""
+msgstr "Ιδιωτικό κλειδί"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:317
 msgid "Proxy password"
@@ -556,6 +556,9 @@ msgid ""
 "\"6881-6999\" and \"6881-6889,6999\". Make sure that the specified ports are "
 "open for incoming TCP traffic."
 msgstr ""
+"Ορίστε τις θύρες TCP για λήψεις μέσω BitTorrent. Αποδεκτές μορφές: "
+"«6881,6885», «6881-6999» και «6881-6889,6999». Βεβαιωθείτε ότι οι θύρες "
+"αυτές είναι ανοιχτές για εισερχόμενη κίνηση TCP."
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:479
 msgid ""
@@ -638,6 +641,9 @@ msgid ""
 "RATIO. You are strongly encouraged to specify equals or more than 1.0 here. "
 "Specify 0.0 if you intend to do seeding regardless of share ratio."
 msgstr ""
+"Ορίστε την αναλογία διαμοιρασμού. Τα ολοκληρωμένα torrent διαμοιράζονται "
+"μέχρι να φτάσουν την αναλογία RATIO. Συνιστάται έντονα τιμή 1.0 ή "
+"μεγαλύτερη. Ορίστε 0.0 για διαμοιρασμό ανεξάρτητα από την αναλογία."
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:510
 msgid "Specify the maximum number of peers per torrent, 0 means unlimited."
@@ -659,7 +665,7 @@ msgstr ""
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:524
 msgid "Stop timeout"
-msgstr ""
+msgstr "Χρονικό όριο τερματισμού"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:36
 msgid "The Aria2 service is not running."
@@ -696,7 +702,7 @@ msgstr ""
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:373
 msgid "Timeout"
-msgstr "Τέλος χρόνου"
+msgstr "Χρονικό όριο"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:260
 msgid "Token"
@@ -724,6 +730,12 @@ msgid ""
 "PKCS12 files with a blank import password can be opened!<br/>When using PEM, "
 "you have to specify the \"RPC private key\" as well."
 msgstr ""
+"Χρησιμοποιήστε το πιστοποιητικό του αρχείου FILE για τον διακομιστή RPC. Το "
+"πιστοποιητικό πρέπει να είναι σε μορφή PKCS12 (.p12, .pfx) ή PEM.<br/>Τα "
+"αρχεία PKCS12 πρέπει να περιέχουν το πιστοποιητικό, ένα κλειδί και "
+"προαιρετικά μια αλυσίδα πρόσθετων πιστοποιητικών. Μπορούν να ανοιχτούν μόνο "
+"αρχεία PKCS12 με κενό κωδικό εισαγωγής!<br/>Για τη μορφή PEM, ορίστε επίσης "
+"το «Ιδιωτικό κλειδί RPC»."
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:335
 msgid ""
@@ -758,6 +770,8 @@ msgstr ""
 msgid ""
 "Verify the peer using certificates specified in \"CA certificate\" option."
 msgstr ""
+"Επαληθεύστε τον ομότιμο κόμβο με τα πιστοποιητικά που έχουν οριστεί στην "
+"επιλογή «Πιστοποιητικό αρχής πιστοποίησης»."
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:233
 msgid "Warn"
@@ -775,11 +789,11 @@ msgstr ""
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:594
 msgid "falloc"
-msgstr ""
+msgstr "falloc"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:592
 msgid "prealloc"
-msgstr ""
+msgstr "prealloc"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:593
 msgid "trunc"

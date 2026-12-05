@@ -1,8 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"PO-Revision-Date: 2024-10-27 16:19+0000\n"
-"Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
+"PO-Revision-Date: 2026-12-04 17:21+0000\n"
+"Last-Translator: X-F1REBALL-X <x-f1reball-"
+"x@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationspackage-manager/he/>\n"
 "Language: he\n"
@@ -10,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Weblate 5.8.2-dev\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:900
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:965
@@ -20,12 +21,13 @@ msgstr "הגדרות %s"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1162
 msgid "%s used (%1024mB used of %1024mB, %1024mB free)"
-msgstr ""
+msgstr "%s בשימוש (%1024mB בשימוש מתוך %1024mB, %1024mB פנויים)"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1202
 msgid ""
 "<strong>Warning!</strong> Package operations can <a %s>break your system</a>."
 msgstr ""
+"<strong>אזהרה!</strong> פעולות על חבילות יכולות <a %s>לשבור את המערכת</a>."
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1230
 msgid "Actions"
@@ -49,6 +51,8 @@ msgid ""
 "The configuration in the other files may be changed but is usually not "
 "preserved by <em>sysupgrade</em>."
 msgstr ""
+"למטה רשימה של קבצי ההגדרות ש-<em>apk</em> משתמש בהם. אפשר לשנות את ההגדרות "
+"בקבצים האחרים, אבל בדרך כלל הן לא נשמרות ב-<em>sysupgrade</em>."
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:936
 msgid ""
@@ -57,6 +61,9 @@ msgid ""
 "custom repository entries. The configuration in the other files may be "
 "changed but is usually not preserved by <em>sysupgrade</em>."
 msgstr ""
+"למטה רשימה של קבצי ההגדרות ש-<em>opkg</em> משתמש בהם. השתמש ב-<em>opkg.conf</"
+"em> להגדרות כלליות וב-<em>customfeeds.conf</em> למאגרים מותאמים. אפשר לשנות "
+"את ההגדרות בקבצים האחרים, אבל בדרך כלל הן לא נשמרות ב-<em>sysupgrade</em>."
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:842
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:889
@@ -68,15 +75,15 @@ msgstr "ביטול"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1217
 msgid "Clear"
-msgstr ""
+msgstr "נקה"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1234
 msgid "Configure %s"
-msgstr ""
+msgstr "הגדר %s"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:786
 msgid "Dependencies"
-msgstr ""
+msgstr "תלויות"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:792
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:999
@@ -90,7 +97,7 @@ msgstr "פרטים על החבילה <em>%h</em>"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1209
 msgid "Disk space"
-msgstr ""
+msgstr "מקום בדיסק"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1097
 msgid "Dismiss"
@@ -98,17 +105,17 @@ msgstr "התעלמות"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1239
 msgid "Display LuCI translation packages"
-msgstr ""
+msgstr "הצג חבילות תרגום של LuCI"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1256
 msgid "Display all available translation packages"
-msgstr ""
+msgstr "הצג את כל חבילות התרגום הזמינות"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1242
 msgid ""
 "Display base translation packages and translation packages for already "
 "installed languages only"
-msgstr ""
+msgstr "הצג רק חבילות תרגום בסיסיות וחבילות תרגום לשפות שכבר מותקנות"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:412
 msgid "Displaying %d-%d of %d"
@@ -128,15 +135,15 @@ msgstr "מנהל החבילות מופעל"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1214
 msgid "Filter"
-msgstr "מסנן"
+msgstr "סינון"
 
 #: applications/luci-app-package-manager/root/usr/share/rpcd/acl.d/luci-app-package-manager.json:3
 msgid "Grant access to package management"
-msgstr ""
+msgstr "הענק גישה לניהול חבילות"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1269
 msgid "Hide all translation packages"
-msgstr ""
+msgstr "הסתר את כל חבילות התרגום"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:850
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:866
@@ -146,11 +153,11 @@ msgstr "התקנה"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1200
 msgid "Install additional software and upgrade existing packages with %s."
-msgstr ""
+msgstr "התקן תוכנות נוספות ושדרג חבילות קיימות עם %s."
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:822
 msgid "Install suggested translation packages as well"
-msgstr ""
+msgstr "התקן גם את חבילות התרגום המוצעות"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:357
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:558
@@ -207,7 +214,7 @@ msgstr "אין חבילות"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:430
 msgid "No packages matching \"<strong>%h</strong>\"."
-msgstr ""
+msgstr "אין חבילות שמתאימות ל-\"<strong>%h</strong>\"."
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:578
 msgid "Not available"
@@ -219,7 +226,7 @@ msgstr "לא מותקן"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1225
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1301
 msgid "Package name"
@@ -232,53 +239,53 @@ msgstr "שם החבילה או URL…"
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1293
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1311
 msgid "Previous page"
-msgstr ""
+msgstr "הדף הקודם"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:880
 msgid "Really attempt to install <em>%h</em>?"
-msgstr ""
+msgstr "באמת לנסות להתקין את <em>%h</em>?"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1028
 msgid "Remove"
-msgstr ""
+msgstr "הסר"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1004
 msgid "Remove package <em>%h</em>"
-msgstr ""
+msgstr "הסר את החבילה <em>%h</em>"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:332
 msgid "Remove…"
-msgstr ""
+msgstr "הסר…"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:779
 msgid "Require approx. %1024mB size for %d package(s) to install."
-msgstr ""
+msgstr "נדרשים בערך %1024mB להתקנת %d חבילות."
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:553
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:571
 msgid "Require version %h %h, installed %h"
-msgstr ""
+msgstr "נדרשת גרסה %h %h, מותקנת %h"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:576
 msgid ""
 "Required dependency package <em>%h</em> is not available in any repository."
-msgstr ""
+msgstr "חבילת התלות הנדרשת <em>%h</em> לא זמינה באף מאגר."
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:544
 msgid "Requires update to %h %h"
-msgstr ""
+msgstr "דורש עדכון ל-%h %h"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:431
 msgid "Reset"
-msgstr ""
+msgstr "איפוס"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1114
 msgid "SHA256"
-msgstr ""
+msgstr "SHA256"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:976
 msgid "Save"
-msgstr ""
+msgstr "שמור"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:966
 msgid "Saving configuration data…"
@@ -288,11 +295,11 @@ msgstr "שומר נתוני תצורה…"
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1007
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1112
 msgid "Size"
-msgstr ""
+msgstr "גודל"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1303
 msgid "Size (%s)"
-msgstr ""
+msgstr "גודל (%s)"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1197
 #: applications/luci-app-package-manager/root/usr/share/luci/menu.d/luci-app-package-manager.json:3
@@ -301,64 +308,64 @@ msgstr "תוכנה"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:803
 msgid "Suggested translations"
-msgstr ""
+msgstr "תרגומים מוצעים"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:782
 msgid "Suggested translations require approx. %1024mB additional space."
-msgstr ""
+msgstr "התרגומים המוצעים דורשים בערך %1024mB מקום נוסף."
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1080
 msgid "The <em>%s %h</em> command failed with code <code>%d</code>."
-msgstr ""
+msgstr "הפקודה <em>%s %h</em> נכשלה עם קוד <code>%d</code>."
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:549
 msgid ""
 "The installed version of package <em>%h</em> is not compatible, require %s "
 "while %s is installed."
-msgstr ""
+msgstr "הגרסה המותקנת של החבילה <em>%h</em> לא תואמת, נדרשת %s ומותקנת %s."
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:876
 msgid "The package <em>%h</em> is not available in any configured repository."
-msgstr ""
+msgstr "החבילה <em>%h</em> לא זמינה באף מאגר מוגדר."
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:566
 msgid ""
 "The repository version of package <em>%h</em> is not compatible, require %s "
 "but only %s is available."
-msgstr ""
+msgstr "הגרסה במאגר של החבילה <em>%h</em> לא תואמת, נדרשת %s אבל זמינה רק %s."
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1216
 msgid "Type to filter…"
-msgstr ""
+msgstr "הקלד לסינון…"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1099
 msgid "Unable to execute <em>%s %s</em> command: %s"
-msgstr ""
+msgstr "לא ניתן להריץ את הפקודה <em>%s %s</em>: %s"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:930
 msgid "Unable to read %s: %s"
-msgstr ""
+msgstr "לא ניתן לקרוא את %s: %s"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:971
 msgid "Unable to save %s: %s"
-msgstr ""
+msgstr "לא ניתן לשמור את %s: %s"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1232
 msgid "Update lists…"
-msgstr ""
+msgstr "עדכן רשימות…"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1287
 msgid "Updates"
-msgstr ""
+msgstr "עדכונים"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:321
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:352
 msgid "Upgrade…"
-msgstr ""
+msgstr "שדרג…"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1233
 msgid "Upload Package…"
-msgstr ""
+msgstr "העלה חבילה…"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:799
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1006
@@ -369,26 +376,26 @@ msgstr "גרסה"
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:555
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:573
 msgid "Version incompatible"
-msgstr ""
+msgstr "גרסה לא תואמת"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1045
 msgid "Waiting for the <em>%s %h</em> command to complete…"
-msgstr ""
+msgstr "ממתין לסיום הפקודה <em>%s %h</em>…"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1265
 msgctxt "Display translation packages"
 msgid "all"
-msgstr ""
+msgstr "הכל"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1252
 msgctxt "Display translation packages"
 msgid "filtered"
-msgstr ""
+msgstr "מסונן"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:1278
 msgctxt "Display translation packages"
 msgid "none"
-msgstr ""
+msgstr "ללא"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:715
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:995
@@ -399,9 +406,9 @@ msgstr "לא ידוע"
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:713
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:993
 msgid "~%1024mB compressed"
-msgstr ""
+msgstr "~%1024mB דחוס"
 
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:711
 #: applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js:991
 msgid "~%1024mB installed"
-msgstr ""
+msgstr "~%1024mB מותקן"
