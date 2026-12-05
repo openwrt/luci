@@ -2,19 +2,12 @@
 'require view';
 'require dom';
 'require poll';
-'require rpc';
 'require uci';
 'require form';
 'require network';
 'require validation';
 'require tools.widgets as widgets';
 'require tools.dnsrecordhandlers as drh';
-
-const callHostHints = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getHostHints',
-	expect: { '': {} }
-});
 
 function validateHostname(sid, s) {
 	if (!s) return true;
@@ -92,7 +85,7 @@ function validateServerSpec(sid, s) {
 return view.extend({
 	load() {
 		return Promise.all([
-			callHostHints(),
+			network.fetchHostHints(),
 			uci.load('firewall')
 		]);
 	},

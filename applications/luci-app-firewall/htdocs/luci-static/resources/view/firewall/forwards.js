@@ -2,6 +2,7 @@
 'require view';
 'require ui';
 'require rpc';
+'require network';
 'require uci';
 'require form';
 'require firewall as fwmodel';
@@ -112,12 +113,6 @@ function validate_opt_family(m, section_id, opt) {
 }
 
 return view.extend({
-	callHostHints: rpc.declare({
-		object: 'luci-rpc',
-		method: 'getHostHints',
-		expect: { '': {} }
-	}),
-
 	callConntrackHelpers: rpc.declare({
 		object: 'luci',
 		method: 'getConntrackHelpers',
@@ -132,7 +127,7 @@ return view.extend({
 
 	load() {
 		return Promise.all([
-			this.callHostHints(),
+			network.fetchHostHints(),
 			this.callConntrackHelpers(),
 			this.callNetworkDevices(),
 			uci.load('firewall')

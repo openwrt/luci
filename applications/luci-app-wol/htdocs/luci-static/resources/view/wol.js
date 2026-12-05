@@ -3,6 +3,7 @@
 'require uci';
 'require ui';
 'require rpc';
+'require network';
 'require form';
 'require tools.widgets as widgets';
 
@@ -28,14 +29,6 @@ return view.extend({
 		expect: {}
 	}),
 
-	callHostHints: rpc.declare({
-		object: 'luci-rpc',
-		method: 'getHostHints',
-		expect: {
-			'': {}
-		}
-	}),
-
 	option_install_etherwake() {
 		window.open(L.url(PACKAGES_URL) +
 			'?query=etherwake', '_blank', 'noopener');
@@ -49,7 +42,7 @@ return view.extend({
 	load() {
 		return Promise.all([
 			L.resolveDefault(this.callStat()),
-			this.callHostHints(),
+			network.fetchHostHints(),
 			uci.load('luci-wol')
 		]);
 	},

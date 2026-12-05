@@ -3,6 +3,7 @@
 'require poll';
 'require request';
 'require rpc';
+'require network';
 'require fs';
 'require tools.dhcp as dhcptools';
 
@@ -23,12 +24,6 @@ const callNetworkRrdnsLookup = rpc.declare({
 	object: 'network.rrdns',
 	method: 'lookup',
 	params: [ 'addrs', 'timeout', 'limit' ],
-	expect: { '': {} }
-});
-
-const callLuciRpcGetHostHints = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getHostHints',
 	expect: { '': {} }
 });
 
@@ -235,7 +230,7 @@ return view.extend({
 
 			if (reduced_lookup_queue.size > 0) {
 					// 3. Resolve names via hints
-					const hints = ethers_cache_is_loaded ? ethers_cache : await softFailure(() => callLuciRpcGetHostHints());
+					const hints = ethers_cache_is_loaded ? ethers_cache : await softFailure(() => network.fetchHostHints());
 
 					if (hints && Object.keys(hints).length !== 0) {
 							for (const [ether, obj] of Object.entries(hints)) {
