@@ -4,17 +4,9 @@
 'require request';
 'require fs';
 'require ui';
-'require rpc';
 'require dom';
 
 /* global Chart -- set up by nlbw.chart.min.js, which render() loads */
-
-const callNetworkRrdnsLookup = rpc.declare({
-	object: 'network.rrdns',
-	method: 'lookup',
-	params: [ 'addrs', 'timeout', 'limit' ],
-	expect: { '': {} }
-});
 
 /* Okabe-Ito colour blind safe qualitative palette (minus its black entry,
  * which would be a poor choice on the dark theme). Its colours are clearly
@@ -103,7 +95,7 @@ return view.extend({
 					ipAddrs.push(addr.ip);
 
 			if (ipAddrs.length)
-				return L.resolveDefault(callNetworkRrdnsLookup(ipAddrs, 1000, 1000), {}).then(function(res) {
+				return L.resolveDefault(network.reverseLookup(ipAddrs, 1000, 1000), {}).then(function(res) {
 					hostNames = res;
 				});
 		}, this)).catch(function(err) {

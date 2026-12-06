@@ -20,13 +20,6 @@ const callLuciConntrackList = rpc.declare({
 	expect: { result: [] }
 });
 
-const callNetworkRrdnsLookup = rpc.declare({
-	object: 'network.rrdns',
-	method: 'lookup',
-	params: [ 'addrs', 'timeout', 'limit' ],
-	expect: { '': {} }
-});
-
 const graphPolls = [];
 const pollInterval = 3;
 const dns_cache = Object.create(null);
@@ -216,7 +209,7 @@ return view.extend({
 
 			if (reduced_lookup_queue.size > 0) {
 					// 2. Reverse DNS Lookup
-					const dnsReplies = await softFailure(() => callNetworkRrdnsLookup([...reduced_lookup_queue], 5000, 1000));
+					const dnsReplies = await softFailure(() => network.reverseLookup([...reduced_lookup_queue], 5000, 1000));
 					if (dnsReplies && Object.keys(dnsReplies).length !== 0) {
 							for (const addr of Object.keys(dnsReplies)) updateDnsCache(addr, dnsReplies[addr]);
 					}
