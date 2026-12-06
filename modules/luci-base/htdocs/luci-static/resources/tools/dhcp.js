@@ -10,6 +10,12 @@ const callLeases = rpc.declare({
 	expect: { '': {} }
 });
 
+const callDUIDHints = rpc.declare({
+	object: 'luci-rpc',
+	method: 'getDUIDHints',
+	expect: { '': {} }
+});
+
 /* Return the daemon serving DHCPv4 ('dnsmasq' or 'odhcpd'), or null */
 function dhcpv4Server() {
 	if (L.hasSystemFeature('odhcpd') && uci.get('dhcp', 'odhcpd', 'maindhcp') == '1')
@@ -165,6 +171,11 @@ return baseclass.extend({
 			dhcp_leases4: Array.isArray(reply.dhcp_leases) ? reply.dhcp_leases : [],
 			dhcp_leases6: Array.isArray(reply.dhcp6_leases) ? reply.dhcp6_leases : []
 		}));
+	},
+
+	/* Return the known DHCPv6 clients by '<duid>[%<iaid>]', with their hostname, macaddr and ip6addrs */
+	getDUIDHints() {
+		return callDUIDHints();
 	},
 
 	/* Return the DUID and IAID of a '<duid>[%<iaid>]' value, see parseDUIDIAID() above */
