@@ -5,12 +5,7 @@
 'require ui';
 'require validation';
 'require view';
-
-const callNetworkInterfaceDump = rpc.declare({
-	object: 'network.interface',
-	method: 'dump',
-	expect: { interface: [] }
-});
+'require network';
 
 const callUfpList = rpc.declare({
 	object: 'fingerprint',
@@ -39,7 +34,7 @@ function applyMask(addr, mask, v6) {
 return view.extend({
 	load() {
 		return Promise.all([
-			callNetworkInterfaceDump(),
+			network.fetchInterfaceDump(),
 			L.resolveDefault(fs.exec('/sbin/ip', [ '-4', '-j', 'neigh', 'show' ]), {}),
 			L.resolveDefault(fs.exec('/sbin/ip', [ '-4', '-j', 'route', 'show', 'table', 'all' ]), {}),
 			L.resolveDefault(fs.exec('/sbin/ip', [ '-4', '-j', 'rule', 'show' ]), {}),
