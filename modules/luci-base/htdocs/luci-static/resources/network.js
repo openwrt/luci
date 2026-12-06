@@ -90,6 +90,13 @@ const callNetworkInterfaceDump = rpc.declare({
 	expect: { 'interface': [] }
 });
 
+const callNetworkRrdnsLookup = rpc.declare({
+	object: 'network.rrdns',
+	method: 'lookup',
+	params: [ 'addrs', 'timeout', 'limit' ],
+	expect: { '': {} }
+});
+
 const callUfpFingerprints = rpc.declare({
 	object: 'fingerprint',
 	method: 'fingerprint',
@@ -1851,6 +1858,25 @@ Network = baseclass.extend(/** @lends LuCI.network.prototype */ {
 	 */
 	fetchInterfaceDump() {
 		return callNetworkInterfaceDump();
+	},
+
+	/**
+	 * Looks up the host names of IP addresses with reverse DNS.
+	 *
+	 * @param {string[]} addrs
+	 * The IPv4 and IPv6 addresses to look up.
+	 *
+	 * @param {number} timeout
+	 * The time in milliseconds to wait for the answers.
+	 *
+	 * @param {number} limit
+	 * The maximum number of addresses to look up.
+	 *
+	 * @returns {Promise<Object<string, string>>}
+	 * Returns an object with the host name of each resolved address.
+	 */
+	reverseLookup(addrs, timeout, limit) {
+		return callNetworkRrdnsLookup(addrs, timeout, limit);
 	},
 
 	/**

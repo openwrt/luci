@@ -237,21 +237,13 @@ function collectWlanAPInfos(compactconnectioninfo_table_entries, wlanAPInfos) {
 	}
 };
 
-const callNetworkRrdnsLookup = rpc.declare({
-	object: 'network.rrdns',
-	method: 'lookup',
-	params: [ 'addrs', 'timeout', 'limit' ],
-	expect: { '': {} }
-});
-
-
 function collectRemoteHosts (remotehosttableentries,Remotehosts) {
 	const getUndefinedDnsCacheIPs = (Remotehosts, dns_cache) =>
 		Object.keys(Remotehosts).filter(IPaddr => !dns_cache.hasOwnProperty(IPaddr));
 
 	const ipAddrs = getUndefinedDnsCacheIPs(Remotehosts, dns_cache);
 
-	L.resolveDefault(callNetworkRrdnsLookup(ipAddrs, 1000, 1000), {}).then(function(replies) {
+	L.resolveDefault(network.reverseLookup(ipAddrs, 1000, 1000), {}).then(function(replies) {
 				for (let address of ipAddrs) {
 					if (!address)
 						continue;
