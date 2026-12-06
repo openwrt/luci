@@ -1,5 +1,6 @@
 'use strict';
 'require baseclass';
+'require network';
 'require rpc';
 'require uci';
 
@@ -23,6 +24,53 @@ function dhcpv6Server() {
 		return 'odhcpd';
 
 	return L.hasSystemFeature('dnsmasq', 'dhcpv6') ? 'dnsmasq' : null;
+}
+
+/* Return the remaining time of a lease */
+function formatExpiry(lease) {
+	if (lease.expires === false)
+		return E('em', _('unlimited'));
+
+	if (lease.expires <= 0)
+		return E('em', _('expired'));
+
+	return '%t'.format(lease.expires);
+}
+
+/* Return a table with a header row of the titles (null ones left out) and the extra header cells */
+function leaseTable(attrs, titles, extra) {
+	return E('table', Object.assign({ 'class': 'table' }, attrs), [
+		E('tr', { 'class': 'tr table-titles' }, [
+			...titles.filter(t => t != null).map(t => E('th', { 'class': 'th' }, t)),
+			...L.toArray(extra)
+		])
+	]);
+}
+
+/* Return the hostname of a DHCPv4 lease, with the name of its host hint if that differs */
+function hostname4(lease, hosts) {
+	const name = (lease.macaddr && hosts) ? hosts.getHostnameByMACAddr(lease.macaddr) : null;
+
+	if (name && lease.hostname && lease.hostname != name)
+		return '%s (%s)'.format(lease.hostname, name);
+
+	return lease.hostname;
+}
+
+/* Return the hostname of a DHCPv6 lease, with the name (or an address) of its host hint if that differs */
+function hostname6(lease, hosts) {
+	const mac = (lease.macaddr && hosts) ? lease.macaddr : null;
+	const name = mac ? (hosts.getHostnameByMACAddr(mac) || hosts.getIPAddrByMACAddr(mac) || hosts.getIP6AddrByMACAddr(mac)) : null;
+
+	if (name && lease.hostname && lease.hostname != name && lease.ip6addr != name)
+		return '%s (%s)'.format(lease.hostname, name);
+
+	return lease.hostname || name;
+}
+
+/* Return the addresses cell of a DHCPv6 lease */
+function addresses6(lease) {
+	return lease.ip6addrs ? lease.ip6addrs.join('<br />') : lease.ip6addr;
 }
 
 /*
@@ -84,5 +132,68 @@ return baseclass.extend({
 			dhcp_leases4: Array.isArray(reply.dhcp_leases) ? reply.dhcp_leases : [],
 			dhcp_leases6: Array.isArray(reply.dhcp6_leases) ? reply.dhcp6_leases : []
 		}));
+	},
+
+	/* Return a DHCPv4 lease table with its header row; extra are the headers of the caller's own columns */
+	leaseTable4(attrs, extra) {
+		return leaseTable(attrs, [
+			this.odhcpdServesDHCPv4() ? _('Interface') : null,
+			_('Hostname'), _('IPv4 address'), _('MAC address'), _('DUID'), _('IAID'), _('Remaining time')
+		], extra);
+	},
+
+	/* Return a DHCPv6 lease table with its header row, see leaseTable4() */
+	leaseTable6(attrs, extra) {
+		return leaseTable(attrs, [
+			this.odhcpdServesDHCPv6() ? _('Interface') : null,
+			_('Hostname'), _('IPv6 addresses'), _('DUID'), _('IAID'), _('Remaining time')
+		], extra);
+	},
+
+	/* Return a table of self-generated (RFC 9686) IPv6 addresses with its header row, see leaseTable4() */
+	selfGeneratedTable(attrs, extra) {
+		return leaseTable(attrs, [
+			this.odhcpdServesDHCPv6() ? _('Interface') : null,
+			_('Hostname'), _('IPv6 addresses'), _('DUID'), _('Remaining time')
+		], extra);
+	},
+
+	/*
+	 * Return the cells of a DHCPv4 lease table row (see leaseTable4()); hosts is the Hosts object
+	 * of network.getHostHints(), fingerprints those of network.fetchFingerprints()
+	 */
+	leaseColumns4(lease, hosts, fingerprints) {
+		return [
+			...(this.odhcpdServesDHCPv4() ? [ lease.interface || '-' ] : []),
+			'%h'.format(hostname4(lease, hosts) || '-'),
+			lease.ipaddr,
+			'%h'.format(network.formatMACAddr(lease.macaddr, fingerprints)),
+			lease.duid || '-',
+			lease.iaid || '-',
+			formatExpiry(lease)
+		];
+	},
+
+	/* Return the cells of a DHCPv6 lease table row, see leaseTable6() and leaseColumns4() */
+	leaseColumns6(lease, hosts) {
+		return [
+			...(this.odhcpdServesDHCPv6() ? [ lease.interface || '-' ] : []),
+			'%h'.format(hostname6(lease, hosts) || '-'),
+			addresses6(lease),
+			lease.duid || '-',
+			lease.iaid || '-',
+			formatExpiry(lease)
+		];
+	},
+
+	/* Return the cells of a self-generated address table row, see selfGeneratedTable() and leaseColumns4() */
+	selfGeneratedColumns(lease, hosts) {
+		return [
+			...(this.odhcpdServesDHCPv6() ? [ lease.interface || '-' ] : []),
+			'%h'.format(hostname6(lease, hosts) || '-'),
+			addresses6(lease),
+			lease.duid || '-',
+			formatExpiry(lease)
+		];
 	}
 });

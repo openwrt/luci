@@ -11,12 +11,6 @@
 'require tools.widgets as widgets';
 'require tools.dhcp as dhcptools';
 
-const callHostHints = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getHostHints',
-	expect: { '': {} }
-});
-
 const callDUIDHints = rpc.declare({
 	object: 'luci-rpc',
 	method: 'getDUIDHints',
@@ -35,68 +29,28 @@ const listServices = rpc.declare({
 	expect: { '': {} }
 });
 
-const CBILeaseStatus = form.DummyValue.extend({
-	renderWidget(section_id, option_id, cfgvalue) {
-		return E([
-			E('h4', _('Active DHCPv4 Leases')),
-			E('table', { 'id': 'lease_status_table', 'class': 'table' }, [
-				E('tr', { 'class': 'tr table-titles' }, [
-					dhcptools.odhcpdServesDHCPv4() ? E('th', { 'class': 'th' }, _('Interface')) : E([]),
-					E('th', { 'class': 'th' }, _('Hostname')),
-					E('th', { 'class': 'th' }, _('IPv4 address')),
-					E('th', { 'class': 'th' }, _('MAC address')),
-					E('th', { 'class': 'th' }, _('DUID')),
-					E('th', { 'class': 'th' }, _('IAID')),
-					E('th', { 'class': 'th' }, _('Remaining time'))
-				]),
-				E('tr', { 'class': 'tr placeholder' }, [
-					E('td', { 'class': 'td' }, E('em', _('Collecting data...')))
-				])
-			])
-		]);
-	}
-});
+/* Return a form element showing a lease table made by makeTable, filled by the poll in render() */
+function leaseStatus(makeTable, title, id) {
+	return form.DummyValue.extend({
+		renderWidget(section_id, option_id, cfgvalue) {
+			const table = makeTable({ 'id': id });
 
-const CBILease6Status = form.DummyValue.extend({
-	renderWidget(section_id, option_id, cfgvalue) {
-		return E([
-			E('h4', _('Active DHCPv6 Leases')),
-			E('table', { 'id': 'lease6_status_table', 'class': 'table' }, [
-				E('tr', { 'class': 'tr table-titles' }, [
-					dhcptools.odhcpdServesDHCPv6() ? E('th', { 'class': 'th' }, _('Interface')) : E([]),
-					E('th', { 'class': 'th' }, _('Hostname')),
-					E('th', { 'class': 'th' }, _('IPv6 addresses')),
-					E('th', { 'class': 'th' }, _('DUID')),
-					E('th', { 'class': 'th' }, _('IAID')),
-					E('th', { 'class': 'th' }, _('Remaining time'))
-				]),
-				E('tr', { 'class': 'tr placeholder' }, [
-					E('td', { 'class': 'td' }, E('em', _('Collecting data...')))
-				])
-			])
-		]);
-	}
-});
+			table.appendChild(E('tr', { 'class': 'tr placeholder' }, [
+				E('td', { 'class': 'td' }, E('em', _('Collecting data...')))
+			]));
 
-const CBISelfGeneratedStatus = form.DummyValue.extend({
-	renderWidget(section_id, option_id, cfgvalue) {
-		return E([
-			E('h4', _('Self-generated IPv6 Addresses')),
-			E('table', { 'id': 'self_generated_status_table', 'class': 'table' }, [
-				E('tr', { 'class': 'tr table-titles' }, [
-					E('th', { 'class': 'th' }, _('Interface')),
-					E('th', { 'class': 'th' }, _('Hostname')),
-					E('th', { 'class': 'th' }, _('IPv6 addresses')),
-					E('th', { 'class': 'th' }, _('DUID')),
-					E('th', { 'class': 'th' }, _('Remaining time'))
-				]),
-				E('tr', { 'class': 'tr placeholder' }, [
-					E('td', { 'class': 'td' }, E('em', _('Collecting data...')))
-				])
-			])
-		]);
-	}
-});
+			return E([ E('h4', title), table ]);
+		}
+	});
+}
+
+const CBILeaseStatus = leaseStatus(attrs => dhcptools.leaseTable4(attrs),
+	_('Active DHCPv4 Leases'), 'lease_status_table');
+const CBILease6Status = leaseStatus(attrs => dhcptools.leaseTable6(attrs),
+	_('Active DHCPv6 Leases'), 'lease6_status_table');
+const CBISelfGeneratedStatus = leaseStatus(attrs => dhcptools.selfGeneratedTable(attrs),
+	_('Self-generated IPv6 Addresses'),
+	'self_generated_status_table');
 
 function calculateNetwork(addr, mask) {
 	addr = validation.parseIPv4(String(addr));
@@ -285,7 +239,7 @@ function validateTags(section_id, value) {
 return view.extend({
 	load() {
 		return Promise.all([
-			callHostHints(),
+			network.getHostHints(),
 			callDUIDHints(),
 			getDHCPPools(),
 			network.getNetworks(),
@@ -304,7 +258,7 @@ return view.extend({
 		m = new form.Map('dhcp', _('DHCP'));
 		m.tabbed = true;
 
-		this.add_leases_cfg(m, hosts, duids, pools, macdata);
+		this.add_leases_cfg(m, hosts.hosts, duids, pools, macdata);
 
 		if (L.hasSystemFeature('dnsmasq'))
 			this.add_dnsmasq_cfg(m, networks, devices, services);
@@ -319,89 +273,20 @@ return view.extend({
 					const leases6 = leaseinfo.dhcp_leases6;
 
 					cbi_update_table('#lease_status_table',
-						leases.map(function(lease) {
-							let exp;
-
-							if (lease.expires === false)
-								exp = E('em', _('unlimited'));
-							else if (lease.expires <= 0)
-								exp = E('em', _('expired'));
-							else
-								exp = '%t'.format(lease.expires);
-
-							const hint = lease.macaddr ? hosts[lease.macaddr] : null;
-							const name = hint ? hint.name : null;
-							let host = null;
-
-							if (name && lease.hostname && lease.hostname != name)
-								host = '%s (%s)'.format(lease.hostname, name);
-							else if (lease.hostname)
-								host = lease.hostname;
-
-							const columns = [
-								'%h'.format(host || '-'),
-								lease.ipaddr,
-								'%h'.format(network.formatMACAddr(lease.macaddr, macdata)),
-								lease.duid || '-',
-								lease.iaid || '-',
-								exp
-							];
-
-							if (dhcptools.odhcpdServesDHCPv4())
-								columns.unshift(lease.interface || '-');
-
-							return columns;
-						}),
+						leases.map(lease => dhcptools.leaseColumns4(lease, hosts, macdata)),
 						E('em', _('There are no active leases'))
 					);
 
-					const lease6Columns = function(lease, self_generated) {
-						let exp;
-
-						if (lease.expires === false)
-							exp = E('em', _('unlimited'));
-						else if (lease.expires <= 0)
-							exp = E('em', _('expired'));
-						else
-							exp = '%t'.format(lease.expires);
-
-						const hint = lease.macaddr ? hosts[lease.macaddr] : null;
-						const name = hint ? (hint.name || L.toArray(hint.ipaddrs || hint.ipv4)[0] || L.toArray(hint.ip6addrs || hint.ipv6)[0]) : null;
-						let host = null;
-
-						if (name && lease.hostname && lease.hostname != name && lease.ip6addr != name)
-							host = '%s (%s)'.format(lease.hostname, name);
-						else if (lease.hostname)
-							host = lease.hostname;
-						else if (name)
-							host = name;
-
-						const columns = [
-							'%h'.format(host || '-'),
-							lease.ip6addrs ? lease.ip6addrs.join('<br />') : lease.ip6addr,
-							lease.duid,
-							exp
-						];
-
-						if (!self_generated)
-							columns.splice(3, 0, lease.iaid);
-
-						if (dhcptools.odhcpdServesDHCPv6())
-							columns.unshift(lease.interface || '-');
-
-						return columns;
-					};
-
 					cbi_update_table('#lease6_status_table',
 						leases6.filter(lease => !lease.self_generated)
-							.map(lease => lease6Columns(lease, false)),
+							.map(lease => dhcptools.leaseColumns6(lease, hosts)),
 						E('em', _('There are no active leases'))
 					);
 
 					if (dhcptools.odhcpdServesDHCPv6())
 						cbi_update_table('#self_generated_status_table',
 							leases6.filter(lease => lease.self_generated)
-								.map(lease => lease6Columns(lease, true)),
+								.map(lease => dhcptools.selfGeneratedColumns(lease, hosts)),
 							E('em', _('There are no self-generated addresses'))
 						);
 				});
