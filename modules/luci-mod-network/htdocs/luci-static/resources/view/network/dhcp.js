@@ -11,12 +11,6 @@
 'require tools.widgets as widgets';
 'require tools.dhcp as dhcptools';
 
-const callDUIDHints = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getDUIDHints',
-	expect: { '': {} }
-});
-
 const listServices = rpc.declare({
 	object: 'service',
 	method: 'list',
@@ -224,7 +218,7 @@ return view.extend({
 	load() {
 		return Promise.all([
 			network.getHostHints(),
-			callDUIDHints(),
+			dhcptools.getDUIDHints(),
 			getDHCPPools(),
 			network.getNetworks(),
 			network.fetchFingerprints(),
