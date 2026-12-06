@@ -1,15 +1,9 @@
 'use strict';
 'require baseclass';
-'require rpc';
 'require uci';
 'require network';
 'require validation';
 'require tools.dhcp as dhcptools';
-
-const callUfpList = rpc.declare({
-	object: 'fingerprint',
-	method: 'fingerprint',
-});
 
 return baseclass.extend({
 	title: _('DHCP Leases'),
@@ -22,7 +16,7 @@ return baseclass.extend({
 		return Promise.all([
 			dhcptools.getLeases(),
 			network.getHostHints(),
-			L.hasSystemFeature('ufpd') ? callUfpList() : null,
+			network.fetchFingerprints(),
 			L.resolveDefault(uci.load('dhcp'))
 		]);
 	},
@@ -117,7 +111,6 @@ return baseclass.extend({
 
 		cbi_update_table(table, leases.map(L.bind(function(lease) {
 			let exp;
-			let vendor;
 
 			if (lease.expires === false)
 				exp = E('em', _('unlimited'));
@@ -134,13 +127,10 @@ return baseclass.extend({
 			else if (lease.hostname)
 				host = lease.hostname;
 
-			if (macaddr)
-				vendor = macaddr[lease.macaddr.toLowerCase()]?.vendor ?? null;
-
 			const columns = [
 				'%h'.format(host || '-'),
 				lease.ipaddr,
-				'%h'.format(vendor ? lease.macaddr + ` (${vendor})` : lease.macaddr),
+				'%h'.format(network.formatMACAddr(lease.macaddr, macaddr)),
 				lease.duid || '-',
 				lease.iaid || '-',
 				exp,

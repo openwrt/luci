@@ -23,12 +23,6 @@ const callDUIDHints = rpc.declare({
 	expect: { '': {} }
 });
 
-const callUfpList = rpc.declare({
-	object: 'fingerprint',
-	method: 'fingerprint',
-	expect: { '': {} }
-});
-
 var callNetworkDevices = rpc.declare({
 	object: 'luci-rpc',
 	method: 'getNetworkDevices',
@@ -295,7 +289,7 @@ return view.extend({
 			callDUIDHints(),
 			getDHCPPools(),
 			network.getNetworks(),
-			L.hasSystemFeature('ufpd') ? callUfpList() : null,
+			network.fetchFingerprints(),
 			callNetworkDevices(),
 			listServices(),
 		]);
@@ -327,7 +321,6 @@ return view.extend({
 					cbi_update_table('#lease_status_table',
 						leases.map(function(lease) {
 							let exp;
-							let vendor;
 
 							if (lease.expires === false)
 								exp = E('em', _('unlimited'));
@@ -335,13 +328,6 @@ return view.extend({
 								exp = E('em', _('expired'));
 							else
 								exp = '%t'.format(lease.expires);
-
-							for (let mac in macdata) {
-								if (mac.toUpperCase() === lease.macaddr) {
-									vendor = macdata[mac].vendor ?
-										` (${macdata[mac].vendor})` : null;
-								}
-							}
 
 							const hint = lease.macaddr ? hosts[lease.macaddr] : null;
 							const name = hint ? hint.name : null;
@@ -355,7 +341,7 @@ return view.extend({
 							const columns = [
 								'%h'.format(host || '-'),
 								lease.ipaddr,
-								'%h'.format(vendor ? lease.macaddr + vendor : lease.macaddr),
+								'%h'.format(network.formatMACAddr(lease.macaddr, macdata)),
 								lease.duid || '-',
 								lease.iaid || '-',
 								exp
