@@ -104,6 +104,46 @@ function text(path) {
 	return value == null ? null : trim(value);
 }
 
+function resolveBlockDevice(root, device) {
+	if (!device)
+		return null;
+
+	const candidates = [];
+
+	// Prefer immediate <device>/block/<dev> entries (SCSI/SATA, SAS, virtio).
+	for (let path in sort(glob(`${device}/block/*`) ?? [])) {
+		const dev = match(path, /\/([^\/]+)$/)?.[1];
+		if (dev)
+			push(candidates, dev);
+	}
+
+	// Fall back only to direct NVMe namespace or MMC card children on the device.
+	if (!length(candidates)) {
+		for (let path in sort([
+			...(glob(`${device}/nvme[0-9]*n[0-9]*`) ?? []),
+			...(glob(`${device}/mmcblk[0-9]*`) ?? [])
+		])) {
+			const dev = match(path, /\/((?:nvme[0-9]+n[0-9]+|mmcblk[0-9]+))$/)?.[1];
+			if (dev)
+				push(candidates, dev);
+		}
+	}
+
+	const verified = [];
+	for (let dev in candidates) {
+		const blockClass = `${root}/class/block/${dev}`;
+		if (!stat(blockClass) || stat(`${blockClass}/partition`))
+			continue;
+
+		const target = realpath(blockClass);
+		if (target && (target == device || substr(target, 0, length(device) + 1) == `${device}/`))
+			push(verified, dev);
+	}
+
+	// Avoid linking when multiple namespaces/disks share a single hwmon device.
+	return length(verified) == 1 ? verified[0] : null;
+}
+
 // Discovery is separate from sampling. No caller-provided paths enter the RPC.
 export function discover(root) {
 	const sensors = [], covered = {};
@@ -117,6 +157,7 @@ export function discover(root) {
 		const name = text(`${dir}/name`) || 'hwmon';
 		const device = realpath(`${dir}/device`) || realpath(dir) || dir;
 		const added = [];
+		let block, blockChecked = false;
 		for (let path in sort(glob(`${dir}/temp*_input`) ?? [])) {
 			const channel = match(path, /\/(temp[0-9]+)_input$/)?.[1];
 			if (!channel || length(sensors) >= LIMIT)
@@ -126,9 +167,15 @@ export function discover(root) {
 			if (text(fault) == '1')
 				continue;
 			const label = text(`${dir}/${channel}_label`);
+			const cls = classify(name, device, label);
+			if (cls.category == 'storage' && !blockChecked) {
+				blockChecked = true;
+				block = resolveBlockDevice(root, device);
+			}
+			const dev = (cls.category == 'storage') ? block : null;
 			const entry = {
 				id: `${device}/${channel}`, path, fault: stat(fault) ? fault : null,
-				...classify(name, device, label),
+				...cls, ...(dev ? { dev, disk: true } : {}),
 				label: label ? `${name} / ${label}` : `${name} / ${channel}`
 			};
 			push(sensors, entry);
@@ -192,6 +239,7 @@ export function sample(sources) {
 			id: source.id,
 			category: source.category,
 			priority: source.priority,
+			...(source.dev ? { dev: source.dev, disk: !!source.disk } : {}),
 			label: source.label,
 			zone: source.zone ?? null,
 			celsius: value
