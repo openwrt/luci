@@ -7,6 +7,7 @@
 'require form';
 'require rpc';
 'require tools.password as pwtool';
+'require tools.widgets as widgets';
 
 var formData = {
 	data: {
@@ -14,8 +15,7 @@ var formData = {
 		user: null,
 		rpcd: null,
 		oldpw: null,
-		pw1: null,
-		pw2: null
+		pw: null
 	}
 };
 
@@ -28,27 +28,11 @@ var callSetPassword = rpc.declare({
 
 return view.extend({
 	checkPassword: function(section_id, value) {
-		var strength = document.querySelector('.cbi-value-description'),
-		    strongRegex = new RegExp("^(?=.{8,})(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*\\W).*$", "g"),
-		    mediumRegex = new RegExp("^(?=.{7,})(((?=.*[A-Z])(?=.*[a-z]))|((?=.*[A-Z])(?=.*[0-9]))|((?=.*[a-z])(?=.*[0-9]))).*$", "g"),
-		    enoughRegex = new RegExp("(?=.{6,}).*", "g");
-
 		const pw_enabled = uci.get('rpcd', 'policy', 'enabled');
 		const pw_length = uci.get('rpcd', 'policy', 'pw_length');
 		const pw_digits = uci.get('rpcd', 'policy', 'digits');
 		const pw_ul = uci.get('rpcd', 'policy', 'uc_lc');
 		const special = uci.get('rpcd', 'policy', 'special_characters');
-
-		if (strength && value.length) {
-			if (false == enoughRegex.test(value))
-				strength.innerHTML = '%s: <span style="color:red">%s</span>'.format(_('Password strength'), _('More Characters'));
-			else if (strongRegex.test(value))
-				strength.innerHTML = '%s: <span style="color:green">%s</span>'.format(_('Password strength'), _('Strong'));
-			else if (mediumRegex.test(value))
-				strength.innerHTML = '%s: <span style="color:orange">%s</span>'.format(_('Password strength'), _('Medium'));
-			else
-				strength.innerHTML = '%s: <span style="color:red">%s</span>'.format(_('Password strength'), _('Weak'));
-		}
 
 		if (!pw_enabled)
 			return true;
@@ -130,22 +114,10 @@ return view.extend({
 			o.rmempty = false;
 		}
 
-		o = s.option(form.Value, 'pw1', _('Password'));
-		o.password = true;
+		o = s.option(widgets.Password, 'pw', _('Password'));
 		o.validate = this.checkPassword;
 
-		o = s.option(form.Value, 'pw2', _('Confirmation'), ' ');
-		o.password = true;
-		o.renderWidget = function(/* ... */) {
-			var node = form.Value.prototype.renderWidget.apply(this, arguments);
-
-			node.querySelector('input').addEventListener('keydown', function(ev) {
-				if (ev.keyCode == 13 && !ev.currentTarget.classList.contains('cbi-input-invalid'))
-					document.querySelector('.cbi-button-save').click();
-			});
-
-			return node;
-		};
+		s.option(widgets.PasswordConfirm, 'confirm', _('Confirmation'));
 
 		return m.render();
 	},
@@ -162,19 +134,14 @@ return view.extend({
 			if (rpc_user && (oldpw == null || oldpw.length == 0))
 				return;
 
-			if (formData.data.pw1 == null || formData.data.pw1.length == 0)
+			if (formData.data.pw == null || formData.data.pw.length == 0)
 				return;
-
-			if (formData.data.pw1 != formData.data.pw2) {
-				ui.addNotification(null, E('p', _('Given password confirmation did not match, password not changed!')), 'danger');
-				return;
-			}
 
 			return callSetPassword(
 				rpc_user ? rpc_user : user,
-				formData.data.pw1,
+				formData.data.pw,
 				oldpw ? oldpw : '',
-				rpcd ? true : false,
+				rpcd ? true : false
 			).then(function(success) {
 				if (success)
 					ui.addNotification(null, E('p', _('The system password has been successfully changed.')), 'info');
@@ -184,8 +151,7 @@ return view.extend({
 				formData.data.rpc_user = null;
 				formData.data.user = null;
 				formData.data.rpcd = null;
-				formData.data.pw1 = null;
-				formData.data.pw2 = null;
+				formData.data.pw = null;
 				formData.data.oldpw = null;
 
 				dom.callClassMethod(map, 'render');
