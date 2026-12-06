@@ -1841,6 +1841,19 @@ Network = baseclass.extend(/** @lends LuCI.network.prototype */ {
 	},
 
 	/**
+	 * Fetches the current status of all logical interfaces, without
+	 * loading the network state.
+	 *
+	 * @returns {Promise<Array<Object>>}
+	 * Returns the status objects of netifd's `network.interface` `dump`
+	 * call, with properties such as `interface`, `up`, `l3_device` and
+	 * `ipv4-address`.
+	 */
+	fetchInterfaceDump() {
+		return callNetworkInterfaceDump();
+	},
+
+	/**
 	 * Fetches the device fingerprints of ufpd, if it is installed.
 	 *
 	 * @returns {Promise<null|Object<string, Object>>}
