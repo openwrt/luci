@@ -2112,6 +2112,41 @@ Hosts = baseclass.extend(/** @lends LuCI.network.Hosts.prototype */ {
 		return rv.sort(function(a, b) {
 			return L.naturalCompare(a[0], b[0]);
 		});
+	},
+
+	/**
+	 * Return an array of (IP address, name hint) tuples sorted by
+	 * address. The name hint is the hostname of the host, or else its
+	 * MAC address.
+	 *
+	 * @param {string} [family]
+	 * Either `ipv4` or `ipv6` to return only the addresses of that
+	 * family; if omitted, the IPv4 addresses come first, then the IPv6
+	 * addresses.
+	 *
+	 * @returns {Array<Array<string>>}
+	 * Returns an array of arrays containing a name hint for each found
+	 * IP address, with the address being the first element and the name
+	 * hint being the second element.
+	 */
+	getIPHints(family) {
+		const rv = [];
+
+		for (const [ fam, key, oldkey ] of [ [ 'ipv4', 'ipaddrs', 'ipv4' ], [ 'ipv6', 'ip6addrs', 'ipv6' ] ]) {
+			const hints = {};
+
+			if (family && family != fam)
+				continue;
+
+			for (let mac in this.hosts)
+				for (const addr of L.toArray(this.hosts[mac][key] || this.hosts[mac][oldkey]))
+					hints[addr] = this.hosts[mac].name || mac;
+
+			for (const addr of L.sortedKeys(hints, null, 'addr'))
+				rv.push([addr, hints[addr]]);
+		}
+
+		return rv;
 	}
 });
 

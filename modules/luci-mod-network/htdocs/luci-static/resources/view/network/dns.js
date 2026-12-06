@@ -85,7 +85,7 @@ function validateServerSpec(sid, s) {
 return view.extend({
 	load() {
 		return Promise.all([
-			network.fetchHostHints(),
+			network.getHostHints(),
 			uci.load('firewall')
 		]);
 	},
@@ -430,16 +430,8 @@ return view.extend({
 		so.rmempty = false;
 		so.datatype = 'ipaddr("nomask")';
 
-		const ipaddrs = {};
-
-		Object.keys(hosts).forEach(function(mac) {
-			for (const addr of L.toArray(hosts[mac].ipaddrs || hosts[mac].ipv4))
-				ipaddrs[addr] = hosts[mac].name || mac;
-		});
-
-		L.sortedKeys(ipaddrs, null, 'addr').forEach(function(ipv4) {
-			so.value(ipv4, '%s (%s)'.format(ipv4, ipaddrs[ipv4]));
-		});
+		for (const [ipv4, hint] of hosts.getIPHints('ipv4'))
+			so.value(ipv4, '%s (%s)'.format(ipv4, hint));
 
 		o = dnss.taboption('dnsrr', form.SectionValue, '__dnsrr__', form.GridSection, 'dnsrr', null, 
 			_('Set an arbitrary resource record (RR) type.') + '<br/>' + 

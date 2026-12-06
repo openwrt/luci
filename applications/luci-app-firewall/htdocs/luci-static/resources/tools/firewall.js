@@ -392,37 +392,10 @@ return baseclass.extend({
 	transformHostHints(family, hosts) {
 		const choice_values = [];
 		const choice_labels = {};
-		const ip6addrs = {};
-		const ipaddrs = {};
 
-		for (let mac in hosts) {
-			L.toArray(hosts[mac].ipaddrs || hosts[mac].ipv4).forEach(function(ip) {
-				ipaddrs[ip] = mac;
-			});
-
-			L.toArray(hosts[mac].ip6addrs || hosts[mac].ipv6).forEach(function(ip) {
-				ip6addrs[ip] = mac;
-			});
-		}
-
-		if (!family || family == 'ipv4') {
-			L.sortedKeys(ipaddrs, null, 'addr').forEach(function(ip) {
-				const val = ip;
-				const txt = hosts[ipaddrs[ip]].name || ipaddrs[ip];
-
-				choice_values.push(val);
-				choice_labels[val] = E([], [ val, ' (', E('strong', {}, [txt]), ')' ]);
-			});
-		}
-
-		if (!family || family == 'ipv6') {
-			L.sortedKeys(ip6addrs, null, 'addr').forEach(function(ip) {
-				const val = ip;
-				const txt = hosts[ip6addrs[ip]].name || ip6addrs[ip];
-
-				choice_values.push(val);
-				choice_labels[val] = E([], [ val, ' (', E('strong', {}, [txt]), ')' ]);
-			});
+		for (const [val, txt] of hosts.getIPHints(family)) {
+			choice_values.push(val);
+			choice_labels[val] = E([], [ val, ' (', E('strong', {}, [txt]), ')' ]);
 		}
 
 		return [choice_values, choice_labels];
@@ -517,14 +490,8 @@ return baseclass.extend({
 		o.datatype = 'list(neg(or(macaddr,macrange)))';
 		o.placeholder = _('-- add MAC or MAC range --');
 
-		L.sortedKeys(hosts).forEach(function(mac) {
-			o.value(mac, E([], [ mac, ' (', E('strong', {}, [
-				hosts[mac].name ||
-				L.toArray(hosts[mac].ipaddrs || hosts[mac].ipv4)[0] ||
-				L.toArray(hosts[mac].ip6addrs || hosts[mac].ipv6)[0] ||
-				'?'
-			]), ')' ]));
-		});
+		for (const [mac, hint] of hosts.getMACHints())
+			o.value(mac, E([], [ mac, ' (', E('strong', {}, [ hint || '?' ]), ')' ]));
 
 		return o;
 	},
