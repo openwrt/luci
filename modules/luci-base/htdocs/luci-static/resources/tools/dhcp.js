@@ -1,6 +1,13 @@
 'use strict';
 'require baseclass';
+'require rpc';
 'require uci';
+
+const callLeases = rpc.declare({
+	object: 'luci-rpc',
+	method: 'getDHCPLeases',
+	expect: { '': {} }
+});
 
 /* Return the daemon serving DHCPv4 ('dnsmasq' or 'odhcpd'), or null */
 function dhcpv4Server() {
@@ -69,5 +76,13 @@ return baseclass.extend({
 	odhcpdServesDHCPv6(section) {
 		return dhcpv6Server() == 'odhcpd' && (!section || section.dhcpv6 == 'server' ||
 			(section.dhcpv6 == 'hybrid' && section.master != '1'));
+	},
+
+	/* Return the active leases as { dhcp_leases4: [...], dhcp_leases6: [...] } */
+	getLeases() {
+		return callLeases().then(reply => ({
+			dhcp_leases4: Array.isArray(reply.dhcp_leases) ? reply.dhcp_leases : [],
+			dhcp_leases6: Array.isArray(reply.dhcp6_leases) ? reply.dhcp6_leases : []
+		}));
 	}
 });

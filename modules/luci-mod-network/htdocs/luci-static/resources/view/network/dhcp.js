@@ -23,12 +23,6 @@ const callDUIDHints = rpc.declare({
 	expect: { '': {} }
 });
 
-const callDHCPLeases = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getDHCPLeases',
-	expect: { '': {} }
-});
-
 const callUfpList = rpc.declare({
 	object: 'fingerprint',
 	method: 'fingerprint',
@@ -326,9 +320,9 @@ return view.extend({
 
 		return m.render().then(function(mapEl) {
 			poll.add(function() {
-				return callDHCPLeases().then(function(leaseinfo) {
-					const leases = Array.isArray(leaseinfo.dhcp_leases) ? leaseinfo.dhcp_leases : [];
-					const leases6 = Array.isArray(leaseinfo.dhcp6_leases) ? leaseinfo.dhcp6_leases : [];
+				return dhcptools.getLeases().then(function(leaseinfo) {
+					const leases = leaseinfo.dhcp_leases4;
+					const leases6 = leaseinfo.dhcp_leases6;
 
 					cbi_update_table('#lease_status_table',
 						leases.map(function(lease) {
