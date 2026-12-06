@@ -1,17 +1,10 @@
 'use strict';
 'require fs';
-'require rpc';
 'require tools.network as tn';
 'require ui';
 'require validation';
 'require view';
 'require network';
-
-const callUfpList = rpc.declare({
-	object: 'fingerprint',
-	method: 'fingerprint',
-	expect: { '': {} }
-});
 
 function applyMask(addr, mask, v6) {
 	const words = v6 ? validation.parseIPv6(addr) : validation.parseIPv4(addr);
@@ -41,7 +34,7 @@ return view.extend({
 			L.resolveDefault(fs.exec('/sbin/ip', [ '-6', '-j', 'neigh', 'show' ]), {}),
 			L.resolveDefault(fs.exec('/sbin/ip', [ '-6', '-j', 'route', 'show', 'table', 'all' ]), {}),
 			L.resolveDefault(fs.exec('/sbin/ip', [ '-6', '-j', 'rule', 'show' ]), {}),
-			L.hasSystemFeature('ufpd') ? callUfpList() : null,
+			network.fetchFingerprints(),
 		]);
 	},
 
@@ -89,17 +82,11 @@ return view.extend({
 		const res = [];
 
 		for (const n of this.parseJSON(nbs)) {
-			let vendor;
 			if (n.dst?.match(/^fe[89a-f][0-9a-f]:/))
 				continue;
 
 			if ((n.state || []).some(f => f === 'FAILED'))
 				continue;
-
-			for (let mac in macs) {
-				if (n?.lladdr === mac)
-					vendor = macs[mac].vendor;
-	 		}
 
 			const net = this.getNetworkByDevice(networks, n?.dev, n?.dst, v6 ? 128 : 32, v6);
 
@@ -113,7 +100,7 @@ return view.extend({
 				]),
 
 				n?.dst,
-				n?.lladdr?.toUpperCase() + (vendor ? ` (${vendor})` : ''),
+				network.formatMACAddr(n?.lladdr, macs),
 				E('span', { 'class': 'ifacebadge' }, [ net ? net : '(%s)'.format(n?.dev) ]),
 			]);
 		}
