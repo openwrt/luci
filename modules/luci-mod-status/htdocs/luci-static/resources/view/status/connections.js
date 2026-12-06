@@ -4,6 +4,7 @@
 'require request';
 'require rpc';
 'require fs';
+'require tools.dhcp as dhcptools';
 
 const callLuciRealtimeStats = rpc.declare({
 	object: 'luci',
@@ -34,12 +35,6 @@ const callLuciRpcGetHostHints = rpc.declare({
 const callLuciRpcGetNetworkDevices = rpc.declare({
 	object: 'luci-rpc',
 	method: 'getNetworkDevices',
-	expect: { '': {} }
-});
-
-const callLuciRpcGetDHCPLeases = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getDHCPLeases',
 	expect: { '': {} }
 });
 
@@ -222,9 +217,9 @@ return view.extend({
 			}
 
 			// 1. DHCP Leases
-			const leases = await softFailure(() => callLuciRpcGetDHCPLeases());
-			if (leases && Object.keys(leases).length !== 0) {
-					for (const lease of [...(leases.dhcp_leases || []), ...(leases.dhcp6_leases || [])]) {
+			const leaseinfo = await softFailure(() => dhcptools.getLeases());
+			if (leaseinfo) {
+					for (const lease of [...leaseinfo.dhcp_leases4, ...leaseinfo.dhcp_leases6]) {
 							const addr = lease.ipaddr || lease.ip6addr;
 							updateDnsCache(addr, lease.hostname);
 					}

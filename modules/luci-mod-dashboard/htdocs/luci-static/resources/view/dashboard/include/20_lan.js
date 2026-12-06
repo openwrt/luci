@@ -1,14 +1,8 @@
 'use strict';
 'require baseclass';
-'require rpc';
 'require network';
 'require view.dashboard.lib.charts as charts';
-
-var callLuciDHCPLeases = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getDHCPLeases',
-	expect: { '': {} }
-});
+'require tools.dhcp as dhcptools';
 
 return baseclass.extend({
 	title: _('DHCP Devices'),
@@ -21,12 +15,12 @@ return baseclass.extend({
 	],
 
 	available() {
-		return L.hasSystemFeature('dnsmasq') || L.hasSystemFeature('odhcpd');
+		return dhcptools.hasDHCPServer();
 	},
 
 	load() {
 		return Promise.all([
-			callLuciDHCPLeases(),
+			dhcptools.getLeases(),
 		]);
 	},
 
@@ -104,10 +98,10 @@ return baseclass.extend({
 		};
 	},
 
-	render([leases]) {
+	render([leaseinfo]) {
 		/* self-generated addresses are not DHCP leases */
-		this.renderUpdateData(L.toArray(leases.dhcp_leases),
-			L.toArray(leases.dhcp6_leases).filter(lease => !lease.self_generated));
+		this.renderUpdateData(leaseinfo.dhcp_leases4,
+			leaseinfo.dhcp_leases6.filter(lease => !lease.self_generated));
 
 		return {
 			cards: [ { id: 'dhcp', node: () => this.renderKpi() } ],
