@@ -6,6 +6,7 @@
 'require rpc';
 'require form';
 'require tools.widgets as widgets';
+'require tools.storage as storage';
 
 const callBlockDevices = rpc.declare({
 	object: 'luci',
@@ -102,6 +103,114 @@ function device_textvalue(devices, section_id) {
 		else
 			return E('span', '%h (<em>%s</em>)'.format(v, _('not present')));
 	}
+}
+
+function showMountDetailsModal(mountTitle, devName) {
+	return Promise.all([
+		storage.inspectBlockDevice(devName),
+		L.resolveDefault(callMountPoints(), [])
+	]).then(function([tree, mountList]) {
+		if (!tree)
+			return;
+
+		const mounts = Array.isArray(mountList) ? mountList : [];
+		const fullDev = '/dev/' + devName;
+		const dmAlias = tree.dmName ? '/dev/mapper/' + tree.dmName : null;
+		/* Prefer an exact device or DM alias match so another volume mounted at
+		 * the same target cannot shadow it; fall back to mount path only when
+		 * /proc/mounts reports a symlink/alias (e.g. /dev/root or /dev/disk/*). */
+		const liveMount = mounts.find(m => m.device === fullDev || (dmAlias && m.device === dmAlias)) ||
+			(mountTitle && mountTitle.indexOf('/dev/') !== 0
+				? mounts.find(m => m.mount === mountTitle &&
+					/^\/dev\/(root$|mapper\/|disk\/)/.test(m.device || ''))
+				: null);
+
+		const issues = storage.collectHealthIssues(tree);
+		const tone = issues.some(i => i.tone === 'important') ? 'important' : 'warning';
+		const healthBadge = issues.length
+			? storage.renderBadge(tone, issues.map(i => i.detail).join('; '))
+			: storage.renderBadge('success', _('Healthy'));
+
+		const mirrorLegs = tree.slaves.filter(s => s.dmName && /_[mr]image_\d+$/.test(s.dmName));
+		const summaryRows = [
+			E('tr', { 'class': 'tr' }, [
+				E('td', { 'class': 'td' }, E('strong', {}, _('Health'))),
+				E('td', { 'class': 'td' }, healthBadge)
+			])
+		];
+
+		if (tree.dmName) {
+			const topo = mirrorLegs.length >= 2
+				? '%s (%s)'.format(tree.dmName, _('Mirrored, %d legs').format(mirrorLegs.length))
+				: tree.dmName;
+			summaryRows.push(E('tr', { 'class': 'tr' }, [
+				E('td', { 'class': 'td' }, E('strong', {}, _('Volume'))),
+				E('td', { 'class': 'td' }, topo)
+			]));
+		}
+
+		if (liveMount && liveMount.size > 0) {
+			const used = liveMount.size - liveMount.avail;
+			const pct = Math.min(100, Math.max(0, Math.round((used / liveMount.size) * 100)));
+			const usageLabel = _('%1024.2mB used / %1024.2mB available (%1024.2mB total)').format(
+				used, liveMount.avail, liveMount.size
+			);
+
+			summaryRows.push(E('tr', { 'class': 'tr' }, [
+				E('td', { 'class': 'td' }, E('strong', {}, _('Filesystem Usage'))),
+				E('td', { 'class': 'td' }, [
+					E('div', { 'class': 'cbi-progressbar', 'title': usageLabel }, [
+						E('div', { 'style': 'width:%d%%'.format(pct) })
+					]),
+					E('div', { 'style': 'margin-top:0.25em; font-size:90%;' }, usageLabel)
+				])
+			]));
+		}
+		else {
+			summaryRows.push(E('tr', { 'class': 'tr' }, [
+				E('td', { 'class': 'td' }, E('strong', {}, _('Mount Status'))),
+				E('td', { 'class': 'td' }, storage.renderBadge('notice', _('Not mounted')))
+			]));
+		}
+
+		const deviceTable = E('table', { 'class': 'table' }, [
+			E('tr', { 'class': 'tr table-titles' }, [
+				E('th', { 'class': 'th' }, _('Device')),
+				E('th', { 'class': 'th' }, _('Volume / Model')),
+				E('th', { 'class': 'th' }, _('Type')),
+				E('th', { 'class': 'th' }, _('Size')),
+				E('th', { 'class': 'th' }, _('Status'))
+			])
+		].concat(storage.buildDeviceRows(tree, '', true, true)));
+
+		ui.showModal(_('Device Details') + (mountTitle ? ': ' + mountTitle : ''), [
+			E('table', { 'class': 'table' }, summaryRows),
+			E('h4', {}, _('Backing Devices')),
+			deviceTable,
+			E('div', { 'class': 'right' }, [
+				E('button', { 'class': 'btn', 'click': ui.hideModal }, _('Close'))
+			])
+		]);
+	});
+}
+
+function resolveSectionDevice(section, devices, section_id) {
+	if (section.devices && section.devices[section_id])
+		return section.devices[section_id];
+
+	const uuid = uci.get('fstab', section_id, 'uuid');
+	const label = uci.get('fstab', section_id, 'label');
+	const device = uci.get('fstab', section_id, 'device');
+
+	for (var k in devices) {
+		const dev = devices[k];
+		if ((uuid && dev.uuid === uuid) ||
+		    (label && dev.label === label) ||
+		    (device && dev.dev === device))
+			return dev;
+	}
+
+	return null;
 }
 
 return view.extend({
@@ -251,6 +360,27 @@ return view.extend({
 			var trEls = form.GridSection.prototype.renderHeaderRows.apply(this, arguments);
 			return trEls.childNodes[0];
 		}
+
+		s.renderRowActions = function(section_id) {
+			const td = form.GridSection.prototype.renderRowActions.apply(this, arguments);
+			const dev = resolveSectionDevice(this, devices, section_id);
+			const devName = (dev && dev.dev) ? dev.dev.replace(/^\/dev\//, '') : null;
+
+			if (devName) {
+				const container = td.firstElementChild || td;
+				const btn = E('button', {
+					'class': 'btn cbi-button cbi-button-neutral',
+					'click': ui.createHandlerFn(this, function() {
+						var target = uci.get('fstab', section_id, 'target') || dev.dev;
+						return showMountDetailsModal(target, devName);
+					})
+				}, _('Details…'));
+
+				container.insertBefore(btn, container.firstChild);
+			}
+
+			return td;
+		};
 
 		s.tab('general', _('General Settings'));
 		s.tab('advanced', _('Advanced Settings'));
