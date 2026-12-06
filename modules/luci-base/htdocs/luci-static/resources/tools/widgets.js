@@ -1415,6 +1415,220 @@ const CBIFilePermissions = form.Value.extend({
 	}
 });
 
+function attachEnterSubmit(opt, input) {
+	if (!opt.submitOnEnter || !input)
+		return;
+
+	input.addEventListener('keydown', function(ev) {
+		if (ev.key !== 'Enter' || ev.currentTarget.classList.contains('cbi-input-invalid'))
+			return;
+
+		var modal = ev.currentTarget.closest('.modal');
+		var saveBtn = modal
+			? modal.querySelector('.button-row .cbi-button-positive')
+			: document.querySelector('.cbi-page-actions .cbi-button-save');
+
+		if (saveBtn && !saveBtn.disabled) {
+			ev.preventDefault();
+			saveBtn.click();
+		}
+	});
+}
+
+var CBIPassword = form.Value.extend({
+	__init__: function(/* ... */) {
+		this.super('__init__', arguments);
+		this.password = true;
+		this.maxlength = 128;
+		this.strength = true;
+	},
+
+	cfgvalue: function(section_id) {
+		return '';
+	},
+
+	getConfirmOption: function() {
+		var children = (this.section && Array.isArray(this.section.children)) ? this.section.children : [];
+		var idx = children.indexOf(this);
+
+		if (idx !== -1 && children[idx + 1] instanceof CBIPasswordConfirm)
+			return children[idx + 1];
+
+		return children.find(function(opt) {
+			return opt instanceof CBIPasswordConfirm;
+		}) || null;
+	},
+
+	updateStrength: function(strengthEl, value) {
+		if (!strengthEl)
+			return;
+
+		if (!value) {
+			strengthEl.replaceChildren();
+			return;
+		}
+
+		var strongRegex = /^(?=.{8,})(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*\W).*$/,
+		    mediumRegex = /^(?=.{7,})(((?=.*[A-Z])(?=.*[a-z]))|((?=.*[A-Z])(?=.*[0-9]))|((?=.*[a-z])(?=.*[0-9]))).*$/,
+		    enoughRegex = /(?=.{6,}).*/,
+		    label, color;
+
+		if (!enoughRegex.test(value)) {
+			label = _('More Characters');
+			color = 'red';
+		}
+		else if (strongRegex.test(value)) {
+			label = _('Strong');
+			color = 'green';
+		}
+		else if (mediumRegex.test(value)) {
+			label = _('Medium');
+			color = 'orange';
+		}
+		else {
+			label = _('Weak');
+			color = 'red';
+		}
+
+		strengthEl.replaceChildren(
+			_('Password strength') + ': ',
+			E('span', { 'style': 'color:' + color }, label)
+		);
+	},
+
+	renderWidget: function(section_id, option_index, cfgvalue) {
+		var node = this.super('renderWidget', [ section_id, option_index, cfgvalue ]);
+		var input = node.querySelector('input');
+		var confirmOpt = this.getConfirmOption();
+		var strengthEl = null;
+
+		if (confirmOpt) {
+			confirmOpt._revealed = false;
+			if (this.submitOnEnter && confirmOpt.submitOnEnter === undefined)
+				confirmOpt.submitOnEnter = true;
+		}
+
+		if (this.strength) {
+			strengthEl = E('div', { 'class': 'cbi-value-description' });
+			node.appendChild(strengthEl);
+		}
+
+		if (input) {
+			input.setAttribute('autocomplete', 'new-password');
+			attachEnterSubmit(this, input);
+
+			if (strengthEl || confirmOpt) {
+				input.addEventListener('input', L.bind(function() {
+					var confirmEl = confirmOpt ? confirmOpt.getUIElement(section_id) : null;
+
+					if (strengthEl)
+						this.updateStrength(strengthEl, input.value);
+
+					if (confirmEl)
+						confirmEl.triggerValidation();
+				}, this));
+			}
+
+			if (confirmOpt) {
+				new MutationObserver(function() {
+					var revealed = (input.type !== 'password');
+					var confirmEl = confirmOpt.getUIElement(section_id);
+					var confirmRow = confirmEl ? confirmEl.node.closest('.cbi-value') : null;
+
+					confirmOpt._revealed = revealed;
+					if (confirmRow)
+						confirmRow.style.display = revealed ? 'none' : '';
+
+					if (confirmEl) {
+						if (confirmEl.options)
+							confirmEl.options.optional = revealed ? true : (confirmOpt.optional || confirmOpt.rmempty);
+
+						if (revealed)
+							confirmEl.setValue('');
+
+						confirmEl.triggerValidation();
+					}
+				}).observe(input, { attributes: true, attributeFilter: [ 'type' ] });
+			}
+		}
+
+		return node;
+	}
+});
+
+var CBIPasswordConfirm = form.Value.extend({
+	__init__: function(/* ... */) {
+		this.super('__init__', arguments);
+		this.password = true;
+		this.maxlength = 128;
+	},
+
+	cfgvalue: function(section_id) {
+		return '';
+	},
+
+	getPasswordOption: function() {
+		if (typeof this.passwordOption === 'string' && this.section)
+			return this.section.getOption(this.passwordOption);
+
+		if (this.passwordOption)
+			return this.passwordOption;
+
+		var children = (this.section && Array.isArray(this.section.children)) ? this.section.children : [];
+		var idx = children.indexOf(this);
+
+		for (var i = idx - 1; i >= 0; i--) {
+			if (children[i] instanceof CBIPassword)
+				return children[i];
+		}
+
+		return children.find(function(opt) {
+			return opt instanceof CBIPassword;
+		}) || null;
+	},
+
+	renderWidget: function(section_id, option_index, cfgvalue) {
+		var node = this.super('renderWidget', [ section_id, option_index, cfgvalue ]);
+		var input = node.querySelector('input');
+		var pwdOpt = this.getPasswordOption();
+
+		if (this.submitOnEnter === undefined && pwdOpt && pwdOpt.submitOnEnter)
+			this.submitOnEnter = true;
+
+		if (input) {
+			input.setAttribute('autocomplete', 'new-password');
+			attachEnterSubmit(this, input);
+		}
+
+		return node;
+	},
+
+	validate: function(section_id, value) {
+		if (this._revealed)
+			return true;
+
+		var valid = this.super('validate', [ section_id, value ]);
+		if (valid !== true)
+			return valid;
+
+		var pwdOpt = this.getPasswordOption();
+		var pwdEl = pwdOpt ? pwdOpt.getUIElement(section_id) : null;
+		var expected = pwdEl ? pwdEl.getValue() : '';
+
+		return ((value || '') === (expected || '')) ? true : _('Passwords do not match.');
+	},
+
+	parse: function(section_id) {
+		if (this._revealed)
+			return Promise.resolve();
+
+		return this.super('parse', [ section_id ]);
+	},
+
+	write: function() {},
+	remove: function() {}
+});
+
 return L.Class.extend({
 	ZoneSelect: CBIZoneSelect,
 	ZoneForwards: CBIZoneForwards,
@@ -1425,4 +1639,6 @@ return L.Class.extend({
 	UserSelect: CBIUserSelect,
 	GroupSelect: CBIGroupSelect,
 	FilePermissions: CBIFilePermissions,
+	Password: CBIPassword,
+	PasswordConfirm: CBIPasswordConfirm,
 });
