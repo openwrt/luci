@@ -134,12 +134,43 @@
 		"title": "Mount Points",
 		"order": 50,
 		"action": {
-			"type": "view",
-			"path": "system/mounts"
+			"type": "firstchild"
 		},
 		"depends": {
 			"acl": [ "luci-mod-system-mounts" ],
 			"fs": { "/sbin/block": "executable" }
+		}
+	},
+	"admin/system/mounts/mounted": {
+		"title": "Mounted File Systems",
+		"order": 1,
+		"action": {
+			"type": "view",
+			"path": "system/mounts-mounted"
+		}
+	},
+	"admin/system/mounts/fstab": {
+		"title": "Mount Points",
+		"order": 2,
+		"action": {
+			"type": "view",
+			"path": "system/mounts"
+		}
+	},
+	"admin/system/mounts/swap": {
+		"title": "Swap",
+		"order": 3,
+		"action": {
+			"type": "view",
+			"path": "system/mounts-swap"
+		}
+	},
+	"admin/system/mounts/devices": {
+		"title": "Backing Devices",
+		"order": 4,
+		"action": {
+			"type": "view",
+			"path": "system/mounts-devices"
 		}
 	},
 
