@@ -2803,8 +2803,9 @@ const CBITableSection = CBITypedSection.extend(/** @lends LuCI.form.TableSection
 	handleClone(section_id, put_next, ev, name) {
 		let config_name = this.uciconfig || this.map.config;
 
-		this.map.data.clone(config_name, this.sectiontype, section_id, put_next, name);
-		return this.map.save(null, true);
+		return this.map.save(() => {
+			this.map.data.clone(config_name, this.sectiontype, section_id, put_next, name);
+		}, true);
 	},
 
 	/**
