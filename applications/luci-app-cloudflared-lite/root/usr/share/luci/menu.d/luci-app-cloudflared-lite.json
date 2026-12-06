@@ -1,0 +1,18 @@
+{
+	"admin/vpn/cloudflared-lite": {
+		"title": "Cloudflare Tunnel",
+		"order": 90,
+		"action": {
+			"type": "view",
+			"path": "cloudflared-lite/config"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-cloudflared-lite"
+			],
+			"uci": {
+				"cloudflared": true
+			}
+		}
+	}
+}
