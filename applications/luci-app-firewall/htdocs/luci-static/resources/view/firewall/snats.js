@@ -1,7 +1,6 @@
 'use strict';
 'require view';
 'require ui';
-'require rpc';
 'require network';
 'require uci';
 'require form';
@@ -141,16 +140,10 @@ function validate_opt_family(m, section_id, opt) {
 }
 
 return view.extend({
-	callNetworkDevices: rpc.declare({
-		object: 'luci-rpc',
-		method: 'getNetworkDevices',
-		expect: { '': {} }
-	}),
-
 	load() {
 		return Promise.all([
 			network.fetchHostHints(),
-			this.callNetworkDevices(),
+			network.fetchNetworkDevices(),
 			uci.load('firewall')
 		]);
 	},

@@ -119,17 +119,11 @@ return view.extend({
 		expect: { result: [] }
 	}),
 
-	callNetworkDevices: rpc.declare({
-		object: 'luci-rpc',
-		method: 'getNetworkDevices',
-		expect: { '': {} }
-	}),
-
 	load() {
 		return Promise.all([
 			network.fetchHostHints(),
 			this.callConntrackHelpers(),
-			this.callNetworkDevices(),
+			network.fetchNetworkDevices(),
 			uci.load('firewall')
 		]);
 	},

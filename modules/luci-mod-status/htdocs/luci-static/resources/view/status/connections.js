@@ -27,12 +27,6 @@ const callNetworkRrdnsLookup = rpc.declare({
 	expect: { '': {} }
 });
 
-const callLuciRpcGetNetworkDevices = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getNetworkDevices',
-	expect: { '': {} }
-});
-
 const graphPolls = [];
 const pollInterval = 3;
 const dns_cache = Object.create(null);
@@ -245,7 +239,7 @@ return view.extend({
 
 			if (reduced_lookup_queue.size > 0) {
 					// 4. Network devices
-					const devices = await softFailure(() => callLuciRpcGetNetworkDevices());
+					const devices = await softFailure(() => network.fetchNetworkDevices());
 					if (devices) {
 							for (const device of Object.values(devices)) {
 									if (!device.mac) continue;

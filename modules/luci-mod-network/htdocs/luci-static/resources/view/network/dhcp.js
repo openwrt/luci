@@ -17,12 +17,6 @@ const callDUIDHints = rpc.declare({
 	expect: { '': {} }
 });
 
-var callNetworkDevices = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getNetworkDevices',
-	expect: { '': {} }
-});
-
 const listServices = rpc.declare({
 	object: 'service',
 	method: 'list',
@@ -234,7 +228,7 @@ return view.extend({
 			getDHCPPools(),
 			network.getNetworks(),
 			network.fetchFingerprints(),
-			callNetworkDevices(),
+			network.fetchNetworkDevices(),
 			listServices(),
 		]);
 	},

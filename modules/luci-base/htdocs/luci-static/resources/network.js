@@ -1826,6 +1826,21 @@ Network = baseclass.extend(/** @lends LuCI.network.prototype */ {
 	},
 
 	/**
+	 * Fetches the current network devices, without loading the network
+	 * state.
+	 *
+	 * Unlike {@link LuCI.network#getDevices getDevices()}, this queries
+	 * the devices anew on every call and returns them as received.
+	 *
+	 * @returns {Promise<Object<string, Object>>}
+	 * Returns an object with the properties of each network device by
+	 * name, such as `ipaddrs`, `ip6addrs`, `flags` and `stats`.
+	 */
+	fetchNetworkDevices() {
+		return callLuciNetworkDevices();
+	},
+
+	/**
 	 * Fetches the device fingerprints of ufpd, if it is installed.
 	 *
 	 * @returns {Promise<null|Object<string, Object>>}
