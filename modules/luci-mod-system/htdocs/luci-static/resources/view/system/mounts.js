@@ -103,6 +103,278 @@ function device_textvalue(devices, section_id) {
 	}
 }
 
+function parseDmRole(name, uuid) {
+	if (!name)
+		return null;
+
+	if (/_mlog$/.test(name))
+		return _('Mirror log');
+	if (/_mimage_\d+$/.test(name))
+		return _('Mirror leg');
+	if (/_rmeta_\d+$/.test(name))
+		return _('RAID metadata');
+	if (/_rimage_\d+$/.test(name))
+		return _('RAID leg');
+	if (uuid && /^CRYPT-LUKS/.test(uuid))
+		return _('LUKS encrypted');
+	if (uuid && /^LVM-/.test(uuid))
+		return _('LVM volume');
+
+	return _('Device Mapper');
+}
+
+function inspectBlockDevice(devName, ancestors, cache) {
+	ancestors = ancestors || {};
+	cache = cache || {};
+
+	/* Block stacks are DAGs (e.g. a partition shared by mirror log and leg):
+	 * track ancestors per branch to prevent cycles while caching sysfs reads. */
+	if (!devName || ancestors[devName])
+		return Promise.resolve(null);
+
+	if (cache[devName])
+		return cache[devName];
+
+	var nextAncestors = Object.assign({}, ancestors);
+	nextAncestors[devName] = true;
+	var base = '/sys/class/block/' + devName;
+
+	cache[devName] = Promise.all([
+		fs.trimmed(base + '/size'),
+		fs.trimmed(base + '/ro'),
+		fs.trimmed(base + '/dm/name'),
+		fs.trimmed(base + '/dm/uuid'),
+		fs.trimmed(base + '/dm/suspended'),
+		fs.trimmed(base + '/md/level'),
+		fs.trimmed(base + '/md/raid_disks'),
+		fs.trimmed(base + '/md/degraded'),
+		fs.trimmed(base + '/md/sync_action'),
+		fs.trimmed(base + '/partition'),
+		L.resolveDefault(fs.list(base + '/slaves'), [])
+	]).then(function(res) {
+		var sectors = parseInt(res[0], 10);
+		var dmName = res[2] || null;
+		var dmUuid = res[3] || null;
+		var mdLevel = res[5] || null;
+		var isPartition = !!res[9];
+		/* In sysfs, partition nodes live directly under their parent disk node;
+		 * rpcd canonicalizes '..' via realpath() against /sys/devices/* ACLs. */
+		var diskBase = isPartition ? (base + '/..') : base;
+		var slaveEntries = Array.isArray(res[10]) ? res[10] : [];
+
+		return Promise.all([
+			fs.trimmed(diskBase + '/device/vendor'),
+			fs.trimmed(diskBase + '/device/model'),
+			fs.trimmed(diskBase + '/device/state'),
+			fs.trimmed(diskBase + '/queue/rotational'),
+			Promise.all(slaveEntries.map(function(entry) {
+				return inspectBlockDevice(entry.name, nextAncestors, cache);
+			}))
+		]).then(function(extra) {
+			var hwModel = [ extra[0], extra[1] ].filter(Boolean).join(' ') || null;
+			var diskState = extra[2] || null;
+			var mediaType = (extra[3] === '0') ? 'SSD' : (extra[3] === '1') ? 'HDD' : null;
+			var slaves = extra[4].filter(Boolean);
+
+			return {
+				dev: devName,
+				size: !isNaN(sectors) ? sectors * 512 : null,
+				readOnly: res[1] === '1',
+				dmName: dmName,
+				dmRole: parseDmRole(dmName, dmUuid),
+				suspended: res[4] === '1',
+				md: mdLevel ? {
+					level: mdLevel,
+					disks: res[6] ? parseInt(res[6], 10) : null,
+					degraded: res[7] ? parseInt(res[7], 10) : 0,
+					syncAction: res[8] || null
+				} : null,
+				hwModel: slaves.length ? null : hwModel,
+				diskState: slaves.length ? null : diskState,
+				mediaType: slaves.length ? null : mediaType,
+				slaves: slaves
+			};
+		});
+	});
+
+	return cache[devName];
+}
+
+function formatNodeStatus(node) {
+	if (node.suspended)
+		return E('span', { 'class': 'label important' }, _('Suspended'));
+	if (node.md && node.md.degraded > 0)
+		return E('span', { 'class': 'label important' }, _('Degraded (%d)').format(node.md.degraded));
+	if (node.diskState && node.diskState !== 'running' && node.diskState !== 'live')
+		return E('span', { 'class': 'label important' }, node.diskState);
+	if (node.md && node.md.syncAction && node.md.syncAction !== 'idle')
+		return E('span', { 'class': 'label warning' }, node.md.syncAction);
+	if (node.readOnly)
+		return E('span', { 'class': 'label notice' }, _('Read-only'));
+
+	return E('span', { 'class': 'label success' }, _('Active'));
+}
+
+function collectHealthIssues(node, issues) {
+	issues = issues || [];
+	if (node.suspended)
+		issues.push(_('%s is suspended').format('/dev/' + node.dev));
+	if (node.md && node.md.degraded > 0)
+		issues.push(_('%s is degraded').format('/dev/' + node.dev));
+	if (node.diskState && node.diskState !== 'running' && node.diskState !== 'live')
+		issues.push(_('%s state: %s').format('/dev/' + node.dev, node.diskState));
+	if (node.md && node.md.syncAction && node.md.syncAction !== 'idle')
+		issues.push(_('%s: %s').format('/dev/' + node.dev, node.md.syncAction));
+
+	(node.slaves || []).forEach(function(s) {
+		collectHealthIssues(s, issues);
+	});
+	return issues;
+}
+
+function buildDeviceRows(node, prefix, isLast, isRoot, rows) {
+	rows = rows || [];
+	var connector = isRoot ? '' : (prefix + (isLast ? '└─ ' : '├─ '));
+	var nextPrefix = isRoot ? '' : (prefix + (isLast ? '   ' : '│  '));
+
+	var identity = node.dmName || node.hwModel || '—';
+	var roleParts = [];
+	if (node.dmRole)
+		roleParts.push(node.dmRole);
+	if (node.md) {
+		var raidText = node.md.level.toUpperCase();
+		if (node.md.disks)
+			raidText += ' (' + node.md.disks + ' ' + _('disks') + ')';
+		roleParts.push(raidText);
+	}
+	if (node.mediaType)
+		roleParts.push(node.mediaType);
+
+	rows.push(E('tr', { 'class': 'tr' }, [
+		E('td', { 'class': 'td', 'style': 'white-space:nowrap; font-family:monospace;' }, [
+			connector,
+			E('strong', {}, '/dev/' + node.dev)
+		]),
+		E('td', { 'class': 'td' }, identity),
+		E('td', { 'class': 'td' }, roleParts.join(' · ') || _('Partition')),
+		E('td', { 'class': 'td', 'style': 'white-space:nowrap;' },
+			node.size != null ? '%1024.2mB'.format(node.size) : '—'),
+		E('td', { 'class': 'td' }, formatNodeStatus(node))
+	]));
+
+	var slaves = node.slaves || [];
+	slaves.forEach(function(slave, idx) {
+		buildDeviceRows(slave, nextPrefix, idx === slaves.length - 1, false, rows);
+	});
+
+	return rows;
+}
+
+function showMountDetailsModal(mountTitle, devName) {
+	return Promise.all([
+		inspectBlockDevice(devName),
+		L.resolveDefault(callMountPoints(), [])
+	]).then(function(res) {
+		var tree = res[0];
+		var mountList = Array.isArray(res[1]) ? res[1] : [];
+		if (!tree)
+			return;
+
+		var fullDev = '/dev/' + devName;
+		var liveMount = mountList.find(function(m) {
+			return m.device === fullDev || (mountTitle && m.mount === mountTitle);
+		});
+
+		var issues = collectHealthIssues(tree);
+		var healthBadge = issues.length
+			? E('span', { 'class': 'label important' }, issues.join('; '))
+			: E('span', { 'class': 'label success' }, _('Healthy'));
+
+		var mirrorLegs = tree.slaves.filter(function(s) {
+			return s.dmName && /_[mr]image_\d+$/.test(s.dmName);
+		});
+
+		var summaryRows = [
+			E('tr', { 'class': 'tr' }, [
+				E('td', { 'class': 'td' }, E('strong', {}, _('Health'))),
+				E('td', { 'class': 'td' }, healthBadge)
+			])
+		];
+
+		if (tree.dmName) {
+			var topo = mirrorLegs.length >= 2
+				? '%s (%s)'.format(tree.dmName, _('Mirrored, %d legs').format(mirrorLegs.length))
+				: tree.dmName;
+			summaryRows.push(E('tr', { 'class': 'tr' }, [
+				E('td', { 'class': 'td' }, E('strong', {}, _('Volume'))),
+				E('td', { 'class': 'td' }, topo)
+			]));
+		}
+
+		if (liveMount && liveMount.size > 0) {
+			var used = liveMount.size - liveMount.avail;
+			var pct = Math.min(100, Math.max(0, Math.round((used / liveMount.size) * 100)));
+			var usageLabel = _('%1024.2mB used / %1024.2mB available (%1024.2mB total)').format(
+				used, liveMount.avail, liveMount.size
+			);
+
+			summaryRows.push(E('tr', { 'class': 'tr' }, [
+				E('td', { 'class': 'td' }, E('strong', {}, _('Filesystem Usage'))),
+				E('td', { 'class': 'td' }, [
+					E('div', { 'class': 'cbi-progressbar', 'title': usageLabel }, [
+						E('div', { 'style': 'width:%d%%'.format(pct) })
+					]),
+					E('div', { 'style': 'margin-top:0.25em; font-size:90%;' }, usageLabel)
+				])
+			]));
+		}
+		else {
+			summaryRows.push(E('tr', { 'class': 'tr' }, [
+				E('td', { 'class': 'td' }, E('strong', {}, _('Mount Status'))),
+				E('td', { 'class': 'td' }, E('span', { 'class': 'label notice' }, _('Not mounted')))
+			]));
+		}
+
+		var deviceTable = E('table', { 'class': 'table' }, [
+			E('tr', { 'class': 'tr table-titles' }, [
+				E('th', { 'class': 'th' }, _('Device')),
+				E('th', { 'class': 'th' }, _('Volume / Model')),
+				E('th', { 'class': 'th' }, _('Type')),
+				E('th', { 'class': 'th' }, _('Size')),
+				E('th', { 'class': 'th' }, _('Status'))
+			])
+		].concat(buildDeviceRows(tree, '', true, true)));
+
+		ui.showModal(_('Device Details') + (mountTitle ? ': ' + mountTitle : ''), [
+			E('table', { 'class': 'table' }, summaryRows),
+			E('h4', {}, _('Backing Devices')),
+			deviceTable,
+			E('div', { 'class': 'right' }, [
+				E('button', { 'class': 'btn', 'click': ui.hideModal }, _('Close'))
+			])
+		]);
+	});
+}
+
+function resolveSectionDevice(section, devices, section_id) {
+	if (section.devices && section.devices[section_id])
+		return section.devices[section_id];
+
+	var uuid = uci.get('fstab', section_id, 'uuid');
+	var label = uci.get('fstab', section_id, 'label');
+	var device = uci.get('fstab', section_id, 'device');
+
+	for (var k in devices) {
+		var dev = devices[k];
+		if ((uuid && dev.uuid === uuid) ||
+		    (label && dev.label === label) ||
+		    (device && dev.dev === device))
+			return dev;
+	}
+
+	return null;
+}
+
 return view.extend({
 	handleDetect(m, ev) {
 		return callBlockDetect()
@@ -250,6 +522,27 @@ return view.extend({
 			var trEls = form.GridSection.prototype.renderHeaderRows.apply(this, arguments);
 			return trEls.childNodes[0];
 		}
+
+		s.renderRowActions = function(section_id) {
+			var td = form.GridSection.prototype.renderRowActions.apply(this, arguments);
+			var dev = resolveSectionDevice(this, devices, section_id);
+			var devName = (dev && dev.dev) ? dev.dev.replace(/^\/dev\//, '') : null;
+
+			if (devName) {
+				var container = td.firstElementChild || td;
+				var btn = E('button', {
+					'class': 'btn cbi-button cbi-button-neutral',
+					'click': ui.createHandlerFn(this, function() {
+						var target = uci.get('fstab', section_id, 'target') || dev.dev;
+						return showMountDetailsModal(target, devName);
+					})
+				}, _('Details…'));
+
+				container.insertBefore(btn, container.firstChild);
+			}
+
+			return td;
+		};
 
 		s.tab('general', _('General Settings'));
 		s.tab('advanced', _('Advanced Settings'));
