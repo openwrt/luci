@@ -90,6 +90,12 @@ const callNetworkInterfaceDump = rpc.declare({
 	expect: { 'interface': [] }
 });
 
+const callUfpFingerprints = rpc.declare({
+	object: 'fingerprint',
+	method: 'fingerprint',
+	expect: { '': {} }
+});
+
 const callNetworkProtoHandlers = rpc.declare({
 	object: 'network',
 	method: 'get_proto_handlers',
@@ -1803,6 +1809,39 @@ Network = baseclass.extend(/** @lends LuCI.network.prototype */ {
 		return initNetworkState().then(function() {
 			return new Hosts(_state.hosts);
 		});
+	},
+
+	/**
+	 * Fetches the device fingerprints of ufpd, if it is installed.
+	 *
+	 * @returns {Promise<null|Object<string, Object>>}
+	 * Returns an object with the fingerprint of each known host by
+	 * lowercase MAC address, with properties such as `vendor` and
+	 * `device`, or `null` if ufpd is not installed.
+	 */
+	fetchFingerprints() {
+		return L.hasSystemFeature('ufpd') ? callUfpFingerprints() : Promise.resolve(null);
+	},
+
+	/**
+	 * Formats a MAC address in uppercase, followed by its vendor if known.
+	 *
+	 * @param {string} mac
+	 * The MAC address to format.
+	 *
+	 * @param {null|Object<string, Object>} [fingerprints]
+	 * The fingerprints returned by
+	 * {@link LuCI.network#fetchFingerprints fetchFingerprints()}.
+	 *
+	 * @returns {string}
+	 * Returns the MAC address, as `MAC (vendor)` if the fingerprints
+	 * know the vendor.
+	 */
+	formatMACAddr(mac, fingerprints) {
+		const addr = String(mac ?? '').toUpperCase();
+		const vendor = fingerprints?.[addr.toLowerCase()]?.vendor;
+
+		return vendor ? '%s (%s)'.format(addr, vendor) : addr;
 	}
 });
 
