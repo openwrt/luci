@@ -6,12 +6,6 @@
 'require validation';
 'require tools.dhcp as dhcptools';
 
-const callLuciDHCPLeases = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getDHCPLeases',
-	expect: { '': {} }
-});
- 
 const callUfpList = rpc.declare({
 	object: 'fingerprint',
 	method: 'fingerprint',
@@ -26,7 +20,7 @@ return baseclass.extend({
 
 	load() {
 		return Promise.all([
-			callLuciDHCPLeases(),
+			dhcptools.getLeases(),
 			network.getHostHints(),
 			L.hasSystemFeature('ufpd') ? callUfpList() : null,
 			L.resolveDefault(uci.load('dhcp'))
@@ -83,8 +77,8 @@ return baseclass.extend({
 	},
 
 	renderLeases(dhcp_leases, host_hints, macaddr) {
-		const leases = Array.isArray(dhcp_leases.dhcp_leases) ? dhcp_leases.dhcp_leases : [];
-		const leases6 = Array.isArray(dhcp_leases.dhcp6_leases) ? dhcp_leases.dhcp6_leases : [];
+		const leases = dhcp_leases.dhcp_leases4;
+		const leases6 = dhcp_leases.dhcp_leases6;
 		if (leases.length == 0 && leases6.length == 0)
 			return E('em', _('No active leases found'));
 		const machints = host_hints.getMACHints(false);
