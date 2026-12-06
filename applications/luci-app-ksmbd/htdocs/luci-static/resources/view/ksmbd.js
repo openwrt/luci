@@ -120,17 +120,46 @@ return view.extend({
 		o.disabled = 'no';
 		o.default = 'yes';
 
-		o = s.option(form.Value, 'create_mask', _('Create mask'));
-		o.maxlength = 4;
-		o.default = '0666'; // ksmbd.conf default is '0744'
-		o.placeholder = '0666';
-		o.rmempty = false;
+		var maskRe = /^\s*([0-7]{3,4})\s*\/\s*([0-7]{3,4})\s*$/;
 
-		o = s.option(form.Value, 'dir_mask', _('Directory mask'));
-		o.maxlength = 4;
-		o.default = '0777'; // ksmbd.conf default is '0755'
-		o.placeholder = '0777';
+		o = s.option(form.Value, '_permissions', _('Permissions'));
+		o.value('0666/0777', _('Everyone: read/write'));
+		o.value('0664/0775', _('Owner & group: read/write, others: read-only'));
+		o.value('0660/0770', _('Owner & group: read/write'));
+		o.value('0644/0755', _('Owner: read/write, others: read-only'));
+		o.value('0600/0700', _('Owner only: read/write'));
+		o.default = '0666/0777';
 		o.rmempty = false;
+		o.forcewrite = true;
+		o.onchange = function(ev, section_id, value) {
+			var m = (value || '').match(maskRe);
+			if (m && value !== m[1] + '/' + m[2]) {
+				var el = this.getUIElement(section_id);
+				if (el)
+					el.setValue(m[1] + '/' + m[2]);
+			}
+		};
+		o.cfgvalue = function(section_id) {
+			var cm = uci.get('ksmbd', section_id, 'create_mask') || '0666';
+			var dm = uci.get('ksmbd', section_id, 'dir_mask') || '0777';
+			return cm + '/' + dm;
+		};
+		o.write = function(section_id, formvalue) {
+			var m = (formvalue || '').match(maskRe);
+			if (!m)
+				return;
+			uci.set('ksmbd', section_id, 'create_mask', m[1]);
+			uci.set('ksmbd', section_id, 'dir_mask', m[2]);
+		};
+		o.remove = function(section_id) {
+			uci.unset('ksmbd', section_id, 'create_mask');
+			uci.unset('ksmbd', section_id, 'dir_mask');
+		};
+		o.validate = function(section_id, value) {
+			return maskRe.test(value || '')
+				? true
+				: _('Expecting a preset or "file/directory" octal pair (e.g. 0640/0750)');
+		};
 
 		return m.render();
 	}
