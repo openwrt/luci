@@ -670,7 +670,9 @@ return network.registerProtocol('wireguard', {
 		o.datatype = 'range(0,65535)';
 		o.placeholder = '0';
 
-
+		o = ss.option(form.Flag, 'watchdog', _('Watchdog'), _('If unchecked, the watchdog skips checking this peer. When "Endpoint Host" is absent or is an IP, the watchdog will not check this peer regardless of whether this flag is checked.'));
+		o.default = o.enabled;
+		o.modalonly = true;
 
 		o = ss.option(form.DummyValue, '_keyops', _('Configuration Export'),
 			_('Generates a configuration suitable for import on a WireGuard peer'));
