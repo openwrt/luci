@@ -142,7 +142,7 @@ function validate_opt_family(m, section_id, opt) {
 return view.extend({
 	load() {
 		return Promise.all([
-			network.fetchHostHints(),
+			network.getHostHints(),
 			network.fetchNetworkDevices(),
 			uci.load('firewall')
 		]);
