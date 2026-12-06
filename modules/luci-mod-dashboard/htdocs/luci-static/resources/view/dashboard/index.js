@@ -31,7 +31,7 @@ function invokeIncludesLoad(includes, layout) {
 			tasks.push(null);
 		}
 		else if (typeof(includes[i].load) == 'function') {
-			tasks.push(includes[i].load().catch(function(e) {
+			tasks.push(includes[i].load(layout).catch(function(e) {
 				console.error(e);
 				this.failed = true;
 			}.bind(includes[i])));
@@ -58,7 +58,7 @@ function collectSections(includes, results, layout) {
 
 		try {
 			if (typeof(includes[i].render) == 'function')
-				content = includes[i].render(results ? results[i] : null);
+				content = includes[i].render(results ? results[i] : null, layout);
 			else if (includes[i].content != null)
 				content = includes[i].content;
 
