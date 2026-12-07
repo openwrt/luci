@@ -928,37 +928,7 @@ return view.extend({
 		so.rmempty  = true;
 		so.cfgvalue = function(section) {
 			const macs = uci.get('dhcp', section, 'mac');
-			let formattedMacs;
-			let hint, entry;
-
-			if(!Array.isArray(macs)){
-				formattedMacs = expandAndFormatMAC(L.toArray(macs));
-			} else {
-				formattedMacs = expandAndFormatMAC(macs);
-			}
-
-			if (!macdata) {
-				return formattedMacs;
-			}
-
-
-			if (Array.isArray(formattedMacs)){
-				for (let mac in formattedMacs) {
-					entry = formattedMacs[mac].toLowerCase();
-					if (macdata[entry]) {
-						hint = macdata[entry].vendor ? macdata[entry].vendor : null;
-						formattedMacs[mac] += ` (${hint})`;
-					}
-				}
-				return formattedMacs;
-			}
-
-			if (formattedMacs) {
-				entry = formattedMacs[0].toLowerCase();
-				hint = macdata[entry].vendor ? macdata[entry].vendor : null;
-				formattedMacs[0] += ` (${hint})`;
-			}
-			return formattedMacs;
+			return expandAndFormatMAC(L.toArray(macs));
 		};
 		so.validate = function(section_id, value) {
 			// check MAC isn't in use in other host entries
@@ -1004,6 +974,15 @@ return view.extend({
 			const hint = vendor || hosts[mac].name || L.toArray(hosts[mac].ipaddrs || hosts[mac].ipv4)[0];
 			so.value(mac, hint ? '%s (%s)'.format(mac, hint) : mac);
 		});
+		if (macdata) {
+			for (const host of uci.sections('dhcp', 'host')) {
+				for (const mac of expandAndFormatMAC(L.toArray(host.mac)) ?? []) {
+					const vendor = macdata[mac.toLowerCase()]?.vendor;
+					if (vendor && !hosts[mac] && !so.keylist?.includes(mac))
+						so.value(mac, '%s (%s)'.format(mac, vendor));
+				}
+			}
+		}
 
 		/* MAC validity depends on the interfaces and the IPv4 address too */
 		const revalidateMAC = function(ev, section_id) {
