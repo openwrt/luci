@@ -794,7 +794,7 @@ var CBIFolderSelect = form.Value.extend({
 						uiEl.setValue(selectedPath);
 				});
 			})
-		}, _('…'));
+		}, '…');
 
 		return E('div', { 'style': 'display: flex; align-items: center; gap: 4px; width: 100%;' }, [
 			inputEl,
