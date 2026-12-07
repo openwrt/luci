@@ -58,6 +58,11 @@
 			<p>{{ entityencode(auth_message, true) }}</p>
 		</div>
 	{% endif %}
+	{% if (auth_expired): %}
+		<div class="alert-message warning">
+			<p>{{ _('A new login is required since the authentication session expired.') }}</p>
+		</div>
+	{% endif %}
 
 	<div class="cbi-map">
 		{#
@@ -68,6 +73,11 @@
 		-#}
 		<h1 class="fs-sr">{{ _('Authorization Required') }}</h1>
 		<div class="cbi-section"><div class="cbi-section-node">
+			{#
+			 The challenge step asks for the auth plugin fields only: the login session already exists on
+			 the server, so username and password are not posted again.
+			-#}
+			{% if (!auth_challenge): %}
 			<div class="cbi-value">
 				<label class="cbi-value-title" for="luci_username">{{ _('Username') }}</label>
 				<div class="cbi-value-field">
@@ -80,6 +90,7 @@
 					<input class="cbi-input-text" type="password" name="luci_password" id="luci_password" autocomplete="current-password" autofocus />
 				</div>
 			</div>
+			{% endif %}
 			{#
 			 The login backend's own fields: a pluggable backend puts its OTP input in `auth_fields`;
 			 a template that drops them never posts it and nobody can log in with 2FA, so this one
@@ -105,6 +116,7 @@
 								{% if (field.maxlength): %} maxlength="{{ entityencode(`${field.maxlength}`, true) }}"{% endif %}
 								{% if (field.autocomplete): %} autocomplete="{{ entityencode(field.autocomplete, true) }}"{% endif %}
 								{% if (field.required): %} required{% endif %}
+								{% if (auth_challenge): %} autofocus{% endif %}
 							/>
 						</div>
 					</div>
@@ -127,6 +139,9 @@
 
 	<div class="cbi-page-actions">
 		<input type="submit" value="{{ _('Log in') }}" class="btn cbi-button cbi-button-apply" />
+		{% if (auth_challenge): %}
+		<input type="submit" name="luci_cancel" value="{{ _('Cancel') }}" class="btn cbi-button" formnovalidate />
+		{% endif %}
 	</div>
 </form>
 
