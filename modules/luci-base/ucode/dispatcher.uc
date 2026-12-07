@@ -750,6 +750,26 @@ function build_url(...path) {
 	return join('', url);
 }
 
+function render_sysauth(ctx, scope) {
+	ctx.path = [];
+
+	http.status(403, 'Forbidden');
+	http.header('X-LuCI-Login-Required', 'yes');
+
+	let theme_sysauth = `themes/${basename(runtime.env.media)}/sysauth`;
+
+	if (runtime.is_ucode_template(theme_sysauth) || runtime.is_lua_template(theme_sysauth)) {
+		try {
+			return runtime.render(theme_sysauth, scope);
+		}
+		catch (e) {
+			runtime.env.media_error = `${e}`;
+		}
+	}
+
+	return runtime.render('sysauth', scope);
+}
+
 function lookup(...segments) {
 	let node = menu_json();
 	let path = [];
@@ -963,32 +983,15 @@ dispatch = function(_http, path) {
 					session = session_setup(user, pass, resolved.ctx.request_path);
 
 				if (!session) {
-					resolved.ctx.path = [];
-
-					http.status(403, 'Forbidden');
-					http.header('X-LuCI-Login-Required', 'yes');
-
 					// Show login form with 2FA fields if required
-					let scope = {
+					return render_sysauth(resolved.ctx, {
 						duser: 'root',
 						fuser: user,
 						auth_fields: auth_fields,
 						auth_message: auth_message,
 						auth_html: auth_html,
 						auth_assets: auth_assets
-					};
-					let theme_sysauth = `themes/${basename(runtime.env.media)}/sysauth`;
-
-					if (runtime.is_ucode_template(theme_sysauth) || runtime.is_lua_template(theme_sysauth)) {
-						try {
-							return runtime.render(theme_sysauth, scope);
-						}
-						catch (e) {
-							runtime.env.media_error = `${e}`;
-						}
-					}
-
-					return runtime.render('sysauth', scope);
+					});
 				}
 
 				let auth_user = session.data?.username;
@@ -1009,11 +1012,7 @@ dispatch = function(_http, path) {
 						// Destroy the temporary session to prevent bypass
 						ubus.call("session", "destroy", { ubus_rpc_session: session.sid });
 
-						resolved.ctx.path = [];
-						http.status(403, 'Forbidden');
-						http.header('X-LuCI-Login-Required', 'yes');
-
-						let scope = {
+						return render_sysauth(resolved.ctx, {
 							duser: 'root',
 							fuser: user,
 							auth_plugin: length(auth_check.challenges) ? auth_check.challenges[0].name : null,
@@ -1021,20 +1020,7 @@ dispatch = function(_http, path) {
 							auth_message: auth_verify.message ?? auth_check.message,
 							auth_html: auth_check.html,
 							auth_assets: auth_check.assets
-						};
-
-						let theme_sysauth = `themes/${basename(runtime.env.media)}/sysauth`;
-
-						if (runtime.is_ucode_template(theme_sysauth) || runtime.is_lua_template(theme_sysauth)) {
-							try {
-								return runtime.render(theme_sysauth, scope);
-							}
-							catch (e) {
-								runtime.env.media_error = `${e}`;
-							}
-						}
-
-						return runtime.render('sysauth', scope);
+						});
 					}
 
 					set_auth_required_plugins(session, null);
