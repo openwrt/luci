@@ -40,12 +40,12 @@ msgstr "配置檔案路徑"
 msgid "Configuration"
 msgstr "配置"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:76
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:99
 msgid "Connection ID"
 msgstr "連線 ID"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:54
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:90
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:77
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:113
 msgid "Connections"
 msgstr "連線數"
 
@@ -55,11 +55,11 @@ msgid ""
 "dashboard."
 msgstr "在 <a %s>Cloudflare Zero Trust</a> 儀表板上建立並管理您的網路。"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:53
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:76
 msgid "Created At"
 msgstr "建立於"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:79
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:102
 msgid "Data Center"
 msgstr "資料中心"
 
@@ -97,7 +97,7 @@ msgstr "篩選等級:"
 msgid "Grant access to Cloudflared configuration"
 msgstr "授予存取 Cloudflared 配置的權限"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:52
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:75
 msgid "ID"
 msgstr "ID"
 
@@ -105,6 +105,13 @@ msgstr "ID"
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/log.js:90
 msgid "Info"
 msgstr "資訊"
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:46
+msgid ""
+"Listing Cloudflare tunnels requires an account origin certificate "
+"(cert.pem). Token-only remotely managed tunnels do not provide one; use the "
+"Configuration tab for tunnel status."
+msgstr ""
 
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/log.js:85
 #: applications/luci-app-cloudflared/root/usr/share/luci/menu.d/luci-app-cloudflared.json:30
@@ -119,11 +126,11 @@ msgstr "紀錄方向:"
 msgid "Logging level"
 msgstr "紀錄等級"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:51
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:74
 msgid "Name"
 msgstr "名稱"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:85
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:108
 msgid "No connections"
 msgstr "無連線"
 
@@ -135,11 +142,11 @@ msgstr "未執行"
 msgid "Obtain a certificate <a %s>here</a>."
 msgstr "從<a %s>這裡</a>取得憑證。"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:78
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:101
 msgid "Opened At"
 msgstr "已開啟於"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:77
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:100
 msgid "Origin IP"
 msgstr "原點 IP"
 
@@ -178,12 +185,19 @@ msgstr "當您建立隧道時，權杖會顯示在儀表板上。"
 msgid "Token"
 msgstr "權杖"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:96
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:47
+msgid ""
+"Tunnel listing is unavailable (%s). Use the Configuration tab for service "
+"status."
+msgstr ""
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:50
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:119
 #: applications/luci-app-cloudflared/root/usr/share/luci/menu.d/luci-app-cloudflared.json:22
 msgid "Tunnels"
 msgstr "隧道"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:48
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:71
 msgid "Tunnels Information"
 msgstr "隧道資訊"
 
@@ -207,6 +221,10 @@ msgstr "警告"
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/config.js:95
 msgid "Warning"
 msgstr "警告"
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:47
+msgid "unknown error"
+msgstr ""
 
 #~ msgid "Down"
 #~ msgstr "下移"

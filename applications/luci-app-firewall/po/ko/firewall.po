@@ -44,13 +44,13 @@ msgstr ""
 "니다.\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
 "{helper.val}</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:462
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:460
 msgid "-- add IP --"
 msgstr "-- IP 추가 --"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:520
-msgid "-- add MAC --"
-msgstr "-- MAC 주소 추가 --"
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:518
+msgid "-- add MAC or MAC range --"
+msgstr ""
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:200
 msgid "0"
@@ -60,16 +60,16 @@ msgstr "0"
 msgid "1024"
 msgstr "1024"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:118
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:122
 msgid ""
 "<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
 msgstr "%{src?%{dest?전달:입력}:출력} <var data-tooltip=\"ACCEPT\">허용</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:93
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:97
 msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
 msgstr "<var data-tooltip=\"ACCEPT\">출발지 변조 방지</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:85
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:89
 msgid ""
 "<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
 "{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
@@ -77,18 +77,18 @@ msgstr ""
 "%{dest}%{dest_ip? IP <var>%{dest_ip}</var>}%{dest_port? 포트 <var>%"
 "{dest_port}</var>}(으)로 <var data-tooltip=\"DNAT\">전달</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:115
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:119
 msgid ""
 "<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
 msgstr "%{src?%{dest?전달:입력}:출력} <var data-tooltip=\"DROP\">드롭</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:133
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:137
 msgid ""
 "<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
 "</var>"
 msgstr "<var data-tooltip=\"DSCP\">DSCP</var> 분류 <var>%{set_dscp}</var> 할당"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:127
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:131
 msgid ""
 "<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
 "{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
@@ -96,7 +96,7 @@ msgstr ""
 "<var data-tooltip=\"HELPER\">conntrack 헬퍼</var> <var%{helper_name? data-"
 "tooltip=\"%{helper_name}\"}>%{set_helper}</var> 할당"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:130
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:134
 msgid ""
 "<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
 "{set_mark?:%{set_xmark}}</var>"
@@ -104,23 +104,23 @@ msgstr ""
 "방화벽 마크 <var>%{set_mark?:%{set_xmark}}</var> <var data-tooltip=\"MARK\">%"
 "{set_mark?할당:XOR}</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:90
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:94
 msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
 msgstr "출발지 IP <var data-tooltip=\"MASQUERADE\">자동 변환</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:124
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:128
 msgid ""
 "<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
 "forward:input}:output}"
 msgstr ""
 "%{src?%{dest?전달:입력}:출력} <var data-tooltip=\"NOTRACK\">추적 안 함</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:121
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:125
 msgid ""
 "<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
 msgstr "%{src?%{dest?전달:입력}:출력} <var data-tooltip=\"REJECT\">거부</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:87
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:91
 msgid ""
 "<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
 "<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
@@ -128,19 +128,19 @@ msgstr ""
 "출발지%{snat_ip? IP <var>%{snat_ip}</var>}%{snat_port? 포트 <var>%{snat_port}"
 "</var>}(으)로 <var data-tooltip=\"SNAT\">고정 변환</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:305
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:309
 msgid "A rewrite IP must be specified!"
 msgstr "변환할 IP를 지정해야 합니다!"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:291
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:295
 msgid "ACCEPT - Disable address rewriting"
 msgstr "허용 - 주소 변환 사용 안 함"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:222
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:219
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:406
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:203
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:286
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:226
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:223
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:411
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:207
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:290
 msgid "Action"
 msgstr "동작"
 
@@ -163,11 +163,11 @@ msgstr ""
 "니다. (예: 인바운드 HTTPS 트래픽만 일치 조건으로 하려면, <code>-p tcp --"
 "sport 443</code>)"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:107
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:111
 msgid "Address family, Internal IP address must match"
 msgstr "주소 체계와 내부 IP 주소 형식이 일치해야 함"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:135
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:139
 msgid ""
 "Address family, source address, destination address, rewrite IP address must "
 "match"
@@ -175,9 +175,9 @@ msgstr ""
 "주소 체계, 출발지 주소, 목적지 주소, 변환 IP 주소의 IP 버전이 모두 일치해야 "
 "함"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:160
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:182
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:181
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:164
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:186
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:185
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:113
 msgid "Advanced Settings"
 msgstr "고급 설정"
@@ -194,14 +194,14 @@ msgstr "전달 허용 <em>출발지 영역</em>:"
 msgid "Allow forward to <em>destination zones</em>:"
 msgstr "전달 허용 <em>목적지 영역</em>:"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:551
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:549
 msgid "Any"
 msgstr "전체"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:483
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:499
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:353
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:369
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:488
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:504
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:357
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:373
 msgid "Any day"
 msgstr "매일"
 
@@ -218,7 +218,7 @@ msgstr ""
 msgid "Apply the given DSCP class or value to established connections."
 msgstr "확립된 연결에 지정된 DSCP 클래스 또는 값을 적용합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:435
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:440
 msgid "Assign the specified connection tracking helper to matched traffic."
 msgstr ""
 "일치하는 트래픽에 지정된 연결 추적(Connection Tracking) 헬퍼를 할당합니다."
@@ -250,7 +250,7 @@ msgstr "Conntrack 헬퍼"
 msgid "Contents have been saved."
 msgstr "내용이 저장되었습니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:699
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:697
 msgid "Continue"
 msgstr "계속"
 
@@ -284,7 +284,7 @@ msgstr ""
 "iptables 명령을 실행할 수 있습니다. 해당 명령은 방화벽이 재시작될 때마다 기"
 "본 규칙 세트를 불러온 직후에 실행됩니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:417
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:422
 msgid "DSCP classification"
 msgstr "DSCP 분류"
 
@@ -296,21 +296,21 @@ msgstr "DSCP 마크"
 msgid "DSCP mark required"
 msgstr "DSCP 마크가 필요함"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:397
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:269
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:402
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:273
 msgid "Destination address"
 msgstr "목적지 주소"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:399
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:277
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:404
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:281
 msgid "Destination port"
 msgstr "목적지 포트"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:391
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:396
 msgid "Destination zone"
 msgstr "목적지 영역"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:264
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:268
 msgid "Device name"
 msgstr "장치 이름"
 
@@ -327,13 +327,13 @@ msgstr ""
 msgid "Drop invalid packets"
 msgstr "무효 패킷 드롭"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:230
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:225
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:209
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:234
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:229
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:213
 msgid "Enable"
 msgstr "활성화"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:304
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:308
 msgid "Enable NAT Loopback"
 msgstr "NAT 루프백 활성화"
 
@@ -341,9 +341,9 @@ msgstr "NAT 루프백 활성화"
 msgid "Enable SYN-flood protection"
 msgstr "SYN 플러드 보호 활성화"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:346
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:465
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:339
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:350
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:470
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:343
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:297
 msgid "Enable logging"
 msgstr "로그 기록 사용"
@@ -373,6 +373,10 @@ msgstr "활성화"
 msgid "Enables packet and byte count tracking for the set."
 msgstr "세트의 패킷 및 바이트 수 추적을 활성화합니다."
 
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:386
+msgid "Enter a MAC address or a range"
+msgstr ""
+
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:338
 msgid "Expecting: %s"
 msgstr "요구 사항: %s"
@@ -383,17 +387,17 @@ msgstr ""
 "영역 트래픽에 허용할 연결 추적(Connection Tracking) 헬퍼를 명시적으로 선택합"
 "니다"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:272
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:276
 msgid "External IP address"
 msgstr "외부 IP 주소"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:277
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:281
 msgid "External port"
 msgstr "외부 포트"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:355
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:474
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:343
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:359
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:479
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:347
 msgid "Extra arguments"
 msgstr "추가 변수"
 
@@ -425,15 +429,15 @@ msgstr "방화벽 - 사용자 정의 규칙"
 msgid "Firewall - IP sets"
 msgstr "방화벽 - IP 세트"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:170
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:174
 msgid "Firewall - NAT Rules"
 msgstr "방화벽 - NAT 규칙"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:149
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:153
 msgid "Firewall - Port Forwards"
 msgstr "방화벽 - 포트 포워딩"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:171
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:175
 msgid "Firewall - Traffic Rules"
 msgstr "방화벽 - 트래픽 규칙"
 
@@ -441,7 +445,7 @@ msgstr "방화벽 - 트래픽 규칙"
 msgid "Firewall - Zone Settings"
 msgstr "방화벽 - 영역 설정"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:692
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:690
 msgid "Firewall configuration migration"
 msgstr "방화벽 설정 마이그레이션"
 
@@ -470,8 +474,8 @@ msgstr ""
 "data-tooltip=\"비교 전 fwmark 값을 %{mark.mask} 마스크 처리합니다.\"}}>%"
 "{mark.val}</var>}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:489
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:359
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:494
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:363
 msgid "Friday"
 msgstr "금요일"
 
@@ -527,9 +531,9 @@ msgstr ""
 "{item.hint.name})} 제외 MAC과 매칭합니다.\":%{item.hint.name? data-"
 "tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:159
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:181
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:180
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:163
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:185
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:184
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:39
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:112
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:17
@@ -573,17 +577,17 @@ msgstr "IPv4"
 msgid "IPv4 Masquerading"
 msgstr "IPv4 마스커레이딩"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:189
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:193
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:68
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:275
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:218
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:279
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:222
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:257
 msgid "IPv4 and IPv6"
 msgstr "IPv4 및 IPv6"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:190
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:276
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:219
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:194
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:280
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:223
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:258
 msgid "IPv4 only"
 msgstr "IPv4 전용"
@@ -596,14 +600,14 @@ msgstr "IPv6"
 msgid "IPv6 Masquerading"
 msgstr "IPv6 마스커레이딩"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:191
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:277
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:220
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:195
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:281
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:224
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:259
 msgid "IPv6 only"
 msgstr "IPv6 전용"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:247
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:251
 msgid "Inbound device"
 msgstr "인바운드 장치"
 
@@ -645,15 +649,15 @@ msgctxt "firewall input"
 msgid "Input"
 msgstr "입력"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:290
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:294
 msgid "Internal IP address"
 msgstr "내부 IP 주소"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:295
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:299
 msgid "Internal port"
 msgstr "내부 포트"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:285
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:289
 msgid "Internal zone"
 msgstr "내부 영역"
 
@@ -673,12 +677,12 @@ msgstr "잘못된 제한 값"
 msgid "Invalid set name"
 msgstr "잘못된 세트 이름"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:382
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:380
 msgid "Limit burst"
 msgstr "버스트 크기"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:349
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:468
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:353
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:473
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:312
 msgid "Limit log messages"
 msgstr "로그 메시지 제한"
@@ -687,15 +691,13 @@ msgstr "로그 메시지 제한"
 msgid "Limit matching"
 msgstr "매칭 속도"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:79
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:96
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:74
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:80
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:97
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:75
 msgid ""
-"Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"
-"var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
 msgstr ""
-"일치 패킷 수를 <var>%{limit.unit}</var>당 <var>%{limit.num}</var> 패킷%"
-"{limit.burst? (버스트 <var>%{limit.burst}</var>)}으로 제한"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:177
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:251
@@ -703,24 +705,26 @@ msgid "Limited masquerading enabled"
 msgstr "제한적 마스커레이딩 활성화됨"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:349
-msgid "Limits traffic matching to the specified rate."
-msgstr "트래픽 매칭을 지정된 속도로 제한합니다."
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:297
 msgid "Log matched packets on the selected tables to syslog."
 msgstr "선택한 테이블의 일치하는 패킷을 syslog에 기록합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:346
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:465
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:339
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:350
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:470
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:343
 msgid "Log matched packets to syslog."
 msgstr "일치하는 패킷을 syslog에 기록합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:309
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:313
 msgid "Loopback source IP"
 msgstr "루프백 출발지 IP"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:290
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:294
 msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
 msgstr "마스커레이딩 - 아웃바운드 인터페이스 IP로 자동 변환"
 
@@ -728,9 +732,9 @@ msgstr "마스커레이딩 - 아웃바운드 인터페이스 IP로 자동 변환
 msgid "MSS clamping"
 msgstr "MSS 클램핑"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:211
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:208
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:192
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:215
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:212
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:196
 msgid "Match"
 msgstr "일치 조건"
 
@@ -738,42 +742,42 @@ msgstr "일치 조건"
 msgid "Match DSCP"
 msgstr "DSCP 일치 조건"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:288
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:292
 msgid "Match ICMP type"
 msgstr "ICMP 유형 일치 조건"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:244
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:248
 msgid "Match device"
 msgstr "장치 일치 조건"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:270
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:274
 msgid "Match forwarded traffic directed at the given IP address."
 msgstr "지정된 IP 주소로 전달되는 트래픽을 일치 대상으로 설정합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:278
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:282
 msgid ""
 "Match forwarded traffic directed at the given destination port or port range."
 msgstr ""
 "지정된 목적지 포트 또는 포트 범위로 향하는 전달 트래픽을 일치 대상으로 설정합"
 "니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:253
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:257
 msgid "Match forwarded traffic from this IP or range."
 msgstr "해당 IP 또는 대역에서 전달되는 트래픽을 일치 대상으로 설정합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:261
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:265
 msgid ""
 "Match forwarded traffic originating from the given source port or port range."
 msgstr ""
 "지정된 출발지 포트 또는 포트 범위를 사용하는 전달 트래픽을 일치 대상으로 설정"
 "합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:324
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:442
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:328
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:447
 msgid "Match helper"
 msgstr "헬퍼 일치 조건"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:278
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:282
 msgid ""
 "Match incoming traffic directed at the given destination port or port range "
 "on this host"
@@ -785,8 +789,8 @@ msgstr ""
 msgid "Match mark"
 msgstr "마크 일치 조건"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:324
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:442
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:328
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:447
 msgid "Match traffic using the specified connection tracking helper."
 msgstr ""
 "지정된 연결 추적(Connection Tracking) 헬퍼를 사용하는 트래픽을 일치 대상으로 "
@@ -796,7 +800,7 @@ msgstr ""
 msgid "Matches a specific firewall mark or a range of different marks."
 msgstr "특정 방화벽 마크 또는 지정된 범위의 마크를 일치 대상으로 설정합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:330
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:334
 msgid "Matches forwarded traffic using the specified outbound network device."
 msgstr ""
 "지정된 아웃바운드 네트워크 장치를 사용하는 전달 트래픽을 일치 대상으로 설정합"
@@ -814,7 +818,7 @@ msgstr "최대 엔트리 수"
 msgid "Max Length"
 msgstr "최대 항목 수"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:383
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:381
 msgid ""
 "Maximum initial number of packets to match: this number gets recharged by "
 "one every time the limit specified above is not reached, up to this number."
@@ -822,22 +826,22 @@ msgstr ""
 "매칭 가능한 최대 초기 패킷 수입니다. 위에서 설정한 제한 수치에 도달하지 않을 "
 "때마다 패킷이 하나씩 재충전되며, 이 설정값까지 유지됩니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:485
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:355
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:490
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:359
 msgid "Monday"
 msgstr "월요일"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:495
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:365
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:500
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:369
 msgid "Month Days"
 msgstr "매월 일자"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:173
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:177
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:44
 msgid "NAT Rules"
 msgstr "NAT 규칙"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:171
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:175
 msgid ""
 "NAT rules allow fine grained control over the source IP to use for outbound "
 "or forwarded traffic."
@@ -845,11 +849,11 @@ msgstr ""
 "NAT 규칙을 사용하여 외부로 나가거나 전달되는 트래픽의 출발지 IP를 세밀하게 제"
 "어할 수 있습니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:181
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:185
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:42
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:52
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:204
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:188
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:208
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:192
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:128
 msgid "Name"
 msgstr "이름"
@@ -866,19 +870,19 @@ msgstr "없음"
 msgid "Not fully compatible with QoS/SQM."
 msgstr "QoS/SQM과 완벽히 호환되지 않습니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:273
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:277
 msgid "Only match incoming traffic directed at the given IP address."
 msgstr "지정된 IP 주소로 들어오는 트래픽만 일치 대상으로 설정합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:254
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:258
 msgid "Only match incoming traffic from these MACs."
 msgstr "해당 MAC 주소에서 유입되는 트래픽만 일치 대상으로 설정합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:259
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:263
 msgid "Only match incoming traffic from this IP or range."
 msgstr "해당 IP 또는 대역에서 유입되는 트래픽만 일치 대상으로 설정합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:264
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:268
 msgid ""
 "Only match incoming traffic originating from the given source port or port "
 "range on the client host"
@@ -886,12 +890,12 @@ msgstr ""
 "클라이언트 호스트의 특정 출발지 포트나 범위에서 시작된 트래픽만 일치 대상으"
 "로 설정합니다"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:248
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:329
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:252
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:333
 msgid "Outbound device"
 msgstr "아웃바운드 장치"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:245
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:249
 msgid "Outbound zone"
 msgstr "아웃바운드 영역"
 
@@ -918,9 +922,9 @@ msgstr ""
 "선택 사항입니다.<br />*주의: <code>set</code> 유형은 fw4에서 지원되지 않습니"
 "다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:356
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:475
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:344
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:360
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:480
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:348
 msgid "Passes additional arguments to iptables. Use with care!"
 msgstr "iptables 명령에 추가 변수들을 전달합니다. 주의하여 사용하세요!"
 
@@ -941,12 +945,12 @@ msgstr ""
 msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
 msgstr "CIDR, 서브넷, 호스트 IP 등이 포함된 파일의 경로입니다.<br />"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:152
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:156
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:26
 msgid "Port Forwards"
 msgstr "포트 포워딩"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:150
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:154
 msgid ""
 "Port forwarding allows remote computers on the Internet to connect to a "
 "specific computer or service within the private LAN."
@@ -958,18 +962,18 @@ msgstr ""
 msgid "Port range"
 msgstr "포트 범위"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:235
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:284
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:241
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:239
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:288
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:245
 msgid "Protocol"
 msgstr "프로토콜"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:296
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:300
 msgid ""
 "Redirect matched incoming traffic to the given port on the internal host"
 msgstr "일치하는 인바운드 트래픽을 내부 호스트의 특정 포트로 전달합니다"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:291
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:295
 msgid "Redirect matched incoming traffic to the specified internal host"
 msgstr "일치하는 인바운드 트래픽을 지정된 내부 호스트로 전달(Redirect)합니다"
 
@@ -977,7 +981,7 @@ msgstr "일치하는 인바운드 트래픽을 지정된 내부 호스트로 전
 msgid "Refer To External Set"
 msgstr "외부 세트 참조"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:318
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:322
 msgid "Reflection zones"
 msgstr "리플렉션 영역"
 
@@ -993,26 +997,26 @@ msgstr "마스커레이딩 대상을 지정된 목적지 서브넷으로 제한"
 msgid "Restrict Masquerading to given source subnets"
 msgstr "마스커레이딩 대상을 지정된 출발지 서브넷으로 제한"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:186
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:272
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:215
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:190
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:276
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:219
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:256
 msgid "Restrict to address family"
 msgstr "주소 체계 제한"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:296
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:300
 msgid "Rewrite IP address"
 msgstr "변환 IP 주소"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:297
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:301
 msgid "Rewrite matched traffic to the specified source IP address."
 msgstr "일치하는 트래픽을 지정된 출발지 IP 주소로 변환합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:311
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:315
 msgid "Rewrite matched traffic to the specified source port or port range."
 msgstr "일치하는 트래픽을 지정된 출발지 포트 또는 포트 범위로 변환합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:310
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:314
 msgid "Rewrite port"
 msgstr "변환 포트"
 
@@ -1020,12 +1024,12 @@ msgstr "변환 포트"
 msgid "Routing/NAT Offloading"
 msgstr "라우팅/NAT 오프로딩"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:289
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:293
 msgid "SNAT - Rewrite to specific source IP or port"
 msgstr "SNAT - 특정 출발지 IP 또는 포트로 변환"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:490
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:360
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:495
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:364
 msgid "Saturday"
 msgstr "토요일"
 
@@ -1049,32 +1053,35 @@ msgstr "소프트웨어 기반 라우팅/NAT 가속."
 msgid "Software flow offloading"
 msgstr "소프트웨어 플로우 오프로딩"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:258
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:262
 msgid "Source IP address"
 msgstr "출발지 IP 주소"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:253
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:381
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:257
 msgid "Source MAC address"
 msgstr "출발지 MAC 주소"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:382
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:252
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:385
+msgid "Source MAC address (range)"
+msgstr ""
+
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:387
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:256
 msgid "Source address"
 msgstr "출발지 주소"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:263
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:384
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:260
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:267
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:389
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:264
 msgid "Source port"
 msgstr "출발지 포트"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:239
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:367
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:243
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:371
 msgid "Source zone"
 msgstr "출발지 영역"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:265
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:269
 msgid ""
 "Specifies whether to tie this traffic rule to a specific inbound or outbound "
 "network device."
@@ -1082,29 +1089,29 @@ msgstr ""
 "특정 인바운드 또는 아웃바운드 네트워크 장치에 해당 트래픽 규칙의 할당 여부를 "
 "지정합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:309
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:313
 msgid ""
 "Specifies whether to use the external or the internal IP address for "
 "reflected traffic."
 msgstr "루프백(Reflected) 트래픽에 사용할 IP 유형(외부/내부)을 지정합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:514
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:384
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:519
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:388
 msgid "Start Date (yyyy-mm-dd)"
 msgstr "시작 날짜 (yyyy-mm-dd)"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:506
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:376
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:511
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:380
 msgid "Start Time (hh:mm:ss)"
 msgstr "시작 시간 (hh:mm:ss)"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:518
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:388
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:523
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:392
 msgid "Stop Date (yyyy-mm-dd)"
 msgstr "종료 날짜 (yyyy-mm-dd)"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:510
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:380
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:515
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:384
 msgid "Stop Time (hh:mm:ss)"
 msgstr "종료 시간 (hh:mm:ss)"
 
@@ -1112,12 +1119,12 @@ msgstr "종료 시간 (hh:mm:ss)"
 msgid "Storage Method"
 msgstr "저장 방식"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:484
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:354
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:489
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:358
 msgid "Sunday"
 msgstr "일요일"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:693
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:691
 msgid ""
 "The existing firewall configuration needs to be changed for LuCI to function "
 "properly."
@@ -1161,22 +1168,22 @@ msgstr ""
 "내 서로 다른 네트워크 간 전달 트래픽 정책을 정의합니다. <em>포함 네트워크</"
 "em>는 이 영역에 속할 네트워크를 지정합니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:488
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:358
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:493
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:362
 msgid "Thursday"
 msgstr "목요일"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:183
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:182
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:187
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:186
 msgid "Time Restrictions"
 msgstr "시간 제한"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:522
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:392
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:527
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:396
 msgid "Time in UTC"
 msgstr "UTC 시각 사용"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:239
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:243
 msgid "Time restrictions are enabled for this rule"
 msgstr "규칙에 시간 제한 적용됨"
 
@@ -1224,16 +1231,16 @@ msgstr ""
 "{dest_port?, 포트 %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"%"
 "{item.val} 제외 포트와 매칭합니다.\"}>%{item.ival}</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:435
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:440
 msgid "Tracking helper"
 msgstr "추적 헬퍼"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:174
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:178
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:35
 msgid "Traffic Rules"
 msgstr "트래픽 규칙"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:172
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:176
 msgid ""
 "Traffic rules define policies for packets travelling between different "
 "zones, for example to reject traffic between certain hosts or to open WAN "
@@ -1243,8 +1250,8 @@ msgstr ""
 "다. 예를 들어 특정 호스트 간의 통신을 차단하거나 라우터의 WAN 포트를 개방할 "
 "수 있습니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:486
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:356
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:491
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:360
 msgid "Tuesday"
 msgstr "화요일"
 
@@ -1260,23 +1267,23 @@ msgstr ""
 "단위: 초. 기본값 <code>0</code>은 항목이 세트에 영구적으로 추가됨을 의미합니"
 "다.<br />최대: 2147483초."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:339
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:457
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:343
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:462
 msgid "Unknown or not installed conntrack helper \"%s\""
 msgstr "알 수 없거나 설치되지 않은 conntrack 헬퍼 \"%s\""
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:185
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:189
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:193
 msgid "Unnamed NAT"
 msgstr "이름 없는 NAT"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:167
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:182
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:171
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:186
 msgid "Unnamed forward"
 msgstr "이름 없는 포워딩"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:190
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:205
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:194
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:209
 msgid "Unnamed rule"
 msgstr "이름 없는 규칙"
 
@@ -1288,11 +1295,11 @@ msgstr "이름 없는 세트"
 msgid "Unnamed zone"
 msgstr "이름 없는 영역"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:597
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:595
 msgid "Unrecognized protocol"
 msgstr "인식할 수 없는 프로토콜"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:694
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:692
 msgid ""
 "Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
 "be converted to \"nat\" sections and the firewall will be restarted to apply "
@@ -1301,17 +1308,17 @@ msgstr ""
 "\"계속\"을 누르면 대상이 \"SNAT\"인 \"redirect\" 섹션이 \"nat\" 섹션으로 변환"
 "되며, 업데이트된 설정을 적용하기 위해 방화벽이 재시작됩니다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:313
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:317
 msgid "Use external IP address"
 msgstr "외부 IP 주소 사용"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:312
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:316
 msgid "Use internal IP address"
 msgstr "내부 IP 주소 사용"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:245
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:373
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:320
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:249
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:377
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:324
 msgid "Use ipset"
 msgstr "사용 IP 세트"
 
@@ -1335,17 +1342,17 @@ msgstr ""
 msgid "Valid firewall mark required"
 msgstr "유효한 방화벽 마크가 필요함"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:487
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:357
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:492
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:361
 msgid "Wednesday"
 msgstr "수요일"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:479
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:349
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:484
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:353
 msgid "Week Days"
 msgstr "요일"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:416
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:421
 msgid "XOR firewall mark"
 msgstr "방화벽 마크 XOR"
 
@@ -1369,7 +1376,7 @@ msgstr "영역 ⇒ 전달"
 msgid "Zones"
 msgstr "영역"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:318
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:322
 msgid ""
 "Zones from which reflection rules shall be created. If unset, only the "
 "destination zone is used."
@@ -1377,29 +1384,29 @@ msgstr ""
 "리플렉션 규칙을 생성할 영역을 지정합니다. 미지정 시, 목적지 영역만 사용됩니"
 "다."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:411
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:416
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:68
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:158
 msgid "accept"
 msgstr "허용"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:267
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:462
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:485
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:268
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:299
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:326
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:387
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:402
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:437
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:444
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:265
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:281
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:460
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:483
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:272
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:303
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:330
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:392
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:407
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:442
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:449
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:269
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:285
 msgid "any"
 msgstr "전체"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:53
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:86
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:90
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:65
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:78
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:46
@@ -1407,20 +1414,20 @@ msgstr "전체"
 msgid "any zone"
 msgstr "모든 영역"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:293
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:297
 msgid "any/all"
 msgstr "임의/전체"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:415
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:420
 msgid "apply firewall mark"
 msgstr "방화벽 마크 적용"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:414
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:419
 msgid "assign conntrack helper"
 msgstr "conntrack 헬퍼 할당"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:192
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:221
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:196
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:225
 msgid "automatic"
 msgstr "자동"
 
@@ -1458,15 +1465,15 @@ msgstr "dest_port: 목적지 포트"
 msgid "dest_set: Destination ipset*"
 msgstr "dest_set: 목적지 IP 세트*"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:314
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:318
 msgid "do not rewrite"
 msgstr "변환 안 함"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:413
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:418
 msgid "don't track"
 msgstr "추적 안 함"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:410
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:415
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:67
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:157
 msgid "drop"
@@ -1535,7 +1542,7 @@ msgstr "net: (서브)넷"
 msgid "port: Port"
 msgstr "port: 포트"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:412
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:417
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:66
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:156
 msgid "reject"
@@ -1573,7 +1580,7 @@ msgstr "src_port: 출발지 포트"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:53
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:62
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:86
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:90
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:65
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:78
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:56
@@ -1590,7 +1597,7 @@ msgstr "이 신규 영역"
 msgid "unlimited"
 msgstr "무제한"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:246
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:250
 msgid "unspecified"
 msgstr "미지정"
 
@@ -1602,6 +1609,19 @@ msgstr "최대 65536개 엔트리."
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:338
 msgid "valid firewall mark"
 msgstr "유효한 방화벽 마크"
+
+#~ msgid "-- add MAC --"
+#~ msgstr "-- MAC 주소 추가 --"
+
+#~ msgid ""
+#~ "Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"
+#~ "var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+#~ msgstr ""
+#~ "일치 패킷 수를 <var>%{limit.unit}</var>당 <var>%{limit.num}</var> 패킷%"
+#~ "{limit.burst? (버스트 <var>%{limit.burst}</var>)}으로 제한"
+
+#~ msgid "Limits traffic matching to the specified rate."
+#~ msgstr "트래픽 매칭을 지정된 속도로 제한합니다."
 
 #~ msgid "Forward"
 #~ msgstr "전달"

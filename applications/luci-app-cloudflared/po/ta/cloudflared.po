@@ -39,12 +39,12 @@ msgstr "கோப்பு பாதை"
 msgid "Configuration"
 msgstr "உள்ளமைவு"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:76
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:99
 msgid "Connection ID"
 msgstr "இணைப்பு ஐடி"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:54
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:90
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:77
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:113
 msgid "Connections"
 msgstr "இணைப்புகள்"
 
@@ -56,11 +56,11 @@ msgstr ""
 "<a %s> கிளவுட்ஃப்ளேர் சீரோ டிரச்ட் </a> டாச்போர்டில் உங்கள் பிணையத்தை உருவாக்கி "
 "நிர்வகிக்கவும்."
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:53
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:76
 msgid "Created At"
 msgstr "உருவாக்கப்பட்டது"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:79
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:102
 msgid "Data Center"
 msgstr "தரவு நடுவண்"
 
@@ -98,7 +98,7 @@ msgstr "வடிகட்டி நிலை:"
 msgid "Grant access to Cloudflared configuration"
 msgstr "கிளவுட்ஃப்ளைர் உள்ளமைவுக்கு அணுகலை வழங்கவும்"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:52
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:75
 msgid "ID"
 msgstr "ID"
 
@@ -106,6 +106,13 @@ msgstr "ID"
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/log.js:90
 msgid "Info"
 msgstr "தகவல்"
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:46
+msgid ""
+"Listing Cloudflare tunnels requires an account origin certificate "
+"(cert.pem). Token-only remotely managed tunnels do not provide one; use the "
+"Configuration tab for tunnel status."
+msgstr ""
 
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/log.js:85
 #: applications/luci-app-cloudflared/root/usr/share/luci/menu.d/luci-app-cloudflared.json:30
@@ -120,11 +127,11 @@ msgstr "பதிவு திசை:"
 msgid "Logging level"
 msgstr "பதிவு நிலை"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:51
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:74
 msgid "Name"
 msgstr "பெயர்"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:85
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:108
 msgid "No connections"
 msgstr "இணைப்புகள் இல்லை"
 
@@ -136,11 +143,11 @@ msgstr "ஓடவில்லை"
 msgid "Obtain a certificate <a %s>here</a>."
 msgstr "ஒரு சான்றிதழைப் பெறுங்கள் <a %s> இங்கே </a>."
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:78
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:101
 msgid "Opened At"
 msgstr "இல் திறக்கப்பட்டது"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:77
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:100
 msgid "Origin IP"
 msgstr "ஆரிசின் ஐபி"
 
@@ -183,12 +190,19 @@ msgstr ""
 msgid "Token"
 msgstr "கிள்ளாக்கு"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:96
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:47
+msgid ""
+"Tunnel listing is unavailable (%s). Use the Configuration tab for service "
+"status."
+msgstr ""
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:50
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:119
 #: applications/luci-app-cloudflared/root/usr/share/luci/menu.d/luci-app-cloudflared.json:22
 msgid "Tunnels"
 msgstr "சுரங்கங்கள்"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:48
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:71
 msgid "Tunnels Information"
 msgstr "சுரங்கங்கள் செய்தி"
 
@@ -212,6 +226,10 @@ msgstr "எச்சரிக்கை"
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/config.js:95
 msgid "Warning"
 msgstr "எச்சரிக்கை"
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:47
+msgid "unknown error"
+msgstr ""
 
 #~ msgid "Down"
 #~ msgstr "கீழே"

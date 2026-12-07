@@ -12,11 +12,11 @@ msgstr ""
 "PO-Revision-Date: 2026-11-25 15:54+0000\n"
 "X-Generator: Weblate 2026.12.dev0\n"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:420
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:372
 msgid "%d name(s) every %ds"
 msgstr "%d ainm gach %d soicind"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:209
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:161
 msgid ""
 "%d of %d observed responses were not used. That is normal: the observer sees "
 "every answer on the network, and only the ones for a domain you routed are "
@@ -50,17 +50,16 @@ msgstr "%ds"
 msgid "(limit)"
 msgstr "(teorainn)"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:257
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:127
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:209
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:78
 msgid "Action"
 msgstr "Gníomh"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:62
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:48
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:48
 msgid "Action failed: %s"
 msgstr "Theip ar an ngníomh: %s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:107
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:58
 msgid "Add policy"
 msgstr "Cuir polasaí leis"
 
@@ -72,7 +71,7 @@ msgstr "Seoladh"
 msgid "Address begins with …"
 msgstr "Tosaíonn an seoladh le…"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:524
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:476
 msgid ""
 "Addresses that answer ICMP echo, reachable through every policy interface - "
 "public resolvers are the usual choice. Every interface a route policy uses "
@@ -89,24 +88,23 @@ msgstr ""
 "freagairt arís. Ciallaíonn iontráil fholamh nach ndéantar aon rianú; féach "
 "an comhad README."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:141
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:93
 msgid "Answer carried no usable address"
 msgstr "Ní raibh aon seoladh inúsáidte sa fhreagra"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:204
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:156
 msgid "Answers used for a policy"
 msgstr "Freagraí a úsáidtear le haghaidh polasaí"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:56
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:42
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:42
 msgid "Apply failed: %s"
 msgstr "Theip ar an gcur i bhfeidhm: %s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:164
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:115
 msgid "Block the traffic (killswitch)"
 msgstr "Cuir bac ar an trácht (lasc maraithe)"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:131
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:82
 msgid "Bypass - leave the traffic alone"
 msgstr "Seachbhóthar – ná bac leis an trácht"
 
@@ -114,7 +112,7 @@ msgstr "Seachbhóthar – ná bac leis an trácht"
 msgid "Bytes routed"
 msgstr "Bearta ródaithe"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:493
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:445
 msgid ""
 "Ceiling in seconds for a learned address in its Set. An address learned from "
 "a DNS answer expires with the TTL of that answer, clamped to the range 60 to "
@@ -128,7 +126,7 @@ msgstr ""
 "úsáidtear an luach seo. Cinntigh go bhfuil an luach seo i bhfad níos airde "
 "ná an t-eatramh vótála."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:183
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:134
 msgid "Client MACs this policy applies to, ORed with the addresses above."
 msgstr ""
 "Seoltaí MAC cliant a mbaineann an polasaí seo leo, comhcheangailte (trí "
@@ -138,7 +136,7 @@ msgstr ""
 msgid "Client Selectors"
 msgstr "Roghnóirí Cliaint"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:178
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:129
 msgid ""
 "Client addresses or prefixes this policy applies to. Leave empty to apply to "
 "every client."
@@ -146,64 +144,64 @@ msgstr ""
 "Seoltaí nó réimíreanna cliant a mbaineann an polasaí seo leo. Fág folamh é "
 "chun é a chur i bhfeidhm ar gach cliant."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:149
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:101
 msgid "Compression pointer in the question"
 msgstr "Táscaire comhbhrúite sa cheist"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:472
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:424
 msgid "DNS Observer Settings"
 msgstr "Socruithe an Bhreathnóra DNS"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:199
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:151
 msgid "DNS responses observed on %s since the service started"
 msgstr "Freagraí DNS a breathnaíodh ar %s ó thosaigh an tseirbhís"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:479
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:431
 msgid "Debug Logging"
 msgstr "Logáil Dífhabhtaithe"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:210
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:161
 msgid "Destination Address Files"
 msgstr "Comhaid Seoltaí Cinn Scríbe"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:205
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:156
 msgid "Destination Addresses"
 msgstr "Seoltaí Cinn Scríbe"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:200
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:151
 msgid "Destination Ports"
 msgstr "Calafoirt Chinn Scríbe"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:206
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:157
 msgid "Destination addresses or prefixes to route into this policy."
 msgstr "Seoltaí cinn scríbe nó réimíreanna le ródú isteach sa pholasaí seo."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:222
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:173
 msgid "Domain Files"
 msgstr "Comhaid Fearainn"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:139
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:91
 msgid "Domain is in no policy"
 msgstr "Níl an fearann i gceist in aon pholasaí"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:217
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:168
 msgid "Domains"
 msgstr "Fearainn"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:476
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:428
 msgid "Enable the shunt service."
 msgstr "Cumasaigh an tseirbhís sheunta."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:475
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:122
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:427
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:73
 msgid "Enabled"
 msgstr "Cumasaithe"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:143
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:95
 msgid "Error reply, e.g. NXDOMAIN"
 msgstr "Freagra earráide, m.sh. NXDOMAIN"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:100
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:51
 msgid ""
 "Evaluated top to bottom - the first policy a packet matches wins. Within one "
 "policy the selectors are ANDed: source plus domain means only that client, "
@@ -214,7 +212,7 @@ msgstr ""
 "na roghnóirí i bhfeidhm trí oibríocht loighciúil AND: ciallaíonn 'foinse "
 "móide fearann' an cliant sin amháin, agus na fearainn sin amháin."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:188
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:139
 msgid ""
 "Everything arriving on these devices, ORed with the client selectors above - "
 "a whole guest network or VLAN, in IPv4 and IPv6 alike, whatever prefix it "
@@ -227,7 +225,7 @@ msgstr ""
 "ródaire féin. I gcás fearann, cuir an gléas leis na gléasanna atá á "
 "mbreathnú chomh maith."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:64
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:15
 msgid "Expecting a bare file name or an absolute path, without whitespace"
 msgstr "Ag súil le hainm comhaid amháin nó le cosán iomlán, gan spásanna"
 
@@ -235,23 +233,23 @@ msgstr "Ag súil le hainm comhaid amháin nó le cosán iomlán, gan spásanna"
 msgid "Expires"
 msgstr "In éag"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:161
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:113
 msgid "Extension header chain too long"
 msgstr "Tá slabhra na gceanntásc síneadh rófhada"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:163
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:114
 msgid "Fall through to the normal uplink"
 msgstr "Aistrigh go dtí an nasc suas gnáth"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:263
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:215
 msgid "Fallback"
 msgstr "Titim siar"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:160
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:111
 msgid "Fallback Behavior"
 msgstr "Iompar Cúltaca"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:211
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:162
 msgid ""
 "Files with one address or prefix per line, IPv4 and IPv6 mixed, for large "
 "published ranges. A bare name lives under /tmp/shunt, an absolute path is "
@@ -262,7 +260,7 @@ msgstr ""
 "amháin, cuirtear é faoi /tmp/shunt; má thugtar cosán iomlán, úsáidtear é mar "
 "atá. Tar éis an comhad a athrú, déan athnuachan thíos."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:223
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:174
 msgid ""
 "Files with one domain pattern per line, for large or community-maintained "
 "lists. A bare name lives under /tmp/shunt, an absolute path is used as "
@@ -276,11 +274,11 @@ msgstr ""
 "dhéantar suirbhé orthu riamh; Má dhéantar athrú ar chomhad, déan athnuachan "
 "thíos."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:156
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:108
 msgid "Frame ends mid-structure"
 msgstr "Críochnaíonn an fráma i lár an struchtúir"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:471
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:423
 msgid "General Settings"
 msgstr "Socruithe Ginearálta"
 
@@ -288,45 +286,45 @@ msgstr "Socruithe Ginearálta"
 msgid "Grant access to LuCI app shunt"
 msgstr "Deonaigh rochtain ar shunt aip LuCI"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:448
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:473
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:400
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:425
 msgid "Health Tracking"
 msgstr "Rianú Sláinte"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:160
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:112
 msgid "IP fragment"
 msgstr "Codán IP"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:229
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:180
 msgid "IPv4 Gateway Override"
 msgstr "Sárú ar Gheata IPv4"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:235
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:186
 msgid "IPv6 Gateway Override"
 msgstr "Sárú ar Gheata IPv6"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:159
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:111
 msgid "Inconsistent IP header length"
 msgstr "Fad ceanntásca IP neamhréireach"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:163
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:115
 msgid "Inconsistent UDP length"
 msgstr "Fad UDP neamhréireach"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:258
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:136
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:210
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:87
 msgid "Interface"
 msgstr "Comhéadan"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:169
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:120
 msgid "Keep Local Traffic"
 msgstr "Coinnigh Trácht Áitiúil"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:507
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:459
 msgid "Learned Address Limit"
 msgstr "Teorainn na Seoltaí Foglamtha"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:443
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:395
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:171
 msgid "Learned addresses"
 msgstr "Óráidí léannta"
@@ -339,7 +337,7 @@ msgstr "Seoltaí foghlamtha (%d as %d á dtaispeáint)"
 msgid "Learned addresses (%d)"
 msgstr "Seoltaí foghlamtha (%d)"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:480
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:432
 msgid ""
 "Log every observed DNS answer and every set write. Useful for a bug report, "
 "noisy in normal operation - on a router running adblock roughly half of all "
@@ -350,27 +348,27 @@ msgstr ""
 "adblock is freagraí earráide iad leath de na freagraí go léir, agus "
 "faigheann gach ceann líne."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:483
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:435
 msgid "Manage rp_filter"
 msgstr "Bainistigh rp_filter"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:259
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:211
 msgid "Mark"
 msgstr "Marc"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:492
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:444
 msgid "Maximum Entry Lifetime"
 msgstr "Uastréimhse Iontrála"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:147
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:99
 msgid "Message ends mid-structure"
 msgstr "Críochnaíonn an teachtaireacht i lár an struchtúir"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:148
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:100
 msgid "Message too long"
 msgstr "Teachtaireacht rófhada"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:508
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:460
 msgid ""
 "Most addresses one learned Set holds, per policy and address family. An "
 "address beyond it is not learned until older ones expire and takes the "
@@ -386,15 +384,15 @@ msgstr ""
 "góchumtha; ní ardaítear é ach amháin má shroicheann polasaí le liosta an-"
 "mhór é."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:152
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:104
 msgid "Name has a byte outside a-z 0-9 - _"
 msgstr "Tá beart san ainm lasmuigh de a-z 0-9 - _"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:151
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:103
 msgid "Name too long"
 msgstr "Ainm rófhada"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:157
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:109
 msgid "Neither IPv4 nor IPv6"
 msgstr "Ná IPv4 ná IPv6"
 
@@ -406,32 +404,32 @@ msgstr "Níl aon logaí a bhaineann le %s ann go fóill!"
 msgid "No client is selected, so every client is covered."
 msgstr "Níl aon chliant roghnaithe, mar sin tá gach cliant clúdaithe."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:74
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:25
 msgid "No output"
 msgstr "Gan aschur"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:251
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:203
 msgid "No policy is active."
 msgstr "Níl aon bheartas gníomhach."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:325
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:93
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:277
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:44
 msgid "No shunt config found!"
 msgstr "Níor aimsíodh aon chumraíocht shunt!"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:162
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:114
 msgid "Not UDP"
 msgstr "Ní UDP é"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:144
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:96
 msgid "Not a response"
 msgstr "Ní freagra é"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:140
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:92
 msgid "Not an address query"
 msgstr "Ní ceist faoi sheoladh í seo"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:146
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:98
 msgid "Not exactly one question"
 msgstr "Ní ceist amháin go díreach é"
 
@@ -443,11 +441,11 @@ msgstr ""
 "Níl aon rud foghlamtha go fóill. Líonann an tseirbhís iad seo óna timthriall "
 "vótála agus ó fhFreagraí DNS a breathnaíodh."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:517
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:469
 msgid "Observed Devices"
 msgstr "Feistí a breathnaíodh"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:230
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:181
 msgid ""
 "Only needed when the gateway discovered from netifd is wrong, and only for a "
 "policy with a single interface. Point to point interfaces need no gateway at "
@@ -465,21 +463,21 @@ msgstr "Forléargas"
 msgid "Packets routed"
 msgstr "Paicéid ródaithe"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:512
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:464
 msgid "Passive DNS Observer"
 msgstr "Breathnóir DNS Éighníomhach"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:99
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:50
 #: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:31
 msgid "Policies"
 msgstr "Polasaithe"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:256
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:208
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:178
 msgid "Policy"
 msgstr "Beartas"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:332
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:284
 msgid ""
 "Policy based routing by mac, source, destination and domain. For further "
 "information please check the %s."
@@ -487,15 +485,15 @@ msgstr ""
 "Ródú bunaithe ar bheartais, ag brath ar MAC, foinse, ceann scríbe agus "
 "fearann. Chun tuilleadh eolais a fháil, féach ar %s."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:446
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:398
 msgid "Poll"
 msgstr "Polaitíocht"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:487
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:439
 msgid "Poll Interval"
 msgstr "Eatramh Vótála"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:523
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:475
 msgid "Probe Targets"
 msgstr "Spriocanna Taiscéalaíochta"
 
@@ -503,15 +501,15 @@ msgstr "Spriocanna Taiscéalaíochta"
 msgid "Processing Log"
 msgstr "Loga Próiseála"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:194
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:145
 msgid "Protocols"
 msgstr "Prótacail"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:153
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:104
 msgid "Proxy Port"
 msgstr "Port Seachfhreastalaí"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:513
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:465
 msgid ""
 "Read DNS answers as they pass the LAN device, whichever resolver produced "
 "them. Required for wildcard domains, which cannot be resolved ahead of time."
@@ -520,7 +518,7 @@ msgstr ""
 "réiteoir a chruthaigh iad. Tá sé seo riachtanach i gcás fearainn cárta "
 "fiáin, nach féidir a réiteach roimh ré."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:153
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:105
 msgid "Record length does not fit the type"
 msgstr "Ní oireann fad an taifid don chineál"
 
@@ -528,37 +526,37 @@ msgstr "Ní oireann fad an taifid don chineál"
 msgid "Refresh"
 msgstr "Athnuaigh"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:262
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:213
 msgid "Refresh List Files"
 msgstr "Athnuachan ar Liosta na gComhad"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:79
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:30
 msgid "Refresh failed: %s"
 msgstr "Theip ar an athnuachan: %s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:306
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:258
 msgid "Rejected settings"
 msgstr "Socruithe diúltaithe"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:150
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:102
 msgid "Reserved label type"
 msgstr "Cineál lipéid forchoimeádta"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:195
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:146
 msgid "Restrict to tcp, udp or both. A port without a protocol covers both."
 msgstr ""
 "Cuir teorainn le TCP, UDP nó an dá cheann. Clúdaíonn port gan phrótacal an "
 "dá cheann."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:397
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:349
 msgid "Reverse path filtering is strict"
 msgstr "Tá scagadh conairí droim ar ais dian"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:130
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:81
 msgid "Route into a policy interface"
 msgstr "Bealach isteach i gcomhéadan polasaí"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:128
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:79
 msgid ""
 "Route the selected traffic into the interface below, bypass it - a bypass "
 "policy marks nothing and exempts the traffic from every policy after it - or "
@@ -569,24 +567,28 @@ msgstr ""
 "ó gach polasaí a thagann ina dhiaidh – nó cuir ar aghaidh chuig "
 "seachfhreastalaí trédhearcach ar an ródaire é."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:262
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:214
 msgid "Routes"
 msgstr "Bealaí"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:261
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:213
 msgid "Rules"
 msgstr "Rialacha"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:550
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:253
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:502
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:204
 msgid "Save & Restart"
 msgstr "Sábháil agus Atosaigh"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:488
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:440
 msgid "Seconds between poll cycles."
 msgstr "Soicindí idir timthriallta vótála."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:438
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:90
+msgid "Sent into the router, not an answer to a client"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:390
 msgid "Service"
 msgstr "Seirbhís"
 
@@ -595,7 +597,7 @@ msgstr "Seirbhís"
 msgid "Set Reporting"
 msgstr "Socraigh Tuairisciú"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:484
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:436
 msgid ""
 "Set rp_filter to 2 on shunt's own policy interfaces, at start and when one "
 "comes up."
@@ -603,11 +605,11 @@ msgstr ""
 "Socraigh rp_filter go 2 ar chomhéadain beartais an shunt féin, ag an tús "
 "agus nuair a thagann ceann aníos."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:468
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:420
 msgid "Settings"
 msgstr "Socruithe"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:501
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:453
 msgid ""
 "Should be at least twice the poll interval (%d), otherwise entries expire "
 "between cycles."
@@ -615,7 +617,7 @@ msgstr ""
 "Ba cheart go mbeadh sé ar a laghad faoi dhó an t-eatramh vótála (%d); murach "
 "sin, rachaidh iontrálacha in éag idir timthriallta."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:201
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:152
 msgid ""
 "Single ports or ranges like 8000-8080, ANDed with the addresses below. Ports "
 "alone select that traffic from every client."
@@ -624,15 +626,15 @@ msgstr ""
 "oibríocht loighciúil AND) leis na seoltaí thíos. Trí na poirt amháin a "
 "úsáid, roghnaítear an trácht sin ó gach cliant."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:177
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:128
 msgid "Source Addresses"
 msgstr "Seoltaí Foinse"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:187
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:138
 msgid "Source Devices"
 msgstr "Gléasanna Foinse"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:182
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:133
 msgid "Source MAC Addresses"
 msgstr "Seoltaí MAC Foinse"
 
@@ -640,11 +642,11 @@ msgstr "Seoltaí MAC Foinse"
 msgid "Static Destinations"
 msgstr "Cinn Scríbe Statacha"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:542
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:494
 msgid "Stop"
 msgstr "Stop"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:399
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:351
 msgid ""
 "Strict rp_filter will drop shunt's marked traffic on %s. Set rp_filter to 2 "
 "on the policy interface, enable rp_filter_manage to have shunt do it, or "
@@ -654,11 +656,11 @@ msgstr ""
 "rp_filter go 2 ar an gcomhéadan beartais, cumasaigh rp_filter_manage chun go "
 "ndéanfadh an shunt é, nó scaoil é ar fud an bhosca; féach an comhad README."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:260
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:212
 msgid "Table"
 msgstr "Tábla"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:518
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:470
 msgid ""
 "The LAN device the DNS answers cross on their way to the clients, normally "
 "br-lan. One entry per network segment, see the README."
@@ -667,7 +669,7 @@ msgstr ""
 "cliaint; de ghnáth is é br-lan é. Iontráil amháin in aghaidh gach deighleog "
 "líonra; féach an comhad README."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:137
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:88
 msgid ""
 "The device or logical interface this policy routes into. A netifd name is "
 "resolved to its device; any other device name is used as entered. Several "
@@ -683,7 +685,7 @@ msgstr ""
 "tástála socraithe — má stopann sé ag freagairt; fanann naisc atá ar siúl "
 "cheana féin san áit ar thosaigh siad."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:154
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:105
 msgid ""
 "The port the transparent proxy listens on, for tcp and udp. It must listen "
 "on loopback or on the wildcard address. Needs kmod-nft-tproxy."
@@ -697,7 +699,7 @@ msgid "The syslog output, pre-filtered for messages related to: %s"
 msgstr ""
 "Aschur syslog, réamhscagtha le haghaidh teachtaireachtaí a bhaineann le: %s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:308
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:260
 msgid ""
 "These entries were skipped. Everything else was applied - a rejected entry "
 "never takes the service down."
@@ -705,15 +707,15 @@ msgstr ""
 "Rinneadh neamhaird de na hiontrálacha seo. Cuireadh gach rud eile i bhfeidhm "
 "– ní chuireann iontráil a dhiúltaítear an tseirbhís as feidhm riamh."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:154
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:106
 msgid "Too many answers"
 msgstr "An iomarca freagraí"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:158
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:110
 msgid "Too many stacked VLAN tags"
 msgstr "An iomarca clibeanna VLAN cruachta"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:170
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:121
 msgid ""
 "Traffic to networks the routing table already has a route for - your other "
 "subnets, your static routes - stays on the normal path instead of entering "
@@ -725,19 +727,19 @@ msgstr ""
 "seo ach amháin i gcás lasc maraithe iomlán atá scoite amach go hiomlán ón "
 "saol lasmuigh."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:132
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:83
 msgid "Transparent proxy on the router"
 msgstr "Seachfhreastalaí trédhearcach ar an ródaire"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:145
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:97
 msgid "Truncated response"
 msgstr "Freagra giorraithe"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:440
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:392
 msgid "Version"
 msgstr "Leagan"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:161
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:112
 msgid ""
 "What new traffic does when the interface is down or, for a transparent "
 "proxy, when nothing listens on its port."
@@ -760,7 +762,7 @@ msgstr ""
 "ar dtús – chun seoladh ar leith a aimsiú, cuir isteach an chuid tosaigh den "
 "seoladh sin."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:445
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:397
 msgid "across all policies"
 msgstr "thar gach polasaí"
 
@@ -768,11 +770,11 @@ msgstr "thar gach polasaí"
 msgid "all policies"
 msgstr "gach polasaí"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:230
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:182
 msgid "answers the health probes"
 msgstr "freagraíonn sé na fiosrúcháin sláinte"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:218
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:169
 msgid ""
 "example.com matches that name only, *.example.com matches its subdomains but "
 "not the apex - list both to cover both."
@@ -781,51 +783,51 @@ msgstr ""
 "fho-fhearainn ach ní an fearann fréimhe féin – liostaigh an dá cheann chun "
 "iad araon a chuimsiú."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:221
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:173
 msgid "in use"
 msgstr "in úsáid"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:149
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:100
 msgid "interface"
 msgstr "comhéadan"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:415
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:367
 msgid "limit reached: %s"
 msgstr "teorainn bainte amach: %s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:407
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:359
 msgid "n/a"
 msgstr "n/b"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:102
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:53
 msgid "no answer from the backend"
 msgstr "gan freagra ón gcúlchóras"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:231
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:183
 msgid "no answer to the health probes since %s"
 msgstr "níl aon freagra ar na seiceálacha sláinte ó %s i leith"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:333
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:285
 msgid "online documentation"
 msgstr "doiciméadú ar líne"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:449
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:401
 msgid "policy interfaces answering the probes"
 msgstr "comhéadain bheartais ag freagairt na bhfiosrúchán"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:127
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:78
 msgid "ruleset present, service not running"
 msgstr "tá tacar rialacha i láthair, níl an tseirbhís ag rith"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:115
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:66
 msgid "ruleset re-applied %d time(s)"
 msgstr "tacar rialacha curtha i bhfeidhm arís %d uair"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:121
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:72
 msgid "running, but no ruleset in the kernel"
 msgstr "ag rith, ach gan tacar rialacha sa núicléas"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:113
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:64
 msgid "running, policy applied"
 msgstr "ag rith, beartas curtha i bhfeidhm"
 
@@ -833,15 +835,15 @@ msgstr "ag rith, beartas curtha i bhfeidhm"
 msgid "shunt"
 msgstr "shunt"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:132
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:83
 msgid "stopped"
 msgstr "stad"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:421
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:373
 msgid "unavailable - ucode-mod-resolv missing"
 msgstr "níl ar fáil - ucode-mod-resolv ar iarraidh"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:447
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:399
 msgid "wildcards are covered by the observer only"
 msgstr "Ní chlúdaíonn an breathnóir ach na carachtair fhiáine"
 
