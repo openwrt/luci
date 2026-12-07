@@ -4,7 +4,7 @@
 'require network';
 'require firewall';
 'require fs';
-
+'require uci';
 
 /**
  * Get users found in `/etc/passwd`.
@@ -1020,6 +1020,400 @@ var CBIGroupSelect = form.ListValue.extend({
 	},
 });
 
+const PERM_ROLES = [
+	{ label: _('Owner'),  shift: 6 },
+	{ label: _('Group'),  shift: 3 },
+	{ label: _('Others'), shift: 0 }
+];
+
+const PERM_BITS = [
+	{ label: 'r', title: _('Read'),    bit: 4 },
+	{ label: 'w', title: _('Write'),   bit: 2 },
+	{ label: 'x', title: _('Execute'), bit: 1 }
+];
+
+const ACCESS_LABELS = [
+	null,
+	_('execute-only'),
+	_('write-only'),
+	_('write/execute'),
+	_('read-only'),
+	_('read/execute'),
+	_('read/write'),
+	_('read/write/execute')
+];
+
+function parseOctalMask(str) {
+	const m = String(str ?? '').trim().match(/^([0-7]?)([0-7]{3})$/);
+	return m ? { special: m[1] || '0', perms: parseInt(m[2], 8) } : null;
+}
+
+function parseMasks(str, singleMode) {
+	const parts = String(str ?? '').trim().split('/');
+	if (parts.length !== (singleMode ? 1 : 2))
+		return null;
+
+	const file = parseOctalMask(parts[0]);
+	const dir = singleMode ? null : parseOctalMask(parts[1]);
+	return (file && (singleMode || dir)) ? { file, dir } : null;
+}
+
+function formatOctalMask({ special, perms }) {
+	return special + (perms & 0o777).toString(8).padStart(3, '0');
+}
+
+function formatMasks(parsed, singleMode) {
+	return singleMode
+		? formatOctalMask(parsed.file)
+		: '%s/%s'.format(formatOctalMask(parsed.file), formatOctalMask(parsed.dir));
+}
+
+function addDirExecute(perms) {
+	return (perms | ((perms & 0o444) >> 2) | ((perms & 0o222) >> 1)) & 0o777;
+}
+
+function describePermissions(perms) {
+	const o = (perms >> 6) & 7;
+	const g = (perms >> 3) & 7;
+	const a = perms & 7;
+
+	if (!o && !g && !a)
+		return _('No access');
+	if (o === g && g === a)
+		return '%s: %s'.format(_('Everyone'), ACCESS_LABELS[o]);
+	if (!g && !a)
+		return '%s: %s'.format(_('Owner only'), ACCESS_LABELS[o]);
+	if (!o && !a)
+		return '%s: %s'.format(_('Group only'), ACCESS_LABELS[g]);
+	if (!o && !g)
+		return '%s: %s'.format(_('Others only'), ACCESS_LABELS[a]);
+	if (o === g && !a)
+		return '%s: %s'.format(_('Owner & group'), ACCESS_LABELS[o]);
+	if (o === g)
+		return '%s: %s, %s: %s'.format(_('Owner & group'), ACCESS_LABELS[o], _('others'), ACCESS_LABELS[a]);
+
+	const parts = [];
+	if (o) parts.push('%s: %s'.format(_('Owner'), ACCESS_LABELS[o]));
+	if (g) parts.push('%s: %s'.format(parts.length ? _('group') : _('Group'), ACCESS_LABELS[g]));
+	if (a) parts.push('%s: %s'.format(_('others'), ACCESS_LABELS[a]));
+	return parts.join(', ');
+}
+
+function describeMaskPair(filePerms, dirPerms) {
+	const base = describePermissions(filePerms);
+	if (dirPerms == null || dirPerms === addDirExecute(filePerms))
+		return base;
+	if (dirPerms === filePerms)
+		return '%s (%s)'.format(base, _('directories not browsable'));
+
+	return '%s: %s · %s: %s'.format(
+		_('Files'), base,
+		_('Directories'), describePermissions(dirPerms)
+	);
+}
+
+function isCoupledDir(file, dir) {
+	return dir.special === file.special &&
+		(dir.perms === file.perms || dir.perms === addDirExecute(file.perms));
+}
+
+function derivePermissionState(rawVal, singleMode, presetKeys) {
+	const val = String(rawVal || '').trim();
+	const parsed = parseMasks(val, singleMode);
+
+	if (!parsed) {
+		return {
+			valid: false,
+			normalized: val,
+			parsed: null,
+			filePerms: 0,
+			dirX: { checked: false, indeterminate: false, disabled: false },
+			summary: ''
+		};
+	}
+
+	const normalized = formatMasks(parsed, singleMode);
+	const filePerms = parsed.file.perms;
+	let dirX = { checked: false, indeterminate: false, disabled: false };
+
+	if (!singleMode) {
+		const withDirX = addDirExecute(filePerms);
+		const coupled = isCoupledDir(parsed.file, parsed.dir);
+		const redundant = coupled && (withDirX === filePerms);
+
+		dirX = {
+			disabled: redundant,
+			indeterminate: !coupled,
+			checked: coupled
+				? (parsed.dir.perms === withDirX && (!redundant || (filePerms & 0o111) !== 0))
+				: (parsed.dir.perms & 0o111) !== 0
+		};
+	}
+
+	const summary = presetKeys?.includes(normalized)
+		? normalized
+		: describeMaskPair(filePerms, parsed.dir?.perms ?? null);
+
+	return {
+		valid: true,
+		normalized,
+		parsed,
+		filePerms,
+		dirX,
+		summary
+	};
+}
+
+function applyMatrixChange(rawVal, nextFilePerms, dirXChecked, defaults, source) {
+	const { singleMode, defaultFileMask, defaultDirMask } = defaults;
+	const parsed = parseMasks(rawVal, singleMode) || {
+		file: parseOctalMask(defaultFileMask),
+		dir: singleMode ? null : parseOctalMask(defaultDirMask)
+	};
+
+	const prevFile = { ...parsed.file };
+	parsed.file.perms = nextFilePerms & 0o777;
+
+	if (!singleMode && (isCoupledDir(prevFile, parsed.dir) || source === 'dirX')) {
+		parsed.dir.special = parsed.file.special;
+		parsed.dir.perms = dirXChecked ? addDirExecute(parsed.file.perms) : parsed.file.perms;
+	}
+
+	return formatMasks(parsed, singleMode);
+}
+
+/**
+ * @class FilePermissions
+ * @memberof LuCI.tools.widgets
+ * @augments LuCI.form.Value
+ * @description
+ *
+ * Provides a preset combobox and expandable `rwx` permission matrix for
+ * configuring Unix file and directory permission masks.
+ *
+ * @property {string} [fileOption=create_mask]
+ * Name of the UCI option storing the file permission mask.
+ *
+ * @property {string} [dirOption=dir_mask]
+ * Name of the UCI option storing the directory permission mask. Ignored when
+ * `singleMode` is enabled.
+ *
+ * @property {string} [defaultFileMask=0666]
+ * Fallback octal file permission mask used when the UCI option is unset.
+ *
+ * @property {string} [defaultDirMask=0777]
+ * Fallback octal directory permission mask used when the UCI option is unset.
+ * Ignored when `singleMode` is enabled.
+ *
+ * @property {boolean} [singleMode=false]
+ * When set to `true`, configures a single file permission mask instead of a
+ * paired `file/directory` mask.
+ *
+ * @property {boolean} [inlineMatrix=false]
+ * When set to `true`, displays the `rwx` permission matrix inline by default
+ * instead of hiding it behind a toggle button.
+ */
+const CBIFilePermissions = form.Value.extend({
+	__name__: 'CBI.FilePermissions',
+
+	fileOption: 'create_mask',
+	dirOption: 'dir_mask',
+	defaultFileMask: '0666',
+	defaultDirMask: '0777',
+	singleMode: false,
+	inlineMatrix: false,
+
+	__init__(/* ... */) {
+		this.super('__init__', arguments);
+
+		this.rmempty = false;
+		this.forcewrite = true;
+	},
+
+	initPresets() {
+		if (this._presetsInitialized)
+			return;
+
+		this._presetsInitialized = true;
+
+		const presets = [
+			[ '0666', '0777', _('Everyone: read/write') ],
+			[ '0664', '0775', _('Owner & group: read/write, others: read-only') ],
+			[ '0660', '0770', _('Owner & group: read/write') ],
+			[ '0644', '0755', _('Owner: read/write, others: read-only') ],
+			[ '0600', '0700', _('Owner only: read/write') ]
+		];
+
+		for (const [ fileMask, dirMask, label ] of presets)
+			this.value(this.singleMode ? fileMask : '%s/%s'.format(fileMask, dirMask), label);
+
+		this.default ??= this.singleMode
+			? this.defaultFileMask
+			: '%s/%s'.format(this.defaultFileMask, this.defaultDirMask);
+	},
+
+	cfgvalue(section_id) {
+		this.initPresets();
+		const cm = uci.get(this.config, section_id, this.fileOption) || this.defaultFileMask;
+		return (!this.singleMode && this.dirOption)
+			? '%s/%s'.format(cm, uci.get(this.config, section_id, this.dirOption) || this.defaultDirMask)
+			: cm;
+	},
+
+	renderWidget(section_id, option_index, cfgvalue) {
+		this.initPresets();
+		const widget = this.super('renderWidget', [section_id, option_index, cfgvalue]);
+		const boxes = [];
+		let uiEl = null;
+		const resolveUIElement = () => uiEl || (uiEl = this.getUIElement(section_id));
+
+		const dirXCheckbox = this.singleMode ? null : E('input', {
+			'type': 'checkbox',
+			'change': () => applyMatrixToInput('dirX')
+		});
+
+		const summaryEl = E('div', {
+			'style': 'font-size:85%; opacity:0.75; margin-top:0.2em;'
+		});
+
+		const syncUI = (rawVal) => {
+			const state = derivePermissionState(rawVal, this.singleMode, this.keylist);
+
+			boxes.forEach(item => {
+				item.cb.checked = Boolean(state.filePerms & item.mask);
+			});
+
+			if (dirXCheckbox) {
+				dirXCheckbox.disabled = state.dirX.disabled;
+				dirXCheckbox.indeterminate = state.dirX.indeterminate;
+				dirXCheckbox.checked = state.dirX.checked;
+			}
+
+			summaryEl.textContent = state.summary;
+		};
+
+		const applyMatrixToInput = (source) => {
+			const inst = resolveUIElement();
+			if (!inst)
+				return;
+
+			const cur = inst.getValue?.() ?? '';
+			const nextFilePerms = boxes.reduce((acc, item) => acc | (item.cb.checked ? item.mask : 0), 0);
+			const nextValue = applyMatrixChange(cur, nextFilePerms, Boolean(dirXCheckbox?.checked), this, source);
+
+			inst.setValue?.(nextValue);
+			inst.triggerValidation?.();
+
+			syncUI(nextValue);
+		};
+
+		const rows = [
+			E('tr', { 'class': 'tr table-titles' }, [
+				E('th', { 'class': 'th' }, ''),
+				...PERM_BITS.map(b => E('th', {
+					'class': 'th center',
+					'title': b.title,
+					'style': 'text-align:center; min-width:2.2em;'
+				}, b.label))
+			]),
+			...PERM_ROLES.map(role => E('tr', { 'class': 'tr' }, [
+				E('td', { 'class': 'td', 'style': 'padding:0.25em 0.6em; white-space:nowrap;' }, role.label),
+				...PERM_BITS.map(b => {
+					const cb = E('input', {
+						'type': 'checkbox',
+						'title': '%s: %s'.format(role.label, b.title),
+						'change': () => applyMatrixToInput()
+					});
+					boxes.push({ cb, mask: b.bit << role.shift });
+					return E('td', { 'class': 'td center', 'style': 'padding:0.25em 0.4em; text-align:center;' }, cb);
+				})
+			]))
+		];
+
+		if (!this.singleMode) {
+			rows.push(E('tr', { 'class': 'tr' }, [
+				E('td', {
+					'class': 'td',
+					'colspan': '4',
+					'style': 'padding:0.35em 0.6em; white-space:nowrap;'
+				}, [
+					E('label', {
+						'title': _('Add execute permission to directories'),
+						'style': 'display:inline-flex; align-items:center; gap:0.4em; cursor:pointer; margin:0;'
+					}, [
+						dirXCheckbox,
+						_('Allow browsing directories')
+					])
+				])
+			]));
+		}
+
+		const matrixPanel = E('div', {
+			'hidden': this.inlineMatrix ? null : '',
+			'style': 'margin-top:0.4em;'
+		}, [
+			E('table', { 'class': 'table', 'style': 'width:auto;' }, rows)
+		]);
+
+		const toggleBtn = this.inlineMatrix ? null : E('button', {
+			'type': 'button',
+			'class': 'cbi-button cbi-button-neutral',
+			'title': _('Customize permissions'),
+			'aria-expanded': 'false',
+			'click': (ev) => {
+				ev.preventDefault();
+				matrixPanel.hidden = !matrixPanel.hidden;
+				toggleBtn.setAttribute('aria-expanded', String(!matrixPanel.hidden));
+			}
+		}, '…');
+
+		(this._syncers ||= new Map()).set(section_id, syncUI);
+		syncUI(cfgvalue);
+
+		return E('div', {}, [
+			toggleBtn
+				? E('div', { 'class': 'control-group' }, [ widget, toggleBtn ])
+				: widget,
+			summaryEl,
+			matrixPanel
+		]);
+	},
+
+	onchange(ev, section_id, value) {
+		const state = derivePermissionState(value, this.singleMode, this.keylist);
+		const nextVal = state.valid ? state.normalized : value;
+
+		if (state.valid && value !== state.normalized)
+			this.getUIElement(section_id)?.setValue(state.normalized);
+
+		this._syncers?.get(section_id)?.(nextVal);
+	},
+
+	write(section_id, formvalue) {
+		const parsed = parseMasks(formvalue, this.singleMode);
+		if (!parsed)
+			return;
+
+		uci.set(this.config, section_id, this.fileOption, formatOctalMask(parsed.file));
+		if (!this.singleMode && this.dirOption)
+			uci.set(this.config, section_id, this.dirOption, formatOctalMask(parsed.dir));
+	},
+
+	remove(section_id) {
+		uci.unset(this.config, section_id, this.fileOption);
+		if (!this.singleMode && this.dirOption)
+			uci.unset(this.config, section_id, this.dirOption);
+	},
+
+	validate(section_id, value) {
+		if (parseMasks(value, this.singleMode))
+			return true;
+
+		return this.singleMode
+			? _('Expecting a preset or octal permission mask (e.g. 0640)')
+			: _('Expecting a preset or "file/directory" octal pair (e.g. 0640/0750)');
+	}
+});
 
 return L.Class.extend({
 	ZoneSelect: CBIZoneSelect,
@@ -1030,4 +1424,5 @@ return L.Class.extend({
 	FolderSelect: CBIFolderSelect,
 	UserSelect: CBIUserSelect,
 	GroupSelect: CBIGroupSelect,
+	FilePermissions: CBIFilePermissions,
 });
