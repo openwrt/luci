@@ -407,8 +407,8 @@ return L.view.extend({
 					_('IPMask'),
 					_('Prefix'));
 				mask.rmempty = false;
-				mask.datatype = 'and(ip6prefix, ip4prefix)';
-				mask.size = 2;
+				mask.datatype = 'or(ip6prefix, ip4prefix)';
+				mask.size = 3;
 			}
 		}
 
