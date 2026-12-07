@@ -18,21 +18,21 @@ return L.view.extend({
 	handleMIB: function(name) {
 		const base = '/usr/share/snmp/mibs/';
 		const fileName = name;
-		const a = document.createElement('a');
 
-		document.body.appendChild(a);
-		a.style.display = 'none';
 
 		return mibDownload(base + fileName).then(function(res) {
 			const data = res;
 			const file = new Blob( [data] , { type: 'text/plain'});
 			const fileUrl = window.URL.createObjectURL(file);
+			const a = document.createElement('a');
 
+			a.style.display = 'none';
 			a.href = fileUrl;
 			a.download = fileName;
+			document.body.appendChild(a);
 			a.click();
-			window.URL.revokeObjectURL(fileUrl);
 			document.body.removeChild(a);
+			window.URL.revokeObjectURL(fileUrl);
 		});
 	},
 
