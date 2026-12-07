@@ -3,9 +3,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2009-06-10 03:40+0200\n"
-"PO-Revision-Date: 2026-03-08 17:33+0000\n"
-"Last-Translator: Christopher Picón "
-"<ntrpc.tech@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-07 16:16+0000\n"
+"Last-Translator: Xean <xean@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationsolsr/ca/>\n"
 "Language: ca\n"
@@ -13,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/mid.js:79
 msgid "Active MID announcements"
@@ -45,7 +44,7 @@ msgstr "Permet la selecció d'una passarel·la IPv4 de sortida amb NAT"
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:79
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:79
 msgid "Announce uplink"
-msgstr ""
+msgstr "Anuncia l'enllaç ascendent"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/hna.js:92
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/routes.js:90
@@ -56,17 +55,17 @@ msgstr "Xarxa anunciada"
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/routes.js:207
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:102
 msgid "Bad (ETX > 10)"
-msgstr ""
+msgstr "Dolent (ETX > 10)"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/neighbors.js:441
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/routes.js:216
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:111
 msgid "Bad (SNR < 5)"
-msgstr ""
+msgstr "Dolent (SNR < 5)"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdhna.js:17
 msgid "Both values must use the dotted decimal notation."
-msgstr ""
+msgstr "Tots dos valors han de fer servir la notació decimal amb punts."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/interfaces.js:65
 msgid "Broadcast address"
@@ -79,11 +78,11 @@ msgstr "Dispositiu"
 #: applications/luci-app-olsr/root/usr/share/luci/menu.d/luci-app-olsr-backend.json:14
 #: applications/luci-app-olsr/root/usr/share/luci/menu.d/luci-app-olsr-backend.json:56
 msgid "Display"
-msgstr ""
+msgstr "Visualització"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/smartgw.js:67
 msgid "Downlink"
-msgstr ""
+msgstr "Enllaç descendent"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/smartgw.js:64
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:60
@@ -113,6 +112,8 @@ msgid ""
 "Enable SmartGateway. If it is disabled, then all other SmartGateway "
 "parameters are ignored. Default is \"no\"."
 msgstr ""
+"Activa SmartGateway. Si està desactivat, s'ignoren tots els altres "
+"paràmetres de SmartGateway. Per defecte és «no»."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdiface.js:39
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdiface6.js:39
@@ -145,11 +146,20 @@ msgid ""
 "value too, but does only update the hopcount if the nexthop changes too. "
 "Default is \"flat\"."
 msgstr ""
+"FIBMetric controla el valor de la mètrica de les rutes d'amfitrió que "
+"estableix OLSRd. «flat» vol dir que el valor de la mètrica sempre és 2. "
+"Aquest és el valor preferit perquè ajuda l'encaminament del nucli Linux a "
+"netejar les rutes antigues. «correct» fa servir el nombre de salts com a "
+"valor de la mètrica. «approx» també fa servir el nombre de salts com a valor "
+"de la mètrica, però només l'actualitza si també canvia el salt següent. El "
+"valor per defecte és «flat»."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:207
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:201
 msgid "Fisheye mechanism for TCs (checked means on). Default is \"on\""
 msgstr ""
+"Mecanisme d'ull de peix per als TC (marcat vol dir activat). Per defecte és «"
+"on»"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/smartgw.js:62
 msgid "Gateway"
@@ -173,17 +183,17 @@ msgstr "Ajusts generals"
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/routes.js:205
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:100
 msgid "Good (2 < ETX < 4)"
-msgstr ""
+msgstr "Bo (2 < ETX < 4)"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/neighbors.js:439
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/routes.js:214
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:109
 msgid "Good (30 > SNR > 20)"
-msgstr ""
+msgstr "Bo (30 > SNR > 20)"
 
 #: applications/luci-app-olsr/root/usr/share/rpcd/acl.d/luci-app-olsr.json:3
 msgid "Grant UCI access for luci-app-olsr"
-msgstr ""
+msgstr "Concedeix accés UCI per a luci-app-olsr"
 
 #: applications/luci-app-olsr/root/usr/share/rpcd/acl.d/luci-app-olsr-unauthenticated.json:3
 msgid "Grant read access"
@@ -196,7 +206,7 @@ msgstr ""
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:99
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:108
 msgid "Green"
-msgstr ""
+msgstr "Verd"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:541
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:524
@@ -226,7 +236,7 @@ msgstr "Temps de validesa HNA"
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:520
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:503
 msgid "Hello"
-msgstr ""
+msgstr "Hello"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:381
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:360
@@ -253,23 +263,27 @@ msgstr "Hna6"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/smartgw.js:65
 msgid "Hops"
-msgstr ""
+msgstr "Salts"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/neighbors.js:161
 msgid "Hostname"
-msgstr "Nom de l’amfitrió"
+msgstr "Nom d'amfitrió"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdhna.js:14
 msgid ""
 "Hosts in an OLSR routed network can announce connectivity to external "
 "networks using HNA messages."
 msgstr ""
+"Els amfitrions d'una xarxa encaminada amb OLSR poden anunciar connectivitat "
+"a xarxes externes mitjançant missatges HNA."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdhna6.js:12
 msgid ""
 "Hosts in an OLSR routed network can announce connectivity to external "
 "networks using HNA6 messages."
 msgstr ""
+"Els amfitrions d'una xarxa encaminada amb OLSR poden anunciar connectivitat "
+"a xarxes externes mitjançant missatges HNA6."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:216
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:210
@@ -278,6 +292,9 @@ msgid ""
 "robustness to the link sensing but delays neighbor registration. Defaults is "
 "\"yes\""
 msgstr ""
+"Histèresi per a la detecció d'enllaços (només per a la mètrica de recompte "
+"de salts). La histèresi fa més robusta la detecció d'enllaços, però "
+"endarrereix el registre dels veïns. Per defecte és «yes»"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:283
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:277
@@ -291,6 +308,8 @@ msgid ""
 "IP-version to use. If 6and4 is selected then one olsrd instance is started "
 "for each protocol."
 msgstr ""
+"Versió d'IP que s'ha de fer servir. Si se selecciona 6and4, s'inicia una "
+"instància d'olsrd per a cada protocol."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/smartgw.js:68
 msgid "IPv4"
@@ -308,11 +327,14 @@ msgid ""
 "be 255.255.255.255. Default is \"0.0.0.0\", which triggers the usage of the "
 "interface broadcast IP."
 msgstr ""
+"Adreça de difusió IPv4 per als paquets OLSR sortints. Un exemple útil seria "
+"255.255.255.255. Per defecte és «0.0.0.0», que fa que es faci servir la IP "
+"de difusió de la interfície."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:365
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdiface.js:131
 msgid "IPv4 source"
-msgstr ""
+msgstr "Origen IPv4"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:365
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdiface.js:131
@@ -320,6 +342,8 @@ msgid ""
 "IPv4 src address for outgoing OLSR packages. Default is \"0.0.0.0\", which "
 "triggers usage of the interface IP."
 msgstr ""
+"Adreça d'origen IPv4 per als paquets OLSR sortints. Per defecte és «"
+"0.0.0.0», que fa que es faci servir la IP de la interfície."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/smartgw.js:69
 msgid "IPv6"
@@ -340,19 +364,23 @@ msgid ""
 "IPv6 multicast address. Default is \"FF02::6D\", the manet-router linklocal "
 "multicast."
 msgstr ""
+"Adreça de multidifusió IPv6. Per defecte és «FF02::6D», la multidifusió "
+"d'enllaç local manet-router."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdhna.js:33
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdhna6.js:14
 msgid ""
 "IPv6 network must be given in full notation, prefix must be in CIDR notation."
 msgstr ""
+"La xarxa IPv6 s'ha d'indicar en notació completa i el prefix, en notació "
+"CIDR."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:374
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:353
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdiface.js:140
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdiface6.js:124
 msgid "IPv6 source"
-msgstr ""
+msgstr "Origen IPv6"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:375
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:354
@@ -363,11 +391,14 @@ msgid ""
 "the prefix of this parameter. Default is \"0::/0\", which triggers the usage "
 "of a not-linklocal interface IP."
 msgstr ""
+"Prefix d'origen IPv6. L'OLSRd triarà una de les IP de la interfície que "
+"coincideixi amb el prefix d'aquest paràmetre. Per defecte és «0::/0», que fa "
+"que es faci servir una IP de la interfície que no sigui d'enllaç local."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:111
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:111
 msgid "IPv6-Prefix of the uplink"
-msgstr ""
+msgstr "Prefix IPv6 de l'enllaç ascendent"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:255
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:249
@@ -378,12 +409,19 @@ msgid ""
 "if changed.<br /><b>WARNING:</b> This parameter should not be used together "
 "with the etx_ffeth metric!<br />Defaults to \"1.0\"."
 msgstr ""
+"Si s'ha de canviar la ruta a la passarel·la actual, el valor ETX d'aquesta "
+"passarel·la es multiplica per aquest valor abans de comparar-lo amb el nou. "
+"El paràmetre pot tenir un valor entre 0.1 i 1.0, però si es canvia hauria de "
+"ser proper a 1.0.<br /><b>ATENCIÓ:</b> Aquest paràmetre no s'ha de fer "
+"servir juntament amb la mètrica etx_ffeth!<br />Per defecte és «1.0»."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:91
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:91
 msgid ""
 "If this Node uses NAT for connections to the internet. Default is \"yes\"."
 msgstr ""
+"Indica si aquest node fa servir NAT per a les connexions a Internet. Per "
+"defecte és «yes»."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdiface.js:31
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdiface6.js:31
@@ -403,6 +441,9 @@ msgid ""
 "ethernet interfaces. Valid modes are \"mesh\" and \"ether\". Default is "
 "\"mesh\"."
 msgstr ""
+"El mode d'interfície serveix per evitar el reenviament innecessari de "
+"paquets a les interfícies Ethernet commutades. Els modes vàlids són «mesh» i "
+"«ether». El valor per defecte és «mesh»."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:469
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:448
@@ -413,7 +454,7 @@ msgstr "Interfícies"
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:278
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:272
 msgid "Interfaces Defaults"
-msgstr ""
+msgstr "Valors per defecte de les interfícies"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:128
 msgid "Internet protocol"
@@ -425,6 +466,8 @@ msgid ""
 "Interval to poll network interfaces for configuration changes (in seconds). "
 "Default is \"2.5\"."
 msgstr ""
+"Interval de consulta de les interfícies de xarxa per detectar canvis de "
+"configuració (en segons). Per defecte és «2.5»."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:38
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:38
@@ -498,6 +541,10 @@ msgid ""
 "etx_float and etx_fpm, smaller values mean slower changes of ETX value. "
 "(allowed values are between 0.01 and 1.0)"
 msgstr ""
+"Factor d'envelliment de la qualitat de l'enllaç (només per al nivell LQ 2). "
+"Paràmetre d'ajust per a etx_float i etx_fpm: com més petits siguin els "
+"valors, més lents seran els canvis del valor ETX. (Els valors permesos són "
+"entre 0.01 i 1.0)"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:191
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:185
@@ -509,6 +556,13 @@ msgid ""
 "calculation<br /><b>etx_ffeth</b>: incompatible variant of etx_ff that "
 "allows ethernet links with ETX 0.1.<br />Defaults to \"etx_ff\""
 msgstr ""
+"Algoritme de qualitat de l'enllaç (només per al nivell LQ 2).<br /><b>"
+"etx_float</b>: ETX de coma flotant amb envelliment exponencial<br /><b>"
+"etx_fpm</b> : igual que etx_float, però amb aritmètica d'enters<br /><b>"
+"etx_ff</b> : ETX Freifunk, una variant d'ETX que fa servir tot el trànsit "
+"OLSR (en lloc de només els hello) per calcular l'ETX<br /><b>etx_ffeth</b>: "
+"variant incompatible d'etx_ff que permet enllaços Ethernet amb ETX 0.1.<br />"
+"Per defecte és «etx_ff»"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:170
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:164
@@ -517,6 +571,11 @@ msgid ""
 "routing.<br /><b>0</b> = do not use link quality<br /><b>2</b> = use link "
 "quality for MPR selection and routing<br />Default is \"2\""
 msgstr ""
+"Commutador del nivell de qualitat de l'enllaç entre l'encaminament per "
+"recompte de salts i el basat en el cost (majoritàriament ETX).<br /><b>0</b> "
+"= no es fa servir la qualitat de l'enllaç<br /><b>2</b> = es fa servir la "
+"qualitat de l'enllaç per a la selecció d'MPR i per a l'encaminament<br />Per "
+"defecte és «2»"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:313
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:307
@@ -566,7 +625,7 @@ msgstr ""
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/routes.js:93
 msgid "Metric"
-msgstr "Mètric"
+msgstr "Mètrica"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:286
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:515
@@ -585,6 +644,11 @@ msgid ""
 ">reduce LQ to 192.168.0.1 by half: 192.168.0.1 0.5<br />reduce LQ to all "
 "nodes on this interface by 20%: default 0.8"
 msgstr ""
+"Multiplica les rutes pel factor indicat aquí. Els valors permesos són entre "
+"0.01 i 1.0. Només es fa servir quan el nivell LQ és superior a 0. "
+"Exemples:<br />redueix a la meitat la LQ cap a 192.168.0.1: 192.168.0.1 "
+"0.5<br />redueix la LQ cap a tots els nodes d'aquesta interfície en un 20 %: "
+"default 0.8"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:309
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdiface6.js:80
@@ -594,6 +658,11 @@ msgid ""
 ">reduce LQ to fd91:662e:3c58::1 by half: fd91:662e:3c58::1 0.5<br />reduce "
 "LQ to all nodes on this interface by 20%: default 0.8"
 msgstr ""
+"Multiplica les rutes pel factor indicat aquí. Els valors permesos són entre "
+"0.01 i 1.0. Només es fa servir quan el nivell LQ és superior a 0. "
+"Exemples:<br />redueix a la meitat la LQ cap a fd91:662e:3c58::1: "
+"fd91:662e:3c58::1 0.5<br />redueix la LQ cap a tots els nodes d'aquesta "
+"interfície en un 20 %: default 0.8"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:253
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:247
@@ -639,7 +708,7 @@ msgstr "Adreça de xarxa"
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:137
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:131
 msgid "Nic changes poll interval"
-msgstr ""
+msgstr "Interval de consulta de canvis a les interfícies"
 
 #: applications/luci-app-olsr/root/usr/share/luci/menu.d/luci-app-olsr-frontend.json:3
 msgid "OLSR"
@@ -704,7 +773,7 @@ msgstr "Node OLSR"
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:101
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:110
 msgid "Orange"
-msgstr ""
+msgstr "Taronja"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/hna.js:169
 msgid "Overview of currently active OLSR host net announcements"
@@ -750,6 +819,7 @@ msgstr "Connectors"
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:126
 msgid "Polling rate for OLSR sockets in seconds. Default is 0.05."
 msgstr ""
+"Freqüència de consulta dels sòcols OLSR, en segons. Per defecte és 0.05."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:132
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:126
@@ -774,11 +844,11 @@ msgstr "Prefix"
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:102
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:111
 msgid "Red"
-msgstr ""
+msgstr "Vermell"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrddisplay.js:22
 msgid "Resolve"
-msgstr ""
+msgstr "Resol"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrddisplay.js:23
 msgid ""
@@ -786,10 +856,14 @@ msgid ""
 "if you use public IPs and have unstable DNS-Setup then those pages will load "
 "really slow. In this case disable it here."
 msgstr ""
+"Resol els noms d'amfitrió a les pàgines d'estat. En general és segur "
+"permetre-ho, però si feu servir IP públiques i teniu una configuració de DNS "
+"inestable, aquestes pàgines es carregaran molt a poc a poc. En aquest cas, "
+"desactiveu-ho aquí."
 
 #: applications/luci-app-olsr/root/usr/share/luci/menu.d/luci-app-olsr-frontend.json:20
 msgid "Routes"
-msgstr ""
+msgstr "Rutes"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/neighbors.js:435
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/routes.js:210
@@ -803,7 +877,7 @@ msgstr "Interfícies OSLR secundàries"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/smartgw.js:63
 msgid "Selected"
-msgstr ""
+msgstr "Seleccionat"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:235
 msgid ""
@@ -811,6 +885,9 @@ msgid ""
 "during the uptime of olsrd. Default is 0.0.0.0, which triggers usage of the "
 "IP of the first interface."
 msgstr ""
+"Defineix la IP principal (IP d'origen) de l'encaminador. Aquesta IP no "
+"canviarà MAI mentre l'olsrd estigui en marxa. Per defecte és 0.0.0.0, que fa "
+"que es faci servir la IP de la primera interfície."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:229
 msgid ""
@@ -818,12 +895,15 @@ msgid ""
 "during the uptime of olsrd. Default is ::, which triggers usage of the IP of "
 "the first interface."
 msgstr ""
+"Defineix la IP principal (IP d'origen) de l'encaminador. Aquesta IP no "
+"canviarà MAI mentre l'olsrd estigui en marxa. Per defecte és ::, que fa que "
+"es faci servir la IP de la primera interfície."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/neighbors.js:435
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/routes.js:210
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:105
 msgid "Signal Noise Ratio in dB"
-msgstr ""
+msgstr "Relació senyal-soroll en dB"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:57
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:57
@@ -841,7 +921,7 @@ msgstr ""
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/interfaces.js:63
 msgid "Source address"
-msgstr ""
+msgstr "Adreça d'origen"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:100
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:100
@@ -849,11 +929,13 @@ msgid ""
 "Specifies the speed of the uplink in kilobits/s. First parameter is "
 "upstream, second parameter is downstream. Default is \"128 1024\"."
 msgstr ""
+"Especifica la velocitat de l'enllaç ascendent en kilobits/s. El primer "
+"paràmetre és la pujada i el segon, la baixada. Per defecte és «128 1024»."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:100
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:100
 msgid "Speed of the uplink"
-msgstr ""
+msgstr "Velocitat de l'enllaç ascendent"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/interfaces.js:60
 msgid "State"
@@ -863,25 +945,25 @@ msgstr "Estat"
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/routes.js:215
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:110
 msgid "Still usable (20 > SNR > 5)"
-msgstr ""
+msgstr "Encara utilitzable (20 > SNR > 5)"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/neighbors.js:431
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/routes.js:206
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:101
 msgid "Still usable (4 < ETX < 10)"
-msgstr ""
+msgstr "Encara utilitzable (4 < ETX < 10)"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/neighbors.js:424
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/routes.js:199
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:94
 msgid "Success rate of packages received from the neighbour"
-msgstr ""
+msgstr "Taxa d'èxit dels paquets rebuts del veí"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/neighbors.js:425
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/routes.js:200
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:95
 msgid "Success rate of packages sent to the neighbour"
-msgstr ""
+msgstr "Taxa d'èxit dels paquets enviats al veí"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:527
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:510
@@ -922,11 +1004,14 @@ msgid ""
 "The fixed willingness to use. If not set willingness will be calculated "
 "dynamically based on battery/power status. Default is \"3\"."
 msgstr ""
+"La voluntat fixa que s'ha de fer servir. Si no s'estableix, la voluntat es "
+"calcula dinàmicament segons l'estat de la bateria o de l'alimentació. Per "
+"defecte és «3»."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdiface.js:48
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdiface6.js:48
 msgid "The interface OLSRd should serve."
-msgstr ""
+msgstr "La interfície que ha de servir l'OLSRd."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:225
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:219
@@ -934,6 +1019,8 @@ msgid ""
 "The port OLSR uses. This should usually stay at the IANA assigned port 698. "
 "It can have a value between 1 and 65535."
 msgstr ""
+"El port que fa servir l'OLSR. Normalment s'hauria de mantenir el port 698, "
+"assignat per la IANA. Pot tenir un valor entre 1 i 65535."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:113
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:113
@@ -943,6 +1030,11 @@ msgid ""
 "the IPv6 gateway without any kind of address translation. The maximum prefix "
 "length is 64 bits. Default is \"::/0\" (no prefix)."
 msgstr ""
+"Es pot fer servir per indicar als clients el prefix IPv6 extern de l'enllaç "
+"ascendent. Això pot permetre que un client canviï la seva adreça IPv6 local "
+"per fer servir la passarel·la IPv6 sense cap mena de traducció d'adreces. La "
+"longitud màxima del prefix és de 64 bits. Per defecte és «::/0» (sense "
+"prefix)."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:284
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:278
@@ -961,6 +1053,8 @@ msgid ""
 "Type of service value for the IP header of control traffic. Default is "
 "\"16\"."
 msgstr ""
+"Valor del tipus de servei per a la capçalera IP del trànsit de control. Per "
+"defecte és «16»."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/error_olsr.js:9
 msgid "Unable to connect to the OLSR daemon!"
@@ -968,12 +1062,12 @@ msgstr "No s'ha pogut connectar al dimoni OLSR!"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/smartgw.js:66
 msgid "Uplink"
-msgstr ""
+msgstr "Enllaç ascendent"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:91
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:91
 msgid "Uplink uses NAT"
-msgstr ""
+msgstr "L'enllaç ascendent fa servir NAT"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:215
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:209
@@ -982,19 +1076,19 @@ msgstr "Utilitza histèresi"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/hna.js:94
 msgid "Validity Time"
-msgstr ""
+msgstr "Temps de validesa"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/neighbors.js:429
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/routes.js:204
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:99
 msgid "Very good (ETX < 2)"
-msgstr ""
+msgstr "Molt bo (ETX < 2)"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/neighbors.js:438
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/routes.js:213
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:108
 msgid "Very good (SNR > 30)"
-msgstr ""
+msgstr "Molt bo (SNR > 30)"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/interfaces.js:62
 msgid "WLAN"
@@ -1006,6 +1100,8 @@ msgid ""
 "Warning: kmod-ipip is not installed. Without kmod-ipip SmartGateway will not "
 "work, please install it."
 msgstr ""
+"Atenció: el kmod-ipip no està instal·lat. Sense el kmod-ipip, SmartGateway "
+"no funcionarà; instal·leu-lo."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:296
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:290
@@ -1027,6 +1123,13 @@ msgid ""
 "0. For any other value of LinkQualityLevel, the interface ETX value is used "
 "instead."
 msgstr ""
+"Quan hi ha diversos enllaços entre amfitrions, es fa servir el pes de la "
+"interfície per determinar quin enllaç s'utilitza. Normalment l'olsrd calcula "
+"el pes automàticament segons les característiques de la interfície, però "
+"aquí podeu especificar un valor fix. L'olsrd triarà els enllaços amb el "
+"valor més baix.<br /><b>Nota:</b> El pes de la interfície només es fa servir "
+"quan LinkQualityLevel és 0. Per a qualsevol altre valor de LinkQualityLevel, "
+"es fa servir el valor ETX de la interfície."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:80
 msgid ""
@@ -1034,6 +1137,9 @@ msgid ""
 "detected by looking for a local HNA of 0.0.0.0/0, ::ffff:0:0/96 or 2000::/3. "
 "Default setting is \"both\"."
 msgstr ""
+"Tipus d'enllaç ascendent que s'exporta als altres nodes de la malla. Un "
+"enllaç ascendent es detecta cercant un HNA local de 0.0.0.0/0, ::ffff:0:0/96 "
+"o 2000::/3. El valor per defecte és «both»."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:80
 msgid ""
@@ -1041,6 +1147,9 @@ msgid ""
 "detected by looking for a local HNA6 ::ffff:0:0/96 or 2000::/3. Default "
 "setting is \"both\"."
 msgstr ""
+"Tipus d'enllaç ascendent que s'exporta als altres nodes de la malla. Un "
+"enllaç ascendent es detecta cercant un HNA6 local ::ffff:0:0/96 o 2000::/3. "
+"El valor per defecte és «both»."
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd.js:242
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrd6.js:236
@@ -1054,11 +1163,11 @@ msgstr "Voluntat"
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:100
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/topology.js:109
 msgid "Yellow"
-msgstr ""
+msgstr "Groc"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/interfaces.js:74
 msgid "down"
-msgstr ""
+msgstr "inactiu"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/smartgw.js:92
 msgid "infinite"
@@ -1073,7 +1182,7 @@ msgstr "no"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/interfaces.js:74
 msgid "up"
-msgstr ""
+msgstr "actiu"
 
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/interfaces.js:76
 #: applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/status-olsr/smartgw.js:91
