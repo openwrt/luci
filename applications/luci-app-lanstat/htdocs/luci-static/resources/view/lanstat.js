@@ -32,30 +32,57 @@ return view.extend({
 			]);
 		}
 
+		var style = E('style', {}, [
+			'body[data-page="admin-status-lanstat"] { padding: 0 !important; background: #0b1020 !important; overflow: hidden !important; }',
+			'body[data-page="admin-status-lanstat"] #maincontent { padding: 0 !important; background: #0b1020 !important; }',
+			'body[data-page="admin-status-lanstat"] #view, body[data-page="admin-status-lanstat"] .cbi-map { margin: 0 !important; padding: 0 !important; }',
+			'body[data-page="admin-status-lanstat"] footer { display: none !important; }'
+		].join('\n'));
+
 		var iframe = E('iframe', {
 			'src': url,
 			'title': _('LAN Bandwidth Monitor'),
 			'style': [
 				'width: 100%',
-				'height: calc(100vh - 54px)',
+				'height: 0',
 				'border: none',
 				'border-radius: 0',
 				'margin: 0',
 				'padding: 0',
+				'background: #0b1020',
 				'display: block'
 			].join('; ')
 		});
 
+		var observer;
+
 		function syncHeight() {
+			if (!iframe.isConnected) {
+				window.removeEventListener('resize', syncHeight);
+				if (observer)
+					observer.disconnect();
+				return;
+			}
 			var rect = iframe.getBoundingClientRect();
-			var top = rect.top > 0 ? Math.ceil(rect.top) : 0;
-			iframe.style.height = Math.max(400, window.innerHeight - top) + 'px';
+			var height = Math.max(0, Math.floor(window.innerHeight - rect.top)) + 'px';
+			if (iframe.style.height !== height)
+				iframe.style.height = height;
 		}
 
-		window.requestAnimationFrame(syncHeight);
+		window.requestAnimationFrame(function() {
+			syncHeight();
+			if (window.ResizeObserver && iframe.isConnected) {
+				observer = new window.ResizeObserver(syncHeight);
+				observer.observe(document.body);
+				var header = document.querySelector('header');
+				if (header)
+					observer.observe(header);
+			}
+		});
 		window.addEventListener('resize', syncHeight);
 
 		return E('div', { 'class': 'cbi-map', 'style': 'margin-bottom: 0;' }, [
+			style,
 			iframe
 		]);
 	},
