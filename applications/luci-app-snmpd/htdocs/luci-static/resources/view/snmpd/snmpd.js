@@ -448,13 +448,18 @@ return L.view.extend({
 		go.value('authPriv', _('with authentication and privacy (authPriv)'));
 		go.optional = false;
 		go.cfgvalue = function(section_id) {
-			let sec = uci.get('snmpd', section_id, 'security_level');
-			let priv = uci.get('snmpd', section_id, 'privacy_pass');
-			let auth = uci.get('snmpd', section_id, 'auth_pass');
+			const sec = uci.get('snmpd', section_id, 'security_level');
+			if (sec)
+				return sec;
 
-			return sec ||
-				(priv ? 'authPriv' : 
-					auth ? 'authNoPriv' : 'noAuthNoPriv')
+			const auth_pass = uci.get('snmpd', section_id, 'auth_pass');
+			const priv_pass = uci.get('snmpd', section_id, 'privacy_pass');
+			const priv_type = uci.get('snmpd', section_id, 'privacy_type');
+
+			if (!auth_pass)
+				return 'noAuthNoPriv';
+
+			return (priv_pass && priv_type) ? 'authPriv' : 'authNoPriv';
 		};
 
 		go = g.option(form.ListValue, 'auth_type',
