@@ -48,6 +48,57 @@ return L.view.extend({
 			return true;
 		},
 
+	getAgentAddress: function() {
+		const s = uci.get_first('snmpd', 'agent');
+		const addr = s ? uci.get('snmpd', s['.name'], 'agentaddress') : null;
+
+		return Array.isArray(addr) ? addr.join(',') : (addr || '');
+	},
+
+	parseAgentAddress: function() {
+		const entries = this.getAgentAddress().split(/[\s,]+/).filter(Boolean);
+		const res = { ip_protocol: null, port: null };
+		const p = [];
+
+		for (const entry of entries) {
+			const m = entry.match(/^(udp6?):(\d+)$/i);
+			if (!m)
+				return null;
+
+			const proto = (m[1].toLowerCase() == 'udp6') ? 'ipv6' : 'ipv4';
+			if (p.includes(proto) || (res.port && res.port != m[2]))
+				return null;
+
+			p.push(proto);
+			res.port = m[2];
+		}
+
+		if (p.length)
+			res.ip_protocol = p.sort().join('/');
+
+		return res;
+	},
+
+	writeAgentAddress: function(listener, ip_protocol, port) {
+		const s = uci.get_first('snmpd', 'agent');
+		if (!s || !ip_protocol || !port)
+			return;
+
+		if (listener.ip_protocol == ip_protocol && listener.port == port)
+			return;
+
+		const addr = [];
+
+		if (ip_protocol.match(/ipv4/))
+			addr.push('UDP:%d'.format(port));
+
+		if (ip_protocol.match(/ipv6/))
+			addr.push('UDP6:%d'.format(port));
+
+		if (addr.length > 0)
+			uci.set('snmpd', s['.name'], 'agentaddress', addr.join(','));
+	},
+
 	populateGlobalSettings: function(tab, s, havesslv3) {
 		let go, g, o;
 
@@ -64,84 +115,53 @@ return L.view.extend({
 		go.default = '0';
 		go.rmempty = false;
 
-		this.ip_protocol = g.option(form.ListValue, 'ip_protocol', _('IP version'));
+		const listener = this.parseAgentAddress();
+		const listener_desc = listener ? null :
+			_('The listening address "%s" cannot be edited here and is kept unchanged.')
+				.format(this.getAgentAddress());
+
+		this.ip_protocol = g.option(form.ListValue, 'ip_protocol', _('IP version'),
+			listener_desc);
 		this.ip_protocol.value('ipv4', _('Only IPv4'));
 		this.ip_protocol.value('ipv6', _('Only IPv6'));
 		this.ip_protocol.value('ipv4/ipv6', _('IPv4 and IPv6'));
 		this.ip_protocol.optional = false;
-		this.ip_protocol.forcewrite = true;
 		this.ip_protocol.default = 'ipv4';
 		this.ip_protocol.rmempty = false;
-
+		this.ip_protocol.readonly = !listener;
 		this.ip_protocol.cfgvalue = function(section_id) {
-			let ip_protocol = uci.get('snmpd', section_id, 'ip_protocol');
+			if (listener && listener.ip_protocol)
+				return listener.ip_protocol;
 
-			if (!ip_protocol) {
-				const s = uci.get_first('snmpd', 'agent');
-				if (!s)
-					return null;
-
-				const rawAddr = uci.get('snmpd', s['.name'], 'agentaddress');
-				if (!rawAddr)
-					return null;
-				const addr = rawAddr.toUpperCase();
-				const p = [];
-
-				if (addr.match(/UDP:\d+/g))
-					p.push('ipv4');
-
-				if (addr.match(/UDP6:\d+/g))
-					p.push('ipv6');
-
-				ip_protocol = p.join('/');
-			}
-
-			return ip_protocol;
+			return uci.get('snmpd', section_id, 'ip_protocol') || this.default;
 		};
 
-		go = g.option(form.Value, 'snmp_port', _('Port'));
+		go = g.option(form.Value, 'snmp_port', _('Port'), listener_desc);
 		go.rmempty = false;
 		go.default = '161';
 		go.datatype = 'port';
-		go.forcewrite = true;
+		go.readonly = !listener;
 		go.cfgvalue = function(section_id) {
-			const port = uci.get('snmpd', section_id, 'snmp_port');
-			if (!port)
-				return port;
+			if (listener && listener.port)
+				return listener.port;
 
-			const s = uci.get_first('snmpd', 'agent');
-			if (!s) return null;
-			const rawAddr = uci.get('snmpd', s['.name'], 'agentaddress');
-			if (!rawAddr)
-				return null;
-
-			const addr = rawAddr.toUpperCase();
-			const match = addr.match(/UDP6?:(\d+)/i);
-
-			return Array.isArray(match) && match.length > 1 ?
-				match[1] : null;
+			return uci.get('snmpd', section_id, 'snmp_port') || this.default;
 		};
 
-		go.write = L.bind(function(protocol, section_id, value) {
-			const port = parseInt(value);
-			const ip_protocol = protocol.formvalue(section_id);
+		const view = this, port = go;
+		const writeListener = function(section_id, value) {
+			if (!listener)
+				return;
 
-			const addr = [];
-
-			if (ip_protocol.match(/ipv4/g))
-				addr.push('UDP:%d'.format(port));
-
-			if (ip_protocol.match(/ipv6/g))
-				addr.push('UDP6:%d'.format(port));
-
-			if (addr.length > 0) {
-				const s = uci.get_first('snmpd', 'agent');
-				if (s)
-					uci.set('snmpd', s['.name'], 'agentaddress', addr.join(','));
-			}
+			view.writeAgentAddress(listener,
+				view.ip_protocol.formvalue(section_id),
+				port.formvalue(section_id));
 
 			return form.Value.prototype.write.apply(this, [section_id, value]);
-		}, go, this.ip_protocol);
+		};
+
+		this.ip_protocol.write = writeListener;
+		go.write = writeListener;
 
 		this.snmp_version = g.option(form.ListValue, 'snmp_version',
 			_('SNMP version'),
