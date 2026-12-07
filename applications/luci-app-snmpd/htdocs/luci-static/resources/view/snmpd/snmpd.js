@@ -99,6 +99,18 @@ return L.view.extend({
 			uci.set('snmpd', s['.name'], 'agentaddress', addr.join(','));
 	},
 
+	hasIPv6Listener: function() {
+		const s = uci.get_first('snmpd', 'snmpd');
+		const proto = (s && this.ip_protocol && !this.ip_protocol.readonly)
+			? this.ip_protocol.formvalue(s['.name']) : null;
+
+		if (proto)
+			return proto.includes('ipv6');
+
+		return /(^|[\s,])(udp6|tcp6|udpv6|tcpv6|udpipv6|tcpipv6):/i
+			.test(this.getAgentAddress());
+	},
+
 	populateGlobalSettings: function(tab, s, havesslv3) {
 		let go, g, o;
 
@@ -381,6 +393,7 @@ return L.view.extend({
 
 	populateV1V2CSettings: function(subsection, desc, access, s) {
 		let g, go, o, community, community_src, mode, mask;
+		const view = this;
 
 		o = s.taboption('v1/v2c', form.SectionValue, '__v1/v2c__',
 			form.GridSection, subsection, null, desc);
@@ -421,6 +434,12 @@ return L.view.extend({
 			community_src.optional = false;
 			community_src.rmempty = false;
 			community_src.datatype = 'host(0)';
+			community_src.validate = function(section_id, value) {
+				if (value && value.includes(':') && !view.hasIPv6Listener())
+					return _('IPv6 sources require snmpd to listen on IPv6, see "IP version"');
+
+				return true;
+			};
 
 			if (access == 'HostIP') {
 				mask = g.option(form.Value, 'IPMask',
@@ -429,6 +448,14 @@ return L.view.extend({
 				mask.rmempty = false;
 				mask.datatype = 'or(ip6prefix, ip4prefix)';
 				mask.size = 3;
+				mask.validate = function(section_id, value) {
+					const ip = community_src.formvalue(section_id) || '';
+
+					if (value && !ip.includes(':') && +value > 32)
+						return _('valid IPv4 prefix value (0-32)');
+
+					return true;
+				};
 			}
 		}
 
