@@ -12,6 +12,7 @@ var mibDownload = rpc.declare({
 	method: 'read',
 	params: [ 'path' ],
 	expect: { data : '' },
+	reject: true
 });
 
 return L.view.extend({
@@ -19,9 +20,10 @@ return L.view.extend({
 		const base = '/usr/share/snmp/mibs/';
 		const fileName = name;
 
+		return mibDownload(base + fileName).then(function(data) {
+			if (!data)
+				throw new Error(_('File is empty'));
 
-		return mibDownload(base + fileName).then(function(res) {
-			const data = res;
 			const file = new Blob( [data] , { type: 'text/plain'});
 			const fileUrl = window.URL.createObjectURL(file);
 			const a = document.createElement('a');
@@ -33,6 +35,9 @@ return L.view.extend({
 			a.click();
 			document.body.removeChild(a);
 			window.URL.revokeObjectURL(fileUrl);
+		}).catch(function(err) {
+			ui.addNotification(null, E('p', _('Unable to download %s: %s')
+				.format(fileName, err.message)), 'error');
 		});
 	},
 
