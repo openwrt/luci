@@ -207,7 +207,7 @@ return baseclass.extend({
 			const hasWPS = L.hasSystemFeature('hostapd', 'wps');
 
 			for (let i = 0; i < radios_networks_hints.length; i++) {
-				tasks.push(L.resolveDefault(radios_networks_hints[i].getAssocList(), []).then(L.bind((net, list) => {
+				tasks.push(L.resolveDefault(radios_networks_hints[i].getAssocListWithSecurity(), []).then(L.bind((net, list) => {
 					net.assoclist = list.sort((a, b) => a.mac.localeCompare(b.mac));
 				}, this, radios_networks_hints[i])));
 
@@ -319,8 +319,10 @@ return baseclass.extend({
 						E('img', { 'src': L.resource('icons/wifi.svg'), 'style': 'width:32px;height:32px' }),
 						E('span', {}, [
 							' ', networks[i].getShortName(),
-							E('small', {}, [ ' (', networks[i].getIfname(), ')' ])
-						])
+							E('small', {}, [ ' (', networks[i].getIfname(), ')' ]),
+							bss.security ? E('br') : null,
+							bss.security ? E('small', [ `${bss.security.akm} · ${bss.security.pairwise_cipher}` ]) : null
+						].filter(Boolean))
 					]),
 					bss.mac,
 					hint,
