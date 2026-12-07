@@ -48,6 +48,11 @@ return L.view.extend({
 			return true;
 		},
 
+	restrictOIDCfgValue: function(section_id) {
+		return uci.get('snmpd', section_id, 'RestrictOID') ||
+			(uci.get('snmpd', section_id, 'RestrictedOID') ? 'yes' : 'no');
+	},
+
 	getAgentAddress: function() {
 		const s = uci.get_first('snmpd', 'agent');
 		const addr = s ? uci.get('snmpd', s['.name'], 'agentaddress') : null;
@@ -467,6 +472,7 @@ return L.view.extend({
 		go.default = 'no';
 		go.optional = false;
 		go.rmempty = false;
+		go.cfgvalue = this.restrictOIDCfgValue;
 
 		this.oid = g.option(form.Value,
 			'RestrictedOID',
@@ -583,6 +589,7 @@ return L.view.extend({
 		go.default = 'no';
 		go.optional = false;
 		go.rmempty = false;
+		go.cfgvalue = this.restrictOIDCfgValue;
 
 		this.oid = g.option(form.Value,
 			'RestrictedOID',
