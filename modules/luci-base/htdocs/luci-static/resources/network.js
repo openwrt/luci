@@ -4305,6 +4305,45 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */ 
 	},
 
 	/**
+	 * Fetch associated peers and add negotiated security when available.
+	 *
+	 * @returns {Promise<Array<LuCI.network.WifiPeerEntry>>}
+	 * Returns the associated peers, with a `security` object containing
+	 * `akm` and `pairwise_cipher` for matching AP clients.
+	 */
+	async getAssocListWithSecurity() {
+		const stations = await this.getAssocList();
+		const ifname = this.getIfname();
+
+		if (!stations.length || !ifname || this.getMode() !== 'ap')
+			return stations;
+
+		const clients = await L.resolveDefault(rpc.declare({
+			object: 'hostapd.%s'.format(ifname),
+			method: 'get_clients',
+			expect: { clients: {} }
+		})(), {});
+		const securityByMac = new Map();
+
+		for (const [mac, client] of Object.entries(clients)) {
+			if (!client.security)
+				continue;
+
+			securityByMac.set(mac.toLowerCase(), client.security);
+			for (const link of client.links ?? [])
+				securityByMac.set(link.address.toLowerCase(), client.security);
+		}
+
+		for (const station of stations) {
+			const info = securityByMac.get(station.mac.toLowerCase());
+			if (info)
+				station.security = info;
+		}
+
+		return stations;
+	},
+
+	/**
 	 * Fetch the vlans for this network.
 	 *
 	 * @returns {Array<LuCI.network.WifiVlan>}
