@@ -181,10 +181,10 @@ return L.view.extend({
 		go.forcewrite = true;
 		go.cfgvalue = function(section_id) {
 			const s = uci.get_first('snmpd', 'agentx');
-			let socket = uci.get('snmpd', s['.name'], 'agentxsocket');
-			if (!socket)
-				socket = this.default;
-			return socket;
+			if (!s)
+				return null;
+
+			return uci.get('snmpd', s['.name'], 'agentxsocket') || this.default;
 		};
 
 		go.remove = function(section_id) {
