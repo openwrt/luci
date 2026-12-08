@@ -48,7 +48,7 @@ return L.view.extend({
 				const files = [];
 				entries.forEach((elem) => {
 					if (elem.type == 'file' &&
-					elem.name.match(/MIB\.(mib|my|txt)$/i)) {
+					elem.name.match(/\.(mib|my|txt)$/i)) {
 						files.push(elem.name);
 					}
 				});
