@@ -343,7 +343,7 @@ const Settingstitle = form.DummyValue.extend({
 			E('h3', _('Settings')),
 			E('div',
 				_('The first four options below are mandatory.') + ' ' +
-				_('Also be sure to enable rrm reports, 80211kv, etc.') + ' ' +
+				_('Also be sure to enable rrm reports, 802.11kv, etc.') + ' ' +
 				_('See <a %s>documentation</a>').format('href="https://openwrt.org/docs/guide-user/network/wifi/usteer"')
 			),
 		]);
@@ -467,7 +467,7 @@ return view.extend({
 			m = new form.Map('usteer', _('Usteer'),
 				_('Usteer is not running. Make sure it is installed and running.') +' '+
 				_('An incorrect parameter can cause usteer to fail to start up.') +' '+
-				_('To start it running try %s').format('<code>/etc/init.d/usteer start</code>')
+				_('To get it started, try running %s').format('<code>/etc/init.d/usteer start</code>')
 			);
 		}
 
@@ -622,8 +622,8 @@ return view.extend({
 		o.datatype = 'uinteger';
 
 		o = s.taboption('settings', form.Value, 'roam_scan_timeout', _('Roam scan timeout'),
-			_('Retry scanning when roam_scan_tries is exceeded after this timeout (in ms).') +
-			_(' In case this option is disabled, the client is kicked instead')
+			_('When roam_scan_tries is exceeded, retry scanning after this timeout (in ms).') + ' ' +
+			_('In case this option is disabled, the client is kicked instead')
 		);
 		o.optional = true;
 		o.placeholder = 0;
