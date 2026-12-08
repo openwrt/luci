@@ -43,7 +43,7 @@ return view.extend({
 		o = s.option(form.Value, 'gid', _('Group ID'), _('Group id to run with'));
 		o.datatype = 'uinteger';
 
-		o = s.option(form.Value, 'signal', _('Signal'), _('Signal to send to the command when exit it (default: 1, SIGHUP)'));
+		o = s.option(form.Value, 'signal', _('Signal', 'Unix signal'), _('Signal to send to the command when exit it (default: 1, SIGHUP)'));
 		o.datatype = 'uinteger';
 
 		s.option(form.Flag, 'url_arg', _('Allow URL args'), _('Allow client to send command line arguments in URL (eg: %s)'.format('http://localhost:7681?arg=foo&arg=bar')));
