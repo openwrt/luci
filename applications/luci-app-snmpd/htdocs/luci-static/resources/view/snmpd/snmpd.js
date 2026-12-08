@@ -9,7 +9,7 @@
 'require validation';
 'require view';
 
-var testlibsslv3 = function() {
+var testlibssl = function() {
 	return L.resolveDefault(fs.exec('/usr/bin/ldd', [ '/usr/sbin/snmpd' ]), null).then(function (res) {
 		return !!(res && res.code === 0 && res.stdout && res.stdout.includes('libssl'));
 	});
@@ -24,7 +24,7 @@ var testsnmptrapd = function() {
 return L.view.extend({
 	load: function() {
 		return Promise.all([
-			testlibsslv3(),
+			testlibssl(),
 			testsnmptrapd(),
 			uci.load('snmpd').then(function() {
 				// The section is optional for snmpd.init, add it to make the page editable
@@ -48,6 +48,12 @@ return L.view.extend({
 
 			return true;
 		},
+
+	hasStoredValue: function(type, option, values) {
+		return uci.sections('snmpd', type).some(function(s) {
+			return values.includes(s[option]);
+		});
+	},
 
 	securityLevelCfgValue: function(section_id) {
 		const sec = uci.get('snmpd', section_id, 'security_level');
@@ -531,7 +537,8 @@ return L.view.extend({
 		this.oid.depends('RestrictOID', 'yes');
 	},
 
-	populateV3Credentials: function(g) {
+	populateV3Credentials: function(g, havessl) {
+		const view = this;
 		let go;
 
 		go = g.option(form.ListValue, 'security_level',
@@ -539,19 +546,26 @@ return L.view.extend({
 			_('Define security level for SNMPv3'));
 		go.value('noAuthNoPriv', _('without authentication and privacy (noAuthNoPriv)'));
 		go.value('authNoPriv', _('with authentication but without privacy (authNoPriv)'));
-		go.value('authPriv', _('with authentication and privacy (authPriv)'));
+		// Without OpenSSL, Net-SNMP only has internal MD5 and no privacy
+		if (havessl || uci.sections('snmpd', g.sectiontype).some(function(s) {
+			return view.securityLevelCfgValue(s['.name']) == 'authPriv';
+		}))
+			go.value('authPriv', _('with authentication and privacy (authPriv)'));
 		go.optional = false;
 		go.cfgvalue = L.bind(this.securityLevelCfgValue, this);
 
 		go = g.option(form.ListValue, 'auth_type',
 			_('Authentication type'));
-		go.value('SHA-512', _('SHA-512'));
-		go.value('SHA-384', _('SHA-384'));
-		go.value('SHA-256', _('SHA-256'));
-		go.value('SHA-224', _('SHA-224'));
-		go.value('SHA', _('SHA'));
+		if (havessl || this.hasStoredValue(g.sectiontype, 'auth_type',
+				[ 'SHA-512', 'SHA-384', 'SHA-256', 'SHA-224', 'SHA' ])) {
+			go.value('SHA-512', _('SHA-512'));
+			go.value('SHA-384', _('SHA-384'));
+			go.value('SHA-256', _('SHA-256'));
+			go.value('SHA-224', _('SHA-224'));
+			go.value('SHA', _('SHA'));
+		}
 		go.value('MD5', _('MD5'));
-		go.default = 'SHA-256';
+		go.default = havessl ? 'SHA-256' : 'MD5';
 		go.modalonly = true;
 		go.rmempty = false;
 		go.depends({'security_level': 'noAuthNoPriv', '!reverse': true});
@@ -589,7 +603,7 @@ return L.view.extend({
 		go.depends('security_level', 'authPriv');
 	},
 
-	populateV3Settings: function(tab, s){
+	populateV3Settings: function(tab, s, havessl) {
 		let g, go, o;
 		const view = this;
 
@@ -622,7 +636,7 @@ return L.view.extend({
 		go.rmempty = false;
 		go.optional = false;
 
-		this.populateV3Credentials(g);
+		this.populateV3Credentials(g, havessl);
 
 		go = g.option(form.ListValue, 'RestrictOID',
 			_('OID-Restriction'));
@@ -694,7 +708,7 @@ return L.view.extend({
 		go.rmempty = false;
 	},
 
-	populateV3TrapsSettings: function(subsection, desc, s) {
+	populateV3TrapsSettings: function(subsection, desc, s, havessl) {
 		let g, go, o;
 
 		o = s.taboption('traps', form.SectionValue, '__traps__',
@@ -732,7 +746,7 @@ return L.view.extend({
 		go.rmempty = false;
 		go.optional = false;
 
-		this.populateV3Credentials(g);
+		this.populateV3Credentials(g, havessl);
 
 		go = g.option(form.Value, 'engineid',
 			_('Engine ID'),
@@ -801,7 +815,7 @@ return L.view.extend({
 		go.depends('log_syslog', '1');
 	},
 
-	populateTrapdV3Settings: function(tab, s) {
+	populateTrapdV3Settings: function(tab, s, havessl) {
 		let g, go, o;
 
 		o = s.taboption(tab, form.SectionValue, '__trapd_v3__',
@@ -820,7 +834,7 @@ return L.view.extend({
 		go.rmempty = false;
 		go.optional = false;
 
-		this.populateV3Credentials(g);
+		this.populateV3Credentials(g, havessl);
 
 		go = g.option(form.Value, 'engineid',
 			_('Engine ID'),
@@ -906,7 +920,7 @@ return L.view.extend({
 		go.depends('log_syslog', '1');
 	},
 
-	render: function([havesslv3, havesnmptrapd]) {
+	render: function([havessl, havesnmptrapd]) {
 		let m, s, o, g, go;
 
 		m = new form.Map('snmpd',
@@ -933,7 +947,7 @@ return L.view.extend({
 			_('Communities via IP-Address range'), 'HostIP', s);
 
 		s.tab('v3', _('SNMPv3'));
-		this.populateV3Settings('v3', s);
+		this.populateV3Settings('v3', s, havessl);
 
 		s.tab('traps', _('Traps', 'SNMP'));
 		this.populateTrapsSettings('trap_HostName', 'Traps via Hostname',
@@ -941,14 +955,14 @@ return L.view.extend({
 		this.populateTrapsSettings('trap_HostIP', 'Traps via IP-Address',
 			s, 'HostIP');
 		this.populateV3TrapsSettings('trapsess_v3',
-			_('Traps via SNMPv3'), s);
+			_('Traps via SNMPv3'), s, havessl);
 
 		s.tab('log', _('Logging'));
 		this.populateLogSettings('log', s);
 
 		if (havesnmptrapd) {
 			s.tab('trapd', _('Trap Receiver'));
-			this.populateTrapdV3Settings('trapd', s);
+			this.populateTrapdV3Settings('trapd', s, havessl);
 			this.populateTrapdLogSettings('trapd', s);
 		}
 
