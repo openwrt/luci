@@ -246,7 +246,6 @@ return view.extend({
 		o = fwtool.addMACOption(s, 'advanced', 'src_mac', _('Source MAC address'),
 			_('Only match incoming traffic from these MACs.'), hosts);
 		o.rmempty = true;
-		o.datatype = 'list(neg(macaddr))';
 
 		o = fwtool.addIPOption(s, 'advanced', 'src_ip', _('Source IP address'),
 			_('Only match incoming traffic from this IP or range.'), !fw4?'ipv4':'', hosts);

@@ -484,11 +484,12 @@ return baseclass.extend({
 	},
 
 	addMACOption(s, tab, name, label, description, hosts) {
+		const fw4 = L.hasSystemFeature('firewall4');
 		const o = s.taboption(tab, this.CBIDynamicMultiValueList, name, label, description);
 
 		o.modalonly = true;
-		o.datatype = 'list(neg(or(macaddr,macrange)))';
-		o.placeholder = _('-- add MAC or MAC range --');
+		o.datatype = fw4 ? 'list(neg(or(macaddr,macrange)))' : 'list(neg(macaddr))';
+		o.placeholder = fw4 ? _('-- add MAC or MAC range --') : _('-- add MAC --');
 
 		for (const [mac, hint] of hosts.getMACHints())
 			o.value(mac, E([], [ mac, ' (', E('strong', {}, [ hint || '?' ]), ')' ]));
