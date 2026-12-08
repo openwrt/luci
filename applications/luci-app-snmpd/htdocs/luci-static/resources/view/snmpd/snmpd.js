@@ -113,6 +113,25 @@ return L.view.extend({
 			.test(this.getAgentAddress());
 	},
 
+	isV3Active: function() {
+		const s = uci.get_first('snmpd', 'snmpd');
+		if (!s)
+			return false;
+
+		const version = (this.snmp_version && this.snmp_version.formvalue(s['.name'])) ||
+			uci.get('snmpd', s['.name'], 'snmp_version');
+
+		return version == 'v3' || version == 'v1/v2c/v3';
+	},
+
+	updateVersionWarnings: function() {
+		const active = this.isV3Active();
+
+		document.querySelectorAll('.snmpd-v3-inactive').forEach(function(node) {
+			node.style.display = active ? 'none' : '';
+		});
+	},
+
 	populateGlobalSettings: function(tab, s, havesslv3) {
 		let go, g, o;
 
@@ -183,6 +202,7 @@ return L.view.extend({
 		this.snmp_version.default = 'v1/v2c';
 		this.snmp_version.rmempty = false;
 		this.snmp_version.forcewrite = true;
+		this.snmp_version.onchange = L.bind(this.updateVersionWarnings, this);
 		this.snmp_version.value('v1/v2c', _('SNMPv1 and SNMPv2c'));
 		if (havesslv3) {
 			this.snmp_version.value('v1/v2c/v3', _('SNMPv1, SNMPv2c and SNMPv3'));
@@ -571,10 +591,24 @@ return L.view.extend({
 
 	populateV3Settings: function(tab, s){
 		let g, go, o;
+		const view = this;
 
 		o = s.taboption(tab, form.SectionValue, '__v3__',
 			form.GridSection, 'v3',
 			null, _('Here you can configure SNMPv3 settings'));
+
+		const renderWidget = o.renderWidget;
+		o.renderWidget = function() {
+			return Promise.resolve(renderWidget.apply(this, arguments)).then(function(node) {
+				return E('div', {}, [
+					E('div', {
+						'class': 'alert-message warning snmpd-v3-inactive',
+						'style': view.isV3Active() ? 'display:none' : ''
+					}, _('SNMPv3 users are inactive while "SNMP version" is set to SNMPv1 and SNMPv2c.')),
+					node
+				]);
+			});
+		};
 
 		g = o.subsection;
 		g.anonymous = true;
