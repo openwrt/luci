@@ -26,7 +26,11 @@ return L.view.extend({
 		return Promise.all([
 			testlibsslv3(),
 			testsnmptrapd(),
-			uci.load('snmpd'),
+			uci.load('snmpd').then(function() {
+				// The section is optional for snmpd.init, add it to make the page editable
+				if (!uci.get_first('snmpd', 'snmpd'))
+					uci.add('snmpd', 'snmpd', 'general');
+			}),
 		]);
 	},
 
