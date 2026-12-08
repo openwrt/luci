@@ -50,8 +50,8 @@ return view.extend({
 
 		o = s.option(form.Value, 'table', _('Route Table'),
 			_('System Route Table'));
-		o.value('default', _('default'));
-		o.value('Main', _('Main'));
+		o.value('default', _('default', 'Route table'));
+		o.value('Main', _('Main', 'Route table'));
 		o.optional = true;
 
 		o = s.option(form.Flag, 'blackhole', _('Blackhole'));
