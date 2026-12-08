@@ -32,10 +32,6 @@ return L.view.extend({
 	__init__: function() {
 		this.super('__init__', arguments);
 
-		this.ro_community = null;
-		this.ro_community_src = null;
-		this.rw_community = null;
-		this.rw_community_src = null;
 		this.oid = null;
 		this.ip_protocol = null;
 		this.snmp_version = null;
@@ -421,13 +417,6 @@ return L.view.extend({
 		community.default = '';
 		community.optional = false;
 		community.rmempty = false;
-		if(access == null) {
-			if (uci.get('snmpd', 'access_default', 'Mode') === 'rwcommunity') {
-				this.rw_community_src = 'default';
-			} else {
-				this.ro_community_src = 'default';
-			}
-		}
 
 		if (access !== null) {
 			community_src = g.option(form.Value, access,
@@ -480,14 +469,6 @@ return L.view.extend({
 			_('Restrict to the following OID node/branch'));
 		this.oid.datatype = 'string';
 		this.oid.depends('RestrictOID', 'yes');
-
-		if (uci.get('snmpd', subsection, 'Mode') === 'rocommunity') {
-			this.ro_community = community;
-			this.ro_community_src = community_src;
-		} else {
-			this.rw_community = community;
-			this.rw_community_src = community_src;
-		}
 	},
 
 	populateV3Credentials: function(g) {
