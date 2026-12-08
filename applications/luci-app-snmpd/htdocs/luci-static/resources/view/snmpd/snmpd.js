@@ -382,7 +382,7 @@ return L.view.extend({
 		go.default = 'exact';
 		go.rmempty = false;
 
-		go = g.option(form.ListValue, 'read', _('Read'),
+		go = g.option(form.Value, 'read', _('Read'),
 			_('Read access modification for groups'));
 		go.value('all', _('All'));
 		go.value('none', _('None'));
@@ -391,7 +391,7 @@ return L.view.extend({
 		go.modalonly = true;
 		go.optional = false;
 
-		go = g.option(form.ListValue, 'write', _('Write'),
+		go = g.option(form.Value, 'write', _('Write'),
 			_('Write access modification for groups'));
 		go.value('all', _('All'));
 		go.value('none', _('None'));
@@ -400,7 +400,7 @@ return L.view.extend({
 		go.modalonly = true;
 		go.optional = false;
 
-		go = g.option(form.ListValue, 'notify', _('Notify'),
+		go = g.option(form.Value, 'notify', _('Notify'),
 			_('Notify access modification for groups'));
 		go.value('all', _('All'));
 		go.value('none', _('None'));
