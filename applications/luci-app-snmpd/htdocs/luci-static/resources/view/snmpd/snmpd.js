@@ -757,18 +757,10 @@ return L.view.extend({
 		g.addremove = true;
 		g.nodescriptions = true;
 
-		go = g.option(form.Flag, 'file',
-			_('Enable logging to file'));
-		go.default = '0';
-		go.rmempty = false;
-		go.optional = false;
-
 		go = g.option(form.Value, 'log_file',
-			_('Path to log file'));
-		go.default = '/var/log/snmpd.log';
-		go.rmempty = false;
+			_('Path to log file'),
+			_('Empty to disable logging to file'));
 		go.placeholder = '/var/log/snmpd.log';
-		go.depends('file', '1');
 
 		go = g.option(form.ListValue, 'log_file_priority',
 			_('Priority for file logging'),
@@ -782,7 +774,7 @@ return L.view.extend({
 		go.value('n', 'LOG_NOTICE');
 		go.value('i', 'LOG_INFO');
 		go.value('d', 'LOG_DEBUG');
-		go.depends('file', '1');
+		go.depends({'log_file': '', '!reverse': true});
 
 		go = g.option(form.Flag, 'log_syslog',
 			_('Enable logging to syslog'));
