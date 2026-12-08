@@ -156,7 +156,7 @@ return view.extend({
 			_("full topic string for mosquitto.conf, eg: 'power/# out 2'"));
 		o.placeholder = 'power/# out 2';
 
-		o = OptionalFlag(s, 'cleansession', _('Clean session'));
+		o = OptionalFlag(s, 'cleansession', _('Clean session', 'MQTT option: Clean Session'));
 
 		o = OptionalFlag(s, 'notifications', _('notifications'),
 			_('Attempt to notify the local and remote broker of connection status, defaults to $SYS/broker/connections/&lt;clientid&gt;/state'));
