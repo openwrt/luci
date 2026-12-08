@@ -16,8 +16,8 @@ var testlibssl = function() {
 };
 
 var testsnmptrapd = function() {
-	return L.resolveDefault(fs.list('/usr/sbin/snmptrapd'), null).then(function(st) {
-		return st != null;
+	return L.resolveDefault(fs.stat('/usr/sbin/snmptrapd'), null).then(function(st) {
+		return st != null && st.type == 'file';
 	});
 };
 
