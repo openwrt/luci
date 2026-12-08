@@ -136,7 +136,7 @@ return L.view.extend({
 		});
 	},
 
-	populateGlobalSettings: function(tab, s, havesslv3) {
+	populateGlobalSettings: function(tab, s) {
 		let go, g, o;
 
 		o = s.taboption('general', form.SectionValue, '__general__',
@@ -205,13 +205,10 @@ return L.view.extend({
 			_('SNMP version used to monitor and control the device'));
 		this.snmp_version.default = 'v1/v2c';
 		this.snmp_version.rmempty = false;
-		this.snmp_version.forcewrite = true;
 		this.snmp_version.onchange = L.bind(this.updateVersionWarnings, this);
 		this.snmp_version.value('v1/v2c', _('SNMPv1 and SNMPv2c'));
-		if (havesslv3) {
-			this.snmp_version.value('v1/v2c/v3', _('SNMPv1, SNMPv2c and SNMPv3'));
-			this.snmp_version.value('v3', _('Only SNMPv3'));
-		}
+		this.snmp_version.value('v1/v2c/v3', _('SNMPv1, SNMPv2c and SNMPv3'));
+		this.snmp_version.value('v3', _('Only SNMPv3'));
 
 		go = g.option(form.Value, '__agentxsocket', _('AgentX socket path'),
 			_('Empty for disable AgentX'));
@@ -238,7 +235,7 @@ return L.view.extend({
 		};
 	},
 
-	populateSystemSettings: function(tab, s, havesslv3) {
+	populateSystemSettings: function(tab, s) {
 		let g, go, o;
 
 		o = s.taboption('general', form.SectionValue, '__general__',
@@ -285,7 +282,7 @@ return L.view.extend({
 		go.remove = snmpd_sys_remove;
 	},
 
-	populateAdvancedSettings(tab, s, havesslv3) {
+	populateAdvancedSettings(tab, s) {
 		let o, g, go;
 
 		o = s.taboption('advanced', form.SectionValue, '__advanced__',
@@ -331,9 +328,7 @@ return L.view.extend({
 			_('The used version for the group'));
 		go.value('v1', _('SNMPv1'));
 		go.value('v2c', _('SNMPv2c'));
-		if (havesslv3) {
-			go.value('usm', _('SNMPv3'));
-		}
+		go.value('usm', _('SNMPv3'));
 		go.optional = false;
 		go.rmempty = false;
 
@@ -366,9 +361,7 @@ return L.view.extend({
 		go.value('any', _('Any version'));
 		go.value('v1', _('SNMPv1'));
 		go.value('v2c', _('SNMPv2c'));
-		if (havesslv3) {
-			go.value('usm', _('SNMPv3'));
-		}
+		go.value('usm', _('SNMPv3'));
 		go.optional = false;
 		go.rmempty = false;
 
@@ -930,11 +923,11 @@ return L.view.extend({
 		s.addremove = false;
 
 		s.tab('general', _('General'));
-		this.populateSystemSettings('general', s, havesslv3);
-		this.populateGlobalSettings('general', s, havesslv3);
+		this.populateSystemSettings('general', s);
+		this.populateGlobalSettings('general', s);
 
 		s.tab('advanced', _('Advanced Settings'));
-		this.populateAdvancedSettings('advanced', s, havesslv3);
+		this.populateAdvancedSettings('advanced', s);
 
 		s.tab('v1/v2c', _('SNMPv1/SNMPv2c'));
 		this.populateV1V2CSettings('access_default',
@@ -944,27 +937,23 @@ return L.view.extend({
 		this.populateV1V2CSettings('access_HostIP',
 			_('Communities via IP-Address range'), 'HostIP', s);
 
-		if (havesslv3) {
-			s.tab('v3', _('SNMPv3'));
-			this.populateV3Settings('v3', s);
-		}
+		s.tab('v3', _('SNMPv3'));
+		this.populateV3Settings('v3', s);
 
 		s.tab('traps', _('Traps', 'SNMP'));
 		this.populateTrapsSettings('trap_HostName', 'Traps via Hostname',
 			s, 'HostName');
 		this.populateTrapsSettings('trap_HostIP', 'Traps via IP-Address',
 			s, 'HostIP');
-		if (havesslv3)
-			this.populateV3TrapsSettings('trapsess_v3',
-				_('Traps via SNMPv3'), s);
+		this.populateV3TrapsSettings('trapsess_v3',
+			_('Traps via SNMPv3'), s);
 
 		s.tab('log', _('Logging'));
 		this.populateLogSettings('log', s);
 
 		if (havesnmptrapd) {
 			s.tab('trapd', _('Trap Receiver'));
-			if (havesslv3)
-				this.populateTrapdV3Settings('trapd', s);
+			this.populateTrapdV3Settings('trapd', s);
 			this.populateTrapdLogSettings('trapd', s);
 		}
 
