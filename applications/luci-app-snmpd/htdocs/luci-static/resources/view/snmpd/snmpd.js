@@ -6,6 +6,7 @@
 'require fs';
 'require rpc';
 'require ui';
+'require validation';
 'require view';
 
 var testlibsslv3 = function() {
@@ -409,6 +410,25 @@ return L.view.extend({
 			_('Access restriction to readonly or Read/Write'));
 		mode.value('rwcommunity', _('Read/Write'));
 		mode.value('rocommunity', _('Readonly'));
+		mode.value('rwcommunity6', _('Read/Write (IPv6)'));
+		mode.value('rocommunity6', _('Readonly (IPv6)'));
+		mode.validate = function(section_id, value) {
+			const is6 = /6$/.test(value || '');
+			const src = community_src ? (community_src.formvalue(section_id) || '') : '';
+
+			if (is6 && !view.hasIPv6Listener())
+				return _('IPv6 access modes require snmpd to listen on IPv6, see "IP version"');
+
+			if (access !== null && src) {
+				if (src.includes(':') && !is6)
+					return _('IPv6 sources require an IPv6 access mode');
+
+				if (validation.parseIPv4(src) && is6)
+					return _('IPv4 sources require an IPv4 access mode');
+			}
+
+			return true;
+		};
 
 		community = g.option(form.Value, 'CommunityName',
 			_('Community Name'),
