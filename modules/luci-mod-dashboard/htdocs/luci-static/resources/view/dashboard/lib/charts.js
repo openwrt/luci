@@ -280,10 +280,12 @@ return baseclass.extend({
 		opts.series.forEach((series, n) => {
 			let run = [];
 			const className = series.className || 'dashboard-series-' + (n + 1);
+			const sMin = series.min ?? min;
+			const sMax = series.max ?? max;
 
 			series.values.concat([ { v: null } ]).forEach(p => {
 				if (Number.isFinite(p.v)) {
-					run.push([ 100 - (end - p.t) / (opts.span * 10), 100 - scale(p.v, min, max) ]);
+					run.push([ 100 - (end - p.t) / (opts.span * 10), 100 - scale(p.v, sMin, sMax) ]);
 					return;
 				}
 
@@ -299,16 +301,27 @@ return baseclass.extend({
 							'points': '%.2f,100 %s %.2f,100'.format(run[0][0], points, run[run.length - 1][0])
 						});
 
-					shape('polyline', { 'class': className, 'points': points, 'style': series.color ? 'stroke:' + series.color : '' });
+					shape('polyline', {
+						'class': className,
+						'points': points,
+						'stroke-dasharray': series.dashed ? '4 3' : 'none',
+						'style': series.color ? 'stroke:' + series.color : ''
+					});
 				}
 
 				run = [];
 			});
 		});
 
+		const hasRight = Array.isArray(opts.rightTicks) && opts.rightTicks.length > 0;
+		const rMin = opts.rightMin ?? 0;
+		const rMax = opts.rightMax ?? 1;
 		const axis = opts.node?.querySelector('.dashboard-bars-axis');
+		const rightAxis = opts.node?.querySelector('.dashboard-bars-axis-right');
 		const ago = (opts.span >= 60) ? _('%d min ago').format(Math.round(opts.span / 60)) : _('%d s ago').format(opts.span);
-		if (axis && axis.children.length == opts.ticks.length) {
+
+		if (axis && axis.children.length == opts.ticks.length && Boolean(rightAxis) === hasRight &&
+		    (!hasRight || rightAxis.children.length == opts.rightTicks.length)) {
 			const grid = opts.node.querySelector('.dashboard-bars-grid');
 			opts.ticks.forEach((tick, i) => {
 				const top = '%.2f%%'.format(100 - scale(tick.value, min, max));
@@ -316,6 +329,14 @@ return baseclass.extend({
 				if (axis.children[i].textContent !== String(tick.label))
 					axis.children[i].textContent = tick.label;
 			});
+			if (hasRight) {
+				opts.rightTicks.forEach((tick, i) => {
+					const top = '%.2f%%'.format(100 - scale(tick.value, rMin, rMax));
+					rightAxis.children[i].style.top = top;
+					if (rightAxis.children[i].textContent !== String(tick.label))
+						rightAxis.children[i].textContent = tick.label;
+				});
+			}
 			shapes.forEach((node, i) => {
 				if (plot.children[i] !== node)
 					plot.insertBefore(node, plot.children[i] || null);
@@ -326,7 +347,7 @@ return baseclass.extend({
 			return opts.node;
 		}
 
-		return E('div', { 'class': 'dashboard-bars' }, [
+		return E('div', { 'class': 'dashboard-bars' + (hasRight ? ' dashboard-bars-dual' : '') }, [
 			E('div', { 'class': 'dashboard-bars-axis' }, opts.ticks.map(tick =>
 				E('span', { 'style': 'top:%.2f%%'.format(100 - scale(tick.value, min, max)) }, [ tick.label ]))),
 			E('div', { 'class': 'dashboard-lines-plot' }, [
@@ -334,6 +355,8 @@ return baseclass.extend({
 					E('i', { 'style': 'top:%.2f%%'.format(100 - scale(tick.value, min, max)) }))),
 				svg('svg', { 'viewBox': '0 0 100 100', 'preserveAspectRatio': 'none', 'role': 'img', 'aria-label': opts.ariaLabel || '' }, shapes)
 			]),
+			hasRight ? E('div', { 'class': 'dashboard-bars-axis dashboard-bars-axis-right' }, opts.rightTicks.map(tick =>
+				E('span', { 'style': 'top:%.2f%%'.format(100 - scale(tick.value, rMin, rMax)) }, [ tick.label ]))) : null,
 			E('div', { 'class': 'dashboard-lines-time' }, [
 				E('span', {}, [ ago ]),
 				E('span', {}, [ _('now') ])
@@ -343,6 +366,13 @@ return baseclass.extend({
 
 	legend(items) {
 		return E('div', { 'class': 'dashboard-legend-inline' }, items.map(item =>
-			E('span', { 'title': item.title || null }, [ E('i', { 'class': item.className, 'style': item.color ? 'background-color:' + item.color : null }), item.label, (item.value != null) ? E('b', {}, [ item.value ]) : '' ])));
+			E('span', { 'title': item.title || null }, [
+				E('i', {
+					'class': [ item.className, item.dashed ? 'dashboard-legend-dashed' : '' ].filter(Boolean).join(' '),
+					'style': item.color ? 'background-color:' + item.color : null
+				}),
+				item.label,
+				(item.value != null) ? E('b', {}, [ item.value ]) : ''
+			])));
 	}
 });
