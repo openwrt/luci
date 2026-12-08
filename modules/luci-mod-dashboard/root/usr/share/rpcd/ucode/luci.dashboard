@@ -4,6 +4,7 @@ import { readfile } from 'fs';
 import * as uloop from 'uloop';
 import { connect } from 'ubus';
 import { start as start_temperature } from 'luci.dashboard.temperature';
+import { start as start_fan } from 'luci.dashboard.fan';
 
 const STEP = 5000, SLOTS = 60;
 
@@ -138,5 +139,6 @@ const methods = {
 
 return {
 	'luci.dashboard': methods,
-	'luci.dashboard.temperature': start_temperature()
+	'luci.dashboard.temperature': start_temperature(),
+	'luci.dashboard.fan': start_fan(),
 };
