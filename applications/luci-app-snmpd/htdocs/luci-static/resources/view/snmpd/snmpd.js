@@ -49,6 +49,22 @@ return L.view.extend({
 			return true;
 		},
 
+	securityLevelCfgValue: function(section_id) {
+		const sec = uci.get('snmpd', section_id, 'security_level');
+		if (sec)
+			return sec;
+
+		// Without security_level, snmpd.init infers it from the set options
+		const auth_pass = uci.get('snmpd', section_id, 'auth_pass');
+		const priv_pass = uci.get('snmpd', section_id, 'privacy_pass');
+		const priv_type = uci.get('snmpd', section_id, 'privacy_type');
+
+		if (!auth_pass)
+			return 'noAuthNoPriv';
+
+		return (priv_pass && priv_type) ? 'authPriv' : 'authNoPriv';
+	},
+
 	restrictOIDCfgValue: function(section_id) {
 		return uci.get('snmpd', section_id, 'RestrictOID') ||
 			(uci.get('snmpd', section_id, 'RestrictedOID') ? 'yes' : 'no');
@@ -525,20 +541,7 @@ return L.view.extend({
 		go.value('authNoPriv', _('with authentication but without privacy (authNoPriv)'));
 		go.value('authPriv', _('with authentication and privacy (authPriv)'));
 		go.optional = false;
-		go.cfgvalue = function(section_id) {
-			const sec = uci.get('snmpd', section_id, 'security_level');
-			if (sec)
-				return sec;
-
-			const auth_pass = uci.get('snmpd', section_id, 'auth_pass');
-			const priv_pass = uci.get('snmpd', section_id, 'privacy_pass');
-			const priv_type = uci.get('snmpd', section_id, 'privacy_type');
-
-			if (!auth_pass)
-				return 'noAuthNoPriv';
-
-			return (priv_pass && priv_type) ? 'authPriv' : 'authNoPriv';
-		};
+		go.cfgvalue = L.bind(this.securityLevelCfgValue, this);
 
 		go = g.option(form.ListValue, 'auth_type',
 			_('Authentication type'));
