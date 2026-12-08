@@ -1,7 +1,10 @@
 import { readfile } from 'fs';
 
 const source = readfile(ARGV[0]);
-const api = loadstring(substr(source, 0, index(source, "\nreturn {\n\t'luci.ospf':")) +
+const hook = '\n// TEST-HOOK: luci-app-bird internal helpers\n';
+const hook_at = index(source, hook);
+if (hook_at < 0) die('Test hook marker is missing from luci.ospf');
+const api = loadstring(substr(source, 0, hook_at) +
 	'\nreturn { birdIsRunning, cleanSettings, renderConfig, readSettings };')();
 const scenario = ARGV[1];
 if (scenario == 'installed') {

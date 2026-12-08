@@ -56,8 +56,8 @@ function simulateInstall(activate, replies, boot_action, boot_status) {
 		if (!next || index(cmd, next[0]) < 0) die('Unexpected service command: ' + cmd);
 		return next[1];
 	}, cmd => {
-		const expected = system_calls++ == 0 ? '/usr/sbin/bird -p -c staged >/dev/null 2>&1' :
-			'/etc/init.d/bird ' + boot_action + ' >/dev/null 2>&1';
+		const expected = system_calls++ == 0 ? "/usr/sbin/bird -p -c 'staged' >/dev/null 2>&1" :
+			"/etc/init.d/bird '" + boot_action + "' >/dev/null 2>&1";
 		if (cmd != expected) die('Unexpected system command: ' + cmd);
 		return system_calls == 1 ? 0 : boot_status;
 	}, (path, contents) => length(contents), (from, to) => {
@@ -77,6 +77,8 @@ simulateInstall(false, [['birdc show status', ok], ['birdc configure', applied],
                          ['Daemon is up and running', ok]], 'enabled', 1);
 simulateInstall(false, [['birdc show status', failed], ['bird running', ok],
                          ['birdc configure', applied], ['Daemon is up and running', ok]], 'enabled', 0);
-simulateInstall(true, [['birdc show status', failed], ['bird start', ok],
+simulateInstall(true, [['birdc show status', failed], ['bird running', failed], ['bird start', ok],
                         ['Daemon is up and running', ok]], 'enable', 0);
+simulateInstall(true, [['birdc show status', failed], ['bird running', ok],
+                        ['birdc configure', applied], ['Daemon is up and running', ok]], 'enable', 0);
 print('Configuration installation service policy passed\n');

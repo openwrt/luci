@@ -63,6 +63,10 @@ const details = {
 		['Metric', 'optional_uint', 16777214], ['Route tag', 'optional_uint', 4294967295]]]
 };
 
+function shellQuote(value) {
+	return "'" + join("'\\''", split(value, "'")) + "'";
+}
+
 function command(cmd) {
 	const pipe = popen(cmd, 'r');
 	if (!pipe)
@@ -689,22 +693,24 @@ function installConfig(staged, backup, candidate, original, expected, preserve, 
 	if (writefile(staged, candidate) != length(candidate) ||
 	    (expected != 'missing' && writefile(backup, original) != length(original)))
 		return error('Could not write configuration files.');
-	if (system('/usr/sbin/bird -p -c ' + staged + ' >/dev/null 2>&1') != 0)
+	if (system('/usr/sbin/bird -p -c ' + shellQuote(staged) + ' >/dev/null 2>&1') != 0)
 		return error('BIRD rejected the configuration. Check areas and export prefixes.');
 	if (revision() != expected)
 		return error('Configuration changed. Reload the page.');
 	if (preserve && readfile(backup_path) == null &&
-	    system('umask 077; cp -n ' + backup + ' ' + backup_path) != 0)
+	    system('umask 077; cp -n ' + shellQuote(backup) + ' ' + backup_path) != 0)
 		return error('Could not back up the existing BIRD configuration.');
+	// birdc can be temporarily unavailable while the daemon is running; a start
+	// would leave the renamed configuration unapplied.
 	const running = command('/usr/sbin/birdc show status 2>/dev/null').ok ||
-		(!activate && command('/etc/init.d/bird running 2>/dev/null').ok);
+		command('/etc/init.d/bird running 2>/dev/null').ok;
 	if (!rename(staged, config))
 		return error('Could not replace the BIRD configuration.');
 	const applied = running ? reloadConfiguration() :
 		!activate || (command('/etc/init.d/bird start >/dev/null 2>&1').ok && waitForService());
 	if (applied) {
 		const action = activate ? 'enable' : 'enabled';
-		const enabled = system('/etc/init.d/bird ' + action + ' >/dev/null 2>&1') == 0;
+		const enabled = system('/etc/init.d/bird ' + shellQuote(action) + ' >/dev/null 2>&1') == 0;
 		return { ok: true, boot_enabled: enabled };
 	}
 	if (expected == 'missing' ? !unlink(config) : !rename(backup, config))
@@ -753,6 +759,7 @@ function apply(args) {
 		current.mode == 'external', cleaned.state.enabled);
 }
 
+// TEST-HOOK: luci-app-bird internal helpers
 return {
 	'luci.ospf': {
 		status: {
