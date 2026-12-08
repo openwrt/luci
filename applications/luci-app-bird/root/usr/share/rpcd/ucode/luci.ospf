@@ -63,10 +63,6 @@ const details = {
 		['Metric', 'optional_uint', 16777214], ['Route tag', 'optional_uint', 4294967295]]]
 };
 
-function shellQuote(value) {
-	return "'" + join("'\\''", split(value, "'")) + "'";
-}
-
 function command(cmd) {
 	const pipe = popen(cmd, 'r');
 	if (!pipe)
@@ -687,6 +683,10 @@ function restoreService(was_running) {
 	command('/etc/init.d/bird stop 2>/dev/null');
 	return !command('/etc/init.d/bird running 2>/dev/null').ok &&
 		!command('/usr/sbin/birdc show status 2>/dev/null').ok;
+}
+
+function shellQuote(value) {
+	return "'" + join("'\\''", split(value, "'")) + "'";
 }
 
 function installConfig(staged, backup, candidate, original, expected, preserve, activate) {
