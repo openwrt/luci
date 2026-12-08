@@ -678,7 +678,7 @@ return view.extend({
 		o.depends({ encryption: 'wpa', '!contains': true });
 		o.modalonly = true;
 
-		o = s.taboption('wireless', form.Value, 'identity', _('Identity'));
+		o = s.taboption('wireless', form.Value, 'identity', _('Identity', 'EAP identity'));
 		o.depends({ encryption: 'wpa', '!contains': true });
 		o.modalonly = true;
 
@@ -1204,7 +1204,7 @@ return view.extend({
 				'EAP-MSCHAPV2': []
 			};
 
-			o2 = s2.option(form.Value, 'identity', _('Identity'));
+			o2 = s2.option(form.Value, 'identity', _('Identity', 'EAP identity'));
 			o2.depends({ encryption: 'wpa', '!contains': true });
 
 			o2 = s2.option(form.Value, 'anonymous_identity', _('Anonymous Identity'));
