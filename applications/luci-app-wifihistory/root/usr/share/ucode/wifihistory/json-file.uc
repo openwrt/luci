@@ -1,7 +1,7 @@
 'use strict';
 
 import {
-	readfile, writefile, rename, unlink,
+	readfile, open, rename, unlink,
 	lsdir, dirname, basename, error
 } from 'fs';
 
@@ -55,8 +55,30 @@ export function load_file(path) {
 export function save_file(path, data) {
 	let tmp = path + '.tmp';
 
-	if (writefile(tmp, sprintf('%J', data)) == null) {
-		warn(sprintf('Failed to write %s: %s\n', tmp, error()));
+	/*
+	 * The file may live on removable storage. Remove any existing
+	 * temporary entry and create a new one exclusively, so that a
+	 * symlink at that name is never followed.
+	 */
+	unlink(tmp);
+
+	let fd = open(tmp, 'wx', 0644);
+
+	if (!fd) {
+		warn(sprintf('Failed to create %s: %s\n', tmp, error()));
+		return false;
+	}
+
+	let content = sprintf('%J', data);
+	let written = fd.write(content);
+	let err = (written == null) ? error() : null;
+
+	if (!fd.close() && err == null)
+		err = error();
+
+	if (err != null || written != length(content)) {
+		warn(sprintf('Failed to write %s: %s\n', tmp, err ?? 'short write'));
+		unlink(tmp);
 		return false;
 	}
 

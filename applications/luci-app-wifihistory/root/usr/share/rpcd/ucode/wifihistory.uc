@@ -2,50 +2,17 @@
 
 'use strict';
 
-import { readfile, writefile, rename, unlink, lsdir, error } from 'fs';
+import { readfile, writefile, unlink, lsdir, error } from 'fs';
 import {
 	RAM_DIR, HISTORY_NAME, storage_status, persistent_dir,
 	acquire_lock, ensure_storage_dir
 } from 'wifihistory.storage';
 import { clear_history } from 'wifihistory.clear-core';
+import { save_file } from 'wifihistory.json-file';
 
 const HISTORY_FILE = RAM_DIR + '/' + HISTORY_NAME;
 const CLEAR_MARKER = '/etc/wifihistory.clear-pending';
 const RESTORE_MARKER = '/var/run/wifihistory.restored';
-
-function save_empty_file(path) {
-	let tmp = path + '.tmp';
-
-	if (writefile(tmp, '{}') == null) {
-		warn(sprintf('Failed to write %s: %s\n', tmp, error()));
-		return false;
-	}
-
-	if (!rename(tmp, path)) {
-		warn(sprintf('Failed to rename %s: %s\n', tmp, error()));
-		unlink(tmp);
-		return false;
-	}
-
-	return true;
-}
-
-function save_json_file(path, data) {
-	let tmp = path + '.tmp';
-
-	if (writefile(tmp, sprintf('%J', data)) == null) {
-		warn(sprintf('Failed to write %s: %s\n', tmp, error()));
-		return false;
-	}
-
-	if (!rename(tmp, path)) {
-		warn(sprintf('Failed to rename %s: %s\n', tmp, error()));
-		unlink(tmp);
-		return false;
-	}
-
-	return true;
-}
 
 const methods = {
 	getHistory: {
@@ -118,10 +85,10 @@ const methods = {
 					return persistent_dir();
 				},
 				save_json_file: function(path, data) {
-					return save_json_file(path, data);
+					return save_file(path, data);
 				},
 				save_empty_file: function(path) {
-					return save_empty_file(path);
+					return save_file(path, {});
 				},
 				unlink: function(path) {
 					return unlink(path);
