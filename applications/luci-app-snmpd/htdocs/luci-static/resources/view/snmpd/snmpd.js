@@ -171,8 +171,8 @@ return L.view.extend({
 
 		go = g.option(form.Flag, 'enabled', _('Enable SNMP'),
 			_('Enable to use SNMP'));
-		go.default = '0';
-		go.rmempty = false;
+		// snmpd.init treats a missing enabled option as enabled
+		go.default = '1';
 
 		const listener = this.parseAgentAddress();
 		const listener_desc = listener ? null :
