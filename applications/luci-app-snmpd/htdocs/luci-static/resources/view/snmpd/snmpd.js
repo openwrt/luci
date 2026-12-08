@@ -376,7 +376,10 @@ return L.view.extend({
 
 		go = g.option(form.Value, 'context', _('Context'),
 			_('The context of the request'));
+		go.value('none', _('None'));
+		go.default = 'none';
 		go.modalonly = true;
+		go.rmempty = false;
 
 		go = g.option(form.ListValue, 'version', _('Version'),
 			_('The used version for access configuration'));
