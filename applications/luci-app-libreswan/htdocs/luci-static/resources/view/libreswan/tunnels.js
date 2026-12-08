@@ -210,7 +210,7 @@ return view.extend({
 		o = s.taboption('advanced', form.ListValue, 'dpdaction', _('DPD Action'));
 		o.default = 'restart';
 		o.value('none', _('None'));
-		o.value('clear', _('Clear'));
+		o.value('clear', _('Clear', 'DPD Action'));
 		o.value('hold', _('Hold'));
 		o.value('restart', _('Restart'));
 		o.modalonly = true;
