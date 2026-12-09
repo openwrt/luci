@@ -928,37 +928,7 @@ return view.extend({
 		so.rmempty  = true;
 		so.cfgvalue = function(section) {
 			const macs = uci.get('dhcp', section, 'mac');
-			let formattedMacs;
-			let hint, entry;
-
-			if(!Array.isArray(macs)){
-				formattedMacs = expandAndFormatMAC(L.toArray(macs));
-			} else {
-				formattedMacs = expandAndFormatMAC(macs);
-			}
-
-			if (!macdata) {
-				return formattedMacs;
-			}
-
-
-			if (Array.isArray(formattedMacs)){
-				for (let mac in formattedMacs) {
-					entry = formattedMacs[mac].toLowerCase();
-					if (macdata[entry]) {
-						hint = macdata[entry].vendor ? macdata[entry].vendor : null;
-						formattedMacs[mac] += ` (${hint})`;
-					}
-				}
-				return formattedMacs;
-			}
-
-			if (formattedMacs) {
-				entry = formattedMacs[0].toLowerCase();
-				hint = macdata[entry].vendor ? macdata[entry].vendor : null;
-				formattedMacs[0] += ` (${hint})`;
-			}
-			return formattedMacs;
+			return expandAndFormatMAC(L.toArray(macs));
 		};
 		so.validate = function(section_id, value) {
 			// check MAC isn't in use in other host entries
