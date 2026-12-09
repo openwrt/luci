@@ -6,6 +6,8 @@
 'require uci';
 'require network';
 
+const UPDATE_OUI = '/usr/sbin/arp-scan-update-oui';
+
 return view.extend({
 	handleCommand(exec, args) {
 		const buttons = document.querySelectorAll('.diag-action > .cbi-button');
@@ -49,9 +51,79 @@ return view.extend({
 	},
 
 	handleArpScan(ev, cmd) {
+		if (cmd == 'update-oui')
+			return this.handleOuiUpdate(ev);
+
 		const addr = ev.currentTarget.parentNode.previousSibling.value;
 
 		return this.handleCommand('arp-scan', [ '-l', '-I', addr ]);
+	},
+
+	formatOuiStatus(st) {
+		const db = st?.database;
+
+		if (!db?.exists)
+			return _('The MAC vendor database is not installed.');
+
+		return _('Current database: %d entries, generated %s').format(db.entries,
+			db.generated || new Date(db.mtime * 1000).toLocaleString());
+	},
+
+	formatOuiLog(st) {
+		const last = st?.last_update;
+		const lines = (last?.log ?? []).map((e) =>
+			'[%s] %s'.format(new Date(e.time * 1000).toLocaleTimeString(), e.msg));
+
+		if (st?.running && last?.received)
+			lines.push('      ' + _('%d KiB received…').format(last.received / 1024));
+
+		return lines.join('\n');
+	},
+
+	async waitOuiUpdate(out) {
+		for (;;) {
+			await new Promise((resolve) => window.setTimeout(resolve, 1000));
+
+			const st = await fs.exec_direct(UPDATE_OUI, [ '--status' ], 'json');
+
+			out.textContent = this.formatOuiLog(st) || out.textContent;
+			out.scrollTop = out.scrollHeight;
+
+			if (!st.running)
+				return st;
+		}
+	},
+
+	handleOuiUpdate(ev) {
+		const buttons = document.querySelectorAll('.diag-action > .cbi-button');
+		const out = document.querySelector('textarea');
+		const status = document.querySelector('.diag-arpscan');
+
+		for (const button of buttons)
+			button.setAttribute('disabled', 'true');
+
+		out.textContent = _('Updating the MAC vendor database from the IEEE registry…');
+
+		return fs.exec(UPDATE_OUI, [ '--background' ]).then((res) => {
+			if (res.code != 0)
+				throw new Error(res.stderr?.trim() || _('The update could not be started'));
+
+			return this.waitOuiUpdate(out);
+		}).then((st) => {
+			const last = st.last_update;
+
+			this.ouiStatus = st;
+			status.setAttribute('title', this.formatOuiStatus(st));
+
+			/* the updater logs its own errors, except when it got killed */
+			if (last?.state != 'done' && last?.log?.[last.log.length - 1]?.msg != 'Error: ' + last?.error)
+				throw new Error(last?.error || _('Unknown error'));
+		}).catch((err) => {
+			out.textContent += '\n' + _('Updating the MAC vendor database failed: %s').format(err.message || err);
+		}).finally(() => {
+			for (const button of buttons)
+				button.removeAttribute('disabled');
+		});
 	},
 
 	load() {
@@ -60,11 +132,42 @@ return view.extend({
 			L.resolveDefault(fs.stat('/bin/traceroute6') || fs.stat('/usr/bin/traceroute6'), false),
 			L.resolveDefault(fs.stat('/usr/bin/arp-scan'), false),
 			network.getDevices(),
-			uci.load('luci')
+			uci.load('luci'),
+			L.resolveDefault(fs.exec_direct(UPDATE_OUI, [ '--status' ], 'json'), null)
 		]);
 	},
 
-	render([has_ping6, has_traceroute6, has_arpscan, devices]) {
+	renderArpScanButton() {
+		const node = new ui.ComboButton('arp-scan', {
+			'arp-scan': _('Arp-scan'),
+			'update-oui': _('Update vendor database')
+		}, {
+			'click': ui.createHandlerFn(this, 'handleArpScan'),
+			'classes': {
+				'arp-scan': 'btn cbi-button cbi-button-action',
+				'update-oui': 'btn cbi-button cbi-button-action'
+			}
+		}).render();
+
+		/* show the current database while the update action is selected */
+		node.addEventListener('cbi-dropdown-change', (ev) => {
+			const out = document.querySelector('textarea');
+
+			if (ev.detail.instance.getValue() == 'update-oui') {
+				out.textContent = this.ouiInfo = '[%s] %s'.format(
+					new Date().toLocaleTimeString(), this.formatOuiStatus(this.ouiStatus));
+			}
+			else if (out.textContent == this.ouiInfo) {
+				out.textContent = '';
+			}
+		});
+
+		return node;
+	},
+
+	render([has_ping6, has_traceroute6, has_arpscan, devices, , oui_status]) {
+		this.ouiStatus = oui_status;
+
 		const dns_host = uci.get('luci', 'diag', 'dns') || 'openwrt.org';
 		const ping_host = uci.get('luci', 'diag', 'ping') || 'openwrt.org';
 		const route_host = uci.get('luci', 'diag', 'route') || 'openwrt.org';
@@ -131,7 +234,7 @@ return view.extend({
 						])
 					]),
 
-					has_arpscan ? E('td', { 'class': 'td left' }, [
+					has_arpscan ? E('td', { 'class': 'td left', 'style': 'overflow:initial' }, [
 						E('select', {
 							'style': 'margin:5px 0'
 						}, devices.map((device) => {
@@ -140,8 +243,11 @@ return view.extend({
 
 							return E('option', { 'value': device.getName() }, [ device.getI18n() ]);
 						})),
-						E('span', { 'class': 'diag-action' }, [
-							E('button', {
+						E('span', {
+							'class': 'diag-action diag-arpscan',
+							'title': oui_status ? this.formatOuiStatus(oui_status) : null
+						}, [
+							oui_status ? this.renderArpScanButton() : E('button', {
 								'class': 'cbi-button cbi-button-action',
 								'click': ui.createHandlerFn(this, 'handleArpScan')
 							}, [ _('Arp-scan') ])
