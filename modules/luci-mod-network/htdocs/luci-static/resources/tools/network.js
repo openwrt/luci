@@ -179,6 +179,12 @@ var cbiFlagTristate = form.ListValue.extend({
 		return this.super('load', [section_id]);
 	},
 
+	cfgvalue(section_id, set_value) {
+		const val = this.super('cfgvalue', arguments);
+
+		return (val == '0' || val == '1') ? val + '!' : val;
+	},
+
 	write(section_id, formvalue) {
 		if (formvalue == '1!')
 			return this.super('write', [section_id, '1']);
@@ -196,7 +202,7 @@ var cbiFlagTristate = form.ListValue.extend({
 			this.vallist[0] = sysdef ? _('automatic (enabled)') : _('automatic (disabled)');
 		}
 
-		return this.super('renderWidget', [section_id, option_index, cfgvalue ? cfgvalue + '!' : null]);
+		return this.super('renderWidget', [section_id, option_index, cfgvalue]);
 	}
 });
 
