@@ -1497,7 +1497,9 @@ return baseclass.extend({
 				if (s == section_id)
 					continue;
 
-				if (uci.get('network', s, 'vlan') == value)
+				const other = this.section.formvalue(s, 'vlan') ?? uci.get('network', s, 'vlan');
+
+				if (other == value)
 					return _('The VLAN ID must be unique');
 			}
 
