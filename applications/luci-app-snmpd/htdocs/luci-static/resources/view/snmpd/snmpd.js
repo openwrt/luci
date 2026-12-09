@@ -842,6 +842,10 @@ return L.view.extend({
 			_('SNMP Settings'),
 			_('On this page you may configure SNMP settings'));
 
+		/* the section is optional in the init script, create it if it is missing */
+		if (!uci.get_first('snmpd', 'snmpd'))
+			uci.add('snmpd', 'snmpd', 'general');
+
 		s = m.section(form.TypedSection, 'snmpd');
 		s.anonymous = true;
 		s.addremove = false;
