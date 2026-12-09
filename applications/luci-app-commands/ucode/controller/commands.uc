@@ -4,7 +4,6 @@
 'use strict';
 
 import { basename, mkstemp, popen } from 'fs';
-import { urldecode } from 'luci.http';
 
 // Decode a given string into arguments following shell quoting rules
 // [[abc\ def "foo\"bar" abc'def']] -> [[abc def]] [[foo"bar]] [[abcdef]]
@@ -124,7 +123,7 @@ function parse_cmdline(cmdid, args) {
 
 		if (cmd?.param == '1') {
 			if (length(args))
-				push(argv, ...(parse_args(urldecode(args)) ?? []));
+				push(argv, ...(parse_args(args) ?? []));
 			else if (length(args = http.formvalue('args')))
 				push(argv, ...(parse_args(args) ?? []));
 		}
