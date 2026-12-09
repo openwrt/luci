@@ -796,7 +796,9 @@ return view.extend({
 	},
 
 	checkLegacyRules(ipt4save, ipt6save) {
-		if (ipt4save.match(/\n-A /) || ipt6save.match(/\n-A /)) {
+		const legacy = /\n-A |\n:(INPUT|FORWARD|OUTPUT|PREROUTING|POSTROUTING) (?!ACCEPT)[A-Z]+ /;
+
+		if (legacy.test(ipt4save) || legacy.test(ipt6save)) {
 			ui.addNotification(_('Legacy rules detected'), [
 				E('p', _('There are legacy iptables rules present on the system. Mixing iptables and nftables rules is discouraged and may lead to incomplete traffic filtering.')),
 				E('button', {
