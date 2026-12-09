@@ -9,6 +9,7 @@
 "require form";
 "require rpc";
 "require view";
+"require tools.widgets as widgets";
 "require https-dns-proxy.status as hdp";
 /* globals hdp */
 
@@ -126,7 +127,7 @@ return view.extend({
 			"force_dns",
 			_("Force Router DNS"),
 			_(
-				"Forces Router DNS use on local devices, also known as DNS Hijacking. Only works on `lan` interface by default (%smore information%s)."
+				"Forces Router DNS use on local devices, also known as DNS Hijacking. Applies to the firewall zones selected below (%smore information%s)."
 			).format(
 				'<a href="' + pkg.URL + "#force_dns" + '" target="_blank">',
 				"</a>"
@@ -135,6 +136,27 @@ return view.extend({
 		o.value("0", _("Let local devices use their own DNS servers if set"));
 		o.value("1", _("Force Router DNS server to all local devices"));
 		o.default = "1";
+
+		o = s.taboption(
+			"service",
+			widgets.ZoneSelect,
+			"force_dns_src_interface",
+			_("Force Router DNS Zones"),
+			_(
+				"Firewall zones where DNS requests are intercepted, for example guest or IoT zones (%smore information%s)."
+			).format(
+				'<a href="' +
+				pkg.URL +
+				"#force_dns_src_interface" +
+				'" target="_blank">',
+				"</a>"
+			)
+		);
+		o.multiple = true;
+		o.nocreate = true;
+		o.default = "lan";
+		o.retain = true;
+		o.depends("force_dns", "1");
 
 		o = s.taboption(
 			"service",
