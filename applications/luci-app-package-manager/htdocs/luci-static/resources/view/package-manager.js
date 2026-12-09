@@ -467,39 +467,58 @@ function handleI18nFilter(ev)
 	display(document.querySelector('input[name="filter"]').value);
 }
 
-function orderOf(c)
-{
-	if (c === '~')
-		return -1;
-	else if (c === '' || c >= '0' && c <= '9')
-		return 0;
-	else if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'))
-		return c.charCodeAt(0);
-	else
-		return c.charCodeAt(0) + 256;
+const suffixOrder = {
+	alpha: -4, beta: -3, pre: -2, rc: -1,
+	cvs: 1, svn: 2, git: 3, hg: 4, p: 5
+};
+
+function parseVersion(ver) {
+	const m = String(ver || '').match(/^([0-9]+(?:\.[0-9]+)*)([a-z]?)((?:_(?:alpha|beta|pre|rc|cvs|svn|git|hg|p)[0-9]*)*)(?:~[0-9a-f]+)?(?:-r([0-9]+))?$/);
+
+	if (!m)
+		return null;
+
+	return {
+		nums: m[1].split('.').map(n => parseInt(n, 10)),
+		letter: m[2],
+		suffixes: (m[3].match(/_[a-z]+[0-9]*/g) || []).map(x => {
+			const sm = x.match(/^_([a-z]+)([0-9]*)$/);
+			return [ suffixOrder[sm[1]], sm[2] ? parseInt(sm[2], 10) : 0 ];
+		}),
+		rev: m[4] ? parseInt(m[4], 10) : 0
+	};
 }
 
+function cmp(a, b) {
+	return a < b ? -1 : (a > b ? 1 : 0);
+}
+
+/* Compare versions following the apk version ordering */
 function compareVersion(val, ref) {
-	// 1. Split into parts by dots or any non-digit sequences
-	const vParts = (val || '').split(/[^0-9]+/);
-	const rParts = (ref || '').split(/[^0-9]+/);
+	const v = parseVersion(val), r = parseVersion(ref);
 
-	// 2. Filter out empty strings caused by leading/trailing non-digits
-	const v = vParts.filter(x => x.length > 0);
-	const r = rParts.filter(x => x.length > 0);
+	if (!v || !r)
+		return String(val || '').localeCompare(String(ref || ''), undefined, { numeric: true });
 
-	const maxLen = Math.max(v.length, r.length);
+	for (let i = 0; i < Math.max(v.nums.length, r.nums.length); i++) {
+		if (v.nums[i] == null) return -1;
+		if (r.nums[i] == null) return 1;
 
-	for (let i = 0; i < maxLen; i++) {
-		// Convert to integer (base 10) to automatically ignore leading zeros
-		const vNum = parseInt(v[i] || 0, 10);
-		const rNum = parseInt(r[i] || 0, 10);
-
-		if (vNum > rNum) return 1;
-		if (vNum < rNum) return -1;
+		const c = cmp(v.nums[i], r.nums[i]);
+		if (c) return c;
 	}
 
-	return 0;
+	let c = cmp(v.letter, r.letter);
+	if (c) return c;
+
+	for (let i = 0; i < Math.max(v.suffixes.length, r.suffixes.length); i++) {
+		const vs = v.suffixes[i] || [ 0, 0 ], rs = r.suffixes[i] || [ 0, 0 ];
+
+		c = cmp(vs[0], rs[0]) || cmp(vs[1], rs[1]);
+		if (c) return c;
+	}
+
+	return cmp(v.rev, r.rev);
 }
 
 function versionSatisfied(ver, ref, vop)
