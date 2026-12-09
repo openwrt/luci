@@ -3338,6 +3338,7 @@ const UIFileUpload = UIElement.extend(/** @lends LuCI.ui.FileUpload.prototype */
 		var cancelBtn = E('button', {
 			'type': 'button',
 			'class': 'btn cbi-button',
+			'data-modal-cancel': true,
 			'click': () => UI.prototype.hideModal(),
 		}, _('Cancel'));
 
@@ -4548,7 +4549,7 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 	 */
 	cancelModal(ev) {
 		if (ev.key == 'Escape') {
-			const btn = modalDiv.querySelector('.right > button, .right > .btn, .button-row > .btn');
+			const btn = modalDiv.querySelector('[data-modal-cancel], .right > .cbi-button-neutral, .button-row > .cbi-button-neutral');
 
 			if (btn)
 				btn.click();
@@ -5262,6 +5263,7 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 					E('div', { 'class': 'right', 'style': 'flex:1' }, [
 						E('button', {
 							'class': 'btn',
+							'data-modal-cancel': true,
 							'click': function() {
 								UI.prototype.hideModal();
 								rejectFn(new Error(_('Upload has been cancelled')));
@@ -5649,6 +5651,7 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 							E('div', { 'class': 'button-row' }, [
 								E('button', {
 									'class': 'btn',
+									'data-modal-cancel': true,
 									'click': L.bind(UI.prototype.changes.displayStatus, UI.prototype.changes, false)
 								}, [ _('Dismiss') ]), ' ',
 								E('button', {
@@ -5790,6 +5793,7 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 						E('div', { 'class': 'button-row' }, [
 							E('button', {
 								'class': 'btn cbi-button',
+								'data-modal-cancel': true,
 								'click': rejectFn,
 							}, [ _('Cancel') ]), ' ',
 							E('button', {

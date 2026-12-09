@@ -2271,6 +2271,7 @@ return view.extend({
 					' ',
 					E('button', {
 						'class': 'btn',
+						'data-modal-cancel': true,
 						'click': L.bind(this.handleScanAbort, this)
 					}, _('Dismiss'))
 				])
