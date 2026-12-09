@@ -18,7 +18,7 @@ function validateHostname(sid, s) {
 	const labels = s.replace(/^\*?\.?|\.$/g, '').split(/\./);
 
 	for (const label of labels) {
-		if (!label.match(/^[a-z0-9_](?:[a-z0-9-]{0,61}[a-z0-9])?$/i))
+		if (!label.match(/^[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?$/i))
 			return _('Expecting: %s').format(_('valid hostname'));
 	}
 
