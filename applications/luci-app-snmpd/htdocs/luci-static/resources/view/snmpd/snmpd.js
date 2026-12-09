@@ -408,8 +408,16 @@ return L.view.extend({
 					_('IPMask'),
 					_('Prefix'));
 				mask.rmempty = false;
-				mask.datatype = 'and(ip6prefix, ip4prefix)';
-				mask.size = 2;
+				mask.size = 3;
+				mask.validate = function(section_id, value) {
+					const src = community_src.formvalue(section_id) || '';
+
+					if (!/^\d+$/.test(value))
+						return _('Expecting: %s').format(_('valid prefix length'));
+
+					return (src.indexOf(':') > -1 ? +value <= 128 : +value <= 32) ||
+						_('Expecting: %s').format(_('valid prefix length'));
+				};
 			}
 		}
 
