@@ -782,21 +782,20 @@ const ValidatorFactory = baseclass.extend(/** @lends LuCI.validation.ValidatorFa
 			if (m == null)
 				return this.assert(false, multicast ? _('valid multicast MAC address range') : _('valid MAC address range'));
 
-			if (m[1]) {
-				mac1 = tonumber(m[1]);
-				valid = this.apply('macaddr', m[1], [multicast]);
-				if (!valid)
-					return this.assert(false, multicast ? _('valid multicast MAC address') : _('valid MAC address'));
-			}
+			const orig = this.value;
 
-			if (m[2]) {
-				mac2 = tonumber(m[2]);
-				valid = this.apply('macaddr', m[2], [multicast]);
-				if (!valid)
-					return this.assert(false, multicast ? _('valid multicast MAC address') : _('valid MAC address'));
-			}
+			mac1 = tonumber(m[1]);
+			mac2 = tonumber(m[2]);
 
-			return this.assert(mac1 < mac2, multicast ? _('valid multicast MAC address range') : _('valid MAC address range'));
+			valid = this.apply('macaddr', m[1], [multicast]) &&
+				this.apply('macaddr', m[2], [multicast]);
+
+			this.value = orig;
+
+			if (!valid)
+				return this.assert(false, multicast ? _('valid multicast MAC address') : _('valid MAC address'));
+
+			return this.assert(mac1 <= mac2, multicast ? _('valid multicast MAC address range') : _('valid MAC address range'));
 		},
 
 		/**
