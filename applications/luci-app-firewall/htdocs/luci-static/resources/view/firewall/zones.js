@@ -130,6 +130,13 @@ return view.extend({
 		o.modalonly = true;
 		o.rmempty = false;
 		o.datatype = fw4 ? 'ucifw4zonename' : 'and(ucifw4zonename,maxlength(11))';
+		o.validate = function(section_id, value) {
+			for (const z of uci.sections('firewall', 'zone'))
+				if (z['.name'] != section_id && z.name == value)
+					return _('The zone name is already used by another zone');
+
+			return true;
+		};
 		o.write = function(section_id, formvalue) {
 			const cfgvalue = this.cfgvalue(section_id);
 
