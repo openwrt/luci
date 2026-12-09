@@ -196,20 +196,15 @@ return L.view.extend({
 		g.addremove = false;
 
 		function snmpd_sys_cfgvalue(section) {
-			const s = uci.get_first('snmpd', 'system');
-			return s && uci.get('snmpd', s['.name'], this.option || '');
+			return uci.get('snmpd', section, this.option || '');
 		};
 
 		function snmpd_sys_remove(section) {
-			const s = uci.get_first('snmpd', 'system');
-			if (s)
-				uci.unset('snmpd', s['.name'], this.option);
+			uci.unset('snmpd', section, this.option);
 		};
 
 		function snmpd_sys_write(section, value) {
-			const s = uci.get_first('snmpd', 'system');
-			const sid = s ? s['.name'] : uci.add('snmpd', 'system');
-			uci.set('snmpd', sid, this.option, value);
+			uci.set('snmpd', section, this.option, value);
 		};
 
 		go = g.option(form.Value, 'sysName', _('Name'),
