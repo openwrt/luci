@@ -521,7 +521,7 @@ return L.view.extend({
 
 		o = s.taboption(tab, form.SectionValue, '__v3__',
 			form.GridSection, 'v3',
-			null, _('Here you can configure SNMPv3 settings'));
+			null, _('Here you can configure SNMPv3 settings. Note that these accounts are only active if the SNMP version in the general settings includes SNMPv3.'));
 
 		g = o.subsection;
 		g.anonymous = true;
