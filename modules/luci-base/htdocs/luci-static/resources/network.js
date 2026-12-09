@@ -3499,7 +3499,7 @@ Device = baseclass.extend(/** @lends LuCI.network.Device.prototype */ {
 		if (this.dev.parent)
 			return Network.prototype.instantiateDevice(this.dev.parent);
 
-		if ((this.config.type == '8021q' || this.config.type == '802ad') && typeof(this.config.ifname) == 'string')
+		if ((this.config.type == '8021q' || this.config.type == '8021ad') && typeof(this.config.ifname) == 'string')
 			return Network.prototype.instantiateDevice(this.config.ifname);
 
 		return null;
