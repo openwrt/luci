@@ -27,9 +27,12 @@ return L.view.extend({
 			testlibssl(),
 			testsnmptrapd(),
 			uci.load('snmpd').then(function() {
-				// The section is optional for snmpd.init, add it to make the page editable
+				// The sections are optional for snmpd.init, add them to make the page editable
 				if (!uci.get_first('snmpd', 'snmpd'))
 					uci.add('snmpd', 'snmpd', 'general');
+
+				if (!uci.get_first('snmpd', 'system'))
+					uci.add('snmpd', 'system');
 			}),
 		]);
 	},
@@ -258,7 +261,7 @@ return L.view.extend({
 	},
 
 	populateSystemSettings: function(tab, s) {
-		let g, go, o;
+		let g, o;
 
 		o = s.taboption('general', form.SectionValue, '__general__',
 			form.TypedSection, 'system', null,
@@ -268,40 +271,14 @@ return L.view.extend({
 		g.anonymous = true;
 		g.addremove = false;
 
-		function snmpd_sys_cfgvalue(section) {
-			const s = uci.get_first('snmpd', 'system');
-			return s && uci.get('snmpd', s['.name'], this.option || '');
-		};
-
-		function snmpd_sys_remove(section) {
-			const s = uci.get_first('snmpd', 'system');
-			if (s)
-				uci.unset('snmpd', s['.name'], this.option);
-		};
-
-		function snmpd_sys_write(section, value) {
-			const s = uci.get_first('snmpd', 'system');
-			const sid = s ? s['.name'] : uci.add('snmpd', 'system');
-			uci.set('snmpd', sid, this.option, value);
-		};
-
-		go = g.option(form.Value, 'sysName', _('Name'),
+		g.option(form.Value, 'sysName', _('Name'),
 			_('System Name'));
-		go.cfgvalue = snmpd_sys_cfgvalue;
-		go.write = snmpd_sys_write;
-		go.remove = snmpd_sys_remove;
 
-		go = g.option(form.Value, 'sysContact', _('Contact'),
+		g.option(form.Value, 'sysContact', _('Contact'),
 			_('System contact'));
-		go.cfgvalue = snmpd_sys_cfgvalue;
-		go.write = snmpd_sys_write;
-		go.remove = snmpd_sys_remove;
 
-		go = g.option(form.Value, 'sysLocation', _('Location'),
+		g.option(form.Value, 'sysLocation', _('Location'),
 			_('System location'));
-		go.cfgvalue = snmpd_sys_cfgvalue;
-		go.write = snmpd_sys_write;
-		go.remove = snmpd_sys_remove;
 	},
 
 	populateAdvancedSettings(tab, s) {
