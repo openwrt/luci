@@ -540,6 +540,10 @@ return L.view.extend({
 		go.value('no', _('No'));
 		go.value('yes', _('Yes'));
 		go.default = 'no';
+		go.cfgvalue = function(section_id) {
+			return uci.get('snmpd', section_id, 'RestrictOID') ||
+				(uci.get('snmpd', section_id, 'RestrictedOID') ? 'yes' : 'no');
+		};
 		go.optional = false;
 		go.rmempty = false;
 
