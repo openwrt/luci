@@ -61,7 +61,7 @@ return L.view.extend({
 
 		go = g.option(form.Flag, 'enabled', _('Enable SNMP'),
 			_('Enable to use SNMP'));
-		go.default = '0';
+		go.default = '1';
 		go.rmempty = false;
 
 		this.ip_protocol = g.option(form.ListValue, 'ip_protocol', _('IP version'));
