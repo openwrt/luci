@@ -395,11 +395,18 @@ return network.registerProtocol('wireguard', {
 					for (let pconf of config.peers) {
 						if (pconf.peer_publickey == pub) {
 							uci.set('network', sid, 'preshared_key', pconf.peer_presharedkey);
-							uci.set('network', sid, 'allowed_ips', pconf.peer_allowedips);
 							uci.set('network', sid, 'persistent_keepalive', pconf.peer_persistentkeepalive);
 							break;
 						}
 					}
+
+					/* the peer may use the addresses assigned to the imported interface */
+					if (config.interface_address)
+						uci.set('network', sid, 'allowed_ips', config.interface_address.map(function(addr) {
+							const ip = addr.split('/')[0];
+
+							return ip + (ip.indexOf(':') > -1 ? '/128' : '/32');
+						}));
 
 					return s.map.save(null, true);
 				}).then(function() {
