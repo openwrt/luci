@@ -42,7 +42,8 @@ function parse_args(str) {
 			const m = ismeta(byte);
 
 			if (esc) {
-				if (!m)
+				// Backslashes only stay verbatim in double quotes before non-special characters
+				if (quote == 34 && !m && byte != 34)
 					push(res, 92);
 
 				push(res, byte);
