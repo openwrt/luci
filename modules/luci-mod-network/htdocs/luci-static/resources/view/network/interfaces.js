@@ -312,6 +312,8 @@ function has_peerdns(proto) {
 	switch (proto) {
 	case 'dhcp':
 	case 'dhcpv6':
+	case '3g':
+	case 'ncm':
 	case 'qmi':
 	case 'ppp':
 	case 'pppoe':
