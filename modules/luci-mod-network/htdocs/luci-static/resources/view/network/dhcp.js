@@ -17,6 +17,26 @@ const listServices = rpc.declare({
 	expect: { '': {} }
 });
 
+function configureDnsmasqNetworkSelect(option) {
+	option.multiple = true;
+	option.nocreate = true;
+	option.keepunknown = true;
+	option.createlabel = _('custom');
+	// dnsmasq entries may be device names as well as UCI network names.
+	option.dropdownDatatype = 'list(string)';
+
+	option.formvalue = function(section_id) {
+		const selected = form.AbstractValue.prototype.formvalue.call(this, section_id);
+		if (selected == null)
+			return selected;
+
+		const configured = L.toArray(this.cfgvalue(section_id));
+		// The dropdown sorts its choices. Keep the UCI order of retained entries.
+		return configured.filter(name => selected.includes(name))
+			.concat(selected.filter(name => !configured.includes(name)));
+	};
+}
+
 /* Return a form element showing a lease table made by makeTable, filled by the poll in render() */
 function leaseStatus(makeTable, title, id) {
 	return form.DummyValue.extend({
@@ -369,8 +389,7 @@ return view.extend({
 		o = s.taboption('devices', widgets.NetworkSelect, 'interface',
 			_('Listen interfaces'),
 			_('Listen only on the specified interfaces, and loopback if not excluded explicitly.'));
-		o.multiple = true;
-		o.nocreate = true;
+		configureDnsmasqNetworkSelect(o);
 
 		o = s.taboption('devices', widgets.IPSelect, 'listen_address',
 			_('Listen addresses'),
@@ -381,8 +400,7 @@ return view.extend({
 			_('Exclude interfaces'),
 			_('Do not listen on the specified interfaces.'));
 		o.loopback = true;
-		o.multiple = true;
-		o.nocreate = true;
+		configureDnsmasqNetworkSelect(o);
 		// End devices
 
 		// Begin logging
