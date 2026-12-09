@@ -309,6 +309,7 @@ return view.extend({
 				_('List of upstream NTP server candidates with which to synchronize.'));
 			o.datatype = 'host(0)';
 			o.ucisection = 'ntp';
+			o.retain = true;
 			o.depends('enabled', '1');
 			o.load = function(section_id) {
 				return uci.get('system', 'ntp', 'server');
