@@ -189,7 +189,6 @@ return view.extend({
 			return uci.get('firewall', section_id, 'network');
 		};
 		o.write = function(section_id, formvalue) {
-			const name = uci.get('firewall', section_id, 'name');
 			const cfgvalue = this.cfgvalue(section_id);
 			const oldNetworks = L.toArray(cfgvalue);
 			const newNetworks = L.toArray(formvalue);
@@ -200,7 +199,7 @@ return view.extend({
 			if (oldNetworks.join(' ') == newNetworks.join(' '))
 				return;
 
-			const tasks = [ firewall.getZone(name) ];
+			const tasks = [ firewall.getZone(section_id) ];
 
 			if (Array.isArray(formvalue))
 				for (let netname of newNetworks) {
