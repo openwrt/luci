@@ -69,8 +69,7 @@ return L.view.extend({
 		this.ip_protocol.value('ipv6', _('Only IPv6'));
 		this.ip_protocol.value('ipv4/ipv6', _('IPv4 and IPv6'));
 		this.ip_protocol.optional = false;
-		this.ip_protocol.forcewrite = true;
-		this.ip_protocol.default = 'ipv4';
+				this.ip_protocol.default = 'ipv4';
 		this.ip_protocol.rmempty = false;
 
 		this.ip_protocol.cfgvalue = function(section_id) {
@@ -103,10 +102,9 @@ return L.view.extend({
 		go.rmempty = false;
 		go.default = '161';
 		go.datatype = 'port';
-		go.forcewrite = true;
 		go.cfgvalue = function(section_id) {
 			const port = uci.get('snmpd', section_id, 'snmp_port');
-			if (!port)
+			if (port)
 				return port;
 
 			const s = uci.get_first('snmpd', 'agent');
@@ -115,11 +113,14 @@ return L.view.extend({
 			if (!rawAddr)
 				return null;
 
-			const addr = rawAddr.toUpperCase();
-			const match = addr.match(/UDP6?:(\d+)/i);
+			for (const entry of rawAddr.toUpperCase().split(',')) {
+				const match = entry.trim().match(/^UDP6?:(\d+)$/);
 
-			return Array.isArray(match) && match.length > 1 ?
-				match[1] : null;
+				if (match)
+					return match[1];
+			}
+
+			return null;
 		};
 
 		go.write = L.bind(function(protocol, section_id, value) {
