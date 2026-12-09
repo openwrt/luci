@@ -771,32 +771,21 @@ const ValidatorFactory = baseclass.extend(/** @lends LuCI.validation.ValidatorFa
 		},
 
 		macrange(multicast) {
-			const m = this.value.match(/^((?:[a-fA-F0-9]{2}:){5}[a-fA-F0-9]{2})-((?:[a-fA-F0-9]{2}:){5}[a-fA-F0-9]{2})$/);
-			let valid, mac1, mac2;
-
-			let tonumber = (mac) => {
-				const n = mac.replace(/[^a-fA-F0-9]/g, '').toUpperCase();
-				return BigInt('0x' + n);
-			};
+			const value = this.value;
+			const m = value.match(/^((?:[a-fA-F0-9]{2}:){5}[a-fA-F0-9]{2})-((?:[a-fA-F0-9]{2}:){5}[a-fA-F0-9]{2})$/);
+			const message = multicast ? _('valid multicast MAC address range') : _('valid MAC address range');
 
 			if (m == null)
-				return this.assert(false, multicast ? _('valid multicast MAC address range') : _('valid MAC address range'));
+				return this.assert(false, message);
 
-			if (m[1]) {
-				mac1 = tonumber(m[1]);
-				valid = this.apply('macaddr', m[1], [multicast]);
-				if (!valid)
-					return this.assert(false, multicast ? _('valid multicast MAC address') : _('valid MAC address'));
-			}
+			const valid = this.apply('macaddr', m[1], [multicast]) &&
+				this.apply('macaddr', m[2], [multicast]);
+			this.value = value;
+			if (!valid)
+				return false;
 
-			if (m[2]) {
-				mac2 = tonumber(m[2]);
-				valid = this.apply('macaddr', m[2], [multicast]);
-				if (!valid)
-					return this.assert(false, multicast ? _('valid multicast MAC address') : _('valid MAC address'));
-			}
-
-			return this.assert(mac1 < mac2, multicast ? _('valid multicast MAC address range') : _('valid MAC address range'));
+			// Canonical fixed-width hexadecimal addresses sort in numeric order.
+			return this.assert(m[1].toLowerCase() <= m[2].toLowerCase(), message);
 		},
 
 		/**
