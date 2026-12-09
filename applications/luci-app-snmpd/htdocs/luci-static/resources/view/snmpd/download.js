@@ -7,13 +7,6 @@
 
 var mapdata = { actions: {} };
 
-var mibDownload = rpc.declare({
-	object: 'file',
-	method: 'read',
-	params: [ 'path' ],
-	expect: { data : '' },
-});
-
 return L.view.extend({
 	handleMIB: function(name) {
 		const base = '/usr/share/snmp/mibs/';
@@ -23,7 +16,7 @@ return L.view.extend({
 		document.body.appendChild(a);
 		a.style.display = 'none';
 
-		return mibDownload(base + fileName).then(function(res) {
+		return fs.read_direct(base + fileName).then(function(res) {
 			const data = res;
 			const file = new Blob( [data] , { type: 'text/plain'});
 			const fileUrl = window.URL.createObjectURL(file);
