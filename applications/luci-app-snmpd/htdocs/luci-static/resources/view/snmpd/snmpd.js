@@ -151,10 +151,8 @@ return L.view.extend({
 		this.snmp_version.rmempty = false;
 		this.snmp_version.forcewrite = true;
 		this.snmp_version.value('v1/v2c', _('SNMPv1 and SNMPv2c'));
-		if (havesslv3) {
-			this.snmp_version.value('v1/v2c/v3', _('SNMPv1, SNMPv2c and SNMPv3'));
-			this.snmp_version.value('v3', _('Only SNMPv3'));
-		}
+		this.snmp_version.value('v1/v2c/v3', _('SNMPv1, SNMPv2c and SNMPv3'));
+		this.snmp_version.value('v3', _('Only SNMPv3'));
 
 		go = g.option(form.Value, '__agentxsocket', _('AgentX socket path'),
 			_('Empty for disable AgentX'));
@@ -272,9 +270,7 @@ return L.view.extend({
 			_('The used version for the group'));
 		go.value('v1', _('SNMPv1'));
 		go.value('v2c', _('SNMPv2c'));
-		if (havesslv3) {
-			go.value('usm', _('SNMPv3'));
-		}
+		go.value('usm', _('SNMPv3'));
 		go.optional = false;
 		go.rmempty = false;
 
@@ -309,9 +305,7 @@ return L.view.extend({
 		go.value('any', _('Any version'));
 		go.value('v1', _('SNMPv1'));
 		go.value('v2c', _('SNMPv2c'));
-		if (havesslv3) {
-			go.value('usm', _('SNMPv3'));
-		}
+		go.value('usm', _('SNMPv3'));
 		go.optional = false;
 		go.rmempty = false;
 
@@ -458,7 +452,8 @@ return L.view.extend({
 			_('Define security level for SNMPv3'));
 		go.value('noAuthNoPriv', _('without authentication and privacy (noAuthNoPriv)'));
 		go.value('authNoPriv', _('with authentication but without privacy (authNoPriv)'));
-		go.value('authPriv', _('with authentication and privacy (authPriv)'));
+		if (this.havesslv3)
+			go.value('authPriv', _('with authentication and privacy (authPriv)'));
 		go.optional = false;
 		go.cfgvalue = function(section_id) {
 			let sec = uci.get('snmpd', section_id, 'security_level');
@@ -473,13 +468,15 @@ return L.view.extend({
 
 		go = g.option(form.ListValue, 'auth_type',
 			_('Authentication type'));
-		go.value('SHA-512', _('SHA-512'));
-		go.value('SHA-384', _('SHA-384'));
-		go.value('SHA-256', _('SHA-256'));
-		go.value('SHA-224', _('SHA-224'));
-		go.value('SHA', _('SHA'));
+		if (this.havesslv3) {
+			go.value('SHA-512', _('SHA-512'));
+			go.value('SHA-384', _('SHA-384'));
+			go.value('SHA-256', _('SHA-256'));
+			go.value('SHA-224', _('SHA-224'));
+			go.value('SHA', _('SHA'));
+		}
 		go.value('MD5', _('MD5'));
-		go.default = 'SHA-256';
+		go.default = this.havesslv3 ? 'SHA-256' : 'MD5';
 		go.modalonly = true;
 		go.rmempty = false;
 		go.depends({'security_level': 'noAuthNoPriv', '!reverse': true});
@@ -838,6 +835,9 @@ return L.view.extend({
 	render: function([havesslv3, havesnmptrapd]) {
 		let m, s, o, g, go;
 
+		/* OpenSSL only provides the SHA and AES/DES algorithms, SNMPv3 itself is always available */
+		this.havesslv3 = havesslv3;
+
 		m = new form.Map('snmpd',
 			_('SNMP Settings'),
 			_('On this page you may configure SNMP settings'));
@@ -865,27 +865,23 @@ return L.view.extend({
 		this.populateV1V2CSettings('access_HostIP',
 			_('Communities via IP-Address range'), 'HostIP', s);
 
-		if (havesslv3) {
-			s.tab('v3', _('SNMPv3'));
-			this.populateV3Settings('v3', s);
-		}
+		s.tab('v3', _('SNMPv3'));
+		this.populateV3Settings('v3', s);
 
 		s.tab('traps', _('Traps', 'SNMP'));
 		this.populateTrapsSettings('trap_HostName', 'Traps via Hostname',
 			s, 'HostName');
 		this.populateTrapsSettings('trap_HostIP', 'Traps via IP-Address',
 			s, 'HostIP');
-		if (havesslv3)
-			this.populateV3TrapsSettings('trapsess_v3',
-				_('Traps via SNMPv3'), s);
+		this.populateV3TrapsSettings('trapsess_v3',
+			_('Traps via SNMPv3'), s);
 
 		s.tab('log', _('Logging'));
 		this.populateLogSettings('log', s);
 
 		if (havesnmptrapd) {
 			s.tab('trapd', _('Trap Receiver'));
-			if (havesslv3)
-				this.populateTrapdV3Settings('trapd', s);
+			this.populateTrapdV3Settings('trapd', s);
 			this.populateTrapdLogSettings('trapd', s);
 		}
 
