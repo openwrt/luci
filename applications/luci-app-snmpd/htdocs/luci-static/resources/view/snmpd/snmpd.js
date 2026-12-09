@@ -162,6 +162,9 @@ return L.view.extend({
 		go.forcewrite = true;
 		go.cfgvalue = function(section_id) {
 			const s = uci.get_first('snmpd', 'agentx');
+			if (!s)
+				return null;
+
 			let socket = uci.get('snmpd', s['.name'], 'agentxsocket');
 			if (!socket)
 				socket = this.default;
