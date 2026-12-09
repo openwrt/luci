@@ -1226,6 +1226,8 @@ function updateLists(data)
 		parsePackageData(data[1], packages.available);
 		parsePackageData(data[2], packages.installed);
 
+		languages.splice(0, languages.length, 'en');
+
 		for (let pkgname in packages.installed.pkgs)
 			if (pkgname.indexOf('luci-i18n-base-') === 0)
 				languages.push(pkgname.substring(15));
