@@ -9,7 +9,7 @@ include $(TOPDIR)/rules.mk
 PKG_NAME:=rpcd-mod-luci
 PKG_VERSION:=20261205
 PKG_RELEASE:=1
-PKG_MAINTAINER:=Jo-Philipp Wich <jo@mein.io>
+PKG_MAINTAINER:=
 
 PKG_LICENSE:=Apache-2.0
 
