@@ -513,14 +513,18 @@ const ValidatorFactory = baseclass.extend(/** @lends LuCI.validation.ValidatorFa
 		/**
 		 * Assert an IPv4 address.
 		 * @function LuCI.validation.ValidatorFactory.types#ip4addr
-		 * @param {string} [nomask] reject a `/x` netmask.
+		 * @param {string} [nomask] reject a `/x` netmask, or only allow
+		 * a numeric prefix length if set to `prefixonly`.
 		 * @returns {@link LuCI.validation.Validator#assert assert()} {boolean}
 		 */
 		ip4addr(nomask) {
-			const re = nomask ? /^(\d+\.\d+\.\d+\.\d+)$/ : /^(\d+\.\d+\.\d+\.\d+)(?:\/(\d+\.\d+\.\d+\.\d+)|\/(\d{1,2}))?$/;
+			const prefixonly = (nomask === 'prefixonly');
+			const re = prefixonly ? /^(\d+\.\d+\.\d+\.\d+)(?:\/()(\d{1,2}))?$/ :
+				nomask ? /^(\d+\.\d+\.\d+\.\d+)$/ : /^(\d+\.\d+\.\d+\.\d+)(?:\/(\d+\.\d+\.\d+\.\d+)|\/(\d{1,2}))?$/;
 			const m = this.value.match(re);
 
 			return this.assert(m && this.factory.parseIPv4(m[1]) && (m[2] ? this.factory.parseIPv4(m[2]) : (m[3] ? this.apply('ip4prefix', m[3]) : true)),
+				prefixonly ? _('valid IPv4 address or address with prefix length') :
 				nomask ? _('valid IPv4 address') : _('valid IPv4 address or network'));
 		},
 
