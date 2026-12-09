@@ -2418,7 +2418,13 @@ return view.extend({
 
 				const htmodes = radioDev.getHTModes();
 
-				if (bss.vht_operation && htmodes && htmodes.indexOf('VHT20') !== -1) {
+				/* do not downgrade HE/EHT radio configurations to VHT/HT */
+				const keep_htmode = /^(HE|EHT)/.test(uci.get('wireless', radioDev.getName(), 'htmode') || '');
+
+				if (keep_htmode) {
+					/* leave htmode untouched */
+				}
+				else if (bss.vht_operation && htmodes && htmodes.indexOf('VHT20') !== -1) {
 					for (let w = bss.vht_operation.channel_width; w >= 20; w /= 2) {
 						if (htmodes.indexOf('VHT'+w) !== -1) {
 							uci.set('wireless', radioDev.getName(), 'htmode', 'VHT'+w);
@@ -2429,9 +2435,6 @@ return view.extend({
 				else if (bss.ht_operation && htmodes && htmodes.indexOf('HT20') !== -1) {
 					const w = (bss.ht_operation.secondary_channel_offset == 'no secondary') ? 20 : 40;
 					uci.set('wireless', radioDev.getName(), 'htmode', 'HT'+w);
-				}
-				else {
-					uci.unset('wireless', radioDev.getName(), 'htmode');
 				}
 
 				uci.set('wireless', radioDev.getName(), 'channel', bss.channel);
