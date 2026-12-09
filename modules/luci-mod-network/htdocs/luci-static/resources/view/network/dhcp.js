@@ -971,7 +971,7 @@ return view.extend({
 			const lower_mac = mac.toLowerCase();
 			if (macdata)
 				vendor = macdata[lower_mac] ? macdata[lower_mac].vendor : null;
-			const hint = vendor || hosts[mac].name || L.toArray(hosts[mac].ipaddrs || hosts[mac].ipv4)[0];
+			const hint = [ vendor, hosts[mac].name || L.toArray(hosts[mac].ipaddrs || hosts[mac].ipv4)[0] ].filter(Boolean).join(', ');
 			so.value(mac, hint ? '%s (%s)'.format(mac, hint) : mac);
 		});
 
