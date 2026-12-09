@@ -435,6 +435,8 @@ return L.view.extend({
 			_('OID'),
 			_('Restrict to the following OID node/branch'));
 		this.oid.datatype = 'string';
+		this.oid.optional = false;
+		this.oid.rmempty = false;
 		this.oid.depends('RestrictOID', 'yes');
 
 		if (uci.get('snmpd', subsection, 'Mode') === 'rocommunity') {
