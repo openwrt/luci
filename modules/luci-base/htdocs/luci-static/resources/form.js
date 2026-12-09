@@ -3859,7 +3859,12 @@ const CBITableSection = CBITypedSection.extend(/** @lends LuCI.form.TableSection
 		const stackedMap = activeMap && (activeMap.parent !== parent || activeMap.section !== section_id);
 
 		return (stackedMap ? activeMap.save(null, true) : Promise.resolve()).then(L.bind(() => {
+			const old_id = section_id;
+
 			section_id = sref['.name'];
+
+			if (stackedMap && activeMap.addedSection === old_id)
+				activeMap.addedSection = section_id;
 
 			let m;
 
