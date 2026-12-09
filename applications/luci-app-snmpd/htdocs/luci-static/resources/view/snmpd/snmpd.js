@@ -394,12 +394,14 @@ return L.view.extend({
 			community_src = g.option(form.Value, access,
 				_('Community source'),
 				_('Trusted source for SNMP read community access (hostname or IP)'));
-			community_src.value('default', _('any (default)'));
-			community_src.value('localhost', _('localhost'));
-			community_src.default = 'default';
+			if (access != 'HostIP') {
+				community_src.value('default', _('any (default)'));
+				community_src.value('localhost', _('localhost'));
+				community_src.default = 'default';
+			}
 			community_src.optional = false;
 			community_src.rmempty = false;
-			community_src.datatype = 'host(0)';
+			community_src.datatype = (access == 'HostIP') ? 'ipaddr("nomask")' : 'host(0)';
 
 			if (access == 'HostIP') {
 				mask = g.option(form.Value, 'IPMask',
