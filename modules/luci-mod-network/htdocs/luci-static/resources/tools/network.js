@@ -1468,12 +1468,15 @@ return baseclass.extend({
 		};
 
 		ss.handleRemove = function(section_id) {
-			this.map.data.remove('network', section_id);
-			s.map.addedVLANs = (s.map.addedVLANs || []).filter(function(sid) {
-				return sid != section_id;
-			});
+			/* store pending edits of the remaining rows before redrawing */
+			return L.resolveDefault(this.map.parse()).then(L.bind(function() {
+				this.map.data.remove('network', section_id);
+				s.map.addedVLANs = (s.map.addedVLANs || []).filter(function(sid) {
+					return sid != section_id;
+				});
 
-			return this.redraw();
+				return this.redraw();
+			}, this));
 		};
 
 		o = ss.option(form.Value, 'vlan', _('VLAN ID'));
