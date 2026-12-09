@@ -678,6 +678,10 @@ return L.view.extend({
 
 		go = g.option(form.Flag, 'file',
 			_('Enable logging to file'));
+		go.cfgvalue = function(section_id) {
+			return uci.get('snmpd', section_id, 'file') ??
+				(uci.get('snmpd', section_id, 'log_file') ? '1' : '0');
+		};
 		go.default = '0';
 		go.rmempty = false;
 		go.optional = false;
