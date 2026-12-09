@@ -810,7 +810,7 @@ const ValidatorFactory = baseclass.extend(/** @lends LuCI.validation.ValidatorFa
 		 */
 		macaddr(multicast) {
 			const m = this.value.match(/^([a-fA-F0-9]{2}):([a-fA-F0-9]{2}:){4}[a-fA-F0-9]{2}$/);
-			return this.assert(m != null && !(+m[1] & 1) == !multicast,
+			return this.assert(m != null && !(parseInt(m[1], 16) & 1) == !multicast,
 				multicast ? _('valid multicast MAC address') : _('valid MAC address'));
 		},
 
