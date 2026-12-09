@@ -9,8 +9,8 @@
 'require view';
 
 var testlibsslv3 = function() {
-	return fs.exec('/usr/bin/ldd', [ '/usr/sbin/snmpd' ]).then(function (res) {
-		return res.stdout.includes('libssl');
+	return L.resolveDefault(fs.exec('/usr/bin/ldd', [ '/usr/sbin/snmpd' ]), null).then(function (res) {
+		return !!res && res.stdout.includes('libssl');
 	});
 };
 
