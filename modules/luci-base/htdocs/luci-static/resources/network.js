@@ -4393,7 +4393,8 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */ 
 	 *
 	 * @returns {Promise<Array<LuCI.network.WifiPeerEntry>>}
 	 * Returns the associated peers, with a `security` object containing
-	 * `akm` and `pairwise_cipher` for matching AP clients.
+	 * `akm` and `pairwise_cipher` for matching AP clients, and `auth_alg`
+	 * where hostapd reports how the client authenticated.
 	 */
 	async getAssocListWithSecurity() {
 		const stations = await this.getAssocList();
