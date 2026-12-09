@@ -6,6 +6,9 @@
 
 var isReadonlyView = !L.hasViewPermission() || null;
 
+/* lines of authorized_keys not understood by the decoder, preserved on save */
+var unknownLines = [];
+
 var SSHPubkeyDecoder = baseclass.singleton({
 	lengthDecode: function(s, off)
 	{
@@ -147,7 +150,7 @@ function renderKeys(keys) {
 }
 
 function saveKeys(keys) {
-	return fs.write('/etc/dropbear/authorized_keys', keys.join('\n') + '\n', 384 /* 0600 */)
+	return fs.write('/etc/dropbear/authorized_keys', keys.concat(unknownLines).join('\n') + '\n', 384 /* 0600 */)
 		.then(renderKeys.bind(this, keys))
 		.catch(function(e) { ui.addNotification(null, E('p', e.message)) })
 		.finally(ui.hideModal);
@@ -245,11 +248,20 @@ function handleWindowDragDropIgnore(ev) {
 return view.extend({
 	load: function() {
 		return fs.lines('/etc/dropbear/authorized_keys').then(function(lines) {
-			return lines.map(function(line) {
-				return SSHPubkeyDecoder.decode(line);
-			}).filter(function(line) {
-				return line != null;
-			});
+			const keys = [];
+
+			unknownLines = [];
+
+			for (const line of lines) {
+				const key = SSHPubkeyDecoder.decode(line);
+
+				if (key)
+					keys.push(key);
+				else if (line.trim().length)
+					unknownLines.push(line);
+			}
+
+			return keys;
 		});
 	},
 
