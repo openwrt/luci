@@ -526,7 +526,7 @@ const methods = {
 
 	setBlockDetect: {
 		call: function() {
-			return { result: system('/sbin/block detect > /etc/config/fstab') == 0 };
+			return { result: system('/sbin/block detect > /etc/config/fstab.new && mv /etc/config/fstab.new /etc/config/fstab || { rm -f /etc/config/fstab.new; false; }') == 0 };
 		}
 	},
 
