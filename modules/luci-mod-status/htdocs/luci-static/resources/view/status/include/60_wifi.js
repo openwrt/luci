@@ -321,7 +321,8 @@ return baseclass.extend({
 							' ', networks[i].getShortName(),
 							E('small', {}, [ ' (', networks[i].getIfname(), ')' ]),
 							bss.security ? E('br') : null,
-							bss.security ? E('small', [ `${bss.security.akm} · ${bss.security.pairwise_cipher}` ]) : null
+							bss.security ? E('small', [ `${bss.security.akm} · ${bss.security.pairwise_cipher}` +
+								(bss.security.auth_alg == 'ft' ? ` · ${_('FT roam')}` : '') ]) : null
 						].filter(Boolean))
 					]),
 					bss.mac,
