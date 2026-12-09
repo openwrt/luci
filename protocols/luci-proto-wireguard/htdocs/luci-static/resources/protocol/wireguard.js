@@ -255,8 +255,15 @@ return network.registerProtocol('wireguard', {
 					var key = RegExp.$1,
 					    val = RegExp.$2.trim();
 
-					if (val.length)
-						s[section + '_' + key.toLowerCase()] = val;
+					if (val.length) {
+						const k = section + '_' + key.toLowerCase();
+
+						/* list-valued directives may be repeated */
+						if (/^(address|dns|allowedips)$/.test(key.toLowerCase()) && s[k])
+							s[k] += ',' + val;
+						else
+							s[k] = val;
+					}
 				}
 			}
 
