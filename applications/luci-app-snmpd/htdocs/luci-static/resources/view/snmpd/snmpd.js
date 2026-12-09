@@ -462,12 +462,13 @@ return L.view.extend({
 		go.optional = false;
 		go.cfgvalue = function(section_id) {
 			let sec = uci.get('snmpd', section_id, 'security_level');
-			let priv = uci.get('snmpd', section_id, 'privacy_pass');
-			let auth = uci.get('snmpd', section_id, 'auth_pass');
+			const priv = uci.get('snmpd', section_id, 'privacy_pass') &&
+				uci.get('snmpd', section_id, 'privacy_type');
+			const auth = uci.get('snmpd', section_id, 'auth_pass');
 
+			/* mirror the legacy interpretation of the init script */
 			return sec ||
-				(priv ? 'authPriv' : 
-					auth ? 'authNoPriv' : 'noAuthNoPriv')
+				(!auth ? 'noAuthNoPriv' : priv ? 'authPriv' : 'authNoPriv');
 		};
 
 		go = g.option(form.ListValue, 'auth_type',
