@@ -28,10 +28,22 @@ function Logview(logtag, name) {
 							const time = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 							return `[${date}-${time}] ${entry.msg}`;
 						});
-					logEl.value = filtered.length > 0
+					const text = filtered.length > 0
 						? filtered.join('\n')
 						: _('No %s related logs yet!').format(name);
-					logEl.scrollTop = logEl.scrollHeight;
+
+					// Follow the tail only while the view is at it: a reader
+					// who scrolled up keeps the position instead of being
+					// thrown to the bottom on every poll.
+					if (text === logEl.value)
+						return;
+
+					const atTail = !logEl.value || logEl.scrollHeight -
+						logEl.scrollTop - logEl.clientHeight < 8;
+					const top = logEl.scrollTop;
+
+					logEl.value = text;
+					logEl.scrollTop = atTail ? logEl.scrollHeight : top;
 				});
 			};
 

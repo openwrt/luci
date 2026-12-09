@@ -59,23 +59,28 @@ function renderState(st) {
 	// that is left of it, so it is shown where the state is.
 	const reapplied = (st.service && st.service.reapplied) || 0;
 
+	// The counter goes on a line of its own below the state, as the limit
+	// note does in the learned addresses card: beside it, it squeezed the
+	// state into a narrow column.
 	if (st.running && st.applied) {
-		return E('div', { 'class': 'shunt-state' }, [
-			dot('ok'), E('span', {}, _('running, policy applied')),
-			reapplied ? E('span', { 'class': 'shunt-key' },
+		return [
+			E('div', { 'class': 'shunt-state' }, [
+				dot('ok'), E('span', {}, _('running, policy applied'))
+			]),
+			reapplied ? E('div', { 'class': 'shunt-sub' },
 				_('ruleset re-applied %d time(s)').format(reapplied)) : ''
-		]);
+		];
 	}
 
 	if (st.running && !st.applied) {
 		return E('div', { 'class': 'shunt-state' }, [
-			dot('warn'), E('span', {}, _('running, but no ruleset in the kernel'))
+			dot('warn'), E('span', {}, _('running, ruleset missing'))
 		]);
 	}
 
 	if (!st.running && st.applied) {
 		return E('div', { 'class': 'shunt-state' }, [
-			dot('warn'), E('span', {}, _('ruleset present, service not running'))
+			dot('warn'), E('span', {}, _('stopped, ruleset present'))
 		]);
 	}
 
