@@ -341,26 +341,7 @@ function prefixToMask(bits, v6) {
 }
 
 function maskToPrefix(mask, v6) {
-	const m = v6 ? validation.parseIPv6(mask) : validation.parseIPv4(mask);
-
-	if (!m)
-		return null;
-
-	let bits = 0;
-
-	for (let i = 0, z = false; i < m.length; i++) {
-		z = z || !m[i];
-
-		while (!z && (m[i] & (v6 ? 0x8000 : 0x80))) {
-			m[i] = (m[i] << 1) & (v6 ? 0xffff : 0xff);
-			bits++;
-		}
-
-		if (m[i])
-			return null;
-	}
-
-	return bits;
+	return validation.maskToPrefix(mask, v6);
 }
 
 function initNetworkState(refresh) {
