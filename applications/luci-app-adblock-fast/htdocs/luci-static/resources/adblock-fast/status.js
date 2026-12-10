@@ -855,7 +855,7 @@ RPC.on("setInitAction", function (reply) {
 	});
 });
 
-return L.Class.extend({
+return baseclass.extend({
 	status: status,
 	pkg: pkg,
 	getInitStatus: getInitStatus,
