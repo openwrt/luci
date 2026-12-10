@@ -10,6 +10,7 @@
 "require rpc";
 "require view";
 "require tools.widgets as widgets";
+"require uci";
 "require https-dns-proxy.status as hdp";
 /* globals hdp */
 
@@ -20,8 +21,8 @@ return view.extend({
 		return Promise.all([
 			L.resolveDefault(hdp.getPlatformSupport(pkg.Name), {}),
 			L.resolveDefault(hdp.getProviders(pkg.Name), {}),
-			L.resolveDefault(L.uci.load(pkg.Name), {}),
-			L.resolveDefault(L.uci.load("dhcp"), {}),
+			L.resolveDefault(uci.load(pkg.Name), {}),
+			L.resolveDefault(uci.load("dhcp"), {}),
 		]);
 	},
 
@@ -53,7 +54,7 @@ return view.extend({
 		s.tab("service", _("Service Options"));
 		s.tab("global", _("Global Instance Options"));
 
-		var dhcp_dnsmasq_values = Object.values(L.uci.sections("dhcp", "dnsmasq"));
+		var dhcp_dnsmasq_values = Object.values(uci.sections("dhcp", "dnsmasq"));
 		function isEmpty(obj) {
 			return Object.keys(obj).length === 0;
 		}
@@ -95,7 +96,7 @@ return view.extend({
 				} else return "*";
 			};
 			o.write = function (section_id, formvalue) {
-				L.uci.set(pkg.Name, section_id, "dnsmasq_config_update", formvalue);
+				uci.set(pkg.Name, section_id, "dnsmasq_config_update", formvalue);
 			};
 
 			o = s.taboption(
@@ -108,7 +109,7 @@ return view.extend({
 			dhcp_dnsmasq_values.forEach(function (element) {
 				var description;
 				var key;
-				if (element[".name"] === L.uci.resolveSID("dhcp", element[".name"])) {
+				if (element[".name"] === uci.resolveSID("dhcp", element[".name"])) {
 					key = element[".index"];
 					description = "dnsmasq[" + element[".index"] + "]";
 				} else {
@@ -375,7 +376,7 @@ return view.extend({
 			reply.providers.forEach((prov) => {
 				var option;
 				let regexp = pkg.templateToRegexp(prov.template);
-				let resolver = L.uci.get(pkg.Name, section_id, "resolver_url");
+				let resolver = uci.get(pkg.Name, section_id, "resolver_url");
 				resolver = resolver === undefined ? null : resolver;
 				if (!found && resolver && regexp.test(resolver)) {
 					found = true;
@@ -469,18 +470,18 @@ return view.extend({
 			});
 
 			if (resolverUrl) {
-				L.uci.set(pkg.Name, section_id, "resolver_url", resolverUrl);
+				uci.set(pkg.Name, section_id, "resolver_url", resolverUrl);
 			}
 
 			if (bootstrapDns) {
-				L.uci.set(pkg.Name, section_id, "bootstrap_dns", bootstrapDns);
+				uci.set(pkg.Name, section_id, "bootstrap_dns", bootstrapDns);
 			} else {
-				L.uci.unset(pkg.Name, section_id, "bootstrap_dns");
+				uci.unset(pkg.Name, section_id, "bootstrap_dns");
 			}
 		};
 		_provider.remove = function (section_id) {
-			L.uci.unset(pkg.Name, section_id, "resolver_url");
-			L.uci.unset(pkg.Name, section_id, "bootstrap_dns");
+			uci.unset(pkg.Name, section_id, "resolver_url");
+			uci.unset(pkg.Name, section_id, "bootstrap_dns");
 		};
 
 		function createProviderWidget(s, i, prov) {

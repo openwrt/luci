@@ -457,7 +457,7 @@ RPC.on("setInitAction", function (reply) {
 	location.reload();
 });
 
-return L.Class.extend({
+return baseclass.extend({
 	status: status,
 	pkg: pkg,
 	getInitStatus: getInitStatus,
