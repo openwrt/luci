@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-06 10:54+0000\n"
+"PO-Revision-Date: 2026-12-10 16:34+0000\n"
 "Last-Translator: Hyeonjeong Lee <hayden@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationstravelmate/ko/>\n"
@@ -283,7 +283,7 @@ msgstr "이블 트윈 보호"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:662
 msgid "Expecting: service name or service:down:up"
-msgstr ""
+msgstr "입력 형식: 서비스 이름 또는 service:down:up"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:830
 msgid ""
@@ -446,7 +446,7 @@ msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:108
 msgid "Mixed WPA/WPA2 802.1X"
-msgstr ""
+msgstr "WPA/WPA2 802.1X 혼합"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:93
 msgid "Mixed WPA/WPA2 802.1X (CCMP)"
@@ -458,7 +458,7 @@ msgstr "WPA/WPA2 802.1X 혼합 (TKIP)"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:102
 msgid "Mixed WPA/WPA2 PSK"
-msgstr ""
+msgstr "WPA/WPA2 PSK 혼합"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:85
 msgid "Mixed WPA/WPA2 PSK (CCMP)"
@@ -499,6 +499,8 @@ msgid ""
 "No services available, list them first in the global travelmate settings "
 "(Uplink Services)."
 msgstr ""
+"사용 가능한 서비스가 없습니다. 먼저 전역 travelmate 설정 (업링크 서비스)에 "
+"목록을 추가하세요."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:341
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:520
@@ -631,6 +633,9 @@ msgid ""
 "disabled by the retry limit, or earlier once it is back in range. The number "
 "of revivals is limited by the global retry limit."
 msgstr ""
+"재시도 횟수 제한으로 비활성화된 경우, 지정한 실행 주기 횟수가 지나거나 신호 "
+"범위 안으로 다시 들어오면 이 업링크를 다시 활성화합니다. 복구 횟수는 전역 "
+"재시도 횟수 제한에 따라 제한됩니다."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:780
 msgid "Receiver address for travelmate notification E-Mails."
@@ -751,6 +756,8 @@ msgid ""
 "Services to take down for a captive portal login on this uplink, brought up "
 "again afterwards."
 msgstr ""
+"이 업링크에서 종속 포털 로그인하는 동안 중지했다가 로그인 후 다시 시작할 "
+"서비스입니다."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:601
 msgid "Settings"
@@ -834,6 +841,11 @@ msgid ""
 "settings. An entry is the name of an init script, called with 'stop' and "
 "'start', or 'service:down:up' to set the individual actions."
 msgstr ""
+"종속 포털 로그인 시 업링크가 일시 중지할 수 있도록 허용할 초기화 서비스 "
+"목록입니다. (예: 암호화 DNS 또는 Mesh VPN) 스테이션 설정에서 업링크별로 "
+"선택할 수 있습니다. 각 항목에는 'stop' 및 'start'로 호출되는 초기화 스크립트 "
+"이름을 입력하거나 개별 동작을 지정하려면 'service:down:up' 형식으로 "
+"입력하세요."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:749
 msgid ""
@@ -876,7 +888,7 @@ msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:665
 msgid "This service is not allowed"
-msgstr ""
+msgstr "이 서비스는 허용되지 않음"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:78
 msgid ""
@@ -932,7 +944,7 @@ msgstr "업링크"
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:653
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:887
 msgid "Uplink Services"
-msgstr ""
+msgstr "업링크 서비스"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:708
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:1231
@@ -978,15 +990,15 @@ msgstr "상세 디버그 로그 기록"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:109
 msgid "WEP Open System"
-msgstr ""
+msgstr "WEP 개방형 시스템"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:110
 msgid "WEP Shared Key"
-msgstr ""
+msgstr "WEP 공유 키"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:107
 msgid "WPA 802.1X"
-msgstr ""
+msgstr "WPA 802.1X"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:91
 msgid "WPA 802.1X (CCMP)"
@@ -998,7 +1010,7 @@ msgstr "WPA 802.1X (TKIP)"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:101
 msgid "WPA PSK"
-msgstr ""
+msgstr "WPA PSK"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:83
 msgid "WPA PSK (CCMP)"
@@ -1010,7 +1022,7 @@ msgstr "WPA PSK (TKIP)"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:106
 msgid "WPA2 802.1X"
-msgstr ""
+msgstr "WPA2 802.1X"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:89
 msgid "WPA2 802.1X (CCMP)"
@@ -1022,7 +1034,7 @@ msgstr "WPA2 802.1X (TKIP)"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:100
 msgid "WPA2 PSK"
-msgstr ""
+msgstr "WPA2 PSK"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:81
 msgid "WPA2 PSK (CCMP)"
@@ -1039,7 +1051,7 @@ msgstr "WPA3 802.1X"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:105
 msgid "WPA3 802.1X 192-bit"
-msgstr ""
+msgstr "WPA3 802.1X 192비트"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:95
 msgid "WPA3 OWE"
@@ -1083,7 +1095,7 @@ msgstr "auth=PAP"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:122
 msgid "auto"
-msgstr ""
+msgstr "자동"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:353
 msgid "check the online documentation"

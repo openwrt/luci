@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"PO-Revision-Date: 2026-12-07 16:16+0000\n"
+"PO-Revision-Date: 2026-12-10 17:27+0000\n"
 "Last-Translator: Xean <xean@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationswatchcat/ca/>\n"
@@ -20,6 +20,11 @@ msgid ""
 "to fail. Enter the number of seconds to wait for the soft reboot to fail or "
 "use 0 to disable the forced reboot delay."
 msgstr ""
+"<i>S'aplica als modes «Reinici per ping» i «Reinici periòdic»</i> <br /> "
+"Quan es reinicia l'encaminador, el servei activa un reinici suau. Si "
+"introduïu un valor diferent de zero, s'activarà un reinici forçat diferit en "
+"cas que el reinici suau falli. Introduïu el nombre de segons que cal esperar "
+"que el reinici suau falli o 0 per desactivar el retard del reinici forçat."
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:111
 msgid ""
@@ -27,20 +32,26 @@ msgid ""
 "ModemManager, you can have Watchcat restart your ModemManager interface by "
 "specifying its name."
 msgstr ""
+"<i>S'aplica als modes «Reinici per ping» i «Reinicia la interfície»</i> "
+"<br /> Si feu servir ModemManager, podeu fer que Watchcat reiniciï la "
+"interfície de ModemManager especificant-ne el nom."
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:104
 msgid ""
 "<i>Applies to Ping Reboot, Restart Interface, and Run Script modes</i> <br /"
 "> Specify the interface to monitor and react if a ping over it fails."
 msgstr ""
+"<i>S'aplica als modes Reinici per ping, Reinicia la interfície i Executa un "
+"script</i> <br /> Especifiqueu la interfície que cal supervisar i sobre la "
+"qual cal actuar si hi falla un ping."
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:60
 msgid "Address family for pinging the host"
-msgstr ""
+msgstr "Família d'adreces per fer ping a l'amfitrió"
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:65
 msgid "Any"
-msgstr ""
+msgstr "Qualsevol"
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:84
 msgid "Big: 248 bytes"
@@ -74,7 +85,7 @@ msgstr ""
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:52
 msgid "Hosts To Check"
-msgstr ""
+msgstr "Amfitrions que cal comprovar"
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:71
 msgid ""
@@ -98,7 +109,7 @@ msgstr "Enorme: 1492 bytes"
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:52
 msgid "IP addresses or hostnames to ping."
-msgstr ""
+msgstr "Adreces IP o noms d'amfitrió als quals s'ha de fer ping."
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:118
 msgid ""
@@ -121,6 +132,17 @@ msgid ""
 "li><li>5 minutes would be: <b>5m</b></li><li> 1 hour would be: <b>1h</b></"
 "li><li>1 week would be: <b>7d</b></li><ul>"
 msgstr ""
+"En el mode Reinici periòdic, defineix cada quant es reinicia. <br /> En el "
+"mode Reinici per ping, defineix el període de temps més llarg sense resposta "
+"de l'amfitrió que cal comprovar abans que es faci un reinici. <br /> En el "
+"mode Reinici de la xarxa o Executa un script, defineix el període de temps "
+"més llarg sense resposta de l'amfitrió que cal comprovar abans que es "
+"reiniciï la interfície o s'executi l'script. <br /><br />La unitat per "
+"defecte són els segons, sense sufix, però podeu fer servir el sufix <b>m</b> "
+"per a minuts, <b>h</b> per a hores o <b>d</b> per a dies. <br /><br />"
+"Exemples:<ul><li>10 segons seria: <b>10</b> o <b>10s</b></li><li>5 minuts "
+"seria: <b>5m</b></li><li> 1 hora seria: <b>1h</b></li><li>1 setmana seria: "
+"<b>7d</b></li><ul>"
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:102
 msgid "Interface"
@@ -167,6 +189,13 @@ msgid ""
 "time. <br /> Run Script: Run a script if a ping to a specified host fails "
 "for a specified duration of time. <br />"
 msgstr ""
+"Reinici per ping: reinicia aquest dispositiu si un ping a un amfitrió "
+"especificat falla durant un període de temps especificat. <br /> Reinici "
+"periòdic: reinicia aquest dispositiu després d'un interval de temps "
+"especificat. <br /> Reinicia la interfície: reinicia una interfície de xarxa "
+"si un ping a un amfitrió especificat falla durant un període de temps "
+"especificat. <br /> Executa un script: executa un script si un ping a un "
+"amfitrió especificat falla durant un període de temps especificat. <br />"
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:29
 msgid "Restart Interface"
@@ -174,17 +203,19 @@ msgstr "Reinicia la interfície"
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:30
 msgid "Run Script"
-msgstr ""
+msgstr "Executa un script"
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:33
 msgid "Script to run"
-msgstr ""
+msgstr "Script que cal executar"
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:34
 msgid ""
 "Script to run when the host has not responded for the specified duration of "
 "time. The script is passed the interface name as $1"
 msgstr ""
+"Script que s'executa quan l'amfitrió no ha respost durant el període de "
+"temps especificat. L'script rep el nom de la interfície com a $1"
 
 #: applications/luci-app-watchcat/htdocs/luci-static/resources/view/watchcat.js:81
 msgid "Small: 1 byte"

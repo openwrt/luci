@@ -9,8 +9,8 @@ msgstr ""
 "luciapplicationsqosify/ru/>\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"PO-Revision-Date: 2026-10-25 04:14+0000\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"PO-Revision-Date: 2026-12-08 22:08+0000\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1318
 msgid "\"%s\" is not a value qosify accepts for %s."
@@ -124,6 +124,8 @@ msgstr ""
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:437
 msgid "%s is not one plain statement in this section — edit %s directly"
 msgstr ""
+"%s не является одной простой инструкцией в этом разделе — отредактируйте %s "
+"напрямую"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:352
 msgid ""
@@ -209,10 +211,15 @@ msgid ""
 "hyphens — qosify 143d71d (snapshots) drops it otherwise, and 24.10 and 25.12 "
 "paste it into a tc command run with sh -c as root"
 msgstr ""
+"%s: %s может содержать только буквы, цифры, пробелы, точки, подчёркивания и "
+"дефисы — иначе qosify 143d71d (снапшот) отбрасывает это, а 24.10 и 25.12 "
+"вставляют это в команду tc, выполняемую через sh -c от имени root"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2084
 msgid "%s: multiqueue is set, but %s has one queue, so qosify uses plain cake"
 msgstr ""
+"%s: multiqueue включён, но у %s одна очередь, поэтому qosify использует "
+"обычный cake"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1215
 msgid "(alias)"
@@ -335,7 +342,7 @@ msgstr "Двоичное содержимое отклонено"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1631
 msgid "Bytes"
-msgstr ""
+msgstr "Байты"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:82
 msgid "CAKE diffserv mode"
@@ -478,6 +485,11 @@ msgid ""
 "override only when the DSCP field is zero (as described from qosify c698349; "
 "24.10 and 25.12 do not honour it)."
 msgstr ""
+"Кодовые точки DSCP: CS0–CS7, AF11–AF43, EF, VA, NQB, LE, DF (NQB требует "
+"qosify от июня 2026; в 24.10 и 25.12 его нет). Также принимается "
+"необработанное значение от 0 до 63, и любое значение dscp_* может также "
+"задавать класс. Префикс + позволяет переопределять только когда поле DSCP "
+"равно нулю (как описано в qosify c698349; 24.10 и 25.12 это не поддерживают)."
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:66
 msgid "DSCP value for ICMP packets"
@@ -532,6 +544,12 @@ msgid ""
 "udp CS0, dscp_prio/dscp_bulk/dscp_icmp unset, bulk_trigger_pps/"
 "bulk_trigger_timeout/prio_max_avg_pkt_len 0 (disabled)."
 msgstr ""
+"Значения по умолчанию, которые qosify применяет при отсутствии ключа — "
+"interface: mode diffserv4, ingress 1, egress 1, nat 1, host_isolate 1, "
+"autorate_ingress 0, multiqueue 0. device: то же самое, кроме nat 0. "
+"defaults: timeout 3600, dscp_default_tcp/udp CS0, dscp_prio/dscp_bulk/"
+"dscp_icmp не заданы, bulk_trigger_pps/bulk_trigger_timeout/"
+"prio_max_avg_pkt_len 0 (отключено)."
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1415
 msgid "Description"
@@ -573,7 +591,7 @@ msgstr "Скачать"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1991
 msgid "Download (ingress)"
-msgstr ""
+msgstr "Загрузка (ingress)"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:823
 msgid "Download bandwidth"
@@ -705,6 +723,8 @@ msgid ""
 "Error: invalid characters in bandwidth or options fields. Use letters, "
 "digits, spaces, dots, underscores and hyphens only."
 msgstr ""
+"Ошибка: недопустимые символы в полях пропускной способности или параметров. "
+"Используйте только буквы, цифры, пробелы, точки, подчёркивания и дефисы."
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2227
 msgid "Error: name must be a device or interface name"
@@ -829,6 +849,8 @@ msgid ""
 "Match not loaded by qosify on line %s — ports 1-%d, one IPv4/IPv6 address "
 "(no CIDR or %%zone), or dns:, dns_c:, dns_q:"
 msgstr ""
+"Сопоставление не загружено qosify в строке %s — порты 1-%d, один IPv4/IPv6-"
+"адрес (без CIDR или %%zone), либо dns:, dns_c:, dns_q:"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:69
 msgid "Maximum average packet length for marking a flow as priority"
@@ -836,7 +858,7 @@ msgstr "Максимальная средняя длина пакета для �
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1629
 msgid "Measure"
-msgstr ""
+msgstr "Измерить"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:837
 msgid "Minimum packet unit (MPU)"
@@ -862,7 +884,7 @@ msgstr ""
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:832
 msgid "Multiqueue CAKE"
-msgstr ""
+msgstr "CAKE с несколькими очередями"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:830
 msgid "NAT awareness"
@@ -890,7 +912,7 @@ msgstr "Трафика DSCP пока нет."
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1881
 msgid "No class traffic yet."
-msgstr ""
+msgstr "По классам пока нет трафика."
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1213
 msgid "No classes defined in %s"
@@ -995,11 +1017,11 @@ msgstr ""
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1631
 msgid "Packets"
-msgstr ""
+msgstr "Пакеты"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2585
 msgid "Port must be 1-%d."
-msgstr ""
+msgstr "Порт должен быть в диапазоне 1-%d."
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2581
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2584
@@ -1355,7 +1377,7 @@ msgstr "Загрузить и применить"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1991
 msgid "Upload (egress)"
-msgstr ""
+msgstr "Отдача (egress)"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2444
 msgid "Upload and apply"
@@ -1389,6 +1411,7 @@ msgstr "Время работы"
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:86
 msgid "Use cake_mq instead of cake on devices with more than one queue"
 msgstr ""
+"Использовать cake_mq вместо cake на устройствах с более чем одной очередью"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:838
 msgid "VLAN tags"
@@ -1448,12 +1471,16 @@ msgid ""
 "bandwidth_down does not look like a tc rate (100mbit, 12MBps; leave empty "
 "for unlimited) — passing it through anyway"
 msgstr ""
+"bandwidth_down не похож на значение скорости tc (100mbit, 12MBps; оставьте "
+"пустым для неограниченной) — всё равно передаём без изменений"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2193
 msgid ""
 "bandwidth_up does not look like a tc rate (100mbit, 12MBps; leave empty for "
 "unlimited) — passing it through anyway"
 msgstr ""
+"bandwidth_up не похож на значение скорости tc (100mbit, 12MBps; оставьте "
+"пустым для неограниченной) — всё равно передаём без изменений"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1117
 msgid ""
@@ -1537,7 +1564,7 @@ msgstr ""
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:340
 msgid "multiqueue is set, but this qosify.init does not pass it to qosify"
-msgstr ""
+msgstr "multiqueue включён, но этот qosify.init не передаёт его в qosify"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:328
 msgid ""
@@ -1667,7 +1694,7 @@ msgstr "шаблон пакета qosify"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1634
 msgid "qosify reports packets only per class."
-msgstr ""
+msgstr "qosify сообщает количество пакетов только по классам."
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1462
 msgid "qosify-status"
@@ -1723,7 +1750,7 @@ msgstr "всего"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/status/include/75_qosify.js:36
 msgid "unlimited"
-msgstr ""
+msgstr "без ограничений"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1267
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1299

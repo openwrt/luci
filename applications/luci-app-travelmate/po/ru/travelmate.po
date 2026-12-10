@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LuCI: travelmate\n"
 "POT-Creation-Date: 2017-12-07 21:00+0300\n"
-"PO-Revision-Date: 2026-12-01 12:02+0000\n"
+"PO-Revision-Date: 2026-12-08 22:08+0000\n"
 "Last-Translator: SnIPeRSnIPeR <snipersniper@users.noreply.hosted.weblate.org>"
 "\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/openwrt/"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 "Project-Info: Это технический перевод, не дословный. Главное-удобный русский "
 "интерфейс, все проверялось в графическом режиме, совместим с другими apps\n"
 
@@ -296,7 +296,7 @@ msgstr "Защита от поддельных точек доступа"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:662
 msgid "Expecting: service name or service:down:up"
-msgstr ""
+msgstr "Ожидается: имя службы или service:down:up"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:830
 msgid ""
@@ -463,7 +463,7 @@ msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:108
 msgid "Mixed WPA/WPA2 802.1X"
-msgstr ""
+msgstr "Смешанный WPA/WPA2 802.1X"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:93
 msgid "Mixed WPA/WPA2 802.1X (CCMP)"
@@ -475,7 +475,7 @@ msgstr "Mixed WPA/WPA2 802.1X (TKIP)"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:102
 msgid "Mixed WPA/WPA2 PSK"
-msgstr ""
+msgstr "Смешанный WPA/WPA2 PSK"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:85
 msgid "Mixed WPA/WPA2 PSK (CCMP)"
@@ -516,6 +516,8 @@ msgid ""
 "No services available, list them first in the global travelmate settings "
 "(Uplink Services)."
 msgstr ""
+"Нет доступных служб; сначала перечислите их в глобальных настройках "
+"travelmate (Сервисы точек доступа)."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:341
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:520
@@ -650,6 +652,10 @@ msgid ""
 "disabled by the retry limit, or earlier once it is back in range. The number "
 "of revivals is limited by the global retry limit."
 msgstr ""
+"Снова подключиться к этой точке доступа после выбранного числа циклов "
+"работы, если подключение было отклонено из-за лимита повторных попыток, или "
+"раньше, как только она снова окажется в зоне действия. Число восстановлений "
+"ограничено глобальным лимитом повторных попыток."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:780
 msgid "Receiver address for travelmate notification E-Mails."
@@ -774,6 +780,8 @@ msgid ""
 "Services to take down for a captive portal login on this uplink, brought up "
 "again afterwards."
 msgstr ""
+"Службы, которые нужно остановить для входа на captive-портал этой точки "
+"доступа, а затем снова запустить."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:601
 msgid "Settings"
@@ -859,6 +867,11 @@ msgid ""
 "settings. An entry is the name of an init script, called with 'stop' and "
 "'start', or 'service:down:up' to set the individual actions."
 msgstr ""
+"Единственные init-службы, которые точки доступа могут останавливать для "
+"входа на captive-портал, например зашифрованный DNS или mesh VPN. Выбирайте "
+"их в настройках для каждой точки доступа. Запись — это имя init-скрипта, "
+"вызываемого командами 'stop', 'start', или 'service:down:up' для задания "
+"отдельных действий."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:749
 msgid ""
@@ -906,7 +919,7 @@ msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:665
 msgid "This service is not allowed"
-msgstr ""
+msgstr "Эта служба не разрешена"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:78
 msgid ""
@@ -962,7 +975,7 @@ msgstr "Точка доступа"
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:653
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:887
 msgid "Uplink Services"
-msgstr ""
+msgstr "Сервисы точек доступа"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:708
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:1231
@@ -1009,15 +1022,15 @@ msgstr "Подробный журнал отладки"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:109
 msgid "WEP Open System"
-msgstr ""
+msgstr "Открытая система WEP"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:110
 msgid "WEP Shared Key"
-msgstr ""
+msgstr "Общий ключ WEP"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:107
 msgid "WPA 802.1X"
-msgstr ""
+msgstr "WPA 802.1X"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:91
 msgid "WPA 802.1X (CCMP)"
@@ -1029,7 +1042,7 @@ msgstr "WPA 802.1X (TKIP)"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:101
 msgid "WPA PSK"
-msgstr ""
+msgstr "WPA PSK"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:83
 msgid "WPA PSK (CCMP)"
@@ -1041,7 +1054,7 @@ msgstr "WPA PSK (TKIP)"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:106
 msgid "WPA2 802.1X"
-msgstr ""
+msgstr "WPA2 802.1X"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:89
 msgid "WPA2 802.1X (CCMP)"
@@ -1053,7 +1066,7 @@ msgstr "WPA2 802.1X (TKIP)"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:100
 msgid "WPA2 PSK"
-msgstr ""
+msgstr "WPA2 PSK"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:81
 msgid "WPA2 PSK (CCMP)"
@@ -1070,7 +1083,7 @@ msgstr "WPA3 802.1X"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:105
 msgid "WPA3 802.1X 192-bit"
-msgstr ""
+msgstr "WPA3 802.1X 192-бит"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:95
 msgid "WPA3 OWE"
@@ -1114,7 +1127,7 @@ msgstr "auth=PAP"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:122
 msgid "auto"
-msgstr ""
+msgstr "авто"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:353
 msgid "check the online documentation"
