@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-22 06:28+0000\n"
+"PO-Revision-Date: 2026-12-09 05:45+0000\n"
 "Last-Translator: Hosted Weblate user 54392 "
 "<hamburger2048@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:219
 msgid "!known (not known)"
@@ -103,7 +103,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:692
 msgid "%s uses a human-readable encoding of hex-and-colons"
-msgstr "%s 使用可读的十六进制和冒号编码形式"
+msgstr "%s 使用人类可读的十六进制和冒号编码形式"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:691
 msgid "%s uses an alternative encoding of the MAC as base64"
@@ -178,7 +178,7 @@ msgstr "-- 自定义 --"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:121
 msgid "-- default --"
-msgstr ""
+msgstr "-- 默认 --"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/mounts.js:285
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/mounts.js:387
@@ -1547,7 +1547,7 @@ msgstr ""
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:19
 msgid "Amber"
-msgstr ""
+msgstr "琥珀色"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1282
 msgid "Amount of Duplicate Address Detection probes to send"
@@ -1826,6 +1826,8 @@ msgid ""
 "to leave the channel when a radar is detected. Where all 5 GHz channels are "
 "DFS channels, no channel is found then."
 msgstr ""
+"自动频段选择跳过 DFS 频段。接入点启动前这些需要 1 到 10 分钟的雷达检查，检测"
+"到雷达时，接入点必须离开频段。在所有 5 GHz 频段是 DFS 频段的地方找不到频段。"
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:97
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:97
@@ -2103,7 +2105,7 @@ msgstr "速率"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:17
 msgid "Blue"
-msgstr ""
+msgstr "蓝"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:492
 msgctxt "footstrap"
@@ -2133,7 +2135,7 @@ msgstr "“中继来源”和“中继目标地址”都需要指定。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:986
 msgid "Both apply to the same interfaces."
-msgstr ""
+msgstr "两者应用到相同接口。"
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:3118
 #: modules/luci-compat/luasrc/model/network.lua:1421
@@ -2596,7 +2598,7 @@ msgstr "客户端元数据"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:797
 msgid "Client security: %s · %s"
-msgstr ""
+msgstr "客户端安全：%s · %s"
 
 #: modules/luci-base/htdocs/luci-static/resources/form.js:3282
 #: modules/luci-base/htdocs/luci-static/resources/form.js:3286
@@ -2647,7 +2649,7 @@ msgstr "发现冲突"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:118
 msgid "Color"
-msgstr ""
+msgstr "颜色"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:310
 msgctxt "footstrap"
@@ -2998,7 +3000,7 @@ msgstr "创建目录"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:915
 msgid "Create Folder"
-msgstr ""
+msgstr "创建文件夹"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1554
 msgid "Create interface"
@@ -3030,7 +3032,7 @@ msgstr "加密算法"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:888
 msgid "Current directory:"
-msgstr ""
+msgstr "当前目录："
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:687
 msgid "Current power"
@@ -3633,12 +3635,17 @@ msgid ""
 "global hosts directory (Network &gt; DHCP &gt; odhcpd) is used. Otherwise, a "
 "subdirectory of the global one is recommended (odhcpd only)."
 msgstr ""
+"为单独的 DNS 服务器实例存储这个接口的主机文件（IP 地址到主机名映射）的目录。"
+"如未指定，将使用全局主机目录（Network &gt; DHCP &gt; odhcpd）。否则推荐使用全"
+"局主机目录的子目录（仅 oshcpd）。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:795
 msgid ""
 "Directory to store the lease files in (one file per interface, their "
 "contents are internal to <code>odhcpd</code>)."
 msgstr ""
+"存储租约文件的目录（每个实例一个文件，它们的内容存在于 <code>odhcpd</code> 内"
+"部）。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:2007
 msgid ""
@@ -4705,7 +4712,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1064
 msgid "Exclude DFS channels"
-msgstr ""
+msgstr "排除 DFS 频段"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:393
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:285
@@ -5214,7 +5221,7 @@ msgstr "针对源自此设备的数据包，如 VPN。"
 
 #: modules/luci-base/ucode/template/error403.ut:8
 msgid "Forbidden"
-msgstr ""
+msgstr "被禁止"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:568
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:657
@@ -5566,7 +5573,7 @@ msgstr "全局设置"
 msgid ""
 "Global directory to store hosts files in (IP address to hostname mapping, "
 "one file per interface)."
-msgstr ""
+msgstr "存储主机文件（IP 地址到主机名映射，每个实例一个文件）的全局目录。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1968
 msgid "Global network options"
@@ -5744,7 +5751,7 @@ msgstr "授予访问无线状态展示的权限"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:16
 msgid "Green"
-msgstr ""
+msgstr "绿"
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:124
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:124
@@ -5933,7 +5940,7 @@ msgstr ""
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:799
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:885
 msgid "Hosts directory"
-msgstr ""
+msgstr "主机文件目录"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1335
 msgid ""
@@ -6642,7 +6649,7 @@ msgstr "信息"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:24
 msgid "Infrared"
-msgstr ""
+msgstr "红外线"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:232
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:269
@@ -6847,7 +6854,7 @@ msgstr "接口"
 msgid ""
 "Interfaces on which odhcpd offers this static lease. If unspecified, odhcpd "
 "offers it on all interfaces."
-msgstr ""
+msgstr "odfcpd 提供此静态租约的接口。如未指定，odhcdp 在全部接口上提供它。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:74
 msgid "Interfaces → Devices"
@@ -7302,7 +7309,7 @@ msgstr "学习数据包间隔"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:794
 msgid "Lease directory"
-msgstr ""
+msgstr "租约目录"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:449
 msgid "Lease file"
@@ -8511,7 +8518,7 @@ msgstr "必须使用 %s 格式。"
 msgid ""
 "Must match the nft table family that holds the set, as shown by nft list "
 "sets."
-msgstr ""
+msgstr "必须匹配容纳该集合的 nft 表格族，就像 nft 列表集合所显示的那样。"
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:197
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:197
@@ -8757,7 +8764,7 @@ msgstr "禁止将地址选项中 FQDN 的查询请求发送至上游解析器。
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:896
 msgid "New folder name"
-msgstr ""
+msgstr "新文件夹名"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:325
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:188
@@ -8986,7 +8993,7 @@ msgstr "本链没有规则。"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:118
 msgid "No self-generated addresses found"
-msgstr ""
+msgstr "未找到自生成的地址"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1333
 msgid "No special configuration"
@@ -8994,7 +9001,7 @@ msgstr "无特殊配置"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:867
 msgid "No subdirectories"
-msgstr ""
+msgstr "无子目录"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:233
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1583
@@ -9277,12 +9284,12 @@ msgstr "在发生 L3 缺失时，发送 ARP 请求以进行 IP 到 MAC 地址的
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:352
 msgctxt "footstrap"
 msgid "On click"
-msgstr ""
+msgstr "单击时"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:351
 msgctxt "footstrap"
 msgid "On hover"
-msgstr ""
+msgstr "悬停时"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/led-trigger/timer.js:12
 msgid "On-State Delay"
@@ -9306,11 +9313,11 @@ msgstr "可选值：%s"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:989
 msgid "One of them has an IPv4 address outside the DHCP pools."
-msgstr ""
+msgstr "它们中的一个有一个不在 DHCP 池子中的 IPv4 地址。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:987
 msgid "One of them ignores the host."
-msgstr ""
+msgstr "它们中的一个忽略该主机。"
 
 #: modules/luci-compat/luasrc/view/cbi/nullsection.htm:17
 #: modules/luci-compat/luasrc/view/cbi/ucisection.htm:22
@@ -9354,7 +9361,7 @@ msgstr "在任何特定时间，网络中预计仅有一个 MAC 地址 处于活
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:988
 msgid "Only one of them has an IPv4 address."
-msgstr ""
+msgstr "它们中仅有一个有一个 IPv4 地址。"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:829
 msgid "Only process ping timeouts if routes exist"
@@ -9371,7 +9378,7 @@ msgstr "打开列表…"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:350
 msgctxt "footstrap"
 msgid "Open submenus"
-msgstr ""
+msgstr "打开子菜单"
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:63
 msgid "OpenConnect"
@@ -10196,7 +10203,7 @@ msgstr "每 n 秒 ping 一次远程 TCP/UDP 端口"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:23
 msgid "Pink"
-msgstr ""
+msgstr "粉"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:91
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:92
@@ -10219,7 +10226,7 @@ msgstr "请选择图片文件。"
 
 #: modules/luci-base/ucode/template/error403.ut:10
 msgid "Please contact your administrator."
-msgstr ""
+msgstr "请联系你的管理员。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:788
 msgid "Please enter a VLAN ID between %d and %d."
@@ -10665,7 +10672,7 @@ msgstr "公钥设置无效"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:21
 msgid "Purple"
-msgstr ""
+msgstr "紫"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1591
 msgid "Push"
@@ -10940,7 +10947,7 @@ msgstr "重连此接口"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:15
 msgid "Red"
-msgstr ""
+msgstr "红"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/uhttpd.js:14
 msgid "Redirect to HTTPS"
@@ -11666,6 +11673,9 @@ msgid ""
 "134\">RA</abbr> messages. 0 means that this router is not a default router. "
 "Values above 9000 seconds might not work with some older hosts."
 msgstr ""
+"<abbr title=\"Router Advertisement, ICMPv6 Type 134\">RA</abbr> 消息中发布的"
+"路由器寿命。0 表示此路由器不是默认路由器。超过 9000 秒的值可能不适用一些较老"
+"的主机。"
 
 #: modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json:23
 msgid "Router Password"
@@ -12013,11 +12023,11 @@ msgstr "选择 Batman VLAN 设备…"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:941
 msgid "Select Directory"
-msgstr ""
+msgstr "选择目录"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:937
 msgid "Select Folder"
-msgstr ""
+msgstr "选择文件夹"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:270
 msgid "Select all ports"
@@ -12073,7 +12083,7 @@ msgstr "选择请求 DHCP 时要发送的客户端标识符 （DHCP option 61）
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:52
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:121
 msgid "Self-generated IPv6 Addresses"
-msgstr ""
+msgstr "自生成的 IPv6 地址"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:979
 msgid ""
@@ -13397,7 +13407,7 @@ msgstr "MAC 地址 %h 已被同一个 DHCP 池中的另一个静态租约使用"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:992
 msgid "The MAC address %h is already used by another static lease."
-msgstr ""
+msgstr "MAC 地址 %h 已被另一个租约使用。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1113
 msgid "The MTU must not exceed the parent device MTU of %d bytes"
@@ -13500,7 +13510,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:855
 msgid "The default fw4 table uses inet (IPv4+6)."
-msgstr ""
+msgstr "默认 fw4 表使用 inet (IPv4+6)。"
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:5648
 msgid ""
@@ -13545,6 +13555,8 @@ msgid ""
 "The files are rewritten whenever a lease changes: a directory on volatile "
 "storage (e.g. under <code>/tmp</code>) avoids flash wear."
 msgstr ""
+"每当租约更改时文件将被重写：将目录放在易失性存储设备（例如 <code>/tmp</code> "
+"下）可以避免闪存损耗。"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/flash.js:222
 msgid ""
@@ -13934,7 +13946,7 @@ msgstr "没有待应用的更改"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:280
 msgid "There are no self-generated addresses"
-msgstr ""
+msgstr "没有自生成的地址"
 
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:60
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:194
@@ -14473,7 +14485,7 @@ msgstr "UUID"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:25
 msgid "Ultraviolet"
-msgstr ""
+msgstr "紫外线"
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:16
 #: modules/luci-base/htdocs/luci-static/resources/network.js:17
@@ -14606,7 +14618,7 @@ msgstr "未知且不受支持的连接方式。"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:908
 msgid "Unknown error"
-msgstr ""
+msgstr "未知错误"
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:2507
 #: modules/luci-compat/luasrc/model/network.lua:1138
@@ -15199,7 +15211,7 @@ msgstr "当 %s 是组播地址时，应指定通过哪个接口发送"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:22
 msgid "Violet"
-msgstr ""
+msgstr "紫"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:474
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1859
@@ -15224,7 +15236,7 @@ msgstr "WDS"
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1453
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1549
 msgid "WEP Open System"
-msgstr "WEP 开放式系统"
+msgstr "WEP 开放系统"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1454
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1550
@@ -15409,11 +15421,11 @@ msgstr "用于访问此 %s"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:20
 msgid "White"
-msgstr ""
+msgstr "白"
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:786
 msgid "Wi-Fi %d"
-msgstr ""
+msgstr "Wi-Fi %d"
 
 #: modules/luci-compat/luasrc/view/cbi/wireless_modefreq.htm:194
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:616
@@ -15502,12 +15514,14 @@ msgid ""
 "With inet, dnsmasq uses the UCI family option if set, otherwise infers it "
 "from the set name or type."
 msgstr ""
+"在 inet 下，如进行了设置，dnsmasq 使用 UCI 类选项；如未设置将从集合名或类型推"
+"断它。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:857
 msgid ""
 "With ip or ip6, dnsmasq adds only IPv4 or IPv6 addresses to the set, "
 "respectively."
-msgstr ""
+msgstr "如使用 ip 或 ip6，dnsmasq 分别只添加 IPv4 或 IPv6 地址到集合中。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2227
 msgid "Workaround mode can only be used when acting as an access point."
@@ -15527,7 +15541,7 @@ msgstr "将系统日志写入文件"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:18
 msgid "Yellow"
-msgstr ""
+msgstr "黄"
 
 #: modules/luci-base/htdocs/luci-static/resources/form.js:5200
 msgid "Yes"
@@ -15567,7 +15581,7 @@ msgstr ""
 
 #: modules/luci-base/ucode/template/error403.ut:9
 msgid "You do not have access to any page of this menu."
-msgstr ""
+msgstr "你无权访问这个菜单的任何页面。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:340
 msgid "You may add multiple records for the same Target."
@@ -15622,11 +15636,13 @@ msgid ""
 "a DUID of an even number (20 to 260) of hexadecimal characters, optionally "
 "followed by \"%\" and an IAID of 1 to 8 hexadecimal characters"
 msgstr ""
+"16 进制字符偶数（20 到 260）的 DUID，后面可以跟上 \"%\" 和 16 进制字符（ 1 "
+"到 8 个 ）的 IAID"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:1120
 msgctxt "interfaces"
 msgid "all"
-msgstr ""
+msgstr "全部"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/dmesg.js:269
 msgid "and above"
@@ -15721,7 +15737,7 @@ msgstr "创建："
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:1119
 msgid "custom"
-msgstr ""
+msgstr "自定义"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:62
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:64
@@ -16374,7 +16390,7 @@ msgstr "有效 MAC 地址"
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:783
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:799
 msgid "valid MAC address range"
-msgstr ""
+msgstr "有效的 MAC 地址区间"
 
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:1011
 msgid "valid UCI identifier"
@@ -16441,7 +16457,7 @@ msgstr "有效的组播 MAC 地址"
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:783
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:799
 msgid "valid multicast MAC address range"
-msgstr ""
+msgstr "有效的多播 MAC 地址区间"
 
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:1035
 msgid ""
@@ -16558,7 +16574,7 @@ msgstr "« 后退"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:797
 msgid "…"
-msgstr ""
+msgstr "…"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:926
 msgid "… and %d more."

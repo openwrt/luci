@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-08-15 13:06+0000\n"
+"PO-Revision-Date: 2026-12-08 14:22+0000\n"
 "Last-Translator: Hosted Weblate user 54392 "
 "<hamburger2048@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -9,7 +9,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:311
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:452
@@ -27,7 +27,7 @@ msgstr ""
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:385
 msgid "(unsupported)"
-msgstr ""
+msgstr "(不支持)"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/status/include/72_pbr.js:27
 msgid "Active"
@@ -40,7 +40,7 @@ msgstr "高级配置"
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:403
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:420
 msgid "All Protocols"
-msgstr ""
+msgstr "所有协议"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:154
 msgid ""
@@ -113,11 +113,11 @@ msgstr "默认ICMP接口"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:200
 msgid "Default Uplink Interface (IPv4)"
-msgstr ""
+msgstr "默认上行链路接口（IPv4)"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:222
 msgid "Default Uplink Interface (IPv6)"
-msgstr ""
+msgstr "默认上行链路接口 (IPv6)"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:520
 msgid "Default fw4 chain '%s' is missing"
@@ -234,12 +234,16 @@ msgid ""
 "Force the default IPv4 uplink interface used by the service. Select from the "
 "list of known interfaces or enter a custom interface name."
 msgstr ""
+"强制服务所使用的默认 IPv4 上行链路。从已知的接口中选择或输入一个自定义的接口"
+"名。"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:223
 msgid ""
 "Force the default IPv6 uplink interface used by the service. Select from the "
 "list of known interfaces or enter a custom interface name."
 msgstr ""
+"强制服务所使用的默认 IPv6 上行链路接口。从已知接口列表中选择或输入一个自定义"
+"的接口名。"
 
 #: applications/luci-app-pbr/root/usr/share/rpcd/acl.d/luci-app-pbr.json:3
 msgid "Grant UCI and file access for luci-app-pbr"
@@ -388,7 +392,7 @@ msgstr "无更改"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:495
 msgid "No IP rule priority left to allocate for '%s'"
-msgstr ""
+msgstr "没有可分配给 '%s' 的 IP 规则优先级"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:254
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/status/include/72_pbr.js:43
@@ -423,7 +427,7 @@ msgstr "请取消设置 'chain' 或将策略 '%s' 的 'chain' 设为 'prerouting
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:322
 msgid "Please unset 'dest_port' for policy '%s': it is ignored"
-msgstr ""
+msgstr "请取消设置 '%s' 策略的 'dest_port'：它被忽略"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:325
 msgid "Please unset 'proto' or set 'proto' to 'all' for policy '%s'"
@@ -431,7 +435,7 @@ msgstr "请取消设置 'proto' 或将策略 '%s' 的 'proto' 设为 'all'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:319
 msgid "Please unset 'src_port' for policy '%s': it produces an invalid rule"
-msgstr ""
+msgstr "请取消设置 '%s' 策略的 'src_port'：它产生了一条无效规则"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:291
 msgid "Policies"
@@ -442,22 +446,24 @@ msgid ""
 "Policy %s: 'proto' is ignored without a port, so every protocol is routed; "
 "set the port range to '0-65535' to match all of it"
 msgstr ""
+"%s: 'proto' 策略未设置端口而被忽略，因此每个协议都被路由；将端口范围设为 '0-"
+"65535' 来匹配全部端口"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:316
 msgid ""
 "Policy %s: this protocol cannot be matched by a policy and is ignored; to "
 "route ICMP use the 'Default ICMP Interface' setting instead"
-msgstr ""
+msgstr "%s 策略：这个协议无法被策略匹配，被忽略；要路由 ICMP，请使用 “默认 ICMP 接口”"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:476
 msgid ""
 "Policy %s: this protocol cannot match a port; unset the port, otherwise nft "
 "rejects the whole ruleset"
-msgstr ""
+msgstr "%s 策略：这个协议无法匹配一个端口；取消设置该端口，否则 nft 拒绝整个规则集"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:473
 msgid "Policy %s: unknown chain; use 'prerouting', 'forward' or 'output'"
-msgstr ""
+msgstr "%s 策略：未知链；使用“预路由”、“转发”或“输出”"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:450
 msgid "Policy '%s' has an unknown interface"
@@ -570,6 +576,8 @@ msgid ""
 "Running in dynamic routing tables mode. Consider installing netifd "
 "extensions or mwan4 for more efficient operation. See %sREADME%s."
 msgstr ""
+"正在动态路由表模式下运行。为了更高效的运行，请考虑安装 netfid 扩展或 mwan4。"
+"见 %sREADME%s。"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:84
 msgid "See the %sREADME%s for details."
@@ -729,7 +737,7 @@ msgstr "意外的退出或服务终止：'%s'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:373
 msgid "Unknown IPv4 gateway for '%s'"
-msgstr ""
+msgstr "'%s' 的未知 IPv4 网关"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:523
 msgid "Unknown IPv6 Link type for device '%s'"
@@ -737,7 +745,7 @@ msgstr "设备 '%s' 未知的 IPv6 链接类型"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:376
 msgid "Unknown IPv6 gateway for '%s'"
-msgstr ""
+msgstr "'%s' 的未知 IPv6 网关"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:487
 msgid "Unknown entry in policy '%s'"
@@ -765,7 +773,7 @@ msgstr "未知警报"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:517
 msgid "Unsafe nft command in custom user file '%s'"
-msgstr ""
+msgstr "自定义用户文件 '%s' 中不安全的 nft 命令"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:277
 msgid "Uplink IP Rules Priority"

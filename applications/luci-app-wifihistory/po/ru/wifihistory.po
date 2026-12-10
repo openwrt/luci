@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"PO-Revision-Date: 2026-10-01 12:16+0000\n"
+"PO-Revision-Date: 2026-12-08 22:08+0000\n"
 "Last-Translator: SnIPeRSnIPeR <snipersniper@users.noreply.hosted.weblate.org>"
 "\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/openwrt/"
@@ -12,17 +12,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:226
 msgid "%s is not on a USB device. History is kept in RAM only."
-msgstr ""
+msgstr "%s не находится на USB-устройстве. История хранится только в ОЗУ."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:222
 msgid ""
 "%s is not on a mounted external device. History is kept in RAM only until "
 "the device is available."
 msgstr ""
+"%s не находится на смонтированном внешнем устройстве. История хранится "
+"только в ОЗУ, пока устройство не станет доступно."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:158
 msgid "Cancel"
@@ -45,7 +47,7 @@ msgstr "Очистить историю станций"
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:171
 msgid "Configured storage is unavailable (%s). History was not cleared."
-msgstr ""
+msgstr "Настроенное хранилище недоступно (%s). История не была очищена."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:134
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:292
@@ -57,6 +59,9 @@ msgid ""
 "Directory on a mounted external drive (for example USB) used to keep the "
 "history across reboots. Leave empty to keep the history in RAM only."
 msgstr ""
+"Каталог на смонтированном внешнем диске (например, USB), используемый для "
+"сохранения истории между перезагрузками. Оставьте пустым, чтобы хранить "
+"историю только в ОЗУ."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:134
 msgid "Disconnected"
@@ -66,10 +71,12 @@ msgstr "Отключён"
 msgid ""
 "Failed to clear history in RAM. The operation may be retried automatically."
 msgstr ""
+"Не удалось очистить историю в ОЗУ. Повтор операции может быть выполнен "
+"автоматически."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:186
 msgid "Failed to clear station history."
-msgstr ""
+msgstr "Не удалось очистить историю станций."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:297
 msgid "First seen"
@@ -84,22 +91,24 @@ msgid ""
 "History clearing is pending. The operation will be retried when storage is "
 "available."
 msgstr ""
+"Очистка истории ожидает выполнения. Повтор операции будет выполнен, когда "
+"хранилище станет доступно."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:168
 msgid "History is currently being updated. Try again."
-msgstr ""
+msgstr "\"История в данный момент обновляется. Повторите попытку."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:234
 msgid "History is kept in RAM only and is lost on reboot."
-msgstr ""
+msgstr "История хранится только в ОЗУ и теряется при перезагрузке."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:218
 msgid "History is saved to %s and survives a reboot."
-msgstr ""
+msgstr "История сохраняется в %s и остаётся после перезагрузки."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:198
 msgid "History was cleared, but could not be reloaded: %s"
-msgstr ""
+msgstr "История была очищена, но не удалось загрузить её заново: %s"
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:294
 msgid "Host"
@@ -132,7 +141,7 @@ msgstr "Шум"
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:202
 msgid "RPC request failed: %s"
-msgstr ""
+msgstr "Не удалось выполнить RPC-запрос: %s"
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:102
 msgid "SNR"
@@ -143,6 +152,8 @@ msgid ""
 "Seconds between periodic writes to the storage path. Connection changes and "
 "service stop are written immediately."
 msgstr ""
+"Интервал в секундах между периодическими записями по пути хранилища. "
+"Изменения подключения и остановка службы записываются сразу."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:100
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:106
@@ -159,24 +170,28 @@ msgstr "История станций"
 msgid ""
 "Station history is invalid or corrupted. Check the system log for details."
 msgstr ""
+"История станций недействительна или повреждена. Подробности см. в системном "
+"журнале."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:303
 msgid "Storage"
-msgstr ""
+msgstr "Хранилище"
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:245
 msgid "Storage path"
-msgstr ""
+msgstr "Путь хранилища"
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:230
 msgid ""
 "The configured storage path is invalid or points outside the mounted device. "
 "History is kept in RAM only."
 msgstr ""
+"Настроенный путь хранилища недействителен или указывает за пределы "
+"смонтированного устройства. История хранится только в ОЗУ."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:251
 msgid "The path must be absolute"
-msgstr ""
+msgstr "Путь должен быть абсолютным"
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:273
 msgid ""
@@ -193,27 +208,28 @@ msgstr "Это безвозвратно удалит всю сохранённу
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:177
 msgid "Unable to check the history clear status. No changes were made."
-msgstr ""
+msgstr "Не удалось проверить статус очистки истории. Изменения не вносились."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:180
 msgid "Unable to create the history clear marker. No changes were made."
-msgstr ""
+msgstr "Не удалось создать маркер очистки истории. Изменения не вносились."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:29
 msgid "Unable to read station history. Check the system log for details."
 msgstr ""
+"Не удалось прочитать историю станций. Подробности см. в системном журнале."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:35
 msgid "Unable to retrieve station history. Please try again."
-msgstr ""
+msgstr "Не удалось получить историю станций. Повторите попытку."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:213
 msgid "Unable to retrieve storage status."
-msgstr ""
+msgstr "Не удалось получить состояние хранилища."
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:256
 msgid "Write interval"
-msgstr ""
+msgstr "Интервал записи"
 
 #: applications/luci-app-wifihistory/htdocs/luci-static/resources/view/status/wifihistory.js:137
 msgid "Yes"
