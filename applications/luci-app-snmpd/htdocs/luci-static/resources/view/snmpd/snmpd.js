@@ -632,6 +632,7 @@ return L.view.extend({
 			'RestrictedOID',
 			_('OID'));
 		this.oid.datatype = 'string';
+		this.oid.rmempty = false;
 		this.oid.depends('RestrictOID', 'yes');
 
 		go = g.option(form.Flag, 'allow_write',
