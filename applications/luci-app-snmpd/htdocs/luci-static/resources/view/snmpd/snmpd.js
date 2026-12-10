@@ -88,6 +88,11 @@ return L.view.extend({
 
 	parseAgentAddress: function() {
 		const entries = this.getAgentAddress().split(/[\s,]+/).filter(Boolean);
+
+		// Without agentaddress, snmpd listens on UDP port 161 for IPv4 only
+		if (!entries.length)
+			return { ip_protocol: 'ipv4', port: '161' };
+
 		const res = { ip_protocol: null, port: null };
 		const p = [];
 
@@ -104,15 +109,13 @@ return L.view.extend({
 			res.port = m[2];
 		}
 
-		if (p.length)
-			res.ip_protocol = p.sort().join('/');
+		res.ip_protocol = p.sort().join('/');
 
 		return res;
 	},
 
 	writeAgentAddress: function(listener, ip_protocol, port) {
-		const s = uci.get_first('snmpd', 'agent');
-		if (!s || !ip_protocol || !port)
+		if (!ip_protocol || !port)
 			return;
 
 		if (listener.ip_protocol == ip_protocol && listener.port == port)
@@ -126,8 +129,12 @@ return L.view.extend({
 		if (ip_protocol.match(/ipv6/))
 			addr.push('UDP6:%d'.format(port));
 
-		if (addr.length > 0)
-			uci.set('snmpd', s['.name'], 'agentaddress', addr.join(','));
+		if (addr.length > 0) {
+			const s = uci.get_first('snmpd', 'agent');
+			const sid = s ? s['.name'] : uci.add('snmpd', 'agent');
+
+			uci.set('snmpd', sid, 'agentaddress', addr.join(','));
+		}
 	},
 
 	hasIPv6Listener: function() {
