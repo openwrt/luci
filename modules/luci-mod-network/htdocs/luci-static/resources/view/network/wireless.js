@@ -286,6 +286,57 @@ function next_free_sid(offset) {
 	return sid;
 }
 
+// iwinfo reports WPA3 for 802.1X only with the Suite-B AKMs of the 192-bit mode
+function join_eap_encryption(enc) {
+	if (enc.wpa.includes(2))
+		return 'wpa2';
+	else if (enc.wpa.includes(3))
+		return 'wpa3-192';
+
+	return 'wpa';
+}
+
+// Message why the installed wpa_supplicant, e.g. a basic variant without EAP,
+// cannot join the network, or null
+function join_unsupported(enc) {
+	const auth = L.toArray(enc?.authentication);
+
+	if (!Array.isArray(enc?.wpa) || auth.includes('psk'))
+		return null;
+
+	if (auth.includes('sae')) {
+		if (!L.hasSystemFeature('wpasupplicant', 'sae'))
+			return _('This network requires WPA3-SAE, which the installed wpa_supplicant does not support.');
+	}
+	else if (auth.includes('802.1x')) {
+		if (!L.hasSystemFeature('wpasupplicant', 'eap'))
+			return _('This network requires WPA-Enterprise (802.1X), which the installed wpa_supplicant does not support.');
+
+		if (join_eap_encryption(enc) == 'wpa3-192' && !L.hasSystemFeature('wpasupplicant', 'suiteb192'))
+			return _('This network requires the WPA3-EAP 192-bit mode, which the installed wpa_supplicant does not support.');
+	}
+	else if (auth.includes('owe') && !L.hasSystemFeature('wpasupplicant', 'owe')) {
+		return _('This network requires OWE, which the installed wpa_supplicant does not support.');
+	}
+
+	return null;
+}
+
+// wifi-scripts usually pick CCMP for cipher 'auto', so only a network without
+// CCMP needs its strongest cipher forced
+function join_cipher(enc) {
+	const ciphers = L.toArray(enc?.ciphers);
+
+	if (ciphers.includes('ccmp'))
+		return null;
+
+	for (const [ name, cipher ] of [ [ 'gcmp-256', 'gcmp256' ], [ 'ccmp-256', 'ccmp256' ], [ 'gcmp', 'gcmp' ], [ 'tkip', 'tkip' ] ])
+		if (ciphers.includes(name))
+			return cipher;
+
+	return null;
+}
+
 function add_dependency_permutations(o, deps) {
 	let res = [{}];
 
@@ -320,6 +371,144 @@ function eht_compat_default(section_id) {
 		: { '0': [] };
 
 	return form.Flag.prototype.updateDefaultValue.call(this, section_id);
+}
+
+// Limit a list option to the choices accepted by allowed(), updated when key
+// changes. ui.Select only uses its choices for rendering, so the options of the
+// native <select> are changed directly, as the frequency widget does.
+// A value no longer accepted is replaced by replace(value) if that is offered,
+// with a note from hint(), or else kept for the validation to reject. It comes
+// back once it is accepted again, unless another value was picked meanwhile.
+function limit_choices(o, section_id, key, allowed, replace, hint) {
+	const sel = o.getUIElement(section_id)?.node.querySelector('select');
+
+	if (!sel || sel.limit_key === key)
+		return;
+
+	sel.all_options ??= Array.from(sel.options);
+	sel.limit_key = key;
+
+	const option = value => sel.all_options.find(opt => opt.value == value);
+	const hint_node = () => o.map.findElement('data-field', o.cbid(section_id))?.querySelector('.limit-choices-hint');
+	const prev = sel.value;
+	const orig = (sel.replaced?.[1] == prev) ? sel.replaced[0] : prev;
+	const value = [ orig, replace?.(orig), prev ].find(v => v != null && allowed(v) && option(v)) ?? orig;
+
+	dom.content(sel, sel.all_options.filter(opt => allowed(opt.value) || opt.value == value));
+	sel.value = value;
+	sel.replaced = (value != orig) ? [ orig, value ] : null;
+
+	hint_node()?.remove();
+
+	if (sel.replaced && hint)
+		o.map.findElement('data-field', o.cbid(section_id))?.querySelector('.cbi-value-field')?.appendChild(
+			E('div', { 'class': 'cbi-value-description limit-choices-hint' },
+				hint(option(orig)?.text ?? orig, option(value).text)));
+
+	/* picking another value ends the replacement: nothing is restored then */
+	if (!sel.limit_listener) {
+		sel.limit_listener = true;
+		sel.addEventListener('change', () => {
+			if (sel.replaced && sel.value != sel.replaced[1]) {
+				sel.replaced = null;
+				hint_node()?.remove();
+			}
+		});
+	}
+
+	/* setting the value fires no change event, but dependent options and the
+	 * validation have to follow, so send one that bubbles like a native one */
+	if (sel.value != prev)
+		sel.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+// 6 GHz allows WPA3 and OWE only
+const crypto_modes_6g = [ 'sae', 'wpa3', 'wpa3-192', 'owe' ];
+
+// The upgrades wifi-scripts apply on 6 GHz, plus the compatibility mode, which
+// shares the passphrase. Other modes, e.g. WEP, have no replacement and are
+// kept for the validation to reject.
+function crypto_mode_6g_replacement(mode) {
+	switch (mode) {
+	case 'psk':
+	case 'psk2':
+	case 'psk-mixed':
+	case 'sae-mixed':
+	case 'sae-compat':
+		return 'sae';
+
+	case 'wpa':
+	case 'wpa2':
+	case 'wpa3-mixed':
+		return 'wpa3';
+
+	case 'none':
+		return 'owe';
+
+	default:
+		return null;
+	}
+}
+
+function radio_band(section_id) {
+	const dev = uci.get('wireless', section_id, 'device');
+	const freq = dev ? this.map.lookupOption('_freq', dev) : null;
+
+	return (freq ? freq[0].formvalue(dev)?.[1] : null) ?? (dev ? uci.get('wireless', dev, 'band') : null);
+}
+
+function update_crypto_modes(section_id) {
+	const is_6g = (radio_band.call(this, section_id) == '6g');
+
+	limit_choices(this, section_id, is_6g ? '6g' : '',
+		mode => !is_6g || crypto_modes_6g.includes(mode), crypto_mode_6g_replacement,
+		(mode, replacement) => _('%s is not available on 6 GHz and has been replaced by %s.')
+			.format(mode.replace(/ \(.*\)$/, ''), replacement.replace(/ \(.*\)$/, '')));
+}
+
+// TKIP is only usable with WPA and WPA2, WPA3 requires management frame
+// protection, which cannot be used with TKIP
+const tkip_crypto_modes = [ 'psk', 'psk2', 'psk-mixed', 'wpa', 'wpa2', 'wpa-mixed' ];
+
+function cipher_allowed(encryption, cipher) {
+	return (!/tkip/.test(cipher) || tkip_crypto_modes.includes(encryption));
+}
+
+// WPA3-Enterprise 192-bit mode only allows EAP-TLS
+function eap_type_allowed(encryption, eap_type) {
+	return (encryption != 'wpa3-192' || eap_type == 'tls');
+}
+
+// PEAP and FAST only tunnel EAP methods, PEAP also accepts MSCHAPv2, which
+// wifi-scripts treat like EAP-MSCHAPv2 there, TTLS tunnels any type.
+const eap_auth_types = {
+	fast: [ 'EAP-GTC', 'EAP-MD5', 'EAP-MSCHAPV2', 'EAP-TLS' ],
+	peap: [ 'MSCHAPV2', 'EAP-GTC', 'EAP-MD5', 'EAP-MSCHAPV2', 'EAP-TLS' ],
+	ttls: [ 'PAP', 'CHAP', 'MSCHAP', 'MSCHAPV2', 'EAP-GTC', 'EAP-MD5', 'EAP-MSCHAPV2', 'EAP-TLS' ]
+};
+
+// Defaults to the phase 2 wifi-scripts use without 'auth': MSCHAPv2 for TTLS,
+// the same as EAP-MSCHAPv2 for the others.
+function eap_auth_option(o) {
+	for (const type of eap_auth_types.ttls)
+		o.value(type, type.replace(/V2$/, 'v2'));
+
+	o.defaults = {
+		'MSCHAPV2': [ { eap_type: 'ttls' } ],
+		'EAP-MSCHAPV2': []
+	};
+
+	o.checkDepends = function(section_id) {
+		const active = form.ListValue.prototype.checkDepends.call(this, section_id);
+		const eap_type = this.section.formvalue(section_id, 'eap_type');
+
+		if (eap_auth_types[eap_type])
+			limit_choices(this, section_id, eap_type, type => eap_auth_types[eap_type].includes(type),
+				() => (eap_type == 'ttls') ? 'MSCHAPV2' : 'EAP-MSCHAPV2',
+				(type, replacement) => _('%s is not applicable to the selected EAP method and has been replaced by %s.').format(type, replacement));
+
+		return active;
+	};
 }
 
 // Define a class CBIWifiFrequencyValue that extends form.Value
@@ -1336,12 +1525,17 @@ return view.extend({
 					uci.set('wireless', section_id, 'encryption', e);
 				};
 
+				o.checkDepends = function(section_id) {
+					const active = form.ListValue.prototype.checkDepends.call(this, section_id);
+					update_crypto_modes.call(this, section_id);
+					return active;
+				};
+
 				o = ss.taboption('encryption', form.ListValue, 'cipher', _('Cipher'));
 				o.depends('encryption', 'wpa');
 				o.depends('encryption', 'wpa2');
 				o.depends('encryption', 'wpa3');
 				o.depends('encryption', 'wpa3-mixed');
-				o.depends('encryption', 'wpa3-192');
 				o.depends('encryption', 'psk');
 				o.depends('encryption', 'sae');
 				o.depends('encryption', 'psk2');
@@ -1368,9 +1562,27 @@ return view.extend({
 					return v;
 				};
 
+				o.checkDepends = function(section_id) {
+					const active = form.ListValue.prototype.checkDepends.call(this, section_id);
+					const encryption = this.section.formvalue(section_id, 'encryption');
 
+					limit_choices(this, section_id, encryption, cipher => cipher_allowed(encryption, cipher), () => 'auto',
+						(cipher, replacement) => _('%s is not available with WPA3 and has been replaced by %s.').format(cipher, replacement));
+
+					return active;
+				};
+
+				/* without a cipher to choose, e.g. GCMP-256 in 192-bit mode, drop a forced one */
+				o.remove = function(section_id) {
+					const e = uci.get('wireless', section_id, 'encryption');
+
+					if (e?.match(/\+/))
+						uci.set('wireless', section_id, 'encryption', e.replace(/\+.+$/, ''));
+				};
+
+
+				// All modes are registered, update_crypto_modes() limits the choices on 6 GHz
 				const crypto_modes = [];
-				const is_6ghz = uci.get('wireless', radioNet.getWifiDeviceName(), 'band') == '6g';
 
 				if (hwtype == 'mac80211') {
 					const has_supplicant = L.hasSystemFeature('wpasupplicant');
@@ -1397,11 +1609,9 @@ return view.extend({
 					const has_sta_wep = L.hasSystemFeature('wpasupplicant', 'wep');
 
 					if (has_hostapd || has_supplicant) {
-						if (!is_6ghz) {
-							crypto_modes.push(['psk2',      'WPA2-PSK',                    35]);
-							crypto_modes.push(['psk-mixed', 'WPA-PSK/WPA2-PSK Mixed Mode', 22]);
-							crypto_modes.push(['psk',       'WPA-PSK',                     12]);
-						}
+						crypto_modes.push(['psk2',      'WPA2-PSK',                    35]);
+						crypto_modes.push(['psk-mixed', 'WPA-PSK/WPA2-PSK Mixed Mode', 22]);
+						crypto_modes.push(['psk',       'WPA-PSK',                     12]);
 					}
 					else {
 						encr.description = _('WPA-Encryption requires wpa_supplicant (for client mode) or hostapd (for AP and ad-hoc mode) to be installed.');
@@ -1409,15 +1619,14 @@ return view.extend({
 
 					if (has_ap_sae || has_sta_sae) {
 						crypto_modes.push(['sae',       'WPA3-SAE',                     31]);
-						if (!is_6ghz)
-							crypto_modes.push(['sae-mixed', 'WPA2-PSK/WPA3-SAE Mixed Mode', 30]);
+						crypto_modes.push(['sae-mixed', 'WPA2-PSK/WPA3-SAE Mixed Mode', 30]);
 					}
 
 					// WPA3-Personal Compatibility Mode uses RSN overriding, which is an AP-only feature
-					if (has_ap_sae && !is_6ghz)
+					if (has_ap_sae)
 						crypto_modes.push(['sae-compat', 'WPA2-PSK/WPA3-SAE Compatibility Mode', 30]);
 
-					if (!is_6ghz && (has_ap_wep || has_sta_wep)) {
+					if (has_ap_wep || has_sta_wep) {
 						crypto_modes.push(['wep-open',   _('WEP Open System'), 11]);
 						crypto_modes.push(['wep-shared', _('WEP Shared Key'),  10]);
 					}
@@ -1425,15 +1634,12 @@ return view.extend({
 					if (has_ap_eap || has_sta_eap) {
 						if (has_ap_eap192 || has_sta_eap192) {
 							crypto_modes.push(['wpa3', 'WPA3-EAP', 33]);
-							if (!is_6ghz)
-								crypto_modes.push(['wpa3-mixed', 'WPA2-EAP/WPA3-EAP Mixed Mode', 32]);
+							crypto_modes.push(['wpa3-mixed', 'WPA2-EAP/WPA3-EAP Mixed Mode', 32]);
 							crypto_modes.push(['wpa3-192', 'WPA3-EAP 192-bit Mode', 36]);
 						}
 
-						if (!is_6ghz) {
-							crypto_modes.push(['wpa2', 'WPA2-EAP', 34]);
-							crypto_modes.push(['wpa',  'WPA-EAP',  20]);
-						}
+						crypto_modes.push(['wpa2', 'WPA2-EAP', 34]);
+						crypto_modes.push(['wpa',  'WPA-EAP',  20]);
 					}
 
 					if (has_ap_owe || has_sta_owe) {
@@ -1501,6 +1707,9 @@ return view.extend({
 						const modetitle = modeopt.vallist[modeopt.keylist.indexOf(modeval)];
 						const enctitle = this.vallist[this.keylist.indexOf(value)];
 
+						if (radio_band.call(this, section_id) == '6g' && !crypto_modes_6g.includes(value))
+							return _('This encryption mode is not allowed on 6 GHz.');
+
 						if (value == 'none')
 							return true;
 
@@ -1518,8 +1727,7 @@ return view.extend({
 					crypto_modes.push(['wep-shared', _('WEP Shared Key'),         10]);
 				}
 
-				if (!is_6ghz)
-					crypto_modes.push(['none',       _('No Encryption'),   0]);
+				crypto_modes.push(['none',       _('No Encryption'),   0]);
 
 				crypto_modes.sort(function(a, b) { return b[2] - a[2]; });
 
@@ -2033,6 +2241,15 @@ return view.extend({
 					o.value('peap', 'PEAP');
 					o.value('fast', 'FAST');
 					add_dependency_permutations(o, { mode: ['sta', 'sta-wds'], encryption: ['wpa', 'wpa2', 'wpa3', 'wpa3-mixed', 'wpa3-192'] });
+					o.checkDepends = function(section_id) {
+						const active = form.ListValue.prototype.checkDepends.call(this, section_id);
+						const encryption = this.section.formvalue(section_id, 'encryption');
+
+						limit_choices(this, section_id, encryption, type => eap_type_allowed(encryption, type), () => 'tls',
+							(type, replacement) => _('%s is not allowed in WPA3-EAP 192-bit mode and has been replaced by %s.').format(type, replacement));
+
+						return active;
+					};
 
 					o = ss.taboption('encryption', form.Flag, 'ca_cert_usesystem', _('Use system certificates'), _("Validate server certificate using built-in system CA bundle,<br />requires the \"ca-bundle\" package"));
 					o.enabled = '1';
@@ -2072,14 +2289,7 @@ return view.extend({
 					o.password = true;
 
 					o = ss.taboption('encryption', form.ListValue, 'auth', _('Authentication'));
-					o.value('PAP', 'PAP');
-					o.value('CHAP', 'CHAP');
-					o.value('MSCHAP', 'MSCHAP');
-					o.value('MSCHAPV2', 'MSCHAPv2');
-					o.value('EAP-GTC', 'EAP-GTC');
-					o.value('EAP-MD5', 'EAP-MD5');
-					o.value('EAP-MSCHAPV2', 'EAP-MSCHAPv2');
-					o.value('EAP-TLS', 'EAP-TLS');
+					eap_auth_option(o);
 					add_dependency_permutations(o, { mode: ['sta', 'sta-wds'], encryption: ['wpa', 'wpa2', 'wpa3', 'wpa3-mixed', 'wpa3-192'], eap_type: ['fast', 'peap', 'ttls'] });
 
 					o.validate = function(section_id, value) {
@@ -2391,10 +2601,36 @@ return view.extend({
 			const enc = L.isObject(bss.encryption) ? bss.encryption : null;
 			const is_wep = (enc && Array.isArray(enc.wep));
 			const is_psk = (enc && Array.isArray(enc.wpa) && L.toArray(enc.authentication).some(a => a == 'psk'));
-			const is_sae = (enc && Array.isArray(enc.wpa) && L.toArray(enc.authentication).some(a => a == 'sae'));
+			/* without SAE support, a network also offering WPA2-PSK is joined with it */
+			const is_sae = (enc && Array.isArray(enc.wpa) && L.toArray(enc.authentication).some(a => a == 'sae') && L.hasSystemFeature('wpasupplicant', 'sae'));
+			const is_eap = (enc && Array.isArray(enc.wpa) && L.toArray(enc.authentication).some(a => a == '802.1x'));
+			const is_owe = (enc && Array.isArray(enc.wpa) && L.toArray(enc.authentication).some(a => a == 'owe'));
+			const cipher = join_cipher(enc);
+			const encryption = (mode) => (cipher && cipher_allowed(mode, cipher)) ? `${mode}+${cipher}` : mode;
+			const eap = {};
 
-			if (nameval == null || (passopt && passval == null))
+			if (join_unsupported(enc) || nameval == null || (passopt && passval == null))
 				return;
+
+			for (const [ opt, uciopt ] of [ [ 'eap_type', 'eap_type' ], [ 'auth', 'auth' ], [ 'identity', 'identity' ],
+			                                [ 'eap_password', 'password' ], [ 'ca_cert_usesystem', 'ca_cert_usesystem' ] ]) {
+				const o = L.toArray(form.lookupOption(opt, '_new_'))[0];
+
+				if (!o || !o.isActive('_new_'))
+					continue;
+
+				if (!o.isValid('_new_'))
+					return;
+
+				const value = o.formvalue('_new_');
+
+				/* store no value equal to its default, which is what wifi-scripts
+				 * use without it, apart from the EAP method, which has none there */
+				if (uciopt != 'eap_type' && o.default != null && value == o.default)
+					continue;
+
+				eap[uciopt] = value;
+			}
 
 			let section_id = null;
 
@@ -2456,17 +2692,17 @@ return view.extend({
 					uci.set('wireless', section_id, 'ssid', ssidval);
 
 				if (is_sae) {
-					uci.set('wireless', section_id, 'encryption', 'sae');
+					uci.set('wireless', section_id, 'encryption', encryption('sae'));
 					uci.set('wireless', section_id, 'key', passval);
 				}
 				else if (is_psk) {
 					for (let i = enc.wpa.length - 1; i >= 0; i--) {
 						if (enc.wpa[i] == 2) {
-							uci.set('wireless', section_id, 'encryption', 'psk2');
+							uci.set('wireless', section_id, 'encryption', encryption('psk2'));
 							break;
 						}
 						else if (enc.wpa[i] == 1) {
-							uci.set('wireless', section_id, 'encryption', 'psk');
+							uci.set('wireless', section_id, 'encryption', encryption('psk'));
 							break;
 						}
 					}
@@ -2477,6 +2713,17 @@ return view.extend({
 					uci.set('wireless', section_id, 'encryption', 'wep-open');
 					uci.set('wireless', section_id, 'key', '1');
 					uci.set('wireless', section_id, 'key1', passval);
+				}
+				else if (is_eap) {
+					/* the 192-bit mode has its cipher, GCMP-256 */
+					const mode = join_eap_encryption(enc);
+					uci.set('wireless', section_id, 'encryption', (mode == 'wpa3-192') ? mode : encryption(mode));
+
+					for (const opt in eap)
+						uci.set('wireless', section_id, opt, eap[opt]);
+				}
+				else if (is_owe) {
+					uci.set('wireless', section_id, 'encryption', 'owe');
 				}
 				else {
 					uci.set('wireless', section_id, 'encryption', 'none');
@@ -2509,7 +2756,9 @@ return view.extend({
 			const enc = L.isObject(bss.encryption) ? bss.encryption : null;
 			const is_wep = (enc && Array.isArray(enc.wep));
 			const is_psk = (enc && Array.isArray(enc.wpa) && L.toArray(enc.authentication).some(a => a == 'psk'  || a == 'sae'));
-			let replace, passphrase, name, bssid, zone;
+			const is_eap = (!is_psk && enc && Array.isArray(enc.wpa) && L.toArray(enc.authentication).some(a => a == '802.1x'));
+			const unsupported = join_unsupported(enc);
+			let replace, passphrase, identity, name, bssid, zone;
 
 			function nameUsed(name) {
 				const s = uci.get('network', name);
@@ -2550,11 +2799,36 @@ return view.extend({
 			for (let i = 2; nameUsed(name.default); i++)
 				name.default = 'wwan%d'.format(i);
 
-			if (is_wep || is_psk) {
+			if ((is_wep || is_psk) && !unsupported) {
 				passphrase = s2.option(form.Value, 'password', is_wep ? _('WEP passphrase') : _('WPA passphrase'), _('Specify the secret encryption key here.'));
 				passphrase.datatype = is_wep ? 'wepkey' : 'wpakey';
 				passphrase.password = true;
 				passphrase.rmempty = false;
+			}
+
+			if (is_eap && !unsupported) {
+				const encryption = join_eap_encryption(enc);
+
+				const eap_type = s2.option(form.ListValue, 'eap_type', _('EAP-Method'));
+				for (const [ type, title ] of [ [ 'tls', 'TLS' ], [ 'ttls', 'TTLS' ], [ 'peap', 'PEAP' ], [ 'fast', 'FAST' ] ])
+					if (eap_type_allowed(encryption, type))
+						eap_type.value(type, title);
+				eap_type.default = eap_type_allowed(encryption, 'peap') ? 'peap' : 'tls';
+
+				const auth = s2.option(form.ListValue, 'auth', _('Authentication'));
+				eap_auth_option(auth);
+				[ 'fast', 'peap', 'ttls' ].forEach(type => auth.depends('eap_type', type));
+
+				identity = s2.option(form.Value, 'identity', _('Identity'));
+				identity.rmempty = false;
+
+				const password = s2.option(form.Value, 'eap_password', _('Password'));
+				[ 'fast', 'peap', 'ttls' ].forEach(type => password.depends('eap_type', type));
+				password.password = true;
+				password.rmempty = false;
+
+				if (L.hasSystemFeature('cabundle'))
+					s2.option(form.Flag, 'ca_cert_usesystem', _('Use system certificates'), _("Validate server certificate using built-in system CA bundle,<br />requires the \"ca-bundle\" package"));
 			}
 
 			if (bss.ssid != null) {
@@ -2568,6 +2842,7 @@ return view.extend({
 			return m2.render().then(L.bind(function(nodes) {
 				ui.showModal(_('Joining Network: %q').replace(/%q/, '"%h"'.format(bss.ssid)), [
 					nodes,
+					unsupported ? E('p', { 'class': 'alert-message warning' }, unsupported) : null,
 					E('div', { 'class': 'right' }, [
 						E('button', {
 							'class': 'btn',
@@ -2575,10 +2850,11 @@ return view.extend({
 						}, _('Cancel')), ' ',
 						E('button', {
 							'class': 'cbi-button cbi-button-positive important',
+							'disabled': unsupported ? '' : null,
 							'click': ui.createHandlerFn(this, 'handleJoinConfirm', radioDev, bss, m2)
 						}, _('Submit'))
 					])
-				], 'cbi-modal').querySelector('[id="%s"] input[class][type]'.format((passphrase || name).cbid('_new_'))).focus();
+				], 'cbi-modal').querySelector('[id="%s"] input[class][type]'.format((passphrase || identity || name).cbid('_new_'))).focus();
 			}, this));
 		};
 
