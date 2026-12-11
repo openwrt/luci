@@ -5,6 +5,7 @@
 "require rpc";
 "require form";
 "require baseclass";
+"require uci";
 
 var pkg = {
 	get Name() {
@@ -65,7 +66,7 @@ var pkg = {
 	},
 	buildGatewayElements: function (gw) {
 		const gateways = Array.isArray(gw) ? gw : Object.values(gw);
-		const ipv6Enabled = L.uci.get(pkg.Name, "config", "ipv6_enabled") === "1";
+		const ipv6Enabled = uci.get(pkg.Name, "config", "ipv6_enabled") === "1";
 		const elements = [];
 		gateways.forEach(function (g) {
 			const iface = g.name;
@@ -304,7 +305,7 @@ var status = baseclass.extend({
 					),
 					warningResolverNotSupported: _(
 						"Resolver set (%s) is not supported on this system.",
-					).format(pkg.escapeInfo(L.uci.get(pkg.Name, "config", "resolver_set"))),
+					).format(pkg.escapeInfo(uci.get(pkg.Name, "config", "resolver_set"))),
 					warningAGHVersionTooLow: _(
 						"Installed AdGuardHome (%s) doesn't support 'ipset_file' option.",
 					),
@@ -413,10 +414,10 @@ var status = baseclass.extend({
 					),
 					errorNoNft: _(
 						"Resolver set support (%s) requires nftables, but nft binary cannot be found",
-					).format(pkg.escapeInfo(L.uci.get(pkg.Name, "config", "resolver_set"))),
+					).format(pkg.escapeInfo(uci.get(pkg.Name, "config", "resolver_set"))),
 					errorResolverNotSupported: _(
 						"Resolver set (%s) is not supported on this system",
-					).format(pkg.escapeInfo(L.uci.get(pkg.Name, "config", "resolver_set"))),
+					).format(pkg.escapeInfo(uci.get(pkg.Name, "config", "resolver_set"))),
 					errorServiceDisabled: _(
 						"The %s service is currently disabled",
 					).format(pkg.Name),
@@ -769,7 +770,7 @@ RPC.on("setInitAction", function (reply) {
 	}
 });
 
-return L.Class.extend({
+return baseclass.extend({
 	status: status,
 	pkg: pkg,
 	getInitStatus: getInitStatus,
