@@ -84,6 +84,154 @@ function get_revision_count(revision) {
 	return parseInt(revision.substring(1).split('-')[0]);
 }
 
+const apk_repositories_dir = '/etc/apk/repositories.d';
+const apk_keys_dir = '/etc/apk/keys';
+
+/**
+ * Values of the `repositories_mode` option shared with owut that are
+ * supported here, see
+ * https://github.com/efahl/owut/commit/b0fdc16a0143d4c8bc6179353c5fc52c338f76e2
+ * `replace` is not, as it needs kernel information the app doesn't have.
+ */
+const supported_repositories_modes = [ 'append', 'disable' ];
+
+/**
+ * Returns the `repositories_mode` of the owut section, `append` if unset.
+ * The configuration must be loaded.
+ *
+ * @returns {string}
+ */
+function get_repositories_mode() {
+	const mode = uci.get('attendedsysupgrade', 'owut', 'repositories_mode');
+	return (mode == null || mode === '') ? 'append' : String(mode);
+}
+
+/**
+ * Reads the contents of all regular files in a directory, sorted by name.
+ *
+ * @param {string} dir
+ * Directory to read
+ * @param {function} [filter]
+ * Optional predicate on the file name
+ * @returns {Promise<string[]>}
+ * The file contents, empty if the directory does not exist
+ */
+function read_dir_files(dir, filter) {
+	return L.resolveDefault(fs.list(dir), []).then((entries) => {
+		const files = entries
+			.filter((e) => e.type == 'file' || e.target?.type == 'file')
+			.map((e) => e.name)
+			.filter((name) => !filter || filter(name))
+			.sort();
+		return Promise.all(files.map((name) =>
+			L.resolveDefault(fs.read(`${dir}/${name}`), '')));
+	});
+}
+
+/**
+ * Collects custom apk repositories and their keys, so packages installed
+ * from them can be included in the build request. The distribution feeds in
+ * `distfeeds.list` are skipped, as the ImageBuilder already provides them.
+ *
+ * Uses the same files as owut, see
+ * https://github.com/efahl/owut/commit/2fab581877f3c17542b1836e2df8933554063ace
+ * Nothing is read unless the repositories mode is `append`.
+ *
+ * @param {string} mode
+ * The repositories mode
+ * @returns {Promise<{repositories: string[], repository_keys: string[]}>}
+ */
+async function get_custom_repositories(mode) {
+	if (mode != 'append')
+		return { repositories: [], repository_keys: [] };
+
+	const lists = await read_dir_files(apk_repositories_dir,
+		(name) => name != 'distfeeds.list');
+	const repositories = lists
+		.flatMap((content) => content.split('\n'))
+		.map((line) => line.trim())
+		.filter((line) => /^https?:\/\//.test(line));
+
+	if (!repositories.length)
+		return { repositories: [], repository_keys: [] };
+
+	const repository_keys = (await read_dir_files(apk_keys_dir))
+		.filter((key) => key.trim());
+
+	return { repositories, repository_keys };
+}
+
+/**
+ * Adjusts a custom repository url to the target version. A reference to the
+ * installed version is replaced by the target version, otherwise a reference
+ * to the installed branch is replaced by the target branch. Finally the
+ * `repository_aliases` shared with owut are applied, each being a
+ * space-separated regular expression and replacement.
+ *
+ * @param {string} repository
+ * Repository url
+ * @param {string} from_version
+ * Installed version
+ * @param {string} to_version
+ * Target version
+ * @param {string[]} aliases
+ * List of "pattern replacement" strings
+ * @returns {string}
+ * The adjusted repository url
+ */
+function rewrite_repository(repository, from_version, to_version, aliases) {
+	const from_branch = get_branch(from_version);
+	const to_branch = get_branch(to_version);
+
+	if (from_version != to_version && repository.includes(from_version))
+		repository = repository.replaceAll(from_version, to_version);
+	else if (from_branch != to_branch && repository.includes(from_branch))
+		repository = repository.replaceAll(from_branch, to_branch);
+
+	for (const alias of aliases) {
+		const [pattern, replacement] = alias.split(' ');
+		if (!pattern)
+			continue;
+		try {
+			repository = repository.replace(new RegExp(pattern), replacement ?? '');
+		} catch (e) {}
+	}
+
+	return repository;
+}
+
+/**
+ * Checks a repository url against the server's `repository_allow_list`,
+ * the same way the ASU server does: the scheme and host must match and the
+ * path must be below the allowed one.
+ *
+ * @param {string} repository
+ * Repository url
+ * @param {string[]} allow_list
+ * Allowed url prefixes from the server overview
+ * @returns {boolean}
+ * True if the server accepts the repository
+ */
+function is_repository_allowed(repository, allow_list) {
+	let url;
+	try {
+		url = new URL(repository);
+	} catch (e) {
+		return false;
+	}
+
+	return allow_list.some((allowed) => {
+		try {
+			allowed = new URL(allowed);
+		} catch (e) {
+			return false;
+		}
+		return url.protocol == allowed.protocol &&
+			url.hostname == allowed.hostname &&
+			url.pathname.startsWith(allowed.pathname.replace(/\/+$/, '') + '/');
+	});
+}
+
 return view.extend({
 	steps: {
 		init:                    [  0, _('Received build request')],
@@ -103,6 +251,17 @@ return view.extend({
 
 	request_hash: new Map(),
 	sha256_unsigned: '',
+	// Kept out of `data`, which ends up in the error report's request data.
+	repositories_mode: 'append',
+	custom_repositories: { repositories: [], repository_keys: [] },
+	repository_allow_list: [],
+	skipped_repositories: [],
+	package_indexes: new Map(),
+	// Latest check result in the upgrade dialog, and the one taken when the
+	// build was requested, for the error report.
+	missing_packages: null,
+	requested_missing: null,
+	missing_check: 0,
 
 	applyPackageChanges: async function(package_info) {
 		let { url, target, version, packages } = package_info;
@@ -141,6 +300,198 @@ return view.extend({
 			}
 		}
 		return packages;
+	},
+
+	/**
+	 * Splits the custom repositories, adjusted to the target version, into
+	 * those allowed by the server and those it would reject. The server
+	 * refuses the whole request if any repository is not allowed.
+	 *
+	 * @param {string} from_version
+	 * Installed version
+	 * @param {string} to_version
+	 * Target version
+	 * @returns {{allowed: string[], skipped: string[]}}
+	 */
+	splitCustomRepositories: function (from_version, to_version) {
+		const aliases = L.toArray(
+			uci.get('attendedsysupgrade', 'owut', 'repository_aliases'));
+		const allowed = [], skipped = [];
+
+		for (const repository of this.custom_repositories.repositories) {
+			const url = rewrite_repository(repository, from_version, to_version, aliases);
+			if (is_repository_allowed(url, this.repository_allow_list))
+				allowed.push(url);
+			else
+				skipped.push(url);
+		}
+
+		return { allowed, skipped };
+	},
+
+	/**
+	 * Renders the notice about custom repositories left out of the request.
+	 *
+	 * @param {string[]} skipped
+	 * Repository urls not allowed by the server
+	 * @returns {Node|string}
+	 */
+	renderSkippedRepositories: function (skipped) {
+		if (!skipped.length)
+			return '';
+
+		return E('div', { class: 'alert-message warning' }, [
+			E('p', _('These custom repositories are not allowed by the server and won\'t be used. Packages also available from the official repositories are installed from those, possibly in a different version; packages only available from these can\'t be installed:')),
+			E('ul', skipped.map((url) => E('li', [ url ]))),
+		]);
+	},
+
+	/**
+	 * Fetches the names of the packages available from the official
+	 * repositories of a release, using the same indexes as owut: the target
+	 * one, which includes the kernel modules and gives the architecture,
+	 * then the architecture one. Results are cached.
+	 *
+	 * @param {string} url
+	 * ASU server url
+	 * @param {string} path
+	 * Release path from the server overview, e.g. `releases/25.12.6`
+	 * @param {string} target
+	 * Target, e.g. `mediatek/filogic`
+	 * @returns {Promise<Set<string>|null>}
+	 * The package names, null if an index couldn't be fetched
+	 */
+	getPackageIndex: function (url, path, target) {
+		const key = `${url}/json/v1/${path}|${target}`;
+
+		if (!this.package_indexes.has(key)) {
+			const base = `${url}/json/v1/${path}`;
+			// request doesn't reject on HTTP errors, and an incomplete
+			// index would report almost every package as missing.
+			const get_json = (index_url) => request.get(index_url).then((r) => {
+				if (!r.ok)
+					throw new Error(`${index_url}: ${r.status}`);
+				return r.json();
+			});
+			const is_index = (obj) =>
+				obj != null && typeof obj == 'object' && Object.keys(obj).length > 0;
+
+			this.package_indexes.set(key, get_json(`${base}/targets/${target}/index.json`)
+				.then((target_index) => {
+					if (!target_index?.architecture || !is_index(target_index.packages))
+						throw new Error('invalid target index');
+					return get_json(`${base}/packages/${target_index.architecture}-index.json`)
+						.then((arch_index) => {
+							if (!is_index(arch_index))
+								throw new Error('invalid architecture index');
+							return new Set([
+								...Object.keys(target_index.packages),
+								...Object.keys(arch_index),
+							]);
+						});
+				})
+				.catch(() => {
+					// Don't keep failures, so that they're retried.
+					this.package_indexes.delete(key);
+					return null;
+				}));
+		}
+
+		return this.package_indexes.get(key);
+	},
+
+	/**
+	 * Lists the requested packages not found in the official repositories.
+	 * Excluded packages (`-name`) are skipped, and the server's
+	 * `package_changes` are followed, ignoring their revision: a removed
+	 * package is not missing, a renamed one is checked under its new name.
+	 *
+	 * @param {string[]} packages
+	 * Requested packages
+	 * @param {Set<string>} available
+	 * Packages available from the official repositories
+	 * @param {Object[]} changes
+	 * The branch's `package_changes`
+	 * @returns {string[]}
+	 */
+	findMissingPackages: function (packages, available, changes) {
+		const renames = new Map(L.toArray(changes).map((c) => [c.source, c.target]));
+
+		return packages.filter((name) => {
+			if (name.startsWith('-'))
+				return false;
+
+			const seen = new Set();
+			while (renames.has(name) && !seen.has(name)) {
+				seen.add(name);
+				name = renames.get(name);
+				if (!name)
+					return false;
+			}
+
+			return !available.has(name);
+		});
+	},
+
+	/**
+	 * Renders the notice about requested packages not found in the
+	 * official repositories.
+	 *
+	 * @param {string[]} missing
+	 * Package names
+	 * @param {string} version
+	 * Target version
+	 * @param {string} reason
+	 * `custom` if custom repositories are sent with the request, `disabled`
+	 * if the repositories mode is disable, `failed` after a failed build,
+	 * anything else otherwise
+	 * @returns {Node|string}
+	 */
+	renderMissingPackages: function (missing, version, reason) {
+		if (!missing?.length)
+			return '';
+
+		let text;
+		switch (reason) {
+		case 'custom':
+			text = _('These packages were not found in the official repositories of %s. The build will fail unless the custom repositories sent with the request provide them:');
+			break;
+		case 'disabled':
+			text = _('These packages were not found in the official repositories of %s, so the build will probably fail. Custom repositories are disabled: remove the packages from the package list (in advanced mode), or set the repositories mode to "%s" in the configuration if the server allows the custom repositories providing them:');
+			break;
+		case 'failed':
+			text = _('These requested packages were not found in the official repositories of %s, which may have caused the failure:');
+			break;
+		default:
+			text = _('These packages were not found in the official repositories of %s, so the build will probably fail. Remove them from the package list (in advanced mode), or use a server that allows the custom repositories providing them:');
+		}
+
+		// Array children are added as text, not HTML.
+		return E('div', { class: 'alert-message warning' }, [
+			E('p', [ text.format(version, _('Append (default)')) ]),
+			E('ul', missing.map((name) => E('li', [ name ]))),
+		]);
+	},
+
+	/**
+	 * Adds the custom repositories allowed by the server to the build
+	 * request, and remembers the skipped ones for the error report.
+	 *
+	 * @param {Object} content
+	 * The build request, its `version` being the target version
+	 * @param {string} from_version
+	 * Installed version
+	 */
+	addCustomRepositories: function (content, from_version) {
+		const { allowed, skipped } = this.splitCustomRepositories(from_version, content.version);
+		this.skipped_repositories = skipped;
+
+		if (!allowed.length)
+			return;
+
+		content.repositories_mode = 'append';
+		content.repositories = Object.fromEntries(allowed.map((url, i) => [i, url]));
+		content.repository_keys = this.custom_repositories.repository_keys;
 	},
 
 	selectImage: function (images, data, firmware) {
@@ -301,6 +652,7 @@ return view.extend({
 
 	handleError: function (response, data, firmware, request_hash) {
 		response = response.json();
+		const missing = this.requested_missing;
 		const request_data = {
 			...data,
 			request_hash: request_hash,
@@ -327,6 +679,12 @@ return view.extend({
 						var text = ''.concat(
 							// No translations in here as it's intended for the forum.
 							'Server response: %s\n\n'.format(response.detail),
+							this.skipped_repositories.length
+								? 'Custom repositories not allowed by the server: %d\n\n'.format(this.skipped_repositories.length)
+								: '',
+							missing?.packages.length
+								? 'Packages not found in the official repositories: %s\n\n'.format(missing.packages.join(', '))
+								: '',
 							detailsBlock('Request Data', request_str, true),
 							detailsBlock('STDOUT', response.stdout, true),
 							detailsBlock('STDERR', response.stderr, true),
@@ -350,6 +708,8 @@ return view.extend({
 			),
 
 			E('p', _('Server response: %s').format(response.detail)),
+			this.renderSkippedRepositories(this.skipped_repositories),
+			this.renderMissingPackages(missing?.packages, missing?.version, 'failed'),
 			E('p', _('Request Data:')),
 			E('pre', {}, request_str),
 		];
@@ -534,6 +894,11 @@ return view.extend({
 
 	handleCheck: function (data, firmware) {
 		this.request_hash.clear();
+		this.package_indexes.clear();
+		// Also invalidates checks still running for a previous dialog.
+		this.missing_check++;
+		this.missing_packages = null;
+		this.requested_missing = null;
 		let { url, revision, advanced_mode, branch } = data;
 		let { version, target, profile, packages } = firmware;
 		let candidates = [];
@@ -607,6 +972,51 @@ return view.extend({
 			if (candidates.length) {
 				let s, o;
 
+				// The allow list, release paths and package changes are part
+				// of the overview, which snapshots don't fetch.
+				const overview = version.endsWith('SNAPSHOT')
+					? L.resolveDefault(request.get(`${url}/api/v1/overview`).then((r) => r.json()), {})
+					: response.json();
+				const repositories_notice = E('div');
+				const missing_notice = E('div');
+				let selection = { version: candidates[0][0], packages: Object.keys(packages).sort() };
+
+				const updateNotices = (branches) => {
+					const { allowed, skipped } = this.splitCustomRepositories(version, selection.version);
+					dom.content(repositories_notice, this.renderSkippedRepositories(skipped));
+
+					const branch = branches?.[get_branch(selection.version)];
+					const count = ++this.missing_check;
+					this.missing_packages = null;
+					dom.content(missing_notice, '');
+					if (!branch?.path)
+						return;
+
+					const { version: to_version, packages: to_packages } = selection;
+					const reason = allowed.length ? 'custom'
+						: (this.repositories_mode == 'disable' ? 'disabled' : '');
+
+					// The indexes can take a few seconds to download.
+					dom.content(missing_notice, E('p', { class: 'spinning' }, [
+						_('Checking the packages against the official repositories of %s...').format(to_version),
+					]));
+
+					this.getPackageIndex(url, branch.path.replace('{version}', to_version), target)
+						.then((available) => {
+							// Ignore results of a previous selection or dialog.
+							if (count != this.missing_check)
+								return;
+							if (!available) {
+								dom.content(missing_notice, '');
+								return;
+							}
+							const missing = this.findMissingPackages(to_packages, available, branch.package_changes);
+							// Kept for the error report.
+							this.missing_packages = { version: to_version, packages: missing };
+							dom.content(missing_notice, this.renderMissingPackages(missing, to_version, reason));
+						});
+				};
+
 				let mapdata = {
 					request: {
 						profile,
@@ -642,13 +1052,29 @@ return view.extend({
 						);
 					}
 				}
+				let branches = null;
+				o.onchange = (ev, section_id, value) => {
+					selection = { ...selection, version: value };
+					updateNotices(branches);
+				};
 
 				if (advanced_mode == 1) {
 					o = s.option(form.Value, 'profile', _('Board Name / Profile'));
 					o = s.option(form.DynamicList, 'packages', _('Packages'));
+					o.onchange = (ev, section_id, value) => {
+						selection = { ...selection, packages: L.toArray(value) };
+						updateNotices(branches);
+					};
 				}
 
-				L.resolveDefault(map.render()).then((form_rendered) => {
+				Promise.all([
+					L.resolveDefault(map.render()),
+					overview,
+				]).then(([form_rendered, overview]) => {
+					this.repository_allow_list = L.toArray(overview?.server?.repository_allow_list);
+					branches = overview?.branches;
+					updateNotices(branches);
+
 					ui.showModal(_('New firmware upgrade available'), [
 						E(
 							'p',
@@ -658,6 +1084,8 @@ return view.extend({
 							)
 						),
 						form_rendered,
+						repositories_notice,
+						missing_notice,
 						E('div', { class: 'right' }, [
 							E('div', { class: 'btn', click: ui.hideModal }, _('Cancel')),
 							' ',
@@ -667,6 +1095,14 @@ return view.extend({
 									class: 'btn cbi-button cbi-button-positive important',
 									click: ui.createHandlerFn(this, function () {
 										map.save().then(() => {
+											// For the error report: the shown result, if it
+											// matches what is requested now.
+											const checked = this.missing_packages;
+											const requested = L.toArray(mapdata.request.packages);
+											this.requested_missing = checked?.version == mapdata.request.version
+												? { version: checked.version, packages: checked.packages.filter((name) => requested.includes(name)) }
+												: null;
+
 											this.applyPackageChanges({
 												url,
 												target,
@@ -679,6 +1115,7 @@ return view.extend({
 													version: mapdata.request.version,
 													profile: mapdata.request.profile
 												};
+												this.addCustomRepositories(content, version);
 												this.pollFn = L.bind(function () {
 													this.handleRequest(url, true, content, data, firmware);
 												}, this);
@@ -715,12 +1152,16 @@ return view.extend({
 	},
 
 	load: async function () {
+		const config = uci.load('attendedsysupgrade');
 		const promises = await Promise.all([
 			L.resolveDefault(callPackagelist(), {}),
 			L.resolveDefault(callSystemBoard(), {}),
 			L.resolveDefault(fs.stat('/sys/firmware/efi'), null),
-			uci.load('attendedsysupgrade'),
+			config,
+			config.then(() => get_custom_repositories(get_repositories_mode())),
 		]);
+		this.custom_repositories = promises[4];
+		this.repositories_mode = get_repositories_mode();
 		const data = {
 			system_board: promises[1],
 			advanced_mode: uci.get_first('attendedsysupgrade', 'client', 'advanced_mode') || 0,
@@ -750,6 +1191,7 @@ return view.extend({
 	render: function (response) {
 		const data = response[0];
 		const firmware = response[1];
+		const mode_supported = supported_repositories_modes.includes(this.repositories_mode);
 
 		return E('p', [
 			E('h2', _('Attended Sysupgrade')),
@@ -772,11 +1214,18 @@ return view.extend({
 					data.revision
 				)
 			),
+			mode_supported ? '' : E('div', { class: 'alert-message error' }, [
+				E('p', _('The repositories mode "%h" is not supported, so no upgrade can be requested. Choose another mode in the %s.').format(
+					this.repositories_mode, '<a href="%h">%h</a>'.format(
+						L.url('admin/system/attendedsysupgrade/configuration'),
+						_('Configuration')))),
+			]),
 			E(
 				'button',
 				{
 					class: 'btn cbi-button cbi-button-positive important',
 					click: ui.createHandlerFn(this, this.handleCheck, data, firmware),
+					disabled: mode_supported ? null : true,
 				},
 				_('Search for firmware upgrade')
 			),
