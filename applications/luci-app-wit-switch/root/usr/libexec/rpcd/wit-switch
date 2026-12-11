@@ -1,0 +1,1282 @@
+#!/bin/sh
+
+. /usr/share/libubox/jshn.sh
+. /usr/share/witswitch/platform.sh
+
+json_error() {
+	echo "{\"error\":\"$1\"}"
+	exit 1
+}
+
+iface_safe_name() {
+	case "$1" in
+		''|*/*|*' '*|*[!a-zA-Z0-9_.-]*) return 1 ;;
+	esac
+	return 0
+}
+
+require_bridge() {
+	[ -n "$1" ] || json_error "bridge required"
+	iface_safe_name "$1" || json_error "invalid bridge"
+	[ -d "/sys/class/net/$1/bridge" ] || json_error "invalid bridge"
+}
+
+require_vid() {
+	case "$1" in
+		''|*[!0-9]*) json_error "invalid vid" ;;
+	esac
+	[ "$1" -ge 1 ] && [ "$1" -le 4094 ] || json_error "invalid vid"
+}
+
+require_dsa_port() {
+	[ -n "$1" ] || json_error "port required"
+	iface_safe_name "$1" || json_error "invalid port"
+	is_dsa_port "$1" || json_error "invalid port"
+}
+
+require_dsa_ports_list() {
+	local p
+	for p in $1; do
+		[ -n "$p" ] && require_dsa_port "$p"
+	done
+}
+
+network_reload() {
+	ubus call network reload >/dev/null 2>&1 || /etc/init.d/network reload >/dev/null 2>&1
+}
+
+default_bridge() {
+	local bridge
+	bridge=$(uci -q get wit-switch.settings.bridge 2>/dev/null)
+	[ -n "$bridge" ] && echo "$bridge" && return 0
+	[ -d /sys/class/net/br-lan ] && echo "br-lan" && return 0
+	for br in /sys/class/net/*/bridge; do
+		[ -f "$br/vlan_filtering" ] && basename "$(dirname "$br")" && return 0
+	done
+}
+
+is_dsa_port() {
+	witswitch_is_dsa_port "$1"
+}
+
+get_ports() {
+	local port bridge dev
+
+	{
+		for dev in /sys/class/net/*/; do
+			port=$(basename "$dev")
+			case "$port" in
+				lo|br-*|wlan*|sit*|ip6*|teql*|ifb*|gre*|tunl*|erspan*|gretap*) continue ;;
+			esac
+			is_dsa_port "$port" && echo "$port"
+		done
+
+		bridge=$(default_bridge)
+		if [ -n "$bridge" ] && [ -d "/sys/class/net/$bridge/brif" ]; then
+			for port in /sys/class/net/$bridge/brif/*; do
+				[ -d "$port" ] || continue
+				port=$(basename "$port")
+				is_dsa_port "$port" && echo "$port"
+			done
+		fi
+	} | sort -u
+}
+
+. /usr/share/witswitch/security.sh
+. /usr/share/witswitch/lldp.sh
+
+port_label() {
+	local port="$1" section
+	for section in $(uci -X show wit-switch 2>/dev/null | sed -n 's/^wit-switch\.\([^.=]*\)=port$/\1/p'); do
+		[ "$(uci -q get wit-switch.$section.name)" = "$port" ] || continue
+		uci -q get wit-switch.$section.label 2>/dev/null
+		return 0
+	done
+	echo ""
+}
+
+find_device_section() {
+	local name="$1" section
+	for section in $(uci -X show network 2>/dev/null | sed -n 's/^network\.\([^.=]*\)=device$/\1/p'); do
+		[ "$(uci -q get network.$section.name 2>/dev/null)" = "$name" ] && echo "$section" && return 0
+	done
+	return 1
+}
+
+find_bridge_vlan_section() {
+	local bridge="$1" vid="$2" section dev vlan
+	for section in $(uci -X show network 2>/dev/null | sed -n 's/^network\.\([^.=]*\)=bridge-vlan$/\1/p'); do
+		dev=$(uci -q get network.$section.device 2>/dev/null)
+		vlan=$(uci -q get network.$section.vlan 2>/dev/null)
+		[ "$dev" = "$bridge" ] && [ "$vlan" = "$vid" ] && echo "$section" && return 0
+	done
+	return 1
+}
+
+bridge_has_vlans() {
+	local bridge="$1" section dev
+	for section in $(uci -X show network 2>/dev/null | sed -n 's/^network\.\([^.=]*\)=bridge-vlan$/\1/p'); do
+		dev=$(uci -q get network.$section.device 2>/dev/null)
+		[ "$dev" = "$bridge" ] && return 0
+	done
+	return 1
+}
+
+maybe_disable_vlan_filtering() {
+	local bridge="$1" section
+	bridge_has_vlans "$bridge" && return 0
+	section=$(find_device_section "$bridge") || return 0
+	uci set "network.${section}.vlan_filtering=0"
+}
+
+ensure_bridge_device() {
+	local bridge="$1" section port
+	section=$(find_device_section "$bridge")
+	if [ -n "$section" ]; then
+		uci set network.$section.vlan_filtering='1'
+		return 0
+	fi
+
+	section="dev_$(uci_safe_id "$bridge")"
+	uci -q delete network.$section 2>/dev/null
+	uci set network.$section='device'
+	uci set network.$section.name="$bridge"
+	uci set network.$section.type='bridge'
+	uci set network.$section.vlan_filtering='1'
+
+	if [ -d "/sys/class/net/$bridge/brif" ]; then
+		for port in /sys/class/net/$bridge/brif/*; do
+			[ -d "$port" ] || continue
+			uci add_list network.$section.ports="$(basename "$port")"
+		done
+	fi
+}
+
+port_admin_up() {
+	local port="$1" flags
+	flags=$(ip link show dev "$port" 2>/dev/null | sed -n 's/.*<\([^>]*\)>.*/\1/p')
+	echo "$flags" | grep -qE '(^|,)UP($|,)'
+}
+
+port_link_modes() {
+	local port="$1" modes=""
+	[ -x /usr/sbin/ethtool ] || [ -x /sbin/ethtool ] || return 0
+	modes=$(ethtool "$port" 2>/dev/null | awk '
+		/Supported link modes:/ {
+			sub(/.*Supported link modes:[ \t]*/, "")
+			out = $0
+			cont = 1
+			next
+		}
+		cont {
+			if (/^[\t ]+[A-Za-z].*:/) { exit }
+			if (/^[\t ]/) {
+				gsub(/^[\t ]+/, "")
+				out = out " " $0
+				next
+			}
+			exit
+		}
+		END {
+			gsub(/  +/, " ", out)
+			gsub(/^ +| +$/, "", out)
+			print out
+		}
+	')
+	echo "$modes"
+}
+
+
+cmd_list() {
+	cat <<'EOF'
+{
+  "port_status": {},
+  "port_list": {},
+  "vlan_list": { "bridge": "String" },
+  "vlan_set": {
+    "bridge": "String",
+    "vid": "Integer",
+    "tagged_ports": "String",
+    "access_ports": "String"
+  },
+  "vlan_del": { "bridge": "String", "vid": "Integer" },
+  "bridges_list": {},
+  "get_config": {},
+  "set_config": { "bridge": "String", "mgmt_vlan": "Integer" },
+  "port_label_set": { "port": "String", "label": "String" },
+  "isolation_list": { "bridge": "String" },
+  "isolation_set": { "bridge": "String", "port": "String", "isolated": "Boolean" },
+  "port_admin_set": { "port": "String", "admin_up": "Boolean" },
+  "mirror_set": { "source": "String", "dest": "String", "direction": "String" },
+  "mirror_del": { "source": "String" },
+  "mirror_list": {},
+  "stp_set": {
+    "bridge": "String",
+    "enabled": "Boolean",
+    "priority": "Integer",
+    "forward_delay": "Integer",
+    "hello_time": "Integer",
+    "max_age": "Integer"
+  },
+  "stp_status": {},
+  "qos_set": {
+    "port": "String",
+    "rate_ingress": "Integer",
+    "rate_egress": "Integer",
+    "burst": "Integer"
+  },
+  "qos_list": {},
+  "qos_del": { "port": "String" },
+  "security_caps": {},
+  "dhcp_guard_get": { "bridge": "String" },
+  "dhcp_guard_set": {
+    "bridge": "String",
+    "enabled": "Boolean",
+    "trusted_ports": "String"
+  },
+  "multicast_get": { "bridge": "String" },
+  "multicast_set": {
+    "bridge": "String",
+    "snooping": "Boolean",
+    "querier": "Boolean"
+  },
+  "storm_list": {},
+  "storm_set": {
+    "port": "String",
+    "enabled": "Boolean",
+    "rate_kbps": "Integer"
+  },
+  "lldp_status": {},
+  "lldp_neighbors": {},
+  "lldp_set": {
+    "enabled": "Boolean",
+    "tx_interval": "Integer"
+  },
+  "apply": {}
+}
+EOF
+}
+
+
+cmd_port_list() {
+	local port label
+	json_init
+	json_add_object "ports"
+	for port in $(get_ports); do
+		label=$(port_label "$port")
+		json_add_object "$port"
+		json_add_string "name" "$port"
+		json_add_string "label" "$label"
+		json_close_object
+	done
+	json_close_object
+	json_dump
+}
+
+cmd_port_status() {
+	local port carrier speed duplex rx_bytes tx_bytes operstate admin_up modes
+	json_init
+	json_add_object "ports"
+	for port in $(get_ports); do
+		carrier=0
+		speed="-1"
+		duplex="unknown"
+		rx_bytes=0
+		tx_bytes=0
+		operstate="down"
+
+		[ -f "/sys/class/net/$port/carrier" ] && carrier=$(cat "/sys/class/net/$port/carrier" 2>/dev/null || echo 0)
+		[ -f "/sys/class/net/$port/speed" ] && speed=$(cat "/sys/class/net/$port/speed" 2>/dev/null || echo -1)
+		[ -f "/sys/class/net/$port/duplex" ] && duplex=$(cat "/sys/class/net/$port/duplex" 2>/dev/null || echo "unknown")
+		[ -f "/sys/class/net/$port/operstate" ] && operstate=$(cat "/sys/class/net/$port/operstate" 2>/dev/null || echo "unknown")
+		[ -f "/sys/class/net/$port/statistics/rx_bytes" ] && rx_bytes=$(cat "/sys/class/net/$port/statistics/rx_bytes" 2>/dev/null || echo 0)
+		[ -f "/sys/class/net/$port/statistics/tx_bytes" ] && tx_bytes=$(cat "/sys/class/net/$port/statistics/tx_bytes" 2>/dev/null || echo 0)
+
+		if port_admin_up "$port"; then
+			admin_up=1
+		else
+			admin_up=0
+		fi
+		modes=$(port_link_modes "$port")
+
+		json_add_object "$port"
+		json_add_string "state" "$operstate"
+		json_add_boolean "link" "$carrier"
+		json_add_boolean "admin_up" "$admin_up"
+		json_add_string "speed" "$speed"
+		json_add_string "duplex" "$duplex"
+		json_add_int "rx_bytes" "$rx_bytes"
+		json_add_int "tx_bytes" "$tx_bytes"
+		json_add_string "label" "$(port_label "$port")"
+		json_add_string "link_modes" "$modes"
+		json_close_object
+	done
+	json_close_object
+	json_dump
+}
+
+cmd_bridges_list() {
+	local brname br vlan_filtering port
+	json_init
+	json_add_object "bridges"
+	for br in /sys/class/net/*/bridge; do
+		[ -f "$br/vlan_filtering" ] || continue
+		brname=$(basename "$(dirname "$br")")
+		vlan_filtering=$(cat "$br/vlan_filtering" 2>/dev/null || echo 0)
+		json_add_object "$brname"
+		json_add_boolean "vlan_filtering" "$vlan_filtering"
+		json_add_array "ports"
+		for port in /sys/class/net/$brname/brif/*; do
+			[ -d "$port" ] && json_add_string "" "$(basename "$port")"
+		done
+		json_close_array
+		json_close_object
+	done
+	json_close_object
+	json_dump
+}
+
+cmd_vlan_list() {
+	local filter section device vid spec port mode ports
+	local input='{}'
+
+	read -r input || input='{}'
+	json_load "$input"
+	json_get_var filter bridge
+	json_cleanup
+
+	json_init
+	json_add_object "vlans"
+
+	for section in $(uci -X show network 2>/dev/null | sed -n 's/^network\.\([^.=]*\)=bridge-vlan$/\1/p'); do
+		device=$(uci -q get network.$section.device 2>/dev/null)
+		vid=$(uci -q get network.$section.vlan 2>/dev/null)
+		[ -n "$device" ] && [ -n "$vid" ] || continue
+		[ -n "$filter" ] && [ "$device" != "$filter" ] && continue
+
+		json_add_object "${device}_${vid}"
+		json_add_string "section" "$section"
+		json_add_string "device" "$device"
+		json_add_int "vid" "$vid"
+		json_add_object "ports"
+
+		ports=$(uci -q get "network.${section}.ports" 2>/dev/null) || ports=
+		for spec in $ports; do
+			port=${spec%%:*}
+			mode=${spec#*:}
+			[ -n "$port" ] || continue
+			json_add_string "$port" "$mode"
+		done
+
+		json_close_object
+		json_close_object
+	done
+
+	json_close_object
+	json_dump
+}
+
+cmd_get_config() {
+	local bridge mgmt_vlan supported
+	bridge=$(uci -q get wit-switch.settings.bridge 2>/dev/null)
+	mgmt_vlan=$(uci -q get wit-switch.settings.mgmt_vlan 2>/dev/null)
+	[ -z "$bridge" ] && bridge=$(default_bridge)
+
+	if witswitch_target_supported; then
+		supported=1
+	else
+		supported=0
+	fi
+
+	json_init
+	json_add_string "bridge" "${bridge:-}"
+	json_add_string "mgmt_vlan" "${mgmt_vlan:-}"
+	json_add_string "target" "$(witswitch_openwrt_target)"
+	json_add_string "switch_family" "$(witswitch_switch_family)"
+	json_add_string "dsa_driver" "$(witswitch_dsa_driver)"
+	json_add_string "platform_label" "$(witswitch_platform_label)"
+	json_add_boolean "target_supported" "$supported"
+	json_dump
+}
+
+cmd_mirror_list() {
+	local section src dst dir
+	json_init
+	json_add_object "mirrors"
+	for section in $(uci -X show wit-switch 2>/dev/null | sed -n 's/^wit-switch\.\([^.=]*\)=mirror$/\1/p'); do
+		src=$(uci -q get wit-switch.$section.source 2>/dev/null)
+		dst=$(uci -q get wit-switch.$section.dest 2>/dev/null)
+		dir=$(uci -q get wit-switch.$section.direction 2>/dev/null)
+		[ -n "$src" ] || continue
+		json_add_object "$src"
+		json_add_string "source" "$src"
+		json_add_string "dest" "$dst"
+		json_add_string "direction" "${dir:-both}"
+		json_close_object
+	done
+	json_close_object
+	json_dump
+}
+
+cmd_stp_status() {
+	local brname stp prio fwddelay hello maxage root_id bridge_id
+	json_init
+	json_add_object "bridges"
+	for br in /sys/class/net/*/bridge; do
+		[ -f "$br/stp_state" ] || continue
+		brname=$(basename "$(dirname "$br")")
+		stp=$(cat "$br/stp_state" 2>/dev/null || echo 0)
+		prio=$(cat "$br/priority" 2>/dev/null || echo 32768)
+		fwddelay=$(cat "$br/forward_delay" 2>/dev/null || echo 1500)
+		hello=$(cat "$br/hello_time" 2>/dev/null || echo 200)
+		maxage=$(cat "$br/max_age" 2>/dev/null || echo 2000)
+		root_id=$(cat "$br/root_id" 2>/dev/null || echo "")
+		bridge_id=$(cat "$br/bridge_id" 2>/dev/null || echo "")
+		json_add_object "$brname"
+		json_add_int "stp_state" "$stp"
+		json_add_int "priority" "$prio"
+		json_add_int "forward_delay" "$fwddelay"
+		json_add_int "hello_time" "$hello"
+		json_add_int "max_age" "$maxage"
+		json_add_string "root_id" "$root_id"
+		json_add_string "bridge_id" "$bridge_id"
+		json_close_object
+	done
+	json_close_object
+	json_dump
+}
+
+cmd_qos_list() {
+	local section port ri re burst
+	json_init
+	json_add_object "ports"
+	for section in $(uci -X show wit-switch 2>/dev/null | sed -n 's/^wit-switch\.\([^.=]*\)=qos$/\1/p'); do
+		port=$(uci -q get wit-switch.$section.port 2>/dev/null)
+		[ -n "$port" ] || continue
+		ri=$(uci -q get wit-switch.$section.rate_ingress 2>/dev/null || echo 0)
+		re=$(uci -q get wit-switch.$section.rate_egress 2>/dev/null || echo 0)
+		burst=$(uci -q get wit-switch.$section.burst 2>/dev/null || echo 32)
+		json_add_object "$port"
+		json_add_int "rate_ingress" "$ri"
+		json_add_int "rate_egress" "$re"
+		json_add_int "burst" "$burst"
+		json_close_object
+	done
+	json_close_object
+	json_dump
+}
+
+
+cmd_vlan_set() {
+	local bridge vid tagged_ports access_ports section port
+	json_load "$(cat)"
+	json_get_var bridge bridge
+	json_get_var vid vid
+	json_get_var tagged_ports tagged_ports
+	json_get_var access_ports access_ports
+
+	[ -z "$bridge" ] && bridge=$(default_bridge)
+	[ -z "$bridge" ] || [ -z "$vid" ] && json_error "bridge and vid required"
+	require_bridge "$bridge"
+	require_vid "$vid"
+	require_dsa_ports_list "$tagged_ports"
+	require_dsa_ports_list "$access_ports"
+
+	ensure_bridge_device "$bridge"
+	section=$(find_bridge_vlan_section "$bridge" "$vid")
+	[ -z "$section" ] && section="vlan_$(uci_safe_id "$bridge")_${vid}"
+	uci -q delete network.$section 2>/dev/null
+	uci set network.$section='bridge-vlan'
+	uci set network.$section.device="$bridge"
+	uci set network.$section.vlan="$vid"
+
+	for port in $tagged_ports; do
+		uci add_list network.$section.ports="${port}:t"
+	done
+
+	for port in $access_ports; do
+		uci add_list network.$section.ports="${port}:u*"
+	done
+
+	uci commit network
+	network_reload
+	echo '{"result":"ok"}'
+}
+
+cmd_vlan_del() {
+	local bridge vid section
+	json_load "$(cat)"
+	json_get_var bridge bridge
+	json_get_var vid vid
+
+	[ -z "$bridge" ] && bridge=$(default_bridge)
+	[ -z "$bridge" ] || [ -z "$vid" ] && json_error "bridge and vid required"
+	require_bridge "$bridge"
+	require_vid "$vid"
+
+	section=$(find_bridge_vlan_section "$bridge" "$vid")
+	[ -n "$section" ] && uci -q delete network.$section
+	maybe_disable_vlan_filtering "$bridge"
+	uci commit network
+	network_reload
+	echo '{"result":"ok"}'
+}
+
+cmd_set_config() {
+	local bridge mgmt_vlan
+	json_load "$(cat)"
+	json_get_var bridge bridge
+	json_get_var mgmt_vlan mgmt_vlan
+
+	[ -z "$(uci -q get wit-switch.settings 2>/dev/null)" ] && \
+		uci set wit-switch.settings='globals'
+	[ -n "$bridge" ] && require_bridge "$bridge" && uci set wit-switch.settings.bridge="$bridge"
+	if [ -n "$mgmt_vlan" ]; then
+		require_vid "$mgmt_vlan"
+		uci set wit-switch.settings.mgmt_vlan="$mgmt_vlan"
+	fi
+	uci commit wit-switch
+	echo '{"result":"ok"}'
+}
+
+cmd_port_label_set() {
+	local port label section
+	json_load "$(cat)"
+	json_get_var port port
+	json_get_var label label
+
+	require_dsa_port "$port"
+
+	section="port_${port}"
+	if [ -z "$label" ]; then
+		uci -q delete wit-switch.$section 2>/dev/null
+	else
+		uci -q delete wit-switch.$section 2>/dev/null
+		uci set wit-switch.$section='port'
+		uci set wit-switch.$section.name="$port"
+		uci set wit-switch.$section.label="$label"
+	fi
+	uci commit wit-switch
+	echo '{"result":"ok"}'
+}
+
+cmd_port_admin_set() {
+	local port admin_up section val
+	json_load "$(cat)"
+	json_get_var port port
+	json_get_var admin_up admin_up
+
+	require_dsa_port "$port"
+
+	if [ "$admin_up" = "true" ] || [ "$admin_up" = "1" ]; then
+		ip link set dev "$port" up 2>/dev/null || json_error "failed to bring port up"
+		val=1
+	else
+		ip link set dev "$port" down 2>/dev/null || json_error "failed to bring port down"
+		val=0
+	fi
+
+	section="admin_${port}"
+	uci -q delete wit-switch.$section 2>/dev/null
+	if [ "$val" = "0" ]; then
+		uci set wit-switch.$section='port_admin'
+		uci set wit-switch.$section.port="$port"
+		uci set wit-switch.$section.admin_up='0'
+	fi
+	uci commit wit-switch
+	echo '{"result":"ok"}'
+}
+
+apply_port_admin() {
+	local section port admin_up
+	for section in $(uci -X show wit-switch 2>/dev/null | sed -n 's/^wit-switch\.\([^.=]*\)=port_admin$/\1/p'); do
+		port=$(uci -q get wit-switch.$section.port 2>/dev/null)
+		admin_up=$(uci -q get wit-switch.$section.admin_up 2>/dev/null)
+		[ -n "$port" ] || continue
+		[ -d "/sys/class/net/$port" ] || continue
+		if [ "$admin_up" = "0" ]; then
+			ip link set dev "$port" down 2>/dev/null
+		else
+			ip link set dev "$port" up 2>/dev/null
+		fi
+	done
+}
+
+bridge_port_isolated_path() {
+	local bridge="$1" port="$2"
+	echo "/sys/class/net/${bridge}/brif/${port}/isolated"
+}
+
+cmd_isolation_list() {
+	local bridge filter port path isolated
+	local input='{}'
+
+	read -r input || input='{}'
+	json_load "$input"
+	json_get_var filter bridge
+	json_cleanup
+
+	[ -z "$filter" ] && filter=$(default_bridge)
+
+	json_init
+	json_add_object "ports"
+
+	for port in $(get_ports); do
+		path=$(bridge_port_isolated_path "$filter" "$port")
+		[ -f "$path" ] || continue
+		isolated=$(cat "$path" 2>/dev/null || echo 0)
+		json_add_object "$port"
+		json_add_boolean "isolated" "$isolated"
+		json_close_object
+	done
+
+	json_close_object
+	json_dump
+}
+
+cmd_isolation_set() {
+	local bridge port isolated section path val
+	json_load "$(cat)"
+	json_get_var bridge bridge
+	json_get_var port port
+	json_get_var isolated isolated
+
+	[ -z "$bridge" ] && bridge=$(default_bridge)
+	require_bridge "$bridge"
+	require_dsa_port "$port"
+
+	path=$(bridge_port_isolated_path "$bridge" "$port")
+	[ -f "$path" ] || json_error "port not in bridge"
+
+	if [ "$isolated" = "true" ] || [ "$isolated" = "1" ]; then
+		val=1
+	else
+		val=0
+	fi
+
+	echo "$val" > "$path"
+
+	section="iso_${port}"
+	uci -q delete wit-switch.$section 2>/dev/null
+	if [ "$val" = "1" ]; then
+		uci set wit-switch.$section='isolation'
+		uci set wit-switch.$section.bridge="$bridge"
+		uci set wit-switch.$section.port="$port"
+		uci set wit-switch.$section.isolated='1'
+	fi
+	uci commit wit-switch
+	echo '{"result":"ok"}'
+}
+
+apply_isolation() {
+	local section bridge port isolated path
+	for section in $(uci -X show wit-switch 2>/dev/null | sed -n 's/^wit-switch\.\([^.=]*\)=isolation$/\1/p'); do
+		bridge=$(uci -q get wit-switch.$section.bridge 2>/dev/null)
+		port=$(uci -q get wit-switch.$section.port 2>/dev/null)
+		isolated=$(uci -q get wit-switch.$section.isolated 2>/dev/null)
+		[ -n "$bridge" ] && [ -n "$port" ] || continue
+		path=$(bridge_port_isolated_path "$bridge" "$port")
+		[ -f "$path" ] || continue
+		if [ "$isolated" = "1" ]; then
+			echo 1 > "$path"
+		else
+			echo 0 > "$path"
+		fi
+	done
+}
+
+MS_TC_MIRROR_PREF=49151
+MS_TC_QOS_PREF=49152
+
+tc_ensure_htb_root() {
+	local dev="$1"
+	tc qdisc replace dev "$dev" root handle 1: htb default 10 2>/dev/null
+}
+
+port_has_qos_egress() {
+	local port="$1" section rate
+	for section in $(uci -X show wit-switch 2>/dev/null | sed -n 's/^wit-switch\.\([^.=]*\)=qos$/\1/p'); do
+		[ "$(uci -q get wit-switch.$section.port 2>/dev/null)" = "$port" ] || continue
+		rate=$(uci -q get wit-switch.$section.rate_egress 2>/dev/null)
+		[ -n "$rate" ] && [ "$rate" -gt 0 ] 2>/dev/null && return 0
+	done
+	return 1
+}
+
+port_has_mirror_egress() {
+	local port="$1" section dir
+	for section in $(uci -X show wit-switch 2>/dev/null | sed -n 's/^wit-switch\.\([^.=]*\)=mirror$/\1/p'); do
+		[ "$(uci -q get wit-switch.$section.source 2>/dev/null)" = "$port" ] || continue
+		dir=$(uci -q get wit-switch.$section.direction 2>/dev/null)
+		case "$dir" in
+			""|both|egress) return 0 ;;
+		esac
+	done
+	return 1
+}
+
+tc_reset_egress_root() {
+	local dev="$1"
+	port_has_qos_egress "$dev" && return 0
+	port_has_mirror_egress "$dev" && return 0
+	tc qdisc replace dev "$dev" root noqueue 2>/dev/null
+}
+
+tc_clear_mirror() {
+	local dev="$1"
+	tc filter del dev "$dev" ingress pref "$MS_TC_MIRROR_PREF" 2>/dev/null
+	tc filter del dev "$dev" parent 1: pref "$MS_TC_MIRROR_PREF" 2>/dev/null
+}
+
+tc_clear_qos() {
+	local dev="$1"
+	tc filter del dev "$dev" ingress pref "$MS_TC_QOS_PREF" 2>/dev/null
+	tc filter del dev "$dev" parent 1: pref "$MS_TC_QOS_PREF" 2>/dev/null
+	tc class del dev "$dev" classid 1:10 2>/dev/null
+}
+
+apply_mirror() {
+	local section source dest direction
+	for section in $(uci -X show wit-switch 2>/dev/null | sed -n 's/^wit-switch\.\([^.=]*\)=mirror$/\1/p'); do
+		source=$(uci -q get wit-switch.$section.source 2>/dev/null)
+		dest=$(uci -q get wit-switch.$section.dest 2>/dev/null)
+		direction=$(uci -q get wit-switch.$section.direction 2>/dev/null)
+		[ -n "$source" ] && [ -n "$dest" ] || continue
+		[ -d "/sys/class/net/$source" ] || continue
+		[ -z "$direction" ] && direction="both"
+
+		tc_clear_mirror "$source"
+
+		case "$direction" in
+			ingress|both)
+				tc_ensure_clsact "$source"
+				tc filter add dev "$source" ingress protocol all pref "$MS_TC_MIRROR_PREF" \
+					matchall action mirred egress mirror dev "$dest" 2>/dev/null
+				;;
+		esac
+
+		case "$direction" in
+			egress|both)
+				tc_ensure_htb_root "$source"
+				tc filter add dev "$source" parent 1: protocol all pref "$MS_TC_MIRROR_PREF" \
+					matchall action mirred egress mirror dev "$dest" 2>/dev/null
+				;;
+		esac
+	done
+}
+
+apply_qos() {
+	local section port rate_ingress rate_egress burst
+	for section in $(uci -X show wit-switch 2>/dev/null | sed -n 's/^wit-switch\.\([^.=]*\)=qos$/\1/p'); do
+		port=$(uci -q get wit-switch.$section.port 2>/dev/null)
+		rate_ingress=$(uci -q get wit-switch.$section.rate_ingress 2>/dev/null)
+		rate_egress=$(uci -q get wit-switch.$section.rate_egress 2>/dev/null)
+		burst=$(uci -q get wit-switch.$section.burst 2>/dev/null)
+		[ -n "$port" ] || continue
+		[ -d "/sys/class/net/$port" ] || continue
+		[ -z "$burst" ] && burst=32
+
+		tc_clear_qos "$port"
+
+		if [ -n "$rate_egress" ] && [ "$rate_egress" -gt 0 ] 2>/dev/null; then
+			tc_ensure_htb_root "$port"
+			tc class add dev "$port" parent 1: classid 1:10 htb rate "${rate_egress}kbit" burst "${burst}kb" 2>/dev/null
+			tc filter add dev "$port" parent 1: protocol all pref "$MS_TC_QOS_PREF" matchall flowid 1:10 2>/dev/null
+		else
+			tc_reset_egress_root "$port"
+		fi
+
+		if [ -n "$rate_ingress" ] && [ "$rate_ingress" -gt 0 ] 2>/dev/null; then
+			tc_ensure_clsact "$port"
+			tc filter add dev "$port" ingress protocol all pref "$MS_TC_QOS_PREF" \
+				matchall action police rate "${rate_ingress}kbit" burst "${burst}kb" drop 2>/dev/null
+		fi
+	done
+}
+
+apply_stp() {
+	local section bridge enabled priority forward_delay hello_time max_age
+	for section in $(uci -X show wit-switch 2>/dev/null | sed -n 's/^wit-switch\.\([^.=]*\)=stp$/\1/p'); do
+		bridge=$(uci -q get wit-switch.$section.bridge 2>/dev/null)
+		enabled=$(uci -q get wit-switch.$section.enabled 2>/dev/null)
+		priority=$(uci -q get wit-switch.$section.priority 2>/dev/null)
+		forward_delay=$(uci -q get wit-switch.$section.forward_delay 2>/dev/null)
+		hello_time=$(uci -q get wit-switch.$section.hello_time 2>/dev/null)
+		max_age=$(uci -q get wit-switch.$section.max_age 2>/dev/null)
+		[ -n "$bridge" ] || continue
+		[ -d "/sys/class/net/$bridge/bridge" ] || continue
+
+		if [ "$enabled" = "1" ] || [ "$enabled" = "true" ]; then
+			echo 1 > "/sys/class/net/$bridge/bridge/stp_state"
+		else
+			echo 0 > "/sys/class/net/$bridge/bridge/stp_state"
+		fi
+
+		[ -n "$priority" ] && echo "$priority" > "/sys/class/net/$bridge/bridge/priority"
+		[ -n "$forward_delay" ] && echo "$forward_delay" > "/sys/class/net/$bridge/bridge/forward_delay"
+		[ -n "$hello_time" ] && echo "$hello_time" > "/sys/class/net/$bridge/bridge/hello_time"
+		[ -n "$max_age" ] && echo "$max_age" > "/sys/class/net/$bridge/bridge/max_age"
+	done
+}
+
+cmd_apply() {
+	apply_qos
+	apply_mirror
+	apply_isolation
+	apply_port_admin
+	apply_stp
+	apply_security
+	apply_lldp
+	echo '{"result":"ok"}'
+}
+
+cmd_mirror_set() {
+	local source dest direction section
+	json_load "$(cat)"
+	json_get_var source source
+	json_get_var dest dest
+	json_get_var direction direction
+
+	[ -z "$source" ] || [ -z "$dest" ] && json_error "source and dest required"
+	require_dsa_port "$source"
+	require_dsa_port "$dest"
+	[ -z "$direction" ] && direction="both"
+
+	section="mirror_${source}"
+	uci -q delete wit-switch.$section 2>/dev/null
+	uci set wit-switch.$section='mirror'
+	uci set wit-switch.$section.source="$source"
+	uci set wit-switch.$section.dest="$dest"
+	uci set wit-switch.$section.direction="$direction"
+	uci commit wit-switch
+
+	apply_qos
+	apply_mirror
+	echo '{"result":"ok"}'
+}
+
+cmd_mirror_del() {
+	local source section
+	json_load "$(cat)"
+	json_get_var source source
+	require_dsa_port "$source"
+
+	tc_clear_mirror "$source"
+	tc_reset_egress_root "$source"
+
+	section="mirror_${source}"
+	uci -q delete wit-switch.$section 2>/dev/null
+	uci commit wit-switch
+	echo '{"result":"ok"}'
+}
+
+cmd_stp_set() {
+	local bridge enabled priority forward_delay hello_time max_age section
+	json_load "$(cat)"
+	json_get_var bridge bridge
+	json_get_var enabled enabled
+	json_get_var priority priority
+	json_get_var forward_delay forward_delay
+	json_get_var hello_time hello_time
+	json_get_var max_age max_age
+
+	[ -z "$bridge" ] && bridge=$(default_bridge)
+	require_bridge "$bridge"
+
+	if [ "$enabled" = "true" ] || [ "$enabled" = "1" ]; then
+		echo 1 > "/sys/class/net/$bridge/bridge/stp_state"
+	else
+		echo 0 > "/sys/class/net/$bridge/bridge/stp_state"
+	fi
+
+	[ -n "$priority" ] && echo "$priority" > "/sys/class/net/$bridge/bridge/priority"
+	[ -n "$forward_delay" ] && echo "$forward_delay" > "/sys/class/net/$bridge/bridge/forward_delay"
+	[ -n "$hello_time" ] && echo "$hello_time" > "/sys/class/net/$bridge/bridge/hello_time"
+	[ -n "$max_age" ] && echo "$max_age" > "/sys/class/net/$bridge/bridge/max_age"
+
+	section=$(uci_stp_section "$bridge")
+	uci -q delete wit-switch.$section 2>/dev/null
+	uci set wit-switch.$section='stp'
+	uci set wit-switch.$section.bridge="$bridge"
+	uci set wit-switch.$section.enabled="${enabled:-0}"
+	[ -n "$priority" ] && uci set wit-switch.$section.priority="$priority"
+	[ -n "$forward_delay" ] && uci set wit-switch.$section.forward_delay="$forward_delay"
+	[ -n "$hello_time" ] && uci set wit-switch.$section.hello_time="$hello_time"
+	[ -n "$max_age" ] && uci set wit-switch.$section.max_age="$max_age"
+	uci commit wit-switch
+
+	echo '{"result":"ok"}'
+}
+
+cmd_qos_set() {
+	local port rate_ingress rate_egress burst section
+	json_load "$(cat)"
+	json_get_var port port
+	json_get_var rate_ingress rate_ingress
+	json_get_var rate_egress rate_egress
+	json_get_var burst burst
+
+	require_dsa_port "$port"
+	[ -z "$burst" ] && burst=32
+
+	section="qos_${port}"
+	uci -q delete wit-switch.$section 2>/dev/null
+	uci set wit-switch.$section='qos'
+	uci set wit-switch.$section.port="$port"
+	[ -n "$rate_ingress" ] && uci set wit-switch.$section.rate_ingress="$rate_ingress"
+	[ -n "$rate_egress" ] && uci set wit-switch.$section.rate_egress="$rate_egress"
+	uci set wit-switch.$section.burst="$burst"
+	uci commit wit-switch
+
+	apply_qos
+	apply_mirror
+	echo '{"result":"ok"}'
+}
+
+cmd_qos_del() {
+	local port section
+	json_load "$(cat)"
+	json_get_var port port
+	require_dsa_port "$port"
+
+	tc_clear_qos "$port"
+	tc_reset_egress_root "$port"
+
+	section="qos_${port}"
+	uci -q delete wit-switch.$section 2>/dev/null
+	uci commit wit-switch
+
+	apply_mirror
+	echo '{"result":"ok"}'
+}
+
+uci_safe_id() {
+	echo "$1" | tr '-' '_'
+}
+
+uci_dhcp_guard_section() {
+	local bridge="$1"
+	echo "dhcp_guard_$(uci_safe_id "$bridge")"
+}
+
+uci_multicast_section() {
+	local bridge="$1"
+	echo "multicast_$(uci_safe_id "$bridge")"
+}
+
+uci_stp_section() {
+	local bridge="$1"
+	echo "stp_$(uci_safe_id "$bridge")"
+}
+
+dhcp_guard_trusted_from_uci() {
+	local section="$1"
+	uci -q get "wit-switch.$section.trusted_port" 2>/dev/null
+}
+
+cmd_security_caps() {
+	local bridge line key val
+	bridge=$(default_bridge)
+
+	json_init
+	for line in $(security_caps "$bridge"); do
+		key=${line%%=*}
+		val=${line#*=}
+		json_add_string "$key" "$val"
+	done
+	json_dump
+}
+
+cmd_dhcp_guard_get() {
+	local bridge filter section enabled trusted_list port item trusted
+	local input='{}'
+
+	read -r input || input='{}'
+	json_load "$input"
+	json_get_var filter bridge
+	json_cleanup
+
+	[ -z "$filter" ] && filter=$(default_bridge)
+	section=$(uci_dhcp_guard_section "$filter")
+
+	enabled=$(uci -q get "wit-switch.$section.enabled" 2>/dev/null)
+	[ -z "$enabled" ] && enabled=0
+	trusted_list=$(dhcp_guard_trusted_from_uci "$section")
+
+	json_init
+	json_add_string "bridge" "$filter"
+	json_add_boolean "enabled" "$enabled"
+	json_add_string "backend" "$(security_dhcp_backend)"
+	json_add_array "trusted_ports"
+	for item in $trusted_list; do
+		[ -n "$item" ] || continue
+		json_add_string "" "$item"
+	done
+	json_close_array
+	json_add_object "ports"
+	for port in $(get_ports); do
+		trusted=0
+		security_port_in_list "$port" "$trusted_list" && trusted=1
+		json_add_object "$port"
+		json_add_boolean "trusted" "$trusted"
+		json_close_object
+	done
+	json_close_object
+	json_dump
+}
+
+cmd_dhcp_guard_set() {
+	local bridge enabled trusted_ports section port item list
+	json_load "$(cat)"
+	json_get_var bridge bridge
+	json_get_var enabled enabled
+	json_get_var trusted_ports trusted_ports
+
+	[ -z "$bridge" ] && bridge=$(default_bridge)
+	require_bridge "$bridge"
+
+	section=$(uci_dhcp_guard_section "$bridge")
+	uci -q delete "wit-switch.$section" 2>/dev/null
+	uci set "wit-switch.$section=dhcp_guard"
+	uci set "wit-switch.$section.bridge=$bridge"
+
+	if [ "$enabled" = "true" ] || [ "$enabled" = "1" ]; then
+		uci set "wit-switch.$section.enabled=1"
+	else
+		uci set "wit-switch.$section.enabled=0"
+	fi
+
+	list=$(echo "$trusted_ports" | tr ',' ' ')
+	for item in $list; do
+		[ -n "$item" ] || continue
+		require_dsa_port "$item"
+		uci add_list "wit-switch.$section.trusted_port=$item"
+	done
+
+	uci commit wit-switch
+	apply_dhcp_guard
+	echo '{"result":"ok"}'
+}
+
+cmd_multicast_get() {
+	local bridge filter section snooping querier vals
+	local input='{}'
+
+	read -r input || input='{}'
+	json_load "$input"
+	json_get_var filter bridge
+	json_cleanup
+
+	[ -z "$filter" ] && filter=$(default_bridge)
+	section=$(uci_multicast_section "$filter")
+
+	snooping=$(uci -q get "wit-switch.$section.snooping" 2>/dev/null)
+	querier=$(uci -q get "wit-switch.$section.querier" 2>/dev/null)
+
+	if [ -z "$snooping" ] && [ -d "/sys/class/net/$filter/bridge" ]; then
+		vals=$(multicast_read "$filter")
+		set -- $vals
+		snooping=${1:-0}
+		querier=${2:-0}
+	fi
+
+	json_init
+	json_add_string "bridge" "$filter"
+	json_add_boolean "snooping" "${snooping:-0}"
+	json_add_boolean "querier" "${querier:-0}"
+	json_add_boolean "supported" "$(security_has_igmp_sysfs "$filter" && echo 1 || echo 0)"
+	json_dump
+}
+
+cmd_multicast_set() {
+	local bridge snooping querier section val
+	json_load "$(cat)"
+	json_get_var bridge bridge
+	json_get_var snooping snooping
+	json_get_var querier querier
+
+	[ -z "$bridge" ] && bridge=$(default_bridge)
+	require_bridge "$bridge"
+
+	if [ "$snooping" = "true" ] || [ "$snooping" = "1" ]; then
+		val=1
+	else
+		val=0
+	fi
+	multicast_apply "$bridge" "$val" "$([ "$querier" = "true" ] || [ "$querier" = "1" ] && echo 1 || echo 0)" || json_error "multicast apply failed"
+
+	section=$(uci_multicast_section "$bridge")
+	uci -q delete "wit-switch.$section" 2>/dev/null
+	uci set "wit-switch.$section=multicast"
+	uci set "wit-switch.$section.bridge=$bridge"
+	uci set "wit-switch.$section.snooping=$val"
+	if [ "$querier" = "true" ] || [ "$querier" = "1" ]; then
+		uci set "wit-switch.$section.querier=1"
+	else
+		uci set "wit-switch.$section.querier=0"
+	fi
+	uci commit wit-switch
+	echo '{"result":"ok"}'
+}
+
+cmd_storm_list() {
+	local section port enabled rate
+	json_init
+	json_add_object "ports"
+	for port in $(get_ports); do
+		enabled=0
+		rate=512
+		for section in $(uci -X show wit-switch 2>/dev/null | sed -n 's/^wit-switch\.\([^.=]*\)=storm$/\1/p'); do
+			[ "$(uci -q get wit-switch.$section.port 2>/dev/null)" = "$port" ] || continue
+			enabled=$(uci -q get wit-switch.$section.enabled 2>/dev/null)
+			rate=$(uci -q get wit-switch.$section.rate_kbps 2>/dev/null)
+		done
+		json_add_object "$port"
+		json_add_boolean "enabled" "${enabled:-0}"
+		json_add_int "rate_kbps" "${rate:-512}"
+		json_close_object
+	done
+	json_close_object
+	json_add_string "backend" "$(security_has_storm_flower && echo flower || echo none)"
+	json_dump
+}
+
+cmd_storm_set() {
+	local port enabled rate_kbps section val
+	json_load "$(cat)"
+	json_get_var port port
+	json_get_var enabled enabled
+	json_get_var rate_kbps rate_kbps
+
+	require_dsa_port "$port"
+	[ -z "$rate_kbps" ] && rate_kbps=512
+
+	if [ "$enabled" = "true" ] || [ "$enabled" = "1" ]; then
+		val=1
+	else
+		val=0
+	fi
+
+	section="storm_${port}"
+	uci -q delete "wit-switch.$section" 2>/dev/null
+	if [ "$val" = "1" ]; then
+		uci set "wit-switch.$section=storm"
+		uci set "wit-switch.$section.port=$port"
+		uci set "wit-switch.$section.enabled=1"
+		uci set "wit-switch.$section.rate_kbps=$rate_kbps"
+	fi
+	uci commit wit-switch
+	storm_apply_port "$port" "$val" "$rate_kbps"
+	echo '{"result":"ok"}'
+}
+
+cmd_lldp_status() {
+	local enabled tx_interval avail run
+
+	avail=0
+	lldp_available && avail=1
+	run=0
+	lldp_running && run=1
+
+	enabled=$(uci -q get wit-switch.lldp_settings.enabled 2>/dev/null)
+	tx_interval=$(uci -q get wit-switch.lldp_settings.tx_interval 2>/dev/null)
+	[ -z "$tx_interval" ] && tx_interval=30
+
+	json_init
+	json_add_boolean "available" "$avail"
+	json_add_boolean "running" "$run"
+	json_add_boolean "enabled" "${enabled:-0}"
+	json_add_int "tx_interval" "$tx_interval"
+	json_dump
+}
+
+cmd_lldp_neighbors() {
+	if ! lldp_available || ! lldp_running; then
+		json_init
+		json_add_boolean "running" "0"
+		json_add_object "ports"
+		json_close_object
+		json_dump
+		return 0
+	fi
+
+	lldp_neighbors_json || {
+		json_init
+		json_add_boolean "running" "1"
+		json_add_object "ports"
+		json_close_object
+		json_dump
+	}
+}
+
+cmd_lldp_set() {
+	local enabled tx_interval val
+
+	json_load "$(cat)"
+	json_get_var enabled enabled
+	json_get_var tx_interval tx_interval
+
+	if [ "$enabled" = "true" ] || [ "$enabled" = "1" ]; then
+		val=1
+	else
+		val=0
+	fi
+
+	lldp_available || json_error "lldpd not installed"
+
+	uci -q delete wit-switch.lldp_settings 2>/dev/null
+	uci set wit-switch.lldp_settings='lldp'
+	uci set wit-switch.lldp_settings.enabled="$val"
+	[ -z "$tx_interval" ] && tx_interval=30
+	uci set wit-switch.lldp_settings.tx_interval="$tx_interval"
+	uci commit wit-switch
+
+	apply_lldp
+	echo '{"result":"ok"}'
+}
+
+
+case "$1" in
+	list)
+		cmd_list
+		;;
+	call)
+		case "$2" in
+			port_status)   cmd_port_status ;;
+			port_list)     cmd_port_list ;;
+			vlan_list)     cmd_vlan_list ;;
+			vlan_set)      cmd_vlan_set ;;
+			vlan_del)      cmd_vlan_del ;;
+			bridges_list)  cmd_bridges_list ;;
+			get_config)    cmd_get_config ;;
+			set_config)    cmd_set_config ;;
+			port_label_set) cmd_port_label_set ;;
+			isolation_list) cmd_isolation_list ;;
+			isolation_set)  cmd_isolation_set ;;
+			port_admin_set) cmd_port_admin_set ;;
+			mirror_list)   cmd_mirror_list ;;
+			mirror_set)    cmd_mirror_set ;;
+			mirror_del)    cmd_mirror_del ;;
+			stp_status)    cmd_stp_status ;;
+			stp_set)       cmd_stp_set ;;
+			qos_set)       cmd_qos_set ;;
+			qos_list)      cmd_qos_list ;;
+			qos_del)       cmd_qos_del ;;
+			security_caps) cmd_security_caps ;;
+			dhcp_guard_get) cmd_dhcp_guard_get ;;
+			dhcp_guard_set) cmd_dhcp_guard_set ;;
+			multicast_get) cmd_multicast_get ;;
+			multicast_set) cmd_multicast_set ;;
+			storm_list)    cmd_storm_list ;;
+			storm_set)     cmd_storm_set ;;
+			lldp_status)   cmd_lldp_status ;;
+			lldp_neighbors) cmd_lldp_neighbors ;;
+			lldp_set)      cmd_lldp_set ;;
+			apply)         cmd_apply ;;
+			*) json_error "unknown method" ;;
+		esac
+		;;
+	*)
+		json_error "usage: wit-switch list|call <method>"
+		;;
+esac
