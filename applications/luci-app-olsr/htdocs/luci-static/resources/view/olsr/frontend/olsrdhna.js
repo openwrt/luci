@@ -17,7 +17,6 @@ return view.extend({
 			let hna4 = mh.section(form.TypedSection, 'Hna4', _('Hna4'), _('Both values must use the dotted decimal notation.'));
 			hna4.addremove = true;
 			hna4.anonymous = true;
-			hna4.template = 'cbi/tblsection';
 
 			let net4 = hna4.option(form.Value, 'netaddr', _('Network address'));
 			net4.datatype = 'ip4addr';
@@ -33,7 +32,6 @@ return view.extend({
 			let hna6 = mh.section(form.TypedSection, 'Hna6', _('Hna6'), _('IPv6 network must be given in full notation, ' + 'prefix must be in CIDR notation.'));
 			hna6.addremove = true;
 			hna6.anonymous = true;
-			hna6.template = 'cbi/tblsection';
 
 			let net6 = hna6.option(form.Value, 'netaddr', _('Network address'));
 			net6.datatype = 'ip6addr';
