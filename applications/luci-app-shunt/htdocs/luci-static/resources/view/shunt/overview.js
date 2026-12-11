@@ -174,7 +174,7 @@ function renderSnoop(svc) {
 function renderIface(p, devices, active) {
 	const name = p.interface || (p.tproxy_port ? ':%d'.format(p.tproxy_port) : '-');
 	const h = (devices && p.iface) ? devices[p.iface] : null;
-	const inuse = (p.members > 1 && active && active[p.name] === p.member)
+	const inuse = (p.members > 1 && !p.inbound && active && active[p.name] === p.member)
 		? E('span', { 'class': 'shunt-key' }, _('in use')) : '';
 
 	if (!h) {
@@ -224,15 +224,28 @@ function renderPolicies(st) {
 	const devices = st.service && st.service.track ? st.service.track.devices : null;
 	const active = st.service ? st.service.active : null;
 
+	let prev = null;
+
 	st.policies.forEach(function (p) {
 		// A bypass policy has no mark, no table and no rule of its own, so
 		// those cells are empty rather than unknown.
 		const bypass = (p.action === 'bypass');
+		const first = (p.name !== prev);
+
+		prev = p.name;
+
+		// The further interfaces of a policy go under its first one, and so
+		// do the marks its inbound connections answer with.
+		let label = p.name;
+
+		if (!first)
+			label = p.inbound
+				? (p.members > 1 ? '↳ %s %d'.format(_('inbound'), p.member + 1) : '↳ %s'.format(_('inbound')))
+				: '↳ %d'.format(p.member + 1);
 
 		rows.push(E('tr', { 'class': 'tr' }, [
-			// The further interfaces of a policy go under its first one.
-			E('td', { 'class': 'td' }, [p.member > 0 ? '↳ %d'.format(p.member + 1) : p.name]),
-			E('td', { 'class': 'td' }, [p.action || 'route']),
+			E('td', { 'class': 'td' }, [label]),
+			E('td', { 'class': 'td' }, [p.inbound ? _('inbound') : (p.action || 'route')]),
 			E('td', { 'class': 'td' }, [renderIface(p, devices, active)]),
 			E('td', { 'class': 'td' }, [fmtMark(p.mark)]),
 			E('td', { 'class': 'td' }, [bypass ? '-' : fmtCount(p.rt_table)]),
