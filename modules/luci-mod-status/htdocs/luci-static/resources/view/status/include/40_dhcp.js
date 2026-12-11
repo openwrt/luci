@@ -49,7 +49,7 @@ return baseclass.extend({
 		const ip6arr = ip6addr ? validation.parseIPv6(ip6addr) : null;
 		// odhcpd reports the assigned IID, otherwise derive it from the address
 		const hostid = lease.iid ??
-			(ip6arr ? (ip6arr[6] * 0x10000 + ip6arr[7]).toString(16) : null);
+			(ip6arr ? ip6arr.slice(4).map(w => w.toString(16).padStart(4, '0')).join('').replace(/^0+(?=.)/, '') : null);
 
 		// Combine DUID and IAID if both available
 		const id = dhcptools.leaseDUIDIAID(lease);
