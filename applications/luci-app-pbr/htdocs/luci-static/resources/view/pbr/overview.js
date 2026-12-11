@@ -6,6 +6,7 @@
 "require rpc";
 "require view";
 "require dom";
+"require uci";
 "require pbr.status as pbr";
 /* global pbr */
 
@@ -15,7 +16,7 @@ return view.extend({
 	load: function () {
 		return Promise.all([
 			L.resolveDefault(pbr.getInitStatus(pkg.Name), {}),
-			L.resolveDefault(L.uci.load(pkg.Name), {}),
+			L.resolveDefault(uci.load(pkg.Name), {}),
 		]);
 	},
 
@@ -121,7 +122,7 @@ return view.extend({
 			o.value("dnsmasq.nftset", _("Dnsmasq nft set"));
 			o.default = "dnsmasq.nftset";
 		} else if (
-			L.uci.get(pkg.Name, "config", "resolver_set") === "dnsmasq.nftset"
+			uci.get(pkg.Name, "config", "resolver_set") === "dnsmasq.nftset"
 		) {
 			// Support detection can fail transiently, for instance when dnsmasq
 			// is not installed or not yet running. Without the stored value in
@@ -380,7 +381,7 @@ return view.extend({
 		// Keep whatever an existing config already holds, even though it is no
 		// longer offered -- otherwise opening this page silently rewrites the
 		// policy to 'all' on the next save, changing what it matches.
-		L.uci.sections(pkg.Name, "policy", function (sec) {
+		uci.sections(pkg.Name, "policy", function (sec) {
 			var cur = sec.proto;
 			if (cur) offer(cur, cur + " " + _("(unsupported)"));
 		});
