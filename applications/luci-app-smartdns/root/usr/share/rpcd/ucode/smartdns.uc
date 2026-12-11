@@ -52,12 +52,10 @@ function readLog() {
 	}
 
 	let text = log.file.read(maxBytes);
-	const failed = log.file.error();
 	log.file.close();
-	if (failed)
+	if (text == null)
 		return { error: 'io' };
 
-	text ??= '';
 	const newline = index(text, '\n');
 	if (offset && newline >= 0)
 		text = substr(text, newline + 1);
