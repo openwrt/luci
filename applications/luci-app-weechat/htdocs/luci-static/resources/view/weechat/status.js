@@ -226,8 +226,15 @@ return view.extend({
 		}
 
 		var relayEnabled = (uci.get('weechat', 'weechat', 'relay_enabled') === '1'),
-		    relayPort = uci.get('weechat', 'weechat', 'relay_port') || '9000',
-		    relayTls = (uci.get('weechat', 'weechat', 'relay_tls') === '1');
+		    relayListeners = [ {
+			port: uci.get('weechat', 'weechat', 'relay_port') || '9000',
+			tls: (uci.get('weechat', 'weechat', 'relay_tls') === '1')
+		    } ];
+
+		uci.sections('weechat', 'relay').forEach(function(r) {
+			if (r.enabled !== '0')
+				relayListeners.push({ port: r.port, tls: (r.tls === '1') });
+		});
 
 		var servers = uci.sections('weechat', 'server'),
 		    enabledCount = 0;
@@ -252,7 +259,9 @@ return view.extend({
 					E('span', { 'class': 'label success' }, _('Enabled'))
 				]),
 				E('div', { 'class': 'cbi-value-description', 'style': 'margin-top: 4px;' },
-					_('Port %s · TLS %s').format(relayPort, relayTls ? _('enabled') : _('disabled'))),
+					relayListeners.map(function(l) {
+						return E('div', {}, _('Port %s · TLS %s').format(l.port, l.tls ? _('enabled') : _('disabled')));
+					})),
 				E('div', { 'style': 'margin-top: 6px;' }, clientBtn)
 			]);
 		} else {
