@@ -126,8 +126,14 @@ function failure(msg) {
 /* Whether the saved config makes the relay use this certificate */
 function cert_in_use(path) {
 	let ctx = cursor();
-	return ctx.get('weechat', 'weechat', 'relay_enabled') == '1' &&
-	       ctx.get('weechat', 'weechat', 'relay_tls') == '1' &&
+	let tls = ctx.get('weechat', 'weechat', 'relay_tls') == '1';
+
+	ctx.foreach('weechat', 'relay', (s) => {
+		if (s.enabled != '0' && s.tls == '1')
+			tls = true;
+	});
+
+	return ctx.get('weechat', 'weechat', 'relay_enabled') == '1' && tls &&
 	       (ctx.get('weechat', 'weechat', 'relay_cert_key') || DEFAULT_CERT) == path;
 }
 
