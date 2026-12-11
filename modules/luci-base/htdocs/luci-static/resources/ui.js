@@ -4490,6 +4490,10 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 	 * be opened. Invoking showModal() while a modal dialog is already open will
 	 * replace the open dialog with a new one having the specified contents.
 	 *
+	 * If the dialog contains no interactive input elements and has exactly one
+	 * button, that button is automatically focused so it can be triggered via
+	 * the Enter key.
+	 *
 	 * Additional CSS class names may be passed to influence the appearance of
 	 * the dialog. Valid values for the classes depend on the underlying theme.
 	 *
@@ -4523,6 +4527,18 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 		document.body.classList.add('modal-overlay-active');
 		modalDiv.scrollTop = 0;
 		modalDiv.focus();
+
+		const interactive = dlg.querySelectorAll(
+			'input:not([type="hidden"]), select, textarea, [contenteditable="true"], [tabindex]:not([tabindex="-1"])'
+		);
+		const buttons = dlg.querySelectorAll('button, .btn');
+
+		if (interactive.length === 0 && buttons.length === 1) {
+			requestAnimationFrame(() => {
+				if (document.body.classList.contains('modal-overlay-active'))
+					buttons[0].focus();
+			});
+		}
 
 		return dlg;
 	},
