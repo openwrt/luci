@@ -1,6 +1,7 @@
 'use strict';
 'require baseclass';
 'require rpc';
+'require tools.storage as storage';
 
 var callSystemInfo = rpc.declare({
 	object: 'system',
@@ -19,7 +20,7 @@ var MountSkipList = [
 	"/dev",
 	"/overlay",
 	"/",
-]
+];
 
 function progressbar(value, max, byte) {
 	var vn = parseInt(value) || 0,
@@ -40,13 +41,38 @@ return baseclass.extend({
 	load: function() {
 		return Promise.all([
 			L.resolveDefault(callSystemInfo(), {}),
-			L.resolveDefault(callMountPoints(), {}),
-		]);
+			L.resolveDefault(callMountPoints(), [])
+		]).then(function(data) {
+			var mounts = Array.isArray(data[1]) ? data[1] : [],
+			    cache = {},
+			    inspections = {};
+
+			mounts.forEach(function(entry) {
+				if (MountSkipList.includes(entry.mount))
+					return;
+
+				if (entry.device && entry.device.indexOf('/dev/') === 0) {
+					var devName = entry.device.slice(5);
+					if (!inspections[devName])
+						inspections[devName] = L.resolveDefault(storage.inspectBlockDevice(devName, null, cache), null);
+				}
+			});
+
+			var devNames = Object.keys(inspections);
+			return Promise.all(devNames.map(function(d) { return inspections[d]; })).then(function(results) {
+				var trees = {};
+				devNames.forEach(function(d, idx) {
+					trees[d] = results[idx];
+				});
+				return [ data[0], mounts, trees ];
+			});
+		});
 	},
 
 	render: function(data) {
 		var systeminfo = data[0],
 		    mounts = data[1],
+		    trees = data[2] || {},
 		    root = L.isObject(systeminfo.root) ? systeminfo.root : {},
 		    tmp = L.isObject(systeminfo.tmp) ? systeminfo.tmp : {};
 
@@ -65,20 +91,38 @@ return baseclass.extend({
 			if (MountSkipList.includes(entry.mount))
 				continue;
 
-			var name = entry.device + ' (' + entry.mount +')',
-			    used = entry.size - entry.free;
+			var name = entry.device + ' (' + entry.mount + ')',
+			    used = entry.size - entry.free,
+			    devName = (entry.device && entry.device.indexOf('/dev/') === 0) ? entry.device.slice(5) : null;
 
-			existenceChk(fields, name, { used: used, size: entry.size });
+			existenceChk(fields, name, {
+				used: used,
+				size: entry.size,
+				tree: devName ? trees[devName] : null
+			});
 		}
 
 		var table = E('table', { 'class': 'table' });
 
 		Object.keys(fields).forEach(function(key) {
+			var field = fields[key],
+			    issues = field.tree ? storage.collectHealthIssues(field.tree) : [],
+			    cells = [
+			    	(field.used != null) ? progressbar(field.used, field.size, true) : '?'
+			    ];
+
+			if (issues.length) {
+				var tone = issues.some(function(i) { return i.tone === 'important'; }) ? 'important' : 'warning',
+				    text = issues.map(function(i) { return i.detail; }).join('; ');
+
+				cells.push(E('div', { 'style': 'margin-top:0.3em;' }, [
+					storage.renderBadge(tone, text)
+				]));
+			}
+
 			table.appendChild(E('tr', { 'class': 'tr' }, [
 				E('td', { 'class': 'td left', 'width': '33%' }, [ key ]),
-				E('td', { 'class': 'td left' }, [
-					(fields[key].used != null) ? progressbar(fields[key].used, fields[key].size, true) : '?'
-				])
+				E('td', { 'class': 'td left' }, cells)
 			]));
 		});
 

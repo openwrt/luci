@@ -22,7 +22,18 @@
 	"luci-mod-status-index-storage": {
 		"description": "Grant access to Storage and Mount status display",
 		"read": {
+			"file": {
+				"/dev/md": [ "list" ],
+				"/run/mdadm/map": [ "read" ],
+				"/sys/block": [ "list" ],
+				"/sys/class/block/*": [ "list", "read" ],
+				"/sys/devices/*/block/*": [ "list", "read" ],
+				"/sys/devices/*/model": [ "read" ],
+				"/sys/devices/*/state": [ "read" ],
+				"/sys/devices/*/vendor": [ "read" ]
+			},
 			"ubus": {
+				"file": [ "list", "read" ],
 				"luci": [ "getMountPoints" ],
 				"system": [ "info" ]
 			}
