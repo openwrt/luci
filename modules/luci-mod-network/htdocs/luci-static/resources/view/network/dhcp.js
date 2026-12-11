@@ -1083,6 +1083,11 @@ return view.extend({
 				const [name, display_str] = generateDnsmasqInstanceEntry(val);
 				so.value(name, display_str);
 			});
+			// Without DHCP, dnsmasq only uses the lease for its DNS entry
+			if (!dnsmasq_dhcp) {
+				so.depends('dns', '1');
+				so.retain = true;
+			}
 		}
 
 		if (odhcpd_v4 || odhcpd_v6) {
