@@ -165,6 +165,16 @@ return baseclass.extend({
 			(section.dhcpv6 == 'hybrid' && section.master != '1'));
 	},
 
+	/* Return the [name, label] pair for a dnsmasq instance selector */
+	generateDnsmasqInstanceEntry(d) {
+		const idx = d['.index'], name = d['.name'], anon = d['.anonymous'];
+		const label = anon ? `dnsmasq[${idx}]` : name;
+		const parts = [`${idx} (${_('Name')}: ${label}`];
+		if (d.domain) parts.push(`${_('Domain')}: ${d.domain}`);
+		if (d.local) parts.push(`${_('Local')}: ${d.local}`);
+		return [name, parts.join(', ') + ')'];
+	},
+
 	/* Return the active leases as { dhcp_leases4: [...], dhcp_leases6: [...] } */
 	getLeases() {
 		return callLeases().then(reply => ({
