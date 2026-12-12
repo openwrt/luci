@@ -73,6 +73,7 @@ return view.extend({
 		var m, s, o;
 		var defaultPath = '/etc/weechat/tls/relay.pem';
 		var refreshCertStatus = null;
+		var optRelayPort, optRelayTls, sectionListeners;
 
 		/* Only certificates in this directory are checked and generated here */
 		function isManagedPath(path) {
@@ -107,25 +108,24 @@ return view.extend({
 		o.rmempty = true;
 		o.depends('relay_enabled', '1');
 
-		o = s.option(form.Value, 'relay_port', _('Port'),
+		optRelayPort = s.option(form.Value, 'relay_port', _('Port'),
 			_('Port for relay connections (WebSocket).'));
-		o.datatype = 'and(port,min(1))';
-		o.default = '9000';
-		o.placeholder = '9000';
-		o.depends('relay_enabled', '1');
+		optRelayPort.datatype = 'and(port,min(1))';
+		optRelayPort.default = '9000';
+		optRelayPort.placeholder = '9000';
+		optRelayPort.depends('relay_enabled', '1');
 
 		/* Security */
 		s = m.section(form.NamedSection, 'weechat', 'weechat', _('Security'));
 
-		o = s.option(form.Flag, 'relay_tls', _('Enable TLS'),
+		optRelayTls = s.option(form.Flag, 'relay_tls', _('Enable TLS'),
 			_('Encrypt relay connections with TLS.'));
-		o.default = o.disabled;
+		optRelayTls.default = optRelayTls.disabled;
 
 		var optCertKey = s.option(form.Value, 'relay_cert_key', _('Certificate'),
 			_('PEM file containing the certificate and private key. It must be readable by the weechat user.'));
 		optCertKey.placeholder = defaultPath;
 		optCertKey.rmempty = true;
-		optCertKey.depends('relay_tls', '1');
 		optCertKey.validate = function(section_id, value) {
 			return validatePath(value, true);
 		};
@@ -144,7 +144,6 @@ return view.extend({
 
 		/* Certificate status widget */
 		var optCertStatus = s.option(form.DummyValue, '_cert_status', _('Certificate status'));
-		optCertStatus.depends('relay_tls', '1');
 
 		optCertStatus.renderWidget = function(section_id, option_index, cfgvalue) {
 			var container = E('div', { 'class': 'cbi-value-field' });
@@ -372,6 +371,69 @@ return view.extend({
 				return _('Relay password is required when relay server is enabled.');
 			}
 			return true;
+		};
+
+		/* Mirrors add_relay_listener() in the init script, which refuses to start otherwise */
+		function formOrUci(opt, section_id, name) {
+			var val = opt.formvalue(section_id);
+			return (val != null) ? val : uci.get('weechat', section_id, name);
+		}
+
+		function checkListener(section_id, port) {
+			var tls = formOrUci(optListenTls, section_id, 'tls') === '1';
+			var others = [ {
+				port: formOrUci(optRelayPort, 'weechat', 'relay_port') || '9000',
+				tls: formOrUci(optRelayTls, 'weechat', 'relay_tls') === '1'
+			} ];
+
+			if (formOrUci(optListenEnabled, section_id, 'enabled') === '0')
+				return true;
+
+			sectionListeners.cfgsections().forEach(function(sid) {
+				if (sid !== section_id && formOrUci(optListenEnabled, sid, 'enabled') !== '0')
+					others.push({
+						port: formOrUci(optListenPort, sid, 'port'),
+						tls: formOrUci(optListenTls, sid, 'tls') === '1'
+					});
+			});
+
+			for (var i = 0; i < others.length; i++) {
+				if (+others[i].port === +port)
+					return _('This port is already used by another listener');
+				if (others[i].tls === tls)
+					return _('WeeChat allows only one listener with TLS and one without');
+			}
+			return true;
+		}
+
+		/* Additional ports */
+		s = sectionListeners = m.section(form.TableSection, 'relay', _('Additional ports'),
+			_('Each row adds a port next to the one above, for example a TLS port next to a plain one. WeeChat allows only one port with TLS and one without.'));
+		s.anonymous = true;
+		s.addremove = true;
+
+		var optListenEnabled = s.option(form.Flag, 'enabled', _('Enable'));
+		optListenEnabled.default = optListenEnabled.enabled;
+		optListenEnabled.rmempty = false;
+
+		var optListenPort = s.option(form.Value, 'port', _('Port'));
+		optListenPort.datatype = 'and(port,min(1))';
+		optListenPort.rmempty = false;
+		optListenPort.validate = function(section_id, value) {
+			return value ? checkListener(section_id, value) : true;
+		};
+
+		var optListenTls = s.option(form.Flag, 'tls', _('TLS'));
+		optListenTls.default = optListenTls.disabled;
+
+		/* Show the certificate as soon as any port uses TLS, also an unsaved row */
+		optCertKey.checkDepends = optCertStatus.checkDepends = function() {
+			if (formOrUci(optRelayTls, 'weechat', 'relay_tls') === '1')
+				return true;
+			return sectionListeners.cfgsections().some(function(sid) {
+				return formOrUci(optListenEnabled, sid, 'enabled') !== '0' &&
+				       formOrUci(optListenTls, sid, 'tls') === '1';
+			});
 		};
 
 		/* Logging */
