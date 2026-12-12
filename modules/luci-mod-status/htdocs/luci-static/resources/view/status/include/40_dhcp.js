@@ -60,8 +60,9 @@ return baseclass.extend({
 			uci.set('dhcp', cfg, 'duid', [ id.iaid ? `${id.duid}%${id.iaid}` : id.duid ]);
 		if (lease.macaddr)
 			uci.set('dhcp', cfg, 'mac', [lease.macaddr.toLowerCase()]);
+		// Pad to whole bytes, as the IPv6 token option expects
 		if (hostid)
-			uci.set('dhcp', cfg, 'hostid', hostid);
+			uci.set('dhcp', cfg, 'hostid', hostid.length % 2 ? `0${hostid}` : hostid);
 
 		return uci.save()
 			.then(L.bind(L.ui.changes.init, L.ui.changes))
