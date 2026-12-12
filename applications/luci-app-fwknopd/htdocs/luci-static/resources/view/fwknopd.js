@@ -12,7 +12,7 @@ const INVALID_KEYS = ['__CHANGEME__', 'CHANGEME'];
 
 function setOptionValue(map, section_id, option, value) {
 	const opt = L.toArray(map.lookupOption(option, section_id))[0];
-	const uiEl = opt ? option.getUIElement(section_id) : null;
+	const uiEl = opt ? opt.getUIElement(section_id) : null;
 	if (uiEl)
 		uiEl.setValue(value);
 }
