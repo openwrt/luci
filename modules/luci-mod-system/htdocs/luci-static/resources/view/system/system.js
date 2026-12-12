@@ -289,12 +289,14 @@ return view.extend({
 
 			o = s.taboption('timesync', form.Flag, 'enable_server', _('Provide NTP server'));
 			o.ucisection = 'ntp';
+			o.retain = true;
 			o.depends('enabled', '1');
 
 			o = s.taboption('timesync', widgets.NetworkSelect, 'interface',
 				_('Bind NTP server'),
 				_('Provide the NTP server to the selected interface or, if unspecified, to all interfaces'));
 			o.ucisection = 'ntp';
+			o.retain = true;
 			o.depends('enable_server', '1');
 			o.multiple = false;
 			o.nocreate = true;
@@ -302,6 +304,7 @@ return view.extend({
 
 			o = s.taboption('timesync', form.Flag, 'use_dhcp', _('Use DHCP advertised servers'));
 			o.ucisection = 'ntp';
+			o.retain = true;
 			o.default = o.enabled;
 			o.depends('enabled', '1');
 
