@@ -1467,13 +1467,19 @@ return baseclass.extend({
 			}, this));
 		};
 
-		ss.handleRemove = function(section_id) {
+		ss.handleRemove = function(section_id, ev) {
+			const row = ev.currentTarget.closest('tr[data-sid]');
+
 			this.map.data.remove('network', section_id);
 			s.map.addedVLANs = (s.map.addedVLANs || []).filter(function(sid) {
 				return sid != section_id;
 			});
 
-			return this.redraw();
+			if (!this.cfgsections().length)
+				return this.redraw();
+
+			row.remove();
+			this.map.checkDepends();
 		};
 
 		o = ss.option(form.Value, 'vlan', _('VLAN ID'));
