@@ -21,6 +21,10 @@ function classify(name, label) {
 	return 'other';
 }
 
+function canonicalName(name) {
+	return replace(lc(name ?? ''), /[^a-z0-9]/g, '');
+}
+
 function recordZone(bucket, key, zoneName, millideg) {
 	if (!key)
 		return;
@@ -51,8 +55,7 @@ function coolingZones(root) {
 			const millideg = tpTemp != null && match(tpTemp, /^-?[0-9]+$/) ? +tpTemp : null;
 
 			recordZone(byDevice, cdevDev, zoneName, millideg);
-			if (cdevType)
-				recordZone(byName, replace(lc(cdevType), /_/g, '-'), zoneName, millideg);
+			recordZone(byName, canonicalName(cdevType), zoneName, millideg);
 		}
 	}
 	for (let bucket in [ byDevice, byName ])
@@ -73,11 +76,14 @@ export function discover(root) {
 		const name = text(`${dir}/name`) || 'hwmon';
 		const hwmonDir = realpath(dir) || dir;
 		const device = realpath(`${dir}/device`) || hwmonDir;
-		const zoneInfo = zones.byDevice[device] ?? zones.byDevice[hwmonDir] ?? zones.byName[replace(lc(name), /_/g, '-')];
+		const zoneInfo = zones.byDevice[device] ?? zones.byDevice[hwmonDir] ?? zones.byName[canonicalName(name)];
 		const zone = zoneInfo && length(zoneInfo.names) ? join(', ', zoneInfo.names) : null;
 		const trips = zoneInfo && length(zoneInfo.trips) ? zoneInfo.trips : null;
 		const fanPaths = sort(glob(`${dir}/fan*_input`) ?? []);
-		const pwmPaths = sort(glob(`${dir}/pwm[0-9]*`) ?? []);
+		const pwmPaths = sort(filter(
+			glob(`${dir}/pwm[0-9]*`) ?? [],
+			path => match(path, /\/pwm[0-9]+$/)
+		));
 		const singlePair = length(fanPaths) == 1 && length(pwmPaths) == 1;
 
 		for (let path in fanPaths) {
@@ -90,18 +96,16 @@ export function discover(root) {
 			if (faultVal == '1')
 				continue;
 			const label = text(`${dir}/${chName}_label`);
-			const pwmCandidate = singlePair ? pwmPaths[0] : `${dir}/pwm${chIdx}`;
-			const pwmLabel = text(`${pwmCandidate}_label`);
-			const pwm = stat(pwmCandidate) && (singlePair || (label && pwmLabel == label))
-				? pwmCandidate : null;
-			const pwmEnable = pwm ? `${pwm}_enable` : null;
+			const pwmCandidate = `${dir}/pwm${chIdx}`;
+			const pwm = singlePair
+				? pwmPaths[0]
+				: (label && stat(pwmCandidate) && text(`${pwmCandidate}_label`) == label ? pwmCandidate : null);
 
 			push(sensors, {
 				id: `${device}/${chName}`,
 				path,
 				fault: faultVal != null ? fault : null,
 				pwm,
-				pwm_enable: pwmEnable && stat(pwmEnable) ? pwmEnable : null,
 				zone,
 				trips,
 				category: classify(name, label),
@@ -120,15 +124,9 @@ export function sample(sources) {
 		const value = raw != null && match(raw, /^[0-9]+$/) ? +raw : null;
 		let pwm = null;
 		if (source.pwm) {
-			const enable = source.pwm_enable ? text(source.pwm_enable) : null;
-			if (enable == '0') {
-				pwm = 100;
-			}
-			else {
-				const rawPwm = text(source.pwm);
-				if (rawPwm != null && match(rawPwm, /^[0-9]+$/) && +rawPwm <= 255)
-					pwm = int((+rawPwm * 100 + 127) / 255);
-			}
+			const rawPwm = text(source.pwm);
+			if (rawPwm != null && match(rawPwm, /^[0-9]+$/) && +rawPwm <= 255)
+				pwm = int((+rawPwm * 100 + 127) / 255);
 		}
 		if (value != null)
 			valid++;
@@ -136,8 +134,8 @@ export function sample(sources) {
 			id: source.id,
 			category: source.category,
 			label: source.label,
-			zone: source.zone ?? null,
-			trips: source.trips ?? null,
+			zone: source.zone,
+			trips: source.trips,
 			rpm: value,
 			pwm
 		});
