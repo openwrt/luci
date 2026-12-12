@@ -258,6 +258,7 @@ define Package/$(PKG_NAME)/install
 	$(call Build/Install/Default)
 	$(CP) $(PKG_INSTALL_DIR)/* $(1)/
  endif
+	chmod -R go-w $(1)/
 endef
 
 ifndef Package/$(PKG_NAME)/postinst
