@@ -1,6 +1,7 @@
 'use strict';
 
-import { popen, readfile } from 'fs';
+import { mkdtemp, popen, readfile, rmdir, unlink, writefile } from 'fs';
+import { cursor } from 'uci';
 
 const PWDDB_PATH = '/etc/ksmbd/ksmbdpwd.db';
 const ADDUSER_BIN = '/usr/sbin/ksmbd.adduser';
@@ -11,6 +12,19 @@ const validUsername = u =>
 
 const validPassword = p =>
 	type(p) == 'string' && length(p) >= 1 && length(p) <= 128 && index(p, '\x00') == -1;
+
+function getShareUsers() {
+	let ctx = cursor();
+	let used = {};
+
+	ctx.foreach('ksmbd', 'share', sec => {
+		let raw = (type(sec.users) == 'array') ? join(' ', sec.users) : (sec.users || '');
+		for (let u in filter(split(raw, /[\s,]+/), length))
+			used[u] = true;
+	});
+
+	return keys(used);
+}
 
 function getUsers() {
 	let lines = split(trim(readfile(PWDDB_PATH) || ''), '\n');
@@ -51,13 +65,27 @@ const methods = {
 		}
 	},
 	deleteUser: {
-		args: { username: 'str' },
+		args: { username: 'str', force: true },
 		call: req => {
 			let u = req.args?.username;
 			if (!validUsername(u))
 				return { error: 'Invalid username' };
 
-			return runAdduser([ '-d', u ]);
+			if (!req.args?.force && index(getShareUsers(), u) >= 0)
+				return { error: `User '${u}' is still used in a share` };
+
+			let dir = mkdtemp('/tmp/.ksmbd-delete.XXXXXX');
+			if (!dir)
+				return { error: 'Failed to create temporary directory' };
+
+			let path = `${dir}/ksmbd.conf`;
+			let res = writefile(path, '#\n')
+				? runAdduser([ '-C', path, '-d', u ])
+				: { error: 'Failed to write temporary config file' };
+
+			unlink(path);
+			rmdir(dir);
+			return res;
 		}
 	}
 };
