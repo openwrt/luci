@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2009-06-10 03:40+0200\n"
-"PO-Revision-Date: 2026-12-10 17:27+0000\n"
+"PO-Revision-Date: 2026-12-11 21:51+0000\n"
 "Last-Translator: Xean <xean@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/openwrt/luci/ca/>"
 "\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:219
 msgid "!known (not known)"
@@ -119,7 +119,7 @@ msgstr "%s fa servir la codificació per defecte del format d'adreça MAC"
 
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:961
 msgid "%s; %d tokens separated by %s"
-msgstr ""
+msgstr "%s; %d elements separats per %s"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:918
 msgid "'net30', 'p2p', or 'subnet'"
@@ -207,6 +207,11 @@ msgid ""
 "selection). Optional labels for ports and VLANs are stored in the LuCI "
 "configuration and are for human reference only."
 msgstr ""
+". Seleccioneu els ports i, després, feu servir T i U a cada fila de VLAN per "
+"assignar o treure la pertinença etiquetada o sense etiquetar (nativa) "
+"(buida, parcial o completa per a la selecció actual). Les etiquetes "
+"descriptives opcionals dels ports i de les VLAN es desen a la configuració "
+"de LuCI i només serveixen de referència per a les persones."
 
 #: protocols/luci-proto-sstp/htdocs/luci-static/resources/protocol/sstp.js:59
 msgctxt "sstp log level value"
@@ -221,7 +226,7 @@ msgstr ""
 
 #: modules/luci-base/htdocs/luci-static/resources/form.js:3011
 msgid "0/1"
-msgstr ""
+msgstr "0/1"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:844
 msgid "00: x86 BIOS"
@@ -237,7 +242,7 @@ msgstr "07: x64 UEFI"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:345
 msgid "0: Deny"
-msgstr ""
+msgstr "0: Denega"
 
 #: protocols/luci-proto-sstp/htdocs/luci-static/resources/protocol/sstp.js:60
 msgctxt "sstp log level value"
@@ -302,7 +307,7 @@ msgstr "19: ARM UEFI 64, arrencada des d'HTTP"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:346
 msgid "1: OS utils"
-msgstr ""
+msgstr "1: Utilitats del sistema operatiu"
 
 #: protocols/luci-proto-sstp/htdocs/luci-static/resources/protocol/sstp.js:61
 msgctxt "sstp log level value"
@@ -359,7 +364,7 @@ msgstr "29: RISC-V UEFI de 128 bits"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:347
 msgid "2: User scripts"
-msgstr ""
+msgstr "2: Scripts d'usuari"
 
 #: protocols/luci-proto-sstp/htdocs/luci-static/resources/protocol/sstp.js:62
 msgctxt "sstp log level value"
@@ -408,7 +413,7 @@ msgstr "39: LoongArch UEFI de 64 bits"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:348
 msgid "3: Allow passwords in env"
-msgstr ""
+msgstr "3: Permet contrasenyes a l'entorn"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:1058
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1173
@@ -626,7 +631,7 @@ msgstr "Servei <abbr title=\"Router Advertisement\">RA</abbr>"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/repokeys.js:223
 msgid "<br/>"
-msgstr ""
+msgstr "<br/>"
 
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/dhcpv6.js:43
 msgid ""
@@ -634,12 +639,18 @@ msgid ""
 "DUID of this device, else a DUID-LL derived from the MAC address of this "
 "interface."
 msgstr ""
+"<em>Automàtic</em> fa servir l'identificador de client configurat a "
+"continuació; si no n'hi ha, el DUID per defecte d'aquest dispositiu, i si "
+"tampoc, un DUID-LL derivat de l'adreça MAC d'aquesta interfície."
 
 #: modules/luci-base/htdocs/luci-static/resources/protocol/dhcp.js:39
 msgid ""
 "<em>Automatic</em> uses the client ID configured below, else the default "
 "DUID of this device, else the MAC address of this interface."
 msgstr ""
+"<em>Automàtic</em> fa servir l'identificador de client configurat a "
+"continuació; si no n'hi ha, el DUID per defecte d'aquest dispositiu, i si "
+"tampoc, l'adreça MAC d'aquesta interfície."
 
 #: modules/luci-base/htdocs/luci-static/resources/protocol/dhcp.js:40
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/dhcpv6.js:44
@@ -647,21 +658,28 @@ msgid ""
 "<em>Default DUID</em> always uses the default DUID of this device, even if a "
 "client ID is configured below."
 msgstr ""
+"<em>DUID per defecte</em> sempre fa servir el DUID per defecte d'aquest "
+"dispositiu, encara que s'hagi configurat un identificador de client a "
+"continuació."
 
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/dhcpv6.js:45
 msgid ""
 "<em>Hardware address</em> always uses a DUID-LL derived from the MAC address "
 "of this interface."
 msgstr ""
+"<em>Adreça de maquinari</em> sempre fa servir un DUID-LL derivat de l'adreça "
+"MAC d'aquesta interfície."
 
 #: modules/luci-base/htdocs/luci-static/resources/protocol/dhcp.js:41
 msgid ""
 "<em>Hardware address</em> always uses the MAC address of this interface."
 msgstr ""
+"<em>Adreça de maquinari</em> sempre fa servir l'adreça MAC d'aquesta "
+"interfície."
 
 #: modules/luci-base/htdocs/luci-static/resources/protocol/dhcp.js:42
 msgid "<em>None</em> sends no client identifier at all."
-msgstr ""
+msgstr "<em>Cap</em> no envia cap identificador de client."
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:93
 msgctxt "nft relational \">\" operator expression"
@@ -714,11 +732,13 @@ msgid ""
 "A %s does not do anything by itself. It is a label that other directives "
 "test against."
 msgstr ""
+"Un %s no fa res per si mateix. És una etiqueta que altres directives "
+"comproven."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:615
 msgctxt "A tag is an alphanumeric label"
 msgid "A %s is an alphanumeric label."
-msgstr ""
+msgstr "Un %s és una etiqueta alfanumèrica."
 
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/protocol/batadv.js:86
 msgid ""
@@ -859,7 +879,7 @@ msgstr "ANSI T1.413"
 
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/protocol/batadv_vlan.js:66
 msgid "AP Isolation"
-msgstr ""
+msgstr "Aïllament del punt d'accés"
 
 #: protocols/luci-proto-3g/htdocs/luci-static/resources/protocol/3g.js:95
 #: protocols/luci-proto-mbim/htdocs/luci-static/resources/protocol/mbim.js:65
@@ -955,7 +975,7 @@ msgstr "Interfície absent"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:329
 msgctxt "footstrap"
 msgid "Accent"
-msgstr ""
+msgstr "Color d'èmfasi"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:618
 msgid "Accept DNS queries only from hosts whose address is on a local subnet."
@@ -965,7 +985,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:229
 msgid "Accept VLANs"
-msgstr ""
+msgstr "Accepta VLAN"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:267
 msgid "Accept from public keys"
@@ -1182,6 +1202,8 @@ msgstr "Afegeix una interfície nova..."
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/repokeys.js:298
 msgid "Add new repository public key by pasting its content, a file, or a URL."
 msgstr ""
+"Afegiu una clau pública nova de repositori enganxant-ne el contingut, un "
+"fitxer o una adreça URL."
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:188
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:188
@@ -1321,6 +1343,10 @@ msgid ""
 "it is offered. Enabled by default only in Compatibility Mode on a Wi-Fi 7 "
 "(EHT) radio, disabled otherwise."
 msgstr ""
+"Anuncia el xifratge per parelles GCMP-256. És obligatori per a Wi-Fi 7 (EHT) "
+"i recomanat en altres casos, però alguns clients i xipsets no aconsegueixen "
+"associar-se quan s'ofereix. Activat per defecte només en el mode de "
+"compatibilitat en una ràdio Wi-Fi 7 (EHT); desactivat en altres casos."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2241
 msgid ""
@@ -1330,6 +1356,11 @@ msgid ""
 "by default only in Compatibility Mode on a Wi-Fi 7 (EHT) radio, disabled "
 "otherwise."
 msgstr ""
+"Anuncia l'AKM SAE-EXT-KEY (SAE amb un resum que depèn del grup). És "
+"obligatori per a Wi-Fi 7 (EHT) i recomanat en altres casos, però alguns "
+"clients es comporten malament quan s'ofereix, sobretot juntament amb 802.11r "
+"Fast Transition. Activat per defecte només en el mode de compatibilitat en "
+"una ràdio Wi-Fi 7 (EHT); desactivat en altres casos."
 
 #: protocols/luci-proto-external/htdocs/luci-static/resources/protocol/external.js:34
 msgid ""
@@ -1341,7 +1372,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:828
 msgid "Affected ports:"
-msgstr ""
+msgstr "Ports afectats:"
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:76
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:76
@@ -1545,6 +1576,8 @@ msgid ""
 "Almost nothing here prevents you from selecting invalid configuration "
 "options which prevent openvpn from starting. Read the manual."
 msgstr ""
+"Gairebé res no impedeix seleccionar opcions de configuració no vàlides que "
+"facin que openvpn no s'iniciï. Llegiu el manual."
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:42
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:42
@@ -1727,15 +1760,15 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:407
 msgctxt "footstrap"
 msgid "As in file"
-msgstr ""
+msgstr "Com al fitxer"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:672
 msgid "Assign VLAN %d as tagged on selected ports"
-msgstr ""
+msgstr "Assigna la VLAN %d etiquetada als ports seleccionats"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:678
 msgid "Assign VLAN %d as untagged (native) on selected ports"
-msgstr ""
+msgstr "Assigna la VLAN %d sense etiquetar (nativa) als ports seleccionats"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1358
 msgid ""
@@ -1746,7 +1779,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:459
 msgid "Assign membership"
-msgstr ""
+msgstr "Assigna la pertinença"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1363
 #: protocols/luci-proto-hnet/htdocs/luci-static/resources/protocol/hnet.js:27
@@ -1830,16 +1863,16 @@ msgstr "Es requereix autenticació"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:312
 msgctxt "footstrap"
 msgid "Auto"
-msgstr ""
+msgstr "Automàtic"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1145
 msgid "Auto negotiation"
-msgstr ""
+msgstr "Negociació automàtica"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:345
 msgctxt "footstrap"
 msgid "Auto-collapse"
-msgstr ""
+msgstr "Replegament automàtic"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:368
 msgid "Autofill listen addresses"
@@ -1983,7 +2016,7 @@ msgstr "Torna als paràmetres"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:496
 msgctxt "footstrap"
 msgid "Background"
-msgstr ""
+msgstr "Fons"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:925
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1335
@@ -2013,7 +2046,7 @@ msgstr "Amplada de banda"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:123
 msgctxt "footstrap"
 msgid "Barely visible %s"
-msgstr ""
+msgstr "Amb prou feines visible %s"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:506
 msgid "Base device"
@@ -2039,7 +2072,7 @@ msgstr "Interfície Batman"
 
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/protocol/batadv_vlan.js:11
 msgid "Batman VLAN Interface"
-msgstr ""
+msgstr "Interfície VLAN de Batman"
 
 #: protocols/luci-proto-batman-adv/root/usr/share/luci/menu.d/luci-proto-batman-adv.json:3
 msgid "Batman-adv"
@@ -2083,6 +2116,9 @@ msgid ""
 "device (e.g. a serial or out-of-band connection) and review every change in "
 "\"Unsaved Changes\" before applying."
 msgstr ""
+"Abans de fer canvis, assegureu-vos que teniu una altra manera d'accedir al "
+"dispositiu (p. ex., una connexió sèrie o fora de banda) i reviseu tots els "
+"canvis de «Canvis sense desar» abans d'aplicar-los."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/flash.js:354
 msgid ""
@@ -2183,7 +2219,7 @@ msgstr "Dispositiu d'agregació (bonding)"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:536
 msgctxt "footstrap"
 msgid "Borders"
-msgstr ""
+msgstr "Vores"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:482
 msgid "Both \"Relay from\" and \"Relay to address\" must be specified."
@@ -2210,7 +2246,7 @@ msgstr "Filtratge de VLAN del pont"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:58
 msgid "Bridge VLAN filtering dialog"
-msgstr ""
+msgstr "diàleg de filtratge de VLAN del pont"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:470
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1850
@@ -2274,6 +2310,8 @@ msgid ""
 "CA certificate (PEM encoded. Use instead of system-wide store to verify the "
 "gateway certificate.)"
 msgstr ""
+"Certificat de CA (codificat en PEM. Feu-lo servir en lloc del magatzem de "
+"tot el sistema per verificar el certificat de la passarel·la.)"
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:178
 msgid "CA certificate; if empty it will be saved after the first connection."
@@ -2282,7 +2320,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:943
 msgid "CA path"
-msgstr ""
+msgstr "Camí de la CA"
 
 #: protocols/luci-proto-mbim/htdocs/luci-static/resources/protocol/mbim.js:80
 msgid "CHAP"
@@ -2398,7 +2436,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:533
 msgctxt "footstrap"
 msgid "Cards"
-msgstr ""
+msgstr "Targetes"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:166
 msgid "Carrier"
@@ -2492,7 +2530,7 @@ msgstr "Lligam de cadena «%h»"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:102
 msgid "Change password for rpcd user"
-msgstr ""
+msgstr "Canvia la contrasenya de l'usuari rpcd"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:282
 msgid "Change process priority"
@@ -2525,10 +2563,12 @@ msgid ""
 "Changes have been staged. Use \"Save & Apply\" or the \"Unsaved Changes\" "
 "indicator to apply them."
 msgstr ""
+"S'han preparat els canvis. Feu servir «Desa i aplica» o l'indicador «Canvis "
+"sense desar» per aplicar-los."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:92
 msgid "Changes the password for accessing the device as (rpcd) user"
-msgstr ""
+msgstr "Canvia la contrasenya per accedir al dispositiu com a usuari (rpcd)"
 
 #: modules/luci-compat/luasrc/view/cbi/wireless_modefreq.htm:190
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:136
@@ -2574,7 +2614,7 @@ msgstr "S'està comprovant la imatge…"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:393
 msgctxt "footstrap"
 msgid "Choose SVG"
-msgstr ""
+msgstr "Tria un SVG"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:642
 msgid "Choose a unique name."
@@ -2583,7 +2623,7 @@ msgstr "Trieu un nom únic."
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:386
 msgctxt "footstrap"
 msgid "Choose image"
-msgstr ""
+msgstr "Tria una imatge"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/flash.js:425
 msgid "Choose mtdblock"
@@ -2635,7 +2675,7 @@ msgstr "Neteja"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:264
 msgid "Clear selection"
-msgstr ""
+msgstr "Esborra la selecció"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/flash.js:389
 msgid ""
@@ -2671,7 +2711,7 @@ msgstr "El client està inhabilitat"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1691
 msgid "Client metadata"
-msgstr ""
+msgstr "Metadades del client"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:797
 msgid "Client security: %s · %s"
@@ -2706,11 +2746,13 @@ msgid ""
 "Cold standby; Establish a connection only when no other interface is "
 "available (slower)"
 msgstr ""
+"Reserva en fred; només s'estableix una connexió quan no hi ha cap altra "
+"interfície disponible (més lent)"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-chrome.js:548
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:117
 msgid "Collapse menu"
-msgstr ""
+msgstr "Replega el menú"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:39
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2732
@@ -2739,7 +2781,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:657
 msgctxt "footstrap"
 msgid "Colours"
-msgstr ""
+msgstr "Colors"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:500
 msgctxt "footstrap"
@@ -2770,7 +2812,7 @@ msgstr "Nom comú o ID numèric de %s on es troba aquesta ruta"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:356
 msgctxt "footstrap"
 msgid "Compact"
-msgstr ""
+msgstr "Compacte"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2234
 msgid ""
@@ -2821,6 +2863,7 @@ msgstr "Ha fallat la configuració"
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:139
 msgid "Configure VLANs and per-port VLAN membership on bridge device"
 msgstr ""
+"Configura les VLAN i la pertinença a VLAN de cada port al dispositiu pont"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:39
 msgid "Configure client mode"
@@ -2828,7 +2871,7 @@ msgstr "Configura el mode client"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:112
 msgid "Configure server Ipv6 mode"
-msgstr ""
+msgstr "Configura el mode IPv6 del servidor"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:120
 msgid "Configure server bridge"
@@ -2907,7 +2950,7 @@ msgstr "Confirmeu la desconnexió"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:608
 msgctxt "footstrap"
 msgid "Confirm reset"
-msgstr ""
+msgstr "Confirma el restabliment"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:137
 msgid "Confirmation"
@@ -3014,12 +3057,12 @@ msgstr "Continua amb la regla següent"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:129
 msgctxt "footstrap"
 msgid "Contrast %s:1 (WCAG AA wants %s:1 here)"
-msgstr ""
+msgstr "Contrast %s:1 (WCAG AA hi demana %s:1)"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:534
 msgctxt "footstrap"
 msgid "Controls"
-msgstr ""
+msgstr "Controls"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1116
 msgid ""
@@ -3031,16 +3074,16 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1172
 msgid "Controls the receive (RX) flow control"
-msgstr ""
+msgstr "Controla el control de flux de recepció (RX)"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1179
 msgid "Controls the transmission (TX) flow control"
-msgstr ""
+msgstr "Controla el control de flux de transmissió (TX)"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:14
 msgctxt "footstrap"
 msgid "Could not process the image."
-msgstr ""
+msgstr "No s'ha pogut processar la imatge."
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:5683
 msgid ""
@@ -3118,7 +3161,7 @@ msgstr "Cross Pass (només al Japó)"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1584
 msgid "Cryptography"
-msgstr ""
+msgstr "Criptografia"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:888
 msgid "Current directory:"
@@ -3362,12 +3405,12 @@ msgstr "Dimoni"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:528
 msgctxt "footstrap"
 msgid "Danger"
-msgstr ""
+msgstr "Perill"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:314
 msgctxt "footstrap"
 msgid "Dark"
-msgstr ""
+msgstr "Fosc"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/50_dsl.js:29
 msgid "Data Rate"
@@ -3473,7 +3516,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:648
 msgid "Delay n seconds after connection"
-msgstr ""
+msgstr "Espera n segons després de la connexió"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:367
 msgid "Delay tun/tap open and up script execution"
@@ -3514,7 +3557,7 @@ msgstr "Ha fallat la petició d'esborrar: %s"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/plugins.js:146
 msgid "Delete this config"
-msgstr ""
+msgstr "Suprimeix aquesta configuració"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1024
 msgid "Delete this network"
@@ -3527,7 +3570,7 @@ msgstr "Interval dels missatges indicatius de lliurament de trànsit"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:355
 msgctxt "footstrap"
 msgid "Density"
-msgstr ""
+msgstr "Densitat"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:663
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1722
@@ -3705,7 +3748,7 @@ msgstr "Paràmetres Diffie-Hellman"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:415
 msgctxt "footstrap"
 msgid "Dim"
-msgstr ""
+msgstr "Atenuat"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:140
 msgid "Dir"
@@ -3782,7 +3825,7 @@ msgstr "Desactiva les consultes DNS"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:925
 msgid "Disable Data Channel Offloading (DCO) support"
-msgstr ""
+msgstr "Desactiva la compatibilitat amb la descàrrega del canal de dades (DCO)"
 
 #: protocols/luci-proto-vpnc/htdocs/luci-static/resources/protocol/vpnc.js:93
 msgid "Disable Encryption"
@@ -3812,6 +3855,8 @@ msgstr "Deshabilita aquesta xarxa"
 msgid ""
 "Disable to manually control the duplex and link speed of the network device."
 msgstr ""
+"Desactiveu-ho per controlar manualment el mode dúplex i la velocitat de "
+"l'enllaç del dispositiu de xarxa."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1196
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1202
@@ -3844,7 +3889,7 @@ msgstr "Desactivat"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1332
 msgid "Disables this interface for MPTCP"
-msgstr ""
+msgstr "Desactiva aquesta interfície per a MPTCP"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1334
 msgid "Disassociate On Low Acknowledgement"
@@ -4043,6 +4088,8 @@ msgstr "No desis a la memòria cau contrasenyes --askpass o --auth-user-pass"
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:669
 msgid "Don't drop incoming tun packets with same destination as host"
 msgstr ""
+"No descartis els paquets tun entrants amb la mateixa destinació que "
+"l'amfitrió"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1343
 msgid "Don't inherit global push options"
@@ -4054,7 +4101,7 @@ msgstr "No registris les marques horàries"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:662
 msgid "Don't pull routes automatically"
-msgstr ""
+msgstr "No obtinguis les rutes automàticament"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:843
 msgid "Don't re-read key on restart"
@@ -4086,7 +4133,7 @@ msgstr "Baixa l'mtdblock"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:836
 msgid "Download peer configuration file"
-msgstr ""
+msgstr "Baixa el fitxer de configuració del parell"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:2061
 msgid "Downstream SNR offset"
@@ -4094,7 +4141,7 @@ msgstr "Òfset de l'SNR del canal de baixada"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1754
 msgid "Drag and drop an ovpn config file here"
-msgstr ""
+msgstr "Arrossegueu aquí un fitxer de configuració ovpn"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:413
 msgid ""
@@ -4191,7 +4238,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1153
 msgid "Duplex"
-msgstr ""
+msgstr "Dúplex"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:806
 msgid "Dynamic <abbr title=\"Dynamic Host Configuration Protocol\">DHCP</abbr>"
@@ -4252,7 +4299,7 @@ msgstr "A cada STA se li assigna la seva pròpia interfície AP_VLAN."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/repokeys.js:224
 msgid "Each key is stored as a file in %s."
-msgstr ""
+msgstr "Cada clau es desa com a fitxer a %s."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/repokeys.js:223
 msgid ""
@@ -4428,6 +4475,14 @@ msgid ""
 "sure to enable additional wireless client isolation options ('isolate' and "
 "'bridge_isolate') for all associated wireless interfaces on all APs."
 msgstr ""
+"Activeu l'aïllament del punt d'accés per aïllar els clients sense fils "
+"connectats a aquesta VLAN de Batman en aquest punt d'accés dels clients "
+"sense fils connectats a aquesta VLAN de Batman en altres punts d'accés. Per "
+"aïllar entre si tots els clients sense fils connectats a aquesta VLAN de "
+"Batman en tots els punts d'accés, assegureu-vos d'activar aquesta opció en "
+"tots els punts d'accés i d'activar les opcions addicionals d'aïllament de "
+"clients sense fils («isolate» i «bridge_isolate») a totes les interfícies "
+"sense fils associades de tots els punts d'accés."
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/connections.js:274
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/connections.js:490
@@ -4605,7 +4660,7 @@ msgstr ""
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/pwpolicy.js:28
 msgid "Enable password policy"
-msgstr ""
+msgstr "Activa la política de contrasenyes"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1218
 msgid "Enable promiscuous mode"
@@ -4727,15 +4782,19 @@ msgid ""
 "Encountering chosen DHCP %s (or also its %s) from clients triggers dnsmasq "
 "to set alphanumeric %s."
 msgstr ""
+"Quan dnsmasq rep dels clients l'opció DHCP %s triada (o també el seu valor "
+"%s), defineix el %s alfanumèric."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1190
 msgid "Encrypt and authenticate all control channel packets with the key"
-msgstr ""
+msgstr "Xifra i autentica tots els paquets del canal de control amb la clau"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1198
 msgid ""
 "Encrypt and authenticate all control channel packets with the key, version 2."
 msgstr ""
+"Xifra i autentica tots els paquets del canal de control amb la clau, versió "
+"2."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:167
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:193
@@ -4863,12 +4922,16 @@ msgid ""
 "Executed in server mode on new client connections, when the client is still "
 "untrusted"
 msgstr ""
+"S'executa en mode servidor en les connexions noves de clients, quan el "
+"client encara no és de confiança"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:471
 msgid ""
 "Executed in server mode whenever an IPv4 address/route or MAC address is "
 "added to OpenVPN's internal routing table"
 msgstr ""
+"S'executa en mode servidor cada vegada que s'afegeix una adreça IPv4, una "
+"ruta o una adreça MAC a la taula d'encaminament interna d'OpenVPN"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/diagnostics.js:155
 msgid ""
@@ -4905,7 +4968,7 @@ msgstr "Expandeix els amfitrions"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-chrome.js:548
 msgid "Expand menu"
-msgstr ""
+msgstr "Desplega el menú"
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:114
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:114
@@ -4953,11 +5016,11 @@ msgstr "S'espera: %s"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:161
 msgid "Experimental view"
-msgstr ""
+msgstr "Vista experimental"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1586
 msgid "Expert Settings"
-msgstr ""
+msgstr "Paràmetres per a experts"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/30_network.js:65
 msgid "Expires"
@@ -5116,7 +5179,7 @@ msgstr "No s'ha pogut inicialitzar el mòdem"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:1089
 msgid "Failed to save configuration: %s"
-msgstr ""
+msgstr "No s'ha pogut desar la configuració: %s"
 
 #: protocols/luci-proto-ncm/htdocs/luci-static/resources/protocol/ncm.js:30
 msgid "Failed to set operating mode"
@@ -5150,7 +5213,7 @@ msgstr "Fitxer"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:513
 msgctxt "footstrap"
 msgid "File"
-msgstr ""
+msgstr "Fitxer"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:683
 msgid ""
@@ -5362,7 +5425,7 @@ msgstr "Per a la multidifusió, cal especificar una interfície de sortida (%s)"
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1331
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1984
 msgid "For packets originating from this device, e.g. VPN."
-msgstr ""
+msgstr "Per als paquets originats en aquest dispositiu, p. ex. VPN."
 
 #: modules/luci-base/ucode/template/error403.ut:8
 msgid "Forbidden"
@@ -5532,7 +5595,7 @@ msgstr "Llindar de fragmentació"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1692
 msgid "Freeform metadata to embed into the client key"
-msgstr ""
+msgstr "Metadades de format lliure que s'incrusten a la clau del client"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:164
 msgid "From"
@@ -5553,7 +5616,7 @@ msgstr "Nom complet de la zona horària"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1158
 msgid "Full duplex"
-msgstr ""
+msgstr "Dúplex complet"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:68
 msgctxt "nft nat flag fully-random"
@@ -5568,6 +5631,8 @@ msgstr "Més informació sobre les interfícies i els parells VXLAN %s."
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:197
 msgid "Further information about WireGuard interfaces and peers at %s."
 msgstr ""
+"Trobareu més informació sobre les interfícies i els parells de WireGuard a "
+"%s."
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:163
 msgid "Fwmark"
@@ -5580,7 +5645,7 @@ msgstr "GBP"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2237
 msgid "GCMP-256 pairwise cipher"
-msgstr ""
+msgstr "Xifratge per parelles GCMP-256"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:136
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:194
@@ -5712,6 +5777,8 @@ msgstr "S'està generant el codi QR…"
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:950
 msgid "Get certificate password from file before we daemonize"
 msgstr ""
+"Llegeix la contrasenya del certificat d'un fitxer abans d'executar-se com a "
+"dimoni"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:169
 msgid "Given password confirmation did not match, password not changed!"
@@ -5756,7 +5823,7 @@ msgstr "Ves a la pàgina de configuració corresponent"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:526
 msgctxt "footstrap"
 msgid "Good"
-msgstr ""
+msgstr "Bo"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:105
 msgctxt "nft goto action"
@@ -5801,11 +5868,11 @@ msgstr "Concedeix accés als procediments d'openfortivpn de LuCI"
 
 #: protocols/luci-proto-openvpn/root/usr/share/rpcd/acl.d/luci-proto-openvpn.json:3
 msgid "Grant access to LuCI openvpn procedures"
-msgstr ""
+msgstr "Concedeix accés als procediments d'openvpn de LuCI"
 
 #: modules/luci-mod-system/root/usr/share/rpcd/acl.d/luci-mod-system.json:67
 msgid "Grant access to Plugin management"
-msgstr ""
+msgstr "Concedeix accés a la gestió de connectors"
 
 #: modules/luci-mod-system/root/usr/share/rpcd/acl.d/luci-mod-system.json:28
 msgid "Grant access to SSH configuration"
@@ -5864,7 +5931,7 @@ msgstr "Concedeix accés a la informació d'estat de la xarxa"
 
 #: modules/luci-mod-system/root/usr/share/rpcd/acl.d/luci-mod-system.json:229
 msgid "Grant access to password policy configuration"
-msgstr ""
+msgstr "Concedeix accés a la configuració de la política de contrasenyes"
 
 #: modules/luci-mod-status/root/usr/share/rpcd/acl.d/luci-mod-status-index.json:52
 msgid "Grant access to port status display"
@@ -5951,7 +6018,7 @@ msgstr "Semidúplex"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1159
 msgid "Half duplex"
-msgstr ""
+msgstr "Semidúplex"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1488
 msgid "Handling of authentication failures"
@@ -5959,7 +6026,7 @@ msgstr "Gestió de fallades d'autenticació"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1336
 msgid "Handover"
-msgstr ""
+msgstr "Traspàs"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/processes.js:46
 msgid "Hang Up"
@@ -5968,7 +6035,7 @@ msgstr "Penja"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:125
 msgctxt "footstrap"
 msgid "Hard to read %s — large text only"
-msgstr ""
+msgstr "Difícil de llegir %s — només text gran"
 
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:111
 msgid "Hardware Interfaces"
@@ -5977,7 +6044,7 @@ msgstr ""
 #: modules/luci-base/htdocs/luci-static/resources/protocol/dhcp.js:45
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/dhcpv6.js:48
 msgid "Hardware address"
-msgstr ""
+msgstr "Adreça de maquinari"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/led-trigger/heartbeat.js:6
 msgid "Heartbeat interval (kernel: heartbeat)"
@@ -5993,6 +6060,8 @@ msgid ""
 "Helper directive to simplify the expression of --ping and --ping-restart in "
 "server mode configurations"
 msgstr ""
+"Directiva auxiliar per simplificar l'expressió de --ping i --ping-restart en "
+"les configuracions en mode servidor"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/system.js:109
 msgid ""
@@ -6111,6 +6180,8 @@ msgid ""
 "Hot standby; use this interface; do not forward traffic until no other "
 "interface is available (faster)"
 msgstr ""
+"Reserva en calent; s'utilitza aquesta interfície, però no s'hi reenvia "
+"trànsit fins que no hi ha cap altra interfície disponible (més ràpid)"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/led-trigger/timer.js:19
 msgid "How long (in milliseconds) the LED should be off"
@@ -6130,7 +6201,7 @@ msgstr "Híbrid"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:179
 msgid "I understand, continue"
-msgstr ""
+msgstr "Ho entenc, continua"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/dhcp.js:194
 #: modules/luci-base/htdocs/luci-static/resources/tools/dhcp.js:202
@@ -6371,7 +6442,7 @@ msgstr "IPv4/IPv6"
 #: protocols/luci-proto-modemmanager/htdocs/luci-static/resources/protocol/modemmanager.js:145
 #: protocols/luci-proto-modemmanager/htdocs/luci-static/resources/protocol/modemmanager.js:217
 msgid "IPv4/IPv6 (both)"
-msgstr ""
+msgstr "IPv4/IPv6 (tots dos)"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:755
 msgid "IPv4/IPv6 traffic table \"%h\""
@@ -6604,6 +6675,8 @@ msgid ""
 "If not listed, please open the drop-down list and type in the name of the "
 "Batman VLAN device in the 'custom' field."
 msgstr ""
+"Si no apareix a la llista, obriu la llista desplegable i escriviu el nom del "
+"dispositiu VLAN de Batman al camp «personalitzat»."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1380
 msgid ""
@@ -6755,12 +6828,12 @@ msgstr "Per establir aquesta etiqueta"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:667
 msgid "In other words: \"%s these %s to set this %s\"."
-msgstr ""
+msgstr "En altres paraules: «%s aquestes %s per definir aquest %s»."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:617
 msgctxt "this tag gets these options"
 msgid "In other words: \"This %s gets these %s\"."
-msgstr ""
+msgstr "En altres paraules: «Aquest %s rep aquestes %s»."
 
 #: protocols/luci-proto-modemmanager/htdocs/luci-static/resources/protocol/modemmanager.js:152
 msgid "In seconds"
@@ -6967,7 +7040,7 @@ msgstr "Interfície"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:334
 msgctxt "footstrap"
 msgid "Interface"
-msgstr ""
+msgstr "Interfície"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:898
 msgid "Interface \"%h\" is already marked as designated master."
@@ -7045,7 +7118,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:74
 msgid "Interfaces → Devices"
-msgstr ""
+msgstr "Interfícies → Dispositius"
 
 #: protocols/luci-proto-hnet/htdocs/luci-static/resources/protocol/hnet.js:20
 msgid "Internal"
@@ -7053,7 +7126,7 @@ msgstr "Intern"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:669
 msgid "Internally, these configuration entries are called %s."
-msgstr ""
+msgstr "Internament, aquestes entrades de configuració s'anomenen %s."
 
 #: protocols/luci-proto-modemmanager/htdocs/luci-static/resources/view/modemmanager/status.js:85
 msgid "International Mobile Station Equipment Identity"
@@ -7098,7 +7171,7 @@ msgstr "L'APN proporcionat no és vàlid"
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:39
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:42
 msgid "Invalid Base64 key string"
-msgstr ""
+msgstr "La cadena de clau Base64 no és vàlida"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:821
 msgid ""
@@ -7264,7 +7337,7 @@ msgstr "Mantingues l'adreça IP local al reiniciar"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:344
 msgctxt "footstrap"
 msgid "Keep open"
-msgstr ""
+msgstr "Mantén obert"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:857
 msgid "Keep remote IP address on restart"
@@ -7343,7 +7416,7 @@ msgstr "Clau utilitzada per signar la configuració de xarxa"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1587
 msgid "Keygen"
-msgstr ""
+msgstr "Generació de claus"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:77
 msgctxt "nft unit"
@@ -7353,7 +7426,7 @@ msgstr "KiB"
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/processes.js:54
 msgctxt "status processes kill"
 msgid "Kill"
-msgstr ""
+msgstr "Mata"
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:202
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:202
@@ -7431,7 +7504,7 @@ msgstr "Llengua i estil"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:358
 msgctxt "footstrap"
 msgid "Large"
-msgstr ""
+msgstr "Gran"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:341
 msgid ""
@@ -7483,7 +7556,7 @@ msgstr "Capa 3+4"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:629
 msgctxt "footstrap"
 msgid "Layout"
-msgstr ""
+msgstr "Disposició"
 
 #: protocols/luci-proto-hnet/htdocs/luci-static/resources/protocol/hnet.js:21
 msgid "Leaf"
@@ -7568,7 +7641,7 @@ msgstr "Llegenda:"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:313
 msgctxt "footstrap"
 msgid "Light"
-msgstr ""
+msgstr "Clar"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:861
 msgid "Limit"
@@ -7632,7 +7705,7 @@ msgstr "Enllaç actiu"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1891
 msgid "Link Speed"
-msgstr ""
+msgstr "Velocitat de l'enllaç"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:83
 msgctxt "nft @ll,off,len"
@@ -7829,7 +7902,7 @@ msgstr "Local 7"
 
 #: protocols/luci-proto-openfortivpn/htdocs/luci-static/resources/protocol/openfortivpn.js:171
 msgid "Local IP address"
-msgstr ""
+msgstr "Adreça IP local"
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:12
 #: modules/luci-compat/luasrc/model/network.lua:30
@@ -8158,15 +8231,15 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1589
 msgid "Management"
-msgstr ""
+msgstr "Gestió"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:896
 msgid "Management cert"
-msgstr ""
+msgstr "Certificat de gestió"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:904
 msgid "Management key"
-msgstr ""
+msgstr "Clau de gestió"
 
 #: protocols/luci-proto-3g/htdocs/luci-static/resources/protocol/3g.js:122
 #: protocols/luci-proto-ncm/htdocs/luci-static/resources/protocol/ncm.js:115
@@ -8185,7 +8258,7 @@ msgstr "Fabricant"
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:485
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:569
 msgid "Mark VLAN as locally terminated on the bridge"
-msgstr ""
+msgstr "Marca la VLAN com a terminada localment al pont"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1334
 msgid "Master"
@@ -8197,7 +8270,7 @@ msgstr "Mestre (VLAN)"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:673
 msgid "Match %s, Tag %s, sets a tag of the same name"
-msgstr ""
+msgstr "Coincidència %s i etiqueta %s: defineix una etiqueta amb el mateix nom"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:1092
 msgid "Match Tag"
@@ -8277,7 +8350,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:670
 msgid "Matching option syntax: %s."
-msgstr ""
+msgstr "Sintaxi de l'opció de coincidència: %s."
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:487
 msgctxt "footstrap"
@@ -8363,6 +8436,8 @@ msgid ""
 "Maximum power budget for this port in milliwatts. Leave empty for default/"
 "maximum."
 msgstr ""
+"Pressupost màxim de potència d'aquest port en mil·liwatts. Deixeu-ho en "
+"blanc per fer servir el valor per defecte o màxim."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1168
 msgid "Maximum preferred lifetime for a prefix."
@@ -8429,7 +8504,7 @@ msgstr "Ús de Memòria (%)"
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:99
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:125
 msgid "Menu"
-msgstr ""
+msgstr "Menú"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:485
 msgctxt "footstrap"
@@ -8536,7 +8611,7 @@ msgstr "Port d'origen de la rèplica"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/plugins.js:78
 msgid "Missing plugin:"
-msgstr ""
+msgstr "Falta el connector:"
 
 #: protocols/luci-proto-modemmanager/htdocs/luci-static/resources/view/modemmanager/status.js:120
 msgid "Mobile Country Code"
@@ -8651,6 +8726,9 @@ msgid ""
 "different VLAN than its untagged egress VLAN — a combination that is allowed "
 "by 802.1Q but very rarely intentional."
 msgstr ""
+"Normalment, això vol dir que un port té la VLAN principal (PVID) configurada "
+"en una VLAN diferent de la seva VLAN de sortida sense etiquetar, una "
+"combinació que 802.1Q permet però que molt rarament és intencionada."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/mounts.js:207
 msgid "Mount Point"
@@ -8718,7 +8796,7 @@ msgstr "Multidifusió a unidifusió"
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1330
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1984
 msgid "Multi-Path TCP"
-msgstr ""
+msgstr "Multi-Path TCP"
 
 #: protocols/luci-proto-gre/htdocs/luci-static/resources/protocol/gre.js:89
 #: protocols/luci-proto-gre/htdocs/luci-static/resources/protocol/gretap.js:94
@@ -8975,7 +9053,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1590
 msgid "Networking"
-msgstr ""
+msgstr "Xarxa"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1315
 msgid "Never"
@@ -9085,6 +9163,12 @@ msgid ""
 "switch ports. Bridges containing wireless, tunnel, VLAN sub-interfaces or "
 "other virtual members are intentionally excluded."
 msgstr ""
+"No s'ha trobat cap pont apte per a la configuració a l'estil de commutador. "
+"Aquesta vista necessita un pont amb el filtratge de VLAN activat "
+"(explícitament o implícitament mitjançant seccions bridge-vlan) els ports "
+"membres del qual siguin tots ports Ethernet físics o ports de commutador "
+"DSA. S'exclouen intencionadament els ponts que contenen membres sense fils, "
+"túnels, subinterfícies VLAN o altres membres virtuals."
 
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:70
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:203
@@ -9169,7 +9253,7 @@ msgstr "No hi ha informació disponible"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:70
 msgid "No managed switch found"
-msgstr ""
+msgstr "No s'ha trobat cap commutador gestionat"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:116
 msgid "No master"
@@ -9196,7 +9280,7 @@ msgstr "No hi ha cap conjunt de regles de nftables carregat."
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:219
 msgctxt "footstrap"
 msgid "No pages found"
-msgstr ""
+msgstr "No s'ha trobat cap pàgina"
 
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:59
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:193
@@ -9214,7 +9298,7 @@ msgstr "Encara no hi ha cap parell definit."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:258
 msgid "No ports are configured on this bridge."
-msgstr ""
+msgstr "No hi ha cap port configurat en aquest pont."
 
 #: protocols/luci-proto-modemmanager/htdocs/luci-static/resources/protocol/modemmanager.js:15
 msgid "No preferred mode configuration found."
@@ -9240,7 +9324,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1333
 msgid "No special configuration"
-msgstr ""
+msgstr "Cap configuració especial"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:867
 msgid "No subdirectories"
@@ -9305,7 +9389,7 @@ msgstr "Normal"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:357
 msgctxt "footstrap"
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/views.js:257
 #: modules/luci-base/htdocs/luci-static/resources/tools/views.js:261
@@ -9386,6 +9470,8 @@ msgstr ""
 msgctxt "invalid tag combinations may cause crashes"
 msgid "Note: invalid %s combinations may cause dnsmasq to crash silently."
 msgstr ""
+"Nota: les combinacions de %s no vàlides poden fer que dnsmasq falli sense "
+"avisar."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1241
 msgid ""
@@ -9488,7 +9574,7 @@ msgstr "Desactivat"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:511
 msgctxt "footstrap"
 msgid "Off"
-msgstr ""
+msgstr "Desactivat"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1989
 msgid ""
@@ -9519,7 +9605,7 @@ msgstr ""
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:121
 msgid "Old Password"
-msgstr ""
+msgstr "Contrasenya antiga"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1333
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/led-trigger/none.js:19
@@ -9645,7 +9731,7 @@ msgstr ""
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:63
 msgid "OpenConnect"
-msgstr ""
+msgstr "OpenConnect"
 
 #: modules/luci-compat/luasrc/model/network/proto_openconnect.lua:9
 msgid "OpenConnect (CISCO AnyConnect)"
@@ -9748,6 +9834,7 @@ msgstr "Notes opcionals de format lliure sobre aquest dispositiu"
 #: protocols/luci-proto-openfortivpn/htdocs/luci-static/resources/protocol/openfortivpn.js:149
 msgid "Optional, in seconds. If set to '0', no reconnect is attempted."
 msgstr ""
+"Opcional, en segons. Si s'estableix a «0», no s'intenta tornar a connectar."
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:182
 msgid ""
@@ -9858,6 +9945,8 @@ msgstr ""
 msgid ""
 "Optional. Specify the realm if your VPN gateway uses custom login portals."
 msgstr ""
+"Opcional. Especifiqueu l'àmbit si la passarel·la VPN fa servir portals "
+"d'inici de sessió personalitzats."
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:152
 msgid "Optional. UDP port used for outgoing and incoming packets."
@@ -9869,11 +9958,11 @@ msgstr "Opcions"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1666
 msgid "Options marked with ² are OpenSSL only."
-msgstr ""
+msgstr "Les opcions marcades amb ² només són per a OpenSSL."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1664
 msgid "Options marked with ¹ are deprecated and will be removed."
-msgstr ""
+msgstr "Les opcions marcades amb ¹ estan en desús i s'eliminaran."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:651
 msgid "Options to be added for this tag."
@@ -9885,7 +9974,7 @@ msgstr "Opcions:"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:668
 msgid "Or \"These %s set this %s\"."
-msgstr ""
+msgstr "O bé: «Aquestes %s defineixen aquest %s»."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:365
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:397
@@ -10208,13 +10297,13 @@ msgstr "Paquets per subordinat"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:147
 msgctxt "footstrap"
 msgid "Pages"
-msgstr ""
+msgstr "Pàgines"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:94
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:317
 msgctxt "footstrap"
 msgid "Palette"
-msgstr ""
+msgstr "Paleta"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js:367
 msgid "Part of network:"
@@ -10234,7 +10323,7 @@ msgstr "Passa les variables d'ambient a l'script"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:422
 msgid "Pass environment variables to script prepended with OPENVPN_"
-msgstr ""
+msgstr "Passa a l'script les variables d'entorn amb el prefix OPENVPN_"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:567
 msgctxt "MACVLAN mode"
@@ -10256,7 +10345,7 @@ msgstr "Contrasenya"
 
 #: modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json:35
 msgid "Password Policy"
-msgstr ""
+msgstr "Política de contrasenyes"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/dropbear.js:35
 msgid "Password authentication"
@@ -10322,7 +10411,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1718
 msgid "Path"
-msgstr ""
+msgstr "Camí"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2081
 msgid "Path to CA-Certificate"
@@ -10352,7 +10441,7 @@ msgstr "Camí cap a la clau privada interna"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:512
 msgctxt "footstrap"
 msgid "Pattern"
-msgstr ""
+msgstr "Motiu"
 
 #: modules/luci-base/htdocs/luci-static/resources/luci.js:2749
 msgid "Paused"
@@ -10462,7 +10551,7 @@ msgstr "Manteniment de connexió persistent"
 
 #: protocols/luci-proto-openfortivpn/htdocs/luci-static/resources/protocol/openfortivpn.js:149
 msgid "Persistent reconnect interval"
-msgstr ""
+msgstr "Interval de reconnexió persistent"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:316
 msgid "PersistentKeepAlive setting is invalid"
@@ -10502,12 +10591,12 @@ msgstr "Paq."
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:15
 msgctxt "footstrap"
 msgid "Please choose an SVG file."
-msgstr ""
+msgstr "Trieu un fitxer SVG."
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:278
 msgctxt "footstrap"
 msgid "Please choose an image file."
-msgstr ""
+msgstr "Trieu un fitxer d'imatge."
 
 #: modules/luci-base/ucode/template/error403.ut:10
 msgid "Please contact your administrator."
@@ -10515,7 +10604,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:788
 msgid "Please enter a VLAN ID between %d and %d."
-msgstr ""
+msgstr "Introduïu un ID de VLAN entre %d i %d."
 
 #: modules/luci-base/ucode/template/sysauth.ut:25
 msgid "Please enter your username and password."
@@ -10526,10 +10615,12 @@ msgid ""
 "Please open the drop-down list and select or type in the name of the Batman "
 "VLAN device."
 msgstr ""
+"Obriu la llista desplegable i seleccioneu o escriviu el nom del dispositiu "
+"VLAN de Batman."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:57
 msgid "Please review the configuration via the legacy"
-msgstr ""
+msgstr "Reviseu la configuració des de l'antic"
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:5229
 msgid "Please select the file to upload."
@@ -10542,35 +10633,35 @@ msgstr "El connector està desactivat"
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/plugins.js:55
 #: modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json:98
 msgid "Plugins"
-msgstr ""
+msgstr "Connectors"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1198
 msgid "PoDL"
-msgstr ""
+msgstr "PoDL"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1192
 msgid "PoE (C33)"
-msgstr ""
+msgstr "PoE (C33)"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:458
 msgid "PoE / PSE options"
-msgstr ""
+msgstr "Opcions de PoE / PSE"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js:318
 msgid "PoE class"
-msgstr ""
+msgstr "Classe PoE"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js:321
 msgid "PoE limit"
-msgstr ""
+msgstr "Límit PoE"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js:315
 msgid "PoE power"
-msgstr ""
+msgstr "Potència PoE"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js:312
 msgid "PoE status"
-msgstr ""
+msgstr "Estat PoE"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/iptables.js:54
 msgid "Policy"
@@ -10579,11 +10670,11 @@ msgstr "Política"
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/pwpolicy.js:20
 msgctxt "password policy"
 msgid "Policy"
-msgstr ""
+msgstr "Política"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:350
 msgid "Policy level over usage of external programs and scripts"
-msgstr ""
+msgstr "Nivell de política sobre l'ús de programes i scripts externs"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:716
 msgctxt "Chain hook policy"
@@ -10616,28 +10707,33 @@ msgstr "Port"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:923
 msgid "Port \"%s\" already has VLAN %d as its native (untagged) VLAN."
-msgstr ""
+msgstr "El port «%s» ja té la VLAN %d com a VLAN nativa (sense etiquetar)."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/bridgevlan.js:243
 msgid ""
 "Port \"%s\" has the primary VLAN flag together with tagged egress on VLAN %d "
 "(PVID ≠ untagged VLAN)."
 msgstr ""
+"El port «%s» té l'indicador de VLAN principal juntament amb sortida "
+"etiquetada a la VLAN %d (PVID ≠ VLAN sense etiquetar)."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/bridgevlan.js:245
 msgid "Port \"%s\" is both tagged and untagged on VLAN %d."
-msgstr ""
+msgstr "El port «%s» és alhora etiquetat i sense etiquetar a la VLAN %d."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/bridgevlan.js:251
 msgid ""
 "Port \"%s\" is configured as untagged on more than one VLAN (%d and %d)."
 msgstr ""
+"El port «%s» està configurat sense etiquetar en més d'una VLAN (%d i %d)."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/bridgevlan.js:247
 msgid ""
 "Port \"%s\" is the primary VLAN on VLAN %d but has no untagged egress (PVID "
 "≠ untagged VLAN)."
 msgstr ""
+"El port «%s» té la VLAN %d com a VLAN principal però no té sortida sense "
+"etiquetar (PVID ≠ VLAN sense etiquetar)."
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/view/wireguard/status.js:152
 msgctxt "WireGuard listen port"
@@ -10654,11 +10750,11 @@ msgstr "Aïllament de ports"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1210
 msgid "Port priority"
-msgstr ""
+msgstr "Prioritat del port"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/bridgevlan.js:235
 msgid "Port specification \"%s\" on VLAN %d cannot be parsed."
-msgstr ""
+msgstr "No es pot analitzar l'especificació de port «%s» de la VLAN %d."
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js:375
 msgid "Port status"
@@ -10683,17 +10779,21 @@ msgstr "Estat d'alimentació"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1204
 msgid "Power limit (mW)"
-msgstr ""
+msgstr "Límit de potència (mW)"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1199
 msgid "Power over Data Lines (IEEE 802.3bu/cg) for single-pair Ethernet."
 msgstr ""
+"Alimentació per línies de dades (PoDL, IEEE 802.3bu/cg) per a Ethernet d'un "
+"sol parell."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1193
 msgid ""
 "Power over Ethernet (IEEE 802.3af/at/bt) control for this port. Requires PSE "
 "hardware support."
 msgstr ""
+"Control de l'alimentació per Ethernet (PoE, IEEE 802.3af/at/bt) d'aquest "
+"port. Requereix maquinari compatible amb PSE."
 
 #: protocols/luci-proto-ncm/htdocs/luci-static/resources/protocol/ncm.js:78
 msgid "Prefer LTE"
@@ -10706,7 +10806,7 @@ msgstr "Prefereix UMTS"
 #: modules/luci-base/htdocs/luci-static/resources/protocol/dhcp.js:37
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/dhcpv6.js:41
 msgid "Preferred client ID"
-msgstr ""
+msgstr "Identificador de client preferit"
 
 #: protocols/luci-proto-modemmanager/htdocs/luci-static/resources/protocol/modemmanager.js:108
 msgid "Preferred network technology"
@@ -10718,7 +10818,7 @@ msgstr "Prefix delegat"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:671
 msgid "Prefix named (IPv6) options with %s."
-msgstr ""
+msgstr "Afegiu el prefix %s a les opcions amb nom (IPv6)."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/routes.js:217
 msgid "Prefix suppressor"
@@ -10730,6 +10830,8 @@ msgid ""
 "Prepend a %s with %s to invert their domain of application, e.g. to send "
 "options to a host lacking a %s."
 msgstr ""
+"Afegiu a un %s el prefix %s per invertir-ne l'àmbit d'aplicació, p. ex. per "
+"enviar opcions a un amfitrió que no tingui cap %s."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:166
 msgid "Present"
@@ -10819,6 +10921,8 @@ msgstr "Prioritat"
 msgid ""
 "Priority level for power allocation when total power budget is exceeded."
 msgstr ""
+"Nivell de prioritat per a l'assignació de potència quan se supera el "
+"pressupost total de potència."
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:544
 msgctxt "Label indicating that WireGuard peer private key is stored"
@@ -10999,7 +11103,7 @@ msgstr "Nivell de correcció d'errors del codi QR"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/60_wifi.js:155
 msgid "Quality"
-msgstr "Calidad"
+msgstr "Qualitat"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routes.js:170
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:202
@@ -11155,7 +11259,7 @@ msgstr "Dades en brut"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1751
 msgid "Raw OVPN config"
-msgstr ""
+msgstr "Configuració OVPN en brut"
 
 #: protocols/luci-proto-ppp/htdocs/luci-static/resources/protocol/pppoe.js:104
 msgid "Raw hex-encoded bytes. Leave empty unless your ISP require this"
@@ -11239,7 +11343,7 @@ msgstr "Paquets rebuts"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:218
 msgctxt "footstrap"
 msgid "Recently visited"
-msgstr ""
+msgstr "Visitades recentment"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:157
 msgid "Recommended. IP addresses of the WireGuard interface."
@@ -11423,7 +11527,7 @@ msgstr "Suprimeix"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:381
 msgctxt "footstrap"
 msgid "Remove"
-msgstr ""
+msgstr "Elimina"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:642
 msgid "Remove IPv4 addresses from the results and only return IPv6 addresses."
@@ -11439,31 +11543,32 @@ msgstr "Elimina l'adreça MAC abans de reenviar la consulta"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1337
 msgid "Remove Push options"
-msgstr ""
+msgstr "Elimina les opcions «push»"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:509
 msgid "Remove VLAN %d"
-msgstr ""
+msgstr "Suprimeix la VLAN %d"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:675
 msgid "Remove VLAN %d as tagged from all selected ports"
-msgstr ""
+msgstr "Treu la VLAN %d etiquetada de tots els ports seleccionats"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:674
 msgid "Remove VLAN %d as tagged from selected ports that have it"
-msgstr ""
+msgstr "Treu la VLAN %d etiquetada dels ports seleccionats que la tenen"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:681
 msgid "Remove VLAN %d as untagged (native) from all selected ports"
-msgstr ""
+msgstr "Treu la VLAN %d sense etiquetar (nativa) de tots els ports seleccionats"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:680
 msgid "Remove VLAN %d as untagged (native) from selected ports that have it"
 msgstr ""
+"Treu la VLAN %d sense etiquetar (nativa) dels ports seleccionats que la tenen"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:826
 msgid "Remove VLAN %d?"
-msgstr ""
+msgstr "Voleu suprimir la VLAN %d?"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:701
 msgid ""
@@ -11567,11 +11672,11 @@ msgstr "Temps d'espera de la sol·licitud"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/pwpolicy.js:32
 msgid "Require a minimum password length"
-msgstr ""
+msgstr "Exigeix una longitud mínima de contrasenya"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/pwpolicy.js:38
 msgid "Require digits"
-msgstr ""
+msgstr "Exigeix dígits"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1225
 msgid "Require explicit designation on certificate"
@@ -11598,15 +11703,15 @@ msgstr "Requereix la serialització dels paquets entrants (opcional)."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1231
 msgid "Require remote cert extended key usage on certificate"
-msgstr ""
+msgstr "Requereix l'ús ampliat de la clau al certificat remot"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/pwpolicy.js:50
 msgid "Require special characters <br/> (e.g., !, @, #, $, %, &)"
-msgstr ""
+msgstr "Exigeix caràcters especials <br/> (p. ex. !, @, #, $, %, &)"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/pwpolicy.js:44
 msgid "Require upper/lower case"
-msgstr ""
+msgstr "Exigeix majúscules i minúscules"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1835
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2183
@@ -11644,7 +11749,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:39
 msgid "Requires --tls-server, --tls-client, or --secret"
-msgstr ""
+msgstr "Requereix --tls-server, --tls-client o --secret"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1479
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1480
@@ -11741,7 +11846,7 @@ msgstr "Reinicia els comptadors"
 
 #: modules/luci-base/htdocs/luci-static/resources/form.js:3026
 msgid "Reset filters"
-msgstr ""
+msgstr "Restableix els filtres"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:547
 msgctxt "footstrap"
@@ -11831,7 +11936,7 @@ msgstr "Restaura còpia de seguretat"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1316
 msgid "Restrict the allowed ciphers to be negotiated"
-msgstr ""
+msgstr "Restringeix els xifratges que es poden negociar"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1121
 msgid "Retransmit timeout on TLS control channel"
@@ -11964,7 +12069,7 @@ msgstr "Round robin"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:372
 msgctxt "footstrap"
 msgid "Rounding"
-msgstr ""
+msgstr "Arrodoniment"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:635
 msgid "Route Allowed IPs"
@@ -11989,7 +12094,7 @@ msgstr "Tipus de ruta"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1387
 msgid "Route v6 subnet to client"
-msgstr ""
+msgstr "Encamina la subxarxa v6 cap al client"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1123
 msgid ""
@@ -12009,7 +12114,7 @@ msgstr "Prioritat de l'encaminador"
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:115
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:127
 msgid "Router username"
-msgstr ""
+msgstr "Nom d'usuari de l'encaminador"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/routes.js:29
 msgid ""
@@ -12093,7 +12198,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:463
 msgid "Run script cmd for client TLS verification"
-msgstr ""
+msgstr "Executa l'ordre d'script per a la verificació TLS del client"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:439
 msgid "Run script cmd on client connection"
@@ -12105,7 +12210,7 @@ msgstr "Executa l'script en desconnectar-te el client"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:447
 msgid "Run script cmd to validate client certificates"
-msgstr ""
+msgstr "Executa l'ordre d'script per validar els certificats del client"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:390
 msgid "Run up/down scripts for all restarts"
@@ -12122,7 +12227,7 @@ msgstr "LDPC Rx"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2241
 msgid "SAE-EXT-KEY (SAE-GDH)"
-msgstr ""
+msgstr "SAE-EXT-KEY (SAE-GDH)"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/flash.js:226
 msgid "SHA256"
@@ -12260,7 +12365,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:403
 msgctxt "footstrap"
 msgid "Scale"
-msgstr ""
+msgstr "Escala"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:999
 msgid "Scan"
@@ -12281,7 +12386,7 @@ msgstr "Dimoni de planificació"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1592
 msgid "Scripting"
-msgstr ""
+msgstr "Scripts"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/views.js:168
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/dmesg.js:145
@@ -12298,7 +12403,7 @@ msgstr "Desplaça't al final"
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:142
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:144
 msgid "Search"
-msgstr ""
+msgstr "Cerca"
 
 #: protocols/luci-proto-external/htdocs/luci-static/resources/protocol/external.js:41
 msgid "Search domain"
@@ -12307,12 +12412,12 @@ msgstr "Domini de cerca"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:129
 msgctxt "footstrap"
 msgid "Search pages"
-msgstr ""
+msgstr "Cerca pàgines"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:142
 msgctxt "footstrap"
 msgid "Search pages…"
-msgstr ""
+msgstr "Cerca pàgines…"
 
 #: protocols/luci-proto-modemmanager/htdocs/luci-static/resources/view/modemmanager/status.js:39
 #: protocols/luci-proto-modemmanager/htdocs/luci-static/resources/view/modemmanager/status.js:62
@@ -12351,7 +12456,7 @@ msgstr ""
 
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/protocol/batadv_vlan.js:52
 msgid "Select Batman VLAN device…"
-msgstr ""
+msgstr "Selecciona el dispositiu VLAN de Batman…"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:941
 msgid "Select Directory"
@@ -12363,17 +12468,21 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:270
 msgid "Select all ports"
-msgstr ""
+msgstr "Selecciona tots els ports"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:491
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:654
 msgid "Select all ports having VLAN %d assigned as tagged (%d)"
 msgstr ""
+"Selecciona tots els ports que tenen la VLAN %d assignada com a etiquetada "
+"(%d)"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:499
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:655
 msgid "Select all ports having VLAN %d assigned as untagged / native (%d)"
 msgstr ""
+"Selecciona tots els ports que tenen la VLAN %d assignada sense etiquetar / "
+"nativa (%d)"
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:3192
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:3423
@@ -12389,26 +12498,30 @@ msgstr "Selecciona un fitxer…"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:666
 msgid "Select one or more ports first"
-msgstr ""
+msgstr "Primer seleccioneu un o més ports"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:410
 msgid "Select one or more ports first."
-msgstr ""
+msgstr "Primer seleccioneu un o més ports."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:458
 msgid "Select ports"
-msgstr ""
+msgstr "Selecciona els ports"
 
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/dhcpv6.js:42
 msgid ""
 "Selects the <abbr title=\"DHCP Unique Identifier\">DUID</abbr> to send when "
 "requesting DHCPv6."
 msgstr ""
+"Selecciona el <abbr title=\"DHCP Unique Identifier\">DUID</abbr> que s'envia "
+"en sol·licitar DHCPv6."
 
 #: modules/luci-base/htdocs/luci-static/resources/protocol/dhcp.js:38
 msgid ""
 "Selects the client identifier (DHCP option 61) to send when requesting DHCP."
 msgstr ""
+"Selecciona l'identificador de client (opció 61 de DHCP) que s'envia en "
+"sol·licitar DHCP."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:52
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:121
@@ -12469,7 +12582,7 @@ msgstr "Adreça del servidor"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1683
 msgid "Server key"
-msgstr ""
+msgstr "Clau del servidor"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:543
 msgid "Server name"
@@ -12477,7 +12590,7 @@ msgstr "Nom del servidor"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1593
 msgid "Service"
-msgstr ""
+msgstr "Servei"
 
 #: protocols/luci-proto-ppp/htdocs/luci-static/resources/protocol/pppoe.js:56
 msgid "Service Name"
@@ -12593,7 +12706,7 @@ msgstr "Estableix la mida de cua TX de tun/tap"
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:88
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:96
 msgid "Set tun/tap adapter parameters"
-msgstr ""
+msgstr "Estableix els paràmetres de l'adaptador tun/tap"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:727
 msgid "Set tun/tap device MTU"
@@ -12618,7 +12731,7 @@ msgstr "Estableix el límit superior al TCP MSS"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1334
 msgid "Sets default route for all traffic"
-msgstr ""
+msgstr "Estableix la ruta per defecte per a tot el trànsit"
 
 #: modules/luci-compat/luasrc/model/network/proto_modemmanager.lua:55
 #: modules/luci-compat/luasrc/model/network/proto_qmi.lua:55
@@ -12706,12 +12819,12 @@ msgstr "Atura aquesta interfície"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:336
 msgctxt "footstrap"
 msgid "Sidebar"
-msgstr ""
+msgstr "Barra lateral"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:535
 msgctxt "footstrap"
 msgid "Sidebar and bar"
-msgstr ""
+msgstr "Barra lateral i barra superior"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:64
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:71
@@ -12745,6 +12858,10 @@ msgid ""
 "mode for this SSID. The advertised bitmap is derived from the encryption "
 "mode."
 msgstr ""
+"Indica la desactivació de transició (Transition Disable, especificació WPA3 "
+"v3.5, secció 13) perquè un client que ja s'hagi connectat una vegada no "
+"torni a passar a un mode de seguretat més feble per a aquest SSID. El mapa "
+"de bits anunciat es deriva del mode de xifratge."
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/wireless.js:262
 msgid "Signal:"
@@ -13098,7 +13215,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:640
 msgid "Specify a placeholder gateway for routes"
-msgstr ""
+msgstr "Especifiqueu una passarel·la provisional per a les rutes"
 
 #: protocols/luci-proto-gre/htdocs/luci-static/resources/protocol/gre.js:64
 #: protocols/luci-proto-gre/htdocs/luci-static/resources/protocol/gretap.js:69
@@ -13121,7 +13238,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1008
 msgid "Specify the curve to use for ECDH"
-msgstr ""
+msgstr "Especifiqueu la corba que s'ha de fer servir per a l'ECDH"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:823
 msgid ""
@@ -13136,11 +13253,11 @@ msgstr "Especifiqueu el clau de xifració secret aquí."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1574
 msgid "Specify whether the client is required to supply a valid certificate"
-msgstr ""
+msgstr "Especifiqueu si cal que el client proporcioni un certificat vàlid"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1163
 msgid "Speed"
-msgstr ""
+msgstr "Velocitat"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js:222
 msgid "Speed: %d Mbit/s, Duplex: %s"
@@ -13196,7 +13313,7 @@ msgstr "Inicia l'actualització"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:219
 msgctxt "footstrap"
 msgid "Start typing to find a page"
-msgstr ""
+msgstr "Comenceu a escriure per trobar una pàgina"
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:5777
 msgid "Starting configuration apply…"
@@ -13297,7 +13414,7 @@ msgstr "Emmagatzematge"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:404
 msgctxt "footstrap"
 msgid "Strength"
-msgstr ""
+msgstr "Intensitat"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1225
 msgid "Strict filtering"
@@ -13314,7 +13431,7 @@ msgstr "Fort"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:343
 msgctxt "footstrap"
 msgid "Submenus"
-msgstr ""
+msgstr "Submenús"
 
 #: modules/luci-compat/luasrc/view/cbi/simpleform.htm:61
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2611
@@ -13327,7 +13444,7 @@ msgstr "Suggerit: 128"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1920
 msgid "Supported link speeds: %s"
-msgstr ""
+msgstr "Velocitats d'enllaç admeses: %s"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:433
 msgid "Suppress logging"
@@ -13340,7 +13457,7 @@ msgstr "No registra les operacions rutinàries del protocol DHCP."
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:531
 msgctxt "footstrap"
 msgid "Surfaces"
-msgstr ""
+msgstr "Superfícies"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:558
 msgid "Svc Parameters"
@@ -13379,7 +13496,7 @@ msgstr ""
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:68
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:137
 msgid "Switch / VLAN Configuration"
-msgstr ""
+msgstr "Configuració de commutador / VLAN"
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:3128
 #: modules/luci-compat/luasrc/model/network.lua:1426
@@ -13402,7 +13519,7 @@ msgstr "Canvia a la notació de llista CIDR"
 
 #: modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json:50
 msgid "Switch/VLAN config"
-msgstr ""
+msgstr "Configuració de commutador/VLAN"
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:3245
 msgid "Symbolic link"
@@ -13507,11 +13624,11 @@ msgstr "Port TCP/UDP tan per local com per remot"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:560
 msgid "TCP/UDP port # for local"
-msgstr ""
+msgstr "Número de port TCP/UDP local"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:568
 msgid "TCP/UDP port # for remote"
-msgstr ""
+msgstr "Número de port TCP/UDP remot"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/connections.js:435
 msgid "TCP:"
@@ -13523,11 +13640,11 @@ msgstr "Arrel del servidor TFTP"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1109
 msgid "TLS 1.3 or newer cipher"
-msgstr ""
+msgstr "Xifra de TLS 1.3 o posterior"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1283
 msgid "TLS cert profile"
-msgstr ""
+msgstr "Perfil de certificat TLS"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1065
 msgid "TLS cipher"
@@ -13572,7 +13689,7 @@ msgstr "Taula"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/system.js:249
 msgid "Table Filters"
-msgstr ""
+msgstr "Filtres de la taula"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:853
 msgid "Table IP family"
@@ -13631,27 +13748,27 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:259
 msgctxt "footstrap"
 msgid "That file could not be read."
-msgstr ""
+msgstr "No s'ha pogut llegir el fitxer."
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:193
 msgctxt "footstrap"
 msgid "That file is not a readable image."
-msgstr ""
+msgstr "El fitxer no és una imatge llegible."
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:13
 msgctxt "footstrap"
 msgid "That file is not an SVG image."
-msgstr ""
+msgstr "El fitxer no és una imatge SVG."
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:257
 msgctxt "footstrap"
 msgid "That file is too large."
-msgstr ""
+msgstr "El fitxer és massa gran."
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:280
 msgctxt "footstrap"
 msgid "That image is too large."
-msgstr ""
+msgstr "La imatge és massa gran."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:1065
 msgid ""
@@ -13827,6 +13944,9 @@ msgid ""
 "experimental. Bugs in this view may result in network misconfiguration that "
 "can leave your device unreachable over the network."
 msgstr ""
+"La vista de configuració de commutador / VLAN és nova i encara es considera "
+"experimental. Els errors d'aquesta vista poden provocar una configuració de "
+"xarxa incorrecta que deixi el dispositiu inaccessible a través de la xarxa."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1492
 msgid "The VLAN ID must be unique"
@@ -13875,6 +13995,8 @@ msgid ""
 "The bridge device \"%s\" has a VLAN configuration that this view cannot "
 "represent."
 msgstr ""
+"El dispositiu pont «%s» té una configuració de VLAN que aquesta vista no pot "
+"representar."
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:323
 msgid ""
@@ -14033,7 +14155,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1273
 msgid "The highest supported TLS version"
-msgstr ""
+msgstr "La versió de TLS més alta admesa"
 
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/protocol/batadv.js:93
 msgid ""
@@ -14070,7 +14192,7 @@ msgstr "El nom de la interfície és massa llarg"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:167
 msgid "The key direction for 'tls-auth' and 'secret' options"
-msgstr ""
+msgstr "La direcció de la clau per a les opcions «tls-auth» i «secret»"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:824
 msgid "The last entry without an architecture becomes the default."
@@ -14105,7 +14227,7 @@ msgstr "L'adreça IPv6 local per la qual es crea el túnel (opcional)."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1263
 msgid "The lowest supported TLS version"
-msgstr ""
+msgstr "La versió de TLS més baixa admesa"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1102
 msgid ""
@@ -14162,10 +14284,17 @@ msgid ""
 "Often there is by default one Uplink port for a connection to the next "
 "greater network like the internet and other ports for a local network."
 msgstr ""
+"Els ports de xarxa d'aquest dispositiu es poden combinar en diverses <abbr "
+"title='Virtual Local Area Network'>VLAN</abbr> en què els ordinadors es "
+"poden comunicar directament entre ells. Les <abbr title='Virtual Local Area "
+"Network'>VLAN</abbr> se solen fer servir per separar segments de xarxa "
+"diferents. Sovint hi ha per defecte un port d'enllaç ascendent per connectar-"
+"se a la xarxa superior, com ara Internet, i altres ports per a una xarxa "
+"local."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:182
 msgid "The peer key fingerprint"
-msgstr ""
+msgstr "L'empremta de la clau del parell"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:230
 msgid "The private key for your Yggdrasil node"
@@ -14202,6 +14331,9 @@ msgid ""
 "one or more selected ports. No change was made; a port cannot have the same "
 "VLAN as both native and tagged."
 msgstr ""
+"El canvi sol·licitat entra en conflicte amb l'assignació de VLAN nativa "
+"existent d'un o més dels ports seleccionats. No s'ha fet cap canvi: un port "
+"no pot tenir la mateixa VLAN com a nativa i com a etiquetada alhora."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/flash.js:147
 msgid "The restore command failed with code %d"
@@ -14220,7 +14352,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:169
 msgctxt "footstrap"
 msgid "The router refused to delete the file (ubus status %d)."
-msgstr ""
+msgstr "L'encaminador no ha permès suprimir el fitxer (estat ubus %d)."
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routes.js:172
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:204
@@ -14365,7 +14497,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:406
 msgctxt "footstrap"
 msgid "Theme"
-msgstr ""
+msgstr "Tema"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:801
 msgid ""
@@ -14401,7 +14533,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:615
 msgid "They filter which options apply to which hosts."
-msgstr ""
+msgstr "Filtren quines opcions s'apliquen a quins amfitrions."
 
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/6rd.js:49
 msgid "This IPv4 address of the relay"
@@ -14423,7 +14555,7 @@ msgstr ""
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:48
 #: protocols/luci-proto-openfortivpn/htdocs/luci-static/resources/protocol/openfortivpn.js:56
 msgid "This does not look like a valid PEM file"
-msgstr ""
+msgstr "No sembla un fitxer PEM vàlid"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1980
 msgid ""
@@ -14544,7 +14676,7 @@ msgstr ""
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/repokeys.js:261
 msgid "This key is protected and cannot be deleted."
-msgstr ""
+msgstr "Aquesta clau està protegida i no es pot suprimir."
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/processes.js:76
 msgid ""
@@ -14690,7 +14822,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:505
 msgctxt "footstrap"
 msgid "Tint strength"
-msgstr ""
+msgstr "Intensitat del matís"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:165
 msgid "To"
@@ -14733,16 +14865,16 @@ msgstr "To"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:126
 msgctxt "footstrap"
 msgid "Too faint to read %s"
-msgstr ""
+msgstr "Massa tènue per llegir-ho %s"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:337
 msgctxt "footstrap"
 msgid "Top"
-msgstr ""
+msgstr "A dalt"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1594
 msgid "Topology"
-msgstr ""
+msgstr "Topologia"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/20_memory.js:35
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-overview.js:24
@@ -14796,7 +14928,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2245
 msgid "Transition Disable"
-msgstr ""
+msgstr "Desactivació de transició (Transition Disable)"
 
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/dslite.js:44
 msgid "Transix (Japan only)"
@@ -15158,7 +15290,7 @@ msgstr "Esquema d'URI no compatible a %s"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:50
 msgid "Unsupported VLAN configuration"
-msgstr ""
+msgstr "Configuració de VLAN no admesa"
 
 #: modules/luci-compat/luasrc/model/network/proto_ncm.lua:69
 #: protocols/luci-proto-ncm/htdocs/luci-static/resources/protocol/ncm.js:31
@@ -15207,7 +15339,7 @@ msgstr "Puja un arxiu..."
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:12
 msgctxt "footstrap"
 msgid "Upload failed."
-msgstr ""
+msgstr "No s'ha pogut pujar el fitxer."
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:3482
 msgid "Upload file"
@@ -15237,7 +15369,7 @@ msgstr "S'està pujant el fitxer…"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:451
 msgctxt "footstrap"
 msgid "Uploading…"
-msgstr ""
+msgstr "S'està pujant…"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:910
 msgid ""
@@ -15333,7 +15465,7 @@ msgstr "Utilitza el TTL a la interfície del túnel"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:217
 msgid "Use VLAN tagging"
-msgstr ""
+msgstr "Utilitza l'etiquetatge VLAN"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1164
 msgid ""
@@ -15341,6 +15473,9 @@ msgid ""
 "in the system setting a lower value, but one that is compatible with the "
 "network interface"
 msgstr ""
+"Feu servir una velocitat compatible amb el dispositiu; si forceu una "
+"velocitat més alta, el sistema establirà un valor més baix, però compatible "
+"amb la interfície de xarxa"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/mounts.js:309
 msgid "Use as external overlay (/overlay)"
@@ -15418,11 +15553,11 @@ msgstr "Utilitza certificats del sistema per al túnel intern"
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:621
 msgctxt "use the add button to add a new tag"
 msgid "Use the <em>%s</em> button to add a new %s."
-msgstr ""
+msgstr "Feu servir el botó <em>%s</em> per afegir un %s nou."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:675
 msgid "Use the <em>Add</em> Button to add a new %s."
-msgstr ""
+msgstr "Feu servir el botó <em>Afegeix</em> per afegir un %s nou."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:742
 msgid "Use the <em>Add</em> Button to add a new UC."
@@ -15454,7 +15589,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:236
 msgid "Use these PVIDs"
-msgstr ""
+msgstr "Utilitza aquests PVID"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:210
 msgid "Use tun/tap device node"
@@ -15483,7 +15618,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:156
 msgid "Used with auth and cipher params"
-msgstr ""
+msgstr "S'utilitza amb els paràmetres auth i cipher"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:307
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:315
@@ -15519,7 +15654,7 @@ msgstr "Nom d'usuari"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:79
 msgid "Username and password file (one per line)"
-msgstr ""
+msgstr "Fitxer de noms d'usuari i contrasenyes (un per línia)"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:141
 msgid "Utilise <strong>%h</strong> conntrack helper"
@@ -15552,11 +15687,11 @@ msgstr "VLAN"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:1016
 msgid "VLAN %d does not exist."
-msgstr ""
+msgstr "La VLAN %d no existeix."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:794
 msgid "VLAN %d is already configured."
-msgstr ""
+msgstr "La VLAN %d ja està configurada."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:472
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1844
@@ -15576,11 +15711,11 @@ msgstr "ID de VLAN"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/bridgevlan.js:226
 msgid "VLAN ID %s is outside the valid range %d–%d."
-msgstr ""
+msgstr "L'ID de VLAN %s és fora de l'interval vàlid %d–%d."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:447
 msgid "VLANs"
-msgstr ""
+msgstr "VLAN"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch.js:171
 msgid "VLANs on %q"
@@ -15607,7 +15742,7 @@ msgstr "Port local de la VPN"
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:94
 msgid "VPN Protocol"
-msgstr ""
+msgstr "Protocol VPN"
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:103
 #: protocols/luci-proto-openfortivpn/htdocs/luci-static/resources/protocol/openfortivpn.js:93
@@ -15618,11 +15753,11 @@ msgstr "Servidor VPN"
 
 #: protocols/luci-proto-openfortivpn/htdocs/luci-static/resources/protocol/openfortivpn.js:154
 msgid "VPN Server certificate's SHA256 hash"
-msgstr ""
+msgstr "Resum SHA256 del certificat del servidor VPN"
 
 #: protocols/luci-proto-openfortivpn/htdocs/luci-static/resources/protocol/openfortivpn.js:96
 msgid "VPN Server port"
-msgstr ""
+msgstr "Port del servidor VPN"
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:141
 msgid "VPN Server's certificate SHA1 hash"
@@ -15751,7 +15886,7 @@ msgstr "Contrasenya WEP"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1119
 msgid "WLAN Roaming"
-msgstr ""
+msgstr "Itinerància WLAN"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1278
 msgid "WMM Mode"
@@ -15788,7 +15923,7 @@ msgstr "S'està esperant el dispositiu..."
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:510
 msgctxt "footstrap"
 msgid "Wallpaper"
-msgstr ""
+msgstr "Fons de pantalla"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:347
 msgid "Warn"
@@ -15805,7 +15940,7 @@ msgstr "Advertència"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:527
 msgctxt "footstrap"
 msgid "Warning"
-msgstr ""
+msgstr "Avís"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/reboot.js:26
 msgid "Warning: There are unsaved changes that will get lost on reboot!"
@@ -15905,6 +16040,9 @@ msgid ""
 "secondary IP addresses), and do not use --local to force binding to one "
 "specific address only"
 msgstr ""
+"Quan teniu més d'una adreça IP (p. ex., diverses interfícies o adreces IP "
+"secundàries) i no feu servir --local per forçar la vinculació a una sola "
+"adreça específica"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1278
 msgid ""
@@ -15942,7 +16080,7 @@ msgstr "Amplada"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:672
 msgid "Wildcards (%s) allowed."
-msgstr ""
+msgstr "Es permeten comodins (%s)."
 
 #: protocols/luci-proto-wireguard/root/usr/share/luci/menu.d/luci-proto-wireguard.json:3
 msgid "WireGuard"
@@ -16072,10 +16210,12 @@ msgid ""
 "You are about to remove VLAN %d%s. This will also remove the VLAN from every "
 "port that currently has it assigned (tagged or untagged)."
 msgstr ""
+"Esteu a punt de suprimir la VLAN %d%s. També se suprimirà la VLAN de tots "
+"els ports que la tenen assignada actualment (etiquetada o sense etiquetar)."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:73
 msgid "You can enable VLAN filtering on a bridge from the"
-msgstr ""
+msgstr "Podeu activar el filtratge de VLAN en un pont des de la pàgina"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/startup.js:112
 msgid ""
@@ -16164,6 +16304,8 @@ msgid ""
 "and either correct the unusual configuration or remove the offending VLAN "
 "assignments before returning here."
 msgstr ""
+"i corregiu la configuració inusual o suprimiu les assignacions de VLAN "
+"problemàtiques abans de tornar aquí."
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/dmesg.js:261
 msgid "and:"
@@ -16329,6 +16471,8 @@ msgid ""
 "dnsmasq conditionally applies chosen DHCP options when a specific %s is "
 "encountered."
 msgstr ""
+"dnsmasq aplica condicionalment les opcions DHCP triades quan troba un %s "
+"concret."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:672
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:707
@@ -16371,7 +16515,7 @@ msgstr "categoria:"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js:279
 msgid "fault"
-msgstr ""
+msgstr "avaria"
 
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/dhcpv6.js:19
 msgctxt "DHCPv6 address request mode"
@@ -16430,7 +16574,7 @@ msgstr "ignora"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:535
 msgctxt "footstrap"
 msgid "in the sidebar"
-msgstr ""
+msgstr "a la barra lateral"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/views.js:269
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/dmesg.js:278
@@ -16480,11 +16624,11 @@ msgstr "l3miss: fallada de cerca de capa 3"
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:291
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:468
 msgid "label"
-msgstr ""
+msgstr "etiqueta"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:553
 msgid "label (optional)"
-msgstr ""
+msgstr "etiqueta (opcional)"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1014
 msgid "managed config (M)"
@@ -16496,7 +16640,7 @@ msgstr "seguretat mitjana"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/led-trigger/netdev.js:36
 msgid "milliseconds"
-msgstr ""
+msgstr "mil·lisegons"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:81
 msgctxt "nft unit"
@@ -16514,7 +16658,7 @@ msgstr "agent domèstic mòbil (H)"
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:415
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:423
 msgid "name value"
-msgstr ""
+msgstr "nom valor"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:89
 msgid "no"
@@ -16573,12 +16717,12 @@ msgstr "desactivat"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:215
 msgctxt "footstrap"
 msgid "on a card"
-msgstr ""
+msgstr "en una targeta"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:534
 msgctxt "footstrap"
 msgid "on a control"
-msgstr ""
+msgstr "en un control"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:990
 msgid "on available prefix"
@@ -16587,7 +16731,7 @@ msgstr "amb prefix disponible"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:499
 msgctxt "footstrap"
 msgid "on the canvas"
-msgstr ""
+msgstr "al llenç"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1561
 msgid "open network"
@@ -16617,7 +16761,7 @@ msgstr "paquets"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:75
 msgid "page."
-msgstr ""
+msgstr "."
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/30_network.js:46
 msgctxt "packets, abbreviated"
@@ -16664,11 +16808,11 @@ msgstr "encaminat"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:105
 msgid "rpcd username"
-msgstr ""
+msgstr "Nom d'usuari de rpcd"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js:275
 msgid "searching"
-msgstr ""
+msgstr "s'està cercant"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1315
 msgid "sec"
@@ -16685,7 +16829,7 @@ msgstr "gravetat:"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:488
 msgid "some params echoed to log"
-msgstr ""
+msgstr "alguns paràmetres s'escriuen al registre"
 
 #: protocols/luci-proto-sstp/htdocs/luci-static/resources/protocol/sstp.js:58
 msgid "sstpc Log-level"
@@ -16702,7 +16846,7 @@ msgstr "cadena (UTF-8)"
 
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:1337
 msgid "string: \"%s\""
-msgstr ""
+msgstr "cadena: «%s»"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1559
 msgid "strong security"
@@ -16739,7 +16883,7 @@ msgstr ""
 msgctxt "footstrap"
 msgid ""
 "the uploaded file could not be removed either; it is still on the router."
-msgstr ""
+msgstr "tampoc s'ha pogut eliminar el fitxer pujat; encara és a l'encaminador."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1968
 msgid "time units (TUs / 1.024 ms) [1000-65535]"
@@ -16980,6 +17124,8 @@ msgid ""
 "valid network device name between 1 and 15 characters not containing \":\", "
 "\"/\", \"%\" or spaces"
 msgstr ""
+"nom de dispositiu de xarxa vàlid d'entre 1 i 15 caràcters que no contingui "
+"«:», «/», «%» ni espais"
 
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:1033
 msgid "valid network device name, not \".\" or \"..\""
@@ -17010,7 +17156,7 @@ msgstr "hora vàlida (HH:MM:SS)"
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:954
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:956
 msgid "value"
-msgstr ""
+msgstr "valor"
 
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:1096
 msgid "value between %d and %d characters"
@@ -17059,7 +17205,7 @@ msgstr ""
 
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:960
 msgid "whitespace"
-msgstr ""
+msgstr "espai en blanc"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:89
 msgid "yes"
@@ -17096,7 +17242,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:926
 msgid "… and %d more."
-msgstr ""
+msgstr "… i %d més."
 
 #~ msgid ""
 #~ "Router Lifetime published in <abbr title=\"Router Advertisement, ICMPv6 "
