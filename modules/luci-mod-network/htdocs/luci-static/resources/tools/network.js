@@ -1483,12 +1483,17 @@ return baseclass.extend({
 
 		o.validate = function(section_id, value) {
 			const section_ids = this.section.cfgsections();
+			// netifd reads a VLAN ID with a leading zero as octal.
+			const vlanId = id => Number(/^0\d+$/.test(id) ? `0o${id}` : id);
+			const vid = vlanId(value);
 
 			for (let s of section_ids) {
 				if (s == section_id)
 					continue;
 
-				if (uci.get('network', s, 'vlan') == value)
+				const other = this.section.formvalue(s, 'vlan') ?? uci.get('network', s, 'vlan');
+
+				if (vlanId(other) === vid)
 					return _('The VLAN ID must be unique');
 			}
 
