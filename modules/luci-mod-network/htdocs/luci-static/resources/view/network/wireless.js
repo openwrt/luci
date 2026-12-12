@@ -2417,25 +2417,33 @@ return view.extend({
 					uci.unset('wireless', radioDev.getName(), 'disabled');
 				}
 
-				const htmodes = radioDev.getHTModes();
+				const radio = radioDev.getName();
+				const htmode = uci.get('wireless', radio, 'htmode');
+				const band = uci.get('wireless', radio, 'band');
+				const keepMode = /^(HE|EHT)/.test(htmode ?? '') &&
+					(band == null || bss.band == null || band === `${bss.band}g`);
 
-				if (bss.vht_operation && htmodes && htmodes.indexOf('VHT20') !== -1) {
-					for (let w = bss.vht_operation.channel_width; w >= 20; w /= 2) {
-						if (htmodes.indexOf('VHT'+w) !== -1) {
-							uci.set('wireless', radioDev.getName(), 'htmode', 'VHT'+w);
-							break;
+				if (!keepMode) {
+					const htmodes = radioDev.getHTModes();
+
+					if (bss.vht_operation && htmodes && htmodes.indexOf('VHT20') !== -1) {
+						for (let w = bss.vht_operation.channel_width; w >= 20; w /= 2) {
+							if (htmodes.indexOf('VHT'+w) !== -1) {
+								uci.set('wireless', radio, 'htmode', 'VHT'+w);
+								break;
+							}
 						}
 					}
-				}
-				else if (bss.ht_operation && htmodes && htmodes.indexOf('HT20') !== -1) {
-					const w = (bss.ht_operation.secondary_channel_offset == 'no secondary') ? 20 : 40;
-					uci.set('wireless', radioDev.getName(), 'htmode', 'HT'+w);
-				}
-				else {
-					uci.unset('wireless', radioDev.getName(), 'htmode');
+					else if (bss.ht_operation && htmodes && htmodes.indexOf('HT20') !== -1) {
+						const w = (bss.ht_operation.secondary_channel_offset == 'no secondary') ? 20 : 40;
+						uci.set('wireless', radio, 'htmode', 'HT'+w);
+					}
+					else {
+						uci.unset('wireless', radio, 'htmode');
+					}
 				}
 
-				uci.set('wireless', radioDev.getName(), 'channel', bss.channel);
+				uci.set('wireless', radio, 'channel', bss.channel);
 
 				section_id = next_free_sid(wifi_sections.length);
 
