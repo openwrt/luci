@@ -264,7 +264,9 @@ return view.extend({
 		if (L.hasSystemFeature('odhcpd'))
 			this.add_odhcpd_cfg(m);
 
-		return m.render().then(function(mapEl) {
+		return m.render().then(mapEl => {
+			this.openStaticLeaseFromURL(mapEl);
+
 			poll.add(function() {
 				return dhcptools.getLeases().then(function(leaseinfo) {
 					const leases4 = leaseinfo.dhcp_leases4;
@@ -292,6 +294,23 @@ return view.extend({
 
 			return mapEl;
 		});
+	},
+
+	/* "#host=<section>" (e.g. from the status page) opens that static lease */
+	openStaticLeaseFromURL(mapEl) {
+		const match = /^#host=([A-Za-z0-9_]+)$/.exec(location.hash);
+
+		if (!match)
+			return;
+
+		/* don't reopen it when the page is reloaded */
+		history.replaceState(null, '', location.pathname + location.search);
+
+		if (uci.get('dhcp', match[1])?.['.type'] != 'host')
+			return;
+
+		mapEl.querySelector('.cbi-tabmenu > [data-tab="__leases__"] > a')?.click();
+		requestAnimationFrame(() => this.staticLeases.renderMoreOptionsModal(match[1]));
 	},
 
 	add_dnsmasq_cfg(m, networks, devices, services) {
@@ -911,6 +930,7 @@ return view.extend({
 		ss.nodescriptions = true;
 		ss.max_cols = 8;
 		ss.modaltitle = _('Edit static lease');
+		this.staticLeases = ss;
 
 		so = ss.option(form.Value, 'name',
 			_('Hostname'),
