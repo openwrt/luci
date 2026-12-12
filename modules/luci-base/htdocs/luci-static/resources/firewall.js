@@ -186,7 +186,8 @@ Firewall = L.Class.extend({
 				for (let s of sections) {
 					if (s['.type'] != 'rule' &&
 					    s['.type'] != 'redirect' &&
-					    s['.type'] != 'forwarding')
+					    s['.type'] != 'forwarding' &&
+					    s['.type'] != 'nat')
 					    continue;
 
 					if (s.src == name || s.dest == name)
@@ -223,7 +224,8 @@ Firewall = L.Class.extend({
 				for (let s of sections) {
 					if (s['.type'] != 'rule' &&
 					    s['.type'] != 'redirect' &&
-					    s['.type'] != 'forwarding')
+					    s['.type'] != 'forwarding' &&
+					    s['.type'] != 'nat')
 					    continue;
 
 					if (s.src == oldName)
