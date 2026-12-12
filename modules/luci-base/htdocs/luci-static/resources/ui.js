@@ -3338,6 +3338,7 @@ const UIFileUpload = UIElement.extend(/** @lends LuCI.ui.FileUpload.prototype */
 		var cancelBtn = E('button', {
 			'type': 'button',
 			'class': 'btn cbi-button',
+			'data-modal-cancel': true,
 			'click': () => UI.prototype.hideModal(),
 		}, _('Cancel'));
 
@@ -4493,6 +4494,8 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 	 * If the dialog contains no interactive input elements and has exactly one
 	 * button, that button is automatically focused so it can be triggered via
 	 * the Enter key.
+	 * To designate a cancellation control for the Escape key, set its
+	 * `data-modal-cancel` attribute.
 	 *
 	 * Additional CSS class names may be passed to influence the appearance of
 	 * the dialog. Valid values for the classes depend on the underlying theme.
@@ -4564,9 +4567,12 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 	 */
 	cancelModal(ev) {
 		if (ev.key == 'Escape') {
-			const btn = modalDiv.querySelector('.right > button, .right > .btn, .button-row > .btn');
+			const labels = [_('Cancel'), _('Dismiss'), _('Close')];
+			const btn = modalDiv.querySelector('[data-modal-cancel]') ??
+				Array.from(modalDiv.querySelectorAll('.right > button, .right > .btn, .button-row > .btn'))
+					.find(button => labels.includes(button.textContent.trim()));
 
-			if (btn)
+			if (btn?.getClientRects().length && !btn.matches('[disabled], :disabled'))
 				btn.click();
 		}
 	},
@@ -5278,6 +5284,7 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 					E('div', { 'class': 'right', 'style': 'flex:1' }, [
 						E('button', {
 							'class': 'btn',
+							'data-modal-cancel': true,
 							'click': function() {
 								UI.prototype.hideModal();
 								rejectFn(new Error(_('Upload has been cancelled')));
@@ -5665,6 +5672,7 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 							E('div', { 'class': 'button-row' }, [
 								E('button', {
 									'class': 'btn',
+									'data-modal-cancel': true,
 									'click': L.bind(UI.prototype.changes.displayStatus, UI.prototype.changes, false)
 								}, [ _('Dismiss') ]), ' ',
 								E('button', {
@@ -5806,6 +5814,7 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 						E('div', { 'class': 'button-row' }, [
 							E('button', {
 								'class': 'btn cbi-button',
+								'data-modal-cancel': true,
 								'click': rejectFn,
 							}, [ _('Cancel') ]), ' ',
 							E('button', {

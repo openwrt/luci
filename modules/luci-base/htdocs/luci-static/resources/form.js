@@ -648,7 +648,7 @@ const CBIMap = CBIAbstractElement.extend(/** @lends LuCI.form.Map.prototype */ {
 						E('p', {}, [ _('An error occurred while saving the form:') ]),
 						E('p', {}, [ E('em', { 'style': 'white-space:pre-wrap' }, [ e.message ]) ]),
 						E('div', { 'class': 'right' }, [
-							E('button', { 'class': 'cbi-button', 'click': ui.hideModal }, [ _('Dismiss') ])
+							E('button', { 'class': 'cbi-button', 'data-modal-cancel': true, 'click': ui.hideModal }, [ _('Dismiss') ])
 						])
 					]);
 				}
@@ -3938,6 +3938,7 @@ const CBITableSection = CBITypedSection.extend(/** @lends LuCI.form.TableSection
 						E('div', { 'class': 'button-row' }, [
 							E('button', {
 								'class': 'btn cbi-button',
+								'data-modal-cancel': true,
 								'click': ui.createHandlerFn(this, 'handleModalCancel', m)
 							}, [ _('Dismiss') ]), ' ',
 							E('button', {
