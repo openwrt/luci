@@ -106,9 +106,15 @@ function device_textvalue(devices, section_id) {
 
 return view.extend({
 	handleDetect(m, ev) {
-		return callBlockDetect()
-			.then(L.bind(uci.unload, uci, 'fstab'))
-			.then(L.bind(m.render, m));
+		return callBlockDetect().then(ok => {
+			if (!ok) {
+				ui.addNotification(null, E('p', _('Failed to generate the mount configuration')));
+				return;
+			}
+
+			uci.unload('fstab');
+			return m.render();
+		});
 	},
 
 	handleMountAll(m, ev) {
