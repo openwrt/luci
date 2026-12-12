@@ -312,6 +312,8 @@ function has_peerdns(proto) {
 	switch (proto) {
 	case 'dhcp':
 	case 'dhcpv6':
+	case '3g':
+	case 'ncm':
 	case 'qmi':
 	case 'ppp':
 	case 'pppoe':
@@ -1320,7 +1322,8 @@ return view.extend({
 				}
 
 				o = nettools.replaceOption(s, 'advanced', form.DynamicList, 'dns', _('Use custom DNS servers'));
-				if (has_peerdns(protoval))
+				// 3G and NCM already allow custom DNS alongside peer DNS.
+				if (has_peerdns(protoval) && protoval !== '3g' && protoval !== 'ncm')
 					o.depends('peerdns', '0');
 				o.datatype = 'ipaddr';
 
