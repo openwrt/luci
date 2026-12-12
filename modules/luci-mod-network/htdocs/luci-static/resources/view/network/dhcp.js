@@ -92,7 +92,7 @@ function generateDnsmasqInstanceEntry(d) {
 }
 
 function getDHCPPools() {
-	return uci.load('dhcp').then(function() {
+	return Promise.all([ uci.load('dhcp'), uci.load('network') ]).then(function() {
 		const tasks = [], pools = [];
 
 		for (const section of uci.sections('dhcp', 'dhcp')) {
@@ -100,7 +100,18 @@ function getDHCPPools() {
 				continue;
 
 			tasks.push(network.getNetwork(section.interface).then(L.bind(function(section_id, net) {
-				const cidr = net ? (net.getIPAddrs()[0] || '').split('/') : null;
+				/* fall back to the configured address if the interface is down */
+				let addr = net ? net.getIPAddrs()[0] : null;
+
+				if (net && !addr) {
+					const ipaddr = L.toArray(uci.get('network', net.getName(), 'ipaddr'))[0];
+					const netmask = uci.get('network', net.getName(), 'netmask');
+
+					if (ipaddr)
+						addr = ipaddr.indexOf('/') > -1 ? ipaddr : (netmask ? '%s/%s'.format(ipaddr, netmask) : null);
+				}
+
+				const cidr = addr ? addr.split('/') : null;
 
 				if (cidr && cidr.length == 2) {
 					const net_mask = calculateNetwork(cidr[0], cidr[1]);
