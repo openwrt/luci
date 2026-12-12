@@ -149,6 +149,15 @@ return baseclass.extend({
 		return dhcpv6Server() == 'dnsmasq';
 	},
 
+	generateDnsmasqInstanceEntry(d) {
+		const idx = d['.index'], name = d['.name'], anon = d['.anonymous'];
+		const label = anon ? `dnsmasq[${idx}]` : name;
+		const parts = [`${idx} (${_('Name')}: ${label}`];
+		if (d.domain) parts.push(`${_('Domain')}: ${d.domain}`);
+		if (d.local) parts.push(`${_('Local')}: ${d.local}`);
+		return [name, parts.join(', ') + ')'];
+	},
+
 	/* Return whether odhcpd serves DHCPv4 or DHCPv6, on a dhcp section if given */
 	odhcpdServesDHCP(section) {
 		return this.odhcpdServesDHCPv4(section) || this.odhcpdServesDHCPv6(section);
