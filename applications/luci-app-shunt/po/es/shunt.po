@@ -3,12 +3,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Last-Translator: apemay <apemay@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Franco Castillo "
+"<castillofrancodamian@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationsshunt/es/>\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"PO-Revision-Date: 2026-12-08 09:41+0000\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"PO-Revision-Date: 2026-12-11 21:56+0000\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:372
 msgid "%d name(s) every %ds"
@@ -21,8 +22,8 @@ msgid ""
 "of any interest."
 msgstr ""
 "No se usaron %d de %d respuestas observadas. Esto es normal: el observador "
-"ve todas las respuestas de la red y solo interesan las de un dominio que "
-"hayas enrutado."
+"ve todas las respuestas de la red y solo interesan las de un dominio que se "
+"hayan enrutado."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:48
 msgid "%d of %d shown"
@@ -82,7 +83,7 @@ msgstr ""
 "Cada interfaz que usa una política de ruta se sondea a través de sí misma "
 "cada 5 segundos; si no responde a ningún destino durante tres rondas, se "
 "considera caída y sus políticas pasan al modo de respaldo hasta que vuelva a "
-"responder. Dejar vacío para no realizar seguimiento; consulta el archivo "
+"responder. Deje vacío para no realizar seguimiento; consulte el archivo "
 "README."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:93
@@ -124,8 +125,8 @@ msgstr ""
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:134
 msgid "Client MACs this policy applies to, ORed with the addresses above."
 msgstr ""
-"Direcciones MAC de cliente a las que se aplica esta política, combinadas con "
-"OR respecto a las direcciones anteriores."
+"Direcciones MAC de clientes a las que se aplica esta política, combinadas "
+"con OR respecto a las direcciones anteriores."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:226
 msgid "Client Selectors"
@@ -136,7 +137,7 @@ msgid ""
 "Client addresses or prefixes this policy applies to. Leave empty to apply to "
 "every client."
 msgstr ""
-"Direcciones o prefijos de cliente a los que se aplica esta política. Dejar "
+"Direcciones o prefijos de cliente a los que se aplica esta política. Deje "
 "vacío para aplicar a todos los clientes."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:101
@@ -145,7 +146,7 @@ msgstr "Puntero de compresión en la pregunta"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:424
 msgid "DNS Observer Settings"
-msgstr "Ajustes del observador DNS"
+msgstr "Configuración del observador DNS"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:151
 msgid "DNS responses observed on %s since the service started"
@@ -218,7 +219,7 @@ msgstr ""
 "Todo lo que llega a estos dispositivos, combinado con OR respecto a los "
 "selectores de cliente anteriores: toda una red de invitados o VLAN, tanto en "
 "IPv4 como en IPv6, sea cual sea el prefijo que reciba. No incluye el tráfico "
-"propio del router. Para dominios, añadir también el dispositivo a los "
+"propio del enrutador. Para dominios, añadir también el dispositivo a los "
 "dispositivos observados."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:15
@@ -277,7 +278,7 @@ msgstr "La trama termina a mitad de estructura"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:423
 msgid "General Settings"
-msgstr "Ajustes generales"
+msgstr "Configuración general"
 
 #: applications/luci-app-shunt/root/usr/share/rpcd/acl.d/luci-app-shunt.json:3
 msgid "Grant access to LuCI app shunt"
@@ -294,11 +295,11 @@ msgstr "Fragmento IP"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:180
 msgid "IPv4 Gateway Override"
-msgstr "Anulación de pasarela IPv4"
+msgstr "Anulación de puerta de enlace IPv4"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:186
 msgid "IPv6 Gateway Override"
-msgstr "Anulación de pasarela IPv6"
+msgstr "Anulación de puerta de enlace IPv6"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:111
 msgid "Inconsistent IP header length"
@@ -342,8 +343,8 @@ msgid ""
 msgstr ""
 "Registrar cada respuesta DNS observada y cada escritura en el conjunto. Útil "
 "para informar de errores, pero muy detallado en funcionamiento normal: en un "
-"router que ejecute adblock, aproximadamente la mitad de las respuestas son "
-"de error y cada una genera una línea."
+"enrutador que ejecute adblock, aproximadamente la mitad de las respuestas "
+"son de error y cada una genera una línea."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:435
 msgid "Manage rp_filter"
@@ -376,8 +377,8 @@ msgstr ""
 "Número máximo de direcciones que almacena un conjunto aprendido, por "
 "política y familia de direcciones. Una dirección que supere este límite no "
 "se aprende hasta que caduquen las anteriores y, mientras tanto, usa el "
-"enlace ascendente normal. Limita el impacto que un anfitrión en un segmento "
-"observado puede provocar con respuestas DNS falsificadas; aumentar solo si "
+"enlace ascendente normal. Limita el impacto que un host en un segmento "
+"observado puede provocar con respuestas DNS falsificadas; aumente solo si "
 "una política con una lista muy grande alcanza este límite."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:104
@@ -449,13 +450,13 @@ msgid ""
 "policy with a single interface. Point to point interfaces need no gateway at "
 "all."
 msgstr ""
-"Solo es necesario cuando la pasarela detectada por netifd es incorrecta y "
-"únicamente para una política con una sola interfaz. Las interfaces punto a "
-"punto no necesitan pasarela."
+"Solo es necesario cuando la puerta de enlace detectada por netifd es "
+"incorrecta y únicamente para una política con una sola interfaz. Las "
+"interfaces punto a punto no necesitan puerta de enlace."
 
 #: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:23
 msgid "Overview"
-msgstr "Resumen"
+msgstr "Vista general"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:181
 msgid "Packets routed"
@@ -481,7 +482,7 @@ msgid ""
 "information please check the %s."
 msgstr ""
 "Enrutamiento basado en políticas por MAC, origen, destino y dominio. Para "
-"más información, consulta %s."
+"más información, consulte %s."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:398
 msgid "Poll"
@@ -534,15 +535,15 @@ msgstr "Error al actualizar: %s"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:258
 msgid "Rejected settings"
-msgstr "Ajustes rechazados"
+msgstr "Configuración rechazada"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:102
 msgid "Reserved label type"
-msgstr "Tipo de etiqueta reservado"
+msgstr "Tipo de etiqueta reservada"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:146
 msgid "Restrict to tcp, udp or both. A port without a protocol covers both."
-msgstr "Restringir a tcp, udp o ambos. Un puerto sin protocolo abarca ambos."
+msgstr "Restringir a TCP, UDP o ambos. Un puerto sin protocolo abarca ambos."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:349
 msgid "Reverse path filtering is strict"
@@ -560,7 +561,7 @@ msgid ""
 msgstr ""
 "Enrutar el tráfico seleccionado hacia la interfaz inferior, omitirlo (una "
 "política de omisión no marca nada y exime al tráfico de cualquier política "
-"posterior) o entregarlo a un proxy transparente en el router."
+"posterior) o entregarlo a un proxy transparente en el enrutador."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:214
 msgid "Routes"
@@ -581,7 +582,7 @@ msgstr "Segundos entre ciclos de sondeo."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:90
 msgid "Sent into the router, not an answer to a client"
-msgstr "Enviado al router, no es una respuesta a un cliente"
+msgstr "Enviado al enrutador, no es una respuesta a un cliente"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:390
 msgid "Service"
@@ -602,7 +603,7 @@ msgstr ""
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:420
 msgid "Settings"
-msgstr "Ajustes"
+msgstr "Configuración"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:453
 msgid ""
@@ -650,7 +651,7 @@ msgstr ""
 "Un rp_filter estricto descartará el tráfico marcado por shunt en %s. "
 "Establecer rp_filter en 2 en la interfaz de política, activar "
 "rp_filter_manage para que shunt lo haga automáticamente o relajarlo en todo "
-"el sistema; consulta el archivo README."
+"el sistema; consulte el archivo README."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:212
 msgid "Table"
@@ -662,7 +663,7 @@ msgid ""
 "br-lan. One entry per network segment, see the README."
 msgstr ""
 "Dispositivo LAN por el que pasan las respuestas DNS de camino a los "
-"clientes, normalmente br-lan. Una entrada por segmento de red; consulta el "
+"clientes, normalmente br-lan. Una entrada por segmento de red; consulte el "
 "archivo README."
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:88
@@ -721,7 +722,7 @@ msgstr ""
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:83
 msgid "Transparent proxy on the router"
-msgstr "Proxy transparente en el router"
+msgstr "Proxy transparente en el enrutador"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:97
 msgid "Truncated response"

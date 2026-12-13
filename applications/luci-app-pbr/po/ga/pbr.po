@@ -1,7 +1,8 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-09-02 17:27+0000\n"
-"Last-Translator: Aindriú Mac Giolla Eoin <aindriu80@gmail.com>\n"
+"PO-Revision-Date: 2026-12-11 21:54+0000\n"
+"Last-Translator: Aindriú Mac Giolla Eoin "
+"<aindriu80@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Irish <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationspbr/ga/>\n"
 "Language: ga\n"
@@ -9,7 +10,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : (n>2 && n<7) ? 2 :(n>"
 "6 && n<11) ? 3 : 4;\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:311
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:452
@@ -28,7 +29,7 @@ msgstr ""
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:385
 msgid "(unsupported)"
-msgstr ""
+msgstr "(gan tacaíocht)"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/status/include/72_pbr.js:27
 msgid "Active"
@@ -41,7 +42,7 @@ msgstr "Cumraíocht Casta"
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:403
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:420
 msgid "All Protocols"
-msgstr ""
+msgstr "Na Prótacail Uile"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:154
 msgid ""
@@ -120,11 +121,11 @@ msgstr "Comhéadan Réamhshocraithe ICMP"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:200
 msgid "Default Uplink Interface (IPv4)"
-msgstr ""
+msgstr "Comhéadan Uasnaisc Réamhshocraithe (IPv4)"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:222
 msgid "Default Uplink Interface (IPv6)"
-msgstr ""
+msgstr "Comhéadan Uasnaisc Réamhshocraithe (IPv6)"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:520
 msgid "Default fw4 chain '%s' is missing"
@@ -243,12 +244,18 @@ msgid ""
 "Force the default IPv4 uplink interface used by the service. Select from the "
 "list of known interfaces or enter a custom interface name."
 msgstr ""
+"Cuir iachall ar an gcomhéadan uasnaisc IPv4 réamhshocraithe a úsáideann an "
+"tseirbhís. Roghnaigh ón liosta de chomhéadain aitheanta nó cuir isteach ainm "
+"comhéadain saincheaptha."
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:223
 msgid ""
 "Force the default IPv6 uplink interface used by the service. Select from the "
 "list of known interfaces or enter a custom interface name."
 msgstr ""
+"Cuir iachall ar an gcomhéadan uasnaisc IPv6 réamhshocraithe a úsáideann an "
+"tseirbhís. Roghnaigh ón liosta de chomhéadain aitheanta nó cuir isteach ainm "
+"comhéadain saincheaptha."
 
 #: applications/luci-app-pbr/root/usr/share/rpcd/acl.d/luci-app-pbr.json:3
 msgid "Grant UCI and file access for luci-app-pbr"
@@ -408,7 +415,7 @@ msgstr "Gan Athrú"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:495
 msgid "No IP rule priority left to allocate for '%s'"
-msgstr ""
+msgstr "Níl aon tosaíocht riail IP fágtha le sannadh do '%s'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:254
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/status/include/72_pbr.js:43
@@ -449,6 +456,8 @@ msgstr ""
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:322
 msgid "Please unset 'dest_port' for policy '%s': it is ignored"
 msgstr ""
+"Bain an socrú 'dest_port' den pholasaí '%s', le do thoil: déantar neamhaird "
+"de"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:325
 msgid "Please unset 'proto' or set 'proto' to 'all' for policy '%s'"
@@ -457,6 +466,8 @@ msgstr "Dísocraigh 'proto' nó socraigh 'proto' go 'all' do pholasaí '%s'"
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:319
 msgid "Please unset 'src_port' for policy '%s': it produces an invalid rule"
 msgstr ""
+"Bain an socrú 'src_port' den pholasaí '%s', le do thoil: cruthaíonn sé riail "
+"neamhbhailí"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:291
 msgid "Policies"
@@ -467,22 +478,32 @@ msgid ""
 "Policy %s: 'proto' is ignored without a port, so every protocol is routed; "
 "set the port range to '0-65535' to match all of it"
 msgstr ""
+"Beartas %s: déantar neamhaird de 'proto' mura sonraítear port, rud a "
+"chiallaíonn go ndéantar gach prótacal a ródú; socraigh an raon port go '0-"
+"65535' chun iad uile a chuimsiú"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:316
 msgid ""
 "Policy %s: this protocol cannot be matched by a policy and is ignored; to "
 "route ICMP use the 'Default ICMP Interface' setting instead"
 msgstr ""
+"Beartas %s: ní féidir an prótacal seo a mheaitseáil le beartas agus déantar "
+"neamhaird de; chun trácht ICMP a ródú, bain úsáid as an socrú 'Comhéadan "
+"Réamhshocraithe ICMP' ina áit sin"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:476
 msgid ""
 "Policy %s: this protocol cannot match a port; unset the port, otherwise nft "
 "rejects the whole ruleset"
 msgstr ""
+"Beartas %s: ní féidir leis an bprótacal seo teacht le port; bain an port, nó "
+"diúltóidh nft don tacar rialacha ar fad"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:473
 msgid "Policy %s: unknown chain; use 'prerouting', 'forward' or 'output'"
 msgstr ""
+"Polasaí %s: slabhra anaithnid; bain úsáid as 'prerouting', 'forward' nó "
+"'output'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:450
 msgid "Policy '%s' has an unknown interface"
@@ -598,6 +619,9 @@ msgid ""
 "Running in dynamic routing tables mode. Consider installing netifd "
 "extensions or mwan4 for more efficient operation. See %sREADME%s."
 msgstr ""
+"Ag rith i mód táblaí ródaithe dinimiciúla. Smaoinigh ar shíneadh-chláir "
+"'netifd' nó 'mwan4' a shuiteáil chun oibriú níos éifeachtúla a bhaint amach. "
+"Féach %sREADME%s."
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:84
 msgid "See the %sREADME%s for details."
@@ -766,7 +790,7 @@ msgstr "Foirceannadh amach gan choinne nó seirbhíse: '%s'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:373
 msgid "Unknown IPv4 gateway for '%s'"
-msgstr ""
+msgstr "Geata IPv4 anaithnid do '%s'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:523
 msgid "Unknown IPv6 Link type for device '%s'"
@@ -774,7 +798,7 @@ msgstr "Cineál naisc IPv6 anaithnid le haghaidh gléas '%s'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:376
 msgid "Unknown IPv6 gateway for '%s'"
-msgstr ""
+msgstr "Geata IPv6 anaithnid do '%s'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:487
 msgid "Unknown entry in policy '%s'"
@@ -802,7 +826,7 @@ msgstr "Rabhadh anaithnid"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:517
 msgid "Unsafe nft command in custom user file '%s'"
-msgstr ""
+msgstr "Ordú 'nft' neamhshábháilte i gcomhad saincheaptha úsáideora '%s'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:277
 msgid "Uplink IP Rules Priority"

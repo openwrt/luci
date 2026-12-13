@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-08-28 22:28+0000\n"
+"PO-Revision-Date: 2026-12-12 18:14+0000\n"
 "Last-Translator: SnIPeRSnIPeR <snipersniper@users.noreply.hosted.weblate.org>"
 "\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/openwrt/"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:311
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:452
@@ -29,7 +29,7 @@ msgstr ""
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:385
 msgid "(unsupported)"
-msgstr ""
+msgstr "(не поддерживается)"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/status/include/72_pbr.js:27
 msgid "Active"
@@ -42,7 +42,7 @@ msgstr "Расширенные настройки"
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:403
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:420
 msgid "All Protocols"
-msgstr ""
+msgstr "Все протоколы"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:154
 msgid ""
@@ -119,11 +119,11 @@ msgstr "Интерфейс ICMP по умолчанию"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:200
 msgid "Default Uplink Interface (IPv4)"
-msgstr ""
+msgstr "Интерфейс восходящего канала по умолчанию (IPv4)"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:222
 msgid "Default Uplink Interface (IPv6)"
-msgstr ""
+msgstr "Интерфейс восходящего канала по умолчанию (IPv6)"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:520
 msgid "Default fw4 chain '%s' is missing"
@@ -243,12 +243,18 @@ msgid ""
 "Force the default IPv4 uplink interface used by the service. Select from the "
 "list of known interfaces or enter a custom interface name."
 msgstr ""
+"Принудительно задать используемый службой интерфейс восходящего канала IPv4 "
+"по умолчанию. Выберите из списка известных интерфейсов или введите имя "
+"пользовательского интерфейса."
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:223
 msgid ""
 "Force the default IPv6 uplink interface used by the service. Select from the "
 "list of known interfaces or enter a custom interface name."
 msgstr ""
+"Принудительно задать используемый службой интерфейс восходящего канала IPv6 "
+"по умолчанию. Выберите из списка известных интерфейсов или введите имя "
+"пользовательского интерфейса."
 
 #: applications/luci-app-pbr/root/usr/share/rpcd/acl.d/luci-app-pbr.json:3
 msgid "Grant UCI and file access for luci-app-pbr"
@@ -408,6 +414,7 @@ msgstr "Без изменений"
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:495
 msgid "No IP rule priority left to allocate for '%s'"
 msgstr ""
+"Не осталось свободного приоритета IP-правила, который можно выделить для '%s'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:254
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/status/include/72_pbr.js:43
@@ -446,7 +453,7 @@ msgstr ""
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:322
 msgid "Please unset 'dest_port' for policy '%s': it is ignored"
-msgstr ""
+msgstr "Пожалуйста, снимите 'dest_port' для политики '%s': он игнорируется"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:325
 msgid "Please unset 'proto' or set 'proto' to 'all' for policy '%s'"
@@ -456,6 +463,8 @@ msgstr ""
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:319
 msgid "Please unset 'src_port' for policy '%s': it produces an invalid rule"
 msgstr ""
+"Пожалуйста, снимите 'src_port' для политики '%s': он создаёт недопустимое "
+"правило"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:291
 msgid "Policies"
@@ -466,22 +475,31 @@ msgid ""
 "Policy %s: 'proto' is ignored without a port, so every protocol is routed; "
 "set the port range to '0-65535' to match all of it"
 msgstr ""
+"Политика %s: 'proto' игнорируется без порта, поэтому маршрутизируются все "
+"протоколы; установите диапазон портов '0-65535', чтобы сопоставить все"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:316
 msgid ""
 "Policy %s: this protocol cannot be matched by a policy and is ignored; to "
 "route ICMP use the 'Default ICMP Interface' setting instead"
 msgstr ""
+"Политика %s: этот протокол не может быть сопоставлен политикой и "
+"игнорируется; для маршрутизации ICMP вместо этого используйте настройку "
+"'Интерфейс ICMP по умолчанию'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:476
 msgid ""
 "Policy %s: this protocol cannot match a port; unset the port, otherwise nft "
 "rejects the whole ruleset"
 msgstr ""
+"Политика %s: этот протокол не может сопоставляться по порту; снимите порт, "
+"иначе nft отклонит весь набор правил"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:473
 msgid "Policy %s: unknown chain; use 'prerouting', 'forward' or 'output'"
 msgstr ""
+"Политика %s: неизвестная цепочка; используйте 'prerouting', 'forward' или "
+"'output'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:450
 msgid "Policy '%s' has an unknown interface"
@@ -599,6 +617,8 @@ msgid ""
 "Running in dynamic routing tables mode. Consider installing netifd "
 "extensions or mwan4 for more efficient operation. See %sREADME%s."
 msgstr ""
+"Работа в режиме динамических таблиц маршрутизации. Для более эффективной "
+"работы рассмотрите установку расширений netifd или mwan4. См. %sREADME%s."
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:84
 msgid "See the %sREADME%s for details."
@@ -763,7 +783,7 @@ msgstr "Неожиданный выход или завершение служб
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:373
 msgid "Unknown IPv4 gateway for '%s'"
-msgstr ""
+msgstr "Неизвестный шлюз IPv4 для '%s'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:523
 msgid "Unknown IPv6 Link type for device '%s'"
@@ -771,7 +791,7 @@ msgstr "Неизвестный тип соединения IPv6 для устр�
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:376
 msgid "Unknown IPv6 gateway for '%s'"
-msgstr ""
+msgstr "Неизвестный шлюз IPv6 для '%s'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:487
 msgid "Unknown entry in policy '%s'"
@@ -799,7 +819,7 @@ msgstr "Неизвестное предупреждение"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/pbr/status.js:517
 msgid "Unsafe nft command in custom user file '%s'"
-msgstr ""
+msgstr "Небезопасная команда nft в пользовательском файле '%s'"
 
 #: applications/luci-app-pbr/htdocs/luci-static/resources/view/pbr/overview.js:277
 msgid "Uplink IP Rules Priority"
