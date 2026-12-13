@@ -235,7 +235,7 @@ return view.extend({
 
 		/* Define Tabs */
 		s.tab('connection', _('Connection'));
-		s.tab('identity', _('Identity'));
+		s.tab('identity', _('Identity', 'IRC identity'));
 		s.tab('auth', _('Authentication'));
 		s.tab('channels', _('Channels'));
 
