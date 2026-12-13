@@ -66,6 +66,12 @@ return view.extend({
 		o.rmempty = false;
 		o.monospace = true;
 
+		o = s.option(form.FileUpload, 'token_file', _('Token file'),
+			_('File containing the tunnel token. If set, it is used instead of the token above.')
+		);
+		o.root_directory = '/etc/cloudflared/';
+		o.optional = true;
+
 		o = s.option(form.FileUpload, 'config', _('Config file path'),
 			_('See <a %s>documentation</a>.')
 				.format('href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/configure-tunnels/local-management/configuration-file/" target="_blank"')
