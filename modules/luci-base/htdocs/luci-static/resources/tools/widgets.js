@@ -52,6 +52,25 @@ var CBIZoneSelect = form.ListValue.extend({
 		}, this));
 	},
 
+	validate(section_id, value) {
+		const values = L.toArray(this.formvalue(section_id));
+		if (this.multiple && values.length > 1 && values.includes(''))
+			return _('Device cannot be combined with other zones');
+		if (this.multiple && values.length > 1 && values.includes('*'))
+			return _('Any zone cannot be combined with other zones');
+
+		return true;
+	},
+
+	write(section_id, value) {
+		if (this.multiple) {
+			value = L.toArray(value).filter(zone => zone != '');
+			value = value.length > 1 ? value : value[0] || null;
+		}
+
+		return this.super('write', [ section_id, value ]);
+	},
+
 	filter(section_id, value) {
 		return true;
 	},
@@ -81,7 +100,7 @@ var CBIZoneSelect = form.ListValue.extend({
 				const opt = c;
 				if (opt.option == 'src') {
 					const val = opt.cfgvalue(section_id) || opt.default;
-					isOutputOnly = (val == null || val == '');
+					isOutputOnly = !L.toArray(val).filter(zone => zone != '').length;
 					break;
 				}
 			}
@@ -183,7 +202,7 @@ var CBIZoneSelect = form.ListValue.extend({
 		if (this.option == 'src') {
 			elem.addEventListener('cbi-dropdown-change', L.bind(function(ev) {
 				const opt = this.map.lookupOption('dest', section_id);
-				const val = ev.detail.instance.getValue();
+				const val = L.toArray(ev.detail.instance.getValue()).filter(zone => zone != '');
 
 				if (opt == null)
 					return;
@@ -192,16 +211,17 @@ var CBIZoneSelect = form.ListValue.extend({
 				const label = document.querySelector('label[for="widget.%s"]'.format(cbid));
 				const node = document.getElementById(cbid);
 
-				L.dom.content(label, val == '' ? _('Output zone') : _('Destination zone'));
+				L.dom.content(label, !val.length ? _('Output zone') : _('Destination zone'));
 
-				if (val == '') {
+				if (!val.length) {
 					if (L.dom.callClassMethod(node, 'getValue') == '')
 						L.dom.callClassMethod(node, 'setValue', '*');
 
 					const emptyval = node.querySelector('[data-value=""]');
 					const anyval = node.querySelector('[data-value="*"]');
 
-					L.dom.content(anyval.querySelector('span'), E('strong', _('Any zone')));
+					if (anyval != null)
+						L.dom.content(anyval.querySelector('span'), E('strong', _('Any zone')));
 
 					if (emptyval != null)
 						emptyval.parentNode.removeChild(emptyval);
@@ -234,7 +254,8 @@ var CBIZoneSelect = form.ListValue.extend({
 		}
 		else if (isOutputOnly) {
 			const emptyval = elem.querySelector('[data-value=""]');
-			emptyval.parentNode.removeChild(emptyval);
+			if (emptyval != null)
+				emptyval.parentNode.removeChild(emptyval);
 		}
 
 		return elem;
