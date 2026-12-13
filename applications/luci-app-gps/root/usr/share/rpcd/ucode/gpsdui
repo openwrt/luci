@@ -1,0 +1,224 @@
+// Copyright 2026 Alfonso Gamboa <gtxent@gmail.com>
+// Licensed to the public under the Apache License 2.0.
+
+'use strict';
+
+import { popen, access } from 'fs';
+import * as socket from 'socket';
+import * as uloop from 'uloop';
+import { cursor } from 'uci';
+
+const GPSD_HOST = '127.0.0.1';
+const GPSD_DEFAULT_PORT = 2947;
+const COLLECT_MS = 2500;
+const MAX_NMEA_LINES = 40;
+
+// Same source as gpsd.init: the first enabled gpsd section's port.
+function gpsd_port() {
+	let port = GPSD_DEFAULT_PORT;
+
+	cursor().foreach('gpsd', 'gpsd', (s) => {
+		if (s.enabled == '0')
+			return;
+
+		const p = +s.port;
+		if (p > 0 && p < 65536)
+			port = p;
+
+		return false;
+	});
+
+	return `${port}`;
+}
+
+function to_number(s) {
+	const n = +s;
+
+	return (s == null || s == '' || n != n) ? null : n;
+}
+
+// `chronyc -c` prints CSV; the field order is documented in chronyc(1).
+function collect_chrony() {
+	if (!access('/usr/bin/chronyc'))
+		return null;
+
+	const res = { sources: [], tracking: null };
+
+	let p = popen('chronyc -c -n sources 2>/dev/null');
+	for (let line = p?.read('line'); length(line); line = p.read('line')) {
+		const f = split(rtrim(line, '\n'), ',');
+		if (length(f) < 10)
+			continue;
+
+		push(res.sources, {
+			mode: f[0],
+			state: f[1],
+			name: f[2],
+			stratum: to_number(f[3]),
+			poll: to_number(f[4]),
+			reach: f[5],
+			last_rx: to_number(f[6]),
+			offset: to_number(f[7]),
+			error: to_number(f[9])
+		});
+	}
+	p?.close();
+
+	p = popen('chronyc -c -n tracking 2>/dev/null');
+	const trk = split(trim(p?.read('all') ?? ''), ',');
+	p?.close();
+
+	if (length(trk) >= 14)
+		res.tracking = {
+			ref_name: trk[1],
+			stratum: to_number(trk[2]),
+			system_offset: to_number(trk[4]),
+			last_offset: to_number(trk[5]),
+			rms_offset: to_number(trk[6]),
+			leap: trk[13]
+		};
+
+	return res;
+}
+
+// gpsd builds the satellite list up within a reporting cycle, one SKY per
+// constellation, and the cycle ends with TPV. The reply covers one whole cycle:
+// from the first TPV seen to the next one, keeping that cycle's last SKY list.
+// POLL fills in from gpsd's cache in case the cycle does not complete in time.
+function handle_message(st, msg) {
+	switch (msg?.class) {
+	case 'VERSION':
+		st.res.version = msg.release;
+		break;
+
+	case 'DEVICES':
+		st.res.devices = msg.devices ?? [];
+		break;
+
+	case 'POLL':
+		st.res.tpv ??= msg.tpv?.[0];
+		st.res.gst ??= msg.gst?.[0];
+		st.dops ??= msg.sky?.[0];
+		break;
+
+	case 'TPV':
+		st.res.tpv = msg;
+		if (st.in_cycle && st.cycle_sky)
+			st.complete = true;
+		st.in_cycle = true;
+		break;
+
+	case 'GST':
+		st.res.gst = msg;
+		break;
+
+	case 'SKY':
+		st.dops = msg;
+		if (type(msg.satellites) == 'array' && st.in_cycle) {
+			st.res.sky = msg;
+			st.cycle_sky = true;
+		}
+		break;
+	}
+}
+
+function finish(st) {
+	if (st.done)
+		return;
+
+	st.done = true;
+	st.handle?.delete();
+	st.timer?.cancel();
+	st.sock?.close();
+
+	const res = st.res;
+
+	if (st.dops) {
+		res.sky ??= { satellites: [] };
+		for (let k in [ 'gdop', 'hdop', 'pdop', 'tdop', 'vdop', 'xdop', 'ydop', 'nSat', 'uSat' ])
+			if (st.dops[k] != null)
+				res.sky[k] = st.dops[k];
+	}
+
+	res.nmea.sentences = sort(keys(st.sentences));
+	res.chrony = collect_chrony();
+
+	st.req.reply(res);
+}
+
+function on_readable(st) {
+	const data = st.sock.recv(16384);
+
+	if (!length(data))
+		return finish(st);
+
+	const lines = split(st.buf + data, '\n');
+	st.buf = pop(lines);
+
+	for (let line in lines) {
+		line = rtrim(line, '\r');
+
+		if (substr(line, 0, 1) == '$') {
+			const m = match(line, /^\$([A-Z]{2}[A-Z0-9]{3}),/);
+			if (m)
+				st.sentences[m[1]] = true;
+
+			push(st.res.nmea.lines, line);
+			if (length(st.res.nmea.lines) > MAX_NMEA_LINES)
+				shift(st.res.nmea.lines);
+		}
+		else if (substr(line, 0, 1) == '{') {
+			let msg;
+			try { msg = json(line); } catch (e) { continue; }
+
+			st.res.running = true;
+			handle_message(st, msg);
+		}
+	}
+
+	if (st.complete)
+		finish(st);
+}
+
+const methods = {
+	status: {
+		call: function(req) {
+			const st = {
+				req,
+				buf: '',
+				sentences: {},
+				res: {
+					running: false,
+					version: null,
+					devices: [],
+					tpv: null,
+					sky: null,
+					gst: null,
+					nmea: { sentences: [], lines: [] }
+				}
+			};
+
+			try { st.sock = socket.connect(GPSD_HOST, gpsd_port()); } catch (e) { }
+			if (!st.sock) {
+				st.res.chrony = collect_chrony();
+				return st.res;
+			}
+
+			st.sock.send('?WATCH={"enable":true,"json":true,"nmea":true};?POLL;\n');
+
+			// Runs inside rpcd's main loop: an uncaught exception in a callback
+			// would end that loop, so both callbacks catch everything.
+			st.handle = uloop.handle(st.sock, () => {
+				try { on_readable(st); } catch (e) { try { finish(st); } catch (e2) { } }
+			}, uloop.ULOOP_READ);
+
+			st.timer = uloop.timer(COLLECT_MS, () => {
+				try { finish(st); } catch (e) { }
+			});
+
+			return req.defer();
+		}
+	}
+};
+
+return { gpsdui: methods };
