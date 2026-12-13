@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-10 17:28+0000\n"
+"PO-Revision-Date: 2026-12-11 21:53+0000\n"
 "Last-Translator: Xean <xean@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationsadblock-fast/ca/>\n"
@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:134
 msgid "%s is currently disabled"
@@ -30,6 +30,9 @@ msgid ""
 "seconds, even if it is still progressing. Leave empty to disable. Currently "
 "implemented for curl only."
 msgstr ""
+"Avorta la baixada si la transferència completa dura més d'aquest nombre de "
+"segons, encara que continuï avançant. Deixeu-ho buit per desactivar-ho. Ara "
+"com ara només s'implementa per a curl."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:1027
 msgid "Action"
@@ -93,7 +96,7 @@ msgstr "Permet"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:729
 msgid "Allow insecure downloads"
-msgstr ""
+msgstr "Permet les baixades no segures"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:986
 msgid "Allowed Domains"
@@ -112,7 +115,7 @@ msgstr "Actualització automàtica de la configuració"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:505
 msgid "Automatic List Update"
-msgstr ""
+msgstr "Actualització automàtica de les llistes"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:203
 msgid "Basic Configuration"
@@ -166,7 +169,7 @@ msgstr "Ha fallat la validació de la configuració (%s)."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:704
 msgid "Connect time-out (in seconds)"
-msgstr ""
+msgstr "Temps d'espera de connexió (en segons)"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:477
 msgid "Controls system log and console output verbosity."
@@ -179,10 +182,13 @@ msgid ""
 "Cron daemon is not available. If BusyBox crond is present, enable it with: "
 "%s; otherwise install another cron daemon."
 msgstr ""
+"El dimoni cron no està disponible. Si teniu el crond de BusyBox, activeu-lo "
+"amb: %s; altrament, instal·leu un altre dimoni cron."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:117
 msgid "Cron service is not enabled or running. Enable it with: %s."
 msgstr ""
+"El servei cron no està activat o no s'està executant. Activeu-lo amb: %s."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:765
 msgid "Curl download retry"
@@ -194,7 +200,7 @@ msgstr "Mida màxima de fitxer de curl (en bytes)"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:206
 msgid "DNS Query Log"
-msgstr ""
+msgstr "Registre de consultes DNS"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:287
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/status/include/70_adblock-fast.js:41
@@ -211,11 +217,11 @@ msgstr "Per dia"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:604
 msgid "Day of Month"
-msgstr ""
+msgstr "Dia del mes"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:581
 msgid "Day of Week"
-msgstr ""
+msgstr "Dia de la setmana"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:803
 msgid "Directory for compressed cache file"
@@ -242,7 +248,7 @@ msgstr "Desactiva la depuració"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:936
 msgid "Disable Logging"
-msgstr ""
+msgstr "Desactiva el registre"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:485
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:782
@@ -271,6 +277,9 @@ msgid ""
 "Download of '%s' timed out; the server may be too slow — consider increasing "
 "download_timeout, download_connect_timeout or download_max_time"
 msgstr ""
+"La baixada de «%s» ha esgotat el temps d'espera; potser el servidor és massa "
+"lent: considereu augmentar download_timeout, download_connect_timeout o "
+"download_max_time"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:694
 msgid "Download time-out (in seconds)"
@@ -296,31 +305,37 @@ msgstr "Activa la depuració"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:918
 msgid "Enable Logging"
-msgstr ""
+msgstr "Activa el registre"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:833
 msgid ""
 "Enable RFC 1123 compliant domain validation for dnsmasq block-lists to "
 "remove invalid entries."
 msgstr ""
+"Activa la validació de dominis conforme a l'RFC 1123 a les llistes de "
+"bloqueig de dnsmasq per eliminar-ne les entrades no vàlides."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:831
 msgid "Enable dnsmasq domain validation"
-msgstr ""
+msgstr "Activa la validació de dominis de dnsmasq"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:818
 msgid "Enable dnsmasq sanity check"
-msgstr ""
+msgstr "Activa la comprovació de coherència de dnsmasq"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:820
 msgid ""
 "Enable sanity check for dnsmasq block-list processing to detect and report "
 "issues."
 msgstr ""
+"Activa la comprovació de coherència en el processament de les llistes de "
+"bloqueig de dnsmasq per detectar i comunicar incidències."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:506
 msgid "Enable scheduled list redownloads via /etc/init.d/adblock-fast dl."
 msgstr ""
+"Activa la baixada programada de les llistes mitjançant /etc/init.d/adblock-"
+"fast dl."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:900
 msgid "Enabled"
@@ -341,12 +356,12 @@ msgstr "S'han trobat errors; consulteu el %sREADME%s"
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:528
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:543
 msgid "Every N days"
-msgstr ""
+msgstr "Cada N dies"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:529
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:562
 msgid "Every N hours"
-msgstr ""
+msgstr "Cada N hores"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:153
 msgid "Failed to access shared memory"
@@ -375,7 +390,7 @@ msgstr ""
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:176
 msgid "Failed to detect format for %s"
-msgstr ""
+msgstr "No s'ha pogut detectar el format de %s"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:169
 msgid "Failed to download %s"
@@ -443,7 +458,7 @@ msgstr "No s'ha pogut descomprimir la memòria cau comprimida"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:1161
 msgid "Failed to update cron schedule."
-msgstr ""
+msgstr "No s'ha pogut actualitzar la planificació del cron."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/status/include/70_adblock-fast.js:44
 msgid "Force DNS Ports"
@@ -483,11 +498,11 @@ msgstr ""
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:589
 msgid "Friday"
-msgstr ""
+msgstr "Divendres"
 
 #: applications/luci-app-adblock-fast/root/usr/share/rpcd/acl.d/adblock-fast-api.json:3
 msgid "Grant API access for adblock-fast remote control"
-msgstr ""
+msgstr "Concedeix accés a l'API per al control remot d'adblock-fast"
 
 #: applications/luci-app-adblock-fast/root/usr/share/rpcd/acl.d/luci-app-adblock-fast.json:3
 msgid "Grant UCI and file access for luci-app-adblock-fast"
@@ -499,7 +514,7 @@ msgstr "El domini de batec no és accessible després de reiniciar el resolutor"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:624
 msgid "Hour of day to run the update (0-23)."
-msgstr ""
+msgstr "Hora del dia en què s'executa l'actualització (0-23)."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:679
 msgid "IPv6 Support"
@@ -555,23 +570,27 @@ msgstr ""
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:205
 msgid "List Updates Schedule"
-msgstr ""
+msgstr "Planificació de l'actualització de les llistes"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:716
 msgid "Maximum download time (in seconds)"
-msgstr ""
+msgstr "Temps màxim de baixada (en segons)"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:779
 msgid ""
 "Maximum number of block lists to download and process at the same time (0 "
 "disables). Automatically reduced when free memory is low."
 msgstr ""
+"Nombre màxim de llistes de bloqueig que es baixen i es processen alhora (0 "
+"ho desactiva). Es redueix automàticament quan queda poca memòria lliure."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:648
 msgid ""
 "Minute of hour to run the update (0-59). In 'Every N hours' mode, updates "
 "run at the selected minute within each interval."
 msgstr ""
+"Minut de l'hora en què s'executa l'actualització (0-59). En el mode «Cada N "
+"hores», les actualitzacions s'executen al minut seleccionat de cada interval."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:98
 msgid "Missing recommended package: '%s'"
@@ -579,7 +598,7 @@ msgstr "Falta el paquet recomanat: «%s»"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:585
 msgid "Monday"
-msgstr ""
+msgstr "Dilluns"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:527
 msgid "Monthly"
@@ -595,7 +614,7 @@ msgstr "Nom/URL"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:1075
 msgid "No %s query log entries found."
-msgstr ""
+msgstr "No s'ha trobat cap entrada del registre de consultes de %s."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:410
 msgid "No Ad-blocking on SmartDNS"
@@ -624,6 +643,7 @@ msgstr "Nivell de detall de la sortida"
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:123
 msgid "Parallel downloads reduced to %s due to low free memory"
 msgstr ""
+"Les baixades en paral·lel s'han reduït a %s perquè queda poca memòria lliure"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:672
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:694
@@ -637,10 +657,12 @@ msgid ""
 "Pause ad-blocking for the specified number of seconds when the Pause button "
 "is pressed."
 msgstr ""
+"Posa en pausa el bloqueig d'anuncis durant el nombre de segons especificat "
+"quan es prem el botó «Pausa»."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:740
 msgid "Pause time-out (in seconds)"
-msgstr ""
+msgstr "Temps de pausa (en segons)"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:669
 msgid "Perform config update before downloading the block/allow-lists."
@@ -686,7 +708,7 @@ msgstr "S'estan processant les llistes"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:951
 msgid "Query logging for %s:"
-msgstr ""
+msgstr "Registre de consultes de %s:"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:667
 msgid "Redownload"
@@ -694,13 +716,15 @@ msgstr "Torna a baixar"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:855
 msgid "Remote Access Token"
-msgstr ""
+msgstr "Testimoni d'accés remot"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:114
 msgid ""
 "Removed %s invalid domain entries from block-list (domains starting with -/./"
 "numbers or containing invalid patterns)"
 msgstr ""
+"S'han eliminat %s entrades de domini no vàlides de la llista de bloqueig "
+"(dominis que comencen per -/./números o que contenen patrons no vàlids)"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:82
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:710
@@ -709,19 +733,19 @@ msgstr "S'està reiniciant"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:605
 msgid "Run on the selected day of month."
-msgstr ""
+msgstr "S'executa el dia del mes seleccionat."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:582
 msgid "Run on the selected weekday."
-msgstr ""
+msgstr "S'executa el dia de la setmana seleccionat."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:544
 msgid "Run once every N days."
-msgstr ""
+msgstr "S'executa un cop cada N dies."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:563
 msgid "Run once every N hours."
-msgstr ""
+msgstr "S'executa un cop cada N hores."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:109
 msgid "Sanity check discovered TLDs in %s"
@@ -733,15 +757,15 @@ msgstr "La comprovació de coherència ha detectat punts inicials a %s"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:590
 msgid "Saturday"
-msgstr ""
+msgstr "Dissabte"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:522
 msgid "Schedule Type"
-msgstr ""
+msgstr "Tipus de planificació"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:524
 msgid "Select how often the update should run."
-msgstr ""
+msgstr "Seleccioneu amb quina freqüència s'ha d'executar l'actualització."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:815
 msgid "Service Control"
@@ -749,7 +773,7 @@ msgstr "Control del servei"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:539
 msgid "Service Details"
-msgstr ""
+msgstr "Detalls del servei"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:600
 msgid "Service Errors"
@@ -768,10 +792,14 @@ msgid ""
 "Service is disabled. Please enable the service using the Service Control "
 "button above to configure service options."
 msgstr ""
+"El servei està desactivat. Activeu-lo amb el botó «Control del servei» de "
+"dalt per poder-ne configurar les opcions."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:967
 msgid "Showing syslog entries for %s. Log refreshes automatically."
 msgstr ""
+"Es mostren les entrades del registre del sistema de %s. El registre "
+"s'actualitza automàticament."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:777
 msgid "Simultaneous processing"
@@ -791,6 +819,9 @@ msgid ""
 "default for compatibility with self-signed or otherwise untrusted "
 "certificates."
 msgstr ""
+"Omet la verificació del certificat SSL en baixar les llistes de bloqueig. "
+"Activat per defecte per compatibilitat amb certificats autosignats o que no "
+"són de confiança."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:480
 msgid "Some output"
@@ -825,6 +856,8 @@ msgid ""
 "Stop the download if the connection cannot be established within this many "
 "seconds. Supported by curl and GNU wget only."
 msgstr ""
+"Atura la baixada si la connexió no es pot establir en aquest nombre de "
+"segons. Només ho admeten curl i GNU wget."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/adblock-fast/status.js:79
 msgid "Stopped"
@@ -844,7 +877,7 @@ msgstr "Desa el fitxer de memòria cau comprimit a l'encaminador"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:584
 msgid "Sunday"
-msgstr ""
+msgstr "Diumenge"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:479
 msgid "Suppress output"
@@ -898,13 +931,15 @@ msgstr "El paquet principal (adblock-fast) està obsolet; actualitzeu-lo"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:588
 msgid "Thursday"
-msgstr ""
+msgstr "Dijous"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:36
 msgid ""
 "Tip: install the %sAdBlock-Fast Controller Chrome extension%s to control "
 "this router from your browser toolbar."
 msgstr ""
+"Consell: instal·leu l'%sextensió de Chrome AdBlock-Fast Controller%s per "
+"controlar aquest encaminador des de la barra d'eines del navegador."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:857
 msgid ""
@@ -912,10 +947,14 @@ msgid ""
 "value into the extension settings as the password. Changing it here will "
 "update the API user password on save."
 msgstr ""
+"Testimoni per a la %sextensió de Google Chrome%s o per a altres accessos "
+"remots a l'API. Copieu aquest valor com a contrasenya als paràmetres de "
+"l'extensió. Si el canvieu aquí, la contrasenya de l'usuari de l'API "
+"s'actualitzarà en desar."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:586
 msgid "Tuesday"
-msgstr ""
+msgstr "Dimarts"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:1049
 msgid "URL"
@@ -934,7 +973,7 @@ msgstr "URL dels fitxers que contenen llistes de permesos o de bloqueig."
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/status/include/70_adblock-fast.js:64
 msgid "Unable to retrieve %s status"
-msgstr ""
+msgstr "No s'ha pogut obtenir l'estat de %s"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:1014
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:1041
@@ -956,11 +995,11 @@ msgstr "Advertència desconeguda"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:623
 msgid "Update Hour"
-msgstr ""
+msgstr "Hora de l'actualització"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:646
 msgid "Update Minute"
-msgstr ""
+msgstr "Minut de l'actualització"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:400
 msgid "Use ad-blocking on the SmartDNS instance(s)"
@@ -999,11 +1038,11 @@ msgstr "S'està esperant l'activador (on_start)"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:587
 msgid "Wednesday"
-msgstr ""
+msgstr "Dimecres"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:526
 msgid "Weekly"
-msgstr ""
+msgstr "Per setmana"
 
 #: applications/luci-app-adblock-fast/htdocs/luci-static/resources/view/adblock-fast/overview.js:402
 msgid ""
