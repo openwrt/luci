@@ -389,7 +389,8 @@ msgstr "Előkészítő szerver használata"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:169
 msgid "Using this mode requires the acme-dnsapi package to be installed."
-msgstr "Ennek a módnak a használatához telepíteni kell az acme-dnsapi csomagot."
+msgstr ""
+"Ennek a módnak a használatához telepíteni kell az acme-dnsapi csomagot."
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:93
 msgid "Validate via TLS port 443."
@@ -432,103 +433,3 @@ msgstr ""
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:147
 msgid "wildcards * require Validation method: DNS"
 msgstr "a * helyettesítő karakterekhez DNS ellenőrzési módszer szükséges"
-
-#~ msgid ""
-#~ "The challenge alias to use for ALL domains. See https://github.com/acmesh-"
-#~ "official/acme.sh/wiki/DNS-alias-mode for the details of this process. "
-#~ "LUCI only supports one challenge alias per certificate."
-#~ msgstr ""
-#~ "Az ÖSSZES tartománynál használandó kihívási álnév. Nézze meg a https://"
-#~ "github.com/acmesh-official/acme.sh/wiki/DNS-alias-mode oldalt a folyamat "
-#~ "részleteiért. A LuCI csak egy kihívási álnevet támogat tanúsítványonként."
-
-#~ msgid ""
-#~ "The credentials for the DNS API mode selected above. See https://"
-#~ "github.com/acmesh-official/acme.sh/wiki/dnsapi for the format of "
-#~ "credentials required by each API. Add multiple entries here in KEY=VAL "
-#~ "shell variable format to supply multiple credential variables."
-#~ msgstr ""
-#~ "A fent kiválasztott DNS API mód hitelesítési adatai. Nézze meg a https://"
-#~ "github.com/acmesh-official/acme.sh/wiki/dnsapi oldalt az egyes API-k "
-#~ "által igényel hitelesítési adatok formátumához. Adjon hozzá több "
-#~ "bejegyzést itt KULCS=ÉRTÉK parancsértelmező változóformátumban a több "
-#~ "hitelesítési adat változójának támogatásához."
-
-#~ msgid ""
-#~ "The domain alias to use for ALL domains. See https://github.com/acmesh-"
-#~ "official/acme.sh/wiki/DNS-alias-mode for the details of this process. "
-#~ "LUCI only supports one challenge domain per certificate."
-#~ msgstr ""
-#~ "Az ÖSSZES tartománynál használandó tartományálnév. Nézze meg a https://"
-#~ "github.com/acmesh-official/acme.sh/wiki/DNS-alias-mode oldalt a folyamat "
-#~ "részleteiért. A LuCI csak egy tartományálnevet támogat tanúsítványonként."
-
-#~ msgid ""
-#~ "This configures ACME (Letsencrypt) automatic certificate installation. "
-#~ "Simply fill out this to have the router configured with Letsencrypt-"
-#~ "issued certificates for the web interface. Note that the domain names in "
-#~ "the certificate must already be configured to point at the router's "
-#~ "public IP address. Once configured, issuing certificates can take a "
-#~ "while. Check the logs for progress and any errors."
-#~ msgstr ""
-#~ "Ez beállítja az ACME (Let’s Encrypt) automatikus tanúsítványtelepítést. "
-#~ "Egyszerűen töltse ki ezt, hogy az útválasztó be legyen állítva a Let’s "
-#~ "Encrypt által kibocsátott tanúsítványokkal a webes felülethez. Ne "
-#~ "feledje, hogy a tanúsítványban lévő tartományneveknek már beállítva kell "
-#~ "lenniük, hogy az útválasztó nyilvános IP-címére mutassanak. Ha be lett "
-#~ "állítva, akkor a tanúsítványok kibocsátása eltarthat egy ideig. Nézze meg "
-#~ "a naplókat a folyamat előrehaladásához és a hibákhoz."
-
-#~ msgid ""
-#~ "To use DNS mode to issue certificates, set this to the name of a DNS API "
-#~ "supported by acme.sh. See https://github.com/acmesh-official/acme.sh/wiki/"
-#~ "dnsapi for the list of available APIs. In DNS mode, the domain name does "
-#~ "not have to resolve to the router IP. DNS mode is also the only mode that "
-#~ "supports wildcard certificates. Using this mode requires the acme-dnsapi "
-#~ "package to be installed."
-#~ msgstr ""
-#~ "A tanúsítványok kibocsátásához történő DNS mód használatához állítsa be "
-#~ "ezt az acme.sh által támogatott DNS API nevére. Nézze meg a https://"
-#~ "github.com/acmesh-official/acme.sh/wiki/dnsapi oldalt az elérhető API-k "
-#~ "listájához. DNS módban a tartománynevet nem kell feloldani az útválasztó "
-#~ "IP-címére. A DNS mód az egyetlen olyan mód, amely támogatja az "
-#~ "altartományokra is kibővített tanúsítványokat. Ezen mód használatához az "
-#~ "szükséges, hogy az acme-dnsapi csomag telepítve legyen."
-
-#~ msgid "Base64 content of private key. Use instead of YC_SA_Key_File_Path"
-#~ msgstr "Privát kulcs Base64 tartalma. Használja YC_SA_Key_File_Path helyett"
-
-#~ msgid ""
-#~ "E.g. <code>_acme-challenge.example.com:12345:98765 "
-#~ "alias.example.com:11111</code>"
-#~ msgstr ""
-#~ "Pl. <code>_acme-challenge.example.com:12345:98765 alias.example.com:111</"
-#~ "code>"
-
-#, fuzzy
-#~ msgid "OCID of tenancy that contains the target DNS zone"
-#~ msgstr "Bérlő OCID-ja amely tartalmazza a cél DNS zónát"
-
-#, fuzzy
-#~ msgid "OCID of user with permission to add/remove records from zones"
-#~ msgstr ""
-#~ "A felhasználó OCID-ja a zónákból származó rekordok hozzáadási/ "
-#~ "eltávolítási engedéllyel"
-
-#~ msgid ""
-#~ "Open <a href=\"https://www.duckdns.org/\">DuckDNS</a> and copy a token "
-#~ "here"
-#~ msgstr ""
-#~ "A <a href=\"https://www.duckdns.org/\">DuckDNS</a> megnyitása és egy "
-#~ "token idemásolása"
-
-#, fuzzy
-#~ msgid "Path to private API signing key file in PEM format"
-#~ msgstr "Privát API aláíró kulcs fájl útvonala PEM formátumban"
-
-#, fuzzy
-#~ msgid "The private API signing key in PEM format"
-#~ msgstr "A privát API aláíró kulcs PEM formátumban"
-
-#~ msgid "This is usually NOT an email address"
-#~ msgstr "Ez általában NEM egy e-mail cím"
