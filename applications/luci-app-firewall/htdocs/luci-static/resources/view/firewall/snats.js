@@ -53,7 +53,7 @@ function rule_dest_txt(s) {
 	const z = uci.get('firewall', s, 'src');
 
 	return fwtool.fmt(_('To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip="Match IP addresses except %{item.val}."}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip="Match ports except %{item.val}."}>%{item.ival}</var>}}'), {
-		dest: E('span', { 'class': 'zonebadge', 'style': fwmodel.getZoneColorStyle(z) }, [(z == '*') ? E('em', _('any zone')) : (z ? E('strong', z) : E('em', _('this device')))]),
+		dest: fwtool.renderZoneList(z),
 		dest_ip: fwtool.map_invert(uci.get('firewall', s, 'dest_ip'), 'toLowerCase'),
 		dest_port: fwtool.map_invert(uci.get('firewall', s, 'dest_port')),
 		dest_device: uci.get('firewall', s, 'device')
@@ -235,6 +235,7 @@ return view.extend({
 		o.default = 'all';
 
 		o = s.taboption('general', widgets.ZoneSelect, 'src', _('Outbound zone'));
+		o.multiple = L.hasSystemFeature('firewall4_zone_lists');
 		o.modalonly = true;
 		o.rmempty = false;
 		o.nocreate = true;

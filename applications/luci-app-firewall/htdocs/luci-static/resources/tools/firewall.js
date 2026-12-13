@@ -85,6 +85,13 @@ function lookupProto(x) {
 }
 
 return baseclass.extend({
+	renderZoneList(value) {
+		const zones = L.toArray(value);
+		return E('span', {}, (zones.length ? zones : [ '' ]).map(zone =>
+			E('span', { 'class': 'zonebadge', 'style': firewall.getZoneColorStyle(zone) },
+				zone == '*' ? E('em', _('any zone')) : zone ? E('strong', zone) : E('em', _('this device')))));
+	},
+
 	fmt(fmtstr, args, values) {
 		let wrap = false;
 		const tokens = [];
