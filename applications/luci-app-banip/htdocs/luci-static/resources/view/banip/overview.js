@@ -22,10 +22,10 @@ function handleAction(ev) {
 		return dom.callClassMethod(map, 'save')
 			.then(L.bind(ui.changes.apply, ui.changes))
 			.then(function () {
-				return fs.exec_direct('/etc/init.d/banip', [ev]);
+				return fs.exec('/etc/init.d/banip', [ev]);
 			})
 	} else {
-		return fs.exec_direct('/etc/init.d/banip', [ev]);
+		return fs.exec('/etc/init.d/banip', [ev]);
 	}
 }
 
@@ -205,9 +205,9 @@ function stackNodes(pairs, mono) {
 return view.extend({
 	load: function () {
 		return Promise.all([
-			L.resolveDefault(fs.read_direct('/etc/banip/banip.custom.feeds'), ''),
-			L.resolveDefault(fs.read_direct('/etc/banip/banip.feeds'), ''),
-			L.resolveDefault(fs.read_direct('/etc/banip/banip.countries'), ''),
+			L.resolveDefault(fs.read('/etc/banip/banip.custom.feeds'), ''),
+			L.resolveDefault(fs.read('/etc/banip/banip.feeds'), ''),
+			L.resolveDefault(fs.read('/etc/banip/banip.countries'), ''),
 			uci.load('banip').catch(() => 0)
 		]);
 	},
@@ -248,11 +248,11 @@ return view.extend({
 		let parseErrCount = 0;
 		poll.add(function () {
 			return Promise.all([
-				L.resolveDefault(fs.read_direct('/var/run/banIP/banIP.runtime.json'), null),
-				L.resolveDefault(fs.exec_direct('/etc/init.d/banip', ['actual']), '')
+				L.resolveDefault(fs.read('/var/run/banIP/banIP.runtime.json'), null),
+				L.resolveDefault(fs.exec('/etc/init.d/banip', ['actual']), null)
 			]).then(function (results) {
 				const res = results[0];
-				const actual = results[1]?.trim() || '';
+				const actual = results[1]?.stdout?.trim() || '';
 				const status = document.getElementById('status');
 				if (!res || (status && status._banRuntime === res + actual)) {
 					return;
@@ -536,7 +536,7 @@ return view.extend({
 		o.rmempty = true;
 
 		o = s.taboption('general', form.Value, 'ban_triggerdelay', _('Trigger Delay'), _('Additional trigger delay in seconds before banIP processing begins.'));
-		o.placeholder = '10';
+		o.placeholder = '20';
 		o.datatype = 'range(1,300)';
 		o.rmempty = true;
 
@@ -947,9 +947,10 @@ return view.extend({
 		o.optional = true;
 		o.rmempty = true;
 
-		o = s.taboption('adv_log', form.Value, 'ban_remotetoken', _('Remote Token'), _('Token to communicate with the cgi interface.'));
+		o = s.taboption('adv_log', form.Value, 'ban_remotetoken', _('Remote Token'), _('Token to communicate with the cgi interface, at least 16 characters. Remote events are only processed if the \'Remote logging Event\' log term is selected.'));
 		o.depends('ban_remotelog', '1');
-		o.datatype = 'and(minlength(3),maxlength(20))';
+		o.datatype = 'and(minlength(16),maxlength(64))';
+		o.password = true;
 		o.validate = function (section_id, value) {
 			if (!value) {
 				return _('Empty field not allowed');
@@ -1138,7 +1139,6 @@ return view.extend({
 		o.rmempty = true;
 
 		o = s.taboption('feeds', form.Value, 'ban_nftexpiry', _('Blocklist Set Expiry'), _('Expiry time for auto added blocklist Set members.'));
-		o.value('30ms');
 		o.value('10s');
 		o.value('1m');
 		o.value('5m');
