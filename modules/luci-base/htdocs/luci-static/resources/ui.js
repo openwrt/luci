@@ -4490,9 +4490,10 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 	 * be opened. Invoking showModal() while a modal dialog is already open will
 	 * replace the open dialog with a new one having the specified contents.
 	 *
-	 * If the dialog contains no interactive input elements and has exactly one
-	 * button, that button is automatically focused so it can be triggered via
-	 * the Enter key.
+	 * On the next animation frame, if the modal is still active and focus is
+	 * not already on a descendant element inside it, the first visible
+	 * interactive element (excluding hidden, readonly, disabled, and negative/
+	 * remove/danger button controls) is automatically focused.
 	 *
 	 * Additional CSS class names may be passed to influence the appearance of
 	 * the dialog. Valid values for the classes depend on the underlying theme.
@@ -4528,17 +4529,30 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 		modalDiv.scrollTop = 0;
 		modalDiv.focus();
 
-		const interactive = dlg.querySelectorAll(
-			'input:not([type="hidden"]), select, textarea, [contenteditable="true"], [tabindex]:not([tabindex="-1"])'
-		);
-		const buttons = dlg.querySelectorAll('button, .btn');
+		requestAnimationFrame(() => {
+			if (!document.body.classList.contains('modal-overlay-active'))
+				return;
 
-		if (interactive.length === 0 && buttons.length === 1) {
-			requestAnimationFrame(() => {
-				if (document.body.classList.contains('modal-overlay-active'))
-					buttons[0].focus();
-			});
-		}
+			if (dlg.contains(document.activeElement) && document.activeElement !== dlg)
+				return;
+
+			const candidates = dlg.querySelectorAll(
+				'input:not([type="hidden"]):not([readonly]):enabled, ' +
+				'select:enabled, textarea:not([readonly]):enabled, ' +
+				'button:enabled:not(.cbi-button-negative):not(.cbi-button-remove):not(.danger), ' +
+				'.btn:not([disabled]):not(.cbi-button-negative):not(.cbi-button-remove):not(.danger), ' +
+				'a[href], ' +
+				'[contenteditable]:not([contenteditable="false"]), ' +
+				'[tabindex]:not([tabindex="-1"]):not([disabled])'
+			);
+
+			for (const el of candidates) {
+				if (el.offsetParent !== null) {
+					el.focus();
+					break;
+				}
+			}
+		});
 
 		return dlg;
 	},
