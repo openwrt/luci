@@ -1496,8 +1496,16 @@ return baseclass.extend({
 		o.validate = function(section_id, value) {
 			const section_ids = this.section.cfgsections();
 			// netifd reads a VLAN ID with a leading zero as octal.
-			const vlanId = id => Number(/^0\d+$/.test(id) ? `0o${id}` : id);
+			const vlanId = id => {
+				if (!/^\d+$/.test(id))
+					return NaN;
+
+				return Number(id.length > 1 && id[0] === '0' ? `0o${id}` : id);
+			};
 			const vid = vlanId(value);
+
+			if (Number.isNaN(vid))
+				return _('Use digits only. With a leading zero, use octal digits (0-7).');
 
 			if (!Number.isInteger(vid) || vid < 1 || vid > 4094)
 				return _('value between %f and %f').format(1, 4094);
