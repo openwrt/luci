@@ -42,46 +42,39 @@ function handleAction(report, ev) {
 				E('button', {
 					'class': 'btn cbi-button-action',
 					'click': ui.createHandlerFn(this, function (ev) {
-						let ip = document.getElementById('search').value.trim().toLowerCase();
+						const input = document.getElementById('search');
+						const result = document.getElementById('result');
+						const ip = input.value.trim().toLowerCase();
 
-						if (ip) {
-							document.getElementById('search').value = ip;
-							document.getElementById('result').textContent = _('Search is running, please wait...');
-							if (window._banipPoller) {
-								clearInterval(window._banipPoller);
-								window._banipPoller = null;
-							}
-							L.resolveDefault(fs.write('/var/run/banIP/banIP.search', ''), '').then(function () {
-								L.resolveDefault(fs.exec_direct('/etc/init.d/banip', ['search', ip]), '').then(function () {
-									let attempts = 0;
-									window._banipPoller = setInterval(function () {
-										attempts++;
-										/* stop polling once the modal has been closed */
-										if (!document.getElementById('result')) {
-											clearInterval(window._banipPoller);
-											window._banipPoller = null;
-											return;
-										}
-										L.resolveDefault(fs.read('/var/run/banIP/banIP.search'), '').then(function (res) {
-											if (!document.getElementById('result')) {
-												return;
-											}
-											if (res && res.trim()) {
-												clearInterval(window._banipPoller);
-												window._banipPoller = null;
-												document.getElementById('result').textContent = res.trim();
-												document.getElementById('search').value = '';
-											} else if (attempts >= 40) {
-												clearInterval(window._banipPoller);
-												window._banipPoller = null;
-												document.getElementById('result').textContent = _('Search timed out.');
-											}
-										});
-									}, 3000);
-								});
-							});
+						if (!ip) {
+							input.focus();
+							return;
 						}
-						document.getElementById('search').focus();
+						input.value = ip;
+						result.textContent = _('Search is running, please wait...');
+
+						/*
+							the search runs synchronously and prints its result, the init script
+							exits with an error while a banIP run holds the lock
+						*/
+						return fs.exec('/etc/init.d/banip', ['search', ip]).then(function (res) {
+							if (res.code !== 0) {
+								result.textContent = _('banIP is currently processing, please try again later.');
+								return;
+							}
+							if (res.stdout && res.stdout.trim()) {
+								result.textContent = res.stdout.trim();
+								input.value = '';
+								return;
+							}
+							return L.resolveDefault(fs.read('/var/run/banIP/banIP.search'), '').then(function (content) {
+								result.textContent = (content || '').trim() || _('Search timed out.');
+							});
+						}).catch(function (e) {
+							result.textContent = _('Unable to run the search: %s').format(e.message);
+						}).finally(function () {
+							input.focus();
+						});
 					})
 				}, _('Search IP'))
 			])
@@ -89,29 +82,24 @@ function handleAction(report, ev) {
 		document.getElementById('search').focus();
 	}
 	if (ev === 'content') {
-		let content, selectOption;
-		let errMsg = false;
+		let content = null;
 
-		if (report[1]) {
-			try {
-				content = JSON.parse(report[1]);
-			} catch (e) {
-				content = "";
-				if (!errMsg) {
-					errMsg = true;
-					return ui.addNotification(null, E('p', _('Unable to parse the ruleset file!')), 'error');
-				}
-			}
-		} else {
-			return;
+		try {
+			content = JSON.parse(report[1]);
+		} catch (e) {
+			content = null;
 		}
-		selectOption = [E('option', { value: '' }, [_('-- Set Selection --')])];
-		Object.keys(content.nftables)
-			.filter(key => content.nftables[key].set?.name && content.nftables[key].set.table === 'banIP')
-			.sort((a, b) => content.nftables[a].set.name.localeCompare(content.nftables[b].set.name))
-			.forEach(key => {
-				selectOption.push(E('option', { 'value': content.nftables[key].set.name }, content.nftables[key].set.name));
-			})
+		if (!Array.isArray(content?.nftables)) {
+			return ui.addNotification(null, E('p', _('Unable to parse the ruleset file!')), 'error');
+		}
+		const selectOption = [E('option', { value: '' }, [_('-- Set Selection --')])];
+		content.nftables
+			.filter(entry => entry.set?.name && entry.set.table === 'banIP')
+			.map(entry => entry.set.name)
+			.sort((a, b) => a.localeCompare(b))
+			.forEach(name => {
+				selectOption.push(E('option', { 'value': name }, [name]));
+			});
 		ui.showModal(_('Set Content'), [
 			E('p', _('List the elements of a specific banIP-related Set.')),
 			E('div', { 'class': 'left', 'style': 'display:flex; flex-direction:column' }, [
@@ -159,7 +147,8 @@ function handleAction(report, ev) {
 						const isChecked = checkbox.checked ? 'true' : 'false';
 						let set = document.getElementById('set').value;
 						if (set) {
-							document.getElementById('result').textContent = 'Collecting Set content, please wait...';
+							document.getElementById('result').textContent = _('Collecting Set content, please wait...');
+							/* the Set content is unbounded, it may exceed the 256 KB output limit of rpcd's file.exec */
 							return L.resolveDefault(fs.exec_direct('/etc/init.d/banip', ['content', set, isChecked]), '').then(function (res) {
 								let result = document.getElementById('result');
 								result.textContent = res ? res.trim() : _('Network error');
@@ -196,7 +185,7 @@ function handleAction(report, ev) {
 					'class': 'btn cbi-button',
 					'click': ui.createHandlerFn(this, function (ev) {
 						ui.hideModal();
-						sessionStorage.clear();
+						sessionStorage.removeItem('mapData');
 						location.reload();
 					})
 				}, _('Cancel')),
@@ -218,8 +207,9 @@ function handleAction(report, ev) {
 return view.extend({
 	load: function () {
 		return Promise.all([
+			/* the report includes the GeoIP map data, it may exceed the 256 KB output limit of rpcd's file.exec */
 			L.resolveDefault(fs.exec_direct('/etc/init.d/banip', ['report', 'json']), ''),
-			L.resolveDefault(fs.exec_direct('/usr/sbin/nft', ['-tj', 'list', 'sets']), ''),
+			L.resolveDefault(fs.exec('/usr/sbin/nft', ['-tj', 'list', 'sets']).then(res => res.stdout || ''), ''),
 			uci.load('banip')
 		]);
 	},
@@ -326,21 +316,22 @@ return view.extend({
 		if (content[0].sets) {
 			Object.keys(content[0].sets).sort().forEach(function (key) {
 				rowSets.push([
-					E('em', key),
-					E('em', { 'class': 'ban-nowrap', 'style': 'padding-right: 20px' }, fmtCount(content[0].sets[key].cnt_elements)),
+					/* plain strings are rendered via innerHTML by LuCI, pass the report values as text nodes */
+					E('em', [key]),
+					E('em', { 'class': 'ban-nowrap', 'style': 'padding-right: 20px' }, [fmtCount(content[0].sets[key].cnt_elements)]),
 					dirNode(content[0].sets[key].inbound, content[0].sets[key].cnt_inbound, false),
 					dirNode(content[0].sets[key].outbound, content[0].sets[key].cnt_outbound, false),
-					E('em', content[0].sets[key].port),
-					E('em', content[0].sets[key].set_elements.join(", "))
+					E('em', [content[0].sets[key].port ?? '']),
+					E('em', [(content[0].sets[key].set_elements || []).join(', ')])
 				]);
 			});
 			rowSets.push([
-				E('em', { 'style': 'font-weight: bold' }, content[0].sum_sets),
-				E('em', { 'class': 'ban-nowrap', 'style': 'font-weight: bold; padding-right: 20px' }, fmtCount(content[0].sum_cntelements)),
+				E('em', { 'style': 'font-weight: bold' }, [content[0].sum_sets ?? '']),
+				E('em', { 'class': 'ban-nowrap', 'style': 'font-weight: bold; padding-right: 20px' }, [fmtCount(content[0].sum_cntelements)]),
 				dirNode(content[0].sum_setinbound, content[0].sum_cntinbound, true),
 				dirNode(content[0].sum_setoutbound, content[0].sum_cntoutbound, true),
-				E('em', { 'style': 'font-weight: bold' }, content[0].sum_setports),
-				E('em', { 'style': 'font-weight: bold' }, content[0].sum_setelements)
+				E('em', { 'style': 'font-weight: bold' }, [content[0].sum_setports ?? '']),
+				E('em', { 'style': 'font-weight: bold' }, [content[0].sum_setelements ?? ''])
 			]);
 		}
 		cbi_update_table(tblSets, rowSets);
@@ -553,27 +544,31 @@ return view.extend({
 						btn.blur();
 						btn.classList.add('spinning');
 						L.resolveDefault(fs.write('/var/run/banIP/banIP.report', ''), '').then(function () {
-							L.resolveDefault(fs.exec_direct('/etc/init.d/banip', ['report', 'gen']), '');
+							L.resolveDefault(fs.exec('/etc/init.d/banip', ['report', 'gen']), null);
 							let attempts = 0;
-							let poller = setInterval(function () {
+							let busy = 0;
+							const poller = setInterval(function () {
 								L.resolveDefault(fs.read('/var/run/banIP/banIP.report'), '').then(function (res) {
 									res = (res || '').trim();
 									if (res === '1') {
 										clearInterval(poller);
 										location.reload();
-									} else if (res === '0') {
-										// keep polling, no attempt counter
-									} else {
-										attempts++;
-										if (attempts >= 10) {
-											clearInterval(poller);
-											btn.classList.remove('spinning');
-											document.querySelectorAll('.cbi-page-actions button').forEach(function (b) {
-												b.disabled = false;
-											});
-											ui.addNotification(null, E('p', _('Failed to generate a banIP report!')), 'error');
-										}
+										return;
 									}
+									/*
+										'0' marks a running report generation, rpcd kills the
+										command after its exec timeout (120s by default),
+										so a marker older than that will never be updated
+									*/
+									if (res === '0' ? ++busy < 60 : ++attempts < 10) {
+										return;
+									}
+									clearInterval(poller);
+									btn.classList.remove('spinning');
+									document.querySelectorAll('.cbi-page-actions button').forEach(function (b) {
+										b.disabled = false;
+									});
+									ui.addNotification(null, E('p', _('Failed to generate a banIP report!')), 'error');
 								});
 							}, 3000);
 						});
