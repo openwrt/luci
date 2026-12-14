@@ -376,7 +376,7 @@ return baseclass.extend({
 
 	load() {
 		return Promise.all([
-			L.resolveDefault(callGetBuiltinEthernetPorts(), []),
+			L.resolveDefault(callGetBuiltinEthernetPorts(), null),
 			L.resolveDefault(fs.read('/etc/board.json'), '{}'),
 			firewall.getZones(),
 			network.getNetworks(),
@@ -393,8 +393,8 @@ return baseclass.extend({
 					allPorts.add(port.device);
 			});
 
-			/* Collect port names from board.json if no builtin ports */
-			if (allPorts.size === 0 && board.network) {
+			/* Fall back to board.json only when discovery is unavailable. */
+			if (!Array.isArray(data[0]) && board.network) {
 				['lan', 'wan'].forEach((role) => {
 					if (board.network[role]) {
 						if (Array.isArray(board.network[role].ports))
@@ -433,7 +433,7 @@ return baseclass.extend({
 		      pseMap = data[5] || {};
 		let known_ports = [];
 
-		if (Array.isArray(data[0]) && data[0].length > 0) {
+		if (Array.isArray(data[0])) {
 			known_ports = data[0].map(port => ({
 				...port,
 				netdev: network.instantiateDevice(port.device)
@@ -462,9 +462,6 @@ return baseclass.extend({
 			}
 		}
 
-		known_ports.sort(function(a, b) {
-			return L.naturalCompare(a.device, b.device);
-		});
 
 		return E('div', { 'style': 'display:grid;grid-template-columns:repeat(auto-fit, minmax(70px, 1fr));margin-bottom:1em' }, known_ports.map(function(port) {
 			const speed = port.netdev.getSpeed();
