@@ -94,6 +94,7 @@ const LXCController = {
 	lxc_action: function(lxc_action, lxc_name) {
 		let ubus = connect();
 		let data = ubus.call('lxc', lxc_action, { name: lxc_name });
+		ubus.disconnect();
 
 		http.prepare_content('application/json');
 		http.write_json(data ? data : '');
