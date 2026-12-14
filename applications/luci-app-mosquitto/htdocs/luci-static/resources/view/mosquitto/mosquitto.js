@@ -101,6 +101,8 @@ return view.extend({
 
 		o = s.option(form.Value, 'port', _('Port'));
 		o.datatype = 'port';
+		o.placeholder = '1883';
+		o.rmempty = false;
 
 		o = s.option(form.ListValue, 'protocol', _('Protocol to use when listening'));
 		o.value('', _('Default'));
