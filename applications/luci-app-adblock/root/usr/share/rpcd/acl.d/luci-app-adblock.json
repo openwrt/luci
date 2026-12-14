@@ -7,7 +7,8 @@
 			],
 			"ubus": {
 				"file": [
-					"write"
+					"write",
+					"remove"
 				]
 			},
 			"uci": [
@@ -23,10 +24,7 @@
 				"/etc/adblock/adblock.custom.feeds": [
 					"write"
 				],
-				"/tmp/run/adblock/adblock.search": [
-					"write"
-				],
-				"/var/run/adblock/adblock.search": [
+				"/tmp/adblock.custom.feeds.upload": [
 					"write"
 				],
 				"/var/run/adblock/adblock.report": [
@@ -60,11 +58,16 @@
 		},
 		"read": {
 			"cgi-io": [
-				"download",
 				"exec"
 			],
 			"file": {
+				"/sbin/logread -e *": [
+					"exec"
+				],
 				"/etc/adblock/*": [
+					"read"
+				],
+				"/tmp/adblock.custom.feeds.upload": [
 					"read"
 				],
 				"/var/run/adblock/adblock.runtime.json": [
@@ -94,7 +97,8 @@
 			"ubus": {
 				"file": [
 					"read",
-					"stat"
+					"stat",
+					"exec"
 				]
 			},
 			"uci": [

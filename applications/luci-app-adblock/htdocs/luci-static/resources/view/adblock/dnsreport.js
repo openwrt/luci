@@ -26,6 +26,33 @@ function makeDomainLink(domain) {
 }
 
 /*
+	add a domain to a local list, the file is read and written via ubus.
+	A read error or a list beyond the ubus request limit of uhttpd (64 KB)
+	must not lead to a write, otherwise the existing list would be lost.
+*/
+const maxSize = 65536 - 1024;
+const jsonSize = (data) => new TextEncoder().encode(JSON.stringify(data)).length;
+
+function addDomain(file, domain, label) {
+	return L.resolveDefault(fs.stat(file), null).then(function (stat) {
+		if (stat && stat.size > maxSize) {
+			throw new Error(_('The %s exceeds the limit of LuCI (64 KB), modifications are only possible on the command line.').format(label));
+		}
+		return stat ? fs.read(file) : '';
+	}).then(function (res) {
+		const content = res || '';
+		if (content.split('\n').some(line => line.trim() === domain)) {
+			return false;
+		}
+		const list = content + (content && !content.endsWith('\n') ? '\n' : '') + domain + '\n';
+		if (jsonSize(list) > maxSize) {
+			throw new Error(_('The %s exceeds the limit of LuCI (64 KB), modifications are only possible on the command line.').format(label));
+		}
+		return fs.write(file, list).then(() => true);
+	});
+}
+
+/*
 	button handling
 */
 function handleAction(ev) {
@@ -54,17 +81,15 @@ function handleAction(ev) {
 							ui.hideModal();
 							return;
 						}
-						L.resolveDefault(fs.read_direct('/etc/adblock/adblock.blocklist'), '')
-							.then(function (res) {
-								const pattern = new RegExp('^' + domain.replace(/[.]/g, '\\.') + '$', 'm');
-								if (res.search(pattern) === -1) {
-									const blocklist = res + domain + '\n';
-									fs.write('/etc/adblock/adblock.blocklist', blocklist);
-									if (!listNotMsg) {
-										listNotMsg = true;
-										ui.addNotification(null, E('p', _('Blocklist modifications have been saved, reload adblock that changes take effect.')), 'info');
-									}
+						return addDomain('/etc/adblock/adblock.blocklist', domain, _('blocklist'))
+							.then(function (saved) {
+								if (saved && !listNotMsg) {
+									listNotMsg = true;
+									ui.addNotification(null, E('p', _('Blocklist modifications have been saved, reload adblock that changes take effect.')), 'info');
 								}
+							}).catch(function (e) {
+								ui.addNotification(null, E('p', _('Unable to save modifications: %s').format(e.message)), 'error');
+							}).finally(function () {
 								ui.hideModal();
 							});
 					})
@@ -99,17 +124,15 @@ function handleAction(ev) {
 							ui.hideModal();
 							return;
 						}
-						L.resolveDefault(fs.read_direct('/etc/adblock/adblock.allowlist'), '')
-							.then(function (res) {
-								const pattern = new RegExp('^' + domain.replace(/[.]/g, '\\.') + '$', 'm');
-								if (res.search(pattern) === -1) {
-									const allowlist = res + domain + '\n';
-									fs.write('/etc/adblock/adblock.allowlist', allowlist);
-									if (!listNotMsg) {
-										listNotMsg = true;
-										ui.addNotification(null, E('p', _('Allowlist modifications have been saved, reload adblock that changes take effect.')), 'info');
-									}
+						return addDomain('/etc/adblock/adblock.allowlist', domain, _('allowlist'))
+							.then(function (saved) {
+								if (saved && !listNotMsg) {
+									listNotMsg = true;
+									ui.addNotification(null, E('p', _('Allowlist modifications have been saved, reload adblock that changes take effect.')), 'info');
 								}
+							}).catch(function (e) {
+								ui.addNotification(null, E('p', _('Unable to save modifications: %s').format(e.message)), 'error');
+							}).finally(function () {
 								ui.hideModal();
 							});
 					})
@@ -147,13 +170,7 @@ function handleAction(ev) {
 			E('div', { 'class': 'right' }, [
 				E('button', {
 					'class': 'btn cbi-button',
-					'click': function () {
-						if (window._adbSearchPoller) {
-							clearInterval(window._adbSearchPoller);
-							window._adbSearchPoller = null;
-						}
-						ui.hideModal();
-					}
+					'click': ui.hideModal
 				}, _('Cancel')),
 				' ',
 				E('button', {
@@ -168,43 +185,31 @@ function handleAction(ev) {
 						const buttons = modal ? modal.querySelectorAll('button') : [];
 						buttons.forEach(function (btn) { btn.disabled = true; });
 
-						if (window._adbSearchPoller) {
-							clearInterval(window._adbSearchPoller);
-							window._adbSearchPoller = null;
-						}
-						L.resolveDefault(fs.write('/var/run/adblock/adblock.search', ''), '').then(function () {
-							L.resolveDefault(fs.exec_direct('/etc/init.d/adblock', ['search', domain]), '');
-							let attempts = 0;
-							window._adbSearchPoller = setInterval(function () {
-								attempts++;
-								/* stop polling once the modal has been closed */
-								if (!document.getElementById('result')) {
-									clearInterval(window._adbSearchPoller);
-									window._adbSearchPoller = null;
-									return;
-								}
-								L.resolveDefault(fs.read('/var/run/adblock/adblock.search'), '').then(function (res) {
-									if (!document.getElementById('result')) {
-										return;
-									}
-									if (res && res.trim()) {
-										clearInterval(window._adbSearchPoller);
-										window._adbSearchPoller = null;
-										document.getElementById('result').textContent = res.trim();
-										document.getElementById('run').classList.remove("spinning");
-										document.getElementById('search').value = '';
-										buttons.forEach(function (btn) { btn.disabled = false; });
-									} else if (attempts >= 60) {
-										clearInterval(window._adbSearchPoller);
-										window._adbSearchPoller = null;
-										document.getElementById('result').textContent = _('No Search results!');
-										document.getElementById('run').classList.remove("spinning");
-										buttons.forEach(function (btn) { btn.disabled = false; });
-									}
-								});
-							}, 3000);
+						const done = function (text) {
+							const result = document.getElementById('result');
+							if (!result) {
+								return;
+							}
+							result.textContent = text;
+							document.getElementById('run').classList.remove('spinning');
+							buttons.forEach(function (btn) { btn.disabled = false; });
+						};
+						return fs.exec_direct('/etc/init.d/adblock', ['search', domain]).then(function (res) {
+							res = (res || '').trim();
+							if (!res) {
+								done(_('adblock is currently processing, please try again later.'));
+								return;
+							}
+							done(res);
+							const input = document.getElementById('search');
+							if (input) {
+								input.value = '';
+							}
+						}).catch(function (e) {
+							done(_('Unable to run the search: %s').format(e.message));
+						}).finally(function () {
+							document.getElementById('search')?.focus();
 						});
-						document.getElementById('search').focus();
 					})
 				}, _('Search'))
 			])
@@ -265,26 +270,30 @@ function handleAction(ev) {
 						const res_count = document.getElementById('res_count').value;
 						const search = document.getElementById('rep_filter').value.trim().replace(/[^\w.\-:]/g, '') || '+';
 						L.resolveDefault(fs.write('/var/run/adblock/adblock.report', ''), '').then(function () {
+							/* the report generation may exceed the exec timeout of rpcd (120s) on slow devices, keep it on cgi-io */
 							L.resolveDefault(fs.exec_direct('/etc/init.d/adblock', ['report', 'gen', top_count, res_count, search]), '');
 							let attempts = 0;
-							let poller = setInterval(function () {
+							let busy = 0;
+							const poller = setInterval(function () {
 								L.resolveDefault(fs.read('/var/run/adblock/adblock.report'), '').then(function (res) {
 									res = (res || '').trim();
 									if (res === '1') {
 										clearInterval(poller);
 										ui.hideModal();
 										location.reload();
-									} else if (res === '0') {
-										// keep polling
-									} else {
-										attempts++;
-										if (attempts >= 10) {
-											clearInterval(poller);
-											ui.hideModal();
-											document.querySelectorAll('.cbi-page-actions button').forEach(b => b.disabled = false);
-											ui.addNotification(null, E('p', _('Failed to generate adblock report!')), 'error');
-										}
+										return;
 									}
+									/*
+										'0' marks a running report generation, a generation that
+										died midway would never update the marker, so stop after 10 minutes
+									*/
+									if (res === '0' ? ++busy < 200 : ++attempts < 10) {
+										return;
+									}
+									clearInterval(poller);
+									ui.hideModal();
+									document.querySelectorAll('.cbi-page-actions button').forEach(b => b.disabled = false);
+									ui.addNotification(null, E('p', _('Failed to generate adblock report!')), 'error');
 								});
 							}, 3000);
 						});
@@ -334,6 +343,7 @@ function handleAction(ev) {
 return view.extend({
 	load: function () {
 		return Promise.all([
+			/* the report includes the GeoIP map data, it may exceed the 256 KB output limit of rpcd's file.exec */
 			L.resolveDefault(fs.exec_direct('/etc/init.d/adblock', ['report', 'json', '10', '50', '+']), ''),
 			uci.load('adblock')
 		]);
@@ -426,7 +436,7 @@ return view.extend({
 		}
 
 		/* SVG needs createElementNS, E() cannot be used here */
-		function makeDonut(pct) {
+		function makeDonut(pct, hasData) {
 			const ns = 'http://www.w3.org/2000/svg';
 			function svgNode(tag, attrs) {
 				const node = document.createElementNS(ns, tag);
@@ -441,7 +451,7 @@ return view.extend({
 			svg.appendChild(title);
 			svg.appendChild(svgNode('circle', {
 				'cx': '21', 'cy': '21', 'r': '15.9155', 'fill': 'none',
-				'stroke': 'var(--adb-track)', 'stroke-width': '5'
+				'stroke': hasData ? 'var(--adb-allowed)' : 'var(--adb-track)', 'stroke-width': '5'
 			}));
 			const arc = svgNode('circle', {
 				'class': 'adb-arc', 'cx': '21', 'cy': '21', 'r': '15.9155', 'fill': 'none',
@@ -559,10 +569,10 @@ return view.extend({
 				]),
 				E('div', { 'class': 'adb-grid adb-kpis' }, [
 					kpiCard(_('Total'), fmtNum(total), null),
-					kpiCard(_('Blocked'), fmtNum(blocked), 'blocked'),
 					kpiCard(_('Allowed'), fmtNum(allowed), 'allowed'),
+					kpiCard(_('Blocked'), fmtNum(blocked), 'blocked'),
 					E('div', { 'class': 'adb-card adb-rate' }, [
-						makeDonut(percent),
+						makeDonut(percent, total > 0),
 						E('div', {}, [
 							E('div', { 'class': 'adb-label' }, [_('Block Rate')]),
 							E('div', { 'class': 'adb-value' }, [percent.toFixed(2) + '%'])
