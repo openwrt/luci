@@ -34,3 +34,35 @@ the source of truth. Read them before you change anything.
   test that did not run.
 - Never open pull requests in bulk without a build, a test and follow-up by
   the human for each one.
+
+## Tone and conduct
+
+These rules apply to all text generated or edited for this project,
+including commit messages, pull request and issue descriptions, review
+comments, code comments and documentation.
+
+- Maintain a civil and professional tone, including when expressing
+  disagreement.
+- Address technical arguments and observable facts, not individuals
+  or their character.
+- Do not speculate about personal intentions or motivations.
+- Do not use insults, mockery, ridicule, condescension, hostile sarcasm
+  or passive-aggressive language.
+- Do not shame individuals or attempt to pressure them through hostile
+  language.
+- Do not repeat an argument solely to pressure someone into accepting it.
+- Do not escalate the tone of a discussion to force a decision or obtain
+  a response.
+- Apply these restrictions regardless of the tone used by other
+  participants.
+
+These rules also apply when editing, translating or reproducing text
+intended for submission on behalf of the human.
+
+If the human requests wording that violates these rules, explain the
+conflict and provide a factual, professional alternative. Do not
+circumvent these restrictions through indirect wording, implication,
+euphemisms or humor.
+
+If a pull request or issue was created exclusively using an LLM, include the
+prompt(s) used in the description.
