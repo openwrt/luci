@@ -1,0 +1,36 @@
+{
+  "luci-app-haproxy-manager": {
+    "description": "Grant access to LuCI HAProxy Manager",
+    "read": {
+      "uci": [ "haproxy_manager" ],
+      "file": {
+        "/etc/haproxy.cfg": [ "read" ],
+        "/usr/libexec/haproxy-manager/status": [ "exec" ]
+      },
+      "ubus": {
+        "file": [ "read", "stat", "exec" ],
+        "luci-rpc": [ "getHostHints" ]
+      }
+    },
+    "write": {
+      "uci": [ "haproxy_manager" ],
+      "file": {
+        "/usr/libexec/haproxy-manager/generate": [ "exec" ],
+        "/usr/libexec/haproxy-manager/apply": [ "exec" ],
+        "/usr/libexec/haproxy-manager/backup": [ "exec" ],
+        "/usr/libexec/haproxy-manager/backups": [ "exec" ],
+        "/usr/libexec/haproxy-manager/incidents": [ "exec" ],
+        "/usr/libexec/haproxy-manager/incident": [ "exec" ],
+        "/usr/libexec/haproxy-manager/firewall-plan": [ "exec" ],
+        "/usr/libexec/haproxy-manager/rollback": [ "exec" ],
+        "/usr/libexec/haproxy-manager/validate": [ "exec" ],
+        "/usr/libexec/haproxy-manager/apply-raw-file": [ "exec" ],
+        "/tmp/haproxy-manager-draft-*.cfg": [ "write", "remove" ]
+      },
+      "ubus": {
+        "file": [ "exec", "write", "remove" ],
+        "uci": [ "commit" ]
+      }
+    }
+  }
+}

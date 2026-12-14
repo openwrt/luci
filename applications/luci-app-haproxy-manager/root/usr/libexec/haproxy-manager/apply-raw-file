@@ -1,0 +1,99 @@
+#!/bin/sh
+set -eu
+. /usr/libexec/haproxy-manager/common.sh
+umask 077
+
+ACTION=apply
+if [ "${1:-}" = --check ]; then
+	ACTION=check
+	shift
+fi
+SRC="${1:-}"
+EXPECTED="${2:-}"
+is_safe_temp_path "$SRC" &&
+	printf '%s\n' "$SRC" | grep -Eq '^/tmp/haproxy-manager-draft-[a-f0-9]{32}\.cfg$' || {
+	echo "Invalid HAProxy draft path." >&2
+	exit 1
+}
+
+if [ "$ACTION" = apply ] && ! printf '%s\n' "$EXPECTED" | grep -Eq '^([0-9a-f]{64}|missing)$'; then
+	echo "Invalid HAProxy configuration revision." >&2
+	exit 1
+fi
+
+LOCK_DIR=/var/lock/haproxy-manager.apply
+LOCK_HELD=0
+WORKDIR="$(mktemp -d /tmp/haproxy-manager-raw.XXXXXXXXXX)"
+TMP_RAW="$WORKDIR/config"
+BACKUP_ID=""
+CHANGED=0
+
+restore_on_error() {
+	status=$?
+	trap - EXIT
+	if [ "$status" != 0 ] && [ "$CHANGED" = 1 ]; then
+		if /usr/libexec/haproxy-manager/rollback --sync "$BACKUP_ID" >/dev/null 2>&1; then
+			echo "Apply failed. Restored recovery point $BACKUP_ID." >&2
+		else
+			echo "Apply failed. Could not restore recovery point $BACKUP_ID." >&2
+		fi
+	fi
+	rm -f "$TMP_RAW"
+	rmdir "$WORKDIR" 2>/dev/null || true
+	[ "$LOCK_HELD" != 1 ] || operation_lock_release "$LOCK_DIR"
+	exit "$status"
+}
+trap restore_on_error EXIT
+
+[ -f "$SRC" ] && [ ! -L "$SRC" ] || { echo "HAProxy draft is not a regular file." >&2; exit 1; }
+mv -T "$SRC" "$TMP_RAW"
+[ -f "$TMP_RAW" ] && [ ! -L "$TMP_RAW" ] || {
+	echo "HAProxy draft is not a regular file." >&2
+	exit 1
+}
+[ "$(wc -c < "$TMP_RAW")" -lt 262144 ] || { echo "HAProxy draft is too large." >&2; exit 1; }
+
+if [ "$ACTION" = check ]; then
+	haproxy -c -f "$TMP_RAW"
+	exit 0
+fi
+
+operation_lock_acquire "$LOCK_DIR" || {
+	echo "Another HAProxy Manager operation is already running." >&2
+	exit "$LOCK_BUSY_EXIT"
+}
+LOCK_HELD=1
+[ "$(config_revision)" = "$EXPECTED" ] || {
+	echo "HAProxy configuration changed since it was opened. Reload it before applying." >&2
+	exit 1
+}
+if cmp -s "$TMP_RAW" "$HAPROXY_CFG"; then
+	echo "HAProxy configuration is unchanged."
+	exit 0
+fi
+[ "$EXPECTED" != missing ] || { echo "No active HAProxy file to back up." >&2; exit 1; }
+
+haproxy -c -f "$TMP_RAW"
+BACKUP_ID="$(basename "$(/usr/libexec/haproxy-manager/backup)")"
+is_valid_backup_id "$BACKUP_ID" || exit 1
+[ "$(config_revision)" = "$EXPECTED" ] || {
+	echo "HAProxy configuration changed since it was opened. Reload it before applying." >&2
+	exit 1
+}
+
+atomic_install_file "$TMP_RAW" "$HAPROXY_CFG"
+CHANGED=1
+uci set "$CONFIG.main.active_mode=raw"
+uci commit "$CONFIG"
+/etc/init.d/haproxy enable
+/etc/init.d/haproxy restart
+
+for attempt in 1 2 3 4 5; do
+	if /etc/init.d/haproxy status >/dev/null 2>&1; then
+		echo "Raw HAProxy config applied. Backup: $BACKUP_ID"
+		exit 0
+	fi
+	sleep 1
+done
+echo "HAProxy did not start after applying the draft." >&2
+exit 1
