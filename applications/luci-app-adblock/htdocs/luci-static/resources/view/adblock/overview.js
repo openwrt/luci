@@ -28,7 +28,7 @@ function handleAction(ev) {
 					btn.disabled = true;
 					btn.blur();
 				});
-				return fs.exec_direct('/etc/init.d/adblock', [ev]);
+				return fs.exec('/etc/init.d/adblock', [ev]);
 			});
 	} else {
 		if (ev === 'stop') {
@@ -44,7 +44,7 @@ function handleAction(ev) {
 			btn.disabled = true;
 			btn.blur();
 		});
-		return fs.exec_direct('/etc/init.d/adblock', [ev]);
+		return fs.exec('/etc/init.d/adblock', [ev]);
 	}
 }
 
@@ -161,9 +161,9 @@ function stackNodes(pairs, mono) {
 return view.extend({
 	load: function () {
 		return Promise.all([
-			L.resolveDefault(fs.read_direct('/etc/adblock/adblock.custom.feeds'), ''),
-			L.resolveDefault(fs.read_direct('/etc/adblock/adblock.feeds'), ''),
-			L.resolveDefault(fs.read_direct('/etc/adblock/adblock.categories'), ''),
+			L.resolveDefault(fs.read('/etc/adblock/adblock.custom.feeds'), ''),
+			L.resolveDefault(fs.read('/etc/adblock/adblock.feeds'), ''),
+			L.resolveDefault(fs.read('/etc/adblock/adblock.categories'), ''),
 			uci.load('adblock').catch(() => 0)
 		]);
 	},
@@ -209,7 +209,7 @@ return view.extend({
 		*/
 		let parseErrCount = 0;
 		poll.add(function () {
-			return L.resolveDefault(fs.read_direct('/var/run/adblock/adblock.runtime.json'), null).then(function (res) {
+			return L.resolveDefault(fs.read('/var/run/adblock/adblock.runtime.json'), null).then(function (res) {
 				const status = document.getElementById('status');
 				if (!res || (status && status._adbRuntime === res)) {
 					return;
@@ -502,10 +502,6 @@ return view.extend({
 		o.value('uclient-fetch');
 		o.value('wget');
 		o.value('curl');
-		o.optional = true;
-		o.rmempty = true;
-
-		o = s.taboption('additional', form.Value, 'adb_fetchparm', _('Download Parameters'), _('Override the pre-configured download options for the selected download utility. The output flag, e.g. \'-o\' for curl or \'-O\' for wget, must be the last parameter.'));
 		o.optional = true;
 		o.rmempty = true;
 
@@ -886,6 +882,10 @@ return view.extend({
 			} catch (e) {
 				ui.addNotification(null, E('p', _('Unable to parse the custom feed file!')), 'error');
 			}
+			/* like the backend, fall back to the default feed file if the custom one has no feeds */
+			if (!L.isObject(feeds) || Object.keys(feeds).length === 0) {
+				feeds = null;
+			}
 		}
 		if (!feeds && result[1] && result[1].trim() !== "") {
 			try {
@@ -948,6 +948,15 @@ return view.extend({
 		o.optional = true;
 		o.rmempty = true;
 
+		o = s.taboption('feeds', form.DummyValue, '_feeds8');
+		o.rawhtml = true;
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('ShadowWhisperer List Selection') + '</em>';
+
+		o = s.taboption('feeds', form.DynamicList, 'adb_shw_feed', _('Categories'));
+		addCategoryOptions(o, 'shw');
+		o.optional = true;
+		o.rmempty = true;
+
 		o = s.taboption('feeds', form.DummyValue, '_feeds4');
 		o.rawhtml = true;
 		o.default = '<em style="color:#37c;font-weight:bold;">' + _('StevenBlack List Selection') + '</em>';
@@ -963,6 +972,15 @@ return view.extend({
 
 		o = s.taboption('feeds', form.DynamicList, 'adb_utc_feed', _('Categories'));
 		addCategoryOptions(o, 'utc');
+		o.optional = true;
+		o.rmempty = true;
+
+		o = s.taboption('feeds', form.DummyValue, '_feeds7');
+		o.rawhtml = true;
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Services Selection') + '</em>';
+
+		o = s.taboption('feeds', form.DynamicList, 'adb_srv_feed', _('Services'));
+		addCategoryOptions(o, 'srv');
 		o.optional = true;
 		o.rmempty = true;
 

@@ -33,6 +33,12 @@ function toSections(feeds) {
 }
 
 /*
+	parsing rule as expected by the backend (f_chkdom):
+	'feed <column> [<separator>]' or 'feed <prefix> <column> [<separator>]', column 0-9
+*/
+const ruleRegex = /^feed ([0-9]|[^ ]+ [0-9])( [^ ]+)?$/;
+
+/*
 	a feed entry needs a name, a description, a parsing rule and at least one url
 */
 function checkFeed(name, feed) {
@@ -47,6 +53,12 @@ function checkFeed(name, feed) {
 	}
 	if (!feed.url) {
 		return _('Missing URL: %s').format(name);
+	}
+	if (!feed.rule) {
+		return _('Missing rule: %s').format(name);
+	}
+	if (!ruleRegex.test(feed.rule)) {
+		return _('Invalid rule: %s').format(name);
 	}
 	return null;
 }
@@ -97,6 +109,15 @@ function checkUpload(data) {
 }
 
 /*
+	read and parse a JSON file via ubus, rejects on read or parse errors
+*/
+function readJSON(path) {
+	return fs.read(path).then(function (content) {
+		return JSON.parse(content);
+	});
+}
+
+/*
 	notification handler
 */
 function notify(message, type) {
@@ -138,13 +159,13 @@ function plainInput(option) {
 
 return view.extend({
 	load: function () {
-		return L.resolveDefault(fs.read_direct(feedFile, 'json'), null);
+		return L.resolveDefault(readJSON(feedFile), null);
 	},
 
 	handleEdit: function (map, ev) {
 		if (ev === 'upload') {
 			return ui.uploadFile(uploadFile).then(function () {
-				return L.resolveDefault(fs.read_direct(uploadFile, 'json'), null).then(function (data) {
+				return L.resolveDefault(readJSON(uploadFile), null).then(function (data) {
 					const error = checkUpload(data);
 					if (error) {
 						return fs.remove(uploadFile).finally(function () {
@@ -161,7 +182,8 @@ return view.extend({
 		}
 
 		if (ev === 'download') {
-			return fs.read_direct(feedFile, 'blob').then(function (blob) {
+			return fs.read(feedFile).then(function (content) {
+				const blob = new Blob([content], { 'type': 'application/json' });
 				const url = window.URL.createObjectURL(blob);
 				const date = new Date();
 				const name = 'adblock.custom.feeds_%04d-%02d-%02d.json'.format(date.getFullYear(), date.getMonth() + 1, date.getDate());
@@ -174,7 +196,7 @@ return view.extend({
 		}
 
 		if (ev === 'fill') {
-			return fs.read_direct('/etc/adblock/adblock.feeds', 'json').then(function (content) {
+			return readJSON('/etc/adblock/adblock.feeds').then(function (content) {
 				return fs.write(feedFile, JSON.stringify(content, null, 4)).then(function () {
 					location.reload();
 				});
@@ -196,6 +218,12 @@ return view.extend({
 		if (result.error) {
 			notify(_('Unable to save modifications: %s').format(result.error), 'error');
 			return Promise.resolve();
+		}
+		/* an empty feed object is handled like 'clear', the backend falls back to the default feed file */
+		if (Object.keys(result.feeds).length === 0) {
+			return fs.write(feedFile, null).then(function () {
+				location.reload();
+			});
 		}
 		return fs.write(feedFile, JSON.stringify(result.feeds, null, 4)).then(function () {
 			notify(_('Custom feed file saved.'), 'info');
@@ -271,8 +299,15 @@ return view.extend({
 		o.value('feed 127.0.0.1 2', _('127.0.0.1 <Domain>'));
 		o.value('feed 0.0.0.0 2', _('0.0.0.0 <Domain>'));
 		o.value('feed || 3 [|^]', _('<Adblock Plus Syntax>'));
-		o.optional = true;
-		o.rmempty = true;
+		o.validate = function (section_id, value) {
+			if (!value) {
+				return _('Empty field not allowed');
+			}
+			if (!ruleRegex.test(value.trim())) {
+				return _('Invalid rule format, e.g. \'feed 1\' or \'feed 0.0.0.0 2\'');
+			}
+			return true;
+		};
 
 		s = m.section(form.NamedSection, 'global');
 		s.render = L.bind(function () {
