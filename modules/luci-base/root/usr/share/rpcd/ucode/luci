@@ -8,7 +8,7 @@ import { cursor } from 'uci';
 
 import { init_list, init_index, init_enabled, conntrack_list, process_list } from 'luci.sys';
 import { revision, branch } from 'luci.version';
-import { statvfs, uname } from 'luci.core';
+import { statvfs } from 'luci.core';
 import { connect } from 'ubus';
 
 import timezones from 'luci.zoneinfo';
@@ -622,42 +622,55 @@ const methods = {
 
 	getBuiltinEthernetPorts: {
 		call: function() {
-			let fd = open('/etc/board.json', 'r');
-			let board = fd ? json(fd) : {};
-			let ports = [];
+			let board = {}, ports = [], metadata = {}, order = [];
 
-			for (let k in [ 'lan', 'wan' ]) {
-				if (!board?.network?.[k])
+			try {
+				board = json(readfile('/etc/board.json') || '{}');
+			}
+			catch (e) {}
+
+			for (let role in [ 'lan', 'wan' ]) {
+				let section = board?.network?.[role];
+				let names = type(section?.ports) == 'array' ? section.ports
+					: type(section?.device) == 'string' ? [ section.device ] : [];
+
+				for (let name in names) {
+					if (type(name) != 'string' || metadata[name])
+						continue;
+
+					metadata[name] = { role, device: name };
+					push(order, name);
+				}
+			}
+
+			let discovered = {};
+
+			for (let name in lsdir('/sys/class/net') || []) {
+				let path = `/sys/class/net/${name}`;
+				let uevent = readfile(`${path}/uevent`) || '';
+
+				if (trim(readfile(`${path}/type`) || '') != '1' ||
+				    access(`${path}/wireless`) || access(`${path}/phy80211`))
 					continue;
 
-				if (type(board.network[k].ports) == 'array') {
-					for (let ifname in board.network[k].ports) {
-						push(ports, { role: k, device: ifname });
-					}
-				}
-				else if (type(board.network[k].device) == 'string') {
-					push(ports, { role: k, device: board.network[k].device });
+				/* DSA user ports need not have a device link. The conduit is internal. */
+				if ((!realpath(`${path}/device`) && !match(uevent, /(^|\n)DEVTYPE=dsa(\n|$)/)) ||
+				    access(`${path}/dsa`))
+					continue;
+
+				discovered[name] = true;
+			}
+
+			/* Board data supplies roles and ordering, never device existence. */
+			for (let name in order) {
+				if (discovered[name]) {
+					push(ports, metadata[name]);
+					delete discovered[name];
 				}
 			}
 
-			/* Workaround for targets that do not enumerate  all netdevs in board.json */
-			if (uname().machine in [ 'x86_64' ] &&
-			    match(ports[0]?.device, /^eth\d+$/)) {
-				let bus = realpath(`/sys/class/net/${ports[0].device}/device/subsystem`);
-
-				for (let netdev in lsdir('/sys/class/net')) {
-					if (!match(netdev, /^eth\d+$/))
-						continue;
-
-					if (length(filter(ports, port => port.device == netdev)))
-						continue;
-
-					if (realpath(`/sys/class/net/${netdev}/device/subsystem`) != bus)
-						continue;
-
-					push(ports, { role: 'unknown', device: netdev });
-				}
-			}
+			for (let name in sort(keys(discovered)))
+				push(ports, { role: 'unknown', device: name });
 
 			return { result: ports };
 		}
