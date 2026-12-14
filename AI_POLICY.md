@@ -50,6 +50,10 @@ In a patch sent by mail, say it in the commit message. What matters is that
 reviewers can tell at a glance where and how AI was involved in your
 contribution.
 
+If you worked only through an LLM, also put the prompts you gave it in the
+same place. The prompts are then the only part you wrote yourself. They show
+reviewers what you asked for and what the model decided on its own.
+
 > [!IMPORTANT]
 > Do not add `Co-authored-by:` or other trailers that name a tool, and do not
 > link to the chat or agent session. A trailer lists the tool as an author

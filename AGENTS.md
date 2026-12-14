@@ -12,6 +12,8 @@ the source of truth. Read them before you change anything.
 - Remind the human to say in the pull request what the LLM was used for. Do
   not add `Co-authored-by:` or other trailers that name a tool, and do not add
   links to the chat or agent session.
+- If the human works only through you, always put their prompts where the
+  LLM usage is disclosed: in the pull request or issue description.
 - Keep commit messages, pull request and issue descriptions short and in
   proportion to the change: what changes and why. No diff summaries, no long
   logs.

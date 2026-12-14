@@ -19,7 +19,7 @@ The sources of an application, including its JavaScript, its menu and ACL files 
 This is the short version. [AI_POLICY.md](AI_POLICY.md) explains how to disclose, what your `Signed-off-by` covers, how to test and how the review bot fits in.
 
 > [!WARNING]
-> You **must** disclose any LLM usage in your pull request, description or commit messages.
+> You **must** disclose any LLM usage in your pull request, description or commit messages. If you worked on the change only through an LLM, also include your prompts.
 
 We support the use of LLMs for coding, but we hold a high bar for all contributions, and we expect a human in the loop who genuinely understands the work an LLM produces on their behalf. You add your `Signed-off-by` yourself, never a tool, and it covers the parts an LLM wrote.
 
