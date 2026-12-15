@@ -237,21 +237,13 @@ function collectWlanAPInfos(compactconnectioninfo_table_entries, wlanAPInfos) {
 	}
 };
 
-const callNetworkRrdnsLookup = rpc.declare({
-	object: 'network.rrdns',
-	method: 'lookup',
-	params: [ 'addrs', 'timeout', 'limit' ],
-	expect: { '': {} }
-});
-
-
 function collectRemoteHosts (remotehosttableentries,Remotehosts) {
 	const getUndefinedDnsCacheIPs = (Remotehosts, dns_cache) =>
 		Object.keys(Remotehosts).filter(IPaddr => !dns_cache.hasOwnProperty(IPaddr));
 
 	const ipAddrs = getUndefinedDnsCacheIPs(Remotehosts, dns_cache);
 
-	L.resolveDefault(callNetworkRrdnsLookup(ipAddrs, 1000, 1000), {}).then(function(replies) {
+	L.resolveDefault(network.reverseLookup(ipAddrs, 1000, 1000), {}).then(function(replies) {
 				for (let address of ipAddrs) {
 					if (!address)
 						continue;
@@ -343,7 +335,7 @@ const Settingstitle = form.DummyValue.extend({
 			E('h3', _('Settings')),
 			E('div',
 				_('The first four options below are mandatory.') + ' ' +
-				_('Also be sure to enable rrm reports, 80211kv, etc.') + ' ' +
+				_('Also be sure to enable rrm reports, 802.11kv, etc.') + ' ' +
 				_('See <a %s>documentation</a>').format('href="https://openwrt.org/docs/guide-user/network/wifi/usteer"')
 			),
 		]);
@@ -389,11 +381,6 @@ function getCipherAKM() {
 }
 
 return view.extend({
-	callHostHints: rpc.declare({
-		object: 'luci-rpc',
-		method: 'getHostHints',
-		expect: {'': {}}
-	}),
 	callGetRemotehosts: rpc.declare({
 		object: 'usteer',
 		method: 'remote_hosts',
@@ -417,7 +404,7 @@ return view.extend({
 	load() {
 		return Promise.all([
 			rpc.list('usteer'),
-			this.callHostHints().catch (function (){return null;}),
+			network.fetchHostHints().catch (function (){return null;}),
 			this.callGetRemotehosts().catch (function (){return null;}),
 			this.callGetRemoteinfo().catch (function (){return null;}),
 			this.callGetLocalinfo().catch (function (){return null;}),
@@ -467,7 +454,7 @@ return view.extend({
 			m = new form.Map('usteer', _('Usteer'),
 				_('Usteer is not running. Make sure it is installed and running.') +' '+
 				_('An incorrect parameter can cause usteer to fail to start up.') +' '+
-				_('To start it running try %s').format('<code>/etc/init.d/usteer start</code>')
+				_('To get it started, try running %s').format('<code>/etc/init.d/usteer start</code>')
 			);
 		}
 
@@ -622,8 +609,8 @@ return view.extend({
 		o.datatype = 'uinteger';
 
 		o = s.taboption('settings', form.Value, 'roam_scan_timeout', _('Roam scan timeout'),
-			_('Retry scanning when roam_scan_tries is exceeded after this timeout (in ms).') +
-			_(' In case this option is disabled, the client is kicked instead')
+			_('When roam_scan_tries is exceeded, retry scanning after this timeout (in ms).') + ' ' +
+			_('In case this option is disabled, the client is kicked instead')
 		);
 		o.optional = true;
 		o.placeholder = 0;
@@ -782,7 +769,7 @@ return view.extend({
 			poll.add(L.bind(function() {
 				return Promise.all([
 				rpc.list('usteer'),
-				this.callHostHints().catch (function (){return null;}),
+				network.fetchHostHints().catch (function (){return null;}),
 				this.callGetRemotehosts().catch (function (){return null;}),
 				this.callGetRemoteinfo().catch (function (){return null;}),
 				this.callGetLocalinfo().catch (function (){return null;}),

@@ -1,19 +1,12 @@
 'use strict';
-'require rpc';
 'require uci';
+'require network';
 
 /*
 Copyright 2026
 Docker manager JS for Luci by Paul Donald <newtwen+github@gmail.com> 
 LICENSE: GPLv2.0
 */
-
-const callNetworkInterfaceDump = rpc.declare({
-	object: 'network.interface',
-	method: 'dump',
-	expect: { 'interface': [] }
-});
-
 
 let dockerHosts = null;
 let dockerHost = null;
@@ -24,7 +17,7 @@ let js_api_available = false;
 
 // Load both UCI config and network interfaces in parallel
 const loadPromise = Promise.all([
-	callNetworkInterfaceDump(),
+	network.fetchInterfaceDump(),
 	uci.load('dockerd'),
 ]).then(([interfaceData]) => {
 

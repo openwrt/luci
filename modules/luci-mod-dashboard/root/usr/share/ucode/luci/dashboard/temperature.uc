@@ -14,7 +14,8 @@ const COMPONENTS = {
 		label: _('CPU'),
 		names: [
 			[/^cpu[0-9]*-thermal$/, 3], [/^cpu-die-thermal$/, 4], [/^cpu-top-thermal$/, 5],
-			[/^(cpuss[0-9]+|cluster)-thermal$/, 6], [/^(bigcore[0-9]+|littlecore)-thermal$/, 7]
+			[/^(cpuss[0-9]+|cluster)-thermal$/, 6], [/^(bigcore[0-9]+|littlecore)-thermal$/, 7],
+			[/^[0-9a-f]{8}\.thermal$/, 5]
 		],
 		drivers: [[/^(coretemp|k10temp|k8temp)$/, 2]],
 		channels: [[/^(package\s+id\s+[0-9]+|tdie)$/, 0], [/^tctl$/, 1]]
@@ -41,7 +42,7 @@ const COMPONENTS = {
 	gbe: { label: _('GbE'), names: [[/^gbe-thermal$/]] },
 	// A bare PHY name does not distinguish Ethernet from other PHY types.
 	phy: { label: _('PHY'), names: [[/^(cp[0-9]+-)?phy[0-9]+-thermal$/]] },
-	chassis: { label: _('Chassis'), names: [[/^chassis[0-9]*-thermal$/]] },
+	chassis: { label: _('Chassis'), names: [[/^chassis[0-9]*(-thermal)?$/]] },
 	system: { label: _('System'), names: [[/^sys-thermal$/]] },
 	switch: { label: _('Switch'), names: [[/^switch-thermal$/]] },
 	// Preserve these identifiers rather than guessing CPU, radio or port roles.
@@ -115,29 +116,64 @@ export function discover(root) {
 	for (let dir in sort(glob(`${root}/class/hwmon/hwmon*`) ?? [])) {
 		const name = text(`${dir}/name`) || 'hwmon';
 		const device = realpath(`${dir}/device`) || realpath(dir) || dir;
-		let found = false;
+		const added = [];
 		for (let path in sort(glob(`${dir}/temp*_input`) ?? [])) {
 			const channel = match(path, /\/(temp[0-9]+)_input$/)?.[1];
 			if (!channel || length(sensors) >= LIMIT)
 				continue;
+			// A faulted channel, such as an unconnected diode input, reads a placeholder.
+			const fault = `${dir}/${channel}_fault`;
+			if (text(fault) == '1')
+				continue;
 			const label = text(`${dir}/${channel}_label`);
-			push(sensors, {
-				id: `${device}/${channel}`, path, ...classify(name, device, label),
+			const entry = {
+				id: `${device}/${channel}`, path, fault: stat(fault) ? fault : null,
+				...classify(name, device, label),
 				label: label ? `${name} / ${label}` : `${name} / ${channel}`
-			});
-			found = true;
+			};
+			push(sensors, entry);
+			push(added, entry);
 		}
-		if (found)
-			covered[device] = true;
+		if (length(added)) {
+			covered[device] = [ ...(covered[device] ?? []), ...added ];
+			const phandle = readfile(`${dir}/device/of_node/phandle`, 4);
+			if (length(phandle) == 4) {
+				const key = `phandle:${hexenc(phandle)}`;
+				covered[key] = [ ...(covered[key] ?? []), ...added ];
+			}
+		}
 	}
 
 	for (let dir in sort(glob(`${root}/class/thermal/thermal_zone*`) ?? [])) {
 		const device = realpath(dir) || dir;
-		if (covered[device] || length(sensors) >= LIMIT || !stat(`${dir}/temp`))
-			continue;
 		const name = text(`${dir}/type`) || 'thermal';
+		const sensor = !match(name, /\//) && name != '.' && name != '..'
+			? readfile(`${root}/firmware/devicetree/base/thermal-zones/${name}/thermal-sensors`, 8)
+			: null;
+		let hits = covered[device];
+		if (!hits && length(sensor) >= 4) {
+			hits = covered[`phandle:${hexenc(substr(sensor, 0, 4))}`];
+			if (hits && length(sensor) == 8) {
+				const idx = int(hexenc(substr(sensor, 4, 4)), 16);
+				const target = `temp${idx + 1}`;
+				hits = filter(hits, e => match(e.id, /\/(temp[0-9]+)$/)?.[1] == target);
+			}
+		}
+		if (hits) {
+			const zoneClass = classify(name, device);
+			for (let entry in hits) {
+				entry.zone ??= name;
+				if (zoneClass.category != 'other' && entry.category == 'other') {
+					entry.category = zoneClass.category;
+					entry.priority = zoneClass.priority;
+				}
+			}
+			continue;
+		}
+		if (length(sensors) >= LIMIT || !stat(`${dir}/temp`))
+			continue;
 		push(sensors, {
-			id: `${device}/temp`, path: `${dir}/temp`,
+			id: `${device}/temp`, path: `${dir}/temp`, zone: name,
 			label: name, ...classify(name, device)
 		});
 	}
@@ -148,11 +184,18 @@ export function sample(sources) {
 	const sensors = [];
 	let valid = 0;
 	for (let source in sources) {
-		const raw = text(source.path);
+		const raw = source.fault && text(source.fault) == '1' ? null : text(source.path);
 		const value = raw != null && match(raw, /^-?[0-9]+$/) ? +raw / 1000.0 : null;
 		if (value != null)
 			valid++;
-		push(sensors, { id: source.id, category: source.category, priority: source.priority, label: source.label, celsius: value });
+		push(sensors, {
+			id: source.id,
+			category: source.category,
+			priority: source.priority,
+			label: source.label,
+			zone: source.zone ?? null,
+			celsius: value
+		});
 	}
 	return {
 		status: !length(sources) ? 'unsupported' : valid == length(sources) ? 'ok' : valid ? 'partial' : 'error',
@@ -161,7 +204,7 @@ export function sample(sources) {
 };
 
 // Start sampling when the dashboard RPC service registers its methods.
-export function start() {
+export function collector(discoverFn, sampleFn, labelsMap, valueKey) {
 	const STEP = 10000, SLOTS = 30, DISCOVERY = 60000, TIMEOUT = 1000;
 	const instance = trim(readfile('/proc/sys/kernel/random/uuid'));
 	let sources, discovered = 0, cached, sampled = 0, retry = 0, failures = 0;
@@ -197,7 +240,7 @@ export function start() {
 		}
 
 		if (length(columns))
-			push(ring, [ ++seq, t, map(cached.sensors, sensor => sensor.celsius) ]);
+			push(ring, [ ++seq, t, map(cached.sensors, sensor => sensor[valueKey]) ]);
 		else
 			ring = [];
 		prune(t);
@@ -210,8 +253,19 @@ export function start() {
 	function failed() {
 		failures = min(failures + 1, 5);
 		retry = now() + min(300000, 30000 * (2 ** (failures - 1)));
-		cached = { status: 'error', sensors: map(sources ?? [], s => ({ id: s.id, category: s.category,
-			priority: s.priority, label: s.label, celsius: null })) };
+		cached = {
+			status: 'error',
+			sensors: map(sources ?? [], s => ({
+				id: s.id,
+				category: s.category,
+				priority: s.priority,
+				label: s.label,
+				zone: s.zone ?? null,
+				...(s.trips != null ? { trips: s.trips } : {}),
+				...(valueKey == 'rpm' ? { pwm: null } : {}),
+				[valueKey]: null
+			}))
+		};
 		sampled = 0;
 		discovered = 0;
 		record(now());
@@ -237,8 +291,8 @@ export function start() {
 			// callback exists. Keep that cleanup path active even though this
 			// worker never requests input (ucode b885dd0f, uc_uloop_task_clear).
 			worker = uloop.task(() => {
-				const list = refresh ? discover('/sys') : sources;
-				return list == null ? null : { sources: list, result: sample(list) };
+				const list = refresh ? discoverFn('/sys') : sources;
+				return list == null ? null : { sources: list, result: sampleFn(list) };
 			}, data => {
 				if (token != generation)
 					return;
@@ -288,7 +342,7 @@ export function start() {
 				const since = request.args?.id == id ? +(request.args?.since ?? 0) : 0;
 				prune(t);
 				return {
-					components: labels,
+					components: labelsMap,
 					status: cached?.status ?? 'error', sensors: cached?.sensors ?? [],
 					id, age_ms: sampled ? t - sampled : null,
 					now: t, step: STEP, slots: SLOTS,
@@ -297,4 +351,8 @@ export function start() {
 			}
 		}
 	};
-};
+}
+
+export function start() {
+	return collector(discover, sample, labels, 'celsius');
+}

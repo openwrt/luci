@@ -179,6 +179,12 @@ var cbiFlagTristate = form.ListValue.extend({
 		return this.super('load', [section_id]);
 	},
 
+	cfgvalue(section_id, set_value) {
+		const val = this.super('cfgvalue', arguments);
+
+		return (val == '0' || val == '1') ? val + '!' : val;
+	},
+
 	write(section_id, formvalue) {
 		if (formvalue == '1!')
 			return this.super('write', [section_id, '1']);
@@ -196,7 +202,7 @@ var cbiFlagTristate = form.ListValue.extend({
 			this.vallist[0] = sysdef ? _('automatic (enabled)') : _('automatic (disabled)');
 		}
 
-		return this.super('renderWidget', [section_id, option_index, cfgvalue ? cfgvalue + '!' : null]);
+		return this.super('renderWidget', [section_id, option_index, cfgvalue]);
 	}
 });
 
@@ -1461,13 +1467,19 @@ return baseclass.extend({
 			}, this));
 		};
 
-		ss.handleRemove = function(section_id) {
+		ss.handleRemove = function(section_id, ev) {
+			const row = ev.currentTarget.closest('tr[data-sid]');
+
 			this.map.data.remove('network', section_id);
 			s.map.addedVLANs = (s.map.addedVLANs || []).filter(function(sid) {
 				return sid != section_id;
 			});
 
-			return this.redraw();
+			if (!this.cfgsections().length)
+				return this.redraw();
+
+			row.remove();
+			this.map.checkDepends();
 		};
 
 		o = ss.option(form.Value, 'vlan', _('VLAN ID'));
@@ -1483,12 +1495,20 @@ return baseclass.extend({
 
 		o.validate = function(section_id, value) {
 			const section_ids = this.section.cfgsections();
+			// netifd reads a VLAN ID with a leading zero as octal.
+			const vlanId = id => Number(/^0\d+$/.test(id) ? `0o${id}` : id);
+			const vid = vlanId(value);
+
+			if (!Number.isInteger(vid) || vid < 1 || vid > 4094)
+				return _('value between %f and %f').format(1, 4094);
 
 			for (let s of section_ids) {
 				if (s == section_id)
 					continue;
 
-				if (uci.get('network', s, 'vlan') == value)
+				const other = this.section.formvalue(s, 'vlan') ?? uci.get('network', s, 'vlan');
+
+				if (vlanId(other) === vid)
 					return _('The VLAN ID must be unique');
 			}
 

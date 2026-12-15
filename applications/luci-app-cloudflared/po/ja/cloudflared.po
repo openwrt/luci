@@ -42,12 +42,12 @@ msgstr "構成ファイルのパス"
 msgid "Configuration"
 msgstr "設定"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:76
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:99
 msgid "Connection ID"
 msgstr "接続 ID"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:54
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:90
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:77
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:113
 msgid "Connections"
 msgstr "接続"
 
@@ -59,11 +59,11 @@ msgstr ""
 "<a %s>Cloudflare Zero Trust</a>ダッシュボードでネットワークを作成および管理で"
 "きます。"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:53
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:76
 msgid "Created At"
 msgstr "作成日"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:79
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:102
 msgid "Data Center"
 msgstr "データ センター"
 
@@ -101,7 +101,7 @@ msgstr "フィルターのレベル:"
 msgid "Grant access to Cloudflared configuration"
 msgstr "Cloudflared 構成へのアクセスを許可"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:52
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:75
 msgid "ID"
 msgstr "ID"
 
@@ -109,6 +109,13 @@ msgstr "ID"
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/log.js:90
 msgid "Info"
 msgstr "情報"
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:46
+msgid ""
+"Listing Cloudflare tunnels requires an account origin certificate "
+"(cert.pem). Token-only remotely managed tunnels do not provide one; use the "
+"Configuration tab for tunnel status."
+msgstr ""
 
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/log.js:85
 #: applications/luci-app-cloudflared/root/usr/share/luci/menu.d/luci-app-cloudflared.json:30
@@ -123,11 +130,11 @@ msgstr "ログの順序:"
 msgid "Logging level"
 msgstr "ログ レベル"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:51
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:74
 msgid "Name"
 msgstr "名前"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:85
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:108
 msgid "No connections"
 msgstr "接続がありません"
 
@@ -139,11 +146,11 @@ msgstr "停止中"
 msgid "Obtain a certificate <a %s>here</a>."
 msgstr "証明書は<a %s>こちら</a>から入手可能です。"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:78
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:101
 msgid "Opened At"
 msgstr ""
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:77
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:100
 msgid "Origin IP"
 msgstr "オリジン IP"
 
@@ -169,8 +176,8 @@ msgid ""
 "The account certificate for your zones authorizing the client to serve as an "
 "Origin for that zone"
 msgstr ""
-"クライアントがゾーンのオリジンとして動作することを許可する、ゾーン用の"
-"アカウント証明書"
+"クライアントがゾーンのオリジンとして動作することを許可する、ゾーン用のアカウ"
+"ント証明書"
 
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/config.js:87
 msgid "The region to which connections are established."
@@ -184,12 +191,19 @@ msgstr "トンネルを作成すると、ダッシュボードにトンネルト
 msgid "Token"
 msgstr "トークン"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:96
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:47
+msgid ""
+"Tunnel listing is unavailable (%s). Use the Configuration tab for service "
+"status."
+msgstr ""
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:50
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:119
 #: applications/luci-app-cloudflared/root/usr/share/luci/menu.d/luci-app-cloudflared.json:22
 msgid "Tunnels"
 msgstr "トンネル"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:48
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:71
 msgid "Tunnels Information"
 msgstr "トンネル情報"
 
@@ -213,6 +227,10 @@ msgstr "警告"
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/config.js:95
 msgid "Warning"
 msgstr "警告"
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:47
+msgid "unknown error"
+msgstr ""
 
 #~ msgid "Down"
 #~ msgstr "停止中"

@@ -8,8 +8,8 @@ msgstr ""
 "luciapplicationsqosify/pl/>\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
-"PO-Revision-Date: 2026-11-07 11:22+0000\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"PO-Revision-Date: 2026-12-07 17:51+0000\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1318
 msgid "\"%s\" is not a value qosify accepts for %s."
@@ -49,9 +49,9 @@ msgid ""
 "%s \"%s\" is not a tc rate — tc refuses the qdisc, so nothing is shaped "
 "although qosify reports the section active"
 msgstr ""
-"%s „%s” nie jest wartością typu „tc rate” — narzędzie tc odrzuca "
-"konfigurację qdisc, więc ruch nie jest kształtowany, mimo że qosify zgłasza "
-"daną sekcję jako aktywną"
+"%s „%s” nie jest przepustowością tc — narzędzie tc odrzuca konfigurację "
+"qdisc, więc ruch nie jest kształtowany, mimo że qosify zgłasza daną sekcję "
+"jako aktywną"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:335
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:338
@@ -128,6 +128,8 @@ msgstr ""
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:437
 msgid "%s is not one plain statement in this section — edit %s directly"
 msgstr ""
+"%s nie stanowi w tej sekcji pojedynczego, prostego stwierdzenia — edytuj %s "
+"bezpośrednio"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:352
 msgid ""
@@ -214,10 +216,16 @@ msgid ""
 "hyphens — qosify 143d71d (snapshots) drops it otherwise, and 24.10 and 25.12 "
 "paste it into a tc command run with sh -c as root"
 msgstr ""
+"%s: %s może zawierać wyłącznie litery, cyfry, spacje, kropki, znaki "
+"podkreślenia oraz myślniki — w przeciwnym razie wersja qosify 143d71d "
+"(snapshots) odrzuca taki ciąg, natomiast wersje 24.10 i 25.12 wstawiają go "
+"do polecenia tc wykonywanego za pomocą sh -c z uprawnieniami użytkownika root"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2084
 msgid "%s: multiqueue is set, but %s has one queue, so qosify uses plain cake"
 msgstr ""
+"%s: włączono obsługę wielokolejkowości, ale %s ma tylko jedną kolejkę, więc "
+"qosify używa standardowego mechanizmu cake"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1215
 msgid "(alias)"
@@ -296,7 +304,7 @@ msgstr "Dodaje narzut <bytes>, gdy overhead_type ma wartość manual"
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:709
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:840
 msgid "Advanced"
-msgstr "Zaawansowane"
+msgstr "Zaawansowany"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2305
 msgid "An empty %s stops all shaping. Continue?"
@@ -344,7 +352,7 @@ msgstr "Zawartość binarna odrzucona"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1631
 msgid "Bytes"
-msgstr ""
+msgstr "Bajty"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:82
 msgid "CAKE diffserv mode"
@@ -487,6 +495,13 @@ msgid ""
 "override only when the DSCP field is zero (as described from qosify c698349; "
 "24.10 and 25.12 do not honour it)."
 msgstr ""
+"Punkty kodowe DSCP: CS0–CS7, AF11–AF43, EF, VA, NQB, LE, DF (wartość NQB "
+"wymaga qosify z czerwca 2026 r.; wersje 24.10 i 25.12 jej nie obsługują). "
+"Akceptowana jest również surowa wartość z zakresu od 0 do 63, a każda nazwa "
+"typu dscp_* może także odnosić się do określonej klasy. Użycie przedrostka + "
+"pozwala na zastąpienie wartości tylko wtedy, gdy pole DSCP wynosi zero "
+"(zgodnie z opisem w qosify c698349; wersje 24.10 i 25.12 nie uwzględniają "
+"tego mechanizmu)."
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:66
 msgid "DSCP value for ICMP packets"
@@ -543,6 +558,12 @@ msgid ""
 "udp CS0, dscp_prio/dscp_bulk/dscp_icmp unset, bulk_trigger_pps/"
 "bulk_trigger_timeout/prio_max_avg_pkt_len 0 (disabled)."
 msgstr ""
+"Domyślne ustawienia stosowane przez qosify w przypadku braku określonego "
+"klucza — dla interfejsu: mode diffserv4, ingress 1, egress 1, nat 1, "
+"host_isolate 1, autorate_ingress 0, multiqueue 0. Dla urządzenia: ustawienia "
+"identyczne, z wyjątkiem nat 0. Ustawienia ogólne: timeout 3600, "
+"dscp_default_tcp/udp CS0, dscp_prio/dscp_bulk/dscp_icmp – nieustawione; "
+"bulk_trigger_pps/bulk_trigger_timeout/prio_max_avg_pkt_len – 0 (wyłączone)."
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1415
 msgid "Description"
@@ -584,7 +605,7 @@ msgstr "Pobierz"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1991
 msgid "Download (ingress)"
-msgstr ""
+msgstr "Pobieranie (ruch przychodzący)"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:823
 msgid "Download bandwidth"
@@ -719,6 +740,8 @@ msgid ""
 "Error: invalid characters in bandwidth or options fields. Use letters, "
 "digits, spaces, dots, underscores and hyphens only."
 msgstr ""
+"Błąd: niedozwolone znaki w polach przepustowości lub opcji. Należy używać "
+"wyłącznie liter, cyfr, spacji, kropek, podkreślników oraz myślników."
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2227
 msgid "Error: name must be a device or interface name"
@@ -844,6 +867,9 @@ msgid ""
 "Match not loaded by qosify on line %s — ports 1-%d, one IPv4/IPv6 address "
 "(no CIDR or %%zone), or dns:, dns_c:, dns_q:"
 msgstr ""
+"Dopasowanie nie zostało wczytane przez qosify w wierszu %s — porty 1-%d, "
+"pojedynczy adres IPv4/IPv6 (bez notacji CIDR ani %%strefy) lub format dns:, "
+"dns_c:, dns_q:"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:69
 msgid "Maximum average packet length for marking a flow as priority"
@@ -853,7 +879,7 @@ msgstr ""
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1629
 msgid "Measure"
-msgstr ""
+msgstr "Pomiar"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:837
 msgid "Minimum packet unit (MPU)"
@@ -879,7 +905,7 @@ msgstr ""
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:832
 msgid "Multiqueue CAKE"
-msgstr ""
+msgstr "Wielokolejkowy CAKE"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:830
 msgid "NAT awareness"
@@ -909,7 +935,7 @@ msgstr "Brak jeszcze ruchu DSCP."
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1881
 msgid "No class traffic yet."
-msgstr ""
+msgstr "Brak jeszcze ruchu w ramach klas."
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1213
 msgid "No classes defined in %s"
@@ -1014,11 +1040,11 @@ msgstr ""
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1631
 msgid "Packets"
-msgstr ""
+msgstr "Pakiety"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2585
 msgid "Port must be 1-%d."
-msgstr ""
+msgstr "Port musi mieścić się w zakresie 1-%d."
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2581
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2584
@@ -1383,7 +1409,7 @@ msgstr "Wyślij i zastosuj"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1991
 msgid "Upload (egress)"
-msgstr ""
+msgstr "Wysyłanie (ruch wychodzący)"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2444
 msgid "Upload and apply"
@@ -1417,6 +1443,8 @@ msgstr "Czas pracy"
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:86
 msgid "Use cake_mq instead of cake on devices with more than one queue"
 msgstr ""
+"W przypadku urządzeń z więcej niż jedną kolejką należy używać cake_mq "
+"zamiast cake"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:838
 msgid "VLAN tags"
@@ -1475,12 +1503,16 @@ msgid ""
 "bandwidth_down does not look like a tc rate (100mbit, 12MBps; leave empty "
 "for unlimited) — passing it through anyway"
 msgstr ""
+"bandwidth_down nie przypomina przepustowości tc (np. 100mbit, 12MBps; "
+"pozostaw puste, aby uzyskać brak ograniczeń) — mimo to przekazuję dalej"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2193
 msgid ""
 "bandwidth_up does not look like a tc rate (100mbit, 12MBps; leave empty for "
 "unlimited) — passing it through anyway"
 msgstr ""
+"bandwidth_up nie przypomina przepustowości tc (np. 100mbit, 12MBps; pozostaw "
+"puste, aby uzyskać brak ograniczeń) — mimo to przekazuję dalej"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1117
 msgid ""
@@ -1566,6 +1598,8 @@ msgstr ""
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:340
 msgid "multiqueue is set, but this qosify.init does not pass it to qosify"
 msgstr ""
+"Wielokolejkowość jest ustawiona, ale skrypt qosify.init nie przekazuje jej "
+"do qosify"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:328
 msgid ""
@@ -1691,7 +1725,7 @@ msgstr "Szablon pakietu qosify"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1634
 msgid "qosify reports packets only per class."
-msgstr ""
+msgstr "qosify raportuje pakiety wyłącznie w podziale na klasy."
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1462
 msgid "qosify-status"
@@ -1749,7 +1783,7 @@ msgstr "łącznie"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/status/include/75_qosify.js:36
 msgid "unlimited"
-msgstr ""
+msgstr "nieograniczona"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1267
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1299
@@ -1760,369 +1794,3 @@ msgstr "wartość"
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/status/include/75_qosify.js:36
 msgid "yes"
 msgstr "tak"
-
-#~ msgid ""
-#~ "%s: %s contains shell metacharacters — qosify runs the tc command with sh "
-#~ "-c as root, so they would break it or be executed"
-#~ msgstr ""
-#~ "%s: %s zawiera metaznaki powłoki — qosify uruchamia polecenie tc za "
-#~ "pomocą sh -c z uprawnieniami roota, więc mogłyby one zakłócić działanie "
-#~ "polecenia lub zostać wykonane"
-
-#~ msgid ""
-#~ "DSCP codepoints: CS0–CS7, AF11–AF43, EF, VA, NQB, LE, DF (NQB needs "
-#~ "qosify from June 2026; 24.10 and 25.12 do not have it). A raw value from "
-#~ "0 to 63 is accepted too, and any dscp_* value may also name a class. "
-#~ "Prefix with + to override only when the DSCP field is zero."
-#~ msgstr ""
-#~ "Punkty kodowe DSCP: CS0–CS7, AF11–AF43, EF, VA, NQB, LE, DF (dla NQB "
-#~ "wymagana jest obsługa qosify od czerwca 2026 r.; wersje 24.10 i 25.12 jej "
-#~ "nie mają). Akceptowana jest również surowa wartość z zakresu 0-63, a "
-#~ "każda wartość dscp_* może także określać klasę. Użyj prefiksu +, aby "
-#~ "zastosować nadpisanie tylko wtedy, gdy pole DSCP ma wartość zero."
-
-#~ msgid ""
-#~ "Defaults qosify applies when a key is absent — interface: mode diffserv4, "
-#~ "ingress 1, egress 1, nat 1, host_isolate 1, autorate_ingress 0. device: "
-#~ "identical except nat 0. defaults: timeout 3600, dscp_default_tcp/udp CS0, "
-#~ "dscp_prio/dscp_bulk/dscp_icmp unset, bulk_trigger_pps/"
-#~ "bulk_trigger_timeout/prio_max_avg_pkt_len 0 (disabled)."
-#~ msgstr ""
-#~ "Domyślne wartości qosify są stosowane, gdy klucz jest nieobecny — "
-#~ "interfejs: mode diffserv4, ingress 1, egress 1, nat 1, host_isolate 1, "
-#~ "autorate_ingress 0. urządzenie: identyczne, z wyjątkiem nat 0. wartości "
-#~ "domyślne: timeout 3600, dscp_default_tcp/udp CS0, dscp_prio/dscp_bulk/"
-#~ "dscp_icmp unset, bulk_trigger_pps/bulk_trigger_timeout/"
-#~ "prio_max_avg_pkt_len 0 (wyłączone)."
-
-#~ msgid ""
-#~ "Error: invalid characters in bandwidth or options fields. Use "
-#~ "alphanumeric, spaces, hyphens, dots, colons only."
-#~ msgstr ""
-#~ "Błąd: niedozwolone znaki w polach przepustowości lub opcji. Należy używać "
-#~ "wyłącznie znaków alfanumerycznych, spacji, myślników, kropek i dwukropków."
-
-#~ msgid ""
-#~ "Match not loaded by qosify on line %s — ports 1-65534, one IPv4/IPv6 "
-#~ "address (no CIDR or %%zone), or dns:, dns_c:"
-#~ msgstr ""
-#~ "Reguła nie została wczytana przez qosify w wierszu %s — porty 1–65534, "
-#~ "jeden adres IPv4/IPv6 (bez CIDR ani %%zone) lub dns:, dns_c:"
-
-#~ msgid "Port must be 1-65534 (qosify rejects 65535)."
-#~ msgstr "Port musi być 1-65534 (qosify odrzuca port 65535)."
-
-#~ msgid ""
-#~ "bandwidth_down does not look like a tc rate (100mbit, 12MBps, unlimited) "
-#~ "— passing it through anyway"
-#~ msgstr ""
-#~ "bandwidth_down nie wygląda na parametr szybkości tc (100mbit, 12MBps, "
-#~ "unlimited) — mimo to przekazuję go dalej"
-
-#~ msgid ""
-#~ "bandwidth_up does not look like a tc rate (100mbit, 12MBps, unlimited) — "
-#~ "passing it through anyway"
-#~ msgstr ""
-#~ "bandwidth_up nie wygląda na parametr szybkości tc (100mbit, 12MBps, "
-#~ "unlimited) — mimo to przekazuję go dalej"
-
-#~ msgid "Invalid CAKE options can stop qosify starting."
-#~ msgstr "Nieprawidłowe opcje CAKE mogą uniemożliwić uruchomienie qosify."
-
-#~ msgid ""
-#~ "Re-runs the daemon's own device pass: every shaped section is looked up "
-#~ "again, one whose device now exists is started and one whose device has "
-#~ "gone is stopped. Nothing is reported back by the call — the result shows "
-#~ "in the Service table on the Overview tab."
-#~ msgstr ""
-#~ "Ponownie uruchamia własny przebieg urządzenia demona: każda sekcja o "
-#~ "określonym kształcie jest ponownie wyszukiwana, uruchamiana jest sekcja, "
-#~ "której urządzenie istnieje, a sekcja, której urządzenie zniknęło, jest "
-#~ "zatrzymywana. Wywołanie nie zwraca żadnych informacji — wynik jest "
-#~ "wyświetlany w tabeli Usługa na karcie Przegląd."
-
-#~ msgid "Restore qosify defaults"
-#~ msgstr "Przywróć domyślne ustawienia qosify"
-
-#~ msgid "%s contains a quote — qosify rejects the whole value"
-#~ msgstr "%s zawiera cudzysłów — qosify odrzuca całą wartość"
-
-#~ msgid "(unnamed section)"
-#~ msgstr "(sekcja bez nazwy)"
-
-#~ msgid "Autorate Ingress"
-#~ msgstr "Automatyczna przepustowość wejścia"
-
-#~ msgid "Available Classes"
-#~ msgstr "Dostępne klasy"
-
-#~ msgid "Backup Current Files"
-#~ msgstr "Utwórz kopię zapasową bieżących plików"
-
-#~ msgid "Bandwidth Down"
-#~ msgstr "Przepustowość pobierania"
-
-#~ msgid "Bandwidth Up"
-#~ msgstr "Przepustowość wysyłania"
-
-#~ msgid "Classification Rules"
-#~ msgstr "Zasady klasyfikacji"
-
-#~ msgid "Clear config editor? Content will not be saved until you click Save."
-#~ msgstr ""
-#~ "Wyczyścić edytor konfiguracji? Zawartość nie zostanie zapisana, dopóki "
-#~ "nie klikniesz „Zapisz”."
-
-#~ msgid "Clear rules editor? Content will not be saved until you click Save."
-#~ msgstr ""
-#~ "Wyczyścić edytor zasad? Zawartość nie zostanie zapisana, dopóki nie "
-#~ "klikniesz „Zapisz”."
-
-#~ msgid "Common shaping settings — written straight to %s, section %s."
-#~ msgstr ""
-#~ "Wspólne ustawienia kształtowania — zapisywane bezpośrednio w %s, sekcja "
-#~ "%s."
-
-#~ msgid "Config Reference"
-#~ msgstr "Odwołanie do konfiguracji"
-
-#~ msgid "Configuration Files"
-#~ msgstr "Pliki konfiguracyjne"
-
-#~ msgid ""
-#~ "DSCP codepoints: CS0–CS7, AF11–AF43, EF, VA, NQB, LE, DF. Any dscp_* "
-#~ "value may also name a class. Prefix with + to override only when the DSCP "
-#~ "field is zero."
-#~ msgstr ""
-#~ "Punkty kodowe DSCP: CS0–CS7, AF11–AF43, EF, VA, NQB, LE, DF. Dowolna "
-#~ "wartość dscp_* może również określać klasę. Prefiks + służy do nadpisania "
-#~ "tylko wtedy, gdy pole DSCP jest równe zero."
-
-#~ msgid "DSCP mapping rules loaded by qosify on startup."
-#~ msgstr "Zasady mapowania DSCP ładowane przez qosify podczas uruchamiania."
-
-#~ msgid "Download current config files before making changes."
-#~ msgstr "Przed wprowadzeniem zmian pobierz aktualne pliki konfiguracyjne."
-
-#~ msgid "Editors reloaded from disk — unsaved editor changes were discarded."
-#~ msgstr ""
-#~ "Edytory zostały ponownie załadowane z dysku — niezapisane zmiany edytora "
-#~ "zostały odrzucone."
-
-#~ msgid "Egress"
-#~ msgstr "Wyjście"
-
-#~ msgid "Egress Options"
-#~ msgstr "Opcje wyjścia"
-
-#~ msgid "Empty config will stop qosify. Continue?"
-#~ msgstr "Pusta konfiguracja zatrzyma qosify. Kontynuować?"
-
-#~ msgid "Enter a section name (alphanumeric/underscore)."
-#~ msgstr "Wpisz nazwę sekcji (alfanumeryczną/podkreśloną)."
-
-#~ msgid "Enter a single IPv6 address (qosify does not accept CIDR)."
-#~ msgstr "Wpisz pojedynczy adres IPv6 (qosify nie akceptuje CIDR)."
-
-#~ msgid "Error: bandwidth_down must look like 100mbit"
-#~ msgstr "Błąd: bandwidth_down musi wyglądać jak 100mbit"
-
-#~ msgid "Error: bandwidth_up must look like 100mbit"
-#~ msgstr "Błąd: bandwidth_up musi wyglądać jak 100mbit"
-
-#~ msgid ""
-#~ "Error: invalid characters in options fields. Use alphanumeric, spaces, "
-#~ "hyphens, dots, colons only."
-#~ msgstr ""
-#~ "Błąd: nieprawidłowe znaki w polach opcji. Używaj tylko znaków "
-#~ "alfanumerycznych, spacji, myślników, kropek i dwukropków."
-
-#~ msgid "Host Isolate"
-#~ msgstr "Izolacja hosta"
-
-#~ msgid "IPv4 address"
-#~ msgstr "Adres IPv4"
-
-#~ msgid "IPv6 address"
-#~ msgstr "Adres IPv6"
-
-#~ msgid "Ingress"
-#~ msgstr "Wejście"
-
-#~ msgid "Ingress Options"
-#~ msgstr "Opcje wejścia"
-
-#~ msgid "Ingress: %s / Egress: %s"
-#~ msgstr "Wejście: %s / Wyjście: %s"
-
-#~ msgid "Init Script"
-#~ msgstr "Skrypt inicjujący"
-
-#~ msgid "Installed"
-#~ msgstr "Zainstalowane"
-
-#~ msgid "Interface Name"
-#~ msgstr "Nazwa interfejsu"
-
-#~ msgid "Invalid rule line: %s"
-#~ msgstr "Nieprawidłowy wiersz zasady: %s"
-
-#~ msgid "NAT"
-#~ msgstr "NAT"
-
-#~ msgid "Netdev Name"
-#~ msgstr "Nazwa netdev"
-
-#~ msgid "No classes defined in /etc/config/qosify"
-#~ msgstr "Brak zdefiniowanych klas w /etc/config/qosify"
-
-#~ msgid "No config defaults section defined"
-#~ msgstr "Brak zdefiniowanej sekcji ustawień domyślnych konfiguracji"
-
-#~ msgid "Not installed"
-#~ msgstr "Niezainstalowane"
-
-#~ msgid "Overhead Bytes"
-#~ msgstr "Bajty narzutu"
-
-#~ msgid "Overhead Type"
-#~ msgstr "Typ narzutu"
-
-#~ msgid "Package"
-#~ msgstr "Pakiet"
-
-#~ msgid "Port must be a number or range (e.g. 4500 or 5060-5061)."
-#~ msgstr "Port musi być liczbą lub zakresem (np. 4500 lub 5060-5061)."
-
-#~ msgid ""
-#~ "Prefix with + to override only when the DSCP field is zero. Ports: "
-#~ "tcp:443, udp:3074, ranges: tcp:5060-5061 (1-65534). DNS: dns:*teams*, "
-#~ "regex: dns:/zoom[0-9]+, CNAME-only: dns_c:. IP: 1.1.1.1, ff01::1"
-#~ msgstr ""
-#~ "Dodaj prefiks +, aby zastąpić tylko wtedy, gdy pole DSCP jest zerowe. "
-#~ "Porty: tcp:443, udp:3074, zakresy: tcp:5060-5061 (1-65534). DNS: "
-#~ "dns:*teams*, wyrażenie regularne: dns:/zoom[0-9]+, tylko CNAME: dns_c:. "
-#~ "IP: 1.1.1.1, ff01::1"
-
-#~ msgid "Queue Mode"
-#~ msgstr "Tryb kolejki"
-
-#~ msgid "Quick Add Config"
-#~ msgstr "Szybkie dodawanie konfiguracji"
-
-#~ msgid "Quick Add Rule"
-#~ msgstr "Szybkie dodawanie zasady"
-
-#~ msgid "Quick Settings"
-#~ msgstr "Szybkie ustawienia"
-
-#~ msgid ""
-#~ "Replaces both config files with qosify defaults, qosify will be disabled."
-#~ msgstr ""
-#~ "Zastępuje oba pliki konfiguracyjne domyślnymi ustawieniami qosify, który "
-#~ "zostanie wyłączony."
-
-#~ msgid "Reset qosify config to defaults?"
-#~ msgstr "Zresetować konfigurację qosify do wartości domyślnych?"
-
-#~ msgid "Reset to Defaults"
-#~ msgstr "Resetuj do ustawień domyślnych"
-
-#~ msgid "Reset to qosify Defaults"
-#~ msgstr "Restetuj do ustawień domyślnych qosify"
-
-#~ msgid "Running"
-#~ msgstr "Uruchomione"
-
-#~ msgid "Same options as class — gives an existing class a second name."
-#~ msgstr ""
-#~ "Takie same opcje jak w przypadku klasy — nadaje istniejącej klasie drugą "
-#~ "nazwę."
-
-#~ msgid ""
-#~ "Same options as interface, but name is a netdev. nat defaults to 0 here "
-#~ "and to 1 for interfaces."
-#~ msgstr ""
-#~ "Opcje są takie same jak w przypadku interfejsu, ale nazwa to netdev. "
-#~ "Domyślna wartość nat wynosi tutaj 0, a dla interfejsów to 1."
-
-#~ msgid ""
-#~ "Section name is the class name that rules and dscp_* values refer to. "
-#~ "value sets ingress and egress together."
-#~ msgstr ""
-#~ "Nazwa sekcji to nazwa klasy, do której odnoszą się zasady i wartości "
-#~ "dscp_*. Wartość ustawia razem wejście i wyjście."
-
-#~ msgid "Select files and click Save & Apply to overwrite and restart qosify."
-#~ msgstr ""
-#~ "Wybierz pliki i kliknij „Zapisz i zastosuj”, aby nadpisać i ponownie "
-#~ "uruchomić qosify."
-
-#~ msgid "Service Controls"
-#~ msgstr "Sterowanie usługą"
-
-#~ msgid "Service Status"
-#~ msgstr "Status usługi"
-
-#~ msgid "UCI configuration — classes, interfaces, defaults."
-#~ msgstr "Konfiguracja UCI — klasy, interfejsy, wartości domyślne."
-
-#~ msgid "Upload Config Files"
-#~ msgstr "Prześlij pliki konfiguracyjne"
-
-#~ msgid "Upload and overwrite config files? qosify will reload."
-#~ msgstr ""
-#~ "Czy przesłać i nadpisać pliki konfiguracyjne? qosify zostanie "
-#~ "przeładowany."
-
-#~ msgid "You have unsaved changes. Leave this tab?"
-#~ msgstr "Masz niezapisane zmiany. Opuścić tę kartę?"
-
-#~ msgid "dns pattern"
-#~ msgstr "wzorzec dns"
-
-#~ msgid "dns regex"
-#~ msgstr "wyrażenie regularne dns"
-
-#~ msgid "dns_c pattern"
-#~ msgstr "wzorzec dns_c"
-
-#~ msgid "dns_c regex"
-#~ msgstr "wyrażenie regularne dns_c"
-
-#~ msgid ""
-#~ "name is the netifd interface. bandwidth applies only where bandwidth_up/"
-#~ "bandwidth_down are unset. overhead and overhead_encap apply only when "
-#~ "overhead_type is manual."
-#~ msgstr ""
-#~ "name jest interfejsem netifd. bandwidth ma zastosowanie tylko wtedy, gdy "
-#~ "bandwidth_up/bandwidth_down nie są ustawione. overhead i overhead_encap "
-#~ "mają zastosowanie tylko wtedy, gdy overhead_type jest manualny."
-
-#~ msgid "only if unset (+)"
-#~ msgstr "tylko jeśli nieustawione (+)"
-
-#~ msgid ""
-#~ "qosify only passes this to CAKE together with Host Isolate — add nat to "
-#~ "Options to force it"
-#~ msgstr ""
-#~ "qosify przekazuje to tylko do CAKE razem z izolowaniem hosta — dodaj nat "
-#~ "do „Opcji”, aby to wymusić"
-
-#~ msgid "required — qosify skips sections with no name"
-#~ msgstr "wymagane — qosify pomija sekcje bez nazwy"
-
-#~ msgid "rules"
-#~ msgstr "zasady"
-
-#~ msgid "tcp port"
-#~ msgstr "port tcp"
-
-#~ msgid "tcp+udp port"
-#~ msgstr "port tcp+udp"
-
-#~ msgid "udp port"
-#~ msgstr "port udp"
-
-#~ msgid "used only when Overhead Type is manual"
-#~ msgstr "używane tylko wtedy, gdy „Typ narzutu” jest manualny"

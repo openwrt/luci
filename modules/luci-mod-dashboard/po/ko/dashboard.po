@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-11-10 03:51+0000\n"
+"PO-Revision-Date: 2026-12-07 17:31+0000\n"
 "Last-Translator: Hyeonjeong Lee <hayden@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/openwrt/"
 "lucimodulesluci-mod-dashboard/ko/>\n"
@@ -10,7 +10,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:36
+msgid "%d DHCPv4 lease"
+msgid_plural "%d DHCPv4 leases"
+msgstr[0] "DHCPv4 임대 %d개"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:37
+msgid "%d DHCPv6 lease"
+msgid_plural "%d DHCPv6 leases"
+msgstr[0] "DHCPv6 임대 %d개"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:99
 msgid "%d clients"
@@ -45,10 +55,6 @@ msgstr "5분: %.2f"
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:324
 msgid "Active"
 msgstr "활성"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:40
-msgid "Active leases"
-msgstr "활성 임대"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:295
 msgid "Architecture"
@@ -88,17 +94,17 @@ msgstr "CPU 사용량"
 msgid "Cached"
 msgstr "캐시"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:53
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:54
 msgid "Center"
-msgstr ""
+msgstr "중앙"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:330
 msgid "Channel"
 msgstr "채널"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:44
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:45
 msgid "Chassis"
-msgstr ""
+msgstr "섀시"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/history.js:56
 msgid "Collecting data..."
@@ -106,7 +112,7 @@ msgstr "데이터 수집 중..."
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:313
 msgid "Component"
-msgstr ""
+msgstr "구성 요소"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:72
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:104
@@ -118,13 +124,13 @@ msgstr ""
 msgid "Connected"
 msgstr "연결"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:31
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:32
 msgid "DDR"
-msgstr ""
+msgstr "DDR"
 
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:8
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:13
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:14
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:19
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:20
 msgid "DHCP Devices"
 msgstr "DHCP 장치"
 
@@ -163,13 +169,13 @@ msgstr "다운로드"
 msgid "Encryption"
 msgstr "암호화"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:33
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:34
 msgid "Ethernet"
-msgstr ""
+msgstr "이더넷"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:55
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:56
 msgid "FMan"
-msgstr ""
+msgstr "FMan"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:300
 msgid "Firmware Version"
@@ -180,9 +186,9 @@ msgstr "펌웨어 버전"
 msgid "GHz"
 msgstr "GHz"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:38
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:39
 msgid "GPU"
-msgstr ""
+msgstr "GPU"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:188
 msgid "GatewayV4"
@@ -192,9 +198,9 @@ msgstr "게이트웨이 IPv4"
 msgid "GatewayV6"
 msgstr "게이트웨이 IPv6"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:41
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:42
 msgid "GbE"
-msgstr ""
+msgstr "GbE"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:26
 msgid "Gbit/s"
@@ -220,13 +226,13 @@ msgstr "시스템 라우팅 상태에 접근 권한 부여"
 msgid "Grant access to wireless status display"
 msgstr "무선 상태 표시에 접근 권한 부여"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:47
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:46
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:217
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:380
 msgid "Hostname"
 msgstr "호스트 이름"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:47
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:46
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:218
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:386
 msgid "IP Address"
@@ -271,9 +277,9 @@ msgstr "Kbit/s"
 msgid "Kernel Version"
 msgstr "커널 버전"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:30
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:31
 msgid "LPASS"
-msgstr ""
+msgstr "LPASS"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:51
 msgid "Live charts"
@@ -293,7 +299,7 @@ msgstr "화면 불러오는 중…"
 msgid "Local Time"
 msgstr "로컬 시간"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:47
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:46
 msgid "MAC"
 msgstr "MAC"
 
@@ -312,33 +318,33 @@ msgstr "메모리"
 msgid "Memory used"
 msgstr "메모리 사용량"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:52
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:53
 msgid "Misc"
-msgstr ""
+msgstr "기타"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:290
 msgid "Model"
 msgstr "모델"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:29
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:30
 msgid "Modem"
-msgstr ""
+msgstr "모뎀"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:39
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:40
 msgid "NPU"
-msgstr ""
+msgstr "NPU"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:28
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:29
 msgid "NSS"
-msgstr ""
+msgstr "NSS"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:121
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:233
 msgid "No RX signal"
 msgstr "RX 신호 없음"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:40
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:53
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:38
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:54
 msgid "No active leases"
 msgstr "활성 임대 없음"
 
@@ -349,7 +355,7 @@ msgstr "수신 데이터 없음"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:283
 msgid "No supported temperature sensors found"
-msgstr ""
+msgstr "지원되는 온도 센서를 찾을 수 없음"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:90
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:115
@@ -374,36 +380,36 @@ msgstr "설정되지 않음 또는 할당된 주소 없음"
 msgid "Not connected"
 msgstr "연결되지 않음"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:43
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:44
 msgid "PHY"
-msgstr ""
+msgstr "PHY"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:290
 msgid "Processor temperature unavailable"
-msgstr ""
+msgstr "프로세서 온도 정보 사용 불가"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:176
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:216
 msgid "Protocol"
 msgstr "프로토콜"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:50
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:51
 msgid "RFA"
-msgstr ""
+msgstr "RFA"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:294
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:310
 msgid "Reading age: %d seconds"
-msgstr ""
+msgstr "측정 경과 시간: %d초"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:47
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:204
 msgid "Resources"
 msgstr "자원"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:56
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:57
 msgid "SEC"
-msgstr ""
+msgstr "SEC"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:219
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:318
@@ -417,31 +423,31 @@ msgstr "저장 및 적용"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:190
 msgid "Select at least one sensor."
-msgstr ""
+msgstr "센서를 1개 이상 선택하세요."
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:191
 msgid "Select no more than %d sensors."
-msgstr ""
+msgstr "센서는 최대 %d개만 선택할 수 있습니다."
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:268
 msgid "Selected temperature sensors are unavailable"
-msgstr ""
+msgstr "선택한 온도 센서 사용 불가"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:97
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:102
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:313
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:57
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:58
 msgid "Sensor"
-msgstr ""
+msgstr "센서"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:54
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:55
 msgid "SerDes"
-msgstr ""
+msgstr "SerDes"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/index.js:261
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/index.js:308
 msgid "Settings"
-msgstr ""
+msgstr "설정"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:221
 #, fuzzy
@@ -454,33 +460,33 @@ msgstr "신호"
 msgid "Signal Strength"
 msgstr "신호 강도"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:22
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:23
 msgid "SoC"
-msgstr ""
+msgstr "SoC"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:311
 msgid "Some temperature sensors are unavailable"
-msgstr ""
+msgstr "일부 온도 센서 사용 불가"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:50
 msgid "Status cards"
 msgstr "상태 카드"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:37
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:38
 msgid "Storage"
-msgstr ""
+msgstr "스토리지"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:182
 msgid "Swap used"
 msgstr "스왑 사용량"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:46
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:47
 msgid "Switch"
-msgstr ""
+msgstr "스위치"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:24
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:317
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:45
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:46
 msgid "System"
 msgstr "시스템"
 
@@ -494,7 +500,7 @@ msgstr "시스템 부하"
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:302
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:313
 msgid "Temperature"
-msgstr ""
+msgstr "온도"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:88
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:172
@@ -502,23 +508,23 @@ msgstr ""
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:225
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:263
 msgid "Temperature history"
-msgstr ""
+msgstr "온도 기록"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:267
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:283
 msgid "Temperature temporarily unavailable"
-msgstr ""
+msgstr "온도 정보 일시 사용 불가"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:89
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:309
 msgid "Temperatures"
-msgstr ""
+msgstr "온도"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:51
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:52
 msgid "Top Glue"
-msgstr ""
+msgstr "Top Glue"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:54
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:55
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:247
 msgid "Total"
 msgstr "합계"
@@ -528,17 +534,17 @@ msgstr "합계"
 msgid "Transferred"
 msgstr "전송량"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:48
-msgid "UBI"
-msgstr ""
-
 #: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:49
+msgid "UBI"
+msgstr "UBI"
+
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:50
 msgid "UBI32"
-msgstr ""
+msgstr "UBI32"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:189
 msgid "Unavailable"
-msgstr ""
+msgstr "사용 불가"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:222
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:240
@@ -558,9 +564,9 @@ msgstr "업로드"
 msgid "Uptime"
 msgstr "가동 시간"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:40
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:41
 msgid "VE"
-msgstr ""
+msgstr "VE"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:39
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:41
@@ -569,15 +575,15 @@ msgstr "WAN 트래픽"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:74
 msgid "Waiting for a new sample..."
-msgstr ""
+msgstr "새 데이터 대기 중..."
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:114
 msgid "Weak"
 msgstr "약함"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:24
+#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:25
 msgid "Wi-Fi"
-msgstr ""
+msgstr "Wi-Fi"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:28
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:37
@@ -630,6 +636,9 @@ msgstr "부하 %.2f"
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:339
 msgid "now"
 msgstr "지금"
+
+#~ msgid "Active leases"
+#~ msgstr "활성 임대"
 
 #~ msgid "Layout"
 #~ msgstr "레이아웃"

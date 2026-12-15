@@ -22,10 +22,10 @@ function handleAction(ev) {
 		return dom.callClassMethod(map, 'save')
 			.then(L.bind(ui.changes.apply, ui.changes))
 			.then(function () {
-				return fs.exec_direct('/etc/init.d/banip', [ev]);
+				return fs.exec('/etc/init.d/banip', [ev]);
 			})
 	} else {
-		return fs.exec_direct('/etc/init.d/banip', [ev]);
+		return fs.exec('/etc/init.d/banip', [ev]);
 	}
 }
 
@@ -83,6 +83,37 @@ function expandPairs(pairs) {
 		result.push(pair);
 	});
 	return result;
+}
+
+/*
+	show the burst limits next to the related rates, e.g.
+	"limit udp: 100" + "burst udp: 5" => "limit udp: 100 (burst 5)"
+	"loglimit rate: 10" + "loglimit burst: 5" => "loglimit: 10 (burst 5)"
+*/
+function mergeBurst(pairs) {
+	const burst = {};
+	const target = function (key) {
+		let m = key && key.match(/^burst (\S+)$/);
+		if (m) {
+			return 'limit ' + m[1];
+		}
+		m = key && key.match(/^(\S+) burst$/);
+		return m ? m[1] + ' rate' : null;
+	};
+	pairs.forEach(function (pair) {
+		const key = target(pair[0]);
+		if (key) {
+			burst[key] = pair[1];
+		}
+	});
+	return pairs.filter(function (pair) {
+		return !target(pair[0]);
+	}).map(function (pair) {
+		if (pair[0] && burst[pair[0]] !== undefined) {
+			return [pair[0].replace(/ rate$/, ''), pair[1] + ' (' + _('burst') + ' ' + burst[pair[0]] + ')'];
+		}
+		return pair;
+	});
 }
 
 function flagChips(text) {
@@ -174,9 +205,9 @@ function stackNodes(pairs, mono) {
 return view.extend({
 	load: function () {
 		return Promise.all([
-			L.resolveDefault(fs.read_direct('/etc/banip/banip.custom.feeds'), ''),
-			L.resolveDefault(fs.read_direct('/etc/banip/banip.feeds'), ''),
-			L.resolveDefault(fs.read_direct('/etc/banip/banip.countries'), ''),
+			L.resolveDefault(fs.read('/etc/banip/banip.custom.feeds'), ''),
+			L.resolveDefault(fs.read('/etc/banip/banip.feeds'), ''),
+			L.resolveDefault(fs.read('/etc/banip/banip.countries'), ''),
 			uci.load('banip').catch(() => 0)
 		]);
 	},
@@ -217,11 +248,11 @@ return view.extend({
 		let parseErrCount = 0;
 		poll.add(function () {
 			return Promise.all([
-				L.resolveDefault(fs.read_direct('/var/run/banIP/banIP.runtime.json'), null),
-				L.resolveDefault(fs.exec_direct('/etc/init.d/banip', ['actual']), '')
+				L.resolveDefault(fs.read('/var/run/banIP/banIP.runtime.json'), null),
+				L.resolveDefault(fs.exec('/etc/init.d/banip', ['actual']), null)
 			]).then(function (results) {
 				const res = results[0];
-				const actual = results[1]?.trim() || '';
+				const actual = results[1]?.stdout?.trim() || '';
 				const status = document.getElementById('status');
 				if (!res || (status && status._banRuntime === res + actual)) {
 					return;
@@ -288,7 +319,7 @@ return view.extend({
 					const uplinks = splitUplinks(info.active_uplink);
 					setText('uplink4', uplinks.v4);
 					setText('uplink6', uplinks.v6);
-					setNodes('nft', stackNodes(expandPairs(parsePairs(info.nft_info)), false));
+					setNodes('nft', stackNodes(mergeBurst(expandPairs(parsePairs(info.nft_info))), false));
 					setNodes('sys', stackNodes(sysPairs(info.system_info), false));
 					setNodes('feeds', feedChips(info.active_feeds));
 					setNodes('flags', flagChips(info.run_flags));
@@ -444,8 +475,7 @@ return view.extend({
 		*/
 		o = s.taboption('general', form.DummyValue, '_sub');
 		o.rawhtml = true;
-		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs a banIP service restart to take effect.') + '</em>'
-			+ '<hr style="width: 200px; height: 1px;" />';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs a banIP service restart to take effect.') + '</em>';
 
 		o = s.taboption('general', form.Flag, 'ban_enabled', _('Enabled'), _('Enable the banIP service.'));
 		o.rmempty = false;
@@ -506,7 +536,7 @@ return view.extend({
 		o.rmempty = true;
 
 		o = s.taboption('general', form.Value, 'ban_triggerdelay', _('Trigger Delay'), _('Additional trigger delay in seconds before banIP processing begins.'));
-		o.placeholder = '10';
+		o.placeholder = '20';
 		o.datatype = 'range(1,300)';
 		o.rmempty = true;
 
@@ -538,8 +568,7 @@ return view.extend({
 		*/
 		o = s.taboption('advanced', form.DummyValue, '_sub');
 		o.rawhtml = true;
-		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs a banIP service restart to take effect.') + '</em>'
-			+ '<hr style="width: 200px; height: 1px;" />';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs a banIP service restart to take effect.') + '</em>';
 
 		o = s.taboption('advanced', form.ListValue, 'ban_nicelimit', _('Nice Level'), _('The selected priority will be used for banIP background processing.'));
 		o.value('-20', _('Highest Priority'));
@@ -610,8 +639,7 @@ return view.extend({
 		*/
 		o = s.taboption('adv_chain', form.DummyValue, '_sub');
 		o.rawhtml = true;
-		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs a banIP service restart to take effect.') + '</em>'
-			+ '<hr style="width: 200px; height: 1px;" />';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs a banIP service restart to take effect.') + '</em>';
 
 		o = s.taboption('adv_chain', form.ListValue, 'ban_nftpriority', _('Chain Priority'), _('Set the NFT chain priority within the banIP table, lower values means higher priority.'));
 		o.value('10');
@@ -658,6 +686,20 @@ return view.extend({
 		o.optional = true;
 		o.rmempty = true;
 
+		o = s.taboption('adv_chain', form.ListValue, 'ban_icmpburstlimit', _('ICMP Burst Limit'), _('Burst size in packets for the ICMP-Threshold. Short spikes up to this size pass before the threshold applies, the limit is shared across all matching WAN traffic.'));
+		o.depends({ ban_icmplimit: '0', '!reverse': true });
+		o.value('5');
+		o.value('10');
+		o.value('25');
+		o.value('50');
+		o.value('100');
+		o.default = '5';
+		o.datatype = 'and(uinteger,min(1))';
+		o.placeholder = _('-- default --');
+		o.create = true;
+		o.optional = true;
+		o.rmempty = true;
+
 		o = s.taboption('adv_chain', form.ListValue, 'ban_synlimit', _('SYN-Threshold'), _('SYN-Threshold in packets per second to prevent WAN-DoS attacks. To disable this safeguard set it to \'0\'.'));
 		o.value('0');
 		o.value('10');
@@ -667,6 +709,20 @@ return view.extend({
 		o.value('500');
 		o.value('1000');
 		o.default = '10';
+		o.placeholder = _('-- default --');
+		o.create = true;
+		o.optional = true;
+		o.rmempty = true;
+
+		o = s.taboption('adv_chain', form.ListValue, 'ban_synburstlimit', _('SYN Burst Limit'), _('Burst size in packets for the SYN-Threshold. Short spikes up to this size pass before the threshold applies, the limit is shared across all matching WAN traffic.'));
+		o.depends({ ban_synlimit: '0', '!reverse': true });
+		o.value('5');
+		o.value('10');
+		o.value('25');
+		o.value('50');
+		o.value('100');
+		o.default = '5';
+		o.datatype = 'and(uinteger,min(1))';
 		o.placeholder = _('-- default --');
 		o.create = true;
 		o.optional = true;
@@ -686,13 +742,26 @@ return view.extend({
 		o.optional = true;
 		o.rmempty = true;
 
+		o = s.taboption('adv_chain', form.ListValue, 'ban_udpburstlimit', _('UDP Burst Limit'), _('Burst size in packets for the UDP-Threshold. Short spikes up to this size pass before the threshold applies, the limit is shared across all matching WAN traffic.'));
+		o.depends({ ban_udplimit: '0', '!reverse': true });
+		o.value('5');
+		o.value('10');
+		o.value('25');
+		o.value('50');
+		o.value('100');
+		o.default = '5';
+		o.datatype = 'and(uinteger,min(1))';
+		o.placeholder = _('-- default --');
+		o.create = true;
+		o.optional = true;
+		o.rmempty = true;
+
 		/*
 			advanced Set settings tab
 		*/
 		o = s.taboption('adv_set', form.DummyValue, '_sub');
 		o.rawhtml = true;
-		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs a banIP service restart to take effect.') + '</em>'
-			+ '<hr style="width: 200px; height: 1px;" />';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs a banIP service restart to take effect.') + '</em>';
 
 		o = s.taboption('adv_set', form.ListValue, 'ban_nftpolicy', _('Set Policy'), _('Set the NFT policy for banIP-related Sets.'));
 		o.value('memory', _('memory'));
@@ -784,8 +853,7 @@ return view.extend({
 		*/
 		o = s.taboption('adv_log', form.DummyValue, '_sub');
 		o.rawhtml = true;
-		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs a banIP service restart to take effect.') + '</em>'
-			+ '<hr style="width: 200px; height: 1px;" />';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs a banIP service restart to take effect.') + '</em>';
 
 		o = s.taboption('adv_log', form.ListValue, 'ban_nftloglevel', _('NFT Log Level'), _('Set the syslog level for NFT logging.'));
 		o.value('emerg', _('emerg'));
@@ -879,9 +947,10 @@ return view.extend({
 		o.optional = true;
 		o.rmempty = true;
 
-		o = s.taboption('adv_log', form.Value, 'ban_remotetoken', _('Remote Token'), _('Token to communicate with the cgi interface.'));
+		o = s.taboption('adv_log', form.Value, 'ban_remotetoken', _('Remote Token'), _('Token to communicate with the cgi interface, at least 16 characters. Remote events are only processed if the \'Remote logging Event\' log term is selected.'));
 		o.depends('ban_remotelog', '1');
-		o.datatype = 'and(minlength(3),maxlength(20))';
+		o.datatype = 'and(minlength(16),maxlength(64))';
+		o.password = true;
 		o.validate = function (section_id, value) {
 			if (!value) {
 				return _('Empty field not allowed');
@@ -899,8 +968,7 @@ return view.extend({
 		*/
 		o = s.taboption('adv_email', form.DummyValue, '_sub');
 		o.rawhtml = true;
-		o.default = '<em style="color:#37c;font-weight:bold;">' + _('To enable email notifications, set up the \'msmtp\' package and specify a valid E-Mail receiver address.') + '</em>'
-			+ '<hr style="width: 200px; height: 1px;" />';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('To enable email notifications, set up the \'msmtp\' package and specify a valid E-Mail receiver address.') + '</em>';
 
 		o = s.taboption('adv_email', form.Flag, 'ban_mailnotification', _('E-Mail Notification'), _('Receive E-Mail notifications with every banIP run.'));
 		o.rmempty = true;
@@ -925,11 +993,13 @@ return view.extend({
 		/*
 			feeds tab
 		*/
+		o = s.taboption('feeds', form.DummyValue, '_feeds_hint');
+		o.rawhtml = true;
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs a banIP service reload to take effect.') + '</em>';
+
 		o = s.taboption('feeds', form.DummyValue, '_sub');
 		o.rawhtml = true;
-		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Changes on this tab needs a banIP service reload to take effect.') + '</em>'
-			+ '<hr style="width: 200px; height: 1px;" />'
-			+ '<em style="color:#37c;font-weight:bold;">' + _('External Blocklist Feeds') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('External Blocklist Feeds') + '</em>';
 
 		if (feeds && Object.keys(feeds).length) {
 			o = s.taboption('feeds', form.MultiValue, 'ban_feed', _('Blocklist Feed'));
@@ -944,7 +1014,7 @@ return view.extend({
 			o.rmempty = true;
 		}
 
-		o = s.taboption('feeds', form.Value, 'ban_authkey', _('Feed Auth-Key'), _('Personal auth-key for feeds with an \'{authkey}\' URL placeholder, e.g. the free abuse.ch key required by the \'urlhaus\' feed.'));
+		o = s.taboption('feeds', form.Value, 'ban_authkey', _('Feed Auth-Key'), _('Personal auth-key for feeds with an \'{authkey}\' URL placeholder, e.g. the free abuse.ch key required by the \'urlhaus\' and \'threatfox\' feed.'));
 		o.password = true;
 		o.validate = function (section_id, value) {
 			if (value && !value.match(/^[A-Za-z0-9_-]+$/)) {
@@ -957,7 +1027,7 @@ return view.extend({
 
 		o = s.taboption('feeds', form.DummyValue, '_feeds1');
 		o.rawhtml = true;
-		o.default = '<hr style="width: 200px; height: 1px;" /><em style="color:#37c;font-weight:bold;">' + _('Country Selection') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Country Selection') + '</em>';
 
 		let err, ccode, rir, country, countries = [];
 		if (result[2] && result[2].trim() !== "") {
@@ -999,7 +1069,7 @@ return view.extend({
 
 		o = s.taboption('feeds', form.DummyValue, '_feeds2');
 		o.rawhtml = true;
-		o.default = '<hr style="width: 200px; height: 1px;" /><em style="color:#37c;font-weight:bold;">' + _('ASN Selection') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('ASN Selection') + '</em>';
 
 		o = s.taboption('feeds', form.DynamicList, 'ban_asn', _('ASNs'), _('Collection of IP addresses based on Autonomous System Numbers.'));
 		o.datatype = 'uinteger';
@@ -1011,7 +1081,7 @@ return view.extend({
 
 		o = s.taboption('feeds', form.DummyValue, '_feeds3');
 		o.rawhtml = true;
-		o.default = '<hr style="width: 200px; height: 1px;" /><em style="color:#37c;font-weight:bold;">' + _('External Allowlist Feeds') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('External Allowlist Feeds') + '</em>';
 
 		if (countries && countries.length) {
 			o = s.taboption('feeds', form.DynamicList, 'ban_allowurl', _('Allowlist Feed URLs'));
@@ -1033,8 +1103,8 @@ return view.extend({
 				if (!value) {
 					return true;
 				}
-				if (!value.match(/^(https?:\/\/)[A-Za-z0-9-]+\.[A-Za-z0-9.-]+(:[0-9]+)?(\/[A-Za-z0-9._\-?&+=:~#%]*)?$/)) {
-					return _('Invalid URL format');
+				if (!value.match(/^(https:\/\/)[A-Za-z0-9-]+\.[A-Za-z0-9.-]+(:[0-9]+)?(\/[A-Za-z0-9._\-\/?&+=:~#%]*)?$/)) {
+					return _('Invalid URL format, only https URLs are allowed');
 				}
 				return true;
 			};
@@ -1042,7 +1112,7 @@ return view.extend({
 
 		o = s.taboption('feeds', form.DummyValue, '_feeds4');
 		o.rawhtml = true;
-		o.default = '<hr style="width: 200px; height: 1px;" /><em style="color:#37c;font-weight:bold;">' + _('Local Feed Settings') + '</em>';
+		o.default = '<em style="color:#37c;font-weight:bold;">' + _('Local Feed Settings') + '</em>';
 
 		o = s.taboption('feeds', form.Flag, 'ban_autoallowlist', _('Auto Allowlist'), _('Automatically add resolved domains and uplink IPs to the local banIP allowlist.'));
 		o.default = 1;
@@ -1069,7 +1139,6 @@ return view.extend({
 		o.rmempty = true;
 
 		o = s.taboption('feeds', form.Value, 'ban_nftexpiry', _('Blocklist Set Expiry'), _('Expiry time for auto added blocklist Set members.'));
-		o.value('30ms');
 		o.value('10s');
 		o.value('1m');
 		o.value('5m');

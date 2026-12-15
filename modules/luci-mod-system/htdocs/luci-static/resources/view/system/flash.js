@@ -15,7 +15,7 @@ const callSystemValidateFirmwareImage = rpc.declare({
 	expect: { '': { valid: false, forceable: true } }
 });
 
-function findStorageSize(procmtd, procpart) {
+function findStorageSize(procmtd, procpart, procmounts) {
 	let kernsize = 0, rootsize = 0, wholesize = 0;
 
 	procmtd.split(/\n/).forEach(function(ln) {
@@ -48,17 +48,36 @@ function findStorageSize(procmtd, procpart) {
 	else if (kernsize > 0 && rootsize > kernsize)
 		return kernsize + rootsize;
 
+	/* Some targets (x86, bcm27xx) mount the first partition of the disk
+	 * sysupgrade writes to on /boot: check against that disk if there is
+	 * one, else against the first whole disk. */
+	const bootpart = procmounts.match(/^\/dev\/(\S+) \/boot /m)?.[1];
+	let bootdisk = '', bootsize = 0;
+
 	procpart.split(/\n/).forEach(function(ln) {
 		const match = ln.match(/^\s*\d+\s+\d+\s+(\d+)\s+(\S+)$/);
 		if (match) {
 			const size = parseInt(match[1], 10);
+			const name = match[2];
 
-			if (!match[2].match(/\d/) && size > 2048 && wholesize == 0)
-				wholesize = size * 1024;
+			/* sda for sda1, nvme0n1 for nvme0n1p1, mmcblk0 for mmcblk0p1 */
+			if (bootpart?.startsWith(name) && /^p?\d+$/.test(bootpart.slice(name.length)) &&
+			    (!bootdisk || name.length < bootdisk.length)) {
+				bootdisk = name;
+				bootsize = size;
+			}
+
+			if (!name.match(/\d/) && size > 2048 && wholesize == 0)
+				wholesize = size;
 		}
 	});
 
-	return wholesize;
+	if (bootsize > 0)
+		wholesize = bootsize;
+
+	/* Sizes are in 1 KiB blocks, rounded down: a disk with an odd number
+	 * of 512 byte sectors holds 512 bytes more than listed. */
+	return wholesize > 0 ? wholesize * 1024 + 512 : 0;
 }
 
 
@@ -376,7 +395,7 @@ return view.extend({
 	render([p_fstat, hostname, procmtd, procpart, procmounts]) {
 		const has_sysupgrade = (p_fstat.type == 'file');
 		const has_rootfs_data = (procmtd.match(/"rootfs_data"/) != null) || (procmounts.match("overlayfs:/overlay / ") != null);
-		const storage_size = findStorageSize(procmtd, procpart);
+		const storage_size = findStorageSize(procmtd, procpart, procmounts);
 		let m, s, o, ss;
 
 		m = new form.JSONMap(mapdata, _('Flash operations'));

@@ -1,18 +1,12 @@
 'use strict';
 'require view';
 'require form';
-'require rpc';
+'require network';
 
 return view.extend({
-	callHostHints: rpc.declare({
-		object: 'luci-rpc',
-		method: 'getHostHints',
-		expect: { '': {} }
-	}),
-
 	load() {
 		return Promise.all([
-			this.callHostHints(),
+			network.fetchHostHints(),
 		]);
 	},
 

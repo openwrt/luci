@@ -1,6 +1,7 @@
 'use strict';
 'require uci';
 'require view';
+'require network';
 'require dawn.dawn-common as dawn';
 
 return view.extend({
@@ -13,7 +14,7 @@ return view.extend({
 			dawn.isDawnRPCAvailable().then(function(isAvailable) {
 				return ( isAvailable ? dawn.callDawnGetNetwork() : null );
 			}),
-			dawn.callHostHints()
+			network.fetchHostHints()
 		]);
 	},
 

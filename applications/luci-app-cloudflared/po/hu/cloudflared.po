@@ -42,12 +42,12 @@ msgstr "Beállítófájl elérési útja"
 msgid "Configuration"
 msgstr "Beállítások"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:76
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:99
 msgid "Connection ID"
 msgstr "Kapcsolatazonosító"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:54
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:90
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:77
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:113
 msgid "Connections"
 msgstr "Kapcsolatok"
 
@@ -59,11 +59,11 @@ msgstr ""
 "Hálózatát a <a %s>Cloudflare Zero Trust</a> irányítópulton hozhatja létre és "
 "kezelheti."
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:53
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:76
 msgid "Created At"
 msgstr "Létrehozva"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:79
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:102
 msgid "Data Center"
 msgstr "Adatközpont"
 
@@ -101,7 +101,7 @@ msgstr "Szűrési szint:"
 msgid "Grant access to Cloudflared configuration"
 msgstr "Hozzáférés engedélyezése az <em>Cloudflared</em> beállításaihoz"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:52
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:75
 msgid "ID"
 msgstr "Azonosító"
 
@@ -109,6 +109,13 @@ msgstr "Azonosító"
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/log.js:90
 msgid "Info"
 msgstr "Információ"
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:46
+msgid ""
+"Listing Cloudflare tunnels requires an account origin certificate "
+"(cert.pem). Token-only remotely managed tunnels do not provide one; use the "
+"Configuration tab for tunnel status."
+msgstr ""
 
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/log.js:85
 #: applications/luci-app-cloudflared/root/usr/share/luci/menu.d/luci-app-cloudflared.json:30
@@ -123,11 +130,11 @@ msgstr "Napló iránya:"
 msgid "Logging level"
 msgstr "Naplózási szint"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:51
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:74
 msgid "Name"
 msgstr "Név"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:85
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:108
 msgid "No connections"
 msgstr "Nincsenek kapcsolatok"
 
@@ -139,11 +146,11 @@ msgstr "Nem fut"
 msgid "Obtain a certificate <a %s>here</a>."
 msgstr "Tanúsítványt <a %s>itt</a> szerezhet be."
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:78
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:101
 msgid "Opened At"
 msgstr "Megnyitva"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:77
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:100
 msgid "Origin IP"
 msgstr "Origin IP-cím"
 
@@ -185,12 +192,19 @@ msgstr ""
 msgid "Token"
 msgstr "Token"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:96
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:47
+msgid ""
+"Tunnel listing is unavailable (%s). Use the Configuration tab for service "
+"status."
+msgstr ""
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:50
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:119
 #: applications/luci-app-cloudflared/root/usr/share/luci/menu.d/luci-app-cloudflared.json:22
 msgid "Tunnels"
 msgstr "Alagutak"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:48
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:71
 msgid "Tunnels Information"
 msgstr "Alagutak adatai"
 
@@ -216,3 +230,7 @@ msgstr "Figyelmeztetés"
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/config.js:95
 msgid "Warning"
 msgstr "Figyelmeztetés"
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:47
+msgid "unknown error"
+msgstr ""

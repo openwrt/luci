@@ -39,12 +39,12 @@ msgstr "ເສັ້ນທາງໄຟລ໌ຕັ້ງຄ່າ"
 msgid "Configuration"
 msgstr "ການຕັ້ງຄ່າ"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:76
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:99
 msgid "Connection ID"
 msgstr "ID ການເຊື່ອມຕໍ່"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:54
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:90
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:77
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:113
 msgid "Connections"
 msgstr "ການເຊື່ອມຕໍ່"
 
@@ -54,11 +54,11 @@ msgid ""
 "dashboard."
 msgstr "ສ້າງ ແລະ ຈັດການເຄືອຂ່າຍຂອງທ່ານໃນໜ້າຄວບຄຸມ <a %s>Cloudflare Zero Trust</a>."
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:53
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:76
 msgid "Created At"
 msgstr "ສ້າງຂຶ້ນເມື່ອ"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:79
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:102
 msgid "Data Center"
 msgstr "ສູນຂໍ້ມູນ (Data Center)"
 
@@ -96,7 +96,7 @@ msgstr "ລະດັບການກັ່ນຕອງ:"
 msgid "Grant access to Cloudflared configuration"
 msgstr "ອະນຸຍາດໃຫ້ເຂົ້າເຖິງການຕັ້ງຄ່າ Cloudflared"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:52
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:75
 msgid "ID"
 msgstr "ID"
 
@@ -104,6 +104,13 @@ msgstr "ID"
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/log.js:90
 msgid "Info"
 msgstr "ຂໍ້ມູນ"
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:46
+msgid ""
+"Listing Cloudflare tunnels requires an account origin certificate "
+"(cert.pem). Token-only remotely managed tunnels do not provide one; use the "
+"Configuration tab for tunnel status."
+msgstr ""
 
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/log.js:85
 #: applications/luci-app-cloudflared/root/usr/share/luci/menu.d/luci-app-cloudflared.json:30
@@ -118,11 +125,11 @@ msgstr "ທິດທາງຂອງບັນທຶກ:"
 msgid "Logging level"
 msgstr "ລະດັບການບັນທຶກ"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:51
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:74
 msgid "Name"
 msgstr "ຊື່"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:85
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:108
 msgid "No connections"
 msgstr "ບໍ່ມີການເຊື່ອມຕໍ່"
 
@@ -134,11 +141,11 @@ msgstr "ບໍ່ເຮັດວຽກ"
 msgid "Obtain a certificate <a %s>here</a>."
 msgstr "ຂໍຮັບໃບຢັ້ງຢືນໄດ້ <a %s>ທີ່ນີ້</a>."
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:78
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:101
 msgid "Opened At"
 msgstr "ເປີດເມື່ອ"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:77
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:100
 msgid "Origin IP"
 msgstr "IP ຕົ້ນທາງ (Origin IP)"
 
@@ -179,12 +186,19 @@ msgstr "ໂທເຄັນທັນເນລຈະສະແດງຢູ່ໃນ
 msgid "Token"
 msgstr "ໂທເຄັນ (Token)"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:96
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:47
+msgid ""
+"Tunnel listing is unavailable (%s). Use the Configuration tab for service "
+"status."
+msgstr ""
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:50
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:119
 #: applications/luci-app-cloudflared/root/usr/share/luci/menu.d/luci-app-cloudflared.json:22
 msgid "Tunnels"
 msgstr "ທັນເນລ (Tunnels)"
 
-#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:48
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:71
 msgid "Tunnels Information"
 msgstr "ຂໍ້ມູນທັນເນລ"
 
@@ -208,6 +222,10 @@ msgstr "ເຕືອນ (Warn)"
 #: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/config.js:95
 msgid "Warning"
 msgstr "ຄຳເຕືອນ"
+
+#: applications/luci-app-cloudflared/htdocs/luci-static/resources/view/cloudflared/tunnels.js:47
+msgid "unknown error"
+msgstr ""
 
 #~ msgid "Down"
 #~ msgstr "ປິດ (Down)"

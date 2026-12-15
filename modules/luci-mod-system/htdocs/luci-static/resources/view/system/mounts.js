@@ -5,6 +5,7 @@
 'require uci';
 'require rpc';
 'require form';
+'require tools.widgets as widgets';
 
 const callBlockDevices = rpc.declare({
 	object: 'luci',
@@ -24,12 +25,47 @@ const callBlockDetect = rpc.declare({
 	expect: { result: false }
 });
 
+function rank_devices(devices) {
+	return Object.keys(devices).sort(function(a, b) {
+		const da = devices[a], db = devices[b];
+		if (Boolean(da.mount) !== Boolean(db.mount))
+			return da.mount ? -1 : 1;
+		const va = /^\/dev\/(dm-|md)/.test(da.dev || '');
+		const vb = /^\/dev\/(dm-|md)/.test(db.dev || '');
+		if (va !== vb)
+			return va ? -1 : 1;
+		return a.localeCompare(b);
+	});
+}
+
+function unique_devices_by(devices, key, skip_mtd) {
+	const seen = new Set();
+	const res = [];
+
+	for (let d of rank_devices(devices)) {
+		const dev = devices[d];
+		if (skip_mtd && String(dev.dev || '').match(/^\/dev\/(mtdblock|ubi|ubiblock)\d/))
+			continue;
+
+		const val = dev[key];
+		const id = (key == 'uuid') ? String(val || '').toLowerCase() : val;
+		if (!val || seen.has(id))
+			continue;
+
+		seen.add(id);
+		res.push(dev);
+	}
+
+	return res;
+}
+
 function device_textvalue(devices, section_id) {
+	const ranked = rank_devices(devices);
 	let v = (uci.get('fstab', section_id, 'uuid') || '').toLowerCase();
-	let e = Object.keys(devices).filter(function(dev) { return (devices[dev].uuid || '-').toLowerCase() == v })[0];
+	let e = ranked.filter(function(dev) { return (devices[dev].uuid || '-').toLowerCase() == v })[0];
 
 	if (v) {
-		this.section.devices[section_id] = devices[e];
+		this.section.devices[section_id] = e ? devices[e] : null;
 
 		if (e && devices[e].size)
 			return E('span', 'UUID: %h (%s, %1024.2mB)'.format(v, devices[e].dev, devices[e].size));
@@ -40,10 +76,10 @@ function device_textvalue(devices, section_id) {
 	}
 
 	v = uci.get('fstab', section_id, 'label');
-	e = Object.keys(devices).filter(function(dev) { return devices[dev].label == v })[0];
+	e = ranked.filter(function(dev) { return devices[dev].label == v })[0];
 
 	if (v) {
-		this.section.devices[section_id] = this.section.devices[section_id] || devices[e];
+		this.section.devices[section_id] = this.section.devices[section_id] || (e ? devices[e] : null);
 
 		if (e && devices[e].size)
 			return E('span', 'Label: %h (%s, %1024.2mB)'.format(v, devices[e].dev, devices[e].size));
@@ -54,10 +90,10 @@ function device_textvalue(devices, section_id) {
 	}
 
 	v = uci.get('fstab', section_id, 'device');
-	e = Object.keys(devices).filter(function(dev) { return devices[dev].dev == v })[0];
+	e = ranked.filter(function(dev) { return devices[dev].dev == v })[0];
 
 	if (v) {
-		this.section.devices[section_id] = this.section.devices[section_id] || devices[e];
+		this.section.devices[section_id] = this.section.devices[section_id] || (e ? devices[e] : null);
 
 		if (e && devices[e].size)
 			return E('span', '%h (%1024.2mB)'.format(v, devices[e].size));
@@ -70,9 +106,15 @@ function device_textvalue(devices, section_id) {
 
 return view.extend({
 	handleDetect(m, ev) {
-		return callBlockDetect()
-			.then(L.bind(uci.unload, uci, 'fstab'))
-			.then(L.bind(m.render, m));
+		return callBlockDetect().then(ok => {
+			if (!ok) {
+				ui.addNotification(null, E('p', _('Failed to generate the mount configuration')));
+				return;
+			}
+
+			uci.unload('fstab');
+			return m.render();
+		});
 	},
 
 	handleMountAll(m, ev) {
@@ -236,11 +278,10 @@ return view.extend({
 		o.value('', _('-- match by uuid --'));
 
 		const devs = Object.keys(devices).sort();
-		for (let d of devs) {
-			const dev = devices[d];
-			if (dev.uuid && dev.size)
+		for (let dev of unique_devices_by(devices, 'uuid')) {
+			if (dev.size)
 				o.value(dev.uuid, '%s (%s, %1024.2mB)'.format(dev.uuid, dev.dev, dev.size));
-			else if (dev.uuid)
+			else
 				o.value(dev.uuid, '%s (%s)'.format(dev.uuid, dev.dev));
 		}
 
@@ -249,11 +290,10 @@ return view.extend({
 		o.depends('uuid', '');
 		o.value('', _('-- match by label --'));
 
-		for (let d of devs) {
-			const dev = devices[d];
-			if (dev.label && dev.size)
+		for (let dev of unique_devices_by(devices, 'label')) {
+			if (dev.size)
 				o.value(dev.label, '%s (%s, %1024.2mB)'.format(dev.label, dev.dev, dev.size));
-			else if (dev.label)
+			else
 				o.value(dev.label, '%s (%s)'.format(dev.label, dev.dev));
 		}
 
@@ -269,7 +309,8 @@ return view.extend({
 				o.value(dev.dev);
 		}
 
-		o = s.taboption('general', form.Value, 'target', _('Mount point'), _('Specifies the directory the device is attached to'));
+		o = s.taboption('general', widgets.FolderSelect, 'target', _('Mount point'), _('Specifies the directory the device is attached to'));
+		o.rootPath = '/mnt';
 		o.value('/', _('Use as root filesystem (/)'));
 		o.value('/overlay', _('Use as external overlay (/overlay)'));
 		o.rmempty = false;
@@ -339,14 +380,10 @@ return view.extend({
 		o.modalonly = true;
 		o.value('', _('-- match by uuid --'));
 
-		for (let d of devs) {
-			const dev = devices[d];
-			if (dev.dev.match(/^\/dev\/(mtdblock|ubi|ubiblock)\d/))
-				continue;
-
-			if (dev.uuid && dev.size)
+		for (let dev of unique_devices_by(devices, 'uuid', true)) {
+			if (dev.size)
 				o.value(dev.uuid, '%s (%s, %1024.2mB)'.format(dev.uuid, dev.dev, dev.size));
-			else if (dev.uuid)
+			else
 				o.value(dev.uuid, '%s (%s)'.format(dev.uuid, dev.dev));
 		}
 
@@ -355,14 +392,10 @@ return view.extend({
 		o.depends('uuid', '');
 		o.value('', _('-- match by label --'));
 
-		for (let d of devs) {
-			const dev = devices[d];
-			if (dev.dev.match(/^\/dev\/(mtdblock|ubi|ubiblock)\d/))
-				continue;
-
-			if (dev.label && dev.size)
+		for (let dev of unique_devices_by(devices, 'label', true)) {
+			if (dev.size)
 				o.value(dev.label, '%s (%s, %1024.2mB)'.format(dev.label, dev.dev, dev.size));
-			else if (dev.label)
+			else
 				o.value(dev.label, '%s (%s)'.format(dev.label, dev.dev));
 		}
 
@@ -372,7 +405,7 @@ return view.extend({
 
 		for (let d of devs) {
 			const dev = devices[d];
-			if (dev.dev.match(/^\/dev\/(mtdblock|ubi|ubiblock)\d/))
+			if (String(dev.dev || '').match(/^\/dev\/(mtdblock|ubi|ubiblock)\d/))
 				continue;
 
 			if (dev.size)

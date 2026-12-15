@@ -207,6 +207,10 @@ function render_modal_status(node, radioNet) {
 
 function format_wifirate(rate) {
 	let s = `${rate.rate / 1000}\xa0${_('Mbit/s')}, ${rate.mhz}\xa0${_('MHz')}`;
+	const generation = network.formatWifiRateGeneration(rate);
+
+	if (generation)
+		s += ', ' + generation;
 
 	if (rate?.ht || rate?.vht) s += [
 		rate?.vht && `, VHT-MCS\xa0${rate?.mcs}`,
@@ -225,8 +229,7 @@ function format_wifirate(rate) {
 	if (rate?.eht) s += [
 		`, EHT-MCS\xa0${rate?.mcs}`,
 		rate?.nss    && `, EHT-NSS\xa0${rate?.nss}`,
-		rate?.eht_gi  && `, EHT-GI\xa0${rate?.eht_gi}`,
-		rate?.eht_dcm && `, EHT-DCM\xa0${rate?.eht_dcm}`
+		rate?.eht_gi && `, EHT-GI\xa0${rate?.eht_gi}`
 	].filter(Boolean).join('');
 
 	return s;
@@ -293,6 +296,36 @@ function add_dependency_permutations(o, deps) {
 	});
 
 	res.forEach(dep => o.depends(dep));
+}
+
+// Default of the management frame protection: the one wifi-scripts use without
+// ieee80211w, i.e. required for SAE, OWE and WPA3-EAP, optional for the mixed
+// modes and, on an EHT (Wi-Fi 7) radio, for the WPA2 modes of an access point,
+// which need it for beacon protection there, disabled otherwise. Like
+// eht_compat_default(), read htmode from the radio's frequency/width widget, so
+// that the default follows a change made in the same modal.
+function ieee80211w_default(section_id) {
+	const dev = uci.get('wireless', section_id, 'device');
+	let htmode = dev ? uci.get('wireless', dev, 'htmode') : null;
+
+	const freq = dev ? this.map.lookupOption('_freq', dev) : null;
+	if (freq)
+		htmode = freq[0].formvalue(dev)?.[0] ?? htmode;
+
+	const optional = [ { encryption: 'sae-mixed' }, { encryption: 'wpa3-mixed' } ];
+
+	if (htmode && htmode.match(/^EHT/))
+		for (const mode of [ 'ap', 'ap-wds' ])
+			for (const encryption of [ 'psk2', 'psk-mixed', 'wpa2' ])
+				optional.push({ mode, encryption });
+
+	this.defaults = {
+		'2': [ { encryption: 'sae' }, { encryption: 'owe' }, { encryption: 'wpa3' } ],
+		'1': optional,
+		'0': []
+	};
+
+	return form.ListValue.prototype.updateDefaultValue.call(this, section_id);
 }
 
 // Default gcmp256/sae_ext_key like the wifi-scripts backend: on only for
@@ -756,8 +789,13 @@ return view.extend({
 					}),
 					E('span', [
 						` ${bss.network.getShortName()} `,
-						E('small', `(${bss.network.getIfname()})`)
-					])
+						E('small', `(${bss.network.getIfname()})`),
+						bss.security ? E('br') : null,
+						bss.security ? E('small', [
+							`${bss.security.akm} · ${bss.security.pairwise_cipher}` +
+							(bss.security.auth_alg == 'ft' ? ` · ${_('FT roam')}` : '')
+						]) : null
+					].filter(Boolean))
 				]),
 				bss.mac,
 				hint,
@@ -1022,6 +1060,9 @@ return view.extend({
 				o.ucisection = s.section;
 
 				if (hwtype == 'mac80211') {
+					o = ss.taboption('general', form.Flag, 'acs_exclude_dfs', _('Exclude DFS channels'), _('Automatic channel selection skips the DFS channels. These need a radar check of 1 to 10 minutes before the access point starts, and the access point has to leave the channel when a radar is detected. Where all 5 GHz channels are DFS channels, no channel is found then.'));
+					o.depends({'_freq': /,5g,auto$/});
+
 					o = ss.taboption('general', form.Flag, 'legacy_rates', _('Allow legacy 802.11b rates'), _('Legacy or badly behaving devices may require legacy 802.11b rates to interoperate. Airtime efficiency may be significantly reduced where these are used. It is recommended to not allow 802.11b rates where possible.'));
 					o.depends({'_freq': '2g', '!contains': true});
 
@@ -2141,11 +2182,7 @@ return view.extend({
 						o.value('2', _('Required'));
 						add_dependency_permutations(o, { mode: ['ap', 'ap-wds', 'sta', 'sta-wds'], encryption: ['owe', 'psk2', 'psk-mixed', 'sae', 'sae-mixed', 'wpa2', 'wpa3', 'wpa3-mixed'] });
 
-						o.defaults = {
-							'2': [{ encryption: 'sae' }, { encryption: 'owe' }, { encryption: 'wpa3' }, { encryption: 'wpa3-mixed' }],
-							'1': [{ encryption: 'sae-mixed'}],
-							'0': []
-						};
+						o.updateDefaultValue = ieee80211w_default;
 
 						o.write = function(section_id, value) {
 							if (value != this.default)
@@ -2261,6 +2298,7 @@ return view.extend({
 					' ',
 					E('button', {
 						'class': 'btn',
+						'data-modal-cancel': true,
 						'click': L.bind(this.handleScanAbort, this)
 					}, _('Dismiss'))
 				])
@@ -2405,25 +2443,33 @@ return view.extend({
 					uci.unset('wireless', radioDev.getName(), 'disabled');
 				}
 
-				const htmodes = radioDev.getHTModes();
+				const radio = radioDev.getName();
+				const htmode = uci.get('wireless', radio, 'htmode');
+				const band = uci.get('wireless', radio, 'band');
+				const keepMode = /^(HE|EHT)/.test(htmode ?? '') &&
+					(band == null || bss.band == null || band === `${bss.band}g`);
 
-				if (bss.vht_operation && htmodes && htmodes.indexOf('VHT20') !== -1) {
-					for (let w = bss.vht_operation.channel_width; w >= 20; w /= 2) {
-						if (htmodes.indexOf('VHT'+w) !== -1) {
-							uci.set('wireless', radioDev.getName(), 'htmode', 'VHT'+w);
-							break;
+				if (!keepMode) {
+					const htmodes = radioDev.getHTModes();
+
+					if (bss.vht_operation && htmodes && htmodes.indexOf('VHT20') !== -1) {
+						for (let w = bss.vht_operation.channel_width; w >= 20; w /= 2) {
+							if (htmodes.indexOf('VHT'+w) !== -1) {
+								uci.set('wireless', radio, 'htmode', 'VHT'+w);
+								break;
+							}
 						}
 					}
-				}
-				else if (bss.ht_operation && htmodes && htmodes.indexOf('HT20') !== -1) {
-					const w = (bss.ht_operation.secondary_channel_offset == 'no secondary') ? 20 : 40;
-					uci.set('wireless', radioDev.getName(), 'htmode', 'HT'+w);
-				}
-				else {
-					uci.unset('wireless', radioDev.getName(), 'htmode');
+					else if (bss.ht_operation && htmodes && htmodes.indexOf('HT20') !== -1) {
+						const w = (bss.ht_operation.secondary_channel_offset == 'no secondary') ? 20 : 40;
+						uci.set('wireless', radio, 'htmode', 'HT'+w);
+					}
+					else {
+						uci.unset('wireless', radio, 'htmode');
+					}
 				}
 
-				uci.set('wireless', radioDev.getName(), 'channel', bss.channel);
+				uci.set('wireless', radio, 'channel', bss.channel);
 
 				section_id = next_free_sid(wifi_sections.length);
 
@@ -2654,7 +2700,7 @@ return view.extend({
 					.then(L.bind(function(hosts_radios_wifis) {
 						const tasks = [];
 
-						hosts_radios_wifis[2].forEach(hrw => tasks.push(hrw.getAssocList()) );
+						hosts_radios_wifis[2].forEach(net => tasks.push(net.getAssocListWithSecurity()));
 
 						return Promise.all(tasks).then(function(data) {
 							hosts_radios_wifis[3] = [];

@@ -455,6 +455,37 @@ const ValidatorFactory = baseclass.extend(/** @lends LuCI.validation.ValidatorFa
 	},
 
 	/**
+	 * Convert a contiguous IPv4 or IPv6 netmask to a prefix length.
+	 * @param {string} mask - Netmask in address notation.
+	 * @param {boolean} [v6=false] - Parse an IPv6 netmask.
+	 * @returns {number|null} Prefix length, or null for an invalid netmask.
+	 */
+	maskToPrefix(mask, v6) {
+		const m = v6 ? this.parseIPv6(mask) : this.parseIPv4(mask);
+
+		if (!m)
+			return null;
+
+		let bits = 0;
+
+		for (let i = 0, z = false; i < m.length; i++) {
+			for (let bit = v6 ? 0x8000 : 0x80; bit; bit >>= 1) {
+				if (m[i] & bit) {
+					if (z)
+						return null;
+
+					bits++;
+				}
+				else {
+					z = true;
+				}
+			}
+		}
+
+		return bits;
+	},
+
+	/**
 	 * Collection of type handlers.
 	 * Each function consumes `this.value` and returns `this.assert` to report errors.
 	 *
@@ -513,15 +544,35 @@ const ValidatorFactory = baseclass.extend(/** @lends LuCI.validation.ValidatorFa
 		/**
 		 * Assert an IPv4 address.
 		 * @function LuCI.validation.ValidatorFactory.types#ip4addr
-		 * @param {string} [nomask] reject a `/x` netmask.
+		 * @param {string} [nomask] reject a `/x` netmask, or allow only an
+		 * optional numeric prefix length when set to `prefixonly`.
+		 * @param {boolean} [netmask] require a contiguous dotted-decimal netmask.
 		 * @returns {@link LuCI.validation.Validator#assert assert()} {boolean}
 		 */
-		ip4addr(nomask) {
-			const re = nomask ? /^(\d+\.\d+\.\d+\.\d+)$/ : /^(\d+\.\d+\.\d+\.\d+)(?:\/(\d+\.\d+\.\d+\.\d+)|\/(\d{1,2}))?$/;
+		ip4addr(nomask, netmask) {
+			const prefixonly = nomask === 'prefixonly';
+			const re = nomask && !prefixonly ? /^(\d+\.\d+\.\d+\.\d+)$/ : /^(\d+\.\d+\.\d+\.\d+)(?:\/(\d+\.\d+\.\d+\.\d+)|\/(\d{1,2}))?$/;
 			const m = this.value.match(re);
+			const message = prefixonly ? _('valid IPv4 address or address with prefix length') :
+				nomask ? _('valid IPv4 address') : _('valid IPv4 address or network');
 
-			return this.assert(m && this.factory.parseIPv4(m[1]) && (m[2] ? this.factory.parseIPv4(m[2]) : (m[3] ? this.apply('ip4prefix', m[3]) : true)),
-				nomask ? _('valid IPv4 address') : _('valid IPv4 address or network'));
+			if (m == null || (prefixonly && m[2]))
+				return this.assert(false, message);
+
+			if (m[2] && netmask && this.factory.maskToPrefix(m[2]) == null)
+				return this.assert(false, _('valid IPv4 netmask'));
+
+			return this.assert(this.factory.parseIPv4(m[1]) && (m[2] ? this.factory.parseIPv4(m[2]) : (m[3] ? this.apply('ip4prefix', m[3]) : true)),
+				message);
+		},
+
+		/**
+		 * Assert a contiguous dotted-decimal IPv4 netmask.
+		 * @function LuCI.validation.ValidatorFactory.types#ip4netmask
+		 * @returns {@link LuCI.validation.Validator#assert assert()} {boolean}
+		 */
+		ip4netmask() {
+			return this.assert(this.factory.maskToPrefix(this.value) != null, _('valid IPv4 netmask'));
 		},
 
 		/**
@@ -766,8 +817,26 @@ const ValidatorFactory = baseclass.extend(/** @lends LuCI.validation.ValidatorFa
 		 */
 		macaddr(multicast) {
 			const m = this.value.match(/^([a-fA-F0-9]{2}):([a-fA-F0-9]{2}:){4}[a-fA-F0-9]{2}$/);
-			return this.assert(m != null && !(+m[1] & 1) == !multicast,
+			return this.assert(m != null && !(parseInt(m[1], 16) & 1) == !multicast,
 				multicast ? _('valid multicast MAC address') : _('valid MAC address'));
+		},
+
+		macrange(multicast) {
+			const value = this.value;
+			const m = value.match(/^((?:[a-fA-F0-9]{2}:){5}[a-fA-F0-9]{2})-((?:[a-fA-F0-9]{2}:){5}[a-fA-F0-9]{2})$/);
+			const message = multicast ? _('valid multicast MAC address range') : _('valid MAC address range');
+
+			if (m == null)
+				return this.assert(false, message);
+
+			const valid = this.apply('macaddr', m[1], [multicast]) &&
+				this.apply('macaddr', m[2], [multicast]);
+			this.value = value;
+			if (!valid)
+				return false;
+
+			// Canonical fixed-width hexadecimal addresses sort in numeric order.
+			return this.assert(m[1].toLowerCase() <= m[2].toLowerCase(), message);
 		},
 
 		/**

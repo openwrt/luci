@@ -3,7 +3,7 @@ include $(TOPDIR)/rules.mk
 PKG_NAME:=ucode-mod-html
 PKG_RELEASE:=1
 PKG_LICENSE:=ISC
-PKG_MAINTAINER:=Jo-Philipp Wich <jo@mein.io>
+PKG_MAINTAINER:=
 
 include $(INCLUDE_DIR)/package.mk
 

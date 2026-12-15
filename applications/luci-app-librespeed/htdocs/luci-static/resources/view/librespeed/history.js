@@ -4,10 +4,6 @@
 'require ui';
 'require librespeed.common as lscommon';
 
-/* The alias comes from the require above; the repo eslint config only
- * knows the stock module names. */
-/* global lscommon */
-
 /* The chart wants every point in the range, but the table must not put
  * thousands of rows into the DOM: a 15-minute schedule kept for 30 days is
  * nearly 3000 measurements. Paging keeps the page responsive without a

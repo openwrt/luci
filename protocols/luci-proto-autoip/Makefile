@@ -10,7 +10,7 @@ LUCI_TITLE:=Support for Avahi IPv4LL configuration
 LUCI_DEPENDS:=+avahi-autoipd
 
 PKG_LICENSE:=Apache-2.0
-PKG_MAINTAINER:=Jo-Philipp Wich <jo@mein.io>
+PKG_MAINTAINER:=
 
 include ../../luci.mk
 

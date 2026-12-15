@@ -3,9 +3,13 @@
 		"description": "Grant UCI access for luci-app-snmpd",
 		"read": {
 			"uci": [ "snmpd" ],
+			"ubus": {
+				"file": [ "exec", "list", "read", "stat" ]
+			},
 			"file": {
-				"/usr/share/snmp/mibs/*": [ "read", "stat" ],
-				"/usr/bin/ldd /usr/sbin/snmpd": [ "exec" ]
+				"/usr/share/snmp/mibs/*": [ "list", "read", "stat" ],
+				"/usr/bin/ldd /usr/sbin/snmpd": [ "exec" ],
+				"/usr/sbin/snmptrapd": [ "list" ]
 			}
 		},
 		"write": {

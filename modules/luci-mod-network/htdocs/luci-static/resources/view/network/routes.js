@@ -106,7 +106,7 @@ return view.extend({
 			o = s.taboption('advanced', form.Value, 'source', _('Source'), _('Specifies the preferred source address when sending to destinations covered by the target')
 				+ '<br/>' + _('This is only used if no default route matches the destination gateway'));
 			o.modalonly = true;
-			o.datatype = (family == 6) ? 'ip6addr' : 'ip4addr';
+			o.datatype = (family == 6) ? 'ip6addr' : 'ip4addr("prefixonly")';
 			for (let nd of netDevs) {
 				const addrs = (family == 6) ? nd.getIP6Addrs() : nd.getIPAddrs();
 				for (let a of addrs)

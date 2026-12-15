@@ -1455,7 +1455,7 @@ const openvpnOptions = [
 		depends: { server: "", "!reverse": true },
 		type: form.Value,
 		name: 'max_routes_per_client',
-		label: _('Allowed maximum of internal')
+		label: _('Allowed maximum of internal routes per client')
 	},
 	{
 		tab: 'push_opt',

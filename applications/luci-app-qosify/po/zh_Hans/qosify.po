@@ -3,13 +3,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_Hans\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Last-Translator: Hosted Weblate user 54392 "
-"<hamburger2048@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Lancer907 <lancer907@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/openwrt/luciapplicationsqosify/zh_Hans/>\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"PO-Revision-Date: 2026-10-25 22:46+0000\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"PO-Revision-Date: 2026-11-26 14:54+0000\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1318
 msgid "\"%s\" is not a value qosify accepts for %s."
@@ -105,7 +104,7 @@ msgstr "%s 不在默认列表中— qosify 不加载它，因此规则标签页�
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:437
 msgid "%s is not one plain statement in this section — edit %s directly"
-msgstr ""
+msgstr "%s 不是这个部分中的一个 plain statement —— 直接编辑 %s"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:352
 msgid ""
@@ -180,10 +179,12 @@ msgid ""
 "hyphens — qosify 143d71d (snapshots) drops it otherwise, and 24.10 and 25.12 "
 "paste it into a tc command run with sh -c as root"
 msgstr ""
+"%s： %s 只能包含字母、数字、点、下划线和连字符—— 不然 qosify 143d71d (快照) "
+"会丢弃它， 24.10 和 25.12 将它粘贴进 tc 命令，通过 sh-c 以 root 权限运行"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2084
 msgid "%s: multiqueue is set, but %s has one queue, so qosify uses plain cake"
-msgstr ""
+msgstr "%s： 设置了多队列，但 %s 有一个队列，因此 qosify 使用 plain cake"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1215
 msgid "(alias)"
@@ -229,6 +230,9 @@ msgid ""
 "its timeout (the defaults timeout when left empty) and a qosify restart "
 "drops it. One on a match from the rules file overrides it until then."
 msgstr ""
+"立即添加到正在运行的 qosify 中，但不会保存：条目会在超时后失效（留空时使用默"
+"认超时时间），重启 qosify 也会使其失效。在此期间，如果规则文件中存在匹配项，"
+"则以规则文件中的规则为准。"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1273
 msgid ""
@@ -300,7 +304,7 @@ msgstr "拒绝了二进制内容"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1631
 msgid "Bytes"
-msgstr ""
+msgstr "字节"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:82
 msgid "CAKE diffserv mode"
@@ -308,11 +312,11 @@ msgstr "CAKE diffserv 模式"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:93
 msgid "CAKE egress options"
-msgstr "CAKE 出口选项"
+msgstr "CAKE 出站选项"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:842
 msgid "CAKE egress options, space separated."
-msgstr "CAKE 出口选项，空格隔开。"
+msgstr "CAKE 出站选项，空格隔开。"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:92
 msgid "CAKE ingress options"
@@ -324,7 +328,7 @@ msgstr "CAKE 入口选项，空格隔开。"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:94
 msgid "CAKE options for ingress + egress"
-msgstr "CAKE 出口+入口选项"
+msgstr "CAKE 出站+入站选项"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:87
 msgid ""
@@ -441,6 +445,10 @@ msgid ""
 "override only when the DSCP field is zero (as described from qosify c698349; "
 "24.10 and 25.12 do not honour it)."
 msgstr ""
+"DSCP 代码点： CS0–CS7, AF11–AF43, EF, VA, NQB, LE, DF （NQB 需要 2026 年 6 月"
+"的 qosify；24.10 和 25.12 没有它）。也接受 0 到 63 的原始值，任何 dscp_* 值也"
+"可以命名一个类。仅在 DSCP 字段为 0 时加上 + 前缀进行覆盖（如 qosify c698349 "
+"所述；24.10 和 25.12 不遵照它）。"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:66
 msgid "DSCP value for ICMP packets"
@@ -452,7 +460,7 @@ msgstr "批量标记的数据包的 DSCP 值"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:74
 msgid "DSCP value for egress"
-msgstr "DSCP 出口值"
+msgstr "DSCP 出站值"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:73
 msgid "DSCP value for ingress"
@@ -460,7 +468,7 @@ msgstr "DSCP 入口值"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:72
 msgid "DSCP value for ingress and egress, where they are not set"
-msgstr "未设置 DSCP 出口值和入口值"
+msgstr "未设置 DSCP 出站和入站值"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:67
 msgid "DSCP value for priority-marked packets"
@@ -495,6 +503,11 @@ msgid ""
 "udp CS0, dscp_prio/dscp_bulk/dscp_icmp unset, bulk_trigger_pps/"
 "bulk_trigger_timeout/prio_max_avg_pkt_len 0 (disabled)."
 msgstr ""
+"没有 key 时应用默认的 qosify —— 接口：mode diffserv4, ingress 1, egress 1, "
+"nat 1, host_isolate 1, autorate_ingress 0, multiqueue 0。设备：除 nat 0 外都"
+"一样。默认：timeout 3600, dscp_default_tcp/udp CS0, dscp_prio/dscp_bulk/"
+"dscp_icmp unset, bulk_trigger_pps/bulk_trigger_timeout/prio_max_avg_pkt_len "
+"0 (disabled)。"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1415
 msgid "Description"
@@ -534,7 +547,7 @@ msgstr "下载"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1991
 msgid "Download (ingress)"
-msgstr ""
+msgstr "下载（入站）"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:823
 msgid "Download bandwidth"
@@ -563,7 +576,7 @@ msgstr ""
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:842
 msgid "Egress CAKE options"
-msgstr "出口 CAKE 选项"
+msgstr "CAKE 出站选项"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2455
 msgid "Empty file"
@@ -593,7 +606,7 @@ msgstr "启用 CAKE 主机隔离"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:81
 msgid "Enable egress shaping"
-msgstr "启用出口整形"
+msgstr "启用出站流量整形"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:80
 msgid "Enable ingress shaping"
@@ -660,6 +673,8 @@ msgid ""
 "Error: invalid characters in bandwidth or options fields. Use letters, "
 "digits, spaces, dots, underscores and hyphens only."
 msgstr ""
+"错误：带宽或选项字段中无效的字符。仅使用字母、数字、空格、点、下划线和连字"
+"符。"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2227
 msgid "Error: name must be a device or interface name"
@@ -781,6 +796,8 @@ msgid ""
 "Match not loaded by qosify on line %s — ports 1-%d, one IPv4/IPv6 address "
 "(no CIDR or %%zone), or dns:, dns_c:, dns_q:"
 msgstr ""
+"qosify 没有在第 %s 行上加载匹配——端口 1-%d， 一个 IPv4/IPv6 地址 (无 CIDR 或 "
+"%%区域)，或 dns:， dns_c:， dns_q："
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:69
 msgid "Maximum average packet length for marking a flow as priority"
@@ -788,7 +805,7 @@ msgstr "将数据流标记为优先的最大平均数据包长度"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1629
 msgid "Measure"
-msgstr ""
+msgstr "测量"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:837
 msgid "Minimum packet unit (MPU)"
@@ -812,7 +829,7 @@ msgstr "第 %s 行上有超过 2 个字段 — qosify 将剩余行读取为 DSCP
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:832
 msgid "Multiqueue CAKE"
-msgstr ""
+msgstr "多队列 CAKE"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:830
 msgid "NAT awareness"
@@ -840,7 +857,7 @@ msgstr "尚无 DSCP 流量。"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1881
 msgid "No class traffic yet."
-msgstr ""
+msgstr "还没有类流量。"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1213
 msgid "No classes defined in %s"
@@ -939,11 +956,11 @@ msgstr ""
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1631
 msgid "Packets"
-msgstr ""
+msgstr "数据包"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2585
 msgid "Port must be 1-%d."
-msgstr ""
+msgstr "端口必须为 1-%d。"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2581
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2584
@@ -1292,7 +1309,7 @@ msgstr "上传并应用"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1991
 msgid "Upload (egress)"
-msgstr ""
+msgstr "上传（出站）"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2444
 msgid "Upload and apply"
@@ -1325,7 +1342,7 @@ msgstr "已运行时长"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:86
 msgid "Use cake_mq instead of cake on devices with more than one queue"
-msgstr ""
+msgstr "在有不止一个队列的设备上使用 cake_mq 而不是 cake"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:838
 msgid "VLAN tags"
@@ -1380,12 +1397,16 @@ msgid ""
 "bandwidth_down does not look like a tc rate (100mbit, 12MBps; leave empty "
 "for unlimited) — passing it through anyway"
 msgstr ""
+"bandwidth_down 看上去不像一个 tc 速率 （100mbit, 12MBps；留空代表无限制）—— "
+"仍然传递它"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2193
 msgid ""
 "bandwidth_up does not look like a tc rate (100mbit, 12MBps; leave empty for "
 "unlimited) — passing it through anyway"
 msgstr ""
+"bandwidth_up 看上去不像一个 tc 速率 （100mbit, 12MBps；留空代表无限制）—— 仍"
+"然传递它"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1117
 msgid ""
@@ -1402,7 +1423,7 @@ msgstr "%s 设备"
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1006
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/status/include/75_qosify.js:76
 msgid "device: %s, ingress: %s, egress: %s"
-msgstr "设备：%s，入口：%s，接口：%s"
+msgstr "设备：%s，入站：%s，出站：%s"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:355
 msgid ""
@@ -1440,7 +1461,7 @@ msgstr "不活跃"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1215
 msgid "ingress %s, egress %s"
-msgstr "入口 %s，出口 %s"
+msgstr "入站 %s，出站 %s"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:348
 msgid "ingress and egress are both 0 — nothing is shaped"
@@ -1466,7 +1487,7 @@ msgstr ""
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:340
 msgid "multiqueue is set, but this qosify.init does not pass it to qosify"
-msgstr ""
+msgstr "设置了多队列，但这个 qosify.init 不把它传给 qosify"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:328
 msgid ""
@@ -1578,7 +1599,7 @@ msgstr "qosify 包模板"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1634
 msgid "qosify reports packets only per class."
-msgstr ""
+msgstr "qosify 只按照类报告数据包。"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1462
 msgid "qosify-status"
@@ -1634,7 +1655,7 @@ msgstr "总计"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/status/include/75_qosify.js:36
 msgid "unlimited"
-msgstr ""
+msgstr "无限制"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1267
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1299
@@ -1645,329 +1666,3 @@ msgstr "值"
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/status/include/75_qosify.js:36
 msgid "yes"
 msgstr "是"
-
-#~ msgid ""
-#~ "%s: %s contains shell metacharacters — qosify runs the tc command with sh "
-#~ "-c as root, so they would break it or be executed"
-#~ msgstr ""
-#~ "%s: %s 包含 shell 元字符— qosify 用 sh -c 以 root 用户身份运行 tc 命令，因"
-#~ "此它们会破坏或执行该命令"
-
-#~ msgid ""
-#~ "DSCP codepoints: CS0–CS7, AF11–AF43, EF, VA, NQB, LE, DF (NQB needs "
-#~ "qosify from June 2026; 24.10 and 25.12 do not have it). A raw value from "
-#~ "0 to 63 is accepted too, and any dscp_* value may also name a class. "
-#~ "Prefix with + to override only when the DSCP field is zero."
-#~ msgstr ""
-#~ "DSCP 代码点: CS0–CS7, AF11–AF43, EF, VA, NQB, LE, DF (NQB 从 26 年 6 月起"
-#~ "需要 qosify; 24.10 和 25.12 没有 qosify). 也接受0~63的原始值，任何 dscp_* "
-#~ "值也可以命名一个类。仅在 DSCP 字段为 0 时在开头加 + 来绕过。"
-
-#~ msgid ""
-#~ "Defaults qosify applies when a key is absent — interface: mode diffserv4, "
-#~ "ingress 1, egress 1, nat 1, host_isolate 1, autorate_ingress 0. device: "
-#~ "identical except nat 0. defaults: timeout 3600, dscp_default_tcp/udp CS0, "
-#~ "dscp_prio/dscp_bulk/dscp_icmp unset, bulk_trigger_pps/"
-#~ "bulk_trigger_timeout/prio_max_avg_pkt_len 0 (disabled)."
-#~ msgstr ""
-#~ "没有密钥时 qosify 应用的默认设置 — 接口：mode diffserv4, ingress 1, "
-#~ "egress 1, nat 1, host_isolate 1, autorate_ingress 0。设备：相同，除了 nat "
-#~ "0。默认： timeout 3600, dscp_default_tcp/udp CS0, dscp_prio/dscp_bulk/"
-#~ "dscp_icmp unset, bulk_trigger_pps/bulk_trigger_timeout/"
-#~ "prio_max_avg_pkt_len 0（禁用）。"
-
-#~ msgid ""
-#~ "Error: invalid characters in bandwidth or options fields. Use "
-#~ "alphanumeric, spaces, hyphens, dots, colons only."
-#~ msgstr ""
-#~ "错误：带宽或选项字段中的无效字符。仅使用字母数字、空格、连字符、点、冒号。"
-
-#~ msgid ""
-#~ "Match not loaded by qosify on line %s — ports 1-65534, one IPv4/IPv6 "
-#~ "address (no CIDR or %%zone), or dns:, dns_c:"
-#~ msgstr ""
-#~ "qosify 未在第 %s 行加载匹配 — 端口 1-65534，一个 IPv4/IPv6 地址（无 CIDR "
-#~ "或 %%zone），或 dns:，dns_c:"
-
-#~ msgid "Port must be 1-65534 (qosify rejects 65535)."
-#~ msgstr "端口必须是 1-65534（qosify 拒绝 65535）。"
-
-#~ msgid ""
-#~ "bandwidth_down does not look like a tc rate (100mbit, 12MBps, unlimited) "
-#~ "— passing it through anyway"
-#~ msgstr ""
-#~ "bandwidth_down 看上去不像 tc 速率 (100mbit, 12MBps, unlimited) — 仍然传递"
-#~ "它"
-
-#~ msgid ""
-#~ "bandwidth_up does not look like a tc rate (100mbit, 12MBps, unlimited) — "
-#~ "passing it through anyway"
-#~ msgstr ""
-#~ "bandwidth_up 看上去不像 tc 速率 (100mbit, 12MBps, unlimited) — 仍然传递它"
-
-#~ msgid "Invalid CAKE options can stop qosify starting."
-#~ msgstr "无效 CAKE 选项可能阻止 qosify 启动。"
-
-#~ msgid "Restore qosify defaults"
-#~ msgstr "恢复 qosify 默认值"
-
-#~ msgid "%s contains a quote — qosify rejects the whole value"
-#~ msgstr "%s 包含一个引号 — qosify 拒绝整个值"
-
-#~ msgid "(unnamed section)"
-#~ msgstr "(未命名部分)"
-
-#~ msgid "Autorate Ingress"
-#~ msgstr "入站自动速率"
-
-#~ msgid "Available Classes"
-#~ msgstr "可用类"
-
-#~ msgid "Backup Current Files"
-#~ msgstr "备份当前文件"
-
-#~ msgid "Bandwidth Down"
-#~ msgstr "下行带宽"
-
-#~ msgid "Bandwidth Up"
-#~ msgstr "上行带宽"
-
-#~ msgid "Classification Rules"
-#~ msgstr "分类规则"
-
-#~ msgid "Clear config editor? Content will not be saved until you click Save."
-#~ msgstr "清空配置编辑器？单击保存前不会保存内容。"
-
-#~ msgid "Clear rules editor? Content will not be saved until you click Save."
-#~ msgstr "清空规则编辑器？单击保存前不会保存内容。"
-
-#~ msgid "Common shaping settings — written straight to %s, section %s."
-#~ msgstr "常见流量整形设置 — 直接写入 %s，%s 部分。"
-
-#~ msgid "Config Reference"
-#~ msgstr "配置参考"
-
-#~ msgid "Configuration Files"
-#~ msgstr "配置文件"
-
-#~ msgid ""
-#~ "DSCP codepoints: CS0–CS7, AF11–AF43, EF, VA, NQB, LE, DF. Any dscp_* "
-#~ "value may also name a class. Prefix with + to override only when the DSCP "
-#~ "field is zero."
-#~ msgstr ""
-#~ "DSCP 代码点：CS0–CS7, AF11–AF43, EF, VA, NQB, LE, DF。任何 dscp_* 值都可命"
-#~ "名一个类。仅在 DSCP 字段为 0 时在前面加 + 符号使其失效。"
-
-#~ msgid "DSCP mapping rules loaded by qosify on startup."
-#~ msgstr "qosify 启动时加载的 DSCP 映射规则。"
-
-#~ msgid "Download current config files before making changes."
-#~ msgstr "做改动前下载当前配置文件。"
-
-#~ msgid "Editors reloaded from disk — unsaved editor changes were discarded."
-#~ msgstr "从磁盘重新加载了编辑器 — 未保存的编辑器更改被丢弃。"
-
-#~ msgid "Egress"
-#~ msgstr "出站"
-
-#~ msgid "Egress Options"
-#~ msgstr "出站选项"
-
-#~ msgid "Empty config will stop qosify. Continue?"
-#~ msgstr "空的配置会让 qosify 停止。继续吗？"
-
-#~ msgid "Enter a section name (alphanumeric/underscore)."
-#~ msgstr "输入部分名称（字母数字/下划线）。"
-
-#~ msgid "Enter a single IPv6 address (qosify does not accept CIDR)."
-#~ msgstr "输入单个 IPv6 地址（qosify 不接受 CIDR）。"
-
-#~ msgid "Error: bandwidth_down must look like 100mbit"
-#~ msgstr "错误：bandwidth_down 看起来必须像是 100mbit"
-
-#~ msgid "Error: bandwidth_up must look like 100mbit"
-#~ msgstr "错误：bandwidth_up 必须看起来像是 100mbit"
-
-#~ msgid ""
-#~ "Error: invalid characters in options fields. Use alphanumeric, spaces, "
-#~ "hyphens, dots, colons only."
-#~ msgstr ""
-#~ "错误：选项字段中有无效字符。只使用字母数字、空格、连字符、点、冒号。"
-
-#~ msgid "Host Isolate"
-#~ msgstr "主机隔离"
-
-#~ msgid "IPv4 address"
-#~ msgstr "IPv4 地址"
-
-#~ msgid "IPv6 address"
-#~ msgstr "IPv6 地址"
-
-#~ msgid "Ingress"
-#~ msgstr "入站"
-
-#~ msgid "Ingress Options"
-#~ msgstr "入站选项"
-
-#~ msgid "Ingress: %s / Egress: %s"
-#~ msgstr "入站：%s / 出站：%s"
-
-#~ msgid "Init Script"
-#~ msgstr "初始化脚本"
-
-#~ msgid "Installed"
-#~ msgstr "已安装"
-
-#~ msgid "Interface Name"
-#~ msgstr "接口名"
-
-#~ msgid "Invalid rule line: %s"
-#~ msgstr "无效的规则行：%s"
-
-#~ msgid "NAT"
-#~ msgstr "NAT"
-
-#~ msgid "Netdev Name"
-#~ msgstr "Netdev 名称"
-
-#~ msgid "No classes defined in /etc/config/qosify"
-#~ msgstr "/etc/config/qosify 中未定义类"
-
-#~ msgid "No config defaults section defined"
-#~ msgstr "未定义配置默认值部分"
-
-#~ msgid "Not installed"
-#~ msgstr "未安装"
-
-#~ msgid "Overhead Bytes"
-#~ msgstr "开销字节"
-
-#~ msgid "Overhead Type"
-#~ msgstr "开销类型"
-
-#~ msgid "Package"
-#~ msgstr "软件包"
-
-#~ msgid "Port must be a number or range (e.g. 4500 or 5060-5061)."
-#~ msgstr "端口须为一个数字或范围（如 4500 或 5060-5061）。"
-
-#~ msgid ""
-#~ "Prefix with + to override only when the DSCP field is zero. Ports: "
-#~ "tcp:443, udp:3074, ranges: tcp:5060-5061 (1-65534). DNS: dns:*teams*, "
-#~ "regex: dns:/zoom[0-9]+, CNAME-only: dns_c:. IP: 1.1.1.1, ff01::1"
-#~ msgstr ""
-#~ "只在 DSCP 字段为 0 时在前面加 + 符号来让值失效。端口： tcp:443, udp:3074, "
-#~ "范围： tcp:5060-5061 (1-65534)。DNS: dns:*teams*, regex: dns:/zoom[0-9]+, "
-#~ "CNAME-only: dns_c:. IP: 1.1.1.1, ff01::1"
-
-#~ msgid "Queue Mode"
-#~ msgstr "队列模式"
-
-#~ msgid "Quick Add Config"
-#~ msgstr "快速添加配置"
-
-#~ msgid "Quick Add Rule"
-#~ msgstr "快速添加规则"
-
-#~ msgid "Quick Settings"
-#~ msgstr "快速设置"
-
-#~ msgid ""
-#~ "Replaces both config files with qosify defaults, qosify will be disabled."
-#~ msgstr "用 qosify 默认设置替换两个配置文件，qosify 将被禁用。"
-
-#~ msgid "Reset qosify config to defaults?"
-#~ msgstr "重置 qosify 配置为默认值？"
-
-#~ msgid "Reset to Defaults"
-#~ msgstr "重置为默认值"
-
-#~ msgid "Reset to qosify Defaults"
-#~ msgstr "重置为 qosify 默认值"
-
-#~ msgid "Running"
-#~ msgstr "运行中"
-
-#~ msgid "Same options as class — gives an existing class a second name."
-#~ msgstr "和类的选项相同 — 给现有类第二个名称。"
-
-#~ msgid ""
-#~ "Same options as interface, but name is a netdev. nat defaults to 0 here "
-#~ "and to 1 for interfaces."
-#~ msgstr ""
-#~ "和接口选项相同，但名称是一个 netdev. nat （此处默认值 0，接口默认值为 "
-#~ "1）。"
-
-#~ msgid ""
-#~ "Section name is the class name that rules and dscp_* values refer to. "
-#~ "value sets ingress and egress together."
-#~ msgstr "部分名称是规则和 dscp_* 值指向的类名。值同时设置入站和出站。"
-
-#~ msgid "Select files and click Save & Apply to overwrite and restart qosify."
-#~ msgstr "选择文件并单击“保存并应用”以覆盖并重启 qosify。"
-
-#~ msgid "Service Controls"
-#~ msgstr "服务控制"
-
-#~ msgid "Service Status"
-#~ msgstr "服务状态"
-
-#~ msgid "UCI configuration — classes, interfaces, defaults."
-#~ msgstr "UCI 配置 — 类、接口、默认值。"
-
-#~ msgid "Upload Config Files"
-#~ msgstr "上传配置文件"
-
-#~ msgid "Upload and overwrite config files? qosify will reload."
-#~ msgstr "上传并覆盖配置文件？qosify 将重新加载。"
-
-#~ msgid "You have unsaved changes. Leave this tab?"
-#~ msgstr "有未保存的更改。离开此标签页？"
-
-#~ msgid "dns pattern"
-#~ msgstr "dns 模式"
-
-#~ msgid "dns regex"
-#~ msgstr "dns 正则表达式"
-
-#~ msgid "dns_c pattern"
-#~ msgstr "dns_c 模式"
-
-#~ msgid "dns_c regex"
-#~ msgstr "dns_c 正则表达式"
-
-#~ msgid ""
-#~ "name is the netifd interface. bandwidth applies only where bandwidth_up/"
-#~ "bandwidth_down are unset. overhead and overhead_encap apply only when "
-#~ "overhead_type is manual."
-#~ msgstr ""
-#~ "名称是 netfid 接口。带宽只应用于未设置 bandwidth_up/bandwidth_down 值的地"
-#~ "方。overhead 和 overhead_encap 只在 overhead_type 为手动时才应用。"
-
-#~ msgid "only if unset (+)"
-#~ msgstr "仅未设置（+）"
-
-#~ msgid ""
-#~ "qosify only passes this to CAKE together with Host Isolate — add nat to "
-#~ "Options to force it"
-#~ msgstr ""
-#~ "qosify 仅将这个和 Host Isolate 一起传递给 CAKE — 添加 nat 到 Options 来强"
-#~ "制它"
-
-#~ msgid "required — qosify skips sections with no name"
-#~ msgstr "必需 — qosify 跳过没有名称的部分"
-
-#~ msgid "rules"
-#~ msgstr "规则"
-
-#~ msgid "tcp port"
-#~ msgstr "tcp 端口"
-
-#~ msgid "tcp+udp port"
-#~ msgstr "tcp+udp 端口"
-
-#~ msgid "udp port"
-#~ msgstr "udp 端口"
-
-#~ msgid "used only when Overhead Type is manual"
-#~ msgstr "只在开销类型是手动时使用"

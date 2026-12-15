@@ -4,12 +4,15 @@
 		"read": {
 			"file": {
 				"/etc/samba/smb.conf.template": [ "read" ],
-				"/usr/sbin/smbd -V": [ "exec" ]
+				"/usr/sbin/smbd -V": [ "exec" ],
+				"/etc/passwd": [ "read" ],
+				"/etc/group": [ "read" ]
 			},
 			"uci": [ "samba4" ]
 		},
 		"write": {
 			"file": {
+				"/bin/mkdir": [ "exec" ],
 				"/etc/samba/smb.conf.template": [ "write" ]
 			},
 			"uci": [ "samba4" ]

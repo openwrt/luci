@@ -1,21 +1,9 @@
 'use strict';
 'require fs';
-'require rpc';
 'require ui';
 'require validation';
 'require view';
-
-const callNetworkInterfaceDump = rpc.declare({
-	object: 'network.interface',
-	method: 'dump',
-	expect: { interface: [] }
-});
-
-const callUfpList = rpc.declare({
-	object: 'fingerprint',
-	method: 'fingerprint',
-	expect: { '': {} }
-});
+'require network';
 
 function applyMask(addr, mask, v6) {
 	const words = v6 ? validation.parseIPv6(addr) : validation.parseIPv4(addr);
@@ -38,14 +26,14 @@ function applyMask(addr, mask, v6) {
 return view.extend({
 	load() {
 		return Promise.all([
-			callNetworkInterfaceDump(),
+			network.fetchInterfaceDump(),
 			L.resolveDefault(fs.exec('/sbin/ip', [ '-4', 'neigh', 'show' ]), { stdout: '' }),
 			L.resolveDefault(fs.exec('/sbin/ip', [ '-4', 'route', 'show', 'table', 'all' ]), { stdout: '' }),
 			L.resolveDefault(fs.exec('/sbin/ip', [ '-4', 'rule', 'show' ]), { stdout: '' }),
 			L.resolveDefault(fs.exec('/sbin/ip', [ '-6', 'neigh', 'show' ]), { stdout: '' }),
 			L.resolveDefault(fs.exec('/sbin/ip', [ '-6', 'route', 'show', 'table', 'all' ]), { stdout: '' }),
 			L.resolveDefault(fs.exec('/sbin/ip', [ '-6', 'rule', 'show' ]), { stdout: '' }),
-			L.hasSystemFeature('ufpd') ? callUfpList() : null
+			network.fetchFingerprints()
 		]);
 	},
 
@@ -88,7 +76,6 @@ return view.extend({
 		for (const line of nbs.trim().split(/\n/)) {
 			const [, addr = null, f = [], state = null] = (line.match(/^([0-9a-f:.]+) (.+) (\S+) *$/) || []);
 			const flags = f?.trim?.().split?.(/\s+/);
-			let vendor;
 
 			if (!addr || !state || addr.match(/^fe[89a-f][0-9a-f]:/))
 				continue;
@@ -98,17 +85,12 @@ return view.extend({
 
 			if (!flags.lladdr)
 				continue;
-			
-			for (let mac in macs) {
-				if (flags.lladdr === mac)
-					vendor = macs[mac].vendor;
-	 		}
 
 			const net = this.getNetworkByDevice(networks, flags.dev, addr, v6 ? 128 : 32, v6);
 
 			res.push([
 				addr,
-				vendor ? flags.lladdr.toUpperCase() + ` (${vendor})` : flags.lladdr.toUpperCase(),
+				network.formatMACAddr(flags.lladdr, macs),
 				E('span', { 'class': 'ifacebadge' }, [ net ? net : '(%s)'.format(flags.dev) ]),
 			]);
 		}

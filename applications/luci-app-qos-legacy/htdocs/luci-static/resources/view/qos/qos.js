@@ -1,20 +1,13 @@
 'use strict';
 'require form';
 'require network';
-'require rpc';
 'require tools.widgets as widgets';
 'require view';
-
-const callHostHints = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getHostHints',
-	expect: { '': {} }
-});
 
 return view.extend({
 	load() {
 		return Promise.all([
-			callHostHints(),
+			network.fetchHostHints(),
 		]);
 	},
 

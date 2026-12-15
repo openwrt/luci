@@ -43,7 +43,8 @@ function parse_args(str) {
 			const m = ismeta(byte);
 
 			if (esc) {
-				if (!m)
+				// Keep backslashes before ordinary characters inside quotes.
+				if (quote && !m && (quote != 34 || byte != 34))
 					push(res, 92);
 
 				push(res, byte);

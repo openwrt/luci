@@ -10,7 +10,7 @@ LUCI_TITLE:=Hard Disk Idle Spin-Down module
 LUCI_DEPENDS:=+luci-base +hd-idle +lsblk
 
 PKG_LICENSE:=Apache-2.0
-PKG_MAINTAINER:=Jo-Philipp Wich <jo@mein.io>
+PKG_MAINTAINER:=
 
 include ../../luci.mk
 

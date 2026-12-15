@@ -923,6 +923,8 @@ return baseclass.extend(/** @lends LuCI.uci.prototype */ {
 				pkgs[conf] = true;
 			}
 
+		const ndeletes = tasks.length;
+
 		if (n)
 			for (const conf in n) {
 				for (const sid in n[conf]) {
@@ -965,7 +967,7 @@ return baseclass.extend(/** @lends LuCI.uci.prototype */ {
 			 use it to assign the returned names of the new sections
 			*/
 			for (let i = 0; i < snew.length; i++)
-				snew[i]['.name'] = responses[i];
+				snew[i]['.name'] = responses[ndeletes + i];
 
 			return self.reorderSections();
 		}).then(() => {

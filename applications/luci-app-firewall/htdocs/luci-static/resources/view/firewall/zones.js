@@ -130,6 +130,13 @@ return view.extend({
 		o.modalonly = true;
 		o.rmempty = false;
 		o.datatype = fw4 ? 'ucifw4zonename' : 'and(ucifw4zonename,maxlength(11))';
+		o.validate = function(section_id, value) {
+			for (const z of uci.sections('firewall', 'zone'))
+				if (z['.name'] != section_id && z.name == value)
+					return _('The zone name is already used by another zone');
+
+			return true;
+		};
 		o.write = function(section_id, formvalue) {
 			const cfgvalue = this.cfgvalue(section_id);
 
@@ -189,7 +196,6 @@ return view.extend({
 			return uci.get('firewall', section_id, 'network');
 		};
 		o.write = function(section_id, formvalue) {
-			const name = uci.get('firewall', section_id, 'name');
 			const cfgvalue = this.cfgvalue(section_id);
 			const oldNetworks = L.toArray(cfgvalue);
 			const newNetworks = L.toArray(formvalue);
@@ -200,7 +206,7 @@ return view.extend({
 			if (oldNetworks.join(' ') == newNetworks.join(' '))
 				return;
 
-			const tasks = [ firewall.getZone(name) ];
+			const tasks = [ firewall.getZone(section_id) ];
 
 			if (Array.isArray(formvalue))
 				for (let netname of newNetworks) {

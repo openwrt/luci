@@ -1,60 +1,12 @@
 'use strict';
-'require dom';
 'require view';
 'require fs';
 'require ui';
 'require uci';
 'require form';
+'require network';
 'require tools.widgets as widgets';
-
-function handleAction(ev) {
-	if (ev === 'restart') {
-		const map = document.querySelector('.cbi-map');
-
-		return dom.callClassMethod(map, 'save')
-			.then(function () {
-				return Promise.all([
-					uci.changes(),
-					fs.exec('/etc/init.d/shunt', ['running'])
-				]);
-			})
-			.then(function (res) {
-				const pending = res[0] && Object.keys(res[0]).length;
-				const running = res[1] && res[1].code === 0;
-
-				if (pending && running) {
-					L.bind(ui.changes.apply, ui.changes)();
-					return null;
-				}
-
-				if (pending) {
-					return uci.apply().then(function () {
-						if (ui.changes.setIndicator) {
-							ui.changes.setIndicator(0);
-						}
-						return fs.exec_direct('/etc/init.d/shunt', [ev]);
-					});
-				}
-				return fs.exec_direct('/etc/init.d/shunt', [ev]);
-			})
-			.catch(function (e) {
-				ui.addNotification(null,
-					E('p', {}, [_('Apply failed: %s').format(e)]), 'error');
-			});
-	}
-	return fs.exec_direct('/etc/init.d/shunt', [ev])
-		.catch(function (e) {
-			ui.addNotification(null,
-				E('p', {}, [_('Action failed: %s').format(e)]), 'error');
-		});
-}
-
-// What the session may not do, it is not offered: the buttons below save
-// the form and run the init script, both of which need the write half of
-// the ACL. LuCI's own Save & Apply goes by the same check.
-function readOnly(m) {
-	return !!m.readonly || L.hasViewPermission() === false;
-}
+'require shunt.common as common';
 
 // `shunt refresh` re-reads the domain and address files in the running
 // daemon; its output is the count and the issues, worth showing as is.
@@ -63,6 +15,23 @@ function validateFile(section_id, value) {
 	if (value && (/\s/.test(value) || (value.charAt(0) !== '/' && value.indexOf('/') !== -1))) {
 		return _('Expecting a bare file name or an absolute path, without whitespace');
 	}
+	return true;
+}
+
+// The rules the daemon applies to a domain pattern, see match.uc: an
+// optional leading `*.` and nothing else of the kind, label aligned, the
+// same charset per label.
+function validateDomain(section_id, value) {
+	let v = String(value || '').trim().toLowerCase().replace(/\.+$/, '');
+
+	if (!v)
+		return true;
+	if (v.indexOf('*.') === 0)
+		v = v.substring(2);
+	if (v.indexOf('*') !== -1)
+		return _('A wildcard is only allowed as a leading *. label');
+	if (v.length > 253 || !/^[a-z0-9_-]{1,63}(\.[a-z0-9_-]{1,63})*$/.test(v))
+		return _('Expecting a domain like example.com or *.example.com');
 	return true;
 }
 
@@ -84,11 +53,14 @@ return view.extend({
 	load: function () {
 		return Promise.all([
 			uci.load('shunt').catch(() => 0),
-			uci.load('network').catch(() => 0)
+			uci.load('network').catch(() => 0),
+			L.resolveDefault(network.getHostHints(), null)
 		]);
 	},
 
-	render: function () {
+	render: function (data) {
+		const hosts = data[2];
+
 		if (!uci.sections('shunt').length) {
 			ui.addNotification(null, E('p', _('No shunt config found!')), 'error');
 			return;
@@ -174,15 +146,28 @@ return view.extend({
 		o.modalonly = true;
 		o.depends('action', 'route');
 
+		o = s.option(form.Flag, 'inbound', _('Inbound Connections'),
+			_('Connections that come in on this policy\'s interfaces - a port forward, a service on the router - answer back through the same interface, also when the default route is elsewhere. Needs no selector of its own.'));
+		o.modalonly = true;
+		o.depends('action', 'route');
+
 		o = s.option(form.DynamicList, 'src', _('Source Addresses'),
 			_('Client addresses or prefixes this policy applies to. Leave empty to apply to every client.'));
 		o.datatype = 'ipaddr';
 		o.modalonly = true;
 
+		if (hosts)
+			for (const [addr, hint] of hosts.getIPHints())
+				o.value(addr, '%s (%s)'.format(addr, hint));
+
 		o = s.option(form.DynamicList, 'src_mac', _('Source MAC Addresses'),
 			_('Client MACs this policy applies to, ORed with the addresses above.'));
 		o.datatype = 'macaddr';
 		o.modalonly = true;
+
+		if (hosts)
+			for (const [mac, hint] of hosts.getMACHints())
+				o.value(mac, '%s (%s)'.format(mac, hint || '?'));
 
 		o = s.option(widgets.DeviceSelect, 'src_dev', _('Source Devices'),
 			_('Everything arriving on these devices, ORed with the client selectors \
@@ -202,6 +187,11 @@ return view.extend({
 		o.datatype = 'or(port, portrange)';
 		o.modalonly = true;
 
+		o = s.option(form.DynamicList, 'sport', _('Source Ports'),
+			_('Single ports or ranges, the port a connection is opened from. Not the replies of a server - see Inbound Connections for those.'));
+		o.datatype = 'or(port, portrange)';
+		o.modalonly = true;
+
 		o = s.option(form.DynamicList, 'dst', _('Destination Addresses'),
 			_('Destination addresses or prefixes to route into this policy.'));
 		o.datatype = 'ipaddr';
@@ -216,8 +206,9 @@ return view.extend({
 
 		o = s.option(form.DynamicList, 'domain', _('Domains'),
 			_('example.com matches that name only, *.example.com matches its \
-				subdomains but not the apex - list both to cover both.'));
+				subdomains but not the apex - list both to cover both. A CDN name the domain points to by CNAME matches as well.'));
 		o.modalonly = true;
+		o.validate = validateDomain;
 
 		o = s.option(form.DynamicList, 'domain_file', _('Domain Files'),
 			_('Files with one domain pattern per line, for large or \
@@ -232,7 +223,8 @@ return view.extend({
 		o.datatype = 'ip4addr';
 		o.modalonly = true;
 
-		o = s.option(form.Value, 'gw6', _('IPv6 Gateway Override'));
+		o = s.option(form.Value, 'gw6', _('IPv6 Gateway Override'),
+			_('The same for IPv6: only when the discovered gateway is wrong, and only for a policy with a single interface.'));
 		o.datatype = 'ip6addr';
 		o.modalonly = true;
 
@@ -240,7 +232,7 @@ return view.extend({
 		s.anonymous = true;
 		s.addremove = false;
 		s.render = L.bind(function () {
-			const ro = readOnly(m) || null;
+			const ro = common.readOnly(m) || null;
 
 			return E('div', { 'class': 'cbi-page-actions' }, [
 				E('button', {
@@ -248,7 +240,7 @@ return view.extend({
 					'style': 'float:none',
 					'disabled': ro,
 					'click': ui.createHandlerFn(this, function () {
-						return handleAction('restart');
+						return common.handleAction('restart');
 					})
 				}, [_('Save & Restart')]),
 				' ',

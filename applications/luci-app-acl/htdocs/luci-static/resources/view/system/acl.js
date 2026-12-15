@@ -3,45 +3,11 @@
 'require dom';
 'require fs';
 'require ui';
-'require rpc';
 'require uci';
 'require form';
 'require tools.widgets as widgets';
-'require tools.password as pwtool';
 
 const aclList = {};
-
-const callSetPassword = rpc.declare({
-	object: 'luci',
-	method: 'setPassword',
-	params: [ 'username', 'password', 'oldpassword', 'rpcd' ],
-	expect: { result: 1 }
-});
-
-function checkPassword(value) {
-	const pw_enabled = uci.get('rpcd', 'policy', 'enabled');
-	const pw_length = uci.get('rpcd', 'policy', 'pw_length');
-	const pw_digits = uci.get('rpcd', 'policy', 'digits');
-	const pw_ul = uci.get('rpcd', 'policy', 'uc_lc');
-	const special = uci.get('rpcd', 'policy', 'special_characters');
-
-	if (!pw_enabled)
-		return true;
-
-	if (pw_length && !pwtool.checkLength(value, pw_length))
-		return _('Policy: min. length of %s characters').format(pw_length);
-
-	if (pw_digits && !pwtool.checkDigits(value))
-		return _('Policy: contain digits');
-
-	if (pw_ul && !pwtool.checkUpperLower(value))
-		return _('Policy: contain uppercase/lowercase');
-
-	if (special && !pwtool.checkSpecialChars(value))
-		return _('Policy: contain special characters');
-
-	return true;
-}
 
 function globListToRegExp(section_id, option) {
 	const list = L.toArray(uci.get('rpcd', section_id, option));
@@ -132,7 +98,7 @@ const cbiACLSelect = form.Value.extend({
 		]);
 
 		Object.keys(aclList).sort().forEach(function(aclGroupName) {
-			const isRequired = (aclGroupName == 'unauthenticated' || aclGroupName == 'luci-base' || aclGroupName == 'luci-mod-status-index');
+			const isRequired = (aclGroupName == 'unauthenticated' || aclGroupName == 'luci-base');
 			const isReadable = (readMatches[0].test(aclGroupName) && !readMatches[1].test(aclGroupName)) || null;
 			const isWritable = (writeMatches[0].test(aclGroupName) && !writeMatches[1].test(aclGroupName)) || null;
 
@@ -196,8 +162,7 @@ return view.extend({
 		return L.resolveDefault(fs.list('/usr/share/rpcd/acl.d'), []).then(function(entries) {
 			const tasks = [
 				L.resolveDefault(fs.stat('/usr/sbin/uhttpd'), null),
-				fs.lines('/etc/passwd'),
-				uci.load('rpcd')
+				fs.lines('/etc/passwd')
 			];
 
 			for (let e of entries)
@@ -208,7 +173,7 @@ return view.extend({
 		});
 	},
 
-	render([has_uhttpd, passwd, uci_rpcd, ...acls]) {
+	render([has_uhttpd, passwd, ...acls]) {
 		ui.addNotification(null, E('p', [
 			_('The LuCI ACL management is in an experimental stage! It does not yet work reliably with all applications')
 		]), 'warning');
@@ -302,17 +267,22 @@ return view.extend({
 					return _('Cannot encrypt plaintext password since uhttpd is not installed.');
 			}
 
-			return checkPassword(value);
+			return true;
 		};
 		o.write = function(section_id, value) {
 			const variant = this.map.lookupOption('_variant', section_id)[0];
-			const user = this.map.lookupOption('username', section_id)[0].formvalue(section_id);
 
 			if (variant.formvalue(section_id) == 'crypted' && value.substring(0, 3) != '$1$')
-				return callSetPassword(user, value, '', true).then(function(success) {
-					if (!success)
-						throw new Error('Failed to create password');
+				return fs.exec('/usr/sbin/uhttpd', [ '-m', value ]).then(function(res) {
+					if (res.code == 0 && res.stdout)
+						uci.set('rpcd', section_id, 'password', res.stdout.trim());
+					else
+						throw new Error(res.stderr);
+				}).catch(function(err) {
+					throw new Error(_('Unable to encrypt plaintext password: %s').format(err.message));
 				});
+
+			uci.set('rpcd', section_id, 'password', value);
 		};
 		o.remove = function() {};
 

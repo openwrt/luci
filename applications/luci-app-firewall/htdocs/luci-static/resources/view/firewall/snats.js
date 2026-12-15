@@ -1,7 +1,7 @@
 'use strict';
 'require view';
 'require ui';
-'require rpc';
+'require network';
 'require uci';
 'require form';
 'require firewall as fwmodel';
@@ -61,17 +61,21 @@ function rule_dest_txt(s) {
 }
 
 function rule_limit_txt(s) {
-	const m = String(uci.get('firewall', s, 'limit')).match(/^(\d+)\/([smhd])\w*$/i);
+	const m = String(uci.get('firewall', s, 'limit')).match(/^[ \t]*(!)?[ \t]*(\d+)\/([smhd])\w*$/i);
 	const l = m ? {
-			num:   +m[1],
-			unit:  ({ s: _('second'), m: _('minute'), h: _('hour'), d: _('day') })[m[2]],
+			num:   +m[2], inv: !!m[1],
+			unit:  ({ s: _('second'), m: _('minute'), h: _('hour'), d: _('day') })[m[3].toLowerCase()],
 			burst: uci.get('firewall', s, 'limit_burst')
 		} : null;
 
 	if (!l)
 		return '';
 
-	return fwtool.fmt(_('Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}'), { limit: l });
+	/* Insert '>' as a node: fwtool.fmt joins markup and assigns innerHTML. */
+	return fwtool.fmt(_('Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per <var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}'), {
+		limit: l,
+		gt: E('span', [ '>' ])
+	});
 }
 
 function rule_target_txt(sid) {
@@ -136,22 +140,10 @@ function validate_opt_family(m, section_id, opt) {
 }
 
 return view.extend({
-	callHostHints: rpc.declare({
-		object: 'luci-rpc',
-		method: 'getHostHints',
-		expect: { '': {} }
-	}),
-
-	callNetworkDevices: rpc.declare({
-		object: 'luci-rpc',
-		method: 'getNetworkDevices',
-		expect: { '': {} }
-	}),
-
 	load() {
 		return Promise.all([
-			this.callHostHints(),
-			this.callNetworkDevices(),
+			network.getHostHints(),
+			network.fetchNetworkDevices(),
 			uci.load('firewall')
 		]);
 	},
@@ -286,6 +278,7 @@ return view.extend({
 		o = s.taboption('general', form.ListValue, 'target', _('Action'));
 		o.modalonly = true;
 		o.default = 'SNAT';
+		o.rmempty = false;
 		o.value('SNAT', _('SNAT - Rewrite to specific source IP or port'));
 		o.value('MASQUERADE', _('MASQUERADE - Automatically rewrite to outbound interface IP'));
 		o.value('ACCEPT', _('ACCEPT - Disable address rewriting'));

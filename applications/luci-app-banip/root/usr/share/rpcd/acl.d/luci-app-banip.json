@@ -7,7 +7,8 @@
 			],
 			"ubus": {
 				"file": [
-					"write"
+					"write",
+					"remove"
 				]
 			},
 			"uci": [
@@ -23,10 +24,7 @@
 				"/etc/banip/banip.custom.feeds": [
 					"write"
 				],
-				"/var/run/banIP/banIP.search": [
-					"write"
-				],
-				"/tmp/run/banIP/banIP.search": [
+				"/tmp/banip.custom.feeds.upload": [
 					"write"
 				],
 				"/var/run/banIP/banIP.report": [
@@ -54,13 +52,15 @@
 		},
 		"read": {
 			"cgi-io": [
-				"download",
 				"exec"
 			],
 			"file": {
 				"/etc/banip/*": [
 					"read",
 					"list"
+				],
+				"/tmp/banip.custom.feeds.upload": [
+					"read"
 				],
 				"/var/run/banIP/banIP.runtime.json": [
 					"read",
@@ -98,7 +98,8 @@
 			"ubus": {
 				"file": [
 					"read",
-					"stat"
+					"stat",
+					"exec"
 				]
 			},
 			"uci": [

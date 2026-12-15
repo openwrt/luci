@@ -459,7 +459,6 @@ return view.extend({
 			}
 			window.location.href = `olsrd6/iface/${sid}`;
 		};
-		ifs.template = 'cbi/tblsection';
 
 		ifs.handleAdd = function (ev) {
 			uci.add('olsrd6', 'Interface');
@@ -493,7 +492,6 @@ return view.extend({
 		};
 
 		let network = ifs.option(form.DummyValue, 'interface', _('Network'));
-		network.template = 'cbi/network_netinfo';
 
 		let mode = ifs.option(form.DummyValue, 'Mode', _('Mode'));
 		mode.cfgvalue = function (section_id) {

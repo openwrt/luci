@@ -13,6 +13,10 @@ return view.extend({
 
 		o = s.option(form.Flag, 'redirect_https', _('Redirect to HTTPS'), _('Enable automatic redirection of <abbr title="Hypertext Transfer Protocol">HTTP</abbr> requests to <abbr title="Hypertext Transfer Protocol Secure">HTTPS</abbr> port.'));
 		o.rmempty = false;
+		o.cfgvalue = function() {
+			const value = this.super('cfgvalue', arguments);
+			return ['1', 'on', 'true', 'yes', 'enabled'].includes(value) ? this.enabled : this.disabled;
+		};
 
 		return m.render();
 	}

@@ -97,6 +97,15 @@ function checkUpload(data) {
 }
 
 /*
+	read and parse a JSON file via ubus, rejects on read or parse errors
+*/
+function readJSON(path) {
+	return fs.read(path).then(function (content) {
+		return JSON.parse(content);
+	});
+}
+
+/*
 	notification handler
 */
 function notify(message, type) {
@@ -138,13 +147,13 @@ function plainInput(option) {
 
 return view.extend({
 	load: function () {
-		return L.resolveDefault(fs.read_direct(feedFile, 'json'), null);
+		return L.resolveDefault(readJSON(feedFile), null);
 	},
 
 	handleEdit: function (map, ev) {
 		if (ev === 'upload') {
 			return ui.uploadFile(uploadFile).then(function () {
-				return L.resolveDefault(fs.read_direct(uploadFile, 'json'), null).then(function (data) {
+				return L.resolveDefault(readJSON(uploadFile), null).then(function (data) {
 					const error = checkUpload(data);
 					if (error) {
 						return fs.remove(uploadFile).finally(function () {
@@ -161,7 +170,8 @@ return view.extend({
 		}
 
 		if (ev === 'download') {
-			return fs.read_direct(feedFile, 'blob').then(function (blob) {
+			return fs.read(feedFile).then(function (content) {
+				const blob = new Blob([content], { 'type': 'application/json' });
 				const url = window.URL.createObjectURL(blob);
 				const date = new Date();
 				const name = 'banip.custom.feeds_%04d-%02d-%02d.json'.format(date.getFullYear(), date.getMonth() + 1, date.getDate());
@@ -174,7 +184,7 @@ return view.extend({
 		}
 
 		if (ev === 'fill') {
-			return fs.read_direct('/etc/banip/banip.feeds', 'json').then(function (content) {
+			return readJSON('/etc/banip/banip.feeds').then(function (content) {
 				return fs.write(feedFile, JSON.stringify(content, null, 4)).then(function () {
 					location.reload();
 				});

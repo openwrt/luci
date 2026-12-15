@@ -41,6 +41,8 @@
 	In the code st is the data obtained from the JSON call
 */
 
+const pollClasses = Promise.all([ L.require('poll'), L.require('request') ]);
+
 function TablePooler (time, jsonurl, getparams, div_id, callback) {
 	this.div_id = div_id;
 	this.div = document.getElementById(div_id);
@@ -50,7 +52,13 @@ function TablePooler (time, jsonurl, getparams, div_id, callback) {
 	this.time = time;
 
 	this.start = function(){
-		XHR.poll(this.time, this.jsonurl, this.getparams, function(x, st){
+		pollClasses.then(([ poll, request ]) => poll.add(() => request.get(this.jsonurl, { query: this.getparams }).then((res) => {
+			let st = null;
+			try {
+				st = res.json();
+			}
+			catch (e) {}
+
 			let data = this.callback(st);
 			let content, rowDiv, rowId, cellDiv, cellId;
 			for (let i = 0; i < data.length; i++){
@@ -78,7 +86,7 @@ function TablePooler (time, jsonurl, getparams, div_id, callback) {
 					cellDiv.innerHTML = content;
 				}
 			}
-		}.bind(this));
+		}), this.time));
 	}
 
 

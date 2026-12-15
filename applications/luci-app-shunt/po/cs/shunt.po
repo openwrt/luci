@@ -10,11 +10,11 @@ msgstr ""
 "PO-Revision-Date: 2026-11-05 10:41+0000\n"
 "X-Generator: Weblate 2026.11.2.dev0\n"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:420
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:372
 msgid "%d name(s) every %ds"
 msgstr "%d názvů každých %ds"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:209
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:161
 msgid ""
 "%d of %d observed responses were not used. That is normal: the observer sees "
 "every answer on the network, and only the ones for a domain you routed are "
@@ -48,17 +48,16 @@ msgstr "%ds"
 msgid "(limit)"
 msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:257
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:127
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:209
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:78
 msgid "Action"
 msgstr "Akce"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:62
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:48
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:48
 msgid "Action failed: %s"
 msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:107
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:58
 msgid "Add policy"
 msgstr "Přidat zásadu"
 
@@ -70,7 +69,7 @@ msgstr "Adresa"
 msgid "Address begins with …"
 msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:524
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:476
 msgid ""
 "Addresses that answer ICMP echo, reachable through every policy interface - "
 "public resolvers are the usual choice. Every interface a route policy uses "
@@ -85,24 +84,23 @@ msgstr ""
 "budou používat náhradní dokud nezačne znovu odpovídat. Nevyplněné znamená "
 "žádné sledování – viz README."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:141
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:93
 msgid "Answer carried no usable address"
 msgstr "Odpověď nenesla žádnou použitelnou adresu"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:204
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:156
 msgid "Answers used for a policy"
 msgstr "Odpovědi použité jako zásada"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:56
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:42
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:42
 msgid "Apply failed: %s"
 msgstr "Uplatnění se nezdařilo: %s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:164
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:115
 msgid "Block the traffic (killswitch)"
 msgstr "Blokovat provoz (nouzový vypínač)"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:131
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:82
 msgid "Bypass - leave the traffic alone"
 msgstr "Obejití – nechat provoz být"
 
@@ -110,7 +108,7 @@ msgstr "Obejití – nechat provoz být"
 msgid "Bytes routed"
 msgstr "Bajtů směrováno"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:493
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:445
 msgid ""
 "Ceiling in seconds for a learned address in its Set. An address learned from "
 "a DNS answer expires with the TTL of that answer, clamped to the range 60 to "
@@ -122,7 +120,7 @@ msgstr ""
 "této hodnotě; dotazovaná adresa použije tuto hodnotu. Ponechte dost nad "
 "intervalem dotazování."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:183
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:134
 msgid "Client MACs this policy applies to, ORed with the addresses above."
 msgstr ""
 "MAC adresy klientů, na které je tato zásada uplatňována, plus (přes logické "
@@ -132,7 +130,7 @@ msgstr ""
 msgid "Client Selectors"
 msgstr "Výběry klientů"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:178
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:129
 msgid ""
 "Client addresses or prefixes this policy applies to. Leave empty to apply to "
 "every client."
@@ -140,64 +138,64 @@ msgstr ""
 "Adresy klientů nebo předpony pro které tato zásada platí. Pokud na každého "
 "klienta, nevyplňujte."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:149
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:101
 msgid "Compression pointer in the question"
 msgstr "Předmětný ukazatel na kompresi"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:472
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:424
 msgid "DNS Observer Settings"
 msgstr "Nastavení pro DNS Observer"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:199
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:151
 msgid "DNS responses observed on %s since the service started"
 msgstr "DNS odpovědi pozorované na %s od okamžiku spuštění služby"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:479
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:431
 msgid "Debug Logging"
 msgstr "Zaznamenávání ladících informací"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:210
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:161
 msgid "Destination Address Files"
 msgstr "Soubory cílové adresy"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:205
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:156
 msgid "Destination Addresses"
 msgstr "Cílové adresy"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:200
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:151
 msgid "Destination Ports"
 msgstr "Cílové porty"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:206
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:157
 msgid "Destination addresses or prefixes to route into this policy."
 msgstr "Cílové adresy nebo předpony pro směrování do této zásady."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:222
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:173
 msgid "Domain Files"
 msgstr "Doménové soubory"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:139
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:91
 msgid "Domain is in no policy"
 msgstr "Doména není zásada"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:217
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:168
 msgid "Domains"
 msgstr "Domény"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:476
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:428
 msgid "Enable the shunt service."
 msgstr "Povolit službu shunt."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:475
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:122
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:427
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:73
 msgid "Enabled"
 msgstr "Povoleno"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:143
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:95
 msgid "Error reply, e.g. NXDOMAIN"
 msgstr "Chybová odpověď, např. NXDOMAIN"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:100
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:51
 msgid ""
 "Evaluated top to bottom - the first policy a packet matches wins. Within one "
 "policy the selectors are ANDed: source plus domain means only that client, "
@@ -207,7 +205,7 @@ msgstr ""
 "rámci jedné zásady jsou nástroje pro výběr spojené logickým AND: zdroj plus "
 "doména znamená pouze takový klient a pouze tamty domény."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:188
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:139
 msgid ""
 "Everything arriving on these devices, ORed with the client selectors above - "
 "a whole guest network or VLAN, in IPv4 and IPv6 alike, whatever prefix it "
@@ -219,7 +217,7 @@ msgstr ""
 "už dostane jakoukoli předponu. Ne vlastní provoz směrovače. Pro domény, "
 "přidejte také zařízení k pozorovaným zařízením."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:64
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:15
 msgid "Expecting a bare file name or an absolute path, without whitespace"
 msgstr ""
 "Očekáván holý název souboru nebo úplný popis umístění, bez prázdného znaku"
@@ -228,23 +226,23 @@ msgstr ""
 msgid "Expires"
 msgstr "Platnost skončí"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:161
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:113
 msgid "Extension header chain too long"
 msgstr "Příliš dlouhý řetěz hlavičky rozšíření"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:163
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:114
 msgid "Fall through to the normal uplink"
 msgstr "Náhradně propadnou na normální nadřazené připojení"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:263
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:215
 msgid "Fallback"
 msgstr "Náhradní"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:160
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:111
 msgid "Fallback Behavior"
 msgstr "Náhradní chování"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:211
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:162
 msgid ""
 "Files with one address or prefix per line, IPv4 and IPv6 mixed, for large "
 "published ranges. A bare name lives under /tmp/shunt, an absolute path is "
@@ -255,7 +253,7 @@ msgstr ""
 "úplný popis umístění je použit tak, jak zadán. Po změně souboru, ho níže "
 "znovu načtěte."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:223
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:174
 msgid ""
 "Files with one domain pattern per line, for large or community-maintained "
 "lists. A bare name lives under /tmp/shunt, an absolute path is used as "
@@ -268,11 +266,11 @@ msgstr ""
 "pozorovatelem, nikdy dotazovány; poté, co se soubor změnil, níže znovu "
 "načtěte."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:156
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:108
 msgid "Frame ends mid-structure"
 msgstr "Rámec končí vprostřed struktury"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:471
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:423
 msgid "General Settings"
 msgstr "Obecná nastavení"
 
@@ -280,45 +278,45 @@ msgstr "Obecná nastavení"
 msgid "Grant access to LuCI app shunt"
 msgstr "Udělit přístup k LuCI aplikaci shunt"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:448
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:473
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:400
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:425
 msgid "Health Tracking"
 msgstr "Sledování vitálnosti"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:160
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:112
 msgid "IP fragment"
 msgstr "IP fragment"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:229
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:180
 msgid "IPv4 Gateway Override"
 msgstr "Přebití IPv4 brány"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:235
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:186
 msgid "IPv6 Gateway Override"
 msgstr "Přebití IPv6 brány"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:159
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:111
 msgid "Inconsistent IP header length"
 msgstr "Nejednotná délka IP záhlaví"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:163
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:115
 msgid "Inconsistent UDP length"
 msgstr "Nejednotná délka UDP"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:258
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:136
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:210
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:87
 msgid "Interface"
 msgstr "Rozhraní"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:169
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:120
 msgid "Keep Local Traffic"
 msgstr "Ponechat lokální provoz"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:507
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:459
 msgid "Learned Address Limit"
 msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:443
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:395
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:171
 msgid "Learned addresses"
 msgstr "Naučené adresy"
@@ -331,7 +329,7 @@ msgstr ""
 msgid "Learned addresses (%d)"
 msgstr "Naučené adresy (%d)"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:480
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:432
 msgid ""
 "Log every observed DNS answer and every set write. Useful for a bug report, "
 "noisy in normal operation - on a router running adblock roughly half of all "
@@ -342,27 +340,27 @@ msgstr ""
 "je spuštěný adblock je zhruba polovina odpovědí chybové odpovědi a pro "
 "každou z nich je vytvořen řádek."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:483
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:435
 msgid "Manage rp_filter"
 msgstr "Spravovat rp_filter"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:259
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:211
 msgid "Mark"
 msgstr "Značka"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:492
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:444
 msgid "Maximum Entry Lifetime"
 msgstr "Maximální životnost položky"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:147
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:99
 msgid "Message ends mid-structure"
 msgstr "Zpráva končí vprostřed struktury"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:148
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:100
 msgid "Message too long"
 msgstr "Příliš dlouhá zpráva"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:508
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:460
 msgid ""
 "Most addresses one learned Set holds, per policy and address family. An "
 "address beyond it is not learned until older ones expire and takes the "
@@ -371,15 +369,15 @@ msgid ""
 "reaches it."
 msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:152
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:104
 msgid "Name has a byte outside a-z 0-9 - _"
 msgstr "Část názvu není z a-z 0-9 - _"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:151
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:103
 msgid "Name too long"
 msgstr "Příliš dlouhý název"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:157
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:109
 msgid "Neither IPv4 nor IPv6"
 msgstr "Ani IPv4, ani IPv6"
 
@@ -391,32 +389,32 @@ msgstr "Zatím žádné záznamy událostí, související s %s!"
 msgid "No client is selected, so every client is covered."
 msgstr "Nevybrán žádný klient, takže je pokryt každý klient."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:74
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:25
 msgid "No output"
 msgstr "Žádný výstup"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:251
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:203
 msgid "No policy is active."
 msgstr "Není aktivní žádná zásada."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:325
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:93
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:277
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:44
 msgid "No shunt config found!"
 msgstr "Nenalezena žádná nastavení pro shunt!"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:162
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:114
 msgid "Not UDP"
 msgstr "Ne UDP"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:144
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:96
 msgid "Not a response"
 msgstr "Není odpověď"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:140
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:92
 msgid "Not an address query"
 msgstr "Nejedná se o dotaz na adresu"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:146
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:98
 msgid "Not exactly one question"
 msgstr "Ne právě jeden dotaz"
 
@@ -428,11 +426,11 @@ msgstr ""
 "Zatím ještě nic nenaučeno. Služba tyto vyplní ze svého cyklu dotazování a z "
 "pozorovaných DNS odpovědí."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:517
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:469
 msgid "Observed Devices"
 msgstr "Pozorovaná zařízení"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:230
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:181
 msgid ""
 "Only needed when the gateway discovered from netifd is wrong, and only for a "
 "policy with a single interface. Point to point interfaces need no gateway at "
@@ -447,21 +445,21 @@ msgstr "Přehled"
 msgid "Packets routed"
 msgstr "Paketů směrováno"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:512
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:464
 msgid "Passive DNS Observer"
 msgstr "Pasivní DNS pozorovatel"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:99
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:50
 #: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:31
 msgid "Policies"
 msgstr "Zásady"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:256
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:208
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:178
 msgid "Policy"
 msgstr "Zásada"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:332
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:284
 msgid ""
 "Policy based routing by mac, source, destination and domain. For further "
 "information please check the %s."
@@ -469,15 +467,15 @@ msgstr ""
 "Směrování založené na zásadách podle mac adresy, zdroje, cíle a domény. "
 "Ohledně dalších informací se podívejte do %s."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:446
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:398
 msgid "Poll"
 msgstr "Dotazovat"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:487
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:439
 msgid "Poll Interval"
 msgstr "Interval dotazování"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:523
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:475
 msgid "Probe Targets"
 msgstr "Cíle sondy"
 
@@ -485,15 +483,15 @@ msgstr "Cíle sondy"
 msgid "Processing Log"
 msgstr "Zpracovávání záznamu událostí"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:194
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:145
 msgid "Protocols"
 msgstr "Protokoly"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:153
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:104
 msgid "Proxy Port"
 msgstr "Port proxy"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:513
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:465
 msgid ""
 "Read DNS answers as they pass the LAN device, whichever resolver produced "
 "them. Required for wildcard domains, which cannot be resolved ahead of time."
@@ -502,7 +500,7 @@ msgstr ""
 "překlad vytvoří. Vyžaduje domény se zástupnými znaky, které není možné "
 "překládat předem."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:153
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:105
 msgid "Record length does not fit the type"
 msgstr "Délka záznamu se nehodí k typu"
 
@@ -510,36 +508,36 @@ msgstr "Délka záznamu se nehodí k typu"
 msgid "Refresh"
 msgstr "Aktualizovat"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:262
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:213
 msgid "Refresh List Files"
 msgstr "Znovu načíst soubory seznamu"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:79
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:30
 msgid "Refresh failed: %s"
 msgstr "Aktualizace se nezdařila: %s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:306
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:258
 msgid "Rejected settings"
 msgstr "Odmítnutá nastavení"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:150
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:102
 msgid "Reserved label type"
 msgstr "Vyhrazený typ popisku"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:195
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:146
 msgid "Restrict to tcp, udp or both. A port without a protocol covers both."
 msgstr ""
 "Omezit na tcp, udp nebo obojí. Port bez uvedení protokolu pokrývá obojí."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:397
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:349
 msgid "Reverse path filtering is strict"
 msgstr "Filtrování opačné cesty je striktní"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:130
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:81
 msgid "Route into a policy interface"
 msgstr "Trasa do rozhraní zásady"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:128
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:79
 msgid ""
 "Route the selected traffic into the interface below, bypass it - a bypass "
 "policy marks nothing and exempts the traffic from every policy after it - or "
@@ -549,24 +547,28 @@ msgstr ""
 "obejití nic neoznačuje a vyjímá provoz ze všech zásad po ní – nebo ho "
 "předává na transparentní proxy na směrovači."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:262
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:214
 msgid "Routes"
 msgstr "Trasy"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:261
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:213
 msgid "Rules"
 msgstr "Pravidla"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:550
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:253
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:502
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:204
 msgid "Save & Restart"
 msgstr "Uložit a restartovat"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:488
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:440
 msgid "Seconds between poll cycles."
 msgstr "Sekund mezi cykly dotazování."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:438
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:90
+msgid "Sent into the router, not an answer to a client"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:390
 msgid "Service"
 msgstr "Služba"
 
@@ -575,7 +577,7 @@ msgstr "Služba"
 msgid "Set Reporting"
 msgstr "Nastavit hlášení"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:484
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:436
 msgid ""
 "Set rp_filter to 2 on shunt's own policy interfaces, at start and when one "
 "comes up."
@@ -583,11 +585,11 @@ msgstr ""
 "Nastavit rp_filter na 2 na rozhraních zásady vlastních pro shunt, při "
 "spuštění a když je takové nahozeno."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:468
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:420
 msgid "Settings"
 msgstr "Nastavení"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:501
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:453
 msgid ""
 "Should be at least twice the poll interval (%d), otherwise entries expire "
 "between cycles."
@@ -595,7 +597,7 @@ msgstr ""
 "Mělo by být alespoň dvojnásobkem intervalu dotazování (%d), jinak bude "
 "platnost položek končit mezi cykly."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:201
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:152
 msgid ""
 "Single ports or ranges like 8000-8080, ANDed with the addresses below. Ports "
 "alone select that traffic from every client."
@@ -604,15 +606,15 @@ msgstr ""
 "AND) s níže uvedenými adresami. Porty samotné vybírá takový provoz z každého "
 "klienta."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:177
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:128
 msgid "Source Addresses"
 msgstr "Zdrojové adresy"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:187
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:138
 msgid "Source Devices"
 msgstr "Zdrojová zařízení"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:182
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:133
 msgid "Source MAC Addresses"
 msgstr "Zdrojová MAC adresy"
 
@@ -620,11 +622,11 @@ msgstr "Zdrojová MAC adresy"
 msgid "Static Destinations"
 msgstr "Statické cíle"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:542
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:494
 msgid "Stop"
 msgstr "Zastavit"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:399
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:351
 msgid ""
 "Strict rp_filter will drop shunt's marked traffic on %s. Set rp_filter to 2 "
 "on the policy interface, enable rp_filter_manage to have shunt do it, or "
@@ -634,11 +636,11 @@ msgstr ""
 "rp_filter na 2 na rozhraní zásady, povolte rp_filter_manage aby to dělalo "
 "shunt, nebo ho uvolněte v rámci celého stroje – viz README."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:260
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:212
 msgid "Table"
 msgstr "Tabulka"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:518
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:470
 msgid ""
 "The LAN device the DNS answers cross on their way to the clients, normally "
 "br-lan. One entry per network segment, see the README."
@@ -646,7 +648,7 @@ msgstr ""
 "LAN zařízení na kterém DNS odpovídá napříč jejich cestou ke klientům – běžně "
 "br-lan. Pro každý segment sítě zvlášť položka – viz README."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:137
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:88
 msgid ""
 "The device or logical interface this policy routes into. A netifd name is "
 "resolved to its device; any other device name is used as entered. Several "
@@ -655,7 +657,7 @@ msgid ""
 "answering; running connections stay where they started."
 msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:154
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:105
 msgid ""
 "The port the transparent proxy listens on, for tcp and udp. It must listen "
 "on loopback or on the wildcard address. Needs kmod-nft-tproxy."
@@ -668,7 +670,7 @@ msgstr ""
 msgid "The syslog output, pre-filtered for messages related to: %s"
 msgstr "Výstup ze syslog – předfiltrované ohledně zpráv souvisejících s: %s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:308
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:260
 msgid ""
 "These entries were skipped. Everything else was applied - a rejected entry "
 "never takes the service down."
@@ -676,15 +678,15 @@ msgstr ""
 "Tyto položky byly přeskočeny. Vše ostatní bylo uplatněno – odmítnutá položka "
 "nikdy službu neshodí."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:154
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:106
 msgid "Too many answers"
 msgstr "Příliš mnoho odpovědí"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:158
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:110
 msgid "Too many stacked VLAN tags"
 msgstr "Příliš mnoho navrstvených VLAN šťítků"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:170
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:121
 msgid ""
 "Traffic to networks the routing table already has a route for - your other "
 "subnets, your static routes - stays on the normal path instead of entering "
@@ -694,19 +696,19 @@ msgstr ""
 "podsítě, statické trasy – zůstává na normální cestě namísto vstoupení do "
 "rozhraní zásady. Toto vypínejte pouze pro neprodyšné nouzové odstavení."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:132
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:83
 msgid "Transparent proxy on the router"
 msgstr "Transparentní proxy na směrovači"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:145
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:97
 msgid "Truncated response"
 msgstr "Oříznutá odpověď"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:440
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:392
 msgid "Version"
 msgstr "Verze"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:161
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:112
 msgid ""
 "What new traffic does when the interface is down or, for a transparent "
 "proxy, when nothing listens on its port."
@@ -722,7 +724,7 @@ msgid ""
 "address in it, enter how it begins."
 msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:445
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:397
 msgid "across all policies"
 msgstr "napříč všemi zásadami"
 
@@ -730,11 +732,11 @@ msgstr "napříč všemi zásadami"
 msgid "all policies"
 msgstr "všechny zásady"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:230
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:182
 msgid "answers the health probes"
 msgstr "odpovídá na sondy ohledně vitálnosti"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:218
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:169
 msgid ""
 "example.com matches that name only, *.example.com matches its subdomains but "
 "not the apex - list both to cover both."
@@ -743,51 +745,51 @@ msgstr ""
 "dílčím doménám, ale ne kořenové – pokud chcete mít pokryté obojí, uveďte "
 "obojí."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:221
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:173
 msgid "in use"
 msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:149
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:100
 msgid "interface"
 msgstr "rozhraní"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:415
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:367
 msgid "limit reached: %s"
 msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:407
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:359
 msgid "n/a"
 msgstr "neaplikovatelné"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:102
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:53
 msgid "no answer from the backend"
 msgstr "žádná odpověď z podpůrné vrstvy"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:231
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:183
 msgid "no answer to the health probes since %s"
 msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:333
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:285
 msgid "online documentation"
 msgstr "online dokumentace"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:449
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:401
 msgid "policy interfaces answering the probes"
 msgstr "rozhraní zásady odpovídající na sondy"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:127
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:78
 msgid "ruleset present, service not running"
 msgstr "sada pravidel přítomná, služba není spuštěná"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:115
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:66
 msgid "ruleset re-applied %d time(s)"
 msgstr "sada pravidel znovu uplatněna %d krát"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:121
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:72
 msgid "running, but no ruleset in the kernel"
 msgstr "spuštěné, ale žádná sada pravidel v jádru"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:113
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:64
 msgid "running, policy applied"
 msgstr "spuštěné, zásada uplatněna"
 
@@ -795,15 +797,15 @@ msgstr "spuštěné, zásada uplatněna"
 msgid "shunt"
 msgstr "shunt"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:132
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:83
 msgid "stopped"
 msgstr "zastaveno"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:421
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:373
 msgid "unavailable - ucode-mod-resolv missing"
 msgstr "není k dispozici – chybí ucode-mod-resolv"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:447
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:399
 msgid "wildcards are covered by the observer only"
 msgstr "zástupné znaky jsou pokrývány pouze pozorovatelem"
 

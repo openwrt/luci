@@ -27,6 +27,10 @@ return baseclass.extend({
 
 	wifirate(rate) {
 		let s = `${rate.rate / 1000}\xa0${_('Mbit/s')}, ${rate.mhz}\xa0${_('MHz')}`;
+		const generation = network.formatWifiRateGeneration(rate);
+
+		if (generation)
+			s += ', ' + generation;
 
 		if (rate?.ht || rate?.vht) s += [
 			rate?.vht && `, VHT-MCS\xa0${rate?.mcs}`,
@@ -45,8 +49,7 @@ return baseclass.extend({
 		if (rate?.eht) s += [
 			`, EHT-MCS\xa0${rate?.mcs}`,
 			rate?.nss    && `, EHT-NSS\xa0${rate?.nss}`,
-			rate?.eht_gi  && `, EHT-GI\xa0${rate?.eht_gi}`,
-			rate?.eht_dcm && `, EHT-DCM\xa0${rate?.eht_dcm}`
+			rate?.eht_gi && `, EHT-GI\xa0${rate?.eht_gi}`
 		].filter(Boolean).join('');
 
 		return s;
@@ -204,7 +207,7 @@ return baseclass.extend({
 			const hasWPS = L.hasSystemFeature('hostapd', 'wps');
 
 			for (let i = 0; i < radios_networks_hints.length; i++) {
-				tasks.push(L.resolveDefault(radios_networks_hints[i].getAssocList(), []).then(L.bind((net, list) => {
+				tasks.push(L.resolveDefault(radios_networks_hints[i].getAssocListWithSecurity(), []).then(L.bind((net, list) => {
 					net.assoclist = list.sort((a, b) => a.mac.localeCompare(b.mac));
 				}, this, radios_networks_hints[i])));
 
@@ -316,8 +319,11 @@ return baseclass.extend({
 						E('img', { 'src': L.resource('icons/wifi.svg'), 'style': 'width:32px;height:32px' }),
 						E('span', {}, [
 							' ', networks[i].getShortName(),
-							E('small', {}, [ ' (', networks[i].getIfname(), ')' ])
-						])
+							E('small', {}, [ ' (', networks[i].getIfname(), ')' ]),
+							bss.security ? E('br') : null,
+							bss.security ? E('small', [ `${bss.security.akm} · ${bss.security.pairwise_cipher}` +
+								(bss.security.auth_alg == 'ft' ? ` · ${_('FT roam')}` : '') ]) : null
+						].filter(Boolean))
 					]),
 					bss.mac,
 					hint,

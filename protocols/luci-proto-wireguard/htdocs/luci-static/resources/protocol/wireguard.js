@@ -166,6 +166,15 @@ return network.registerProtocol('wireguard', {
 		o.nocreate = true;
 		o.optional = true;
 
+		o = s.taboption('general', form.Flag, 'watchdog', _('Watchdog'), _('Optional. Periodically checks peer domain names and automatically updates their endpoints when the resolved IP addresses change.'));
+		o.optional = true;
+
+		o = s.taboption('general', form.Value, 'watchdog_interval', _('Watchdog Interval'), _('Optional. The interval between watchdog checks in seconds. Defaults to 60.'));
+		o.datatype = 'and(uinteger,min(10))';
+		o.default = '60';
+		o.depends('watchdog', '1');
+		o.optional = true;
+
 		o = s.taboption('general', form.Button, '_import', _('Import configuration'), _('Imports settings from an existing WireGuard configuration file'));
 		o.inputtitle = _('Load configuration…');
 		o.onclick = function() {
@@ -194,7 +203,7 @@ return network.registerProtocol('wireguard', {
 		// -- peers -----------------------------------------------------------------------
 
 		try {
-			s.tab('peers', _('Peers'), _('Further information about WireGuard interfaces and peers at %s.'.format('<a href=\'http://wireguard.com\'>wireguard.com</a>')));
+			s.tab('peers', _('Peers'), _('Further information about WireGuard interfaces and peers at %s.').format('<a href=\'http://wireguard.com\'>wireguard.com</a>'));
 		}
 		catch(e) {}
 
@@ -255,8 +264,15 @@ return network.registerProtocol('wireguard', {
 					var key = RegExp.$1,
 					    val = RegExp.$2.trim();
 
-					if (val.length)
-						s[section + '_' + key.toLowerCase()] = val;
+					if (val.length) {
+						const k = section + '_' + key.toLowerCase();
+
+						/* list-valued directives may be repeated */
+						if (/^(address|dns|allowedips)$/.test(key.toLowerCase()) && s[k])
+							s[k] += ',' + val;
+						else
+							s[k] = val;
+					}
 				}
 			}
 
@@ -388,11 +404,18 @@ return network.registerProtocol('wireguard', {
 					for (let pconf of config.peers) {
 						if (pconf.peer_publickey == pub) {
 							uci.set('network', sid, 'preshared_key', pconf.peer_presharedkey);
-							uci.set('network', sid, 'allowed_ips', pconf.peer_allowedips);
 							uci.set('network', sid, 'persistent_keepalive', pconf.peer_persistentkeepalive);
 							break;
 						}
 					}
+
+					/* the peer may use the addresses assigned to the imported interface */
+					if (config.interface_address)
+						uci.set('network', sid, 'allowed_ips', config.interface_address.map(function(addr) {
+							const ip = addr.split('/')[0];
+
+							return ip + (ip.indexOf(':') > -1 ? '/128' : '/32');
+						}));
 
 					return s.map.save(null, true);
 				}).then(function() {
@@ -661,7 +684,9 @@ return network.registerProtocol('wireguard', {
 		o.datatype = 'range(0,65535)';
 		o.placeholder = '0';
 
-
+		o = ss.option(form.Flag, 'watchdog', _('Watchdog'), _('If unchecked, the watchdog skips checking this peer. When "Endpoint Host" is absent or is an IP, the watchdog will not check this peer regardless of whether this flag is checked.'));
+		o.default = o.enabled;
+		o.modalonly = true;
 
 		o = ss.option(form.DummyValue, '_keyops', _('Configuration Export'),
 			_('Generates a configuration suitable for import on a WireGuard peer'));

@@ -3,7 +3,9 @@
 'require poll';
 'require request';
 'require rpc';
+'require network';
 'require fs';
+'require tools.dhcp as dhcptools';
 
 const callLuciRealtimeStats = rpc.declare({
 	object: 'luci',
@@ -16,31 +18,6 @@ const callLuciConntrackList = rpc.declare({
 	object: 'luci',
 	method: 'getConntrackList',
 	expect: { result: [] }
-});
-
-const callNetworkRrdnsLookup = rpc.declare({
-	object: 'network.rrdns',
-	method: 'lookup',
-	params: [ 'addrs', 'timeout', 'limit' ],
-	expect: { '': {} }
-});
-
-const callLuciRpcGetHostHints = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getHostHints',
-	expect: { '': {} }
-});
-
-const callLuciRpcGetNetworkDevices = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getNetworkDevices',
-	expect: { '': {} }
-});
-
-const callLuciRpcGetDHCPLeases = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getDHCPLeases',
-	expect: { '': {} }
 });
 
 const graphPolls = [];
@@ -222,9 +199,9 @@ return view.extend({
 			}
 
 			// 1. DHCP Leases
-			const leases = await softFailure(() => callLuciRpcGetDHCPLeases());
-			if (leases && Object.keys(leases).length !== 0) {
-					for (const lease of [...(leases.dhcp_leases || []), ...(leases.dhcp6_leases || [])]) {
+			const leaseinfo = await softFailure(() => dhcptools.getLeases());
+			if (leaseinfo) {
+					for (const lease of [...leaseinfo.dhcp_leases4, ...leaseinfo.dhcp_leases6]) {
 							const addr = lease.ipaddr || lease.ip6addr;
 							updateDnsCache(addr, lease.hostname);
 					}
@@ -232,7 +209,7 @@ return view.extend({
 
 			if (reduced_lookup_queue.size > 0) {
 					// 2. Reverse DNS Lookup
-					const dnsReplies = await softFailure(() => callNetworkRrdnsLookup([...reduced_lookup_queue], 5000, 1000));
+					const dnsReplies = await softFailure(() => network.reverseLookup([...reduced_lookup_queue], 5000, 1000));
 					if (dnsReplies && Object.keys(dnsReplies).length !== 0) {
 							for (const addr of Object.keys(dnsReplies)) updateDnsCache(addr, dnsReplies[addr]);
 					}
@@ -240,7 +217,7 @@ return view.extend({
 
 			if (reduced_lookup_queue.size > 0) {
 					// 3. Resolve names via hints
-					const hints = ethers_cache_is_loaded ? ethers_cache : await softFailure(() => callLuciRpcGetHostHints());
+					const hints = ethers_cache_is_loaded ? ethers_cache : await softFailure(() => network.fetchHostHints());
 
 					if (hints && Object.keys(hints).length !== 0) {
 							for (const [ether, obj] of Object.entries(hints)) {
@@ -255,7 +232,7 @@ return view.extend({
 
 			if (reduced_lookup_queue.size > 0) {
 					// 4. Network devices
-					const devices = await softFailure(() => callLuciRpcGetNetworkDevices());
+					const devices = await softFailure(() => network.fetchNetworkDevices());
 					if (devices) {
 							for (const device of Object.values(devices)) {
 									if (!device.mac) continue;
