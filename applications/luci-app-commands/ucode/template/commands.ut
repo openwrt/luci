@@ -76,7 +76,7 @@
 		if (field)
 			args = encodeURIComponent(field.value);
 
-		location.href = L.url('admin/system/commands/download', id) + (args ? '/' + args : '');
+		location.href = L.url('admin/system/commands/download', id) + (args ? '?args=' + args : '');
 
 		ev.preventDefault();
 	}
