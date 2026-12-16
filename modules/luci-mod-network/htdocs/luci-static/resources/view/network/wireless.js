@@ -22,10 +22,10 @@ function count_changes(section_id) {
 }
 
 function render_radio_badge(radioDev) {
-	return E('span', { 'class': 'ifacebadge' }, [
+	return E('span', { 'class': 'ifacebadge', 'style': 'width: 95%' }, [
 		E('img', { 'src': L.resource('icons/wifi%s.svg').format(radioDev.isUp() ? '' : '_disabled') }),
 		' ',
-		radioDev.getName()
+		E('big', [E('strong', _('Device %s').format(radioDev.getName()))])
 	]);
 }
 
@@ -2637,7 +2637,7 @@ return view.extend({
 		o.modalonly = false;
 		o.textvalue = function(section_id) {
 			const inst = this.section.lookupRadioOrNetwork(section_id);
-			const node = E('div', { 'class': 'center' });
+			const node = E('div', { 'class': 'left' });
 
 			if (inst.getWifiNetworks)
 				node.appendChild(render_radio_badge(inst));
