@@ -40,11 +40,9 @@
 	-#}
 	<p class="fs-login-host">{{ entityencode(striptags(boardinfo.hostname ?? 'OpenWrt'), true) }}</p>
 	{#
-	 Two independent alerts: neither variable alone says which dispatcher branch rendered this.
-	 `fuser` is set in both branches, including the OTP step after a correct password; and
-	 `auth_message` (copied from get_challenges() BEFORE the check, in dispatcher.uc) is set on
-	 every pending result. `auth_plugin` is set only once session_setup() accepted the
-	 credentials: gate the credentials alert on `!auth_plugin`, print the message beside it.
+	 Two independent alerts: `fuser` is set only when session_setup() rejected the credentials;
+	 `auth_message` and `auth_plugin` only on the challenge step, which dispatcher.uc renders
+	 after a correct password. The `!auth_plugin` gate keeps the credentials alert off that step.
 	 entityencode, where upstream prints raw: plugin markup travels in `auth_html`, so this is
 	 text on an open page.
 	-#}
@@ -58,6 +56,11 @@
 			<p>{{ entityencode(auth_message, true) }}</p>
 		</div>
 	{% endif %}
+	{% if (auth_expired): %}
+		<div class="alert-message warning">
+			<p>{{ _('A new login is required since the authentication session expired.') }}</p>
+		</div>
+	{% endif %}
 
 	<div class="cbi-map">
 		{#
@@ -68,6 +71,11 @@
 		-#}
 		<h1 class="fs-sr">{{ _('Authorization Required') }}</h1>
 		<div class="cbi-section"><div class="cbi-section-node">
+			{#
+			 The challenge step asks for the auth plugin fields only: the login session already exists on
+			 the server, so username and password are not posted again.
+			-#}
+			{% if (!auth_challenge): %}
 			<div class="cbi-value">
 				<label class="cbi-value-title" for="luci_username">{{ _('Username') }}</label>
 				<div class="cbi-value-field">
@@ -80,6 +88,7 @@
 					<input class="cbi-input-text" type="password" name="luci_password" id="luci_password" autocomplete="current-password" autofocus />
 				</div>
 			</div>
+			{% endif %}
 			{#
 			 The login backend's own fields: a pluggable backend puts its OTP input in `auth_fields`;
 			 a template that drops them never posts it and nobody can log in with 2FA, so this one
@@ -105,6 +114,7 @@
 								{% if (field.maxlength): %} maxlength="{{ entityencode(`${field.maxlength}`, true) }}"{% endif %}
 								{% if (field.autocomplete): %} autocomplete="{{ entityencode(field.autocomplete, true) }}"{% endif %}
 								{% if (field.required): %} required{% endif %}
+								{% if (auth_challenge): %} autofocus{% endif %}
 							/>
 						</div>
 					</div>
@@ -127,6 +137,9 @@
 
 	<div class="cbi-page-actions">
 		<input type="submit" value="{{ _('Log in') }}" class="btn cbi-button cbi-button-apply" />
+		{% if (auth_challenge): %}
+		<input type="submit" name="luci_cancel" value="{{ _('Cancel') }}" class="btn cbi-button" formnovalidate />
+		{% endif %}
 	</div>
 </form>
 
