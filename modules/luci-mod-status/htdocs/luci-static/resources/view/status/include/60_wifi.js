@@ -154,7 +154,7 @@ return baseclass.extend({
 				icon,
 				'%s: %d dBm / %s: %d%%'.format(_('Signal'), net.getSignal(), _('Quality'), quality),
 				_('SSID'), net.getActiveSSID() || '?',
-				_('Mode'), net.getActiveMode(),
+				_('Mode'), net.getActiveModeI18n(),
 				_('BSSID'), is_assoc ? (net.getActiveBSSID() || '-') : null,
 				_('Encryption'), is_assoc ? net.getActiveEncryption() : null,
 				_('Associations'), is_assoc ? (net.assoclist.length || '-') : null,
@@ -175,7 +175,7 @@ return baseclass.extend({
 
 		return E('div', { class: 'ifacebox' }, [
 			E('div', { class: 'ifacebox-head center ' + (radio.isUp() ? 'active' : '') },
-				E('strong', radio.getName())),
+				E('strong', _('Device %s').format(radio.getName()))),
 			E('div', { class: 'ifacebox-body left' }, [
 				L.itemlist(E('span'), [
 					_('Type'), radio.getI18n().replace(/^Generic | Wireless Controller .+$/g, ''),
@@ -245,9 +245,9 @@ return baseclass.extend({
 
 		const assoclist = E('table', { 'class': 'table assoclist', 'id': 'wifi_assoclist_table' }, [
 			E('tr', { 'class': 'tr table-titles' }, [
-				E('th', { 'class': 'th nowrap' }, _('Network')),
+				E('th', { 'class': 'th nowrap' }, _('Mode / SSID / device / encryption')),
 				E('th', { 'class': 'th hide-xs' }, _('MAC address')),
-				E('th', { 'class': 'th' }, _('Host')),
+				E('th', { 'class': 'th' }, _('Hostname')),
 				E('th', { 'class': 'th' }, '%s / %s'.format(_('Signal'), _('Noise'))),
 				E('th', { 'class': 'th' }, '%s / %s'.format(_('RX Rate'), _('TX Rate')))
 			])
@@ -290,10 +290,10 @@ return baseclass.extend({
 
 				if (bss.noise) {
 					sig_value = '%d/%d\xa0%s'.format(bss.signal, bss.noise, _('dBm'));
-					sig_title = '%s: %d %s / %s: %d %s / %s %d'.format(
+					sig_title = '%s: %d %s / %s: %d %s / %s: %d %s'.format(
 						_('Signal'), bss.signal, _('dBm'),
 						_('Noise'), bss.noise, _('dBm'),
-						_('SNR'), bss.signal - bss.noise);
+						_('SNR'), bss.signal - bss.noise, _('dB'));
 				}
 				else {
 					sig_value = '%d\xa0%s'.format(bss.signal, _('dBm'));

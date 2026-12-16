@@ -63,7 +63,7 @@ function render_signal_badge(signalPercent, signalValue, noiseValue, wrap, mode,
 			title = [
 				`${_('Signal')}: ${signalValue} ${_('dBm')}`,
 				`${_('Noise')}: ${noiseValue} ${_('dBm')}`,
-				`${_('SNR')}: ${signalValue - noiseValue} ${_('dBm')}`
+				`${_('SNR')}: ${signalValue - noiseValue} ${_('dB')}`
 			].filter(Boolean).join(' / ');
 		}
 		else {
@@ -144,7 +144,7 @@ function render_radio_status(radioDev, wifiNets) {
 }
 
 function render_network_status(radioNet) {
-	const mode = radioNet.getActiveMode();
+	const mode = radioNet.getActiveModeI18n();
 	const bssid = radioNet.getActiveBSSID();
 	const channel = radioNet.getChannel();
 	const disabled = (radioNet.get('disabled') == '1' || uci.get('wireless', radioNet.getWifiDeviceName(), 'disabled') == '1');
@@ -173,7 +173,7 @@ function render_network_status(radioNet) {
 function render_modal_status(node, radioNet) {
 	if (!radioNet) return;
 
-	const mode = radioNet.getActiveMode();
+	const mode = radioNet.getActiveModeI18n();
 	const noise = radioNet.getNoise();
 	const bssid = radioNet.getActiveBSSID();
 	const channel = radioNet.getChannel();
@@ -387,7 +387,7 @@ var CBIWifiFrequencyValue = form.Value.extend({
 
 				this.channels[band].push(
 					freq.channel,
-					'%d (%d Mhz)'.format(freq.channel, freq.mhz),
+					'%d (%d MHz)'.format(freq.channel, freq.mhz),
 					{
 						available: available,
 						no_outdoor: freq.no_outdoor
@@ -781,12 +781,12 @@ return view.extend({
 			let row = [
 				E('span', {
 					'class': 'ifacebadge',
+					'title': bss.radio.getI18n(),
 					'data-ifname': bss.network.getIfname(),
 					'data-ssid': bss.network.getSSID()
 				}, [
 					E('img', {
-						'src': L.resource('icons/wifi%s.svg').format(bss.network.isUp() ? '' : '_disabled'),
-						'title': bss.radio.getI18n()
+						'src': L.resource('icons/wifi%s.svg').format(bss.network.isUp() ? '' : '_disabled')
 					}),
 					E('span', [
 						` ${bss.network.getShortName()} `,
@@ -1023,7 +1023,7 @@ return view.extend({
 						'class': 'cbi-button cbi-button-negative remove',
 						'title': _('Delete this network'),
 						'click': ui.createHandlerFn(this, 'handleRemove', section_id)
-					}, _('Remove'))
+					}, _('Delete'))
 				];
 			}
 
@@ -1108,7 +1108,7 @@ return view.extend({
 				}
 
 
-				o = s.option(form.SectionValue, '_device', form.NamedSection, radioNet.getName(), 'wifi-iface', _('Interface Configuration'));
+				o = s.option(form.SectionValue, '_device', form.NamedSection, radioNet.getName(), 'wifi-iface', _('Wireless Network Configuration'));
 				o.modalonly = true;
 
 				ss = o.subsection;
@@ -1139,7 +1139,7 @@ return view.extend({
 				o.datatype = 'range(-255,1)';
 				o.depends('mode', 'mesh');
 
-				o = ss.taboption('general', form.Value, 'ssid', _('<abbr title="Extended Service Set Identifier">ESSID</abbr>'));
+				o = ss.taboption('general', form.Value, 'ssid', _('%s/name').format('<abbr title="Service Set Identifier">SSID</abbr>'));
 				o.datatype = 'maxlength(32)';
 				o.depends('mode', 'ap');
 				o.depends('mode', 'sta');
@@ -1271,7 +1271,7 @@ return view.extend({
 						return mode;
 					};
 
-					o = ss.taboption('general', form.Flag, 'hidden', _('Hide <abbr title="Extended Service Set Identifier">ESSID</abbr>'), _('Where the ESSID is hidden, clients may fail to roam and airtime efficiency may be significantly reduced.'));
+					o = ss.taboption('general', form.Flag, 'hidden', _('Hide <abbr title="Service Set Identifier">SSID</abbr>'), _('Where the SSID is hidden, clients may fail to roam and airtime efficiency may be significantly reduced.'));
 					o.depends('mode', 'ap');
 					o.depends('mode', 'ap-wds');
 
@@ -2726,9 +2726,9 @@ return view.extend({
 
 			const table = E('table', { 'class': 'table assoclist', 'id': 'wifi_assoclist_table' }, [
 				E('tr', { 'class': 'tr table-titles' }, [
-					E('th', { 'class': 'th nowrap' }, _('Network')),
+					E('th', { 'class': 'th nowrap' }, _('Mode / SSID / device / encryption')),
 					E('th', { 'class': 'th hide-xs' }, _('MAC address')),
-					E('th', { 'class': 'th' }, _('Host')),
+					E('th', { 'class': 'th' }, _('Hostname')),
 					E('th', { 'class': 'th' }, _('Signal / Noise')),
 					E('th', { 'class': 'th' }, _('RX Rate / TX Rate'))
 				])
