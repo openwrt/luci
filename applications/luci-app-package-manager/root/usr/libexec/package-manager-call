@@ -44,7 +44,7 @@ case "$action" in
 			fi
 
 			# APK have --autoremove enabled by default and
-			# --force-removal-of-dependent-packages as -r option
+			# --force-removal-of-dependent-packages is default behavior for apk
 			if [ $ipkg_bin = "apk" ]; then
 				while [ -n "$1" ]; do
 					case "$1" in
@@ -54,7 +54,10 @@ case "$action" in
               shift
               ;;
 						--force-removal-of-dependent-packages)
-							cmd="$cmd -r"
+							# DO NOT use --rdepends (**reverse** dependencies) here.
+							# The removal of reverse dependents means that if you
+							# remove, for example, 'libc', that all packages that
+							# depend on it will be removed.  Don't ever do that.
 							shift
 						;;
 						--force-overwrite)
