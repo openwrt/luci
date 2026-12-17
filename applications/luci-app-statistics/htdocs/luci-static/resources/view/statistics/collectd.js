@@ -56,24 +56,36 @@ return view.extend({
 
 		o = s.option(form.Value, 'BaseDir', _('Base Directory'));
 		o.default = '/var/run/collectd';
+		o.optional = false;
+		o.rmempty = false;
 
 		o = s.option(form.Value, 'Include', _('Directory for sub-configurations'));
-		o.default = '/etc/collectd/conf.d/*.conf';
+		o.placeholder = '/etc/collectd/conf.d/*.conf';
 
 		o = s.option(form.Value, 'PluginDir', _('Directory for collectd plugins'));
 		o.default = '/usr/lib/collectd/';
+		o.optional = false;
+		o.rmempty = false;
 
 		o = s.option(form.Value, 'PIDFile', _('Used PID file'));
 		o.default = '/var/run/collectd.pid';
+		o.optional = false;
+		o.rmempty = false;
 
 		o = s.option(form.Value, 'TypesDB', _('Datasets definition file'));
 		o.default = '/etc/collectd/types.db';
+		o.optional = false;
+		o.rmempty = false;
 
 		o = s.option(form.Value, 'Interval', _('Data collection interval'), _('Seconds'));
-		o.default = '60';
+		o.default = '30';
+		o.optional = false;
+		o.rmempty = false;
 
 		o = s.option(form.Value, 'ReadThreads', _('Number of threads for data collection'));
-		o.default = '5';
+		o.default = '2';
+		o.optional = false;
+		o.rmempty = false;
 
 		o = s.option(form.Flag, 'FQDNLookup', _('Try to look up fully qualified hostname'));
 		o.default = o.disabled;
