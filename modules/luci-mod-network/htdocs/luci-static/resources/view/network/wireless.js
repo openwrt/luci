@@ -46,7 +46,7 @@ function buildSVGQRCode(data, code, options, dummy=false) {
 	}
 }
 
-function render_signal_badge(signalPercent, signalValue, noiseValue, wrap, mode) {
+function render_signal_badge(signalPercent, signalValue, noiseValue, wrap, mode, renderArrow) {
 	let icon = L.resource('icons/signal-075-100.svg'), title, value;
 
 	switch(true) {
@@ -106,6 +106,7 @@ function render_signal_badge(signalPercent, signalValue, noiseValue, wrap, mode)
 		'data-signal': signalValue,
 		'data-noise': noiseValue
 	}, [
+		renderArrow ? E('span', { 'style' : 'font-size: 1.5em; vertical-align: middle; padding-left: 12px; padding-right: 10px' }, '↳') : '',
 		E('img', { 'src': icon }),
 		E('span', {}, [
 			wrap ? E('br') : ' ',
@@ -117,7 +118,7 @@ function render_signal_badge(signalPercent, signalValue, noiseValue, wrap, mode)
 function render_network_badge(radioNet) {
 	return render_signal_badge(
 		radioNet.isUp() ? radioNet.getSignalPercent() : -1,
-		radioNet.getSignal(), radioNet.getNoise(), false, radioNet.getMode());
+		radioNet.getSignal(), radioNet.getNoise(), false, radioNet.getMode(), true);
 }
 
 function render_radio_status(radioDev, wifiNets) {
