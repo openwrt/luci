@@ -1,0 +1,14 @@
+{
+	"luci-app-frpc-lite": {
+		"description": "Grant access to LuCI app frpc",
+		"read": {
+			"ubus": {
+				"service": [ "list" ]
+			},
+			"uci": ["frpc"]
+		},
+		"write": {
+			"uci": ["frpc"]
+		}
+	}
+}
