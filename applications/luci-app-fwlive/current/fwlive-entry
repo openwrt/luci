@@ -1,0 +1,7 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+runtime=/usr/libexec/fwlive-poll-runtime
+if [ -f "$runtime/abi-1" ] && [ ! -L "$runtime/abi-1" ] && [ -x "$runtime/guard" ]; then
+	exec "$runtime/guard" "$@"
+fi
+exec /usr/libexec/fwlive-poll/fwlive-stock.sh "$@"
