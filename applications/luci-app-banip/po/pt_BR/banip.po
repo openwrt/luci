@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-07 02:00+0000\n"
+"PO-Revision-Date: 2026-12-14 05:35+0000\n"
 "Last-Translator: Janderson Vieira Santos "
 "<ritew@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -9,7 +9,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:941
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:1011
@@ -21,7 +21,7 @@ msgstr "-- Por favor, escolha (opcional) --"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/setreport.js:108
 msgid "-- Set Selection --"
-msgstr "-- Definir seleção --"
+msgstr "-- Seleção de Conjunto --"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:550
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:580
@@ -123,7 +123,7 @@ msgstr "Permitir encaminhamentos de VLAN"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:1086
 msgid "Allowlist Feed URLs"
-msgstr "URLs de feeds da lista de permissões"
+msgstr "URLs de Fontes da Lista de Permissão"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:1163
 msgid "Allowlist Only"
@@ -183,7 +183,7 @@ msgid ""
 "RDAP request with the suspicious IP."
 msgstr ""
 "Adicione automaticamente sub-redes inteiras ao conjunto da lista de bloqueio "
-"com base numa solicitação adiciona RDAP com o IP suspeito."
+"com base em uma solicitação adicional RDAP com o IP suspeito."
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:1131
 msgid ""
@@ -250,6 +250,9 @@ msgid ""
 "pass before the threshold applies, the limit is shared across all matching "
 "WAN traffic."
 msgstr ""
+"Tamanho do burst em pacotes para o Limite de ICMP. Picos curtos até esse "
+"tamanho passam antes de o limite ser aplicado; o limite é compartilhado por "
+"todo o tráfego WAN correspondente."
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:717
 msgid ""
@@ -257,6 +260,9 @@ msgid ""
 "pass before the threshold applies, the limit is shared across all matching "
 "WAN traffic."
 msgstr ""
+"Tamanho do burst em pacotes para o Limite de SYN. Picos curtos até esse "
+"tamanho passam antes de o limite ser aplicado; o limite é compartilhado por "
+"todo o tráfego WAN correspondente."
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:745
 msgid ""
@@ -264,6 +270,9 @@ msgid ""
 "pass before the threshold applies, the limit is shared across all matching "
 "WAN traffic."
 msgstr ""
+"Tamanho do burst em pacotes para o Limite de UDP. Picos curtos até esse "
+"tamanho passam antes de o limite ser aplicado; o limite é compartilhado por "
+"todo o tráfego WAN correspondente."
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:918
 msgid "Burst size in packets for the shared NFT log limit."
@@ -525,7 +534,7 @@ msgstr ""
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:1083
 msgid "External Allowlist Feeds"
-msgstr "Feeds Externos de Lista de Permissão"
+msgstr "Fontes Externas de Lista de Permissão"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:1001
 msgid "External Blocklist Feeds"
@@ -593,7 +602,7 @@ msgstr "Prioridade máxima"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:689
 msgid "ICMP Burst Limit"
-msgstr ""
+msgstr "Limite de Burst de ICMP"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:675
 msgid "ICMP-Threshold"
@@ -674,7 +683,7 @@ msgstr "Interfaces"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:1106
 msgid "Invalid URL format, only https URLs are allowed"
-msgstr ""
+msgstr "Formato de URL inválido, apenas URLs https são permitidas"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/feeds.js:236
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:958
@@ -948,6 +957,9 @@ msgid ""
 "Personal auth-key for feeds with an '{authkey}' URL placeholder, e.g. the "
 "free abuse.ch key required by the 'urlhaus' and 'threatfox' feed."
 msgstr ""
+"Chave de autenticação pessoal para fontes com o marcador de URL '{authkey}', "
+"por exemplo, a chave gratuita do abuse.ch exigida pelas fontes 'urlhaus' e "
+"'threatfox'."
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/setreport.js:321
 msgid "Port&#160;/&#160;Protocol"
@@ -1050,7 +1062,7 @@ msgstr "Informações de execução"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:717
 msgid "SYN Burst Limit"
-msgstr ""
+msgstr "Limite de Burst de SYN"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:703
 msgid "SYN-Threshold"
@@ -1115,7 +1127,7 @@ msgstr "Endereço do remetente para os e-mails de notificação do banIP."
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/setreport.js:119
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/setreport.js:317
 msgid "Set"
-msgstr "Definir"
+msgstr "Conjunto"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/setreport.js:115
 msgid "Set Content"
@@ -1131,19 +1143,19 @@ msgstr "Tentativas de Carregamento do Conjunto"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:766
 msgid "Set Policy"
-msgstr "Definir a política"
+msgstr "Política do Conjunto"
 
 #: applications/luci-app-banip/root/usr/share/luci/menu.d/luci-app-banip.json:57
 msgid "Set Reporting"
-msgstr "Definir o relatório"
+msgstr "Relatório de Conjuntos"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:606
 msgid "Set Split Size"
-msgstr "Definir o tamanho da divisão"
+msgstr "Tamanho de Divisão do Conjunto"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/setreport.js:509
 msgid "Set details"
-msgstr "Definir os detalhes"
+msgstr "Detalhes do Conjunto"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:644
 msgid ""
@@ -1341,7 +1353,7 @@ msgstr "Gatilho de Atraso"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:745
 msgid "UDP Burst Limit"
-msgstr ""
+msgstr "Limite de Burst de UDP"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:731
 msgid "UDP-Threshold"
@@ -1455,7 +1467,7 @@ msgstr "lista de bloqueio"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:113
 msgid "burst"
-msgstr ""
+msgstr "burst"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:861
 msgid "crit"

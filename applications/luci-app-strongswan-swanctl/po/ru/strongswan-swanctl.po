@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-13 08:18+0000\n"
+"PO-Revision-Date: 2026-12-13 14:02+0000\n"
 "Last-Translator: SnIPeRSnIPeR <snipersniper@users.noreply.hosted.weblate.org>"
 "\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/openwrt/"
@@ -989,6 +989,8 @@ msgid ""
 "longer reachable after applying, the configuration is rolled back to the "
 "previous state."
 msgstr ""
+"Если веб-интерфейс доступен через VPN-подключение IPsec и после применения "
+"становится недоступен, конфигурация откатывается к предыдущему состоянию."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/status.js:203
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/status.js:400
@@ -1050,13 +1052,15 @@ msgstr "Интервал проверки работоспособности у�
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:706
 msgid ""
 "Interval to reauthenticate the IKE SA by creating a new one from scratch."
-msgstr ""
+msgstr "Интервал повторной аутентификации IKE SA путём создания нового с нуля."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:252
 msgid ""
 "It must be migrated to the new swanctl uci schema in /etc/config/ipsec "
 "before it can be managed here."
 msgstr ""
+"Её необходимо перенести в новую схему uci swanctl в /etc/config/ipsec, "
+"прежде чем управлять ею."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/strongswan.js:32
 msgid "Jobs queuing/processing and thread pool management"
@@ -1072,7 +1076,7 @@ msgstr "Файл ключа для использования, относите�
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:457
 msgid "Key that both sides use for authentication."
-msgstr ""
+msgstr "Ключ, который обе стороны используют для аутентификации."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:658
 msgid "Keyexchange"
@@ -1116,7 +1120,7 @@ msgstr ""
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/log.js:112
 msgid "Lines"
-msgstr ""
+msgstr "Строки"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:258
 msgid ""
@@ -1153,7 +1157,7 @@ msgstr "Локальная аутентификация"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:482
 msgid "Local Certificates"
-msgstr ""
+msgstr "Локальные сертификаты"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:374
 msgid "Local Endpoints"
@@ -1174,7 +1178,7 @@ msgstr "Локальный порт"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:494
 msgid "Local Public Keys"
-msgstr ""
+msgstr "Локальные открытые ключи"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:189
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/general.js:275
@@ -1202,11 +1206,12 @@ msgstr "Локальные селекторы трафика для полити
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:345
 msgid "Locals"
-msgstr ""
+msgstr "Локальные стороны"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:769
 msgid "Locals used by other connections cannot be deleted here."
 msgstr ""
+"Локальные стороны, используемые другими соединениями, нельзя удалить здесь."
 
 #: applications/luci-app-strongswan-swanctl/root/usr/share/luci/menu.d/luci-app-strongswan-swanctl.json:64
 msgid "Log"
@@ -1214,7 +1219,7 @@ msgstr "Журнал"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/strongswan.js:126
 msgid "Log file"
-msgstr ""
+msgstr "Файл журнала"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/strongswan.js:23
 msgid "Low-level encoding/decoding (ASN.1, X.509 etc.)"
@@ -1351,17 +1356,19 @@ msgstr "Сетевой интерфейс для привязки политик
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:444
 msgid "Networks"
-msgstr ""
+msgstr "Сети"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:748
 msgid ""
 "Never replace an existing connection, even if the peer sends an "
 "INITIAL_CONTACT notify."
 msgstr ""
+"Никогда не заменять существующее соединение, даже если пир отправляет "
+"уведомление INITIAL_CONTACT."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:421
 msgid "No child section exists yet."
-msgstr ""
+msgstr "Дочерних секций пока нет."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:500
 msgid "No local section exists yet."
@@ -1369,7 +1376,7 @@ msgstr "Локальный раздел ещё не создан."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:599
 msgid "No pool exists yet."
-msgstr ""
+msgstr "Пулов пока нет."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:536
 msgid "No remote section exists yet."
@@ -1393,7 +1400,7 @@ msgstr ""
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:622
 msgid "Number of retransmissions attempts during initial negotiation."
-msgstr ""
+msgstr "Количество повторных попыток передачи при начальном согласовании."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/general.js:251
 msgid "OCSP URIs"
@@ -1412,18 +1419,24 @@ msgid ""
 "On this page, you can configure the authentication rounds and children used "
 "by connections in the advanced configuration mode."
 msgstr ""
+"На этой странице можно настроить раунды аутентификации и дочерние "
+"подключения, используемые соединениями в расширенном режиме конфигурации."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/proposals.js:112
 msgid ""
 "On this page, you can configure the encryption proposals used by IPsec "
 "connections."
 msgstr ""
+"На этой странице можно настроить предложения шифрования, используемые IPsec-"
+"соединениями."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/general.js:130
 msgid ""
 "On this page, you can configure the pools, certificate authorities and shunt "
 "policies used by IPsec connections."
 msgstr ""
+"На этой странице можно настроить пулы, центры сертификации и политики "
+"шунтирования, используемые IPsec-соединениями."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/secrets.js:99
 msgid ""
@@ -1446,7 +1459,7 @@ msgstr ""
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:533
 msgid "Only supported with IKEv1."
-msgstr ""
+msgstr "Поддерживается только с IKEv1."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:229
 msgid "Otherwise, routes for the XFRM interface must be set manually."
@@ -1510,7 +1523,7 @@ msgstr "Служба доверия платформы"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:257
 msgid "Please review it and apply it with Save & Apply."
-msgstr ""
+msgstr "Проверьте её и примените с помощью «Сохранить и применить»."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:33
 msgid "Please upgrade your connections to IKEv2."
@@ -1528,7 +1541,7 @@ msgstr "Пулы"
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/general.js:129
 #: applications/luci-app-strongswan-swanctl/root/usr/share/luci/menu.d/luci-app-strongswan-swanctl.json:56
 msgid "Pools & Authorities"
-msgstr ""
+msgstr "Пулы и центры сертификации"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/general.js:141
 msgid ""
@@ -1540,7 +1553,7 @@ msgstr ""
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:583
 msgid "Pools can be defined on the Pools & Authorities page."
-msgstr ""
+msgstr "Пулы можно определить на странице «Пулы и центры сертификации»."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:582
 msgid ""
@@ -1570,6 +1583,8 @@ msgstr "Предварительный общий ключ"
 msgid ""
 "Prefix each log entry with a timestamp in <code>strftime(3)</code> format."
 msgstr ""
+"Добавлять к каждой записи журнала отметку времени в формате <code>strftime(3)"
+"</code>."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:385
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/general.js:283
@@ -1590,7 +1605,7 @@ msgstr "Закрытый ключ для использования с серт�
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/proposals.js:139
 msgid "Proposal"
-msgstr ""
+msgstr "Предложение"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/status.js:147
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/status.js:188
@@ -1621,23 +1636,25 @@ msgstr "Не удалось запросить данные у strongSwan"
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:363
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:713
 msgid "Random Time"
-msgstr ""
+msgstr "Случайное время"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:588
 msgid "Raw public keys accepted for authentication of the remote peer."
 msgstr ""
+"Необработанные открытые ключи, принимаемые для аутентификации удалённого "
+"пира."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:495
 msgid "Raw public keys to use for authentication."
-msgstr ""
+msgstr "Необработанные открытые ключи для аутентификации."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/status.js:135
 msgid "Reauthentication Interval"
-msgstr "Время повторной аутентификации"
+msgstr "Интервал повторной аутентификации"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:705
 msgid "Reauthentication Time"
-msgstr ""
+msgstr "Время повторной аутентификации"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/advanced.js:30
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/advanced.js:41
@@ -1645,15 +1662,15 @@ msgstr ""
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/proposals.js:201
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:235
 msgid "Referenced by"
-msgstr ""
+msgstr "Используется в"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:780
 msgid "Referenced by %s"
-msgstr ""
+msgstr "Используется в %s"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:749
 msgid "Reject a new connection and keep the existing one."
-msgstr ""
+msgstr "Отклонять новое соединение и сохранять существующее."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:417
 msgid "Rekey Bytes"
@@ -1679,11 +1696,11 @@ msgstr "Интервал пересоздания ключей"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:579
 msgid "Relaxed"
-msgstr ""
+msgstr "Ослабленная"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:577
 msgid "Relaxed: Fail only if the certificate has been revoked."
-msgstr ""
+msgstr "Ослабленная: завершать с ошибкой, только если сертификат был отозван."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/advanced.js:34
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:773
@@ -1721,7 +1738,7 @@ msgstr "Удалённый порт"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:587
 msgid "Remote Public Keys"
-msgstr ""
+msgstr "Удалённые открытые ключи"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:196
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/general.js:279
@@ -1749,16 +1766,19 @@ msgstr "Удалённые селекторы трафика для полити
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:346
 msgid "Remotes"
-msgstr ""
+msgstr "Удалённые стороны"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:775
 msgid "Remotes used by other connections cannot be deleted here."
 msgstr ""
+"Удалённые стороны, используемые другими соединениями, нельзя удалить здесь."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:747
 msgid ""
 "Replace an existing connection if the peer sends an INITIAL_CONTACT notify."
 msgstr ""
+"Заменять существующее соединение, если пир отправляет уведомление "
+"INITIAL_CONTACT."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:410
 msgid "Replay Window"
@@ -1777,7 +1797,7 @@ msgstr ""
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:573
 msgid "Revocation Policy"
-msgstr ""
+msgstr "Политика отзыва"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/status.js:157
 msgid "SPI in"
@@ -1790,7 +1810,7 @@ msgstr "SPI (исходящий)"
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/log.js:119
 msgctxt "scroll to bottom (the tail) of the log file"
 msgid "Scroll to tail"
-msgstr ""
+msgstr "Прокрутить к концу"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/status.js:27
 msgid "Second"
@@ -1812,15 +1832,15 @@ msgstr "Секреты"
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:496
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:589
 msgid "Select a file relative to /etc/swanctl/pubkey or upload a new one."
-msgstr ""
+msgstr "Выберите файл относительно /etc/swanctl/pubkey или загрузите новый."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:484
 msgid "Select a file relative to /etc/swanctl/x509 or upload a new one."
-msgstr ""
+msgstr "Выберите файл относительно /etc/swanctl/x509 или загрузите новый."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:563
 msgid "Select a file relative to /etc/swanctl/x509ca or upload a new one."
-msgstr ""
+msgstr "Выберите файл относительно /etc/swanctl/x509ca или загрузите новый."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:498
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:534
@@ -1833,13 +1853,15 @@ msgstr "Выберите интерфейс или оставьте поле п�
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:419
 msgid "Select existing child sections or create the missing ones."
-msgstr ""
+msgstr "Выберите существующие дочерние секции или создайте отсутствующие."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:597
 msgid ""
 "Select existing pools or create the missing ones on the Pools & Authorities "
 "page."
 msgstr ""
+"Выберите существующие пулы или создайте отсутствующие на странице «Пулы и "
+"центры сертификации»."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:560
 msgid "Send Certificate"
@@ -1863,7 +1885,7 @@ msgstr "Сервер"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:522
 msgid "Server side EAP identity to expect in the EAP method."
-msgstr ""
+msgstr "Ожидаемый идентификатор EAP серверной стороны в методе EAP."
 
 #: applications/luci-app-strongswan-swanctl/root/usr/share/luci/menu.d/luci-app-strongswan-swanctl.json:48
 msgid "Service"
@@ -1882,7 +1904,7 @@ msgstr ""
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/log.js:100
 msgid "Shows the end of the strongswan log file:"
-msgstr ""
+msgstr "Показывает конец файла журнала strongSwan:"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/general.js:259
 msgid "Shunt"
@@ -1894,13 +1916,15 @@ msgstr "Режим политики шунтирования"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:357
 msgid "Simple"
-msgstr ""
+msgstr "Простой"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:353
 msgid ""
 "Simple: Both sides authenticate with a pre-shared key, which is configured "
 "on the Authentication tab."
 msgstr ""
+"Простой: обе стороны аутентифицируются с помощью предварительно общего "
+"ключа, который настроен на вкладке «Аутентификация»."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/secrets.js:164
 msgid "Slot"
@@ -1918,7 +1942,7 @@ msgstr ""
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/proposals.js:205
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:781
 msgid "Some options are unavailable until the IPsec service is enabled."
-msgstr ""
+msgstr "Некоторые параметры недоступны, пока служба IPsec не включена."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/general.js:211
 msgid "Split Exclude"
@@ -1941,7 +1965,7 @@ msgstr "Действие при запуске"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/strongswan.js:91
 msgid "Start the IPsec service."
-msgstr ""
+msgstr "Запустить службу IPsec."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/status.js:186
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/status.js:394
@@ -1957,15 +1981,15 @@ msgstr "Остановить"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/strongswan.js:108
 msgid "Store fetched CRLs in %s."
-msgstr ""
+msgstr "Сохранять полученные CRL в %s."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:581
 msgid "Strict"
-msgstr ""
+msgstr "Строгая"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:575
 msgid "Strict: Fail if no revocation information is available."
-msgstr ""
+msgstr "Строгая: завершать с ошибкой, если информация об отзыве недоступна."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/general.js:194
 msgid "Subnet"
@@ -2006,17 +2030,18 @@ msgstr "Дочерние подключения (Children), содержащие
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/service.js:88
 msgid "The IPsec service is disabled"
-msgstr ""
+msgstr "Служба IPsec отключена"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/service.js:105
 msgid ""
 "The IPsec service is enabled but not running. Check the system log for "
 "details."
 msgstr ""
+"Служба IPsec включена, но не запущена. Подробности см. в системном журнале."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/service.js:104
 msgid "The IPsec service is not running"
-msgstr ""
+msgstr "Служба IPsec не запущена"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/general.js:237
 msgid ""
@@ -2028,11 +2053,12 @@ msgstr ""
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:762
 msgid "The children of this connection are selected on the General tab."
-msgstr ""
+msgstr "Дочерние подключения этого соединения выбираются на вкладке «Основные»."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:707
 msgid "The default is %s, which means that reauthentication is off."
 msgstr ""
+"По умолчанию — %s, что означает, что повторная аутентификация отключена."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:153
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/general.js:83
@@ -2050,26 +2076,28 @@ msgstr ""
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:458
 msgid "The key is bound to the local and remote identifier."
-msgstr ""
+msgstr "Ключ привязан к локальному и удалённому идентификаторам."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:467
 msgid "The key must not contain double quotes."
-msgstr ""
+msgstr "Ключ не должен содержать двойные кавычки."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:354
 msgid "The local and remote networks are set on this tab."
-msgstr ""
+msgstr "Локальные и удалённые сети задаются на этой вкладке."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:768
 msgid ""
 "The locals of this connection and their order are selected on the "
 "Authentication tab."
 msgstr ""
+"Локальные стороны этого соединения и их порядок выбираются на вкладке «"
+"Аутентификация»."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/log.js:44
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/log.js:95
 msgid "The log file %s could not be read."
-msgstr ""
+msgstr "Не удалось прочитать файл журнала %s."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:64
 msgid "The mask defaults to 0xffffffff."
@@ -2087,7 +2115,7 @@ msgstr "Имя раздела является именем пула, на ко�
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:356
 msgid "The networks are configured with child sections."
-msgstr ""
+msgstr "Сети настраиваются с помощью дочерних секций."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:489
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:525
@@ -2109,6 +2137,8 @@ msgid ""
 "The remotes of this connection and their order are selected on the "
 "Authentication tab."
 msgstr ""
+"Удалённые стороны этого соединения и их порядок выбираются на вкладке «"
+"Аутентификация»."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/proposals.js:133
 msgid ""
@@ -2118,7 +2148,7 @@ msgstr ""
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:256
 msgid "Therefore, the migrated configuration is not applied immediately."
-msgstr ""
+msgstr "Поэтому перенесённая конфигурация не применяется сразу."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/general.js:253
 msgid "These are usually http URLs."
@@ -2126,7 +2156,7 @@ msgstr "Обычно это URL-адреса http."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:259
 msgid "They are re-established afterwards if the new configuration is working."
-msgstr ""
+msgstr "После этого они восстанавливаются, если новая конфигурация работает."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:651
 msgid ""
@@ -2146,19 +2176,23 @@ msgstr ""
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/strongswan.js:138
 msgid "Time format"
-msgstr ""
+msgstr "Формат времени"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:714
 msgid ""
 "Time range from which to choose a random value to subtract from the rekey "
 "and reauthentication times."
 msgstr ""
+"Диапазон времени, из которого выбирается случайное значение для вычитания из "
+"времён переключения ключа и повторной аутентификации."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:364
 msgid ""
 "Time range from which to choose a random value to subtract from the rekey "
 "time."
 msgstr ""
+"Диапазон времени, из которого выбирается случайное значение для вычитания из "
+"времени переключения ключа."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:636
 msgid "Timeout to close connection if no response to DPD is received."
@@ -2210,7 +2244,7 @@ msgstr "Уникальный ID"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:745
 msgid "Uniqueness Policy"
-msgstr ""
+msgstr "Политика уникальности"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:516
 msgid "Unknown Local section"
@@ -2246,13 +2280,15 @@ msgstr ""
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:366
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:716
 msgid "Use %s to disable randomization."
-msgstr ""
+msgstr "Используйте %s, чтобы отключить рандомизацию."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:623
 msgid ""
 "Use %s to retry until the connection is established or fails with a "
 "permanent error."
 msgstr ""
+"Используйте %s, чтобы повторять попытки, пока соединение не будет "
+"установлено или не завершится постоянной ошибкой."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:692
 msgid "Use IKE fragmentation"
@@ -2260,7 +2296,7 @@ msgstr "Использовать фрагментацию IKE"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:676
 msgid "Use IKEv1 Aggressive Mode instead of IKEv1 Main Mode"
-msgstr ""
+msgstr "Использовать агрессивный режим IKEv1 вместо основного режима IKEv1"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:623
 msgid "Use combinations like child1_phase1."
@@ -2335,6 +2371,8 @@ msgid ""
 "Warning: Applying the migrated configuration will drop all IPsec VPN "
 "connections."
 msgstr ""
+"Внимание: применение перенесённой конфигурации разорвёт все VPN-подключения "
+"IPsec."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/proposals.js:124
 msgid "When enabled, you can specify your own proposal string."
@@ -2382,23 +2420,23 @@ msgstr ""
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:459
 msgid "Without identifiers, the key applies to all connections."
-msgstr ""
+msgstr "Без идентификаторов ключ применяется ко всем соединениям."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/strongswan.js:149
 msgid "Write each log entry to the file immediately."
-msgstr ""
+msgstr "Записывать каждую запись журнала в файл немедленно."
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:472
 msgid "XAuth (IKEv1 only)"
-msgstr ""
+msgstr "XAuth (только IKEv1)"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:530
 msgid "XAuth ID"
-msgstr ""
+msgstr "Идентификатор XAuth"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:206
 msgid "XFRM Interface ID"
-msgstr ""
+msgstr "ID интерфейса XFRM"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/strongswan-swanctl/sections.js:207
 msgid "XFRM interface ID set on input and output interfaces"
@@ -2427,7 +2465,7 @@ msgstr "устаревшая опция"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/swanctl.js:114
 msgid "none"
-msgstr ""
+msgstr "нет"
 
 #: applications/luci-app-strongswan-swanctl/htdocs/luci-static/resources/view/strongswan-swanctl/general.js:155
 msgid "or"
