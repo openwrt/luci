@@ -10,6 +10,8 @@ const RESOLV_FILE = '/tmp/resolv.conf.d/resolv.conf.auto';
 const LOGERR_CMD = "logread -e 'unbound.*error.*ssl library'";
 const HELP_URL = 'https://github.com/openwrt/packages/blob/master/net/unbound/files/README.md';
 
+const esc = (v) => '%h'.format(v);
+
 let section_enabled = false;
 let daemon_enabled = false;
 
@@ -70,14 +72,14 @@ return view.extend({
 			if (list.length === 0) return '(empty)';
 
 			const html = list.map(name =>
-				`<var>${name === '.' ? _('(root)') : name}</var>`
+				`<var>${name === '.' ? _('(root)') : esc(name)}</var>`
 			).join(', ');
 
-			if (type?.includes('forward')) return _('accept upstream results for ') + html;
-			if (type?.includes('stub')) return _('select recursion for ') + html;
-			if (type?.includes('auth')) return _('prefetch zone files for ') + html;
+			if (type?.includes('forward')) return _('accept upstream results for') + ' ' + html;
+			if (type?.includes('stub')) return _('select recursion for') + ' ' + html;
+			if (type?.includes('auth')) return _('prefetch zone files for') + ' ' + html;
 
-			return _('unknown action for ') + html;
+			return _('unknown action for') + ' ' + html;
 		};
 
 		const servers = s.option(form.DummyValue, 'server', _('Servers'));
@@ -91,30 +93,30 @@ return view.extend({
 			const useResolv = uci.get('unbound', section_id, 'resolv_conf');
 
 			const list = Array.isArray(servers) ? servers : servers?.split(/\s+/) || [];
-			let out = list.map(s => `<var>${s}</var>`).join(', ');
+			let out = list.map(s => `<var>${esc(s)}</var>`).join(', ');
 
-			if (out) out = _('use nameservers ') + out;
+			if (out) out = _('use nameservers') + ' ' + out;
 
 			if (tls === '1' && tlsName)
-				out += _(' with default certificate for <var>%s</var>'.format(tlsName));
+				out += ' ' + _('with default certificate for <var>%s</var>').format(esc(tlsName));
 
 			if (type?.includes('auth') && url)
-				out += _(', and try <var>%s</var>'.format(url));
+				out += _(', and try <var>%s</var>').format(esc(url));
 			else if (!type?.includes('auth') && url)
-				out += _('download from <var>%s</var>'.format(url));
+				out += (out ? ' ' : '') + _('download from <var>%s</var>').format(esc(url));
 
 			if (type?.includes('forward') && useResolv === '1') {
 				const lines = resolvContent.split('\n');
 				const resolvNameservers = [];
 				for (let i = 0; i < lines.length; i++) {
 					if (lines[i].match(/^\s*nameserver\b/)) {
-						resolvNameservers.push(`<var>${lines[i].match(/^\s*nameserver\b(.*)$/)[1]}</var>`);
+						resolvNameservers.push(`<var>${esc(lines[i].match(/^\s*nameserver\b(.*)$/)[1])}</var>`);
 					}
 				}
 				if (!out && resolvNameservers.length > 0)
-					out = _('use <var>%s</var> nameservers '.format(RESOLV_FILE)) + resolvNameservers.join(', ');
+					out = _('use <var>%s</var> nameservers').format(RESOLV_FILE) + ' ' + resolvNameservers.join(', ');
 				else if (resolvNameservers.length > 0)
-					out += _(', and <var>%s</var> entries '.format(RESOLV_FILE)) + resolvNameservers.join(', ');
+					out += _(', and <var>%s</var> entries').format(RESOLV_FILE) + ' ' + resolvNameservers.join(', ');
 			}
 
 			return out || '(empty)';
