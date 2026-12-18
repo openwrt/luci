@@ -170,9 +170,12 @@ return view.extend({
 				_('How to treat queries of this local domain'));
 			dty.optional = true;
 			dty.value('deny', _('Denied (nxdomain)'));
+			dty.value('inform', _('Inform (transparent, logged)'));
+			dty.value('inform_deny', _('Inform Deny (denied, logged)'));
 			dty.value('refuse', _('Refused'));
 			dty.value('static', _('Static (local only)'));
 			dty.value('transparent', _('Transparent (local/global)'));
+			dty.value('typetransparent', _('Type Transparent (local, global for missing types)'));
 			dty.depends('dhcp_link', 'none');
 			dty.depends('dhcp_link', 'odhcpd');
 
