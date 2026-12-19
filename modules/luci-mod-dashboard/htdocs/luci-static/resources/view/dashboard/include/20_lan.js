@@ -1,6 +1,5 @@
 'use strict';
 'require baseclass';
-'require network';
 'require view.dashboard.lib.charts as charts';
 'require tools.dhcp as dhcptools';
 
@@ -15,13 +14,22 @@ return baseclass.extend({
 	],
 
 	available() {
-		return dhcptools.hasDHCPServer();
+		if (dhcptools.hasDHCPServer())
+			return true;
+		// Some firmware builds omit service flags despite providing leases.
+		return L.resolveDefault(dhcptools.getLeases(), null).then(leaseinfo => {
+			if (!leaseinfo || (!leaseinfo.dhcp_leases4.length &&
+			    !leaseinfo.dhcp_leases6.some(lease => !lease.self_generated)))
+				return false;
+			this.initialLeases = leaseinfo;
+			return true;
+		});
 	},
 
 	load() {
-		return Promise.all([
-			dhcptools.getLeases(),
-		]);
+		const cached = this.initialLeases;
+		this.initialLeases = null;
+		return Promise.all([ cached ? Promise.resolve(cached) : dhcptools.getLeases() ]);
 	},
 
 	renderKpi() {
@@ -51,8 +59,7 @@ return baseclass.extend({
 					: '-',
 				device.macaddr
 			]),
-			emptyText: _('No active leases'),
-			foot: [ _('Total'), String(this.params.lan.devices.length) ]
+			emptyText: _('No active leases')
 		});
 	},
 
