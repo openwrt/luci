@@ -910,23 +910,6 @@ String.nobr = function()
 	return ''.nobr.apply(arguments[0], a);
 }
 
-if (window.NodeList && !NodeList.prototype.forEach) {
-	NodeList.prototype.forEach = function (callback, thisArg) {
-		thisArg = thisArg || window;
-		for (var i = 0; i < this.length; i++) {
-			callback.call(thisArg, this[i], i, this);
-		}
-	};
-}
-
-if (!window.requestAnimationFrame) {
-	window.requestAnimationFrame = function(f) {
-		window.setTimeout(function() {
-			f(new Date().getTime())
-		}, 1000/30);
-	};
-}
-
 
 /**
  * Initialize a dropdown element into an {@link L.ui.Dropdown} instance and bind it.
