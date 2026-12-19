@@ -2687,10 +2687,10 @@ Protocol = baseclass.extend(/** @lends LuCI.network.Protocol.prototype */ {
 	 *
 	 * An example for such a protocol is "pppoe".
 	 *
-	 * This function exists for backwards compatibility with older code
-	 * but should not be used anymore.
+	 * The device of a floating protocol is the layer 3 device it spawns,
+	 * and it has no attached devices of its own. Floating protocols
+	 * override this function to return `true`.
 	 *
-	 * @deprecated
 	 * @returns {boolean}
 	 * Returns a boolean indicating whether this protocol is floating (`true`)
 	 * or not (`false`).
