@@ -2643,22 +2643,6 @@ Protocol = baseclass.extend(/** @lends LuCI.network.Protocol.prototype */ {
 	},
 
 	/**
-	 * Checks whether the protocol functionality is installed.
-	 *
-	 * This function exists for compatibility with old code, it always
-	 * returns `true`.
-	 *
-	 * @deprecated
-	 * @abstract
-	 *
-	 * @returns {boolean}
-	 * Returns `true` if the protocol support is installed, else `false`.
-	 */
-	isInstalled() {
-		return true;
-	},
-
-	/**
 	 * Checks whether this protocol is "virtual".
 	 *
 	 * A "virtual" protocol is a protocol which spawns its own interfaces
@@ -4548,31 +4532,6 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */ 
 	 */
 	getTXPowerOffset() {
 		return this.ubus('net', 'iwinfo', 'txpower_offset') || 0;
-	},
-
-	/**
-	 * Calculate the current signal.
-	 *
-	 * @deprecated
-	 * @param {number} signal
-	 * @param {number} noise
-	 * @returns {number}
-	 * Returns the calculated signal level, which is the difference between
-	 * noise and signal (SNR), divided by 5.
-	 */
-	getSignalLevel(signal, noise) {
-		if (this.getActiveBSSID() == '00:00:00:00:00:00')
-			return -1;
-
-		signal = signal || this.getSignal();
-		noise  = noise  || this.getNoise();
-
-		if (signal < 0 && noise < 0) {
-			const snr = -1 * (noise - signal);
-			return Math.floor(snr / 5);
-		}
-
-		return 0;
 	},
 
 	/**
