@@ -2,12 +2,19 @@
 	"luci-app-unbound": {
 		"description": "Grant UCI access for luci-app-unbound",
 		"read": {
+			"cgi-io": [ "download", "exec" ],
 			"file": {
 				"/etc/config/unbound": ["read"],
-				"/etc/unbound/*": ["read"],
-				"/tmp/resolv.conf.auto": ["read"],
-				"/tmp/resolv.conf.d/*": ["read"],
-				"/var/lib/unbound/*": ["read"],
+				"/etc/unbound/unbound.conf": ["read"],
+				"/etc/unbound/unbound_ext.conf": ["read"],
+				"/etc/unbound/unbound_srv.conf": ["read"],
+				"/tmp/resolv.conf.d/resolv.conf.auto": ["read"],
+				"/tmp/lib/unbound/adb_list.*": ["read"],
+				"/tmp/lib/unbound/dhcp.conf": ["read"],
+				"/tmp/lib/unbound/unbound.conf": ["read"],
+				"/var/lib/unbound/adb_list.*": ["read"],
+				"/var/lib/unbound/dhcp.conf": ["read"],
+				"/var/lib/unbound/unbound.conf": ["read"],
 				"/sbin/logread -e unbound:": ["exec"],
 				"/usr/sbin/unbound-control -c /var/lib/unbound/unbound.conf stats_noreset": ["exec"],
 				"/usr/sbin/unbound-control -c /var/lib/unbound/unbound.conf list_local_data": ["exec"],
@@ -19,9 +26,9 @@
 		"write": {
 			"file": {
 				"/etc/config/unbound": ["write"],
-				"/etc/unbound/*": ["write"],
-				"/lib/unbound/*": ["write"],
-				"/var/lib/unbound/*": ["write"]
+				"/etc/unbound/unbound.conf": ["write"],
+				"/etc/unbound/unbound_ext.conf": ["write"],
+				"/etc/unbound/unbound_srv.conf": ["write"]
 			},
 			"ubus": {
 				"rc": [ "init" ]
