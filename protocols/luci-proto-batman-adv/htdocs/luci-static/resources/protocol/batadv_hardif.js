@@ -18,10 +18,6 @@ return network.registerProtocol('batadv_hardif', {
 		return 'kmod-batman-adv';
 	},
 	
-	isFloating: function() {
-		return false;
-	},
-	
 	isVirtual: function() {
 		return false;
 	},
