@@ -1735,10 +1735,11 @@ return view.extend({
 				o.rmempty = true;
 			}
 
-			/* Query PSE status from netifd to determine if device has PSE capability */
+			/* Query device capabilities (PSE, link speeds, EEE) from netifd */
 			if (devName) {
 				return L.resolveDefault(callNetworkDeviceStatus(devName), {}).then(({
 					pse,
+					"eee-status": eeeStatus,
 					"link-advertising": linkAdvertising,
 					"link-partner-advertising": linkPartnerAdvertising,
 					"link-supported": linkSupported
@@ -1751,11 +1752,11 @@ return view.extend({
 					]);
 					if (!phy_links || phy_links.length === 0)
 						phy_links = phyLinkSpeeds;
-					nettools.addDeviceOptions(s, dev, isNew, rtTables, hasPSE, parseLinks(phy_links));
+					nettools.addDeviceOptions(s, dev, isNew, rtTables, hasPSE, parseLinks(phy_links), eeeStatus);
 					addDescription();
 				});
 			} else {
-				nettools.addDeviceOptions(s, dev, isNew, rtTables, false, parseLinks(phyLinkSpeeds));
+				nettools.addDeviceOptions(s, dev, isNew, rtTables, false, parseLinks(phyLinkSpeeds), null);
 				addDescription();
 				return Promise.resolve();
 			}

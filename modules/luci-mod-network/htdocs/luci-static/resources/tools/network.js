@@ -450,8 +450,9 @@ return baseclass.extend({
  * @param {any} rtTables
  * @param {boolean} hasPSE
  * @param {{speed: number, duplex: "full"|"half", base: string}[]} phyLinkSpeeds
+ * @param {{enabled: boolean, active: boolean, "tx-lpi": boolean, default: boolean}|null} eeeStatus
  */
-	addDeviceOptions(s, dev, isNew, rtTables, hasPSE, phyLinkSpeeds) {
+	addDeviceOptions(s, dev, isNew, rtTables, hasPSE, phyLinkSpeeds, eeeStatus) {
 		const parent_dev = dev ? dev.getParent() : null;
 		const devname = dev ? dev.getName() : null;
 		let o, ss;
@@ -1219,6 +1220,13 @@ return baseclass.extend({
 			o.value('1', _('Critical'));
 			o.value('2', _('High'));
 			o.value('3', _('Low'));
+		}
+
+		if (eeeStatus) {
+			o = this.replaceOption(s, 'devadvanced', cbiFlagTristate, 'eee',
+				_('Enable Energy Efficient Ethernet (EEE)'),
+				_('Allow the Ethernet link to enter Low Power Idle (IEEE 802.3az) when idle. Disabling may improve link stability on some hardware.'));
+			o.sysfs_default = eeeStatus.default;
 		}
 
 		o = this.replaceOption(s, 'devadvanced', cbiFlagTristate, 'promisc', _('Enable promiscuous mode'));
