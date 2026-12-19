@@ -209,6 +209,7 @@ const methods = {
 			let result = {
 				firewall:   access('/sbin/fw3') == true,
 				firewall4:  access('/sbin/fw4') == true,
+				firewall4_zone_lists: false,
 				opkg:       access('/bin/opkg') == true,
 				bonding:    access('/sys/module/bonding'),
 				mii_tool:   access('/usr/sbin/mii-tool'),
@@ -227,6 +228,15 @@ const methods = {
 				netifd_vrf: false,
 				mptcp:      access('/proc/sys/net/mptcp/enabled'),
 			};
+
+			if (result.firewall4) {
+				try {
+					result.firewall4_zone_lists = require('fw4').features?.zone_lists == true;
+				}
+				catch (e) {
+					// Keep zone lists disabled if the backend cannot report support.
+				}
+			}
 
 			const wifi_features = [ 
 				'11ac',

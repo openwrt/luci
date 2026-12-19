@@ -381,6 +381,8 @@ return view.extend({
 		o.write = o.remove = function(section_id, formvalue) {
 			const out = (this.option == 'out');
 			const zone = this.lookupZone(uci.get('firewall', section_id, 'name'));
+			if (zone)
+				zone.normalizeForwardings(out ? 'src' : 'dest');
 			const fwds = zone ? zone.getForwardingsBy(out ? 'src' : 'dest') : [];
 
 			if (formvalue == null)

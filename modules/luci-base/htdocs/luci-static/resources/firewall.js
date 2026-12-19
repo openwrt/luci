@@ -190,8 +190,19 @@ Firewall = L.Class.extend({
 					    s['.type'] != 'nat')
 					    continue;
 
-					if (s.src == name || s.dest == name)
-						uci.remove('firewall', s['.name']);
+					for (const opt of [ 'src', 'dest' ]) {
+						const zones = L.toArray(s[opt]);
+						if (!zones.includes(name))
+							continue;
+
+						const remaining = zones.filter(zone => zone != name);
+						if (!remaining.length) {
+							uci.remove('firewall', s['.name']);
+							break;
+						}
+
+						uci.set('firewall', s['.name'], opt, remaining);
+					}
 				}
 			}
 
@@ -228,11 +239,12 @@ Firewall = L.Class.extend({
 					    s['.type'] != 'nat')
 					    continue;
 
-					if (s.src == oldName)
-						uci.set('firewall', s['.name'], 'src', newName);
-
-					if (s.dest == oldName)
-						uci.set('firewall', s['.name'], 'dest', newName);
+					for (const opt of [ 'src', 'dest' ]) {
+						if (Array.isArray(s[opt]) && s[opt].includes(oldName))
+							uci.set('firewall', s['.name'], opt, s[opt].map(zone => zone == oldName ? newName : zone));
+						else if (s[opt] == oldName)
+							uci.set('firewall', s['.name'], opt, newName);
+					}
 				}
 			}
 
@@ -403,6 +415,28 @@ Zone = AbstractFirewallItem.extend({
 		return L.toArray(this.get('subnet'));
 	},
 
+	normalizeForwardings: function(what) {
+		for (const section of uci.sections('firewall', 'forwarding')) {
+			if (what && !L.toArray(section[what]).includes(this.getName()))
+				continue;
+
+			if (!Array.isArray(section.src) && !Array.isArray(section.dest))
+				continue;
+
+			const pairs = [];
+			for (const src of new Set(L.toArray(section.src)))
+				for (const dest of new Set(L.toArray(section.dest)))
+					pairs.push({ src, dest });
+
+			for (let i = 0; i < pairs.length; i++) {
+				const sid = i ? uci.add('firewall', 'forwarding') : section['.name'];
+				for (const key of Object.keys(section))
+					if (key.charAt(0) != '.')
+						uci.set('firewall', sid, key, key in pairs[i] ? pairs[i][key] : section[key]);
+			}
+		}
+	},
+
 	getForwardingsBy: function(what) {
 		var sections = uci.sections('firewall', 'forwarding'),
 		    forwards = [];
@@ -411,10 +445,15 @@ Zone = AbstractFirewallItem.extend({
 			if (sections[i].src == null || sections[i].dest == null)
 				continue;
 
-			if (sections[i][what] != this.getName())
+			if (!L.toArray(sections[i][what]).includes(this.getName()))
 				continue;
 
-			forwards.push(new Forwarding(sections[i]['.name']));
+			for (const peer of new Set(L.toArray(sections[i][what == 'src' ? 'dest' : 'src']))) {
+				const forwarding = new Forwarding(sections[i]['.name']);
+				forwarding.source = what == 'src' ? this.getName() : peer;
+				forwarding.destination = what == 'dest' ? this.getName() : peer;
+				forwards.push(forwarding);
+			}
 		}
 
 		return forwards;
@@ -466,10 +505,14 @@ Zone = AbstractFirewallItem.extend({
 			if (sections[i].src == null || sections[i].dest == null)
 				continue;
 
-			if (sections[i][what] != this.getName())
+			if (!L.toArray(sections[i][what]).includes(this.getName()))
 				continue;
 
-			uci.remove('firewall', sections[i]['.name']);
+			const remaining = L.toArray(sections[i][what]).filter(zone => zone != this.getName());
+			if (remaining.length)
+				uci.set('firewall', sections[i]['.name'], what, remaining);
+			else
+				uci.remove('firewall', sections[i]['.name']);
 			found = true;
 		}
 
@@ -530,11 +573,11 @@ Forwarding = AbstractFirewallItem.extend({
 	},
 
 	getSource: function() {
-		return this.get('src');
+		return this.source ?? this.get('src');
 	},
 
 	getDestination: function() {
-		return this.get('dest');
+		return this.destination ?? this.get('dest');
 	},
 
 	getSourceZone: function() {
