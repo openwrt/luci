@@ -3,6 +3,7 @@
 'require network';
 'require rpc';
 'require uci';
+'require validation';
 
 const callLeases = rpc.declare({
 	object: 'luci-rpc',
@@ -124,6 +125,42 @@ function addresses6(lease) {
 	return lease.ip6addrs ? lease.ip6addrs.join('<br />') : lease.ip6addr;
 }
 
+/* Return the sort key of an IPv4 address, '~' (after all keys) if there is none */
+function addrKey4(addr) {
+	const octets = validation.parseIPv4(addr ?? '');
+	return octets ? octets.map(o => '%03d'.format(o)).join('') : '~';
+}
+
+/* Return the sort key of an IPv6 address or prefix, null if there is none */
+function addrKey6(addr) {
+	const words = validation.parseIPv6(String(addr ?? '').split('/')[0]);
+	return (words && words.some(w => w)) ? words.map(w => '%04x'.format(w)).join('') : null;
+}
+
+/* Return the sort keys of a DHCPv6 lease: its lowest ULA, then its lowest address or prefix */
+function addrKeys6(lease) {
+	const keys = L.toArray(lease.ip6addrs ?? lease.ip6addr).map(addrKey6).filter(k => k).sort();
+	return [ keys.find(k => /^f[cd]/.test(k)) ?? '~', keys[0] ?? '~' ];
+}
+
+/* Compare two arrays of sort keys; the first one is the interface name */
+function compareKeys(a, b) {
+	for (let i = 0; i < a.length; i++) {
+		const rv = i ? (a[i] < b[i] ? -1 : a[i] > b[i] ? 1 : 0) : L.naturalCompare(a[i], b[i]);
+		if (rv)
+			return rv;
+	}
+
+	return 0;
+}
+
+/* Sort leases by the keys returned by keyFn */
+function sortLeases(leases, keyFn) {
+	return leases.map(lease => [ keyFn(lease), lease ])
+		.sort((a, b) => compareKeys(a[0], b[0]))
+		.map(item => item[1]);
+}
+
 /*
  * Which daemon serves DHCP, decided as in the dnsmasq init script: odhcpd serves DHCPv6 whenever
  * it is installed, and also DHCPv4 with maindhcp, which leaves dnsmasq no DHCP at all. Daemons
@@ -187,11 +224,17 @@ return baseclass.extend({
 		return [name, parts.join(', ') + ')'];
 	},
 
-	/* Return the active leases as { dhcp_leases4: [...], dhcp_leases6: [...] } */
+	/*
+	 * Return the active leases as { dhcp_leases4: [...], dhcp_leases6: [...] }, DHCPv4 leases sorted by
+	 * interface, address and MAC address, DHCPv6 leases by interface, lowest ULA (leases without one
+	 * last), lowest address or prefix, DUID and IAID
+	 */
 	getLeases() {
 		return callLeases().then(reply => ({
-			dhcp_leases4: Array.isArray(reply.dhcp_leases) ? reply.dhcp_leases : [],
-			dhcp_leases6: Array.isArray(reply.dhcp6_leases) ? reply.dhcp6_leases : []
+			dhcp_leases4: sortLeases(Array.isArray(reply.dhcp_leases) ? reply.dhcp_leases : [],
+				lease => [ lease.interface ?? '', addrKey4(lease.ipaddr), lease.macaddr ?? '' ]),
+			dhcp_leases6: sortLeases(Array.isArray(reply.dhcp6_leases) ? reply.dhcp6_leases : [],
+				lease => [ lease.interface ?? '', ...addrKeys6(lease), lease.duid ?? '', lease.iaid ?? '' ])
 		}));
 	},
 
