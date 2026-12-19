@@ -1,20 +1,12 @@
 'use strict';
 'require baseclass';
 'require fs';
-'require uci';
 
 return baseclass.extend({
 	title: _('miniDLNA Status'),
 
 	load: function() {
-		return uci.load('minidlna').then(function() {
-			var port = +uci.get_first('minidlna', 'minidlna', 'port');
-
-			if (isNaN(port) || port < 0 || port > 65535)
-				port = 8200;
-
-			return L.resolveDefault(fs.exec_direct('/usr/bin/wget', [ '-q', 'http://127.0.0.1:%d/'.format(port), '-O', '-' ]), null);
-		});
+		return L.resolveDefault(fs.exec_direct('/usr/libexec/minidlna-status'), null);
 	},
 
 	render: function(html) {
