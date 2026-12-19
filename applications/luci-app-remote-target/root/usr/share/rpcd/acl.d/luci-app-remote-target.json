@@ -1,0 +1,15 @@
+{
+	"luci-app-remote-target": {
+		"description": "Grant access to remote target discovery, probing, and UCI proxy",
+		"read": {
+			"ubus": {
+				"remote-target": [ "discover", "probe", "hw_call" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"remote-target": [ "authorize", "uci_call" ]
+			}
+		}
+	}
+}
