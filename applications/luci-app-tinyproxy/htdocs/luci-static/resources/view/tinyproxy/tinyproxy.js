@@ -329,7 +329,7 @@ return view.extend({
 					if (isNaN(port) || port < 0 || port > 65535)
 						port = 8888;
 
-					return L.resolveDefault(fs.exec_direct('/usr/bin/wget', [ '-q', url.format(port), '-O', '-' ]), null);
+					return L.resolveDefault(fs.exec_direct('/usr/libexec/tinyproxy-status'), null);
 				}).then(L.bind(this.poll_status, this, nodes));
 			}, this), 5);
 			return nodes;
