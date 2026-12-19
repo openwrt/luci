@@ -5,6 +5,8 @@
 'require ui';
 
 var isReadonlyView = !L.hasViewPermission() || null;
+const keysFile = '/etc/dropbear/authorized_keys';
+let keyFileContents, savingKeys;
 
 var SSHPubkeyDecoder = baseclass.singleton({
 	lengthDecode: function(s, off)
@@ -112,11 +114,12 @@ var SSHPubkeyDecoder = baseclass.singleton({
 	}
 });
 
-function renderKeyItem(pubkey) {
+function renderKeyItem(pubkey, index) {
 	return E('div', {
 		class: 'item',
 		click: isReadonlyView ? null : removeKey,
-		'data-key': pubkey.src
+		'data-key': pubkey.src,
+		'data-line-index': index
 	}, [
 		E('strong', {}, [ pubkey.comment || _('Unnamed key') ]), E('br'),
 		E('small', {}, [
@@ -130,27 +133,61 @@ function renderKeyItem(pubkey) {
 	]);
 }
 
-function renderKeys(keys) {
-	var list = document.querySelector('.cbi-dynlist');
+async function readKeys() {
+	try {
+		return atob(await fs.read(keysFile, true));
+	}
+	catch (err) {
+		if (err.name === 'NotFoundError' ||
+		    (err.name === 'NoDataError' && (await fs.stat(keysFile)).size === 0))
+			return '';
 
+		throw err;
+	}
+}
+
+function keyLines() {
+	return keyFileContents.match(/[^\n]*\n|[^\n]+$/g) ?? [];
+}
+
+function renderKeys(list) {
 	while (!matchesElem(list.firstElementChild, '.add-item'))
 		list.removeChild(list.firstElementChild);
 
-	keys.forEach(function(key) {
-		var pubkey = SSHPubkeyDecoder.decode(key);
+	const decoder = new TextDecoder();
+	keyLines().forEach(function(line, index) {
+		const text = decoder.decode(Uint8Array.from(line, byte => byte.charCodeAt(0)));
+		const pubkey = SSHPubkeyDecoder.decode(text.trim());
 		if (pubkey)
-			list.insertBefore(renderKeyItem(pubkey), list.lastElementChild);
+			list.insertBefore(renderKeyItem(pubkey, index), list.lastElementChild);
 	});
 
 	if (list.firstElementChild === list.lastElementChild)
 		list.insertBefore(E('p', _('No public keys present yet.')), list.lastElementChild);
 }
 
-function saveKeys(keys) {
-	return fs.write('/etc/dropbear/authorized_keys', keys.join('\n') + '\n', 384 /* 0600 */)
-		.then(renderKeys.bind(this, keys))
-		.catch(function(e) { ui.addNotification(null, E('p', e.message)) })
-		.finally(ui.hideModal);
+async function saveKeys(list, contents) {
+	if (savingKeys)
+		return false;
+
+	savingKeys = true;
+	try {
+		if (await readKeys() !== keyFileContents)
+			throw new Error(_('Could not save to the router. Reload the page and try again.'));
+
+		await fs.write(keysFile, btoa(contents), 384 /* 0600 */, true);
+		keyFileContents = contents;
+		renderKeys(list);
+		return true;
+	}
+	catch (err) {
+		ui.addNotification(null, E('p', err.message));
+		return false;
+	}
+	finally {
+		savingKeys = false;
+		ui.hideModal();
+	}
 }
 
 function addKey(ev) {
@@ -180,10 +217,13 @@ function addKey(ev) {
 		]);
 	}
 	else {
-		keys.push(key);
-		input.value = '';
+		const separator = keyFileContents && !keyFileContents.endsWith('\n') ? '\n' : '';
+		const encoded = Array.from(new TextEncoder().encode(key), byte => String.fromCharCode(byte)).join('');
+		return saveKeys(list, keyFileContents + separator + encoded + '\n').then(function(saved) {
+			if (!saved)
+				return;
 
-		return saveKeys(keys).then(function() {
+			input.value = '';
 			var added = list.querySelector('[data-key="%s"]'.format(key.replace(/["\\]/g, '\\$&')));
 			if (added)
 				added.classList.add('flash');
@@ -192,23 +232,18 @@ function addKey(ev) {
 }
 
 function removeKey(ev) {
-	var list = findParent(ev.target, '.cbi-dynlist'),
-	    delkey = ev.target.getAttribute('data-key'),
-	    keys = [];
-
-	list.querySelectorAll('.item').forEach(function(item) {
-		var key = item.getAttribute('data-key');
-		if (key !== delkey)
-			keys.push(key);
-	});
+	const item = ev.currentTarget;
+	const list = findParent(item, '.cbi-dynlist');
+	const lines = keyLines();
+	lines.splice(Number(item.getAttribute('data-line-index')), 1);
 
 	L.showModal(_('Delete key'), [
 		E('div', _('Do you really want to delete the following SSH key?')),
-		E('pre', [ delkey ]),
+		E('pre', [ item.getAttribute('data-key') ]),
 		E('div', { class: 'right' }, [
 			E('div', { class: 'btn', click: L.hideModal }, _('Cancel')),
 			' ',
-			E('div', { class: 'btn danger', click: ui.createHandlerFn(this, saveKeys, keys) }, _('Delete key')),
+			E('div', { class: 'btn danger', click: ui.createHandlerFn(this, saveKeys, list, lines.join('')) }, _('Delete key')),
 		])
 	]);
 }
@@ -243,17 +278,11 @@ function handleWindowDragDropIgnore(ev) {
 }
 
 return view.extend({
-	load: function() {
-		return fs.lines('/etc/dropbear/authorized_keys').then(function(lines) {
-			return lines.map(function(line) {
-				return SSHPubkeyDecoder.decode(line);
-			}).filter(function(line) {
-				return line != null;
-			});
-		});
+	load: async function() {
+		keyFileContents = await readKeys();
 	},
 
-	render: function(keys) {
+	render: function() {
 		var list = E('div', {
 			'class': 'cbi-dynlist',
 			'dragover': isReadonlyView ? null : dragKey,
@@ -275,12 +304,7 @@ return view.extend({
 			])
 		]);
 
-		keys.forEach(L.bind(function(pubkey) {
-			list.insertBefore(renderKeyItem(pubkey), list.lastElementChild);
-		}, this));
-
-		if (list.firstElementChild === list.lastElementChild)
-			list.insertBefore(E('p', _('No public keys present yet.')), list.lastElementChild);
+		renderKeys(list);
 
 		window.addEventListener('dragover', handleWindowDragDropIgnore);
 		window.addEventListener('drop', handleWindowDragDropIgnore);
