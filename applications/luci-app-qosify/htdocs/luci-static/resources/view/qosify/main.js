@@ -1260,7 +1260,7 @@ return view.extend({
 		var self=this;
 		var section=E('div',{'id':'qos-ru'});
 		var qarType=E('select',{'class':'cbi-input-select','id':'qar-type','aria-label':_('match'),'change':function(){self.qarPlaceholder();}});
-		[['tcp:','tcp:<port>[-<endport>]'],['udp:','udp:<port>[-<endport>]'],['both:','tcp: + udp:'],['dns:','dns:<pattern>'],['dnsr:','dns:/<regex>'],['dns_c:','dns_c:<pattern>'],['dns_cr:','dns_c:/<regex>'],['ipv4:',_('IPv4 address, e.g. 1.1.1.1')],['ipv6:',_('IPv6 address, e.g. ff01::1')]].forEach(function(o){
+		[['tcp:','tcp:<port>[-<endport>]'],['udp:','udp:<port>[-<endport>]'],['both:','tcp: + udp:'],['dns:','dns:<pattern>'],['dnsr:','dns:/<regex>'],['dns_c:','dns_c:<pattern>'],['dns_cr:','dns_c:/<regex>'],['dns_q:','dns_q:<pattern>'],['dns_qr:','dns_q:/<regex>'],['ipv4:',_('IPv4 address, e.g. 1.1.1.1')],['ipv6:',_('IPv6 address, e.g. ff01::1')]].forEach(function(o){
 			qarType.appendChild(E('option',{'value':o[0]},[document.createTextNode(o[1])]));
 		});
 		var qarCls=E('select',{'class':'cbi-input-select','id':'qar-cls','aria-label':'dscp'},this.getClasses().map(function(c){return E('option',{'value':c.name},[clsOpt(c)]);}));
@@ -1281,6 +1281,7 @@ return view.extend({
 				['dns:<pattern>',_('fnmatch() pattern supporting * and ? as wildcard characters')],
 				['dns:/<regex>',_('POSIX.2 extended regular expression for matching hostnames. Only works if dns lookups are passed to qosify via the add_dns_host ubus call.')],
 				['dns_c:...',_('Like dns:... but only matches cname entries')],
+				['dns_q:...',_('Same as dns:... (accepted by qosify, but not in its README)')],
 				['+<dscp>',_('Only override the DSCP value if it is zero')]
 			]),
 			this.classRef('qos-cls-ru')])
@@ -2563,7 +2564,7 @@ return view.extend({
 		var v=$('qar-val');
 		var eg=function(x){return _('e.g. %s').format(x);};
 		var ph={'tcp:':eg('4500'),'udp:':eg('4500'),'both:':eg('5060-5061'),
-			'dns:':eg('*teams*'),'dnsr:':eg('zoom[0-9]+\\.us'),'dns_c:':eg('*cdn*'),'dns_cr:':eg('cdn[0-9]+'),
+			'dns:':eg('*teams*'),'dnsr:':eg('zoom[0-9]+\\.us'),'dns_c:':eg('*cdn*'),'dns_cr:':eg('cdn[0-9]+'),'dns_q:':eg('*video*'),'dns_qr:':eg('video[0-9]+'),
 			'ipv4:':eg('1.1.1.1'),'ipv6:':eg('ff01::1')};
 		v.placeholder=ph[t]||'';
 	},
@@ -2599,6 +2600,7 @@ return view.extend({
 		else if(ty==='ipv4:'||ty==='ipv6:')lines.push(val+'\t'+pfx+cls);
 		else if(ty==='dnsr:')lines.push('dns:/'+val+'\t'+pfx+cls);
 		else if(ty==='dns_cr:')lines.push('dns_c:/'+val+'\t'+pfx+cls);
+		else if(ty==='dns_qr:')lines.push('dns_q:/'+val+'\t'+pfx+cls);
 		else lines.push(ty+val+'\t'+pfx+cls);
 		var v=ta.value.replace(/\s+$/,'');
 		ta.value=v+(v?'\n\n':'')+lines.join('\n')+'\n';
