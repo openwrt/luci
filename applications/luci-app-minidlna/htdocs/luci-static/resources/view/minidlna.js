@@ -7,12 +7,7 @@
 
 var CBIMiniDLNAStatus = form.DummyValue.extend({
 	load: function() {
-		var port = +uci.get_first('minidlna', 'minidlna', 'port');
-
-		if (isNaN(port) || port < 0 || port > 65535)
-			port = 8200;
-
-		return L.resolveDefault(fs.exec_direct('/usr/bin/wget', [ '-q', 'http://127.0.0.1:%d/'.format(port), '-O', '-' ]), null)
+		return L.resolveDefault(fs.exec_direct('/usr/libexec/minidlna-status'), null)
 			.then(L.bind(function(html) {
 				if (html == null) {
 					this.default = E('em', {}, [ _('The miniDLNA service is not running.') ]);
