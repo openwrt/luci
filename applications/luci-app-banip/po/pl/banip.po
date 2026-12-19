@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-21 18:39+0000\n"
+"PO-Revision-Date: 2026-12-07 17:31+0000\n"
 "Last-Translator: Matthaiks <kityn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationsbanip/pl/>\n"
@@ -9,7 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:941
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:1011
@@ -249,6 +249,10 @@ msgid ""
 "pass before the threshold applies, the limit is shared across all matching "
 "WAN traffic."
 msgstr ""
+"Rozmiar serii w pakietach dla progu ICMP. Krótkie skoki natężenia ruchu, "
+"nieprzekraczające tej wartości, są przepuszczane, zanim zacznie obowiązywać "
+"próg; limit ten jest wspólny dla całego ruchu w sieci WAN, który spełnia "
+"określone kryteria."
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:717
 msgid ""
@@ -256,6 +260,10 @@ msgid ""
 "pass before the threshold applies, the limit is shared across all matching "
 "WAN traffic."
 msgstr ""
+"Rozmiar serii w pakietach dla progu SYN. Krótkie skoki natężenia ruchu, "
+"nieprzekraczające tej wartości, są przepuszczane, zanim zacznie obowiązywać "
+"próg; limit ten jest wspólny dla całego ruchu w sieci WAN, który spełnia "
+"określone kryteria."
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:745
 msgid ""
@@ -263,6 +271,10 @@ msgid ""
 "pass before the threshold applies, the limit is shared across all matching "
 "WAN traffic."
 msgstr ""
+"Rozmiar serii w pakietach dla progu UDP. Krótkie skoki natężenia ruchu, "
+"nieprzekraczające tej wartości, są przepuszczane, zanim zacznie obowiązywać "
+"próg; limit ten jest wspólny dla całego ruchu w sieci WAN, który spełnia "
+"określone kryteria."
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:918
 msgid "Burst size in packets for the shared NFT log limit."
@@ -586,7 +598,7 @@ msgstr "Najwyższy priorytet"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:689
 msgid "ICMP Burst Limit"
-msgstr ""
+msgstr "Limit serii ICMP"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:675
 msgid "ICMP-Threshold"
@@ -667,6 +679,7 @@ msgstr "Interfejsy"
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:1106
 msgid "Invalid URL format, only https URLs are allowed"
 msgstr ""
+"Nieprawidłowy format adresu URL; dozwolone są wyłącznie adresy URL typu HTTPS"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/feeds.js:236
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:958
@@ -940,6 +953,9 @@ msgid ""
 "Personal auth-key for feeds with an '{authkey}' URL placeholder, e.g. the "
 "free abuse.ch key required by the 'urlhaus' and 'threatfox' feed."
 msgstr ""
+"Osobisty klucz autoryzacyjny dla kanałów danych zawierających w adresie URL "
+"symbol zastępczy '{authkey}', na przykład bezpłatny klucz z serwisu "
+"abuse.ch, wymagany w przypadku źródeł 'urlhaus' oraz 'threatfox'."
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/setreport.js:321
 msgid "Port&#160;/&#160;Protocol"
@@ -1044,7 +1060,7 @@ msgstr "Informacje uruchomieniowe"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:717
 msgid "SYN Burst Limit"
-msgstr ""
+msgstr "Limit serii SYN"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:703
 msgid "SYN-Threshold"
@@ -1332,7 +1348,7 @@ msgstr "Opóźnienie wyzwalacza"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:745
 msgid "UDP Burst Limit"
-msgstr ""
+msgstr "Limit serii UDP"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:731
 msgid "UDP-Threshold"
@@ -1445,7 +1461,7 @@ msgstr "lista zablokowanych"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:113
 msgid "burst"
-msgstr ""
+msgstr "seria"
 
 #: applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js:861
 msgid "crit"

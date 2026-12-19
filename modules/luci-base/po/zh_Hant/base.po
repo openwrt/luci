@@ -1,9 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"PO-Revision-Date: 2026-12-05 17:49+0000\n"
-"Last-Translator: 加尼瑪空格把變數都破壞了！ "
-"<roc_fe@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-16 18:07+0000\n"
+"Last-Translator: TCP <tcp@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/openwrt/luci/zh_Hant/>\n"
 "Language: zh_Hant\n"
@@ -11,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:212
 msgid "!known (not known)"
@@ -1276,7 +1275,7 @@ msgstr "「%s」的別名"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:909
 msgid "All"
-msgstr "全部"
+msgstr "所有"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:900
 msgid "All ARP Targets"
@@ -1674,6 +1673,9 @@ msgid ""
 "to leave the channel when a radar is detected. Where all 5 GHz channels are "
 "DFS channels, no channel is found then."
 msgstr ""
+"自動選擇頻道時會跳過 DFS 頻道。這些頻道在無線基地台啟動前，需要進行 1 至 10 "
+"分鐘的雷達偵測；若偵測到雷達訊號，無線基地台則必須切換離開該頻道。因此，當所"
+"有 5 GHz 頻道都是 DFS 頻道時，將無法找到可用的頻道。"
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:97
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:97
@@ -4189,7 +4191,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1024
 msgid "Exclude DFS channels"
-msgstr ""
+msgstr "排除 DFS 頻道"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:441
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:285
@@ -8422,12 +8424,12 @@ msgstr "L3 缺失時，發送 ARP 進行 IP -> MAC 解析"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:352
 msgctxt "footstrap"
 msgid "On click"
-msgstr ""
+msgstr "點擊時"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:351
 msgctxt "footstrap"
 msgid "On hover"
-msgstr ""
+msgstr "滑鼠懸停時"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/led-trigger/timer.js:12
 msgid "On-State Delay"
@@ -8500,7 +8502,7 @@ msgstr "開啟清單..."
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:350
 msgctxt "footstrap"
 msgid "Open submenus"
-msgstr ""
+msgstr "開啟子選單"
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:63
 msgid "OpenConnect"
@@ -8674,8 +8676,8 @@ msgid ""
 "code if available. It can be removed after the configuration has been "
 "exported."
 msgstr ""
-"可選，WireGuard 對等點私鑰。建立連線不需要此金鑰，但允許產生對等點配置或 QR "
-"碼 (若可用)，匯出配置後可將其移除。"
+"可選，WireGuard 對等點私鑰。建立連線不需要此金鑰，但可用於產生對等點配置或 "
+"QR 碼 (若可用)，匯出配置後可將其移除。"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:653
 msgid ""
@@ -9864,7 +9866,7 @@ msgstr "最近瀏覽"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:156
 msgid "Recommended. IP addresses of the WireGuard interface."
-msgstr "推薦。WireGuard 介面的 IP 位址。"
+msgstr "WireGuard 介面的 IP 位址。"
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:195
 msgid "Reconnect Timeout"
@@ -13625,7 +13627,7 @@ msgstr "WEP 開放系統"
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1414
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1510
 msgid "WEP Shared Key"
-msgstr "WEP 共用金鑰"
+msgstr "WEP 共享金鑰"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2541
 msgid "WEP passphrase"
@@ -13694,7 +13696,7 @@ msgstr "警告: 未儲存的變更會在重新啟動時遺失！"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:37
 msgid "Weak"
-msgstr "薄弱"
+msgstr "弱"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:370
 msgid "Weight"
@@ -14780,7 +14782,7 @@ msgstr "最多有 %d 個字元的值"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1521
 msgid "weak security"
-msgstr "薄弱安全性"
+msgstr "弱安全性"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:78
 msgctxt "nft unit"
