@@ -58,6 +58,7 @@ var TIN_COLORS={besteffort:['blue'],
 for(var tk in TIN_COLORS)TIN_COLORS[tk]=TIN_COLORS[tk].map(qc);
 // q_cake.c names the tins of a three- and four-tin mode and numbers any other
 // count from Tin 0, lowest priority first, as qosify-status prints them.
+var HAS_CFG=/(^|\n)[ \t]*config[ \t]/;
 function tinName(n,i){return n===3?['Bulk','Best Effort','Voice'][i]:n===4?['Bulk','Best Effort','Video','Voice'][i]:'Tin '+i;}
 // qosify.init handles 'alias' with add_class and 'device' with add_interface,
 // so those section types share the option set of class / interface.
@@ -230,6 +231,18 @@ var callFileRead=rpc.declare({object:'qosify.files',method:'read',params:['name'
 var callFileWrite=rpc.declare({object:'qosify.files',method:'write',params:['name','data','expected'],reject:true,nobatch:true});
 var callFileRestore=rpc.declare({object:'qosify.files',method:'restore',params:['name','data'],reject:true,nobatch:true});
 
+// uci.unload() empties the config until the reply, so the last values stay until then
+// and are kept when the call fails.
+var CFG_BAD=false;
+function reloadUci(){
+	var old=uci.state.values.qosify,p;
+	uci.unload('qosify');
+	p=uci.load('qosify').then(function(){CFG_BAD=false;},function(e){CFG_BAD=true;throw e;});
+	if(old)uci.state.values.qosify=old;
+	return p;
+}
+// 0 when the file is empty, or uci cannot parse it.
+function cfgCount(){return CFG_BAD?0:uci.sections('qosify').length;}
 function configPath(name){return name==='qosify'?UCI_PATH:RULES_DIR+name;}
 function listConfigs(){
 	return callFilesList().then(function(result){
@@ -376,8 +389,14 @@ function fillRuleCounts(index){
 	})).then(function(){return RULE_INDEX=index;});
 }
 
+// base64 plus the JSON around it must fit uhttpd's 64 KB limit on a ubus POST.
+var MAX_FILE=48128;
+function sizeError(d){return new TextEncoder().encode(d).length>MAX_FILE?_('File too large (max 47KB)'):null;}
+
 function validateRules(d){
 	if(/\x00/.test(d))return _('Binary content rejected');
+	var big=sizeError(d);
+	if(big)return big;
 	var lines=d.split('\n');
 	for(var i=0;i<lines.length;i++){
 		var l=lines[i];
@@ -793,6 +812,12 @@ function fileMoved(el,st){
 	return el.dataset.mtime!==m||el.dataset.size!==z;
 }
 
+// Closes the progress dialog only while it is still the one shown: LuCI's login prompt,
+// or a dialog on the page opened meanwhile, may have replaced it.
+var busyBox=null;
+function busyModal(title,kids){busyBox=kids[0];return ui.showModal(title,kids);}
+function busyDone(){if(busyBox&&busyBox.isConnected)ui.hideModal();busyBox=null;}
+
 function confirmDialog(title,text,label,negative){
 	return new Promise(function(resolve){
 		var done=function(v){ui.hideModal();resolve(v);};
@@ -822,6 +847,7 @@ return view.extend({
 		self.ruleDrafts=new Map();
 		self.ruleFiles=null;
 		self.ruleName='';
+		CFG_BAD=false;
 		return Promise.all([
 			uci.load('qosify').catch(function(){return null;}).then(function(r){return r&&mqProbe().then(function(){return r;});}),
 			this.gatherCtx(true),
@@ -1191,14 +1217,13 @@ return view.extend({
 
 	renderCfgFiles:function(ctx){
 		var self=this;
-		var cfgOk=(ctx.cfgOk!=null)?ctx.cfgOk:((ctx.cfgRaw||'').length>10&&/(^|\n)config /.test(ctx.cfgRaw||''));
-		var secN=uci.sections('qosify').length;
+		var secN=cfgCount();
 		function row(path,st,ok,n){
-			return [E('code',{},path),st?(ok?badge('success',_('Valid')):badge('warning',_('Found (empty or invalid)'))):badge('danger',_('Missing')),
+			return [E('code',{},path),st?(ok?badge('success',_('Valid')):badge('warning',_('Found (empty or invalid)'))):ctx.files?badge('danger',_('Missing')):badge('warning',_('Unknown')),
 				st?n:'-',st?fmtSize(st.size):'-',st?fmtMtime(st.mtime):'-'];
 		}
 		return gridTable([_('File'),_('Status'),_('Entries'),_('Size'),_('Modified')],[
-			row(UCI_PATH,ctx.cfgStat,cfgOk,N_(secN,'%d section','%d sections').format(secN))
+			row(UCI_PATH,ctx.cfgStat,secN>0,N_(secN,'%d section','%d sections').format(secN))
 		].concat(ctx.files?ctx.files.files.map(function(file){
 			var state=self.ruleDrafts.get(file.name);
 			var n=state&&state.base!=null&&state.mtime===file.mtime&&state.size===file.size?countRules(state.original):null;
@@ -2349,14 +2374,14 @@ return view.extend({
 	mapReload:function(){
 		var self=this;
 		self.lock();
-		ui.showModal(_('Working'),[E('p',{},_('Re-reading the mapping files...'))]);
+		busyModal(_('Working'),[E('p',{},_('Re-reading the mapping files...'))]);
 		return callQosifyReload().then(function(){
 			notify(_('Mapping files reloaded.'),'info');
 			return self.refreshOverview();
 		}).catch(function(e){
 			notify(_('Reload failed: %s').format(e),'danger');
 		}).finally(function(){
-			ui.hideModal();
+			busyDone();
 			self.unlock();
 		});
 	},
@@ -2366,7 +2391,7 @@ return view.extend({
 	checkDevices:function(){
 		var self=this;
 		self.lock();
-		ui.showModal(_('Working'),[E('p',{},_('Re-checking devices...'))]);
+		busyModal(_('Working'),[E('p',{},_('Re-checking devices...'))]);
 		return callQosifyCheckDevices().then(function(){
 			return new Promise(function(r){setTimeout(r,800);});
 		}).then(function(){
@@ -2375,7 +2400,7 @@ return view.extend({
 		}).catch(function(e){
 			notify(_('Device check failed: %s').format(e),'danger');
 		}).finally(function(){
-			ui.hideModal();
+			busyDone();
 			self.unlock();
 		});
 	},
@@ -2383,7 +2408,7 @@ return view.extend({
 	svcAction:function(action){
 		var self=this;
 		self.lock();
-		ui.showModal(_('Working'),[E('p',{},_('Sending %s to qosify...').format(action))]);
+		busyModal(_('Working'),[E('p',{},_('Sending %s to qosify...').format(action))]);
 		var p=callRcInit('qosify',action);
 		if(action==='start'||action==='restart')
 			p=p.then(function(){return self.waitForRunning(4000);}).then(function(up){
@@ -2407,7 +2432,7 @@ return view.extend({
 		}).catch(function(e){
 			notify(_('Service action failed: %s').format(e),'danger');
 		}).finally(function(){
-			ui.hideModal();
+			busyDone();
 			self.unlock();
 		});
 	},
@@ -2467,29 +2492,38 @@ return view.extend({
 		}
 
 		self.lock();
-		ui.showModal(_('Saving'),[E('p',{},_('Saving settings and applying...'))]);
-		// Here and below the write goes first: uci revert fails while the file is missing or broken.
-		return Promise.all([readConfigText('qosify'),listConfigs().then(function(r){return r.config;}).catch(function(){return null;})]).then(function(r){
+		busyModal(_('Saving'),[E('p',{},_('Saving settings and applying...'))]);
+		var written=false;
+		return Promise.all([
+			readConfigText('qosify'),listConfigs().then(function(r){return r.config;}).catch(function(){return null;})
+		]).then(function(r){
 			var txt=r[0]||'',st=r[1];
 			if(!trim(txt)&&st&&st.size>0)
 				throw new Error(_('%s came back empty although it is %d bytes on disk — refusing to overwrite it').format(UCI_PATH,st.size));
-			return restoreConfig('qosify',setOpts(txt,sn.type,sn.name,sn.idx,kv));
+			var next=setOpts(txt,sn.type,sn.name,sn.idx,kv),big=sizeError(next);
+			if(big)throw new Error(big);
+			return restoreConfig('qosify',next);
 		}).then(function(){
+			written=true;
 			return callUciRevert('qosify');
 		}).then(function(){
-			uci.unload('qosify');
-			return uci.load('qosify');
+			return reloadUci();
 		}).then(function(){
 			return self.applyService();
 		}).then(function(){
 			return self.checkShapingForSave(_('Settings saved'),sn,kv);
 		}).then(function(msg){
-			ui.hideModal();
 			notify(msg.text,msg.kind);
-			self.lintAll().forEach(function(t){notify(t,'warning');});
-			return self.refreshAll();
+			// After the refresh, which looks up the queues of the device now configured.
+			return self.refreshAll('qs').then(function(){
+				self.lintAll().forEach(function(t){notify(t,'warning');});
+			}).finally(busyDone);
 		}).catch(function(e){
-			ui.hideModal();
+			busyDone();
+			if(written){
+				notify(_('%s was saved, but qosify could not apply it: %s').format(UCI_PATH,e),'danger');
+				return self.refreshAll('qs');
+			}
 			notify(_('Save failed: %s').format(e),'danger');
 		}).finally(function(){self.unlock();});
 	},
@@ -2514,7 +2548,7 @@ return view.extend({
 		if(!ta)return;
 		var data=ta.value.replace(/\r\n/g,'\n');
 		if(data.length===0)return self.clearConfig(ta);
-		if(!/(^|\n)config /.test(data)){
+		if(!HAS_CFG.test(data)){
 			notify(_('Error: No valid config stanzas found.'),'danger');return;
 		}
 		var hard=cfgLint(cfgOpts(data)).filter(function(x){return x.hard;});
@@ -2546,8 +2580,9 @@ return view.extend({
 					_('An empty %s stops all shaping. Continue?').format(UCI_PATH),_('Write empty file'),true);
 			}).then(function(go){
 				if(!go)return null;
-				var stopped=false;
+				var stopped=false,written=false;
 				self.lock();
+				busyModal(_('Saving'),[E('p',{},_('Stopping qosify and clearing the config...'))]);
 				// The file is emptied last: cleanup reads the device list from it.
 				return callRcInit('qosify','stop').then(function(){
 					return self.waitForStopped(7000);
@@ -2562,42 +2597,57 @@ return view.extend({
 				}).then(function(){
 					return restoreConfig('qosify','');
 				}).then(function(){
+					written=true;
+					ta.dataset.orig='';
 					return callUciRevert('qosify');
 				}).then(function(){
-					uci.unload('qosify');
-					return uci.load('qosify');
+					return reloadUci();
 				}).then(function(){
-					ta.dataset.orig='';
 					notify(stopped?_('Config cleared, qosify stopped.'):_('Config cleared.'),'info');
-					return self.refreshAll('cfg');
+					return self.refreshAll('cfg').finally(busyDone);
 				}).catch(function(e){
-					notify(_('Save failed: %s').format(e),'danger');
+					busyDone();
+					if(written){
+						notify(_('%s was cleared, but the page could not be refreshed: %s').format(UCI_PATH,e),'warning');
+						return self.refreshAll('cfg');
+					}
+					notify((stopped?_('qosify was stopped, but the config was not cleared: %s'):_('Save failed: %s')).format(e),'danger');
+					return self.refreshOverview();
 				}).finally(function(){self.unlock();});
 			});
 		});
 	},
 
 	writeConfig:function(ta,data){
-		var self=this;
+		var self=this,big=sizeError(data);
+		if(big){notify(_('Error: %s').format(big),'danger');return null;}
 		self.lock();
-		ui.showModal(_('Saving'),[E('p',{},_('Writing config and reloading qosify...'))]);
+		busyModal(_('Saving'),[E('p',{},_('Writing config and reloading qosify...'))]);
+		var written=false;
+		// The write goes first: uci revert fails while the file is missing or broken.
 		return restoreConfig('qosify',data).then(function(){
+			written=true;
 			return callUciRevert('qosify');
 		}).then(function(){
-			uci.unload('qosify');
-			return uci.load('qosify');
+			return reloadUci();
 		}).then(function(){
 			return self.applyService();
 		}).then(function(){
 			return self.checkShapingForSave(_('Config saved'));
 		}).then(function(msg){
 			ta.dataset.orig=data;
-			ui.hideModal();
 			notify(msg.text,msg.kind);
-			self.lintAll().forEach(function(t){notify(t,'warning');});
-			return self.refreshAll('cfg');
+			// After the refresh, which looks up the queues of the device now configured.
+			return self.refreshAll('cfg').then(function(){
+				self.lintAll().forEach(function(t){notify(t,'warning');});
+			}).finally(busyDone);
 		}).catch(function(e){
-			ui.hideModal();
+			busyDone();
+			if(written){
+				ta.dataset.orig=data;
+				notify(_('%s was saved, but qosify could not apply it: %s').format(UCI_PATH,e),'danger');
+				return self.refreshAll('cfg');
+			}
 			notify(_('Save failed: %s').format(e),'danger');
 		}).finally(function(){self.unlock();});
 	},
@@ -2644,7 +2694,8 @@ return view.extend({
 
 	updateRuleFiles:function(index){
 		var self=this,controls=self.ruleControls;
-		var signature=JSON.stringify(index);
+		// The config row of the table shows the sections uci loaded, so they count too.
+		var signature=JSON.stringify([index,cfgCount()]);
 		if(signature===self.ruleFileSignature){
 			self.renderRuleEditor(false);
 			return Promise.resolve();
@@ -2728,7 +2779,12 @@ return view.extend({
 				notes.push(sdesc(_('%s is outside the defaults list. qosify will skip this file when loading rules.').format(name)));
 			if(state&&state.text!==state.original)notes.push(sdesc(_('Unsaved draft for %s.').format(name)));
 		}
-		dom.content(controls.info,notes);
+		// Written only when it changes: the box is a live region, and Retry keeps its focus.
+		var sig=name+'\n'+notes.map(function(n){return n.textContent;}).join('\n');
+		if(controls.infoSig!==sig){
+			controls.infoSig=sig;
+			dom.content(controls.info,notes);
+		}
 	},
 
 	editableRule:function(){
@@ -2749,7 +2805,7 @@ return view.extend({
 		var data=state.text,err=validateRules(data);
 		if(err){notify(_('Error: %s').format(err),'danger');return;}
 		var warnings=ruleWarn(data,this.getClasses().map(function(c){return c.name;}));
-		var path=RULES_DIR+name,written=false,modal=false;
+		var path=RULES_DIR+name,written=false;
 		this.savingRule=state.saving=true;
 		this.renderRuleEditor(false);
 		this.lock();
@@ -2763,8 +2819,7 @@ return view.extend({
 					_('Overwrite'),true);
 				if(!overwrite)return;
 			}
-			ui.showModal(_('Saving'),[E('p',{},_('Writing rules and reloading qosify...'))]);
-			modal=true;
+			busyModal(_('Saving'),[E('p',{},_('Writing rules and reloading qosify...'))]);
 			var encoded=configData(data);
 			var result=await callFileWrite(name,encoded,onDisk.stamp);
 			if(result&&result.conflict)
@@ -2784,7 +2839,7 @@ return view.extend({
 				_('Could not save %s: %s').format(path,e),'danger');
 		}
 		finally{
-			if(modal)ui.hideModal();
+			busyDone();
 			state.saving=this.savingRule=false;
 			this.unlock();
 			this.renderRuleEditor(false);
@@ -2836,7 +2891,7 @@ return view.extend({
 		}
 		function validateUci(d){
 			if(/\x00/.test(d))return _('Binary content rejected');
-			if(!/(^|\n)config /.test(d))return _('No valid UCI config stanzas');
+			if(!HAS_CFG.test(d))return _('No valid UCI config stanzas');
 			var hard=cfgLint(cfgOpts(d)).filter(function(x){return x.hard;});
 			return hard.length?hard.map(function(x){return x.t;}).join('; '):null;
 		}
@@ -2901,7 +2956,8 @@ return view.extend({
 	doReset:function(){
 		var self=this;
 		self.lock();
-		ui.showModal(_('Resetting'),[E('p',{},_('Restoring defaults...'))]);
+		busyModal(_('Resetting'),[E('p',{},_('Restoring defaults...'))]);
+		var written=false;
 		return Promise.all([
 			fs.read('/usr/share/qosify-luci/qosify'),
 			fs.read('/usr/share/qosify-luci/00-defaults.conf')
@@ -2914,19 +2970,19 @@ return view.extend({
 				});
 			});
 		}).then(function(){
+			written=true;
 			return callUciRevert('qosify');
 		}).then(function(){
-			uci.unload('qosify');
-			return uci.load('qosify');
+			return reloadUci();
 		}).then(function(){
 			return self.applyService();
 		}).then(function(){
-			ui.hideModal();
 			notify(_('Reset to defaults, applied.'),'info');
-			return self.refreshAll();
+			return self.refreshAll().finally(busyDone);
 		}).catch(function(e){
-			ui.hideModal();
-			notify(_('Reset failed: %s').format(e),'danger');
+			busyDone();
+			notify((written?_('Reset to defaults, but qosify could not apply it: %s'):_('Reset failed: %s')).format(e),'danger');
+			return self.refreshAll();
 		}).finally(function(){self.unlock();});
 	},
 
@@ -3056,10 +3112,8 @@ return view.extend({
 				qstatus:null
 			};
 			if(withFiles){
-				self._cfgOk=(ctx.cfgRaw||'').length>10&&/(^|\n)config /.test(ctx.cfgRaw||'');
 				if(ctx.cfgRaw===null)notify(_('%s could not be read — the editor is left empty and will not be saved over it.').format(UCI_PATH),'danger');
 			}
-			ctx.cfgOk=self._cfgOk;
 			return self.uptime(d[0]).then(function(u){ctx.uptime=u;return ctx;});
 		});
 	},
@@ -3086,13 +3140,13 @@ return view.extend({
 	// forks, and the parts of the page that hold user input or focus are patched
 	// in place rather than rebuilt.
 	refreshOverview:function(){
-		var self=this;
+		var self=this,failed=false;
 		self.lock();
-		uci.unload('qosify');
 		// uci.load() rejects when the config is missing; the service table must still refresh.
-		return uci.load('qosify').catch(function(){}).then(function(){
+		return reloadUci().catch(function(){failed=true;}).then(function(){
 			return self.gatherCtx(false);
 		}).then(function(ctx){
+			if(failed&&ctx.files&&!ctx.files.config)uci.unload('qosify');
 			self.updateSvcTable(ctx);
 			self.fillSect('qos-cfg-sect',self.buildCfgSect(ctx));
 			var bd=$('q-en-badge');
