@@ -389,6 +389,58 @@ function fillRuleCounts(index){
 	})).then(function(){return RULE_INDEX=index;});
 }
 
+// qosify.init splits `list defaults` on whitespace before it expands globs, so a
+// name with a space is written with [[:space:]] in its place, so that it still matches
+// that one file only.
+function rulePattern(name){
+	if(!/^[A-Za-z0-9._+ -]+\.conf$/.test(name)||name.charAt(0)==='.')return null;
+	return RULES_DIR+name.replace(/ /g,'[[:space:]]');
+}
+// Points every config defaults section at the one pattern, or adds a section when
+// there is none. qosify.init reads `defaults` from each section with config_get, so
+// an `option defaults` line and quoted names (config 'defaults', list 'defaults')
+// count as well; they are all replaced by one `list defaults` line.
+var DEF_SEC=/^\s*config\s+(['"]?)defaults\1(\s|[#;]|$)/,DEF_OPT=/^\s*(list|option)\s+(['"]?)defaults\2(\s|$)/;
+function setDefaultsList(text,pattern){
+	var lines=text.split('\n'),out=[],inDef=false,seen=false,done=false,i,l;
+	var item="\tlist defaults '"+pattern+"'";
+	// A section that had no defaults line gets one after its last option.
+	function add(){
+		var n=out.length;
+		while(/^\s*(#|$)/.test(out[n-1]))n--;
+		out.splice(n,0,item);
+	}
+	for(i=0;i<lines.length;i++){
+		l=lines[i];
+		if(/^\s*(config|package)\s/.test(l)){
+			if(inDef&&!done)add();
+			inDef=DEF_SEC.test(l);
+			done=false;
+			if(inDef)seen=true;
+			out.push(l);
+			continue;
+		}
+		if(inDef&&DEF_OPT.test(l)){
+			if(!done){out.push(item);done=true;}
+			continue;
+		}
+		out.push(l);
+	}
+	if(inDef&&!done)add();
+	if(!seen){
+		while(out.length&&out[out.length-1]==='')out.pop();
+		out.push('');out.push('config defaults');out.push(item);out.push('');
+	}
+	return out.join('\n');
+}
+// Names of the files the saved config makes qosify load, from configuredRules() in the
+// rpcd plugin; null when unknown.
+function activeRuleNames(index){
+	if(!index||!index.files)return null;
+	var a=index.files.filter(function(f){return f.loaded;}).map(function(f){return f.name;});
+	return index.files.some(function(f){return f.loaded==null;})?null:a;
+}
+
 // base64 plus the JSON around it must fit uhttpd's 64 KB limit on a ubus POST.
 var MAX_FILE=48128;
 function sizeError(d){return new TextEncoder().encode(d).length>MAX_FILE?_('File too large (max 47KB)'):null;}
@@ -1171,6 +1223,13 @@ return view.extend({
 		};
 	},
 
+	ruleSetNode:function(ctx){
+		var a=activeRuleNames(ctx.files);
+		if(a==null)return badge('warning',_('Unknown'));
+		if(!a.length)return E('em',{},ctx.files.other?_('files outside /etc/qosify'):_('none'));
+		return E('span',{},a.map(function(x,i){return [i?', ':'',E('code',{},[x])];}).reduce(function(m,x){return m.concat(x);},[]));
+	},
+
 	// Status, then the per-interface rows from ubus call qosify status, which cost
 	// no forks, then the init script.
 	renderSvcTable:function(ctx){
@@ -1178,7 +1237,8 @@ return view.extend({
 			kvRow(_('Status'),n.run),
 			kvRow(_('Uptime'),n.up),
 			kvRow(_('Autostart'),n.auto),
-			kvRow(_('Shaping'),n.shaped)
+			kvRow(_('Shaping'),n.shaped),
+			kvRow(_('Active rule set'),this.ruleSetNode(ctx))
 		];
 		['interfaces','devices'].forEach(function(g){
 			var t=ctx.status&&ctx.status[g],k,e;
@@ -1227,10 +1287,11 @@ return view.extend({
 		return gridTable([_('File'),_('Status'),_('Entries'),_('Size'),_('Modified')],[
 			row(UCI_PATH,ctx.cfgStat,secN>0,N_(secN,'%d section','%d sections').format(secN))
 		].concat(ctx.files?ctx.files.files.map(function(file){
-			var state=self.ruleDrafts.get(file.name);
-			var n=state&&state.base!=null&&state.mtime===file.mtime&&state.size===file.size?countRules(state.original):null;
+			var state=self.ruleDrafts.get(file.name),c=RULE_COUNTS.get(file.name);
+			var n=state&&state.base!=null&&state.mtime===file.mtime&&state.size===file.size?countRules(state.original):
+				(c&&c.size===file.size&&c.mtime===file.mtime?c.n:null);
 			return [E('code',{},[RULES_DIR+file.name]),
-				file.loaded==null?badge('warning',_('Unknown')):file.loaded?badge('success',_('Listed in defaults')):badge('warning',_('Outside defaults')),
+				file.loaded==null?badge('warning',_('Unknown')):file.loaded?badge('success',_('Active')):badge('warning',_('Not active')),
 				n==null?'-':N_(n,'%d rule','%d rules').format(n),fmtSize(file.size),fmtMtime(file.mtime)];
 		}):[]));
 	},
@@ -1491,7 +1552,10 @@ return view.extend({
 		this.ruleControls=controls;
 		controls.text.setAttribute('data-ro-ok','1');
 		controls.text.addEventListener('input',function(){self.updateRuleDraft(controls.text.value);});
-		editor.insertBefore(E('div',{'class':'qos-ru-head'},[valRow(_('Rules file'),select),controls.info]),controls.text);
+		controls.active=E('input',{'type':'checkbox','class':'cbi-input-checkbox','id':'qos-rule-active','checked':'checked','data-ro-ok':'1'});
+		var activeRow=E('div',{'class':'qos-ru-active'},[E('label',{'for':'qos-rule-active'},[controls.active,' ',
+			_('Make this the active rule set on Save & Apply (qosify then loads only this file)')])]);
+		editor.insertBefore(E('div',{'class':'qos-ru-head'},[valRow(_('Rules file'),select),activeRow,controls.info]),controls.text);
 		section.appendChild(editor);
 		this.renderRuleEditor(true);
 		return section;
@@ -2721,8 +2785,12 @@ return view.extend({
 		self.ruleFiles=index;
 		var names=index?index.files.map(function(f){return f.name;}):[];
 		var previous=self.ruleName;
-		if(names.indexOf(previous)<0)
-			self.ruleName=names.indexOf(DEFAULT_RULES)>=0?DEFAULT_RULES:(names[0]||'');
+		// A failed list keeps the file: the editor is read-only until the list is back.
+		if(index&&names.indexOf(previous)<0){
+			// Open on the active rule set; with several loaded, the first of them.
+			var act=activeRuleNames(index);
+			self.ruleName=act&&act.length?act[0]:names.indexOf(DEFAULT_RULES)>=0?DEFAULT_RULES:(names[0]||'');
+		}
 		if(controls){
 			dom.content(controls.select,self.ruleOptions());
 			controls.select.value=self.ruleName;
@@ -2793,7 +2861,7 @@ return view.extend({
 			}
 			var file=this.ruleFiles.files.find(function(f){return f.name===name;});
 			if(file&&file.loaded===false)
-				notes.push(sdesc(_('%s is outside the defaults list. qosify will skip this file when loading rules.').format(name)));
+				notes.push(sdesc(_('%s is not the active rule set, so qosify skips it. Save & Apply with the box ticked to switch to it.').format(name)));
 			if(state&&state.text!==state.original)notes.push(sdesc(_('Unsaved draft for %s.').format(name)));
 		}
 		// Written only when it changes: the box is a live region, and Retry keeps its focus.
@@ -2823,6 +2891,11 @@ return view.extend({
 		if(err){notify(_('Error: %s').format(err),'danger');return;}
 		var warnings=ruleWarn(data,this.getClasses().map(function(c){return c.name;}));
 		var path=RULES_DIR+name,written=false;
+		var makeActive=!!(this.ruleControls&&this.ruleControls.active&&this.ruleControls.active.checked);
+		if(makeActive&&!rulePattern(name)){
+			notify(_('%s cannot be made the active rule set: use only letters, digits, space and . _ + - in the file name.').format(name),'danger');
+			return;
+		}
 		this.savingRule=state.saving=true;
 		this.renderRuleEditor(false);
 		this.lock();
@@ -2846,9 +2919,14 @@ return view.extend({
 			state.original=data;
 			state.size=configBytes(encoded).length;
 			written=true;
-			await this.applyService();
-			var msg=await this.checkShapingForSave(_('Rules in %s saved').format(name));
-			notify(msg.text,msg.kind);
+			if(makeActive)await this.activateRules(name);
+			var act=makeActive?null:activeRuleNames(await listConfigs().catch(function(){return null;}));
+			if(act&&act.indexOf(name)<0)notify(_('%s saved. It is not the active rule set, so qosify was not reloaded.').format(path),'info');
+			else{
+				await this.applyService();
+				var msg=await this.checkShapingForSave(_('Rules in %s saved').format(name));
+				notify(msg.text,msg.kind);
+			}
 			warnings.forEach(function(t){notify(t,'warning');});
 		}
 		catch(e){
@@ -2862,6 +2940,33 @@ return view.extend({
 			this.renderRuleEditor(false);
 			if(written)await this.refreshOverview();
 		}
+	},
+
+	// Points `list defaults` in /etc/config/qosify at this one file, so qosify loads
+	// only that rule set. Skipped when it already is the only one loaded.
+	activateRules:async function(name,force){
+		// Read now, as another session can have switched since the last poll. With the
+		// list unknown, the config is written.
+		var index=force?null:await listConfigs().catch(function(){return null;}),a=activeRuleNames(index);
+		if(index&&!index.files.some(function(f){return f.name===name;}))
+			throw new Error(_('%s is no longer on the router.').format(RULES_DIR+name));
+		if(a&&a.length===1&&a[0]===name)return;
+		if(!rulePattern(name))
+			throw new Error(_('%s cannot be made the active rule set: use only letters, digits, space and . _ + - in the file name.').format(name));
+		var cur=await readConfig('qosify'),old=this._qs&&fileMoved(this._qs,cur);
+		var text=setDefaultsList(configText(cur.data),rulePattern(name)),big=sizeError(text);
+		if(big)throw new Error(big);
+		var next=configData(text);
+		var result=await callFileWrite('qosify',next,cur.stamp);
+		if(!result||!result.saved)throw new Error(_('Could not update %s.').format(UCI_PATH));
+		try{
+			await callUciRevert('qosify');
+			await reloadUci();
+		}
+		catch(e){e.written=true;throw e;}
+		// The page changed the file itself, so the next config save must not warn about it,
+		// unless quick settings still show what was there before a change made elsewhere.
+		finally{await this.reloadEditor('qos-config-ta',UCI_PATH,old);}
 	},
 
 	clearCfg:function(){
