@@ -7,12 +7,11 @@
 				"rc": [ "list" ],
 				"service": [ "list" ],
 				"network.interface": [ "status" ],
-				"file": [ "read", "stat", "list" ]
+				"qosify.files": [ "list", "read" ],
+				"file": [ "read", "list" ]
 			},
 			"uci": [ "qosify" ],
 			"file": {
-				"/etc/config/qosify": [ "read", "list" ],
-				"/etc/qosify/00-defaults.conf": [ "read", "list" ],
 				"/etc/init.d/qosify": [ "read" ],
 				"/usr/share/qosify-luci/qosify": [ "read" ],
 				"/usr/share/qosify-luci/00-defaults.conf": [ "read" ],
@@ -25,12 +24,11 @@
 			"ubus": {
 				"qosify": [ "reload", "check_devices", "add", "remove" ],
 				"uci": [ "revert" ],
-				"file": [ "write", "exec" ]
+				"qosify.files": [ "write", "restore" ],
+				"file": [ "exec" ]
 			},
 			"uci": [ "qosify" ],
 			"file": {
-				"/etc/config/qosify": [ "write" ],
-				"/etc/qosify/00-defaults.conf": [ "write" ],
 				"/etc/init.d/qosify start": [ "exec" ],
 				"/etc/init.d/qosify stop": [ "exec" ],
 				"/etc/init.d/qosify restart": [ "exec" ],

@@ -1,0 +1,181 @@
+// SPDX-License-Identifier: MIT
+'use strict';
+import { chmod, chown, glob, lstat, lsdir, mkdir, open, realpath, rename, stat, unlink } from 'fs';
+import { cursor } from 'uci';
+
+const rulesDir = '/etc/qosify';
+const configDir = '/etc/config';
+const defaultRules = '00-defaults.conf';
+// rpcd exits when a reply passes the 1 MB ubus message limit, and base64 adds a third.
+const maxRead = 768000;
+
+function safeDirectory(path) {
+	const s = lstat(path);
+	return s?.type == 'directory' && s.uid == 0 && !(s.mode & 0o022);
+}
+
+function ruleName(name) {
+	return type(name) == 'string' && length(name) > 5 &&
+		substr(name, 0, 1) != '.' && substr(name, -5) == '.conf' &&
+		index(name, '/') < 0 && index(name, '\x00') < 0;
+}
+
+function regular(s) {
+	return s?.type == 'file' && s.nlink == 1;
+}
+
+function sameFile(a, b) {
+	return regular(a) && regular(b) && a.inode == b.inode &&
+		a.dev.major == b.dev.major && a.dev.minor == b.dev.minor &&
+		a.size == b.size && a.mtime == b.mtime && a.ctime == b.ctime;
+}
+
+// Sent with a read and back with a write, so a write can tell that the file changed since.
+function stamp(s) {
+	return join(':', [ s.inode, s.size, s.mtime, s.ctime ]);
+}
+
+function target(request, restore) {
+	const name = request.args.name;
+	if (!safeDirectory('/etc') || (name != 'qosify' && !ruleName(name)) ||
+	    (restore && name != 'qosify' && name != defaultRules))
+		exit(UBUS_STATUS_INVALID_ARGUMENT);
+
+	const dir = name == 'qosify' ? configDir : rulesDir;
+	if (restore && dir == rulesDir && !lstat(dir))
+		mkdir(dir);
+	if (!safeDirectory(dir))
+		exit(UBUS_STATUS_NOT_FOUND);
+	return [dir, dir + '/' + name];
+}
+
+function readFile(path, before) {
+	if (!regular(before))
+		return null;
+	const fd = open(path, 're');
+	if (!fd)
+		return null;
+	const fdPath = '/proc/self/fd/' + fd.fileno();
+	const data = sameFile(before, stat(fdPath)) ? (before.size ? fd.read(before.size) : '') : null;
+	const unchanged = sameFile(before, stat(fdPath));
+	fd.close();
+	return data != null && unchanged && length(data) == before.size && sameFile(before, lstat(path)) ? data : null;
+}
+
+function metadata(s) {
+	return { size: s.size, mtime: s.mtime };
+}
+
+function configuredRules(config) {
+	if (!regular(config))
+		return null;
+	// No such delta directory, so only the saved config is read. /var is world-writable.
+	const uci = cursor(configDir, configDir + '/.no-delta');
+	let paths = {};
+	// config_get and the unquoted expansion in qosify.init split on shell
+	// whitespace before expanding globs. Read the saved UCI configuration.
+	const ok = uci.foreach('qosify', 'defaults', section => {
+		const patterns = section.defaults;
+		for (let value in (type(patterns) == 'array' ? patterns : [patterns])) {
+			if (type(value) != 'string')
+				continue;
+			for (let word in split(value, /[ \t\n]+/)) {
+				if (substr(word, 0, 1) != '/')
+					continue;
+				for (let path in (glob(word) ?? [])) {
+					const resolved = realpath(path);
+					if (substr(resolved ?? '', 0, length(rulesDir) + 1) == rulesDir + '/')
+						paths[resolved] = true;
+					else if (resolved)
+						paths.other = true;
+				}
+			}
+		}
+	});
+	// foreach() also returns false when there are no sections of this type.
+	return ok == null ? null : paths;
+}
+
+function listFiles() {
+	if (!safeDirectory('/etc') || !safeDirectory(configDir))
+		exit(UBUS_STATUS_PERMISSION_DENIED);
+	const config = lstat(configDir + '/qosify');
+	const configured = configuredRules(config);
+	let files = [];
+	if (lstat(rulesDir)) {
+		if (!safeDirectory(rulesDir))
+			exit(UBUS_STATUS_PERMISSION_DENIED);
+		const names = lsdir(rulesDir);
+		if (names == null)
+			exit(UBUS_STATUS_UNKNOWN_ERROR);
+		for (let name in names) {
+			if (!ruleName(name))
+				continue;
+			const s = lstat(rulesDir + '/' + name);
+			if (s == null)
+				return { unavailable: name };
+			if (regular(s))
+				push(files, { name, size: s.size, mtime: s.mtime,
+					loaded: configured == null ? null : !!configured[rulesDir + '/' + name] });
+		}
+	}
+	return { config: regular(config) ? metadata(config) : null, files, other: !!configured?.other };
+}
+
+function readConfig(request) {
+	const path = target(request, false)[1];
+	const s = lstat(path);
+	if (s?.size > maxRead)
+		exit(UBUS_STATUS_NOT_SUPPORTED);
+	const data = readFile(path, s);
+	if (data == null)
+		exit(UBUS_STATUS_NOT_FOUND);
+	return { data: b64enc(data), size: s.size, mtime: s.mtime, stamp: stamp(s) };
+}
+
+function writeConfig(request, restore) {
+	const info = target(request, restore);
+	const dir = info[0], path = info[1];
+	const before = lstat(path);
+	const data = b64dec(request.args.data);
+	if (data == null || (before && !regular(before)) || (!restore && !before))
+		exit(UBUS_STATUS_INVALID_ARGUMENT);
+
+	// Stage beside the target so rename is atomic, even on an overlay filesystem.
+	const staged = dir + '/.qosify-' + join('-', clock(true));
+	const fd = open(staged, 'wxe', 0o600);
+	if (!fd)
+		exit(UBUS_STATUS_UNKNOWN_ERROR);
+	const written = fd.write(data);
+	const closed = fd.close();
+	// Flushed before the rename, or a power cut can leave an empty file on UBIFS.
+	const ready = written == length(data) && closed &&
+		(before ? chown(staged, before.uid, before.gid) && chmod(staged, before.mode & 0o777) :
+			chmod(staged, 0o644)) && system([ 'sync' ]) == 0;
+	let conflict = false, saved = false;
+	if (ready) {
+		const current = lstat(path);
+		if (restore)
+			conflict = before ? !sameFile(before, current) : current != null;
+		else
+			conflict = !sameFile(before, current) || stamp(current) != request.args.expected;
+		if (!conflict)
+			saved = rename(staged, path);
+	}
+	if (!saved)
+		unlink(staged);
+	if (conflict)
+		return { conflict: true };
+	if (!saved)
+		exit(UBUS_STATUS_UNKNOWN_ERROR);
+	return { saved: true };
+}
+
+return {
+	'qosify.files': {
+		list: { call: listFiles },
+		read: { args: { name: '' }, call: readConfig },
+		write: { args: { name: '', data: '', expected: '' }, call: request => writeConfig(request, false) },
+		restore: { args: { name: '', data: '' }, call: request => writeConfig(request, true) }
+	}
+};
