@@ -31,6 +31,9 @@
 				],
 				"log": [
 					"read"
+				],
+				"file": [
+					"exec"
 				]
 			},
 			"uci": [
@@ -39,11 +42,11 @@
 			"file": {
 				"/etc/init.d/shunt running": [
 					"exec"
+				],
+				"/sbin/logread -e shunt": [
+					"exec"
 				]
-			},
-			"cgi-io": [
-				"exec"
-			]
+			}
 		}
 	}
 }

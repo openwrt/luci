@@ -5,6 +5,17 @@
 'require ui';
 'require uci';
 
+// The init script runs through ubus (file exec), not cgi-io: cgi-io answers
+// sporadically with 403, the same as seen in banIP, adblock and travelmate.
+function initAction(ev) {
+	return fs.exec('/etc/init.d/shunt', [ev]).then(function (res) {
+		if (res.code !== 0)
+			throw ((res.stderr || '').trim() || _('exit code %d').format(res.code));
+
+		return res;
+	});
+}
+
 // Shared by the overview and the policies view.
 return baseclass.extend({
 	handleAction: function (ev) {
@@ -32,17 +43,17 @@ return baseclass.extend({
 							if (ui.changes.setIndicator) {
 								ui.changes.setIndicator(0);
 							}
-							return fs.exec_direct('/etc/init.d/shunt', [ev]);
+							return initAction(ev);
 						});
 					}
-					return fs.exec_direct('/etc/init.d/shunt', [ev]);
+					return initAction(ev);
 				})
 				.catch(function (e) {
 					ui.addNotification(null,
 						E('p', {}, [_('Apply failed: %s').format(e)]), 'error');
 				});
 		}
-		return fs.exec_direct('/etc/init.d/shunt', [ev])
+		return initAction(ev)
 			.catch(function (e) {
 				ui.addNotification(null,
 					E('p', {}, [_('Action failed: %s').format(e)]), 'error');

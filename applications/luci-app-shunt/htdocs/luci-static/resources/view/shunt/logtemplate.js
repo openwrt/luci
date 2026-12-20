@@ -1,5 +1,6 @@
 'use strict';
 'require rpc';
+'require fs';
 'require baseclass';
 'require poll';
 'require view';
@@ -16,24 +17,39 @@ function Logview(logtag, name) {
 		load: () => Promise.resolve(),
 
 		render: function () {
+			const match = msg => !logtag || (logtag instanceof RegExp
+				? logtag.test(msg) : msg.includes(logtag));
+			const pad = n => String(n).padStart(2, '0');
+			const fmt = entry => {
+				const d = new Date(entry.time);
+				const date = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+				const time = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+				return `[${date}-${time}] ${entry.msg}`;
+			};
+
+			// Read via logd (ubus), fall back to the logread command, e.g.
+			// with syslog-ng; null if both fail. logread gets a plain word,
+			// since its pattern flavour differs between logd and syslog-ng,
+			// and the tag is matched here, the same for both.
+			const fetchLog = () => callLogRead(1000, false, true).then(res =>
+				(res?.log ?? []).filter(entry => match(entry.msg)).map(fmt)
+			).catch(() =>
+				fs.exec('/sbin/logread', ['-e', name]).then(res =>
+					String(res?.stdout ?? '').split('\n')
+						.filter(line => line.trim() && match(line))
+						.slice(-1000)
+				).catch(() => null)
+			);
+
 			const pollFn = () => {
-				return callLogRead(1000, false, true).then(res => {
+				return fetchLog().then(lines => {
 					const logEl = document.getElementById('logfile');
 					if (!logEl) return;
-					const filtered = (res?.log ?? [])
-						.filter(entry => !logtag || (logtag instanceof RegExp
-							? logtag.test(entry.msg)
-							: entry.msg.includes(logtag)))
-						.map(entry => {
-							const d = new Date(entry.time);
-							const pad = n => String(n).padStart(2, '0');
-							const date = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
-							const time = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-							return `[${date}-${time}] ${entry.msg}`;
-						});
-					const text = filtered.length > 0
-						? filtered.join('\n')
-						: _('No %s related logs yet!').format(name);
+					const text = (lines === null)
+						? _('Unable to read the system log, neither logd nor logread is available.')
+						: (lines.length > 0)
+							? lines.join('\n')
+							: _('No %s related logs yet!').format(name);
 
 					// Follow the tail only while the view is at it: a reader
 					// who scrolled up keeps the position instead of being
