@@ -1407,7 +1407,7 @@ return view.extend({
 		});
 	},
 
-	editorSect:function(id,path,text,st,clear,save){
+	editorSect:function(id,path,text,st,clear,save,attrs){
 		// As text, not innerHTML, which decodes &amp; and the like in the file.
 		var ta=E('textarea',{'id':id,'class':'cbi-input-textarea','style':'width:100%','rows':28,'spellcheck':'false','wrap':'off'},[text||'']);
 		ta.dataset.orig=text||'';
@@ -1418,7 +1418,7 @@ return view.extend({
 				E('button',{'class':'cbi-button cbi-button-reset','click':clear},_('Clear')),' ',
 				E('button',{'class':'cbi-button cbi-button-apply','click':save},_('Save & Apply'))
 			])
-		]);
+		],attrs);
 	},
 
 	tabRules:function(ctx){
@@ -1457,14 +1457,14 @@ return view.extend({
 		select.value=this.ruleName;
 		select.disabled=!this.ruleFiles||!this.ruleFiles.files.length;
 		var editor=this.editorSect('qos-rules-ta',_('Rules editor'),'',null,
-			function(){return self.clearRules();},function(){return self.saveRules();});
+			function(){return self.clearRules();},function(){return self.saveRules();},{'class':'qos-box','id':'qos-ru-ed'});
 		var controls={select:select,info:E('div',{'id':'qos-rule-info','aria-live':'polite'}),
 			text:editor.querySelector('textarea'),buttons:Array.from(editor.querySelectorAll('button'))};
 		controls.buttons.push(section.querySelector('#qos-rule-add'));
 		this.ruleControls=controls;
 		controls.text.setAttribute('data-ro-ok','1');
 		controls.text.addEventListener('input',function(){self.updateRuleDraft(controls.text.value);});
-		editor.insertBefore(E('div',{},[valRow(_('Rules file'),select),controls.info]),controls.text);
+		editor.insertBefore(E('div',{'class':'qos-ru-head'},[valRow(_('Rules file'),select),controls.info]),controls.text);
 		section.appendChild(editor);
 		this.renderRuleEditor(true);
 		return section;

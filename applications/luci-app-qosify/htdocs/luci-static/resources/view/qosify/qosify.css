@@ -11,6 +11,7 @@
 	--qos-gap: .75em;
 	/* The table cell padding; every box and row uses it, so all tabs line up. */
 	--qos-pad: .45em .75em;
+	--qos-ctl: 2.4em;
 }
 
 /* The service bar is the theme's own .cbi-page-actions, sized and drawn as
@@ -117,6 +118,75 @@
 
 /* Bootstrap floats an action button left; every Advanced button sits right. */
 #qos-ad .cbi-page-actions > * {
+	float: none;
+	margin: 0;
+}
+
+/* Rules editor: a box like Quick Add, with the file select on one line (label
+   beside the field, as in the quick settings) and the buttons on the right. */
+/* Footstrap sets justify-content: space-between and a bottom hairline on .cbi-value
+   in a cascade layer; these unlayered rules take the label and field to the left. */
+#qos-ru-ed .cbi-value {
+	display: flex;
+	justify-content: flex-start;
+	border-bottom: 0;
+	align-items: center;
+	gap: .75em;
+	margin: 0 0 var(--qos-gap);
+	padding: 0;
+}
+
+#qos-ru-ed label.cbi-value-title {
+	flex: 0 0 auto;
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+	font-weight: normal;
+}
+
+#qos-ru-ed .cbi-value-field {
+	flex: 0 1 28em;
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+}
+
+#qos-ru-ed .cbi-value-field select {
+	width: 100%;
+	height: var(--qos-ctl);
+	box-sizing: border-box;
+}
+
+#qos-ru-ed .qos-ru-head .cbi-section-descr,
+#qos-ru-ed .qos-ru-head p {
+	margin: 0 0 var(--qos-gap);
+}
+
+#qos-ru-ed #qos-rules-ta {
+	display: block;
+	padding: var(--qos-pad);
+	color: inherit;
+	background: var(--background-color-high, transparent);
+	border: 1px solid var(--qos-bd);
+	border-radius: var(--qos-r);
+}
+
+#qos-ru-ed .cbi-page-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: .4em;
+	margin: var(--qos-gap) 0 0;
+}
+
+#qos-ru-ed .cbi-page-actions::after {
+	content: none;
+}
+
+#qos-ru-ed .cbi-page-actions > * {
 	float: none;
 	margin: 0;
 }
@@ -497,7 +567,6 @@
    line, so every hint starts in the same column. */
 /* Clear of the Service table above, which ends without a bar of its own. */
 #qos-qs-sect {
-	--qos-ctl: 2.4em;
 	margin-top: 2em;
 }
 
