@@ -163,10 +163,15 @@ return view.extend({
 		 * Logging
 		 */
 
-		o = s.taboption('logging', form.Value, 'log_size', _('System log buffer size'), "kiB");
+		o = s.taboption('logging', form.Value, 'log_size', _('System log size'), _('kiB: Sets maximum log file and maximum log buffer size, unless maximum log buffer size is specified separately'));
 		o.optional    = true;
 		o.placeholder = 128;
 		o.datatype    = 'uinteger';
+
+		o = s.taboption('logging', form.Value, 'log_buffer_size', _('System log buffer size'), _('kiB: Sets maximum log buffer size independently of maximum log file size; default is the same maximum as for the log file size'));
+		o.optional    = true;
+		o.datatype    = 'uinteger';
+		o.depends('log_file', /.+/);
 
 		o = s.taboption('logging', form.Value, 'log_ip', _('External system log server'));
 		o.optional    = true;
