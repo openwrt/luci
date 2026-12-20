@@ -75,10 +75,12 @@ const expr_translations = {
 	'unit.packets': _('packets', 'nft unit'),
 	'unit.mbytes': _('MiB', 'nft unit'),
 	'unit.kbytes': _('KiB', 'nft unit'),
+	'unit.bytes': _('bytes', 'nft unit'),
 	'unit.week': _('week', 'nft unit'),
 	'unit.day': _('day', 'nft unit'),
 	'unit.hour': _('hour', 'nft unit'),
 	'unit.minute': _('minute', 'nft unit'),
+	'unit.second': _('second', 'nft unit'),
 
 	'payload.ll': _('Link layer header bits %d-%d', 'nft @ll,off,len'),
 	'payload.nh': _('Network header bits %d-%d', 'nft @nh,off,len'),
@@ -307,10 +309,13 @@ return view.extend({
 		case '&':
 		case '|':
 		case '^':
-			return '%s %h %s'.format(
-				this.exprToString(spec[0], hint),
-				kind,
-				Array.isArray(spec[1]) ? '(%h)'.format(spec[1].join('|')) : this.exprToString(spec[1], hint));
+			return spec.map(s => {
+				if (Array.isArray(s))
+					return '(%s)'.format(s.map(v => this.exprToString(v, hint)).join(' | '));
+				if (typeof(s) == 'object' && s && (s['|'] || s['^'] || s['&']))
+					return '(%s)'.format(this.exprToString(s, hint));
+				return this.exprToString(s, hint);
+			}).join(' %h '.format(kind));
 
 		default:
 			k = this.exprToKey(expr);
@@ -357,7 +362,7 @@ return view.extend({
 
 			}
 
-			dom.append(matchElem, [ ' ', E('span', {}, keys.join(_(' or '))) ]);
+			dom.append(matchElem, [ ' ', E('span', {}, keys.join(' %s '.format(_('or')))) ]);
 		}
 
 		return { match: matchElem, actions: actions };
