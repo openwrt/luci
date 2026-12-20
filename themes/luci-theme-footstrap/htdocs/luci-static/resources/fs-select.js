@@ -61,8 +61,18 @@ function addOptgroups(sel, node) {
 	}
 }
 
+/* Preserve group boundaries, labels and option order: identical flattened
+ * option lists may still represent different optgroup structures. */
 function choicesKey(sel) {
-	return Array.from(sel.options, (o) => o.value + '\u0000' + o.textContent).join('\u0001');
+	return Array.from(sel.children, (child) => {
+		if (child.tagName === 'OPTGROUP')
+			return 'g:' + child.label + '\u0000' +
+				Array.from(child.children, (o) =>
+					o.value + '\u0000' + o.textContent
+				).join('\u0001');
+
+		return 'o:' + child.value + '\u0000' + child.textContent;
+	}).join('\u0002');
 }
 
 function teardown(sel) {
@@ -557,7 +567,17 @@ function unpinActionColumn() {
 }
 
 function relevant(mutations) {
-	for (const m of mutations) if (m.target.tagName === 'SELECT') return true;
+	for (const m of mutations) {
+		if (m.target.tagName === 'SELECT')
+			return true;
+
+		/* <optgroup> Child elements have been added or removed,
+		 * or its `label` attribute has been modified. */
+		if (m.target.tagName === 'OPTGROUP' &&
+		    (m.type === 'childList' || m.attributeName === 'label'))
+			return true;
+	}
+
 	/* Additions only: a select going away costs nothing to notice. */
 	return fit.touches(mutations, 'select.cbi-input-select');
 }
@@ -657,8 +677,8 @@ return baseclass.extend({
 			if (relevant(mutations)) scanSoon();
 		}).observe(document.body, {
 			childList: true, subtree: true,
-			/* a `disabled` flip mutates no childList, so watch it for resync()/enhance() */
-			attributes: true, attributeFilter: [ 'disabled' ]
+			/* a `disabled` flip or optgroup label edit mutates no childList. */
+			attributes: true, attributeFilter: [ 'disabled', 'label' ]
 		});
 	}
 });
