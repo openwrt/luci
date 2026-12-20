@@ -27,11 +27,14 @@ const expr_translations = {
 	'meta.time': _('Packet receive time', 'nft meta time'),
 	'meta.hour': _('Current time', 'nft meta hour'),
 	'meta.day': _('Current weekday', 'nft meta day'),
+	'meta.skuid': _('Socket UID', 'nft meta skuid'),
+	'meta.skgid': _('Socket GID', 'nft meta skgid'),
 
 	'ct.state': _('Conntrack state', 'nft ct state'),
 
 	'ct.status': _('Conntrack status', 'nft ct status'),
 	'ct.status.dnat': 'DNAT',
+	'ct.count': _('Concurrent connections', 'nft ct count'),
 
 	'ip.dscp': 'DSCP',
 	'ip6.dscp': 'DSCP',
@@ -141,7 +144,12 @@ const action_translations = {
 	'return': _('Continue in calling chain'),
 
 	'ct helper': _('Utilise <strong>%h</strong> conntrack helper'),
-	'flow': _('Utilize flow table <strong>%h</strong>')
+	'flow': _('Utilize flow table <strong>%h</strong>'),
+
+	'tproxy': _('Transparent proxy', 'nft tproxy'),
+	'tproxy.addr': _('Transparent proxy to <strong>%h</strong>', 'nft tproxy to addr'),
+	'tproxy.port': _('Transparent proxy to port <strong>%h</strong>', 'nft tproxy to port'),
+	'tproxy.addr.port': _('Transparent proxy to <strong>%h</strong>, port <strong>%h</strong>', 'nft tproxy to addr:port')
 };
 
 return view.extend({
@@ -196,6 +204,7 @@ return view.extend({
 				case 'flow':
 				case 'ct helper':
 				case 'log':
+				case 'tproxy':
 					return true;
 				}
 			}
@@ -444,6 +453,13 @@ return view.extend({
 					'class': 'ifacebadge'
 			}, action_translations[kind].format(spec));
 
+		case 'ct count':
+			return E('span', { 'class': 'ifacebadge' },
+				op_translations[spec?.inv ? '>' : '<='].format(
+					expr_translations['ct.count'],
+					'%d'.format(spec?.val)
+				));
+
 		case 'reject':
 			k = 'reject.%s'.format(spec.type);
 
@@ -552,6 +568,22 @@ return view.extend({
 			}, spec?.prefix ?
 				''.format.apply(action_translations['log.prefix'], [spec?.prefix])
 				: action_translations.log);
+
+		case 'tproxy':
+			k = 'tproxy';
+
+			if (spec && spec.addr) {
+				k += '.addr';
+				a.push(this.exprToString(spec.addr));
+			}
+
+			if (spec && spec.port) {
+				k += '.port';
+				a.push(this.exprToString(spec.port));
+			}
+
+			return E('span', { 'class': 'ifacebadge' },
+				''.format.apply(action_translations[k] || k, a));
 
 		default:
 			return E('span', {
