@@ -20,6 +20,12 @@ function ruleName(name) {
 		index(name, '/') < 0 && index(name, '\x00') < 0;
 }
 
+// Extra rules files are 01- to 05- followed by a name, so they load after 00-defaults.conf.
+// Without the s flag, ^ and $ also match at a newline inside the name.
+function slotName(name) {
+	return ruleName(name) && match(name, /^0[1-5]-[A-Za-z0-9._+ -]+\.conf$/s) != null;
+}
+
 function regular(s) {
 	return s?.type == 'file' && s.nlink == 1;
 }
@@ -38,7 +44,7 @@ function stamp(s) {
 function target(request, restore) {
 	const name = request.args.name;
 	if (!safeDirectory('/etc') || (name != 'qosify' && !ruleName(name)) ||
-	    (restore && name != 'qosify' && name != defaultRules))
+	    (restore && name != 'qosify' && name != defaultRules && !slotName(name)))
 		exit(UBUS_STATUS_INVALID_ARGUMENT);
 
 	const dir = name == 'qosify' ? configDir : rulesDir;
@@ -171,11 +177,25 @@ function writeConfig(request, restore) {
 	return { saved: true };
 }
 
+function deleteRule(request) {
+	const name = request.args.name;
+	if (!safeDirectory('/etc') || !ruleName(name) || name == defaultRules ||
+	    !safeDirectory(rulesDir))
+		exit(UBUS_STATUS_INVALID_ARGUMENT);
+	const path = rulesDir + '/' + name;
+	if (!regular(lstat(path)))
+		exit(UBUS_STATUS_NOT_FOUND);
+	if (!unlink(path))
+		exit(UBUS_STATUS_UNKNOWN_ERROR);
+	return { deleted: true };
+}
+
 return {
 	'qosify.files': {
 		list: { call: listFiles },
 		read: { args: { name: '' }, call: readConfig },
 		write: { args: { name: '', data: '', expected: '' }, call: request => writeConfig(request, false) },
-		restore: { args: { name: '', data: '' }, call: request => writeConfig(request, true) }
+		restore: { args: { name: '', data: '' }, call: request => writeConfig(request, true) },
+		delete: { args: { name: '' }, call: deleteRule }
 	}
 };

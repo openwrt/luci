@@ -107,6 +107,7 @@
 /* Advanced: every section is a box with a table and its buttons on the right. */
 #qos-ad .cbi-page-actions {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: flex-end;
 	gap: .4em;
 	margin: var(--qos-gap) 0 0;
@@ -281,9 +282,40 @@
 	margin-bottom: 0;
 }
 
-#qos-app .qos-up-name {
-	margin-left: .5em;
-	opacity: .75;
+/* Between a phone and about 900px the four buttons need more than the box has. */
+@media (min-width: 601px) and (max-width: 920px) {
+	#qos-ad-files {
+		overflow-x: auto;
+	}
+}
+
+#qos-ad-bk .qos-facts {
+	display: inline-flex;
+	gap: .4em;
+}
+
+#qos-ad-bk .qos-fgap {
+	visibility: hidden;
+}
+
+/* The Active button is a state, not a missing action, so it stays readable. */
+#qos-ad-bk .qos-fon:disabled {
+	opacity: 1;
+	color: var(--text-color-high, inherit);
+	background: transparent;
+	border-color: var(--qos-bd);
+	cursor: default;
+}
+
+#qos-ad-bk .qos-fclr {
+	padding: 0 .5em;
+	margin-left: .25em;
+}
+
+#qos-ad-bk .qos-fbtn {
+	min-width: 7.5em;
+	margin: 0;
+	text-align: center;
 }
 
 /* The tc output takes the rest of the window: the viewport less the LuCI
@@ -691,6 +723,10 @@
 
 /* Phones: label, then control, then hint, one under the other. */
 @media (max-width: 600px) {
+	#qos-ad-bk .qos-facts {
+		flex-wrap: wrap;
+	}
+
 	#qos-qs-sect .cbi-value {
 		display: block;
 	}
