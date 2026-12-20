@@ -1,8 +1,19 @@
 msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8"
 
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:57
+msgid ""
+"Absolute file path or HTTP(S) URL. Local files under /etc/antiblock/ can be "
+"edited in the Domains tab."
+msgstr ""
+
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:36
+msgid ""
+"Additional IPv4 CIDR networks to exclude from routing (up to 110 entries)."
+msgstr ""
+
 #: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:8
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:10
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:9
 #: applications/luci-app-antiblock/root/usr/share/luci/menu.d/luci-app-antiblock.json:3
 msgid "AntiBlock"
 msgstr ""
@@ -11,34 +22,43 @@ msgstr ""
 msgid "Args"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:15
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:35
 msgid "Blacklist"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:30
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:16
+msgid ""
+"Configure 1 to 32 enabled routes. Each route maps a domain list to a Linux "
+"network interface."
+msgstr ""
+
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:20
+msgid ""
+"DNS source IPv4 address and port. Leave empty to use network.lan.ipaddr:53."
+msgstr ""
+
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:61
 msgid "Domain count in file:"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:89
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:129
 #: applications/luci-app-antiblock/root/usr/share/luci/menu.d/luci-app-antiblock.json:31
 msgid "Domains"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:21
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:55
 msgid "Domains path"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:21
-msgid ""
-"Domains path/URL. If you want to add domains via LuCI, specify the files in "
-"the /etc/antiblock folder."
-msgstr ""
-
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:93
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:143
 msgid "Domains path:"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:24
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:41
+msgid "Domains saved, but AntiBlock could not be restarted:"
+msgstr ""
+
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:68
 msgid "Enable"
 msgstr ""
 
@@ -46,94 +66,119 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:16
-msgid "Gateway"
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:29
+msgid "Enter a valid IPv4 address and port (1-65535)."
+msgstr ""
+
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:44
+msgid "Enter a valid interface name (1-15 characters)."
+msgstr ""
+
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:65
+msgid "Enter an absolute file path or an HTTP(S) URL."
 msgstr ""
 
 #: applications/luci-app-antiblock/root/usr/share/rpcd/acl.d/luci-app-antiblock.json:3
 msgid "Grant UCI and RPC access to LuCI app AntiBlock"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:10
-msgid "It is necessary to enter from 1 to 32 values:"
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:27
+msgid "Interface"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:18
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/log.js:47
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/log.js:73
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:28
+msgid ""
+"Linux device name (for example wg0). Legacy gateway entries are also "
+"supported."
+msgstr ""
+
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:19
+msgid "Listen"
+msgstr ""
+
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:53
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/log.js:46
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/log.js:50
 #: applications/luci-app-antiblock/root/usr/share/luci/menu.d/luci-app-antiblock.json:47
 msgid "Log"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/log.js:49
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/log.js:47
 msgid "Log is not enabled."
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:103
-msgid "Path to file in \"Domains path\" is not set."
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:135
+msgid "No editable domain file is configured in /etc/antiblock."
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:15
-msgid ""
-"Prevent adding IP from these subnets to the routing table, optional parameter"
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:74
+msgid "Process DNS traffic without modifying kernel routes."
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:8
 #: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:10
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/routes.js:14
 #: applications/luci-app-antiblock/root/usr/share/luci/menu.d/luci-app-antiblock.json:23
 msgid "Routes"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/log.js:67
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/log.js:59
 msgctxt "scroll to top (the head) of the log file"
 msgid "Scroll to head"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/log.js:59
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/log.js:54
 msgctxt "scroll to bottom (the tail) of the log file"
 msgid "Scroll to tail"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:18
-msgid "Show operations log, optional parameter"
-msgstr ""
-
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:21
-msgid "Show statistics data, optional parameter"
-msgstr ""
-
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:21
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/statistics.js:47
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/statistics.js:57
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:63
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/statistics.js:46
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/statistics.js:50
 #: applications/luci-app-antiblock/root/usr/share/luci/menu.d/luci-app-antiblock.json:39
 msgid "Statistics"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/statistics.js:49
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/statistics.js:47
 msgid "Statistics are not enabled."
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:59
-msgid "Unable to create domains file"
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:73
+msgid "Test mode"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/log.js:18
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:44
+msgid "Too many blacklist entries (maximum 110)."
+msgstr ""
+
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/log.js:20
 msgid "Unable to load log data:"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/statistics.js:18
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/statistics.js:20
 msgid "Unable to load statistics data:"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:64
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:103
 msgid "Unable to read domains file"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:22
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:42
 msgid "Unable to write to domains file"
 msgstr ""
 
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:13
-#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:36
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:47
+msgid "Use IPv4 CIDR notation with a prefix from 1 to 32."
+msgstr ""
+
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:54
+msgid "Write DNS operations to /tmp/antiblock/log.txt (RAM)."
+msgstr ""
+
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:24
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/domains.js:78
 msgid "Write domains"
+msgstr ""
+
+#: applications/luci-app-antiblock/htdocs/luci-static/resources/view/antiblock/args.js:64
+msgid "Write statistics to /tmp/antiblock/stat.txt (RAM)."
 msgstr ""
