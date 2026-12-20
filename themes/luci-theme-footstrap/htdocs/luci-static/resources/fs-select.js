@@ -20,6 +20,47 @@ function readChoices(sel) {
 	return choices;
 }
 
+/* ui.Dropdown accepts a flat choices object and loses the native <optgroup>
+ * boundaries. Recreate the group headings in its rendered list. */
+function addOptgroups(sel, node) {
+	const ul = node.querySelector('ul');
+	const items = new Map(
+		Array.from(ul.children)
+			.filter(li => li.hasAttribute('data-value'))
+			.map(li => [li.getAttribute('data-value'), li])
+	);
+
+	for (const child of sel.children) {
+		if (child.tagName !== 'OPTGROUP')
+			continue;
+
+		const options = Array.from(child.children);
+		const firstLi = options.length ? items.get(options[0].value) : null;
+
+		if (!firstLi)
+			continue;
+
+		const groupLi = E('li', {
+			class: 'group-title',
+			style: 'font-weight: bold; pointer-events: none;',
+			//tabindex: -1,
+			//inert: '',
+			'aria-disabled': 'true'
+		}, [ child.label ]);
+
+		for (const option of options) {
+			const item = items.get(option.value);
+			if (!item)
+				continue;
+
+			item.classList.add('group-item');
+			item.style.paddingLeft = '20px';
+		}
+
+		ul.insertBefore(groupLi, firstLi);
+	}
+}
+
 function choicesKey(sel) {
 	return Array.from(sel.options, (o) => o.value + '\u0000' + o.textContent).join('\u0001');
 }
@@ -85,6 +126,8 @@ function enhance(sel) {
 	}
 
 	const node = dd.render();
+	addOptgroups(sel, node);
+
 	const ac = new AbortController();
 	sel.dataset.fsSelect = '1';
 	sel.style.display = 'none';
@@ -111,6 +154,16 @@ function enhance(sel) {
 	 * selectCtl applied 3x per pick). The form is to hear only ui.Select's own `widget-change`, which
 	 * the `change` we dispatch on `sel` below produces. */
 	node.addEventListener('widget-change', (ev) => ev.stopPropagation(), { signal: ac.signal });
+
+	/* ui.Dropdown handles Enter and Space on every focused <li>. Keep group
+	 * headings in the navigation order, but prevent them from being selected. */
+	node.addEventListener('keydown', (ev) => {
+		if ((ev.keyCode === 13 || ev.keyCode === 32) &&
+		    ev.target.closest?.('li.group-title')) {
+			ev.preventDefault();
+			ev.stopImmediatePropagation();
+		}
+	}, { capture: true, signal: ac.signal });
 
 	/* stops our own dd->sel dispatch from echoing back through the sel->dd listener */
 	let syncing = false;
@@ -521,8 +574,10 @@ let _taBuf = '', _taTimer = null, _taLast = null;
 function typeaheadItems(sb) {
 	const ul = sb.querySelector('ul.dropdown');
 	if (!ul) return [];
+	/* Group headings are presentation-only and must not participate in matching. */
 	return [...ul.children].filter((li) =>
 		li.tagName === 'LI' &&
+		!li.classList.contains('group-title') &&
 		!li.querySelector('input:not([type="hidden"]):not([type="checkbox"])') &&
 		li.getClientRects().length > 0);
 }
