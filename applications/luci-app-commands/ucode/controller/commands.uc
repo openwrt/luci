@@ -117,19 +117,28 @@ function test_binary(str) {
 	return false;
 }
 
+function shellquote(v) {
+	return `'${replace(v, "'", "'\\''")}'`;
+}
+
 function parse_cmdline(cmdid, args) {
 	if (uci.get('luci', cmdid) == 'command') {
 		let cmd = uci.get_all('luci', cmdid);
-		let argv = parse_args(cmd?.command);
 
+		// Admin-configured command line: keep pipes working
+		let argv = map(parse_args(cmd?.command) ?? [],
+			v => match(v, /[^\w.\/|-]/) ? shellquote(v) : v);
+
+		// User-supplied arguments: always quote, never interpret
 		if (cmd?.param == '1') {
+			if (!length(args))
+				args = http.formvalue('args');
+
 			if (length(args))
-				push(argv, ...(parse_args(args) ?? []));
-			else if (length(args = http.formvalue('args')))
-				push(argv, ...(parse_args(args) ?? []));
+				push(argv, ...map(parse_args(args) ?? [], shellquote));
 		}
 
-		return map(argv, v => match(v, /[^\w.\/|-]/) ? `'${replace(v, "'", "'\\''")}'` : v);
+		return argv;
 	}
 }
 
