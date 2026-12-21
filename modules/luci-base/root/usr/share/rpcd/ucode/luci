@@ -620,6 +620,54 @@ const methods = {
 		}
 	},
 
+	getBridgePortClients: {
+		call: function() {
+			const clients = {};
+
+			for (let path in glob('/sys/class/net/*/brforward')) {
+				const bridge = dirname(path);
+				const ports = {};
+
+				for (let ifname in lsdir(`${bridge}/brif`)) {
+					const port_no = int(trim(readfile(`${bridge}/brif/${ifname}/port_no`)), 16);
+
+					/* count clients on a VLAN device for the port below it */
+					while (match(readfile(`/sys/class/net/${ifname}/uevent`), /DEVTYPE=vlan/)) {
+						const lower = glob(`/sys/class/net/${ifname}/lower_*`)[0];
+
+						if (!lower)
+							break;
+
+						ifname = substr(basename(lower), length('lower_'));
+					}
+
+					ports[port_no] = ifname;
+				}
+
+				/* array of 16 byte struct __fdb_entry, see linux/if_bridge.h */
+				const fdb = readfile(path) ?? '';
+
+				for (let off = 0; off + 16 <= length(fdb); off += 16) {
+					const ifname = ports[ord(fdb, off + 6) | (ord(fdb, off + 12) << 8)];
+					const is_local = ord(fdb, off + 7);
+
+					if (!ifname || is_local)
+						continue;
+
+					const mac = uc(hexenc(substr(fdb, off, 6)));
+
+					clients[ifname] ??= {};
+					clients[ifname][join(':', map(match(mac, /../g), m => m[0]))] = true;
+				}
+			}
+
+			for (let ifname in clients)
+				clients[ifname] = sort(keys(clients[ifname]));
+
+			return { result: clients };
+		}
+	},
+
 	getBuiltinEthernetPorts: {
 		call: function() {
 			let fd = open('/etc/board.json', 'r');
