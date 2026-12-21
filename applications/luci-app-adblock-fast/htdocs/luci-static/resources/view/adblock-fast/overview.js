@@ -175,6 +175,7 @@ return view.extend({
 
 		// Parse cron entry into virtual config values
 		var cronConfig = this.parseCronEntry(reply.cronEntry);
+		this._cronConfig = cronConfig;
 
 		var queryLogData =
 			(data[5] && data[5][pkg.Name]) || {};
@@ -1145,14 +1146,17 @@ return view.extend({
 	},
 
 	handleSaveApply: function (ev, mode) {
-		var self = this, map = this._map;
+		// Saving redraws the virtual fields from cronConfig.
+		var schedule = this.collectSchedule(this._map);
+		Object.assign(this._cronConfig, schedule);
+
 		return this.handleSave(ev)
 			.then(function () {
 				return ui.changes.apply(mode == "0");
 			})
 			.then(function () {
 				return L.resolveDefault(
-					adb.syncCron(pkg.Name, null, self.collectSchedule(map)),
+					adb.syncCron(pkg.Name, undefined, schedule),
 					false,
 				).then(function (result) {
 					if (result === false)
