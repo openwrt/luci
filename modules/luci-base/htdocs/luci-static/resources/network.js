@@ -3140,6 +3140,8 @@ Device = baseclass.extend(/** @lends LuCI.network.Device.prototype */ {
 			return 'bridge';
 		else if (this.dev.devtype == 'wireguard')
 			return 'wireguard';
+		else if (this.dev.devtype == 'amneziawg')
+			return 'amneziawg';
 		else if (_state.isTunnel[this.device])
 			return 'tunnel';
 		else if (this.dev.devtype == 'vlan' || this.device.indexOf('.') > -1)
@@ -3218,6 +3220,9 @@ Device = baseclass.extend(/** @lends LuCI.network.Device.prototype */ {
 
 		case 'wireguard':
 			return _('WireGuard Interface');
+
+		case 'amneziawg':
+			return _('AmneziaWG Interface');
 
 		case 'tunnel':
 			return _('Tunnel Interface');
