@@ -13,12 +13,20 @@ const callGetBuiltinEthernetPorts = rpc.declare({
 	expect: { result: [] }
 });
 
+const callGetBridgePortClients = rpc.declare({
+	object: 'luci',
+	method: 'getBridgePortClients',
+	expect: { result: {} }
+});
+
 const callNetworkDeviceStatus = rpc.declare({
 	object: 'network.device',
 	method: 'status',
 	params: [ 'name' ],
 	expect: { '': {} }
 });
+
+const MAX_CLIENT_NAMES = 20;
 
 function isString(v)
 {
@@ -324,6 +332,27 @@ function formatStats(portdev, pse) {
 	return ui.itemlist(E('span'), items);
 }
 
+function renderClients(macs, hosts) {
+	/* devices with a known name first */
+	const names = macs.map((mac) => {
+		const name = hosts.getHostnameByMACAddr(mac),
+		    ip = hosts.getIPAddrByMACAddr(mac);
+
+		return { known: !!name, label: ip ? '%s (%s)'.format(name || mac, ip) : (name || mac) };
+	}).sort((a, b) => (b.known - a.known) || L.naturalCompare(a.label, b.label)).map(c => c.label);
+
+	/* keep the tooltip of a port with a large network behind it on the screen */
+	const more = names.length - MAX_CLIENT_NAMES;
+
+	if (more > 0)
+		names.splice(MAX_CLIENT_NAMES, more, N_(more, '+ %d more', '+ %d more').format(more));
+
+	return E('div', { 'class': 'cbi-tooltip-container', 'style': 'text-align:left;font-size:80%' }, [
+		N_(macs.length, '%d device', '%d devices').format(macs.length),
+		E('span', { 'class': 'cbi-tooltip' }, names.flatMap((name, i) => i ? [ E('br'), name ] : [ name ]))
+	]);
+}
+
 function renderNetworkBadge(network, zonename) {
 	const l3dev = network.getDevice();
 	const span = E('span', { 'class': 'ifacebadge', 'style': 'margin:.125em 0' }, [
@@ -380,7 +409,9 @@ return baseclass.extend({
 			L.resolveDefault(fs.read('/etc/board.json'), '{}'),
 			firewall.getZones(),
 			network.getNetworks(),
-			uci.load('network')
+			uci.load('network'),
+			L.resolveDefault(callGetBridgePortClients(), {}),
+			network.getHostHints()
 		]).then((data) => {
 			/* Get all known port names from builtin ports or board.json */
 			const builtinPorts = data[0] || [];
@@ -430,7 +461,9 @@ return baseclass.extend({
 
 		const board = JSON.parse(data[1]),
 		      port_map = buildInterfaceMapping(data[2], data[3]),
-		      pseMap = data[5] || {};
+		      clients = data[5],
+		      hosts = data[6],
+		      pseMap = data[7] || {};
 		let known_ports = [];
 
 		if (Array.isArray(data[0]) && data[0].length > 0) {
@@ -523,7 +556,8 @@ return baseclass.extend({
 					E('span', { 'class': 'cbi-tooltip left' }, [ renderNetworksTooltip(pmap) ])
 				]),
 				E('div', { 'class': 'ifacebox-body' }, [
-					E('div', { 'class': 'cbi-tooltip-container', 'style': 'text-align:left;font-size:80%' }, statsContent)
+					E('div', { 'class': 'cbi-tooltip-container', 'style': 'text-align:left;font-size:80%' }, statsContent),
+					clients[port.device] ? renderClients(clients[port.device], hosts) : ''
 				])
 			);
 
