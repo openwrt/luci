@@ -4,6 +4,7 @@
 
 import { access, popen } from 'fs';
 import { cursor } from 'uci';
+import { connect } from 'ubus';
 
 const encryption_map = {
 	'3DES_CBC': [
@@ -518,6 +519,56 @@ const methods = {
 
 			result.data = tail.read('all');
 			tail.close();
+
+			return result;
+		}
+	},
+	'get-state': {
+		call: function() {
+			const result = {
+				enabled: true,
+				running: false,
+				errors: []
+			};
+			const uci = cursor();
+			const enabled = uci.get('ipsec', 'globals', 'enabled');
+
+			/* enabled unless the option is set to false */
+			switch (enabled) {
+			case '0':
+			case 'off':
+			case 'false':
+			case 'no':
+			case 'disabled':
+				result.enabled = false;
+				break;
+			}
+
+			const ubus = connect();
+			const args = { name: 'swanctl' };
+			const list = ubus.call('service', 'list', args);
+			ubus.disconnect();
+
+			const service = list?.swanctl;
+			if (!service)
+				return result;
+
+			let errors = [];
+			if (type(service.errors) == 'array')
+				errors = [ ...service.errors ];
+
+			for (let name, instance in service.instances) {
+				if (instance.running)
+					result.running = true;
+				if (type(instance.errors) == 'array')
+					push(errors, ...instance.errors);
+			}
+
+			/* a disabled service is never reported as running */
+			if (!result.enabled)
+				result.running = false;
+
+			result.errors = uniq(errors);
 
 			return result;
 		}

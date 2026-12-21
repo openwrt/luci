@@ -4,65 +4,25 @@
 'require uci';
 'require ui';
 
-const callServiceList = rpc.declare({
-	object: 'service',
-	method: 'list',
-	params: ['name'],
+const callGetState = rpc.declare({
+	object: 'luci.swanctl',
+	method: 'get-state',
 	expect: { '': {} }
 });
 
 return baseclass.extend({
 	/**
-	 * Resolve to true if the IPsec service is enabled. The service is
-	 * enabled if the option 'enabled' in the 'globals' section is not set.
-	 */
-	isEnabled: function () {
-		return L.resolveDefault(uci.load('ipsec'), null).then(function () {
-			switch (uci.get('ipsec', 'globals', 'enabled')) {
-			case '0':
-			case 'off':
-			case 'false':
-			case 'no':
-			case 'disabled':
-				return false;
-			}
-			return true;
-		});
-	},
-
-	/**
-	 * Resolve to the procd state of the swanctl service. The state contains
-	 * whether at least one instance is running and the errors reported by
-	 * the init script.
-	 */
-	getProcdState: function () {
-		return L.resolveDefault(callServiceList('swanctl'), {}).then(function (res) {
-			const service = res?.swanctl ?? {};
-			const instances = Object.values(service.instances ?? {});
-			const errors = [].concat(service.errors ?? [], ...instances.map(i => i.errors ?? []));
-
-			return {
-				running: instances.some(i => i.running),
-				errors: [...new Set(errors)]
-			};
-		});
-	},
-
-	/**
 	 * Resolve to the state of the IPsec service with the properties
 	 * 'enabled', 'running' and 'errors'.
 	 */
 	getState: function () {
-		return Promise.all([
-			this.isEnabled(),
-			this.getProcdState()
-		]).then(function ([enabled, procd]) {
-			return {
-				enabled: enabled,
-				running: enabled && procd.running,
-				errors: procd.errors
-			};
-		});
+		const fallback = {
+			enabled: true,
+			running: false,
+			errors: []
+		};
+
+		return L.resolveDefault(callGetState(), fallback);
 	},
 
 	/**
