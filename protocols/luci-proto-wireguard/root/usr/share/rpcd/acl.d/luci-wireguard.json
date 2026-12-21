@@ -3,9 +3,8 @@
 		"description": "Grant access to LuCI Wireguard procedures",
 		"read": {
 			"ubus": {
-				"luci.wireguard": [
-					"getWgInstances"
-				]
+				"luci": [ "getUnixtime" ],
+				"luci.wireguard": [ "getWgInstances" ]
 			},
 			"uci": [ "ddns", "system" ]
 		},

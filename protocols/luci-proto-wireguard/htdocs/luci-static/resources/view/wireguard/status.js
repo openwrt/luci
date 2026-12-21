@@ -12,11 +12,20 @@ var callGetWgInstances = rpc.declare({
 	method: 'getWgInstances'
 });
 
-function timestampToStr(timestamp) {
+var callGetUnixtime = rpc.declare({
+	object: 'luci',
+	method: 'getUnixtime',
+	expect: { result: 0 }
+});
+
+function timestampToStr(timestamp, unixtime) {
 	if (timestamp < 1)
 		return _('Never', 'No WireGuard peer handshake yet');
 
-	var seconds = (Date.now() / 1000) - timestamp;
+	if (unixtime < 1)
+		return _('Unknown');
+
+	var seconds = Math.max(0, unixtime - timestamp);
 	var ago;
 
 	if (seconds < 60)
@@ -56,7 +65,7 @@ function handleInterfaceDetails(iface) {
 	]);
 }
 
-function handlePeerDetails(peer) {
+function handlePeerDetails(peer, unixtime) {
 	ui.showModal(_('Peer Details'), [
 		ui.itemlist(E([]), [
 			_('Description'), peer.name,
@@ -65,7 +74,7 @@ function handlePeerDetails(peer) {
 			_('Allowed IPs'), (Array.isArray(peer.allowed_ips) && peer.allowed_ips.length) ? peer.allowed_ips.join(', ') : E('em', _('none')),
 			_('Received Data'), '%1024mB'.format(peer.transfer_rx),
 			_('Transmitted Data'), '%1024mB'.format(peer.transfer_tx),
-			_('Latest Handshake'), timestampToStr(+peer.latest_handshake),
+			_('Latest Handshake'), timestampToStr(+peer.latest_handshake, unixtime),
 			_('Keep-Alive'), (peer.persistent_keepalive != 'off') ? _('every %ds', 'WireGuard keep alive interval').format(+peer.persistent_keepalive) : E('em', _('none')),
 		]),
 		E('div', { 'class': 'right' }, [
@@ -77,7 +86,7 @@ function handlePeerDetails(peer) {
 	]);
 }
 
-function renderPeerTable(instanceName, peers) {
+function renderPeerTable(instanceName, peers, unixtime) {
 	var t = new ui.Table(
 		[
 			_('Peer'),
@@ -100,7 +109,7 @@ function renderPeerTable(instanceName, peers) {
 				peer.name || '',
 				E('div', {
 					'style': 'cursor:pointer',
-					'click': ui.createHandlerFn(this, handlePeerDetails, peer)
+					'click': ui.createHandlerFn(this, handlePeerDetails, peer, unixtime)
 				}, [
 					E('p', [
 						peer.name ? E('span', [ peer.name ]) : E('em', [ _('Untitled peer') ])
@@ -116,7 +125,7 @@ function renderPeerTable(instanceName, peers) {
 			peer.endpoint,
 			[ +peer.transfer_rx, '%1024mB'.format(+peer.transfer_rx) ],
 			[ +peer.transfer_tx, '%1024mB'.format(+peer.transfer_tx) ],
-			[ +peer.latest_handshake, timestampToStr(+peer.latest_handshake) ]
+			[ +peer.latest_handshake, timestampToStr(+peer.latest_handshake, unixtime) ]
 		];
 	}));
 
@@ -130,7 +139,7 @@ return view.extend({
 		])
 	},
 
-	renderIfaces: function(ifaces) {
+	renderIfaces: function(ifaces, unixtime) {
 		var res = [
 			E('h2', [ _('WireGuard Status') ])
 		];
@@ -154,7 +163,7 @@ return view.extend({
 						E('code', { 'click': '' }, [ ifaces[instanceName].public_key ])
 					])
 				]),
-				renderPeerTable(instanceName, ifaces[instanceName].peers)
+				renderPeerTable(instanceName, ifaces[instanceName].peers, unixtime)
 			);
 		}
 
@@ -167,11 +176,17 @@ return view.extend({
 	},
 
 	render: function() {
-		poll.add(L.bind(function () {
-			return callGetWgInstances().then(L.bind(function(ifaces) {
+		poll.add(L.bind(function() {
+			return Promise.all([
+				callGetWgInstances(),
+				L.resolveDefault(callGetUnixtime(), 0)
+			]).then(L.bind(function(result) {
+				var ifaces = result[0];
+				var unixtime = result[1];
+
 				dom.content(
 					document.querySelector('#view'),
-					this.renderIfaces(ifaces)
+					this.renderIfaces(ifaces, unixtime)
 				);
 			}, this));
 		}, this), 5);
