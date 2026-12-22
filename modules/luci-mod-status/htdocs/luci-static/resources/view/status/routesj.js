@@ -25,15 +25,28 @@ function applyMask(addr, mask, v6) {
 }
 
 return view.extend({
-	load() {
+	async load() {
+		/* The menu offers this view only when ip-full or ip-tiny is installed.
+		 * Call that binary, because /sbin/ip may still be the BusyBox applet,
+		 * which has no -j. The menu is cached, so both may be gone by now. */
+		const [ full, tiny ] = await Promise.all([
+			L.resolveDefault(fs.stat('/usr/libexec/ip-full')),
+			L.resolveDefault(fs.stat('/usr/libexec/ip-tiny')),
+		]);
+
+		if (!full && !tiny)
+			return [];
+
+		const ip = full ? '/usr/libexec/ip-full' : '/usr/libexec/ip-tiny';
+
 		return Promise.all([
 			network.fetchInterfaceDump(),
-			L.resolveDefault(fs.exec('/sbin/ip', [ '-4', '-j', 'neigh', 'show' ]), {}),
-			L.resolveDefault(fs.exec('/sbin/ip', [ '-4', '-j', 'route', 'show', 'table', 'all' ]), {}),
-			L.resolveDefault(fs.exec('/sbin/ip', [ '-4', '-j', 'rule', 'show' ]), {}),
-			L.resolveDefault(fs.exec('/sbin/ip', [ '-6', '-j', 'neigh', 'show' ]), {}),
-			L.resolveDefault(fs.exec('/sbin/ip', [ '-6', '-j', 'route', 'show', 'table', 'all' ]), {}),
-			L.resolveDefault(fs.exec('/sbin/ip', [ '-6', '-j', 'rule', 'show' ]), {}),
+			L.resolveDefault(fs.exec(ip, [ '-4', '-j', 'neigh', 'show' ]), {}),
+			L.resolveDefault(fs.exec(ip, [ '-4', '-j', 'route', 'show', 'table', 'all' ]), {}),
+			L.resolveDefault(fs.exec(ip, [ '-4', '-j', 'rule', 'show' ]), {}),
+			L.resolveDefault(fs.exec(ip, [ '-6', '-j', 'neigh', 'show' ]), {}),
+			L.resolveDefault(fs.exec(ip, [ '-6', '-j', 'route', 'show', 'table', 'all' ]), {}),
+			L.resolveDefault(fs.exec(ip, [ '-6', '-j', 'rule', 'show' ]), {}),
 			network.fetchFingerprints(),
 		]);
 	},
@@ -177,6 +190,13 @@ return view.extend({
 		{ stdout: ip6rules = '' } = {},
 		macdata,
 	]) {
+		if (!networks)
+			return E([], [
+				E('h2', {}, [ _('Routing') ]),
+				E('p', { 'class': 'alert-message warning' }, [
+					_('This page needs ip-full or ip-tiny, but neither is installed.')
+				])
+			]);
 
 		const device_title = _('Which is used to access this %s').format(_('Target'));
 		const target_title = _('Network and its mask that define the size of the destination');

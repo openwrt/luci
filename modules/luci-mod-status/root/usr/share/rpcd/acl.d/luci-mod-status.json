@@ -64,12 +64,17 @@
 		"description": "Grant access to routing status",
 		"read": {
 			"file": {
-				"/sbin/ip -[46] -j neigh show": [ "exec" ],
-				"/sbin/ip -[46] -j route show table all": [ "exec" ],
-				"/sbin/ip -[46] -j rule show": [ "exec" ]
+				"/usr/libexec/ip-full": [ "list" ],
+				"/usr/libexec/ip-full -[46] -j neigh show": [ "exec" ],
+				"/usr/libexec/ip-full -[46] -j route show table all": [ "exec" ],
+				"/usr/libexec/ip-full -[46] -j rule show": [ "exec" ],
+				"/usr/libexec/ip-tiny": [ "list" ],
+				"/usr/libexec/ip-tiny -[46] -j neigh show": [ "exec" ],
+				"/usr/libexec/ip-tiny -[46] -j route show table all": [ "exec" ],
+				"/usr/libexec/ip-tiny -[46] -j rule show": [ "exec" ]
 			},
 			"ubus": {
-				"file": [ "exec" ],
+				"file": [ "exec", "stat" ],
 				"fingerprint": [ "fingerprint" ]
 			}
 		}
