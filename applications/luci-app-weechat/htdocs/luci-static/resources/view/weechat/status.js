@@ -58,9 +58,11 @@ return view.extend({
 		expect: { '': {} }
 	}),
 
+	/* Only the enabled flag is used, so skip the running check of the script */
 	callRcList: rpc.declare({
 		object: 'rc',
 		method: 'list',
+		params: ['name', 'skip_running_check'],
 		expect: { '': {} }
 	}),
 
@@ -111,7 +113,7 @@ return view.extend({
 		return Promise.all([
 			uci.load('weechat'),
 			L.resolveDefault(this.callServiceList('weechat'), null),
-			this.callRcList(),
+			this.callRcList('weechat', true),
 			L.resolveDefault(this.callDaemonInfo(), {})
 		]);
 	},
