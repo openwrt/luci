@@ -234,7 +234,7 @@ return view.extend({
 			text = _('History is kept in RAM only and is lost on reboot.');
 		}
 
-		return E('div', { 'class': 'cbi-map-descr' }, text);
+		return E('div', { 'class': 'cbi-map-descr' }, [ text ]);
 	},
 
 	renderSettings() {
