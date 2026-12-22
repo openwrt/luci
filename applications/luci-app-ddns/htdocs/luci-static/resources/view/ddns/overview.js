@@ -230,7 +230,7 @@ return view.extend({
 			const next_check = service[section_id]?.next_check || _('Unknown');
 			const service_status = service[section_id]?.pid ? '<b>' + _('Running') + '</b> : ' + service[section_id]?.pid : '<b>' + _('Not Running') + '</b>';
 
-			cfg_detail_ip.innerHTML = host + '<br />' + ip;
+			cfg_detail_ip.innerHTML = '%h<br />%h'.format(host, ip).replace(/\n/g, '<br />');
 			cfg_update.innerHTML = last_update + '<br />' + next_check + '<br />' + next_update ;
 			cfg_status.innerHTML = service_status;
 		}
@@ -1133,7 +1133,7 @@ return view.extend({
 			const host = uci.get('ddns', section_id, 'lookup_host') || _('Configuration Error');
 			const ip = resolved[section_id]?.ip || _('No Data');
 
-			return host + '<br />' + ip;
+			return '%h<br />%h'.format(host, ip).replace(/\n/g, '<br />');
 		};
 
 		o = s.option(form.Flag, 'enabled', _('Enabled'));
