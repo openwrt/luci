@@ -65,7 +65,7 @@ return view.extend({
 			running = Object.keys(service_list_r3.instances || {}).length > 0;
 
 			if (running)
-				button = '&#160;&#160;<a class="btn" href="' + window.location.protocol + '//' + radicale_address + ':' + radicale_port + '" target="_blank" rel="noreferrer noopener">' + _('Open Web Interface') + '</a>';
+				button = '&#160;&#160;<a class="btn" href="%h//%h:%h" target="_blank" rel="noreferrer noopener">%s</a>'.format(window.location.protocol, radicale_address, radicale_port, _('Open Web Interface'));
 		}
 
 		package_list = package_list_r3.packages;
