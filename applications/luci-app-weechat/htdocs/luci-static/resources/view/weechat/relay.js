@@ -148,8 +148,12 @@ return view.extend({
 		optCertStatus.renderWidget = function(section_id, option_index, cfgvalue) {
 			var container = E('div', { 'class': 'cbi-value-field' });
 			var isReadonly = (this.readonly != null) ? this.readonly : this.map.readonly;
+			var lastRequest = 0;
 
 			function updateWidget(path) {
+				/* Replies can come out of order, show only the newest one */
+				var request = ++lastRequest;
+
 				while (container.firstChild)
 					container.removeChild(container.firstChild);
 
@@ -162,6 +166,9 @@ return view.extend({
 				container.appendChild(E('em', {}, _('Checking certificate status…')));
 
 				callGetCertStatus(path || defaultPath).then(function(res) {
+					if (request !== lastRequest)
+						return;
+
 					while (container.firstChild)
 						container.removeChild(container.firstChild);
 
@@ -222,6 +229,9 @@ return view.extend({
 					for (var i = 0; i < elements.length; i++)
 						container.appendChild(elements[i]);
 				}).catch(function(err) {
+					if (request !== lastRequest)
+						return;
+
 					while (container.firstChild)
 						container.removeChild(container.firstChild);
 					container.appendChild(E('div', { 'class': 'alert-message error' },
