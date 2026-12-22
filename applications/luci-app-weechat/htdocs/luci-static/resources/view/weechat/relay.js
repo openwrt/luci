@@ -174,7 +174,7 @@ return view.extend({
 
 						elements.push(E('p', { 'class': 'cbi-value-description' }, [
 							E('strong', {}, _('File: ')),
-							E('code', {}, res.path)
+							E('code', {}, [ res.path ])
 						]));
 
 						elements.push(E('button', {
@@ -225,7 +225,7 @@ return view.extend({
 					while (container.firstChild)
 						container.removeChild(container.firstChild);
 					container.appendChild(E('div', { 'class': 'alert-message error' },
-						_('Unable to verify certificate status: %s').format(err.message || err)));
+						[ _('Unable to verify certificate status: %s').format(err.message || err) ]));
 				});
 			}
 
@@ -234,8 +234,9 @@ return view.extend({
 
 				var modalContent = [
 					E('div', { 'class': 'alert-message notice' }, [
-						E('p', {},
-							_('A self-signed certificate will be generated for WeeChat Relay at %s.').format(targetPath)),
+						E('p', {}, [
+							_('A self-signed certificate will be generated for WeeChat Relay at %s.').format(targetPath)
+						]),
 						E('p', {},
 							E('strong', {}, _('Self-signed certificates provide encryption but are not trusted automatically by browsers.'))),
 						E('p', {},
@@ -313,11 +314,11 @@ return view.extend({
 												msg = _('Self-signed certificate generated for %s. WeeChat uses it from its next start.');
 											else
 												msg = _('Self-signed certificate generated for %s. Save and apply TLS with this certificate to use it.');
-											ui.addNotification(null, E('p', msg.format(cnVal)), 'info');
+											ui.addNotification(null, E('p', {}, [ msg.format(cnVal) ]), 'info');
 										}).catch(function(err) {
-											ui.addNotification(null, E('p',
-												_('Self-signed certificate generated for %s, but WeeChat could not be restarted: %s').format(cnVal, err.message || err)),
-												'warning');
+											ui.addNotification(null, E('p', {}, [
+												_('Self-signed certificate generated for %s, but WeeChat could not be restarted: %s').format(cnVal, err.message || err)
+											]), 'warning');
 										});
 									} else {
 										btnGenerate.disabled = false;
@@ -326,7 +327,7 @@ return view.extend({
 										while (msgBox.firstChild)
 											msgBox.removeChild(msgBox.firstChild);
 										msgBox.appendChild(E('div', { 'class': 'alert-message error' },
-											res && res.error ? res.error : _('Certificate generation failed.')));
+											[ (res && res.error) ? res.error : _('Certificate generation failed.') ]));
 									}
 								}).catch(function(err) {
 									btnGenerate.disabled = false;
@@ -335,7 +336,7 @@ return view.extend({
 									while (msgBox.firstChild)
 										msgBox.removeChild(msgBox.firstChild);
 									msgBox.appendChild(E('div', { 'class': 'alert-message error' },
-										err.message || err));
+										[ err.message || err ]));
 								});
 							}
 						}, _('Generate'))

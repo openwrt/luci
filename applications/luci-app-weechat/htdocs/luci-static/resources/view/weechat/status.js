@@ -119,7 +119,7 @@ return view.extend({
 		}, this)).then(L.bind(function() {
 			return this.updateServiceStatus(statusBadge, pidLabel, btnStart, btnRestart, btnStop, isReadonly);
 		}, this)).catch(function(e) {
-			ui.addNotification(null, E('p', _('Failed to execute "/etc/init.d/weechat %s": %s').format(action, e.message || e)));
+			ui.addNotification(null, E('p', {}, [ _('Failed to execute "/etc/init.d/weechat %s": %s').format(action, e.message || e) ]));
 		});
 	},
 
@@ -142,7 +142,7 @@ return view.extend({
 			autostartBtn.onclick = isReadonly ? null : ui.createHandlerFn(this, 'handleToggleAutostart', !enable, autostartBadge, autostartBtn, isReadonly);
 		}, this)).catch(function(e) {
 			autostartBtn.disabled = false;
-			ui.addNotification(null, E('p', _('Failed to execute "/etc/init.d/weechat %s": %s').format(action, e.message || e)));
+			ui.addNotification(null, E('p', {}, [ _('Failed to execute "/etc/init.d/weechat %s": %s').format(action, e.message || e) ]));
 		});
 	},
 
@@ -182,7 +182,7 @@ return view.extend({
 		var pidLabel = E('span', {
 			'class': 'cbi-value-description',
 			'style': 'margin-left: 8px; font-weight: normal;'
-		}, (isRunning && pid) ? ('PID: ' + pid) : '');
+		}, [ (isRunning && pid) ? ('PID: ' + pid) : '' ]);
 
 		var autostartBadge = E('span', {
 			'class': 'label ' + (isAutostart ? 'success' : ''),
@@ -260,7 +260,7 @@ return view.extend({
 				]),
 				E('div', { 'class': 'cbi-value-description', 'style': 'margin-top: 4px;' },
 					relayListeners.map(function(l) {
-						return E('div', {}, _('Port %s · TLS %s').format(l.port, l.tls ? _('enabled') : _('disabled')));
+						return E('div', {}, [ _('Port %s · TLS %s').format(l.port, l.tls ? _('enabled') : _('disabled')) ]);
 					})),
 				E('div', { 'style': 'margin-top: 6px;' }, clientBtn)
 			]);
@@ -293,7 +293,7 @@ return view.extend({
 					chans.forEach(function(chan) {
 						chanNodes.push(E('code', {
 							'style': 'margin: 2px 4px 2px 0; display: inline-block; padding: 2px 6px; border-radius: 3px;'
-						}, chan));
+						}, [ chan ]));
 					});
 				} else {
 					chanNodes.push(E('em', { 'class': 'cbi-value-description' }, _('no channels')));
@@ -304,11 +304,11 @@ return view.extend({
 						isSrvEnabled
 							? E('span', { 'class': 'label success' }, _('Enabled'))
 							: E('span', { 'class': 'label' }, _('Disabled'))),
-					E('td', { 'class': 'td cbi-section-table-cell' }, E('strong', {}, s['.name'])),
-					E('td', { 'class': 'td cbi-section-table-cell' }, s.address || '-'),
-					E('td', { 'class': 'td cbi-section-table-cell' }, s.port || '6697'),
+					E('td', { 'class': 'td cbi-section-table-cell' }, E('strong', {}, [ s['.name'] ])),
+					E('td', { 'class': 'td cbi-section-table-cell' }, [ s.address || '-' ]),
+					E('td', { 'class': 'td cbi-section-table-cell' }, [ s.port || '6697' ]),
 					E('td', { 'class': 'td cbi-section-table-cell' }, isSrvSsl ? _('Yes') : _('No')),
-					E('td', { 'class': 'td cbi-section-table-cell' }, s.nicks || s.username || '-'),
+					E('td', { 'class': 'td cbi-section-table-cell' }, [ s.nicks || s.username || '-' ]),
 					E('td', { 'class': 'td cbi-section-table-cell' }, chanNodes),
 					E('td', { 'class': 'td cbi-section-table-cell cbi-section-actions', 'style': 'text-align: right; white-space: nowrap;' }, [
 						E('a', {
@@ -345,7 +345,7 @@ return view.extend({
 						]),
 						E('tr', { 'class': 'tr' }, [
 							E('td', { 'class': 'td left' }, _('Version')),
-							E('td', { 'class': 'td left' }, E('span', {}, version))
+							E('td', { 'class': 'td left' }, E('span', {}, [ version ]))
 						]),
 						E('tr', { 'class': 'tr' }, [
 							E('td', { 'class': 'td left' }, _('Service enabled')),
