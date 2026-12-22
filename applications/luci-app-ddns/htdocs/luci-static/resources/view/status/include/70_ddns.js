@@ -36,9 +36,9 @@ return baseclass.extend({
 			return [
 				key,
 				services[key].next_update ? _(services[key].next_update) : _('Unknown'),
-				uci.get('ddns',key,'lookup_host'),
-				services[key].ip ? services[key].ip : _('No Data'),
-				(uci.get('ddns',key,'use_ipv6') == '1' ? 'IPv6' : 'IPv4') + ' / ' + uci.get('ddns',key,'interface')
+				'%h'.format(uci.get('ddns',key,'lookup_host')),
+				'%h'.format(services[key].ip ? services[key].ip : _('No Data')).replace(/\n/g, '<br />'),
+				(uci.get('ddns',key,'use_ipv6') == '1' ? 'IPv6' : 'IPv4') + ' / %h'.format(uci.get('ddns',key,'interface'))
 			];
 		}), E('em', _('There is no service configured.')));
 
