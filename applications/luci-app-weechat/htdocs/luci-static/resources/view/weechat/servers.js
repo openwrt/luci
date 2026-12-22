@@ -356,13 +356,18 @@ return view.extend({
 			var target = null;
 			var hashMatch = (window.location.hash || '').match(/#(?:edit|server)=([^&]+)/);
 			if (hashMatch) {
-				target = decodeURIComponent(hashMatch[1]);
+				/* A malformed link must not keep the page from rendering */
+				try {
+					target = decodeURIComponent(hashMatch[1]);
+				} catch (e) {
+					target = null;
+				}
 			} else {
 				var params = new URLSearchParams(window.location.search);
 				target = params.get('server') || params.get('edit');
 			}
 
-			if (target && (m.data.get('weechat', target) || uci.get('weechat', target))) {
+			if (target && uci.get('weechat', target, '.type') === 'server') {
 				if (window.history && window.history.replaceState) {
 					var cleanSearch = window.location.search ? window.location.search.replace(/[?&](?:server|edit)=[^&]*/g, '').replace(/^&/, '?') : '';
 					window.history.replaceState(null, '', window.location.pathname + cleanSearch);
