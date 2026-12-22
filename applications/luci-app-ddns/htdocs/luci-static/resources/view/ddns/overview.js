@@ -229,7 +229,7 @@ return view.extend({
 					service_status = '<b>' + _('Running') + '</b> : ' + service[section_id].pid;
 			}
 
-			cfg_detail_ip.innerHTML = host + '<br />' + ip;
+			cfg_detail_ip.innerHTML = '%h<br />%h'.format(host, ip).replace(/\n/g, '<br />');
 			cfg_update.innerHTML = last_update + '<br />' + next_update;
 			cfg_status.innerHTML = service_status;
 		}
@@ -1122,7 +1122,7 @@ return view.extend({
 			if (resolved[section_id] && resolved[section_id].ip)
 				ip = resolved[section_id].ip;
 
-			return host + '<br />' + ip;
+			return '%h<br />%h'.format(host, ip).replace(/\n/g, '<br />');
 		};
 
 		o = s.option(form.Flag, 'enabled', _('Enabled'));
