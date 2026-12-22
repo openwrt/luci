@@ -46,9 +46,9 @@ return view.extend({
 		const otp = uci.get_first('sshnpd','','otp');
 		const enrollready = atsign && device && otp && !has_atkey;
 
-		const instructions = E('div', { 'class': 'cbi-map-descr'}, _('Press the Enroll button then run this command on a system where '+atsign+' is activated:'));
+		const instructions = E('div', { 'class': 'cbi-map-descr'}, [ _('Press the Enroll button then run this command on a system where %s is activated:').format(atsign) ]);
 
-		const enrollcmd = E('code','at_activate approve -a '+atsign+' --arx noports --drx '+device);
+		const enrollcmd = E('code', [ 'at_activate approve -a '+atsign+' --arx noports --drx '+device ]);
 
 		let table = E('table', { 'class': 'table' }, [
 				E('tr', { 'class': 'tr' }, [
@@ -80,8 +80,8 @@ return view.extend({
 			atsign ? E([]) : E('div', { 'class': 'cbi-map-descr'}, _('atSign must be configured')),
 			device ? E([]) : E('div', { 'class': 'cbi-map-descr'}, _('Device must be configured')),
 			otp ? E([]) : E('div', { 'class': 'cbi-map-descr'}, _('OTP must be configured. An OTP can be generated using:')),
-			otp ? E([]) : E('code','at_activate otp -a '+atsign),
-			has_atkey ? E('div', { 'class': 'cbi-map-descr'}, _('Existing key found at: '+has_atkey)) : E([]),
+			otp ? E([]) : E('code', [ 'at_activate otp -a '+atsign ]),
+			has_atkey ? E('div', { 'class': 'cbi-map-descr'}, [ _('Existing key found at: %s').format(has_atkey) ]) : E([]),
 			enrollready ? instructions : E([]),
 			enrollready ? enrollcmd  : E([]),
 			enrollready ? table : E([]),
