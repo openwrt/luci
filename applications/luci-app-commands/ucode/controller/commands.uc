@@ -3,7 +3,7 @@
 
 'use strict';
 
-import { basename, mkstemp, popen } from 'fs';
+import { basename, mkstemp, open, popen } from 'fs';
 
 // Decode a given string into arguments following shell quoting rules
 // [[abc\ def "foo\"bar" abc'def']] -> [[abc def]] [[foo"bar]] [[abcdef]]
@@ -146,6 +146,9 @@ function execute_command(callback, ...args) {
 	let argv = parse_cmdline(...args);
 
 	if (argv) {
+		// After a POST request stdin is closed. Take its descriptor, otherwise
+		// outfd becomes number 0 and a command with a pipe loses its output.
+		let nullfd = open('/dev/null');
 		let outfd = mkstemp();
 		let errfd = mkstemp();
 
@@ -157,6 +160,7 @@ function execute_command(callback, ...args) {
 		const stdout = outfd.read(1024 * 512) ?? '';
 		const stderr = errfd.read(1024 * 512) ?? '';
 
+		nullfd.close();
 		outfd.close();
 		errfd.close();
 
