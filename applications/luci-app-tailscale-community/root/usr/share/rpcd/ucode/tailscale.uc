@@ -156,6 +156,10 @@ methods.do_login = {
 		if (loginserver!='') {
 			push(loginargs,'--login-server '+shell_quote(loginserver));
 			if (loginserver_authkey!='') {
+				// keys of Tailscale and Headscale consist of these characters
+				if (match(loginserver_authkey, /[^A-Za-z0-9_+\/=?&-]|\n/)) {
+					return { error: 'The auth key contains invalid characters.' };
+				}
 				push(loginargs,'--auth-key '+shell_quote(loginserver_authkey));
 			}
 		}
