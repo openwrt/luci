@@ -82,11 +82,11 @@ return view.extend({
 		for (const s of stations) {
 			let hint;
 			if (s.hostname && s.ipv4 && s.ipv6)
-				hint = '%s (%s, %s)'.format(s.hostname, s.ipv4, s.ipv6);
+				hint = '%h (%h, %h)'.format(s.hostname, s.ipv4, s.ipv6);
 			else if (s.hostname && (s.ipv4 || s.ipv6))
-				hint = '%s (%s)'.format(s.hostname, s.ipv4 || s.ipv6);
+				hint = '%h (%h)'.format(s.hostname, s.ipv4 || s.ipv6);
 			else if (s.ipv4 || s.ipv6)
-				hint = s.ipv4 || s.ipv6;
+				hint = '%h'.format(s.ipv4 || s.ipv6);
 			else
 				hint = '-';
 
@@ -136,9 +136,9 @@ return view.extend({
 					E('img', { 'src': icon, 'style': 'width:16px;height:16px' }),
 					E('span', {}, [ ' ', s.connected ? _('Yes') : _('No') ])
 				]),
-				s.mac,
+				'%h'.format(s.mac),
 				hint,
-				s.network || '-',
+				'%h'.format(s.network || '-'),
 				E('span', { 'title': sig_title }, sig_value),
 				formatDate(s.first_seen),
 				formatDate(s.last_seen)
