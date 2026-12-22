@@ -164,6 +164,52 @@ function expiry(sec, ttl) {
 	]);
 }
 
+// A configured selector is a handful of entries, one from a list file can be
+// thousands. Up to CHIPS_MAX are shown as they are; beyond that only the ones
+// with the most hits, and the rest on request.
+const CHIPS_MAX = 10;
+
+function chips(label, elems, matched) {
+	if (!elems.length) {
+		return null;
+	}
+
+	const chip = function (e) {
+		return E('span', { 'class': 'shunt-chip' }, [
+			e.addr, e.packets ? ' · ' + _('%d hits').format(e.packets) : ''
+		]);
+	};
+	const all = elems.slice().sort(function (a, b) {
+		return addrCmp(a.addr, b.addr);
+	});
+	const title = E('span', { 'class': 'shunt-muted' }, [label]);
+
+	if (matched <= CHIPS_MAX) {
+		return E('div', { 'class': 'shunt-chips' }, [title].concat(all.map(chip)));
+	}
+
+	const top = all.filter(function (e) {
+		return e.packets;
+	}).sort(function (a, b) {
+		return b.packets - a.packets;
+	}).slice(0, CHIPS_MAX);
+
+	return E('div', {}, [
+		E('div', { 'class': 'shunt-chips' }, [
+			title,
+			E('span', { 'class': 'shunt-muted' }, [_('%d entries').format(matched)])
+		].concat(top.length ? top.map(chip) : [
+			E('span', { 'class': 'shunt-muted' }, [_('no hits yet')])
+		])),
+		E('details', { 'class': 'shunt-more' }, [
+			E('summary', { 'class': 'shunt-muted' }, [
+				fmtShown(elems.length, matched) || _('Show all')
+			]),
+			E('div', { 'class': 'shunt-chips' }, all.map(chip))
+		])
+	]);
+}
+
 function renderPolicy(name, g, limit, ttl) {
 	const p = uci.get('shunt', name) || {};
 	const action = p.action || 'route';
@@ -221,31 +267,12 @@ function renderPolicy(name, g, limit, ttl) {
 			E('div', { 'class': 'shunt-num' + (soon ? ' shunt-warn' : '') }, ['%d'.format(soon)])
 		]));
 
-	const clients = E('div', { 'class': 'shunt-chips' }, [
-		E('span', { 'class': 'shunt-muted' }, [_('Clients')])
-	].concat(g.clients.length
-		? g.clients.slice().sort(function (a, b) {
-			return addrCmp(a.addr, b.addr);
-		}).map(function (e) {
-			return E('span', { 'class': 'shunt-chip' }, [
-				e.addr, e.packets ? ' · ' + _('%d hits').format(e.packets) : ''
-			]);
-		})
-		: [E('span', { 'class': 'shunt-muted' }, [_('every client')])]));
-
-	const statics = g.statics.length
-		? E('div', { 'class': 'shunt-chips' }, [
-			E('span', { 'class': 'shunt-muted' }, [_('Destinations')])
-		].concat(g.statics.slice().sort(function (a, b) {
-			return addrCmp(a.addr, b.addr);
-		}).map(function (e) {
-			return E('span', { 'class': 'shunt-chip' }, [
-				e.addr, e.packets ? ' · ' + _('%d hits').format(e.packets) : ''
-			]);
-		}), fmtShown(g.statics.length, g.statics_matched)
-			? [E('span', { 'class': 'shunt-muted' }, [fmtShown(g.statics.length, g.statics_matched)])]
-			: []))
-		: '';
+	const clients = chips(_('Clients'), g.clients, g.clients.length) ||
+		E('div', { 'class': 'shunt-chips' }, [
+			E('span', { 'class': 'shunt-muted' }, [_('Clients')]),
+			E('span', { 'class': 'shunt-muted' }, [_('every client')])
+		]);
+	const statics = chips(_('Destinations'), g.statics, g.statics_matched) || '';
 
 	let table = '';
 
@@ -367,6 +394,9 @@ return view.extend({
 			'#shunt-sets .shunt-chip { font-family: monospace; font-size: .85em; ' +
 			'border: 1px solid var(--shunt-card-border); border-radius: 6px; ' +
 			'padding: .1em .5em; overflow-wrap: anywhere; }' +
+			'#shunt-sets .shunt-more { margin-bottom: .6em; }' +
+			'#shunt-sets .shunt-more > summary { cursor: pointer; }' +
+			'#shunt-sets .shunt-more > .shunt-chips { max-height: 14em; overflow-y: auto; margin: .4em 0 0; }' +
 			'#shunt-sets .shunt-rows { margin-top: .4em; }' +
 			'#shunt-sets .shunt-row { display: grid; align-items: center; gap: .8em; ' +
 			'grid-template-columns: minmax(0, 2fr) 2.5em minmax(0, 1.6fr) minmax(0, 1.2fr); ' +

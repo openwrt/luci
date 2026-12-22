@@ -1,6 +1,5 @@
 'use strict';
 'require view';
-'require fs';
 'require ui';
 'require uci';
 'require form';
@@ -8,45 +7,12 @@
 'require tools.widgets as widgets';
 'require shunt.common as common';
 
-// `shunt refresh` re-reads the domain and address files in the running
-// daemon; its output is the count and the issues, worth showing as is.
 // A list file is a bare name under /tmp/shunt or an absolute path.
 function validateFile(section_id, value) {
 	if (value && (/\s/.test(value) || (value.charAt(0) !== '/' && value.indexOf('/') !== -1))) {
 		return _('Expecting a bare file name or an absolute path, without whitespace');
 	}
 	return true;
-}
-
-// The rules the daemon applies to a domain pattern, see match.uc: an
-// optional leading `*.` and nothing else of the kind, label aligned, the
-// same charset per label.
-function validateDomain(section_id, value) {
-	let v = String(value || '').trim().toLowerCase().replace(/\.+$/, '');
-
-	if (!v)
-		return true;
-	if (v.indexOf('*.') === 0)
-		v = v.substring(2);
-	if (v.indexOf('*') !== -1)
-		return _('A wildcard is only allowed as a leading *. label');
-	if (v.length > 253 || !/^[a-z0-9_-]{1,63}(\.[a-z0-9_-]{1,63})*$/.test(v))
-		return _('Expecting a domain like example.com or *.example.com');
-	return true;
-}
-
-function handleRefresh() {
-	return fs.exec('/usr/sbin/shunt', ['refresh'])
-		.then(function (res) {
-			const text = ((res.stdout || '') + (res.stderr || '')).trim();
-
-			ui.addNotification(null, E('pre', {}, [text || _('No output')]),
-				res.code === 0 ? 'info' : 'warning');
-		})
-		.catch(function (e) {
-			ui.addNotification(null,
-				E('p', {}, [_('Refresh failed: %s').format(e)]), 'error');
-		});
 }
 
 return view.extend({
@@ -199,7 +165,7 @@ return view.extend({
 
 		o = s.option(form.DynamicList, 'dst_file', _('Destination Address Files'),
 			_('Files with one address or prefix per line, IPv4 and IPv6 mixed, \
-				for large published ranges. A bare name lives under /tmp/shunt, an absolute path is used as given. After the file changed, refresh below.'));
+				for large published ranges. A bare name lives under /tmp/shunt, an absolute path is used as given, and files directly in /etc/shunt can be edited in LuCI. After the file changed, refresh below.'));
 		o.placeholder = 'ranges.txt';
 		o.modalonly = true;
 		o.validate = validateFile;
@@ -208,11 +174,11 @@ return view.extend({
 			_('example.com matches that name only, *.example.com matches its \
 				subdomains but not the apex - list both to cover both. A CDN name the domain points to by CNAME matches as well.'));
 		o.modalonly = true;
-		o.validate = validateDomain;
+		o.validate = common.validateDomain;
 
 		o = s.option(form.DynamicList, 'domain_file', _('Domain Files'),
 			_('Files with one domain pattern per line, for large or \
-				community-maintained lists. A bare name lives under /tmp/shunt, an absolute path is used as given. Entries from a file are learned by the DNS observer only, never polled; after the file changed, refresh below.'));
+				community-maintained lists. A bare name lives under /tmp/shunt, an absolute path is used as given, and files directly in /etc/shunt can be edited in LuCI. Entries from a file are learned by the DNS observer only, never polled; after the file changed, refresh below.'));
 		o.placeholder = 'community.txt';
 		o.modalonly = true;
 		o.validate = validateFile;
@@ -249,7 +215,7 @@ return view.extend({
 					'style': 'float:none',
 					'disabled': ro,
 					'click': ui.createHandlerFn(this, function () {
-						return handleRefresh();
+						return common.handleRefresh();
 					})
 				}, [_('Refresh List Files')])
 			]);
