@@ -471,10 +471,11 @@ function ctx_append(ctx, name, node) {
 
 function session_retrieve(sid, allowed_users) {
 	let sdat = ubus.call("session", "get", { ubus_rpc_session: sid });
-	let sacl = ubus.call("session", "access", { ubus_rpc_session: sid });
 
 	if (type(sdat?.values?.token) == 'string' &&
 	    (!length(allowed_users) || sdat?.values?.username in allowed_users)) {
+		let sacl = ubus.call("session", "access", { ubus_rpc_session: sid });
+
 		// uci:set_session_id(sid)
 		return {
 			sid,
@@ -530,14 +531,43 @@ function set_auth_required_plugins(session, plugin_ids) {
 	});
 }
 
+// Cookies set for different paths can share a name and the request does not
+// tell the paths, so return all of them. The limit keeps a request from
+// causing many ubus calls.
+function session_cookies(name) {
+	let sids = [];
+
+	for (let cookie in split(http.getenv('HTTP_COOKIE') ?? '', ';')) {
+		// rpcd generates session IDs as 32 lowercase hex digits
+		// (see rpc_random() and RPC_SID_LEN). If the format changes,
+		// the pattern below must be updated accordingly.
+		let m = match(trim(cookie), /^([^=]+)="?([0-9a-f]{32})"?$/);
+
+		if (m?.[1] == name && !(m[2] in sids))
+			push(sids, m[2]);
+
+		if (length(sids) == 4)
+			break;
+	}
+
+	return sids;
+}
+
 function check_authentication(method) {
 	let m = match(method, /^([[:alpha:]]+):(.+)$/);
 	let sid;
 
 	switch (m?.[1]) {
 	case 'cookie':
-		sid = http.getcookie(m[2]);
-		break;
+		// use the first valid session, in the order sent by the browser
+		for (let value in session_cookies(m[2])) {
+			let session = session_retrieve(value);
+
+			if (session)
+				return session;
+		}
+
+		return null;
 
 	case 'param':
 		sid = http.formvalue(m[2]);
