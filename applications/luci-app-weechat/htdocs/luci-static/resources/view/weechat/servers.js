@@ -72,7 +72,7 @@ var CBIAutoJoin = form.Value.extend({
 		parsed.channels.forEach(function(chan, idx) {
 			if (idx > 0)
 				nodes.push(', ');
-			nodes.push(E('code', {}, chan));
+			nodes.push(E('code', {}, [ chan ]));
 		});
 		return E('span', {}, nodes);
 	},
