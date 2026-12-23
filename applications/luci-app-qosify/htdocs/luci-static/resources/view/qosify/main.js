@@ -58,8 +58,9 @@ var TIN_COLORS={besteffort:['blue'],
 for(var tk in TIN_COLORS)TIN_COLORS[tk]=TIN_COLORS[tk].map(qc);
 // q_cake.c names the tins of a three- and four-tin mode and numbers any other
 // count from Tin 0, lowest priority first, as qosify-status prints them.
+function unitLabel(u){return u==='bytes'?_('Bytes'):_('Packets');}
 var HAS_CFG=/(^|\n)[ \t]*config[ \t]/;
-function tinName(n,i){return n===3?['Bulk','Best Effort','Voice'][i]:n===4?['Bulk','Best Effort','Video','Voice'][i]:'Tin '+i;}
+function tinName(n,i){return n===3?[_('Bulk'),_('Best Effort'),_('Voice')][i]:n===4?[_('Bulk'),_('Best Effort'),_('Video'),_('Voice')][i]:_('Tin %d').format(i);}
 // qosify.init handles 'alias' with add_class and 'device' with add_interface,
 // so those section types share the option set of class / interface.
 var OPT_DESC={
@@ -111,6 +112,8 @@ var CLASS_MAX=16;
 // added it with qosify b3ee50e, which also takes port 65535 (1501e09 and beeb87e stop at 65534).
 var MQ_OK=null;
 function portMax(){return MQ_OK?65535:65534;}
+// Before c698349 qosify masks the + flag out before it tests it; b3ee50e has the fix.
+function plusHelp(){return _('Only override the DSCP value if it is zero')+(MQ_OK===false?' '+_('(this qosify build does not honour the +)'):'');}
 // cmd_add_qdisc() only attaches cake_mq where /sys/class/net/<dev>/queues has more
 // than one tx (egress) or rx (ingress, the ifb) queue, so a single-queue device
 // such as pppoe-wan gets plain cake. MQ_DEV is that device for the quick settings
@@ -296,10 +299,11 @@ function numBool(v,def){
 	var n=parseInt(v,10);
 	return !isNaN(n)&&n!==0;
 }
-// `disabled` is read with config_get_bool, which does accept the word forms.
+// `disabled` is read with config_get_bool, which accepts the word forms in
+// lower case only, so 'True' or 'ON' count as unset.
 function uciBool(v,def){
 	if(v==null||v==='')return !!def;
-	switch(String(v).toLowerCase()){
+	switch(String(v)){
 	case '1':case 'on':case 'true':case 'yes':case 'enabled':return true;
 	case '0':case 'off':case 'false':case 'no':case 'disabled':return false;
 	}
@@ -559,7 +563,7 @@ function ifLint(s,dev){
 	['ingress','egress','nat','host_isolate','autorate_ingress','multiqueue'].forEach(function(k){
 		if(s[k]!=null&&s[k]!==''&&!boolNum(s[k]))w.push(_('%s is set to "%s" — qosify converts it with atoi(), so anything but a non-zero number means off').format(k,s[k]));
 	});
-	if(s.disabled!=null&&s.disabled!==''&&!/^(0|1|on|off|true|false|yes|no|enabled|disabled)$/i.test(String(s.disabled)))
+	if(s.disabled!=null&&s.disabled!==''&&!/^(0|1|on|off|true|false|yes|no|enabled|disabled)$/.test(String(s.disabled)))
 		w.push(_('disabled is set to "%s" — config_get_bool does not recognise that, so the section stays enabled').format(s.disabled));
 	return w;
 }
@@ -1217,7 +1221,7 @@ return view.extend({
 	// which procd runs on its own, asynchronously, after the instance starts; on
 	// 24.10 service_started() does it. reload pushes it once the ubus object is
 	// up, so the config is in place before the shaping check reads the status;
-	// the same config again changes nothing.
+	// the same config again sets up the same shaping, though the class counters restart.
 	pushConfig:function(){
 		// 10 s, as long as qosify.init itself waits for the ubus object.
 		var n=25;
@@ -1538,7 +1542,7 @@ return view.extend({
 
 	editorSect:function(id,path,text,st,clear,save,attrs){
 		// As text, not innerHTML, which decodes &amp; and the like in the file.
-		var ta=E('textarea',{'id':id,'class':'cbi-input-textarea','style':'width:100%','rows':28,'spellcheck':'false','wrap':'off'},[text||'']);
+		var ta=E('textarea',{'id':id,'class':'cbi-input-textarea','style':'width:100%','rows':28,'spellcheck':'false','wrap':'off','aria-label':path},[text||'']);
 		ta.dataset.orig=text||'';
 		stampFile(ta,st);
 		return sect(path,[
@@ -1559,7 +1563,7 @@ return view.extend({
 		});
 		var qarCls=E('select',{'class':'cbi-input-select','id':'qar-cls','aria-label':'dscp'},this.getClasses().map(function(c){return E('option',{'value':c.name},[clsOpt(c)]);}));
 		var qr=[[_('match'),5,qarType],['',8,E('input',{'type':'text','class':'cbi-input-text','id':'qar-val','aria-label':_('value'),'placeholder':_('e.g. %s').format('4500')})],
-			['dscp',6,qarCls],['+',1,E('input',{'type':'checkbox','class':'cbi-input-checkbox','id':'qar-prio','aria-label':_('Only override the DSCP value if it is zero')})],
+			['dscp',6,qarCls],['+',1,E('input',{'type':'checkbox','class':'cbi-input-checkbox','id':'qar-prio','aria-label':plusHelp(),'title':plusHelp()})],
 			['',2,E('button',{'id':'qos-rule-add','class':'cbi-button cbi-button-add','click':function(){return self.qarAdd();}},_('Add'))]];
 		// Two folds side by side in look: Quick Add writes the rules file, Dynamic
 		// Entries the running daemon; the line under each title says which.
@@ -1573,10 +1577,10 @@ return view.extend({
 				['<ipaddr>',_('IPv4 address, e.g. 1.1.1.1')],
 				['<ipv6addr>',_('IPv6 address, e.g. ff01::1')],
 				['dns:<pattern>',_('fnmatch() pattern supporting * and ? as wildcard characters')],
-				['dns:/<regex>',_('POSIX.2 extended regular expression for matching hostnames. Only works if dns lookups are passed to qosify via the add_dns_host ubus call.')],
-				['dns_c:...',_('Like dns:... but only matches cname entries')],
+				['dns:/<regex>',_('POSIX.2 extended regular expression for matching hostnames. For every dns: form qosify reads the DNS replies on the shaped device and the lookups dnsmasq reports; names resolved over DoH or DoT past the router are not seen.')],
+				['dns_c:...',_('Meant to match cname entries only; qosify up to 143d71d loads it like dns:...')],
 				['dns_q:...',_('Same as dns:... (accepted by qosify, but not in its README)')],
-				['+<dscp>',_('Only override the DSCP value if it is zero')]
+				['+<dscp>',plusHelp()]
 			]),
 			this.classRef('qos-cls-ru')])
 		],false),this.dynSect()]));
@@ -1607,11 +1611,11 @@ return view.extend({
 	// a match from the files overrides it, and loses its timeout when they load again.
 	dynSect:function(){
 		var self=this,d=uci.sections('qosify','defaults')[0]||{};
-		var qr=[['match',4,E('select',{'class':'cbi-input-select','id':'qdy-type','aria-label':_('match')},DYN_KEYS.map(function(k){return E('option',{'value':k},k);}))],
+		var qr=[[_('match'),4,E('select',{'class':'cbi-input-select','id':'qdy-type','aria-label':_('match')},DYN_KEYS.map(function(k){return E('option',{'value':k},k);}))],
 			['',8,E('input',{'type':'text','class':'cbi-input-text','id':'qdy-val','aria-label':_('value'),'placeholder':_('e.g. %s').format('1.1.1.1')})],
 			['dscp',5,E('select',{'class':'cbi-input-select','id':'qdy-dscp','aria-label':'dscp'},this.getClasses().map(function(c){return c.name;}).concat(dscpList()).map(function(o){return E('option',{'value':o},[o]);}))],
-			['+',1,E('input',{'type':'checkbox','class':'cbi-input-checkbox','id':'qdy-prio','aria-label':_('Only override the DSCP value if it is zero')})],
-			['timeout',4,E('input',{'type':'number','min':'-1','max':INTMAX.timeout,'class':'cbi-input-text','id':'qdy-tmo','aria-label':'timeout','placeholder':d.timeout||'3600'})],
+			['+',1,E('input',{'type':'checkbox','class':'cbi-input-checkbox','id':'qdy-prio','aria-label':plusHelp(),'title':plusHelp()})],
+			[_('timeout'),4,E('input',{'type':'number','min':'-1','max':INTMAX.timeout,'class':'cbi-input-text','id':'qdy-tmo','aria-label':_('timeout'),'placeholder':d.timeout||'3600'})],
 			['',2,E('button',{'class':'cbi-button cbi-button-add','click':function(){return self.dynAdd();}},_('Add'))]];
 		var f=fold('qos-dyn-sect',_('Dynamic Entries'),[
 			sdesc(_('Added to the running qosify at once and not saved: a qosify restart drops it. A port or dns entry expires after its timeout (the defaults timeout when left empty); an address stays at least 300 s longer, and as long as it has traffic. One on a match from the rules file overrides that rule, and once the rules are loaded again it stays until you remove it.')),
@@ -1668,7 +1672,7 @@ return view.extend({
 	// Rebuilt when the listing changes, otherwise only the timeouts are rewritten,
 	// so the scroll position and a pending click survive a tick.
 	fillDyn:function(box,run,r){
-		var self=this,cols=[['type',14],['match',38],['dscp',14],['timeout',14,1],['',10,1]],rows,sig;
+		var self=this,cols=[[_('type'),14],[_('match'),38],['dscp',14],[_('timeout'),14,1],['',10,1]],rows,sig;
 		if(!run||!r){
 			box.qosSig=null;
 			dom.content(box,emP(run==null?_('rpcd is not answering for qosify, so the service state is unknown.'):!run?_('qosify is not running. Start from the Overview tab.'):
@@ -2230,8 +2234,8 @@ return view.extend({
 	// padded by the scrollbar width so the columns line up.
 	mapNodes:function(rows){
 		var cells=this._mapCells=[],wcol=rows.some(function(r){return r.timeout!=null;}),
-			cols=[['dns',30],['dscp',12],['file / user',10],['',15],['hits / packets / bytes',28,1]];
-		if(wcol)cols.push(['timeout',12,1]);
+			cols=[['dns',30],['dscp',12],[_('file / user'),10],['',15],[_('hits / packets / bytes'),28,1]];
+		if(wcol)cols.push([_('timeout'),12,1]);
 		var trs=rows.slice(0,MAP_ROWS).map(function(r){
 			var src=[],a=String(r.addr!=null?r.addr:'-'),c={f:E('div'),t:E('td',{'class':'td qn'}),w:wcol?E('td',{'class':'td qn'}):null};
 			if(r.file)src.push('file');
@@ -2369,7 +2373,7 @@ return view.extend({
 		}
 		return m;
 	},
-	// Cumulative totals since the last reload, EF first and bulk last.
+	// Cumulative totals since the config was last applied, EF first and bulk last.
 	// Grouped and coloured by the tin the class's egress codepoint lands in under
 	// mode, highest priority tin first as the donut tables are, then by codepoint within
 	// a tin. With no single mode to fold by, codepoint order and a colour per name.
@@ -2502,20 +2506,20 @@ return view.extend({
 		if(!c||c.sig!==sig){
 			var cols=[[head,20]];
 			if(dcol)cols.push(['dscp',10]);
-			cols.push(['',34],['packets',13,1]);
-			if(bcol)cols.push(['bytes',13,1]);
+			cols.push(['',34],[_('packets'),13,1]);
+			if(bcol)cols.push([_('bytes'),13,1]);
 			cols.push([_('share'),9,1]);
 			c=box.qosChart={sig:sig,rows:[]};
 			var trs=rows.map(function(){
-				var o={name:td(0,head),dscp:dcol?td(0,'dscp'):null,fill:E('div'),pkt:td(1,'packets'),
-					bytes:bcol?td(1,'bytes'):null,share:td(1,_('share'))};
+				var o={name:td(0,head),dscp:dcol?td(0,'dscp'):null,fill:E('div'),pkt:td(1,_('packets')),
+					bytes:bcol?td(1,_('bytes')):null,share:td(1,_('share'))};
 				o.tr=E('tr',{'class':'tr'},[o.name,o.dscp||'',
 					E('td',{'class':'td'},E('div',{'class':'cbi-progressbar'},o.fill)),
 					o.pkt,o.bytes||'',o.share]);
 				c.rows.push(o);
 				return o.tr;
 			});
-			c.tot={pkt:td(1,'packets'),bytes:bcol?td(1,'bytes'):null};
+			c.tot={pkt:td(1,_('packets')),bytes:bcol?td(1,_('bytes')):null};
 			trs.push(E('tr',{'class':'tr qt'},[E('td',{'class':'td left'},_('total')),dcol?E('td',{'class':'td'}):'',E('td',{'class':'td'}),
 				c.tot.pkt,c.tot.bytes||'',E('td',{'class':'td qn'},'100%')]));
 			dom.content(box,E('div',{'class':'qbox'},[colHead(cols),colTable(cols,trs)]));
@@ -2563,8 +2567,8 @@ return view.extend({
 		});
 		sig=['tin',mode,rows.unit].concat(grp.map(function(g){return g.tin+':'+names(g.rows);})).join('\n');
 		if(!c||c.sig!==sig){
-			var trs=[E('tr',{'class':'tr table-titles'},[E('th',{'class':'th left'},'tin / class'),E('th',{'class':'th qos-bar'}),
-				E('th',{'class':'th qn'},rows.unit),E('th',{'class':'th qn'},_('share'))])];
+			var trs=[E('tr',{'class':'tr table-titles'},[E('th',{'class':'th left'},_('tin / class')),E('th',{'class':'th qos-bar'}),
+				E('th',{'class':'th qn'},unitLabel(rows.unit)),E('th',{'class':'th qn'},_('share'))])];
 			c=box.qosChart={sig:sig,grp:[]};
 			grp.forEach(function(g){
 				var o={val:E('td',{'class':'td qn'}),share:E('td',{'class':'td qn'}),cls:[]};
@@ -2603,7 +2607,7 @@ return view.extend({
 		if(st){
 			rows=this.classTotals(st,mode);
 			if(MODES.indexOf(mode)>=0)this.drawGroups(box,rows,mode);
-			else this.drawChart(box,rows,_('No per-class counters.'),'class');
+			else this.drawChart(box,rows,_('No per-class counters.'),_('class'));
 		}
 		else{box.qosChart=null;dom.content(box,'');}
 		// 1501e09 (24.10, 25.12) counts packets only per class, so with Bytes picked
@@ -2655,7 +2659,7 @@ return view.extend({
 	tinBox:function(rows,named){
 		var svg=svgE('svg',{'viewBox':'0 0 120 120','aria-hidden':'true'}),
 			o={arcs:[],cells:[],tot:E('strong'),unit:E('small'),th:E('th',{'class':'th qn'}),tv:E('td',{'class':'td qn'}),td:E('td',{'class':'td qn'})},
-			cols=[['tin',34],['',24],[_('share'),16],['drops',20]],trs=[],el;
+			cols=[[_('tin'),34],['',24],[_('share'),16],[_('drops'),20]],trs=[],el;
 		svg.appendChild(svgE('circle',{'class':'qos-ring','cx':60,'cy':60,'r':44}));
 		rows.forEach(function(r){
 			var a=svgE('circle',{'cx':60,'cy':60,'r':44,'transform':'rotate(-90 60 60)'}),
@@ -2670,7 +2674,7 @@ return view.extend({
 		trs.push(E('tr',{'class':'tr qt'},[E('td',{'class':'td left'},_('total')),o.tv,E('td',{'class':'td qn'},'100%'),o.td]));
 		el=E('div',{'class':'qbox'},[
 			E('div',{'class':'qhead qos-tin-head'},[E('div',{},[rows.dir==='egress'?_('Upload (egress)'):_('Download (ingress)'),named?' · '+rows.mode:'']),
-				colTable(cols,E('tr',{'class':'tr table-titles'},[E('th',{'class':'th left'},'tin'),o.th,E('th',{'class':'th qn'},_('share')),E('th',{'class':'th qn'},'drops')]))]),
+				colTable(cols,E('tr',{'class':'tr table-titles'},[E('th',{'class':'th left'},_('tin')),o.th,E('th',{'class':'th qn'},_('share')),E('th',{'class':'th qn'},_('drops'))]))]),
 			E('div',{'class':'qos-tin-body'},[E('div',{'class':'qos-donut'},[svg,E('div',{},[o.tot,o.unit])]),colTable(cols,trs)])]);
 		el.qosTin=o;
 		return el;
@@ -2693,14 +2697,15 @@ return view.extend({
 			if(c.tr.title!==tip)c.tr.title=tip;
 		});
 		set(o.tot,fig(tot));
-		set(o.unit,rows.unit);
-		set(o.th,rows.unit);
+		set(o.unit,unitLabel(rows.unit));
+		set(o.th,unitLabel(rows.unit));
 		set(o.tv,fig(tot));
 		set(o.td,rows.some(function(r){return r.drops!=null;})?num(rows.reduce(function(t,r){return t+(r.drops||0);},0)):'-');
 	},
 
-	// Nothing here survives the daemon: get_stats counts since the last reload and
-	// the tin figures come from qdiscs a stop removes. So a stopped qosify clears
+	// Nothing here survives the daemon: get_stats counts since the config was last
+	// applied (DSCP and DNS: since the start) and the tin figures come from qdiscs a
+	// stop removes. So a stopped qosify clears
 	// the charts and drops every box but the notice, as the Status tab does, rather
 	// than leaving the last poll's numbers on screen looking live. _cnDns is reset
 	// with it, or DNS Entries would keep a stale listing until stats return.
