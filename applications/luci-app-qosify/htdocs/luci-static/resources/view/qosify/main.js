@@ -95,7 +95,7 @@ var OPT_DESC={
 };
 // Quick Add grids hold at most this many options per table.
 var QA_COLS=7;
-// tc get_rate64() units; a bare number is bytes per second. Not CAKE's unlimited:
+// tc get_rate64() units; a bare number is bits per second. Not CAKE's unlimited:
 // qosify sends a set value as "bandwidth <value>", which get_rate64() refuses for
 // a word, so the qdisc is not created. An empty bandwidth is what runs unlimited.
 var RATE=/^\d+(\.\d+)?((k|m|g|t)?(bit|bps)|(ki|mi|gi|ti)(bit|bps))?$/i;
@@ -318,7 +318,8 @@ function ifCfg(s,dev){
 	return {
 		bw_up:s.bandwidth_up||s.bandwidth||'',
 		bw_dn:s.bandwidth_down||s.bandwidth||'',
-		mode:s.mode||'diffserv4',
+		// tc reads diffserv as diffserv4.
+		mode:s.mode==='diffserv'?'diffserv4':s.mode||'diffserv4',
 		ingress:numBool(s.ingress,true),
 		egress:numBool(s.egress,true),
 		host_isolate:numBool(s.host_isolate,true),
@@ -327,21 +328,23 @@ function ifCfg(s,dev){
 	};
 }
 function hasNat(v){return /(^|\s)nat(\s|$)/.test(v||'');}
+// tc's cake parser takes overhead -64 to 256 and mpu 0 to 256.
+function byteOk(v,min){return /^-?\d+$/.test(v)&&+v>=min&&+v<=256;}
 // Keys the daemon will silently drop, given the rest of the section.
 function ifLint(s,dev){
 	var w=[],c=ifCfg(s,dev);
 	if(!s.name)w.push(_('name is not set — qosify.init sends an empty device name and this section is never applied'));
 	else if(String(s.name).length>NAME_MAX||/'/.test(s.name))w.push(_('name "%s" is dropped by qosify — it takes at most %d characters and no quote').format(s.name,NAME_MAX));
-	if(s.mode&&MODES.indexOf(s.mode)<0)w.push(_('mode "%s" is not a CAKE diffserv mode — tc refuses the qdisc, so nothing is shaped although qosify reports the section active').format(s.mode));
+	if(s.mode&&s.mode!=='diffserv'&&MODES.indexOf(s.mode)<0)w.push(_('mode "%s" is not a CAKE diffserv mode — tc refuses the qdisc, so nothing is shaped although qosify reports the section active').format(s.mode));
 	['bandwidth_up','bandwidth_down','bandwidth'].forEach(function(k){
 		if(s[k]&&!RATE.test(String(s[k])))w.push(_('%s "%s" is not a tc rate — tc refuses the qdisc, so nothing is shaped although qosify reports the section active').format(k,s[k]));
 	});
 	if(s.overhead_type&&OVH.indexOf(s.overhead_type)<0)w.push(_('overhead_type "%s" is not one qosify.init knows, so no overhead is set').format(s.overhead_type));
 	if(s.overhead_type==='manual'){
-		if(s.overhead&&!/^-?\d+$/.test(s.overhead))w.push(_('%s "%s" is not a whole number — tc refuses the qdisc').format('overhead',s.overhead));
+		if(s.overhead&&!byteOk(s.overhead,-64))w.push(_('%s "%s" is not a whole number from %d to %d — tc refuses the qdisc').format('overhead',s.overhead,-64,256));
 		if(s.overhead_encap&&ENCAP.indexOf(s.overhead_encap)<0)w.push(_('overhead_encap "%s" is not atm, noatm or ptm — tc refuses the qdisc').format(s.overhead_encap));
 	}
-	if(s.overhead_mpu&&!/^\d+$/.test(s.overhead_mpu))w.push(_('%s "%s" is not a whole number — tc refuses the qdisc').format('overhead_mpu',s.overhead_mpu));
+	if(s.overhead_mpu&&!byteOk(s.overhead_mpu,0))w.push(_('%s "%s" is not a whole number from %d to %d — tc refuses the qdisc').format('overhead_mpu',s.overhead_mpu,0,256));
 	if(s.overhead_vlan&&!/^\d+$/.test(s.overhead_vlan))w.push(_('overhead_vlan "%s" is not 0, 1 or 2 — qosify.init adds no ether-vlan').format(s.overhead_vlan));
 	if(MQ_OK===false&&numBool(s.multiqueue,false))w.push(_('multiqueue is set, but this qosify.init does not pass it to qosify'));
 	if(!c.host_isolate&&c.nat){
@@ -382,31 +385,42 @@ function cfgSections(txt){
 // a section wherever it stands. A statement with a backslash outside '' (an escape or
 // line continuation) or an open quote (a multi-line value) cannot be followed line by
 // line, so it is listed in '.bad' and refused by cfgLint(), as is a tc-bound key (TCK)
-// that is not one value.
+// that is not one value and a statement uci refuses. rpcd parses strictly, so one such
+// statement makes the whole file unreadable for LuCI, while qosify.init (uci -S) drops
+// or merges the section.
 var TCK=/^(bandwidth(_up|_down)?|mode|(ingress_|egress_)?options|overhead(_encap|_mpu)?)$/;
-function cfgStmts(l){return (l.replace(/^((?:[^'"#]|'[^']*'|"[^"]*")*)#.*$/,'$1').match(/(?:[^'";]|'[^']*'|"[^"]*"|['"])+/g)||[]);}
+function cfgStmts(l){return (l.replace(/^((?:[^'"#]|'[^']*'|"[^"]*")*)#[\s\S]*$/,'$1').match(/(?:[^'";]|'[^']*'|"[^"]*"|['"])+/g)||[]);}
 function uciWords(st){
-	var w=[],cur=null,m,re=/\s+|'([^']*)'|"([^"\\]*)"|([^\s'"\\]+)|([\s\S])/g;
+	var w=[],cur=null,m,re=/[ \t-\r]+|'([^']*)'|"([^"\\]*)"|([^ \t-\r'"\\]+)|([\s\S])/g;
 	while((m=re.exec(st))){
 		if(m[4]!=null)return null;
-		if(/^\s/.test(m[0])){if(cur!=null)w.push(cur);cur=null;}
+		if(/^[ \t-\r]/.test(m[0])){if(cur!=null)w.push(cur);cur=null;}
 		else cur=(cur||'')+(m[1]!=null?m[1]:m[2]!=null?m[2]:m[3]);
 	}
 	if(cur!=null)w.push(cur);
 	return w;
 }
 function cfgOpts(txt){
-	var top={'.type':'config','.name':UCI_PATH},out=[],o=null;
+	var top={'.type':'config','.name':UCI_PATH},out=[],o=null,types=Object.create(null);
 	function bad(x,k){(x['.bad']=x['.bad']||[]).push(k);}
 	(txt||'').split('\n').forEach(function(l){
+		// After a ; uci takes, drops or refuses the rest of the line, depending on what comes before it.
+		if(/;/.test(l.replace(/'[^']*'|"[^"]*"/g,'""').replace(/#[\s\S]*$/,'')))bad(o||top,trim(l));
 		cfgStmts(l).forEach(function(st){
 			var w=uciWords(st),k;
-			if(!w)return bad(o||top,trim(st));
-			if(w[0]==='config'){o={'.type':w[1]||'','.name':w[2]||''};out.push(o);if(w.length<2||w.length>3)bad(o,trim(st));return;}
-			if(!o||(w[0]!=='option'&&w[0]!=='list'))return;
+			if(!w||(w.length&&!/^\s*[a-z]+(\s|$)/.test(st)))return bad(o||top,trim(st));
+			if(!w.length||(w[0]==='package'&&w.length===2))return;
+			if(w[0]==='config'){
+				o={'.type':w[1]||'','.name':w[2]||''};out.push(o);
+				if(!/^[!-~]+$/.test(w[1]||'')||w.length>3||(w[2]&&(!/^\w+$/.test(w[2])||(types[w[2]]=types[w[2]]||w[1])!==w[1])))bad(o,trim(st));
+				return;
+			}
 			k=w[1]||'';
-			if(w.length!==3){if(TCK.test(k))bad(o,k);return;}
-			if(w[0]==='list')(o[k]=[].concat(o[k]||[])).push(w[2]);else o[k]=w[2];
+			if(!o||(w[0]!=='option'&&w[0]!=='list')||!/^\w+$/.test(k)||w.length>3)return bad(o||top,trim(st));
+			if(w.length<3){if(TCK.test(k))bad(o,k);return;}
+			if(w[0]==='list')(o[k]=[].concat(o[k]||[])).push(w[2]);
+			// uci skips an empty value, so an earlier one stays.
+			else if(w[2]||o[k]==null)o[k]=w[2];
 		});
 	});
 	return top['.bad']?[top].concat(out):out;
@@ -424,6 +438,8 @@ function setOpts(txt,type,name,idx,kv){
 		if(secs[i].type!==type)continue;
 		if(name?secs[i].name===name:n++===idx){s=secs[i];break;}
 	}
+	// uci merges blocks of one name and the last one wins, so editing the first has no effect.
+	if(name&&secs.filter(function(x){return x.type===type&&x.name===name;}).length>1)throw new Error(_('%s is in the file more than once — edit %s directly').format(name,UCI_PATH));
 	if(!s){
 		var blk=["config "+type+(name?" '"+name+"'":'')];
 		for(k in kv)if(kv[k]!=null)blk.push("\toption "+k+" '"+qv(kv[k])+"'");
@@ -525,21 +541,37 @@ function ruleWarn(txt,names){
 var TCV=/^[A-Za-z0-9._ -]*$/;
 // The integer keys go through jshn's atoll(), which keeps only leading digits.
 var INTK=['timeout','prio_max_avg_pkt_len','bulk_trigger_pps','bulk_trigger_timeout'];
+// qosify keeps the flow keys in 8 and 16 bits, and qosify_map_gc() multiplies timeout
+// by 1000 in an int.
+var INTMAX={timeout:2147483,prio_max_avg_pkt_len:65535,bulk_trigger_pps:65535,bulk_trigger_timeout:255};
 function cfgLint(secs){
-	var w=[],cls=[],al=[],nc=0;
+	var w=[],cls=[],al=[],val=Object.create(null),nc=0;
 	secs.forEach(function(s){
 		if(s['.type']!=='class'&&s['.type']!=='alias')return;
 		nc++;
-		if(s['.name'])(s['.type']==='class'?cls:al).push(s['.name']);
+		if(!s['.name'])return;
+		// uci merges blocks of one name, and the last value wins.
+		if(val[s['.name']])nc--;
+		else (s['.type']==='class'?cls:al).push(s['.name']);
+		var v=val[s['.name']]=val[s['.name']]||{};
+		for(var k in s)if(s[k]!=='')v[k]=s[k];
 	});
 	// qosify.init sends class sections, then alias sections, in file order.
 	cls=cls.concat(al);
 	if(nc>CLASS_MAX)w.push({load:true,t:_('%d class and alias sections — qosify has %d class slots, so %s and the rules using them are dropped').format(nc,CLASS_MAX,cls.slice(CLASS_MAX).join(', ')||'-')});
+	// A class whose codepoint does not parse is freed and leaves its slot to the next one.
+	cls=cls.filter(function(c){
+		return ['ingress','egress'].every(function(k){var v=val[c][k]||val[c].value;return !v||dscpOk(v);});
+	}).slice(0,CLASS_MAX);
 	secs.forEach(function(s){
 		var t=s['.type'],n=s['.name']||t;
-		(s['.bad']||[]).forEach(function(k){w.push({hard:true,t:_('%s: %s cannot be checked — write it as one plain or fully quoted value, with no backslash').format(n,k)});});
+		(s['.bad']||[]).forEach(function(k){w.push({hard:true,t:_('%s: "%s" is refused by uci or cannot be checked — use config, option or list, names of letters, digits and _ not shared by two section types, and one plain or fully quoted value with no backslash').format(n,k)});});
 		if(t==='defaults'||t==='class'||t==='alias')INTK.forEach(function(k){
-			if(s[k]!=null&&s[k]!==''&&!/^\d+$/.test(String(s[k])))w.push({t:_('%s: %s "%s" is not a whole number — qosify.init passes it through atoll(), which keeps only the leading digits').format(n,k,s[k])});
+			// A timeout of -1 is ~0 in qosify: the entry does not expire.
+			if(s[k]==null||s[k]===''||(k==='timeout'&&String(s[k])==='-1'))return;
+			if(!/^-?\d+$/.test(String(s[k])))w.push({t:_('%s: %s "%s" is not a whole number — qosify.init passes it through atoll(), which keeps only the leading digits').format(n,k,s[k])});
+			else if(k==='timeout'&&+s[k]>INTMAX[k])w.push({t:_('%s: timeout %s is above %d — the timer in qosify overflows and the daemon can hang').format(n,s[k],INTMAX[k])});
+			else if(+s[k]<0||+s[k]>INTMAX[k])w.push({t:_('%s: %s %s is not from 0 to %d — qosify cuts it to a different value or ignores it').format(n,k,s[k],INTMAX[k])});
 		});
 		if(t==='interface'||t==='device'){
 			['bandwidth_up','bandwidth_down','bandwidth','mode','ingress_options','egress_options','options','overhead','overhead_encap','overhead_mpu'].forEach(function(k){
@@ -560,7 +592,7 @@ function cfgLint(secs){
 				if(v&&!dscpOk(v))w.push({t:_('%s: %s "%s" is not a codepoint or 0-63 — qosify drops this class and the rules using it').format(n,k,v)});
 			});
 			['dscp_prio','dscp_bulk'].forEach(function(k){
-				if(s[k]!=null&&s[k]!==''&&!dscpOk(s[k],cls))w.push({t:_('%s: %s "%s" is not a class, codepoint or 0-63 — qosify ignores it').format(n,k,s[k])});
+				if(s[k]!=null&&s[k]!==''&&!dscpOk(s[k],cls))w.push({t:_('%s: %s "%s" is not a class, codepoint or 0-63 — qosify turns off dscp_prio and dscp_bulk detection for this class').format(n,k,s[k])});
 			});
 		}
 	});
@@ -1306,7 +1338,7 @@ return view.extend({
 			['',8,E('input',{'type':'text','class':'cbi-input-text','id':'qdy-val','aria-label':_('value'),'placeholder':_('e.g. %s').format('1.1.1.1')})],
 			['dscp',5,E('select',{'class':'cbi-input-select','id':'qdy-dscp','aria-label':'dscp'},this.getClasses().map(function(c){return c.name;}).concat(dscpList()).map(function(o){return E('option',{'value':o},[o]);}))],
 			['+',1,E('input',{'type':'checkbox','class':'cbi-input-checkbox','id':'qdy-prio','aria-label':_('Only override the DSCP value if it is zero')})],
-			['timeout',4,E('input',{'type':'number','min':'1','class':'cbi-input-text','id':'qdy-tmo','aria-label':'timeout','placeholder':d.timeout||'3600'})],
+			['timeout',4,E('input',{'type':'number','min':'-1','max':INTMAX.timeout,'class':'cbi-input-text','id':'qdy-tmo','aria-label':'timeout','placeholder':d.timeout||'3600'})],
 			['',2,E('button',{'class':'cbi-button cbi-button-add','click':function(){return self.dynAdd();}},_('Add'))]];
 		var f=fold('qos-dyn-sect',_('Dynamic Entries'),[
 			sdesc(_('Added to the running qosify at once and not saved: an entry expires after its timeout (the defaults timeout when left empty) and a qosify restart drops it. One on a match from the rules file overrides it until then.')),
@@ -1323,7 +1355,7 @@ return view.extend({
 		var self=this,k=$('qdy-type').value,v=trim($('qdy-val').value),c=$('qdy-dscp').value,t=trim($('qdy-tmo').value);
 		var ok=k==='ipv4'?ip4Ok(v):k==='ipv6'?ip6Ok(v):k==='dns'?/^\S+$/.test(v):portOk(v);
 		if(!ok){notify(_('"%s" is not a value qosify accepts for %s.').format(v,k),'danger');return;}
-		if(t&&!(/^\d+$/.test(t)&&+t>0)){notify(_('timeout must be a whole number of seconds above 0.'),'danger');return;}
+		if(t&&t!=='-1'&&!(/^\d+$/.test(t)&&+t>0&&+t<=INTMAX.timeout)){notify(_('timeout must be 1 to %d seconds, or -1 for never.').format(INTMAX.timeout),'danger');return;}
 		if(!c){notify(_('No classes defined. Add classes in the Config tab first.'),'danger');return;}
 		self.lock();
 		return callQosifyAdd.apply(null,[($('qdy-prio').checked?'+':'')+c,t?+t:undefined].concat(dynArgs(k,v))).then(function(){
@@ -2199,8 +2231,8 @@ return view.extend({
 		}
 		if(bwUp&&!RATE.test(bwUp))notify(_('bandwidth_up does not look like a tc rate (100mbit, 12MBps; leave empty for unlimited) — passing it through anyway'),'warning');
 		if(bwDn&&!RATE.test(bwDn))notify(_('bandwidth_down does not look like a tc rate (100mbit, 12MBps; leave empty for unlimited) — passing it through anyway'),'warning');
-		if(mpu&&!/^\d+$/.test(mpu)){notify(_('Error: overhead_mpu must be a whole number of bytes'),'danger');return;}
-		if(ovh==='manual'&&ob&&!/^-?\d+$/.test(ob)){notify(_('Error: overhead must be a whole number of bytes'),'danger');return;}
+		if(mpu&&!byteOk(mpu,0)){notify(_('Error: overhead_mpu must be a whole number of bytes from 0 to 256'),'danger');return;}
+		if(ovh==='manual'&&ob&&!byteOk(ob,-64)){notify(_('Error: overhead must be a whole number of bytes from -64 to 256'),'danger');return;}
 		var en=chk('enabled'),s0=ifSect(),bwAll=((s0&&uci.get('qosify',s0.id))||{}).bandwidth;
 		if(en&&!bwAll&&(!bwUp||!bwDn))notify(_('Note: bandwidth not set — CAKE will run unlimited on that direction.'),'warning');
 
