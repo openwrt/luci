@@ -1,0 +1,48 @@
+{
+	"luci-app-wit-switch": {
+		"description": "Grant access for luci-app-wit-switch",
+		"read": {
+			"ubus": {
+				"wit-switch": [
+					"port_status",
+					"port_list",
+					"vlan_list",
+					"bridges_list",
+					"get_config",
+					"mirror_list",
+					"stp_status",
+					"qos_list",
+					"isolation_list",
+					"security_caps",
+					"dhcp_guard_get",
+					"multicast_get",
+					"storm_list",
+					"lldp_status",
+					"lldp_neighbors"
+				]
+			}
+		},
+		"write": {
+			"ubus": {
+				"wit-switch": [
+					"vlan_set",
+					"vlan_del",
+					"mirror_set",
+					"mirror_del",
+					"port_label_set",
+					"isolation_set",
+					"port_admin_set",
+					"stp_set",
+					"qos_set",
+					"qos_del",
+					"dhcp_guard_set",
+					"multicast_set",
+					"storm_set",
+					"lldp_set",
+					"set_config",
+					"apply"
+				]
+			}
+		}
+	}
+}
