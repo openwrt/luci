@@ -55,5 +55,65 @@ return baseclass.extend({
 		end.setUint32(12,dirSize,true);
 		end.setUint32(16,offset,true);
 		return new Blob(entries.concat(directory,[end.buffer]),{type:'application/zip'});
+	},
+
+	// Reads stored or deflated entries, as written by this app or a desktop ZIP tool.
+	// Each entry is checked against its size limit and CRC; ZIP64, encryption and
+	// other methods are refused. Folders are left out. An entry that want(path)
+	// turns down is returned unread, with bytes null, so it cannot stop the rest.
+	read:async function(buffer,maxFiles,maxSize,want){
+		var view=new DataView(buffer),bytes=new Uint8Array(buffer),end=-1;
+		for(var i=bytes.length-22;i>=Math.max(0,bytes.length-22-0xffff);i--)
+			if(view.getUint32(i,true)===0x06054b50){end=i;break;}
+		if(end<0)throw new Error(_('Not a ZIP file.'));
+		var count=view.getUint16(end+10,true),pos=view.getUint32(end+16,true),out=[];
+		var decoder=new TextDecoder('utf-8',{fatal:true});
+		if(count>maxFiles)throw new Error(_('The ZIP holds more than %d files.').format(maxFiles));
+		for(var n=0;n<count;n++){
+			if(pos+46>end||view.getUint32(pos,true)!==0x02014b50)throw new Error(_('The ZIP file is damaged.'));
+			var flags=view.getUint16(pos+8,true),method=view.getUint16(pos+10,true),crc=view.getUint32(pos+16,true);
+			var csize=view.getUint32(pos+20,true),size=view.getUint32(pos+24,true),nlen=view.getUint16(pos+28,true);
+			var at=view.getUint32(pos+42,true),raw=bytes.subarray(pos+46,pos+46+nlen);
+			var path=flags&0x800?decoder.decode(raw):String.fromCharCode.apply(null,raw);
+			pos+=46+nlen+view.getUint16(pos+30,true)+view.getUint16(pos+32,true);
+			if(/\/$/.test(path))continue;
+			if(want&&!want(path)){out.push({path:path,bytes:null});continue;}
+			if(flags&1)throw new Error(_('%s is encrypted.').format(path));
+			if(method!==0&&method!==8)throw new Error(_('%s uses an unsupported compression method.').format(path));
+			if(size>maxSize)throw new Error(_('%s is larger than %d bytes.').format(path,maxSize));
+			if(at+30>end||view.getUint32(at,true)!==0x04034b50)throw new Error(_('The ZIP file is damaged.'));
+			var start=at+30+view.getUint16(at+26,true)+view.getUint16(at+28,true);
+			if(start+csize>end)throw new Error(_('The ZIP file is damaged.'));
+			var data=bytes.subarray(start,start+csize);
+			if(method===8)data=await inflate(data,size);
+			if(data.length!==size||crc32(data)!==crc)throw new Error(_('%s failed its CRC check.').format(path));
+			out.push({path:path,bytes:data});
+		}
+		return out;
 	}
 });
+
+// Stops as soon as the output passes the size the directory gives, so a ZIP bomb
+// cannot fill the browser's memory.
+async function inflate(data,size){
+	// Throws where the class is missing, or only this format, as in older Chromium.
+	var ds;
+	try{ds=new DecompressionStream('deflate-raw');}
+	catch(e){throw new Error(_('This browser cannot unpack compressed ZIP files. Use the app\'s own backup.'),{cause:e});}
+	var reader=new Blob([data]).stream().pipeThrough(ds).getReader();
+	var out=new Uint8Array(size),got=0;
+	try{
+		for(;;){
+			var r=await reader.read();
+			if(r.done)break;
+			if(got+r.value.length>size)throw new Error(_('An entry is larger than the ZIP says.'));
+			out.set(r.value,got);
+			got+=r.value.length;
+		}
+	}
+	catch(e){
+		reader.cancel().catch(function(){});
+		throw e instanceof TypeError?new Error(_('An entry could not be unpacked.'),{cause:e}):e;
+	}
+	return out.subarray(0,got);
+}

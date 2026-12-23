@@ -446,6 +446,11 @@ var RULE_SLOT=/^0[1-5]-[A-Za-z0-9._+ -]+\.conf$/;
 // base64 plus the JSON around it must fit uhttpd's 64 KB limit on a ubus POST.
 var MAX_FILE=48128;
 function sizeError(d){return new TextEncoder().encode(d).length>MAX_FILE?_('File too large (max 47KB)'):null;}
+// The config or rules file a ZIP path stands for, or null for one a restore leaves out.
+function restoreName(path){
+	var m=path.replace(/\\/g,'/').match(/(?:^|\/)etc\/(?:config\/(qosify)|qosify\/([^/]+))$/),n=m?(m[1]||m[2]):null;
+	return n==='qosify'||n===DEFAULT_RULES||RULE_SLOT.test(n)?n:null;
+}
 function readUpload(f){
 	return new Promise(function(res,rej){
 		if(f.size<1)return rej(_('Empty file'));
@@ -1709,7 +1714,8 @@ return view.extend({
 						var button=this;
 						button.disabled=true;
 						return self.downloadBackup().finally(function(){button.disabled=false;});
-					}},_('Download all configs (.zip)'))
+					}},_('Download all configs (.zip)')),' ',
+					self.restoreButton()
 				])
 			],{'class':'qos-box','id':'qos-ad-bk'}),
 			sect(_('Maintenance'),[
@@ -1916,6 +1922,77 @@ return view.extend({
 			var msg=done.length<list.length?_('%s was saved but the rest was not, and qosify was not reloaded: %s'):_('%s was saved, but qosify could not apply it: %s');
 			throw Object.assign(new Error(msg.format(done.map(configPath).join(', '),e.message||e),{cause:e}),{saved:done});
 		});
+	},
+
+	// A backup .zip holds etc/config/qosify and etc/qosify/*.conf, maybe under a
+	// folder when it was zipped again. Only the files Upload & Apply takes are used,
+	// each checked the same way; nothing is written unless every one passes.
+	restoreButton:function(){
+		var self=this;
+		var fi=E('input',{'type':'file','accept':'.zip,application/zip','style':'display:none','change':function(){
+			var f=fi.files[0];
+			fi.value='';
+			if(f)return self.restoreBackup(f);
+		}});
+		return E('span',{},[fi,E('button',{'class':'cbi-button','disabled':this.readonly?'':null,'click':function(){fi.click();}},
+			_('Restore from .zip…'))]);
+	},
+
+	restoreBackup:async function(f){
+		var list=[],skipped=[];
+		try{
+			if(f.size>1048576)throw new Error(_('File too large (max 1MB)'));
+			var decoder=new TextDecoder('utf-8',{fatal:true}),seen={};
+			var entries=await zip.read(await f.arrayBuffer(),64,MAX_FILE,restoreName);
+			entries.forEach(function(e){
+				var name=restoreName(e.path);
+				if(!name){skipped.push(e.path);return;}
+				if(seen[name])throw new Error(_('%s is in the ZIP more than once.').format(configPath(name)));
+				seen[name]=true;
+				var d;
+				try{d=decoder.decode(e.bytes).replace(/\r\n/g,'\n');}
+				catch(err){throw new Error(_('%s: %s').format(configPath(name),_('Binary content rejected')),{cause:err});}
+				// A rules file can be saved empty in the editor, so a backup can hold one.
+				if(!d.length&&name==='qosify')throw new Error(_('%s: %s').format(configPath(name),_('Empty file')));
+				var v=name==='qosify'?validateUci(d):validateRules(d);
+				if(v)throw new Error(configPath(name)+': '+v);
+				list.push([name,d]);
+			});
+			if(!list.length)throw new Error(_('The ZIP holds no qosify config or rules files.'));
+		}
+		catch(e){
+			notify(_('Restore failed: %s').format(e.message||e),'danger');
+			return;
+		}
+		var self=this;
+		list.sort(function(a,b){return (a[0]==='qosify'?0:1)-(b[0]==='qosify'?0:1);});
+		var paths=list.map(function(it){return configPath(it[0]);}).join(', ');
+		var dirty=list.some(function(it){var d=self.ruleDrafts.get(it[0]);return d&&d.text!==d.original;});
+		var go=await confirmDialog(_('Restore from .zip'),
+			_('From %s: %s.').format(f.name,paths)+' '+
+			_('These files on the router are replaced and qosify is reloaded. Other rules files are kept. Download a copy first if you need one.')+
+			(skipped.length?' '+_('Left out of the restore: %s').format(skipped.join(', '))+'.':'')+
+			(dirty?' '+_('Unsaved changes to a file in the Rules editor are discarded.'):''),
+			_('Restore and apply'),true);
+		if(!go)return;
+		self.lock();
+		busyModal(_('Restoring'),[E('p',{},_('Writing files and reloading qosify...'))]);
+		try{
+			var warns=await self.writeFiles(list);
+			notify((warns.applied?_('%s restored, qosify reloaded.'):_('%s restored.')).format(paths),'info');
+			if(skipped.length)notify(_('Left out of the restore: %s').format(skipped.join(', ')),'warning');
+			warns.forEach(function(t){notify(t,'warning');});
+		}
+		catch(e){
+			notify(e.saved?e.message:_('Restore failed: %s').format(e.message||e),'danger');
+		}
+		try{
+			await self.refreshAll();
+			// The restored config can name a rules file that was left out.
+			var act=activeRuleNames(self.ruleFiles);
+			if(skipped.length&&act&&!act.length)notify(_('No rules file in /etc/qosify is active. Use Make active to load one.'),'warning');
+		}
+		finally{busyDone();self.unlock();}
 	},
 
 	freeSlots:function(){
