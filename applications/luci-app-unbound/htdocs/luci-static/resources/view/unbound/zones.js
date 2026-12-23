@@ -5,6 +5,7 @@
 'require uci';
 'require ui';
 'require view';
+'require view.unbound.local-zones as localZones';
 
 const RESOLV_FILE = '/tmp/resolv.conf.d/resolv.conf.auto';
 const HELP_URL = 'https://github.com/openwrt/packages/blob/master/net/unbound/files/README.md';
@@ -39,6 +40,7 @@ return view.extend({
 
 	render({resolvContent, logerr}) {
 		const m = new form.Map('unbound');
+		m.tabbed = true;
 
 		daemon_enabled = uci.get('unbound', 'ub_main', 'enabled');
 
@@ -46,7 +48,7 @@ return view.extend({
 			ui.addTimeLimitedNotification(null, E('p', [ _('Note: SSL/TLS library is missing an API. Please review syslog. >> logread ... '), logerr ]), 7000, 'warning');
 		}
 
-		const s = m.section(form.TableSection, 'zone', _('Zones'),
+		const s = m.section(form.TableSection, 'zone', _('Directed Zones'),
 			_('Organize directed forward, stub, and authoritative zones' +
 			' <a href="%s" target="_blank">(help)</a>.'.format(HELP_URL)));
 		s.anonymous = false;
@@ -133,6 +135,8 @@ return view.extend({
 			if (_temp === '1') section_enabled = true;
 			return _temp;
 		}
+
+		localZones.render(m);
 
 		return m.render();
 	},
