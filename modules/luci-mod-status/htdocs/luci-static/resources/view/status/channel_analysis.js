@@ -236,7 +236,7 @@ return view.extend({
 					}
 
 					local_wifi.signal = -10;
-					local_wifi.ssid = 'Local Interface';
+					local_wifi.ssid = _('Own wireless network');
 					q = Math.min((local_wifi.signal + 110) / 70 * 100, 100);
 
 					this.add_wifi_to_graph(chan_analysis, local_wifi, scanCache, center_channels, chan_width);
@@ -248,7 +248,7 @@ return view.extend({
 						],
 						'%d'.format(local_wifi.channel),
 						'%h MHz'.format(chan_width_text),
-						'%h'.format(local_wifi.mode),
+						'%h'.format(local_wifi.mode == 'Master' ? _('Access Point') : local_wifi.mode),
 						'%h'.format(local_wifi.bssid)
 					]);
 				}
@@ -376,7 +376,7 @@ return view.extend({
 					]),
 					E('span', { 'style': s }, '%d'.format(res.channel)),
 					E('span', { 'style': s }, '%h'.format(res.channel_width)),
-					E('span', { 'style': s }, '%h'.format(res.mode)),
+					E('span', { 'style': s }, '%h'.format(res.mode == 'Master' ? _('Access Point') : res.mode)),
 					E('span', { 'style': s }, '%h'.format(res.bssid))
 				]);
 
@@ -440,9 +440,9 @@ return view.extend({
 
 		for (let ifname in wifiDevs) {
 			const bands = {
-				[2] : { title: '2.4GHz', channels: [] },
-				[5] : { title: '5GHz', channels: [] },
-				[6] : { title: '6GHz', channels: [] },
+				[2] : { title: '2.4 GHz', channels: [] },
+				[5] : { title: '5 GHz', channels: [] },
+				[6] : { title: '6 GHz', channels: [] },
 			};
 
 			/* Split FrequencyList in Bands */

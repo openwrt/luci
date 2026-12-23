@@ -63,7 +63,7 @@ function render_signal_badge(signalPercent, signalValue, noiseValue, wrap, mode,
 			title = [
 				`${_('Signal')}: ${signalValue} ${_('dBm')}`,
 				`${_('Noise')}: ${noiseValue} ${_('dBm')}`,
-				`${_('SNR')}: ${signalValue - noiseValue} ${_('dBm')}`
+				`${_('SNR')}: ${signalValue - noiseValue} ${_('dB')}`
 			].filter(Boolean).join(' / ');
 		}
 		else {
@@ -145,7 +145,7 @@ function render_radio_status(radioDev, wifiNets) {
 }
 
 function render_network_status(radioNet) {
-	const mode = radioNet.getActiveMode();
+	const mode = radioNet.getActiveModeI18n();
 	const bssid = radioNet.getActiveBSSID();
 	const channel = radioNet.getChannel();
 	const disabled = (radioNet.get('disabled') == '1' || uci.get('wireless', radioNet.getWifiDeviceName(), 'disabled') == '1');
@@ -174,7 +174,7 @@ function render_network_status(radioNet) {
 function render_modal_status(node, radioNet) {
 	if (!radioNet) return;
 
-	const mode = radioNet.getActiveMode();
+	const mode = radioNet.getActiveModeI18n();
 	const noise = radioNet.getNoise();
 	const bssid = radioNet.getActiveBSSID();
 	const channel = radioNet.getChannel();
@@ -388,7 +388,7 @@ var CBIWifiFrequencyValue = form.Value.extend({
 
 				this.channels[band].push(
 					freq.channel,
-					'%d (%d Mhz)'.format(freq.channel, freq.mhz),
+					'%d (%d MHz)'.format(freq.channel, freq.mhz),
 					{
 						available: available,
 						no_outdoor: freq.no_outdoor
@@ -782,12 +782,12 @@ return view.extend({
 			let row = [
 				E('span', {
 					'class': 'ifacebadge',
+					'title': bss.radio.getI18n(),
 					'data-ifname': bss.network.getIfname(),
 					'data-ssid': bss.network.getSSID()
 				}, [
 					E('img', {
-						'src': L.resource('icons/wifi%s.svg').format(bss.network.isUp() ? '' : '_disabled'),
-						'title': bss.radio.getI18n()
+						'src': L.resource('icons/wifi%s.svg').format(bss.network.isUp() ? '' : '_disabled')
 					}),
 					E('span', [
 						` ${bss.network.getShortName()} `,
@@ -1024,7 +1024,7 @@ return view.extend({
 						'class': 'cbi-button cbi-button-negative remove',
 						'title': _('Delete this network'),
 						'click': ui.createHandlerFn(this, 'handleRemove', section_id)
-					}, _('Remove'))
+					}, _('Delete'))
 				];
 			}
 
@@ -1092,7 +1092,7 @@ return view.extend({
 					o.datatype = 'uinteger';
 					o.placeholder = _('off');
 
-					o = ss.taboption('advanced', form.Flag, 'noscan', _('Force 40MHz mode'), _('Always use 40MHz channels even if the secondary channel overlaps. Using this option does not comply with IEEE 802.11n-2009!'));
+					o = ss.taboption('advanced', form.Flag, 'noscan', _('Force 40 MHz mode'), _('Always use 40 MHz channels even if the secondary channel overlaps. Using this option does not comply with IEEE 802.11n-2009!'));
 					o.rmempty = true;
 
 					o = ss.taboption('advanced', form.Value, 'beacon_int', _('Beacon Interval'));
@@ -1109,7 +1109,7 @@ return view.extend({
 				}
 
 
-				o = s.option(form.SectionValue, '_device', form.NamedSection, radioNet.getName(), 'wifi-iface', _('Interface Configuration'));
+				o = s.option(form.SectionValue, '_device', form.NamedSection, radioNet.getName(), 'wifi-iface', _('Wireless Network Configuration'));
 				o.modalonly = true;
 
 				ss = o.subsection;
@@ -1117,7 +1117,7 @@ return view.extend({
 				ss.tab('encryption', _('Wireless Security'));
 				ss.tab('macfilter', _('MAC-Filter'));
 				ss.tab('advanced', _('Advanced Settings'));
-				ss.tab('roaming', _('WLAN Roaming'), _('Settings for assisting wireless clients in roaming between multiple APs: 802.11r, 802.11k and 802.11v'));
+				ss.tab('roaming', _('AP Roaming'), _('Settings for assisting wireless clients in roaming between multiple APs: 802.11r, 802.11k and 802.11v'));
 
 				o = ss.taboption('general', form.ListValue, 'mode', _('Mode') , !have_mesh ? '<a id="installmesh" href="%s" target="_blank" rel="noreferrer">%s</a>'
 						.format(L.url('admin/system/package-manager') + '?query=wpad-mesh', _('802.11s? Install mesh wpad') ) : '');
@@ -1140,7 +1140,7 @@ return view.extend({
 				o.datatype = 'range(-255,1)';
 				o.depends('mode', 'mesh');
 
-				o = ss.taboption('general', form.Value, 'ssid', _('<abbr title="Extended Service Set Identifier">ESSID</abbr>'));
+				o = ss.taboption('general', form.Value, 'ssid', _('%s/name').format('<abbr title="Extended Service Set Identifier">ESSID</abbr>'));
 				o.datatype = 'maxlength(32)';
 				o.depends('mode', 'ap');
 				o.depends('mode', 'sta');
@@ -2355,7 +2355,7 @@ return view.extend({
 						E('span', { 'style': s }, render_signal_badge(q, res?.signal, res?.noise)),
 						E('span', { 'style': s }, ssid ?? E('em', _('hidden'))),
 						E('span', { 'style': s }, `${res?.channel}`),
-						E('span', { 'style': s }, `${res?.mode}`),
+						E('span', { 'style': s }, res?.mode != 'Master' ? `${res?.mode}` : _('Access Point')),
 						E('span', { 'style': s }, `${res?.bssid}`),
 						E('span', { 'style': s }, `${network.formatWifiEncryption(res?.encryption)}`),
 						E('div', { 'class': 'right' }, E('button', {
@@ -2727,9 +2727,9 @@ return view.extend({
 
 			const table = E('table', { 'class': 'table assoclist', 'id': 'wifi_assoclist_table' }, [
 				E('tr', { 'class': 'tr table-titles' }, [
-					E('th', { 'class': 'th nowrap' }, _('Network')),
+					E('th', { 'class': 'th nowrap' }, _('Mode / SSID / device / encryption')),
 					E('th', { 'class': 'th hide-xs' }, _('MAC address')),
-					E('th', { 'class': 'th' }, _('Host')),
+					E('th', { 'class': 'th' }, _('Hostname')),
 					E('th', { 'class': 'th' }, _('Signal / Noise')),
 					E('th', { 'class': 'th' }, _('RX Rate / TX Rate'))
 				])
