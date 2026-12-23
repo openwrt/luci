@@ -183,6 +183,9 @@ var callQosifyRemove=rpc.declare({object:'qosify',method:'remove',params:DYN_KEY
 var callQosifyStatsReset=rpc.declare({object:'qosify',method:'get_stats',params:['reset'],expect:{'':{}},reject:true});
 // dump type_name to the add/remove argument it came from.
 var DYN_ARG={ipv4_addr:'ipv4',ipv6_addr:'ipv6',tcp_port:'tcp_port',udp_port:'udp_port',dns:'dns'};
+// dump puts ports last and lists addresses learned from DNS as user entries, so ports and
+// patterns are listed first and the MAP_ROWS cut falls on the addresses.
+var DYN_ORD={tcp_port:0,udp_port:1,dns:2,ipv4_addr:3,ipv6_addr:4};
 function dynArgs(k,v){return DYN_KEYS.map(function(x){return x===k?[v]:undefined;});}
 var callIfStatus=rpc.declare({
 	object:'network.interface',
@@ -282,6 +285,36 @@ function countRules(text){
 		if(trim(l))n++;
 	}
 	return n;
+}
+
+// ubusd drops a client whose message passes 1 MiB, and dump has 100-120 bytes for every
+// port of a range. RULE_PORTS counts the ports in 00-defaults.conf and DYN_PORTS holds those
+// added over ubus. A dump that hangs was over the limit, from ports added elsewhere, and is
+// not asked for again until qosify restarts.
+var DUMP_PORTS=7000,RULE_PORTS=0,DYN_PORTS=new Set(),DYN_HUNG=false,DYN_PID=0;
+function runSeen(r){
+	var pid=runPid(r);
+	if(pid&&pid!==DYN_PID){if(DYN_PID){DYN_PORTS=new Set();DYN_HUNG=false;}DYN_PID=pid;}
+	return isRunning(r);
+}
+function countPorts(text){
+	return (text||'').split('\n').reduce(function(n,l){
+		var m=/^\s*(?:tcp|udp):(\w+)(?:-(\w+))?\s/.exec(l),a=m?dscpNum(m[1]):null,b=m&&m[2]?dscpNum(m[2]):a;
+		return a!==null&&b!==null&&b>=a&&b<=65535?n+b-a+1:n;
+	},0);
+}
+function dumpFits(){return !DYN_HUNG&&RULE_PORTS+DYN_PORTS.size<=DUMP_PORTS;}
+// The dump, or null when it did not answer. A reply corrects DYN_PORTS, as a port may have
+// been removed or have expired.
+function askDump(){
+	var n=DYN_PORTS,t=performance.now();
+	return callQosifyDump().then(function(r){
+		if(DYN_PORTS===n)DYN_PORTS=new Set((r.entries||[]).filter(function(e){return e&&e.user&&!e.file&&/_port$/.test(e.type);}).map(function(e){return e.type+e.addr;}));
+		return r;
+	},function(){
+		if(performance.now()-t>10000)DYN_HUNG=true;
+		return null;
+	});
 }
 
 function validateRules(d){
@@ -1173,7 +1206,7 @@ return view.extend({
 
 		// Each stanza type folds on its own; the option reference is read back out
 		// of the form, so the two can never disagree.
-		[[qadDef,'defaults','config defaults',null,''],
+		[[qadDef,'defaults','config defaults',_('dscp_prio, dscp_bulk, prio_max_avg_pkt_len, bulk_trigger_pps and bulk_trigger_timeout do nothing in config defaults on qosify up to 143d71d — set them in config class. dscp_default_tcp and dscp_default_udp mark traffic only when they name a class.'),''],
 		 [qadCls,'class','config class / config alias',_('Section name is the class name that rules and dscp_* values refer to. qosify.init reads config alias the same way as config class.'),''],
 		 [qadIf,'interface','config interface / config device',_('config device takes the same options, with name set to a netdev. nat defaults to 1 for interfaces and 0 for devices.'),'if.']
 		].forEach(function(p){
@@ -1230,13 +1263,14 @@ return view.extend({
 
 	// qosify.init runs add_class() over both `class` and `alias`, so alias names
 	// are equally valid rule targets and dscp_* values. ingress/egress fall back
-	// to `value`, mirroring "${ingress:-$value}" in add_class().
+	// to `value`, mirroring "${ingress:-$value}" in add_class(). A direction left
+	// unset is sent as an empty string, which qosify reads as 0, so it marks CS0.
 	getClasses:function(){
 		var arr=[];
 		['class','alias'].forEach(function(t){
 			uci.sections('qosify',t,function(s){
 				arr.push({name:s['.name'],alias:t==='alias',
-					ingress:s.ingress||s.value||'',egress:s.egress||s.value||'',
+					ingress:s.ingress||s.value||'CS0',egress:s.egress||s.value||'CS0',
 					dscp_prio:s.dscp_prio||'',dscp_bulk:s.dscp_bulk||'',
 					prio_max_avg_pkt_len:s.prio_max_avg_pkt_len||'',
 					bulk_trigger_pps:s.bulk_trigger_pps||'',
@@ -1353,8 +1387,8 @@ return view.extend({
 	},
 
 	// ubus call qosify add/remove. The entries live in the running daemon only:
-	// a reload keeps them, a restart drops them. dump lists them with user set, and
-	// one on a match from the files overrides it until it expires or is removed.
+	// a reload keeps them, a restart drops them. dump lists them with user set. One on
+	// a match from the files overrides it, and loses its timeout when they load again.
 	dynSect:function(){
 		var self=this,d=uci.sections('qosify','defaults')[0]||{};
 		var qr=[['match',4,E('select',{'class':'cbi-input-select','id':'qdy-type','aria-label':_('match')},DYN_KEYS.map(function(k){return E('option',{'value':k},k);}))],
@@ -1364,7 +1398,7 @@ return view.extend({
 			['timeout',4,E('input',{'type':'number','min':'-1','max':INTMAX.timeout,'class':'cbi-input-text','id':'qdy-tmo','aria-label':'timeout','placeholder':d.timeout||'3600'})],
 			['',2,E('button',{'class':'cbi-button cbi-button-add','click':function(){return self.dynAdd();}},_('Add'))]];
 		var f=fold('qos-dyn-sect',_('Dynamic Entries'),[
-			sdesc(_('Added to the running qosify at once and not saved: an entry expires after its timeout (the defaults timeout when left empty) and a qosify restart drops it. One on a match from the rules file overrides it until then.')),
+			sdesc(_('Added to the running qosify at once and not saved: a qosify restart drops it. A port or dns entry expires after its timeout (the defaults timeout when left empty); an address stays at least 300 s longer, and as long as it has traffic. One on a match from the rules file overrides that rule, and once the rules are loaded again it stays until you remove it.')),
 			colTable(qr,[E('tr',{'class':'tr cbi-section-table-titles'},qr.map(function(c){return E('th',{'class':'th','title':c[0]},c[0]);})),
 				E('tr',{'class':'tr cbi-section-table-row'},qr.map(function(c){return E('td',{'class':'td','data-title':c[0]},c[2]);}))]),
 			E('div',{'id':'qos-dyn'},emP(_('Loading...')))],false);
@@ -1384,6 +1418,11 @@ return view.extend({
 		self.lock();
 		return callQosifyAdd.apply(null,[($('qdy-prio').checked?'+':'')+c,t?+t:undefined].concat(dynArgs(k,v))).then(function(){
 			$('qdy-val').value='';
+			if(/_port$/.test(k)){
+				var q=v.split('-').map(dscpNum);
+				DYN_PORTS=new Set(DYN_PORTS);
+				for(var i=q[0];i<=q[q.length-1];i++)DYN_PORTS.add(k+i);
+			}
 			notify(_('Entry added.'),'info');
 		},function(e){notify(_('Add failed: %s').format(e),'danger');}).finally(function(){self.unlock();return self.refreshDyn(true);});
 	},
@@ -1401,9 +1440,9 @@ return view.extend({
 		var self=this,box=$('qos-dyn'),f=$('qos-dyn-sect');
 		if(!box||(!force&&(self.currentTab!=='ru'||(f&&!f.open)))||self._dy)return Promise.resolve();
 		self._dy=true;
-		return callServiceList('qosify').then(isRunning,function(){return null;}).then(function(run){
-			if(!run)return [run,null];
-			return callQosifyDump().then(function(r){return [run,r];},function(){return [run,null];});
+		return callServiceList('qosify').then(runSeen,function(){return null;}).then(function(run){
+			if(!run||!dumpFits())return [run,null];
+			return askDump().then(function(r){return [run,r];});
 		}).then(function(d){self.fillDyn(box,d[0],d[1]);}).finally(function(){self._dy=false;});
 	},
 
@@ -1413,10 +1452,12 @@ return view.extend({
 		var self=this,cols=[['type',14],['match',38],['dscp',14],['timeout',14,1],['',10,1]],rows,sig;
 		if(!run||!r){
 			box.qosSig=null;
-			dom.content(box,emP(run==null?_('rpcd is not answering for qosify, so the service state is unknown.'):!run?_('qosify is not running. Start from the Overview tab.'):_('dump did not answer.')));
+			dom.content(box,emP(run==null?_('rpcd is not answering for qosify, so the service state is unknown.'):!run?_('qosify is not running. Start from the Overview tab.'):
+				!dumpFits()?_('Not listed: the rules cover too many ports for dump to answer.'):_('dump did not answer.')));
 			return;
 		}
-		rows=(r.entries||[]).filter(function(e){return e&&e.user&&DYN_ARG[e.type];}).slice(0,MAP_ROWS+1);
+		rows=(r.entries||[]).filter(function(e){return e&&e.user&&DYN_ARG[e.type];})
+			.sort(function(a,b){return DYN_ORD[a.type]-DYN_ORD[b.type];}).slice(0,MAP_ROWS+1);
 		if(!rows.length){box.qosSig=null;dom.content(box,emP(_('No dynamic entries.')));return;}
 		sig=rows.map(function(e){return [e.type,e.addr,e.dscp,e.file].join(',');}).join('\n');
 		if(box.qosSig!==sig){
@@ -1671,16 +1712,19 @@ return view.extend({
 			callServiceList('qosify').catch(function(){return null;}),
 			callQosifyStats().catch(function(){return null;})
 		]).then(function(d){
-			var ctx={running:d[0]?isRunning(d[0]):null,stats:d[1]};
+			var ctx={running:d[0]?runSeen(d[0]):null,stats:d[1]};
 			self._cnStats=ctx.running?ctx.stats:null;
 			if(ctx.stats)self._cnDns=ctx.stats.dns!=null;
 			nqbSeen(ctx.stats);
 			self.fillCounters(ctx);
-			return Promise.all([self._cnDns?callQosifyDump().catch(function(){return null;}):null,ctx.running,
+			return Promise.all([self._cnDns&&dumpFits()?askDump():null,ctx.running,
 				ctx.running&&!self.readonly?L.resolveDefault(fs.exec('/usr/sbin/qosify-status',[]),null):null]);
 		}).then(function(r){
 			self.fillTins(r[1],r[2]);
-			self.fillMap(r[0],self._cnStats&&self._cnStats.dns);
+			var dns=self._cnStats&&self._cnStats.dns;
+			if(!r[0]&&dns&&!dumpFits())
+				r[0]={entries:Object.keys(dns).map(function(k){return {type:'dns',addr:k,dscp:dns[k].dscp};})};
+			self.fillMap(r[0],dns);
 		}).finally(function(){self._cn=false;});
 	},
 
@@ -1825,7 +1869,8 @@ return view.extend({
 	},
 
 	// qosify-status, as the Status tab prints it: tc -s qdisc for each shaped
-	// direction, root cake or cake_mq, under an egress or ingress status: line.
+	// direction, under an egress or ingress status: line. The 25.12 script asks for
+	// the root qdisc only, and a cake_mq root has no tins: its children keep them.
 	// q_cake.c prints a column per tin in tin_order, lowest priority first, so a
 	// column is a TIN_COLORS index; rows are reversed to put the highest priority
 	// tin first, as the class bars are. Qdiscs of one direction running the same
@@ -1925,14 +1970,14 @@ return view.extend({
 	// priority first, and under it a row per class, busiest first, its bar against
 	// the busiest class's. Tins and classes without traffic are left out. One
 	// auto-layout table, so the names and figures keep their width and the bars
-	// take the rest. Rebuilt only when the tins, the classes, their order or the
-	// unit change; otherwise figures and widths are set in place.
+	// take the rest. Rebuilt only when the mode, the tins, the classes, their marks or
+	// order or the unit change; otherwise figures and widths are set in place.
 	drawGroups:function(box,rows,mode){
 		var grp=[],by={},max=0,c=box.qosChart,sig,n=TIN_COLORS[mode].length,b=rows.unit==='bytes';
 		function set(el,v){if(el.textContent!==v)el.textContent=v;}
 		function fig(v){return b?'%1024.2mB'.format(v):Number(v).toLocaleString();}
 		function pct(v){return fmtShare(rows.total?v/rows.total*100:0);}
-		function names(l){return l.map(function(r){return r.name;}).join();}
+		function names(l){return l.map(function(r){return r.name+' '+r.mark;}).join();}
 		if(!rows.length){box.qosChart=null;dom.content(box,emP(_('No per-class counters.')));return;}
 		rows.forEach(function(r){
 			var g=by[r.tin];
@@ -1946,7 +1991,7 @@ return view.extend({
 		grp.forEach(function(g){
 			g.rows.sort(function(x,y){return y.v-x.v||y.rk-x.rk||(x.name<y.name?-1:1);});
 		});
-		sig=['tin',rows.unit].concat(grp.map(function(g){return g.tin+':'+names(g.rows);})).join('\n');
+		sig=['tin',mode,rows.unit].concat(grp.map(function(g){return g.tin+':'+names(g.rows);})).join('\n');
 		if(!c||c.sig!==sig){
 			var trs=[E('tr',{'class':'tr table-titles'},[E('th',{'class':'th left'},'tin / class'),E('th',{'class':'th qos-bar'}),
 				E('th',{'class':'th qn'},rows.unit),E('th',{'class':'th qn'},_('share'))])];
@@ -2013,7 +2058,9 @@ return view.extend({
 		this._tinOk=this._tins.length>0;
 		if(!this._tinOk){
 			box.qosGroups=null;
-			dom.content(box,emP(this.readonly?_('Requires write access.'):r&&r.stdout?_('No CAKE tin statistics.'):_('No output.')));
+			dom.content(box,emP(this.readonly?_('Requires write access.'):
+				r&&/^qdisc cake_mq /m.test(r.stdout)?_('cake_mq keeps its tin counters per queue and qosify-status prints only the total.'):
+				r&&r.stdout?_('No CAKE tin statistics.'):_('No output.')));
 			return;
 		}
 		this.drawTins();
@@ -2116,7 +2163,7 @@ return view.extend({
 		if(!rows.length){
 			this._mapSig=this._mapCells=null;
 			if(lg)lg.textContent=_('DNS Entries');
-			t=_('No DNS entries.');
+			t=dumpFits()?_('No DNS entries.'):_('No DNS traffic yet.');
 			if(box.textContent!==t)dom.content(box,emP(t));
 			return;
 		}
@@ -2758,6 +2805,7 @@ return view.extend({
 			};
 			if(withFiles){
 				self._rulesN=countRules(ctx.rulesText);
+				RULE_PORTS=countPorts(ctx.rulesText);
 				self._cfgOk=(ctx.cfgRaw||'').length>10&&/(^|\n)config /.test(ctx.cfgRaw||'');
 				if(ctx.cfgRaw===null)notify(_('%s could not be read — the editor is left empty and will not be saved over it.').format(UCI_PATH),'danger');
 				if(ctx.rulesText===null&&ctx.rulesStat&&ctx.rulesStat.size>0)notify(_('%s could not be read — the editor is left empty and will not be saved over it.').format(RULES_PATH),'danger');
@@ -2822,12 +2870,11 @@ return view.extend({
 		var self=this;
 		if(self.currentTab!=='st'||self._st)return Promise.resolve();
 		self._st=true;
-		var ex=self.readonly?Promise.resolve(null):L.resolveDefault(fs.exec('/usr/sbin/qosify-status',[]),null);
 		return callServiceList('qosify').catch(function(){return null;}).then(function(d){
 			var ctx={running:d?isRunning(d):null,qstatus:self.readonly?'':null};
 			var stb=$('qos-st-body');
 			if(stb)self.fillStatus(stb,ctx);
-			return ex.then(function(r){
+			return (self.readonly||ctx.running===false?Promise.resolve(null):L.resolveDefault(fs.exec('/usr/sbin/qosify-status',[]),null)).then(function(r){
 				ctx.qstatus=self.readonly?'':((r&&r.stdout)||'');
 				if(stb)self.fillStatus(stb,ctx);
 			});
@@ -2856,6 +2903,7 @@ return view.extend({
 		]).then(function(r){
 			var disk=r[0];
 			if(disk==null)return;
+			if(path===RULES_PATH)RULE_PORTS=countPorts(disk);
 			var dirty=(el.dataset.orig!=null&&el.value!==el.dataset.orig);
 			if(dirty&&!force&&el.value!==disk){
 				notify(_('%s changed on disk — your unsaved edits are still in the editor.').format(path),'warning');
