@@ -1633,7 +1633,7 @@ return view.extend({
 		if(!c){notify(_('No classes defined. Add classes in the Config tab first.'),'danger');return;}
 		self.lock();
 		return callQosifyAdd.apply(null,[($('qdy-prio').checked?'+':'')+c,t?+t:undefined].concat(dynArgs(k,v))).then(function(){
-			$('qdy-val').value='';
+			if(trim($('qdy-val').value)===v)$('qdy-val').value='';
 			if(/_port$/.test(k)){
 				var q=v.split('-').map(dscpNum);
 				DYN_PORTS=new Set(DYN_PORTS);
@@ -1654,12 +1654,15 @@ return view.extend({
 	// One service list and one dump per tick, only while Rules and the fold are open.
 	refreshDyn:function(force){
 		var self=this,box=$('qos-dyn'),f=$('qos-dyn-sect');
-		if(!box||(!force&&(self.currentTab!=='ru'||(f&&!f.open)))||self._dy)return Promise.resolve();
-		self._dy=true;
-		return callServiceList('qosify').then(runSeen,function(){return null;}).then(function(run){
+		if(!box||(!force&&(self.currentTab!=='ru'||(f&&!f.open)))||(self._dy&&!force))return Promise.resolve();
+		// A forced refresh (after an add or remove) waits for the one in flight and
+		// then runs again, so it never reads a dump taken before the change.
+		if(self._dy)return self._dy.then(function(){return self.refreshDyn(true);});
+		self._dy=callServiceList('qosify').then(runSeen,function(){return null;}).then(function(run){
 			if(!run||!dumpFits(self.ruleFiles))return [run,null];
 			return askDump().then(function(r){return [run,r];});
-		}).then(function(d){self.fillDyn(box,d[0],d[1]);}).finally(function(){self._dy=false;});
+		}).then(function(d){self.fillDyn(box,d[0],d[1]);}).finally(function(){self._dy=null;});
+		return self._dy;
 	},
 
 	// Rebuilt when the listing changes, otherwise only the timeouts are rewritten,
@@ -2267,12 +2270,14 @@ return view.extend({
 	// rather than a quiet period: 25.12 and 24.10 (1501e09) have none, so dump is
 	// not called and DNS Entries stays hidden, and it shows by itself on any build
 	// that gains the table. fillMap() skips the rebuild while its signature is
-	// unchanged, so the one-entry-per-port dump costs a compare, not a redraw.
-	refreshCounters:function(){
+	// unchanged, so the one-entry-per-port dump costs a compare, not a redraw. Past
+	// DUMP_PORTS dump is not called, and the dns table lists the rules with traffic.
+	refreshCounters:function(force){
 		var self=this;
-		if(self.currentTab!=='cn'||self._cn)return Promise.resolve();
-		self._cn=true;
-		return Promise.all([
+		if(self.currentTab!=='cn'||(self._cn&&!force))return Promise.resolve();
+		// As in refreshDyn(), a forced refresh runs again after the one in flight.
+		if(self._cn)return self._cn.then(function(){return self.refreshCounters(true);});
+		self._cn=Promise.all([
 			callServiceList('qosify').catch(function(){return null;}),
 			callQosifyStats().catch(function(){return null;})
 		]).then(function(d){
@@ -2288,8 +2293,9 @@ return view.extend({
 			var dns=self._cnStats&&self._cnStats.dns;
 			if(!r[0]&&dns&&!dumpFits(self.ruleFiles))
 				r[0]={entries:Object.keys(dns).map(function(k){return {type:'dns',addr:k,dscp:dns[k].dscp};})};
-			self.fillMap(r[0],dns);
-		}).finally(function(){self._cn=false;});
+			self.fillMap(r[0],dns,r[1]);
+		}).finally(function(){self._cn=null;});
+		return self._cn;
 	},
 
 	// The measure picks bytes or packets for the donuts, bars and shares; the
@@ -2315,7 +2321,7 @@ return view.extend({
 	redrawCounters:function(){
 		this.drawBars();
 		this.drawTins();
-		if(this._cnDns)this.fillMap(this._mapDump,this._cnStats&&this._cnStats.dns);
+		if(this._cnDns&&this._mapDump)this.fillMap(this._mapDump,this._cnStats&&this._cnStats.dns);
 	},
 
 	// get_stats with reset zeroes the counters it reports: the classes, and on
@@ -2328,7 +2334,7 @@ return view.extend({
 			self.lock();
 			return callQosifyStatsReset(true).then(function(){
 				notify(_('Counters reset.'),'info');
-			},function(e){notify(_('Reset failed: %s').format(e),'danger');}).finally(function(){self.unlock();return self.refreshCounters();});
+			},function(e){notify(_('Reset failed: %s').format(e),'danger');}).finally(function(){self.unlock();return self.refreshCounters(true);});
 		});
 	},
 
@@ -2718,8 +2724,11 @@ return view.extend({
 
 	// Rebuilt only when the listing's shape or order changes; otherwise only the
 	// figures, bars and footer are rewritten. The dump is kept for a new measure.
-	fillMap:function(r,dns){
+	fillMap:function(r,dns,running){
 		var box=$('qos-cn-map'),lg=$('qos-cn-map-sect-title'),sc=$('qos-cn-map-sect');
+		// A dump that did not answer while qosify runs keeps the table on screen
+		// instead of replacing it with "No DNS entries.".
+		if(r==null&&running&&this._mapSig&&this._mapDump)return;
 		this._mapDump=r;
 		if(sc)sc.style.display=this._cnDns?'':'none';
 		if(!box||!this._cnDns)return;
@@ -2727,7 +2736,7 @@ return view.extend({
 		if(!rows.length){
 			this._mapSig=this._mapCells=null;
 			if(lg)lg.textContent=_('DNS Entries');
-			t=dumpFits(this.ruleFiles)?_('No DNS entries.'):_('No DNS traffic yet.');
+			t=!r?_('dump did not answer.'):dumpFits(this.ruleFiles)?_('No DNS entries.'):_('No DNS traffic yet.');
 			if(box.textContent!==t)dom.content(box,emP(t));
 			return;
 		}
@@ -3448,8 +3457,11 @@ return view.extend({
 			if(!/^[a-zA-Z0-9_]+$/.test(nm)){notify(_('A section name may only contain letters, digits and underscores.'),'danger');return;}
 		}
 		if(ty==='defaults'&&secs.some(function(x){return x.type==='defaults';})){notify(_('A config defaults section already exists.'),'danger');return;}
-		// uci section names are unique across all types.
+		// uci section names are unique across all types, and the daemon adds
+		// tcp_default and udp_default itself.
+		var cls=(ty==='class'||ty==='alias');
 		if(nm&&secs.some(function(x){return x.name===nm;})){notify(_('Section %s already exists.').format(nm),'danger');return;}
+		if(cls&&(nm==='tcp_default'||nm==='udp_default')){notify(_('%s is a reserved name.').format(nm),'danger');return;}
 		var s='config '+ty+(nm?" '"+nm+"'":'');
 		var div=$('qac-opts-'+p);
 		var els=div.querySelectorAll('[data-opt]');
