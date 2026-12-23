@@ -229,7 +229,7 @@ function runPid(r){
 }
 
 function clsOpt(c){var d=c.ingress===c.egress?c.egress:(c.ingress||'-')+'/'+(c.egress||'-');return c.name+(d?' ('+d+')':'');}
-function trim(s){return (s||'').replace(/^\s+|\s+$/g,'');}
+function trim(s){return (s||'').trim();}
 function $(id){return document.getElementById(id);}
 
 // ingress/egress/nat/host_isolate/autorate_ingress/multiqueue reach the daemon through
@@ -443,7 +443,7 @@ function setOpts(txt,type,name,idx,kv){
 	if(!s){
 		var blk=["config "+type+(name?" '"+name+"'":'')];
 		for(k in kv)if(kv[k]!=null)blk.push("\toption "+k+" '"+qv(kv[k])+"'");
-		var t=(txt||'').replace(/\s+$/,'');
+		var t=(txt||'').trimEnd();
 		return (t?t+'\n\n':'')+blk.join('\n')+'\n';
 	}
 	var out=[lines[s.start]],seen={};
@@ -504,28 +504,34 @@ function ip6Ok(a){
 	try{new URL('http://['+a+']/');return true;}catch(e){return false;}
 }
 function matchOk(k){
-	if(/^(dns|dns_c|dns_q):./.test(k))return true;
+	// musl's regcomp() refuses a pattern that starts with a repetition, so no entry is made.
+	if(/^(dns|dns_c|dns_q):./.test(k))return !/^[^:]*:\/[*+?{]/.test(k);
 	if(/^(tcp|udp):/.test(k))return portOk(k.slice(4));
 	if(k.indexOf(':')>=0)return ip6Ok(k);
 	if(k.indexOf('.')>=0)return ip4Ok(k);
 	return false;
 }
 function ruleWarn(txt,names){
-	var w=[],bad=[],bare=[],xtra=[],mt=[],lines=(txt||'').split('\n');
+	var w=[],bad=[],bare=[],xtra=[],mt=[],up=[],lines=(txt||'').split('\n');
 	function add(a,v){if(a.length<5&&a.indexOf(v)<0)a.push(v);}
 	for(var i=0;i<lines.length;i++){
 		var l=lines[i],h=l.indexOf('#');
 		if(h>=0)l=l.slice(0,h);
-		l=trim(l);if(!l)continue;
+		if(!trim(l))continue;
+		// The loader's isspace() is ASCII only: a no-break space or BOM is part of a field.
+		l=trim(l.replace(/[^\S\t-\r ]/g,'?'));
 		var f=l.split(/\s+/);
 		if(f.length<2){add(bare,String(i+1));continue;}
 		if(f.length>2){add(xtra,String(i+1));continue;}
 		if(!matchOk(f[0]))add(mt,String(i+1));
+		else if(/^dns(_[cq])?:.*[A-Z]/.test(f[0]))add(up,String(i+1));
 		if(!dscpOk(f[1],names))add(bad,f[1].replace(/^\+/,''));
 	}
 	if(bare.length)w.push(_('No DSCP target on line %s — qosify skips single-field lines').format(bare.join(', ')));
 	if(xtra.length)w.push(_('More than two fields on line %s — qosify reads the rest of the line as the DSCP value and skips it').format(xtra.join(', ')));
-	if(mt.length)w.push(_('Match not loaded by qosify on line %s — ports 1-%d, one IPv4/IPv6 address (no CIDR or %%zone), or dns:, dns_c:, dns_q:').format(mt.join(', '),portMax()));
+	if(mt.length)w.push(_('Match not loaded by qosify on line %s — ports 1-%d, one IPv4/IPv6 address (no CIDR or %%zone), or dns:, dns_c:, dns_q: (a dns:/ regex cannot start with *, +, ? or {)').format(mt.join(', '),portMax()));
+	// __qosify_map_set_entry() looks a pattern up as written but stores it in lower case.
+	if(up.length)w.push(_('Capital letters in the dns pattern on line %s — qosify drops such a pattern on every second reload, so write it in lower case').format(up.join(', ')));
 	if(bad.length)w.push(_('Unknown class/DSCP target: %s').format(bad.join(', '))+(NQB_OK===false&&bad.indexOf('NQB')>=0?' '+_('(this qosify build has no NQB)'):''));
 	return w;
 }
@@ -584,6 +590,7 @@ function cfgLint(secs){
 			});
 			['dscp_default_tcp','dscp_default_udp'].forEach(function(k){
 				if(s[k]!=null&&s[k]!==''&&!dscpOk(s[k],cls))w.push({t:_('%s: %s "%s" is not a class, codepoint or 0-63 — qosify ignores it').format(n,k,s[k])});
+				else if(s[k]&&cls.indexOf(String(s[k]).replace(/^\+/,''))<0)w.push({t:_('%s: %s "%s" marks nothing — in qosify only a class name here marks the traffic no rule matches').format(n,k,s[k])});
 			});
 		}
 		else if(t==='class'||t==='alias'){
@@ -593,6 +600,10 @@ function cfgLint(secs){
 			});
 			['dscp_prio','dscp_bulk'].forEach(function(k){
 				if(s[k]!=null&&s[k]!==''&&!dscpOk(s[k],cls))w.push({t:_('%s: %s "%s" is not a class, codepoint or 0-63 — qosify turns off dscp_prio and dscp_bulk detection for this class').format(n,k,s[k])});
+			});
+			// An unset dscp_bulk or dscp_prio is 0xff, which no class slot matches.
+			[['bulk_trigger_pps','dscp_bulk'],['prio_max_avg_pkt_len','dscp_prio']].forEach(function(p){
+				if(+s[p[0]]>0&&!s[p[1]])w.push({t:_('%s: %s is set without %s — qosify then leaves matching packets unmarked').format(n,p[0],p[1])});
 			});
 		}
 	});
@@ -1162,7 +1173,7 @@ return view.extend({
 		qa.appendChild(fold('qos-qa-ref',_('Reference'),[
 			this.classRef('qos-cls-cfg'),
 			refBox(_('DSCP values'),_('DSCP codepoints: CS0–CS7, AF11–AF43, EF, VA, NQB, LE, DF (NQB needs qosify from June 2026; 24.10 and 25.12 do not have it). A raw value from 0 to 63 is accepted too, and any dscp_* value may also name a class. Prefix with + to override only when the DSCP field is zero (as described from qosify c698349; 24.10 and 25.12 do not honour it).'),[]),
-			refBox(_('Defaults'),_('Defaults qosify applies when a key is absent — interface: mode diffserv4, ingress 1, egress 1, nat 1, host_isolate 1, autorate_ingress 0, multiqueue 0. device: identical except nat 0. defaults: timeout 3600, dscp_default_tcp/udp CS0, dscp_prio/dscp_bulk/dscp_icmp unset, bulk_trigger_pps/bulk_trigger_timeout/prio_max_avg_pkt_len 0 (disabled).'),[])
+			refBox(_('Defaults'),_('Defaults qosify applies when a key is absent — interface: mode diffserv4, ingress 1, egress 1, nat 1, host_isolate 1, autorate_ingress 0, multiqueue 0. device: identical except nat 0. defaults: timeout 3600, dscp_default_tcp/udp unset (traffic no rule matches keeps its mark; only a class name here marks it), dscp_prio/dscp_bulk/dscp_icmp unset, bulk_trigger_pps/bulk_trigger_timeout/prio_max_avg_pkt_len 0 (disabled).'),[])
 		],false));
 		section.appendChild(qa);
 		section.addEventListener('toggle',function(){self.fitEditor();},true);
@@ -1353,6 +1364,7 @@ return view.extend({
 	// the value is checked here as the rules file is.
 	dynAdd:function(){
 		var self=this,k=$('qdy-type').value,v=trim($('qdy-val').value),c=$('qdy-dscp').value,t=trim($('qdy-tmo').value);
+		if(k==='dns')v=v.toLowerCase();
 		var ok=k==='ipv4'?ip4Ok(v):k==='ipv6'?ip6Ok(v):k==='dns'?/^\S+$/.test(v):portOk(v);
 		if(!ok){notify(_('"%s" is not a value qosify accepts for %s.').format(v,k),'danger');return;}
 		if(t&&t!=='-1'&&!(/^\d+$/.test(t)&&+t>0&&+t<=INTMAX.timeout)){notify(_('timeout must be 1 to %d seconds, or -1 for never.').format(INTMAX.timeout),'danger');return;}
@@ -1720,13 +1732,14 @@ return view.extend({
 	},
 
 	// tcp_default/udp_default count what no rule matched while dscp_default_tcp/udp
-	// is a codepoint (CS0 when unset or rejected). A default naming a class sends
+	// names no class. dscp_lookup_class() leaves those packets unmarked whatever
+	// codepoint is set, so they are placed with CS0. A default naming a class sends
 	// that traffic to the class itself and leaves the slot idle, so it is skipped.
 	defMarks:function(){
 		var d=uci.sections('qosify','defaults')[0]||{},cls=this.getClasses().map(function(c){return c.name;}),m={},k,v;
 		for(k in CN_DEF){
 			v=d[CN_DEF[k]]?String(d[CN_DEF[k]]):'CS0';
-			if(cls.indexOf(v.replace(/^\+/,''))<0)m[k]=dscpOk(v)?v:'CS0';
+			if(cls.indexOf(v.replace(/^\+/,''))<0)m[k]='CS0';
 		}
 		return m;
 	},
@@ -2624,6 +2637,7 @@ return view.extend({
 				if(n<1||n>portMax()){notify(_('Port must be 1-%d.').format(portMax()),'danger');return;}
 				pn.push(n);
 			}
+			val=pp.map(trim).join('-');
 			if(pn.length===2&&pn[0]>pn[1]){notify(_('Range start must not exceed end.'),'danger');return;}
 		}else if(/[\s#]/.test(val)){notify(_('No spaces or # allowed in patterns or addresses.'),'danger');return;}
 		if(ty==='ipv4:'){
@@ -2631,6 +2645,7 @@ return view.extend({
 		}
 		// inet_pton(AF_INET6) also takes the IPv4-mapped form, so allow dots here
 		if(ty==='ipv6:'&&!ip6Ok(val)){notify(_('Enter a single IPv6 address (qosify does not accept CIDR or a %zone suffix).'),'danger');return;}
+		if(/^dns/.test(ty))val=val.toLowerCase();
 		var pfx=pr?'+':'';
 		var ta=$('qos-rules-ta');if(!ta)return;
 		var lines=[];
