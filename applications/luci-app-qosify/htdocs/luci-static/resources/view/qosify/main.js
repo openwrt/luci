@@ -113,14 +113,20 @@ function portMax(){return MQ_OK?65535:65534;}
 // section and MQ_MULTI whether it has several queues; null is unknown.
 var MQ_DEV=null,MQ_MULTI=null;
 
-// luci.setInitAction was dropped from luci-base in 4440b267d; the rc namespace
-// (built into the rpcd core binary, so no extra dependency) replaces it.
-var callRcInit=rpc.declare({
-	object:'rc',
-	method:'init',
-	params:['name','action'],
-	reject:true
-});
+// luci.setInitAction was dropped from luci-base in 4440b267d. rc.init cannot be
+// limited to one script by an rpcd ACL, so the init script is run through
+// file.exec, which the ACL grants for /etc/init.d/qosify only.
+// rc.common exits with the code of the last command it ran, so a start whose
+// service_started() (24.10) gives up waiting on ubus exits 1 while procd keeps
+// the instance up. start, stop and restart are judged by the service state the
+// callers poll afterwards; only reload, enable and disable fail on the code.
+var RC_CODE_CHECKED={reload:true,enable:true,disable:true};
+function callRcInit(name,action){
+	return fs.exec('/etc/init.d/'+name,[action]).then(function(r){
+		if(r&&r.code&&RC_CODE_CHECKED[action])throw new Error(_('%s %s exited with code %d').format(name,action,r.code));
+		return r;
+	});
+}
 // rc.list, service.list and qosify.status raise. Without reject:true a ubus
 // status code (6 when the ACL no longer covers the object, 4 when it is gone)
 // stays in result[0] and expect{'':{}} rewrites it to the same {} a working
@@ -923,7 +929,7 @@ return view.extend({
 
 	// The config is already written and uci reloaded by the time this runs, so an
 	// unanswered service.list must not abort the apply and leave qosify on the old
-	// config: rc init is a write ACL entry and answers when the read half does not.
+	// config: the init script is a write ACL entry and answers when the read half does not.
 	applyService:function(){
 		var self=this;
 		return callServiceList('qosify').then(isRunning,function(){return null;}).then(function(run){
