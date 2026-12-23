@@ -268,7 +268,7 @@ return view.extend({
 					support_link, '.',
 				]),
 				E('div', { class: 'right' }, [
-					E('div', { class: 'btn', click: ui.hideModal }, _('Close')),
+					E('button', { class: 'btn', click: ui.hideModal }, _('Close')),
 				]),
 			]);
 		}
@@ -341,7 +341,7 @@ return view.extend({
 								'.',
 							]),
 							E('div', { class: 'right' }, [
-								E('div', { class: 'btn', click: ui.hideModal }, _('Close')),
+								E('button', { class: 'btn', click: ui.hideModal }, _('Close')),
 							]),
 						]);
 					}),
@@ -370,7 +370,7 @@ return view.extend({
 
 		body.push(
 			E('div', { class: 'right' }, [
-				E('div', { class: 'btn', click: ui.hideModal }, _('Close')),
+				E('button', { class: 'btn', click: ui.hideModal }, _('Close')),
 			]),
 		);
 
@@ -507,7 +507,7 @@ return view.extend({
 						if (response.sha256sum != sha256) {
 							ui.showModal(_('Wrong checksum'), [
 								E('p', _('Error during download of firmware. Please try again')),
-								E('div', { class: 'btn', click: ui.hideModal }, _('Close')),
+								E('button', { class: 'btn', click: ui.hideModal }, _('Close')),
 							]);
 						} else {
 							ui.showModal(_('Installing...'), [
@@ -553,18 +553,34 @@ return view.extend({
 		]);
 
 		L.resolveDefault(request.get(request_url)).then((response) => {
-			if (!response.ok) {
+			if (!response || !response.ok) {
+				let detail = null;
+				if (response && response.responseText) {
+					try {
+						let body = response.json();
+						if (body && body.detail)
+							detail = body.detail;
+					} catch (e) {}
+				}
+
+				if (detail) {
+					ui.showModal(_('No upgrade available'), [
+						E('p', {}, _('The upgrade server rejected the request for %s (%s):').format(version, target)),
+						typeof detail === 'string'
+							? E('p', {}, E('strong', {}, [ detail ]))
+							: E('pre', {}, [ JSON.stringify(detail, null, 2) ]),
+						E('div', { class: 'right' }, [
+							E('button', { class: 'btn', click: ui.hideModal }, _('Close')),
+						]),
+					]);
+					return;
+				}
+
 				ui.showModal(_('Error connecting to upgrade server'), [
-					E(
-						'p',
-						{},
-						_('Could not reach API at "%s". Please try again later.').format(
-							response.url
-						)
-					),
-					E('pre', {}, response.responseText),
+					E('p', {}, _('Could not reach API at "%s". Please try again later.').format(request_url)),
+					response && response.responseText ? E('pre', {}, [ response.responseText ]) : '',
 					E('div', { class: 'right' }, [
-						E('div', { class: 'btn', click: ui.hideModal }, _('Close')),
+						E('button', { class: 'btn', click: ui.hideModal }, _('Close')),
 					]),
 				]);
 				return;
@@ -707,7 +723,7 @@ return view.extend({
 						)
 					),
 					E('div', { class: 'right' }, [
-						E('div', { class: 'btn', click: ui.hideModal }, _('Close')),
+						E('button', { class: 'btn', click: ui.hideModal }, _('Close')),
 					]),
 				]);
 			}
