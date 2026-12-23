@@ -667,14 +667,15 @@ function tx(v){return typeof v==='string'?[v]:v;}
 
 var noteSeen={};
 function notify(msg,kind){
-	var key=String(msg);
-	if(noteSeen[key])return null;
+	var key=String(msg),old=noteSeen[key];
+	// Only while it is on screen: Dismiss fades a note out, then removes it.
+	if(old&&old.isConnected&&!old.classList.contains('fade-out'))return null;
 	var n=ui.addNotification(null,E('p',{},tx(key)),kind||'info');
 	if(!n)return null;
-	noteSeen[key]=1;
+	noteSeen[key]=n;
 	var ms=(kind==='danger')?10000:(kind==='warning')?8000:5000;
 	setTimeout(function(){
-		delete noteSeen[key];
+		if(noteSeen[key]===n)delete noteSeen[key];
 		if(n&&n.parentNode)n.parentNode.removeChild(n);
 	},ms);
 	return n;
@@ -758,6 +759,11 @@ function confirmDialog(title,text,label,negative){
 	});
 }
 
+// Footstrap changes pages without a reload, so window outlives the view: one listener
+// for the open page, rather than one more per visit.
+var openPage=null;
+window.addEventListener('resize',function(){if(openPage)openPage.fitEditor();});
+
 return view.extend({
 	handleSaveApply:null,handleSave:null,handleReset:null,
 	currentTab:'ov',
@@ -802,7 +808,7 @@ return view.extend({
 			if(t[0]===want)pane.setAttribute('data-tab-active','true');
 			pane.addEventListener('cbi-tab-active',function(){
 				self.currentTab=t[0];
-				try{history.replaceState(null,'','#'+names[t[0]]);}catch(e){}
+				try{history.replaceState(history.state,'','#'+names[t[0]]);}catch(e){}
 				// The Status tab costs a fork per active interface, so it is fetched
 				// when it is opened rather than on every page load; initTabGroup fires
 				// this from a requestAnimationFrame, so the pane is in the DOM.
@@ -816,7 +822,7 @@ return view.extend({
 		root.appendChild(group);
 		ui.tabs.initTabGroup(group.childNodes);
 		this.currentTab=want;
-		window.addEventListener('resize',function(){self.fitEditor();});
+		openPage=this;
 		root.firstChild.addEventListener('load',function(){self.fitEditor();});
 
 		if(this.readonly){
@@ -1317,7 +1323,8 @@ return view.extend({
 
 	// Sizes the open editor so the page fits the window. At the window's height the
 	// page overflows by exactly what sits above and below the editor, so the space
-	// left is the window less that: 2 * innerHeight - scrollHeight.
+	// left is the window less that. Material and footstrap's sidebar layout scroll a
+	// box inside the page, not the document, so the overflow is read there too.
 	// Measured on the next frame, never in the handler: ui.tabs.switchTab() walks the
 	// panes in document order and fires cbi-tab-active from inside that loop, so every
 	// pane after the new one is still data-tab-active when it runs. Coming back from
@@ -1333,7 +1340,10 @@ return view.extend({
 			var ta=$({cf:'qos-config-ta',ru:'qos-rules-ta'}[self.currentTab]),w=window.innerHeight;
 			if(!ta||!ta.offsetParent)return;
 			ta.style.height=w+'px';
-			ta.style.height=Math.max(160,2*w-document.documentElement.scrollHeight)+'px';
+			var over=document.documentElement.scrollHeight-w,e;
+			for(e=ta.parentNode;e!==document.body;e=e.parentNode)
+				if(/auto|scroll/.test(getComputedStyle(e).overflowY))over=Math.max(over,e.scrollHeight-e.clientHeight);
+			ta.style.height=Math.max(160,w-over)+'px';
 		});
 	},
 

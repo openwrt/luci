@@ -648,3 +648,22 @@
 		overflow-wrap: anywhere;
 	}
 }
+
+/* Footstrap turns these rows into flex boxes on a narrow screen but leaves the table a
+   table, so they would sit in its first column. Only footstrap sets data-layout. */
+@media (max-width: 767px) {
+	:root[data-layout] #qos-cn .qbox .table:not(.qos-cls),
+	:root[data-layout] #qos-dyn .qbox .table {
+		display: block;
+	}
+}
+
+/* Material hides table titles below this width and never shows the cells' data-title
+   in their place, which left the Quick Add fields unnamed. */
+@media (max-width: 1152px) {
+	:root:has(link[href*="/luci-static/material"]) #qos-app .qa .td[data-title]::before {
+		content: attr(data-title);
+		font-size: .85em;
+		font-weight: 600;
+	}
+}
