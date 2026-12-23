@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ConsoleLive — Live Dashboard</title>
+<link rel="stylesheet" href="screen.css">
+<script defer src="screen.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 88 52" aria-hidden="true">
+      <path class="brand-arc" d="M 11.5 8.5 C 4.2 17.8 4.2 34.2 11.5 43.5" stroke-width="2.9" stroke-linecap="round" opacity="0.7"/>
+      <path class="brand-arc" d="M 18.6 14.0 C 13.4 20.6 13.4 31.4 18.6 38.0" stroke-width="3.2" stroke-linecap="round"/>
+      <path class="brand-arc" d="M 76.5 8.5 C 83.8 17.8 83.8 34.2 76.5 43.5" stroke-width="2.9" stroke-linecap="round" opacity="0.7"/>
+      <path class="brand-arc" d="M 69.4 14.0 C 74.6 20.6 74.6 31.4 69.4 38.0" stroke-width="3.2" stroke-linecap="round"/>
+      <path class="brand-pad" d="M 32.0 14.2 C 35.6 14.2 37.6 16.2 44 16.2 C 50.4 16.2 52.4 14.2 56.0 14.2 C 61.1 14.2 64.1 18.0 65.2 23.4 L 66.8 32.4 C 67.6 37.0 64.6 40.4 60.8 40.4 C 58.3 40.4 56.6 38.9 54.6 36.6 L 52.1 33.7 C 50.9 32.3 49.4 31.8 44 31.8 C 38.6 31.8 37.1 32.3 35.9 33.7 L 33.4 36.6 C 31.4 38.9 29.7 40.4 27.2 40.4 C 23.4 40.4 20.4 37.0 21.2 32.4 L 22.8 23.4 C 23.9 18.0 26.9 14.2 32.0 14.2 Z" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <span><span class="brand-prefix">Console</span><span class="brand-suffix">Live</span></span>
+  </div>
+  <div id="signal" role="status">Waiting to pair</div>
+  <time id="clock" aria-label="Local time"></time>
+</header>
+<main>
+  <section id="pair">
+    <div class="intro">
+      <h1>View chat here</h1>
+      <p id="hint" role="status">Checking device address…</p>
+      <p id="ip" dir="ltr" hidden></p>
+      <div class="join">
+        <button id="request" type="button" hidden>Request connection</button>
+        <button id="manual" type="button" hidden>I have a code</button>
+        <button id="retry" type="button" hidden>Check again</button>
+      </div>
+      <p id="problem" role="alert"></p>
+    </div>
+    <form id="form" autocomplete="off" hidden>
+      <label for="code">Enter the 8-digit code from the dashboard</label>
+      <input id="code" type="password" dir="ltr" inputmode="numeric" pattern="[0-9]{8}" aria-describedby="notice" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="8 digits" disabled>
+      <button id="submit" type="submit" disabled>Connect to dashboard</button>
+      <p id="notice" role="alert"></p>
+    </form>
+  </section>
+  <section id="board" hidden>
+    <div id="empty">Waiting for messages</div>
+    <div id="feed" aria-label="Recent messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <p id="feedback" role="status"></p>
+    <footer>
+      <span id="expiry"></span>
+      <div class="tools">
+        <div role="group" aria-label="Reading settings">
+          <button type="button" id="smaller" aria-label="Decrease font size">A−</button>
+          <button type="button" id="larger" aria-label="Increase font size">A+</button>
+          <button type="button" id="dark">Black</button>
+          <button type="button" id="read" hidden aria-pressed="false" title="Read new messages with a local Chinese voice only. Use headphones.">Read aloud</button>
+        </div>
+        <div role="group" aria-label="Window and connection">
+          <button type="button" id="float" hidden aria-pressed="false">Pop out</button>
+          <button type="button" id="full">Full screen</button>
+          <button type="button" id="leave">Disconnect</button>
+        </div>
+      </div>
+    </footer>
+  </section>
+</main>
+</body>
+</html>

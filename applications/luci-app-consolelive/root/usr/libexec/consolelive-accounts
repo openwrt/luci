@@ -1,0 +1,35 @@
+#!/usr/bin/ucode
+import * as fs from 'fs';
+import * as loop from 'uloop';
+import { config, check, kind, errorCode, problem } from 'consolelive.core';
+import { accounts, prune } from 'consolelive.accounts';
+import { serveJSON } from 'consolelive.stream';
+
+const work = '/var/run/consolelive', file = '/etc/config/consolelive';
+try {
+	let snapshot = fs.readfile(file), settings = config();
+	check(snapshot && snapshot === fs.readfile(file), 'stale');
+	prune(work, settings);
+	if (ARGV[0] == '--prune')
+		exit(0);
+	gc('start', 1000);
+	loop.init();
+	let app = accounts(work, settings);
+	let server = serveJSON(work + '/accounts.sock', (data, reply) => {
+		try {
+			check(snapshot === fs.readfile(file), 'stale');
+			reply(app.command(data));
+		}
+		catch (e) {
+			let error = problem(e);
+			reply({ ok: false, error: kind(error), code: errorCode(error) });
+		}
+	});
+	app.start();
+	loop.signal('SIGINT', () => loop.end());
+	loop.signal('SIGTERM', () => loop.end());
+	loop.run();
+	server.close();
+	app.close();
+}
+catch (_) { exit(1); }
