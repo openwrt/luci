@@ -364,18 +364,19 @@ function ifLint(s,dev){
 		w.push(_('disabled is set to "%s" — config_get_bool does not recognise that, so the section stays enabled').format(s.disabled));
 	return w;
 }
-// Locate config blocks in raw UCI text: {type,name,start,end} (end = last non-blank
-// line). Headers may be bare, single- or double-quoted — all three are valid UCI —
-// and uci ends a token at # and treats ; as a statement separator, so a trailing
-// comment or `config x; option y z` is a header too.
+// Locate config blocks in raw UCI text: {type,name,start,end} (end = last statement,
+// as a comment below it may belong to the next section). Headers may be bare, single-
+// or double-quoted — all three are valid UCI — and uci ends a token at # and treats ;
+// as a statement separator, so a trailing comment or `config x; option y z` is a
+// header too.
 function unq(s){return String(s||'').replace(/^["']|["']$/g,'');}
 function cfgSections(txt){
 	var out=[],cur=null,lines=(txt||'').split('\n');
 	for(var i=0;i<lines.length;i++){
-		var head=lines[i].replace(/#.*$/,'').split(';')[0];
+		var head=lines[i].replace(/#[\s\S]*$/,'').split(';')[0];
 		var m=/^\s*config\s+(\S+)(?:\s+(\S+))?\s*$/.exec(head);
 		if(m){cur={type:unq(m[1]),name:unq(m[2]),start:i,end:i};out.push(cur);}
-		else if(cur&&trim(lines[i])!=='')cur.end=i;
+		else if(cur&&!/^\s*(#|$)/.test(lines[i]))cur.end=i;
 	}
 	return out;
 }
@@ -451,14 +452,15 @@ function setOpts(txt,type,name,idx,kv){
 		// An option name may be quoted ('bandwidth_up'), as libuci reads it.
 		var lm=/^\s*list\s+(\S+)(\s|$)/.exec(lines[i]),lk=lm&&unq(lm[1]);
 		if(lm&&(lk in kv))throw new Error(_('%s is a list in this section — edit %s directly').format(lk,UCI_PATH));
-		var m=/^\s*option\s+(\S+)\s+(.*)$/.exec(lines[i]),ok=m&&unq(m[1]);
+		var m=/^\s*option\s+(\S+)\s+([\s\S]*)$/.exec(lines[i]),ok=m&&unq(m[1]);
 		if(m&&(ok in kv)){
 			// Replacing the line would drop a second statement after ; or leave the rest
 			// of a value that runs onto the next line.
 			var st=cfgStmts(lines[i]);
 			if(st.length>1||!uciWords(st[0]||''))throw new Error(_('%s is not one plain statement in this section — edit %s directly').format(ok,UCI_PATH));
 			seen[ok]=1;
-			if(kv[ok]!=null)out.push("\toption "+ok+" '"+qv(kv[ok])+"'");
+			var cm=/^(?:[^'"#]|'[^']*'|"[^"]*")*(#[\s\S]*)$/.exec(lines[i]);
+			if(kv[ok]!=null)out.push("\toption "+ok+" '"+qv(kv[ok])+"'"+(cm?' '+cm[1]:''));
 			continue;
 		}
 		out.push(lines[i]);
@@ -823,6 +825,9 @@ return view.extend({
 		var self=this;
 		var sn=ifSect();
 		var w=(sn&&uci.get('qosify',sn.id))||{};
+		// Save writes to the section shown here, whatever the config holds by then.
+		// Blank when the file is there but did not load: a save would clear the options in it.
+		self._qs={sn:sn,bw:w.bandwidth,blank:!uci.state.values.qosify&&!!ctx.cfgStat};
 		var enChecked=(w['.name']!=null&&!uciBool(w.disabled,false));
 		function chk(name,val){return E('input',{'type':'checkbox','class':'cbi-input-checkbox','id':'q-'+name,'data-q':name,'checked':val?'checked':null});}
 		function txt(name,val,ph){return E('input',{'type':'text','class':'cbi-input-text','id':'q-'+name,'data-q':name,'value':val||'','placeholder':ph||''});}
@@ -2232,6 +2237,10 @@ return view.extend({
 
 	saveQuick:function(){
 		var self=this;
+		if(self._qs.blank){
+			notify(_('%s could not be loaded, so quick settings cannot be saved over it. Fix it on the Config tab or reload the page.').format(UCI_PATH),'danger');
+			return;
+		}
 		var get=function(id){var e=$('q-'+id);return e?e.value:'';};
 		var chk=function(id){var e=$('q-'+id);return e&&e.checked;};
 		var bw=function(s){return trim(s).replace(/\s+/g,'');};
@@ -2246,10 +2255,9 @@ return view.extend({
 		if(bwDn&&!RATE.test(bwDn))notify(_('bandwidth_down does not look like a tc rate (100mbit, 12MBps; leave empty for unlimited) — passing it through anyway'),'warning');
 		if(mpu&&!byteOk(mpu,0)){notify(_('Error: overhead_mpu must be a whole number of bytes from 0 to 256'),'danger');return;}
 		if(ovh==='manual'&&ob&&!byteOk(ob,-64)){notify(_('Error: overhead must be a whole number of bytes from -64 to 256'),'danger');return;}
-		var en=chk('enabled'),s0=ifSect(),bwAll=((s0&&uci.get('qosify',s0.id))||{}).bandwidth;
-		if(en&&!bwAll&&(!bwUp||!bwDn))notify(_('Note: bandwidth not set — CAKE will run unlimited on that direction.'),'warning');
+		var en=chk('enabled'),sn=self._qs.sn||{type:'interface',name:'wan',idx:0};
+		if(en&&!self._qs.bw&&(!bwUp||!bwDn))notify(_('Note: bandwidth not set — CAKE will run unlimited on that direction.'),'warning');
 
-		var sty=s0?s0.type:'interface',sec=s0?s0.name:'wan',sidx=s0?s0.idx:0;
 		// null = remove the option, so clearing a field actually clears it
 		var kv={
 			disabled:en?'0':'1',
@@ -2283,13 +2291,14 @@ return view.extend({
 
 		self.lock();
 		ui.showModal(_('Saving'),[E('p',{},_('Saving settings and applying...'))]);
-		return callUciRevert('qosify').then(function(){
-			return Promise.all([fs.read(UCI_PATH),L.resolveDefault(fs.stat(UCI_PATH),null)]);
-		}).then(function(r){
+		// Here and below the write goes first: uci revert fails while the file is missing or broken.
+		return Promise.all([fs.read(UCI_PATH),L.resolveDefault(fs.stat(UCI_PATH),null)]).then(function(r){
 			var txt=r[0]||'',st=r[1];
 			if(!trim(txt)&&st&&st.size>0)
 				throw new Error(_('%s came back empty although it is %d bytes on disk — refusing to overwrite it').format(UCI_PATH,st.size));
-			return fs.write(UCI_PATH,setOpts(txt,sty,sec,sidx,kv));
+			return fs.write(UCI_PATH,setOpts(txt,sn.type,sn.name,sn.idx,kv));
+		}).then(function(){
+			return callUciRevert('qosify');
 		}).then(function(){
 			uci.unload('qosify');
 			return uci.load('qosify');
@@ -2333,10 +2342,13 @@ return view.extend({
 		}
 		var hard=cfgLint(cfgOpts(data)).filter(function(x){return x.hard;});
 		if(hard.length){hard.forEach(function(x){notify(_('Error: %s').format(x.t),'danger');});return;}
+		// confirmFresh() asks the router first, so a double click gets here twice.
+		if(self._saving)return;
+		self._saving=true;
 		return self.confirmFresh(ta,UCI_PATH).then(function(go){
 			if(!go)return null;
 			return self.writeConfig(ta,data);
-		});
+		}).finally(function(){self._saving=false;});
 	},
 
 	// Truncating the file gets the file-changed check every other write gets, plus
@@ -2359,11 +2371,8 @@ return view.extend({
 				if(!go)return null;
 				var stopped=false;
 				self.lock();
-				return callUciRevert('qosify').then(function(){
-					return fs.write(UCI_PATH,'');
-				}).then(function(){
-					return callRcInit('qosify','stop');
-				}).then(function(){
+				// The file is emptied last: cleanup reads the device list from it.
+				return callRcInit('qosify','stop').then(function(){
 					return self.waitForStopped(4000);
 				}).then(function(down){
 					// cleanup deletes the root and clsact qdiscs and the ifb devices, so
@@ -2373,6 +2382,10 @@ return view.extend({
 					if(down==null){notify(_('rpcd is not answering for qosify, so the service state is unknown.'),'warning');return null;}
 					if(!down){notify(_('qosify is still running — leaving the qdiscs alone'),'warning');return null;}
 					return L.resolveDefault(fs.exec('/usr/share/qosify-luci/cleanup',[]),null);
+				}).then(function(){
+					return fs.write(UCI_PATH,'');
+				}).then(function(){
+					return callUciRevert('qosify');
 				}).then(function(){
 					uci.unload('qosify');
 					return uci.load('qosify');
@@ -2391,8 +2404,8 @@ return view.extend({
 		var self=this;
 		self.lock();
 		ui.showModal(_('Saving'),[E('p',{},_('Writing config and reloading qosify...'))]);
-		return callUciRevert('qosify').then(function(){
-			return fs.write(UCI_PATH,data);
+		return fs.write(UCI_PATH,data).then(function(){
+			return callUciRevert('qosify');
 		}).then(function(){
 			uci.unload('qosify');
 			return uci.load('qosify');
@@ -2527,10 +2540,10 @@ return view.extend({
 		if(f1)p=p.then(function(){return readFile(f1).then(function(d){
 			var e=validateUci(d);
 			if(e){errs.push(_('Config: %s').format(e));return null;}
-			return callUciRevert('qosify').then(function(){
-				return fs.write(UCI_PATH,d);
-			}).then(function(){
+			return fs.write(UCI_PATH,d).then(function(){
 				names.push(UCI_PATH);
+				return callUciRevert('qosify');
+			}).then(function(){
 				uci.unload('qosify');
 				return uci.load('qosify');
 			});
@@ -2580,12 +2593,10 @@ return view.extend({
 		var self=this;
 		self.lock();
 		ui.showModal(_('Resetting'),[E('p',{},_('Restoring defaults...'))]);
-		return callUciRevert('qosify').then(function(){
-			return Promise.all([
-				fs.read('/usr/share/qosify-luci/qosify'),
-				fs.read('/usr/share/qosify-luci/00-defaults.conf')
-			]);
-		}).then(function(t){
+		return Promise.all([
+			fs.read('/usr/share/qosify-luci/qosify'),
+			fs.read('/usr/share/qosify-luci/00-defaults.conf')
+		]).then(function(t){
 			return fs.write(UCI_PATH,t[0]).catch(function(e){
 				throw new Error(_('%s was not written: %s').format(UCI_PATH,e));
 			}).then(function(){
@@ -2593,6 +2604,8 @@ return view.extend({
 					throw new Error(_('%s was reset but %s was not written: %s').format(UCI_PATH,RULES_PATH,e));
 				});
 			});
+		}).then(function(){
+			return callUciRevert('qosify');
 		}).then(function(){
 			uci.unload('qosify');
 			return uci.load('qosify');
@@ -2673,7 +2686,8 @@ return view.extend({
 			if(!/^[a-zA-Z0-9_]+$/.test(nm)){notify(_('A section name may only contain letters, digits and underscores.'),'danger');return;}
 		}
 		if(ty==='defaults'&&secs.some(function(x){return x.type==='defaults';})){notify(_('A config defaults section already exists.'),'danger');return;}
-		if(nm&&secs.some(function(x){return x.type===ty&&x.name===nm;})){notify(_('Section %s already exists.').format(nm),'danger');return;}
+		// uci section names are unique across all types.
+		if(nm&&secs.some(function(x){return x.name===nm;})){notify(_('Section %s already exists.').format(nm),'danger');return;}
 		var s='config '+ty+(nm?" '"+nm+"'":'');
 		var div=$('qac-opts-'+p);
 		var els=div.querySelectorAll('[data-opt]');
