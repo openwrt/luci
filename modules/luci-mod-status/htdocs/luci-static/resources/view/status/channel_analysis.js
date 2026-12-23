@@ -227,7 +227,7 @@ return view.extend({
 
 				if (chan_analysis.offset_tbl[local_wifi.channel] != null && local_wifi.center_chan1) {
 					const center_channels = [local_wifi.center_chan1];
-					const chan_width_text = local_wifi.htmode.replace(/[EV]*H[TE]/,''); /* Handle HT VHT HE EHT */
+					const chan_width_text = local_wifi.htmode == 'NOHT' ? '20' : local_wifi.htmode.replace(/[EV]*H[TE]/,''); /* Handle HT VHT HE EHT */
 					let chan_width = parseInt(chan_width_text)/10;
 
 					if (local_wifi.center_chan2) {
