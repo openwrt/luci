@@ -74,7 +74,7 @@ function unwrapRpc(res, action) {
 }
 
 const tailscaleSettingsConf = [
-	[form.Flag, 'service_enabled', _('Enable Tailscale Service'), _('Enable or disable the Tailscale service. Turning it off here stops the daemon and disables autostart; turning it back on starts it again.'), { rmempty: false }],
+	[form.Flag, 'service_enabled', _('Enable Tailscale Service'), _('Enable or disable the Tailscale service. Turning it off here stops the daemon and disables autostart; turning it back on starts it again.'), { default: '1', rmempty: false }],
 	[form.ListValue, 'fw_mode', _('Firewall Mode'), _('Select the firewall backend for Tailscale to use. Requires service restart to take effect.'), {values: ['nftables','iptables'],rmempty: false}],
 	[form.Flag, 'accept_routes', _('Accept Routes'), _('Allow accepting routes announced by other nodes.'), { rmempty: false }],
 	[form.Flag, 'advertise_exit_node', _('Advertise Exit Node'), _('Declare this device as an Exit Node.'), { rmempty: false }],
