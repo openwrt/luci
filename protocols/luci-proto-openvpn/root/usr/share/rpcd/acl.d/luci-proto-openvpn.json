@@ -14,6 +14,7 @@
 				"/etc/openvpn/*_config.cfg": [ "read" ]
 			},
 			"ubus": {
+				"file": [ "read", "exec", "write", "remove" ],
 				"luci.openvpn": [ "generateKey" ]
 			},
 			"uci": [ "network" ]
