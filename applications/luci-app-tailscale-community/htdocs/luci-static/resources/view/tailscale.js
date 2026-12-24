@@ -831,8 +831,9 @@ return view.extend({
 			ui.showModal(_('Requesting Login URL...'), E('em', {}, _('Please wait.')));
 			return callDoLogin(payload).then(function(res) {
 				ui.hideModal();
-				if (res && res.url) {
+				if (/^https?:\/\//.test(res?.url)) {
 					// After successfully obtaining the URL, redirect the previously opened tab
+					loginWindow.opener = null;
 					loginWindow.location.href = res.url;
 				} else {
 					// If it fails, inform the user and they can close the new tab

@@ -33,6 +33,20 @@ function shell_quote(s) {
 	return "'" + replace(s, "'", "'\\''") + "'";
 }
 
+// The control server chooses the address of the login page and the view opens
+// it in the browser, so accept nothing but a web address.
+function get_auth_url() {
+	let url = null;
+	try {
+		url = json(join('', exec('tailscale status --json').stdout))?.AuthURL;
+	} catch (e) { /* ignore */ }
+
+	if (index(url, 'https://') === 0 || index(url, 'http://') === 0) {
+		return url;
+	}
+	return null;
+}
+
 const methods = {};
 
 methods.get_status = {
@@ -173,17 +187,9 @@ methods.do_login = {
 		let interval = 2000;
 
 		for (let i = 0; i < max_attempts; i++) {
-			let tresult = exec('tailscale status');
-			for (let line in tresult.stdout) {
-				let trline = trim(line);
-				if (index(trline, 'http') != -1) {
-					let parts = split(trline, ' ');
-					for (let part in parts) {
-						if (index(part, 'http') != -1) {
-							return { success: true, url: part };
-						}
-					}
-				}
+			let url = get_auth_url();
+			if (url != null) {
+				return { success: true, url: url };
 			}
 			sleep(interval);
 		}
