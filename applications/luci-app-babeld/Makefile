@@ -4,7 +4,7 @@ LUCI_TITLE:=LuCI support for babeld
 LUCI_DEPENDS:=+luci-base +babeld
 
 PKG_LICENSE:=Apache-2.0
-PKG_MAINTAINER:=Nick Hainke <vincent@systemli.org>
+PKG_MAINTAINER:=Nick Hainke <nick.hainke@posteo.de>
 
 include ../../luci.mk
 
