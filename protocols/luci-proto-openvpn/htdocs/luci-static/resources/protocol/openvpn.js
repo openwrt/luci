@@ -1608,8 +1608,19 @@ function renderOpenVPNOptions(s, tabId) {
 		// Copy any extra properties to the widget
 		Object.keys(opt).forEach(function(key) {
 			if (!['tab', 'type', 'name', 'label', 'values', 'lvalues'].includes(key)) {
-				if (key === 'depends')
-					o.depends(opt[key])
+				if (key === 'depends') {
+					o.depends(opt[key]);
+					// An option that was hidden before stays as it is. Remove it only
+					// if it is empty or if a change in the form has hidden it.
+					o.remove = function(sid) {
+						const changed = (name) => {
+							const p = s.getOption(name);
+							return p && (p.cfgvalue(sid) ?? '') != (p.formvalue(sid) ?? '');
+						};
+						if (this.isActive(sid) || this.deps.some((d) => Object.keys(d).some(changed)))
+							return opt.type.prototype.remove.call(this, sid);
+					};
+				}
 				else
 					o[key] = opt[key];
 			}
