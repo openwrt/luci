@@ -114,24 +114,41 @@ function iface_device(ifc) {
 }
 
 /* Label of an interface: its own description option, else the descriptions
- * of its enabled "<proto>_<interface>" sections, which is where tunnel
- * protocols such as WireGuard keep their peers. */
+ * of its "<proto>_<interface>" sections, which is where tunnel protocols
+ * such as WireGuard keep their peers. Enabled sections are listed by name,
+ * disabled ones only counted, with their names, if any, returned as a
+ * tooltip. */
 function iface_description(ifname) {
 	const desc = uci.get('network', ifname, 'description');
 
 	if (desc)
-		return desc;
+		return { text: desc };
 
 	const proto = uci.get('network', ifname, 'proto');
 
 	if (!proto)
 		return null;
 
-	const labels = uci.sections('network', `${proto}_${ifname}`)
-		.filter((s) => s.disabled != '1')
-		.map((s) => s.description).filter(Boolean);
+	const enabled = [], disabled = [];
 
-	return labels.length ? labels.join(', ') : null;
+	for (const s of uci.sections('network', `${proto}_${ifname}`))
+		if (s.disabled == '1')
+			disabled.push(s.description);
+		else if (s.description)
+			enabled.push(s.description);
+
+	if (!disabled.length)
+		return enabled.length ? { text: enabled.join(', ') } : null;
+
+	const n = disabled.length;
+	const names = disabled.filter(Boolean);
+
+	return {
+		text: enabled.length
+			? '%s (%s)'.format(enabled.join(', '), N_(n, '+%d disabled', '+%d disabled').format(n))
+			: N_(n, '%d disabled', '%d disabled').format(n),
+		title: names.length ? _('Disabled: %s').format(names.join(', ')) : null
+	};
 }
 
 function render_status(node, ifc, with_device) {
@@ -1594,7 +1611,7 @@ return view.extend({
 					'title': zone ? _('Part of zone %q').format(zone.getName()) : _('No zone assigned')
 				}, [
 					E('strong', net.getName()),
-					desc ? E('span', { 'class': 'ifacebox-descr' }, [ desc ]) : null
+					desc ? E('span', { 'class': 'ifacebox-descr', 'title': desc.title }, [ desc.text ]) : null
 				]),
 				E('div', {
 					'class': 'ifacebox-body',
@@ -1971,7 +1988,7 @@ return view.extend({
 			 * interfaces using it. */
 			const dev = getDevice(section_id);
 			const labels = dev ? dev.getNetworks()
-				.map((n) => iface_description(n.getName())).filter(Boolean) : [];
+				.map((n) => iface_description(n.getName())?.text).filter(Boolean) : [];
 
 			return labels.length ? '%h'.format([ ...new Set(labels) ].join(', ')) : '-';
 		};
