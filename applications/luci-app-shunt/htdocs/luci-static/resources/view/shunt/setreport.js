@@ -8,8 +8,16 @@
 const getSets = rpc.declare({
 	object: 'luci.shunt',
 	method: 'sets',
-	params: ['policy', 'search']
+	params: ['policy', 'search'],
+	reject: true
 });
+
+function loadSets(policy, search) {
+	return getSets(policy, search).catch(function (e) {
+		// The other lines are a stack trace
+		return { error: e.message.split('\n')[0] };
+	});
+}
 
 function setKind(name) {
 	return name.substring(0, 1);
@@ -315,7 +323,7 @@ return view.extend({
 	load: function () {
 		return Promise.all([
 			uci.load('shunt').catch(() => 0),
-			L.resolveDefault(getSets('', ''), {})
+			loadSets('', '')
 		]);
 	},
 
@@ -332,6 +340,13 @@ return view.extend({
 				return;
 			}
 
+			if (data && data.error) {
+				dom.content(target, E('div', { 'class': 'alert-message warning' }, [
+					_('Cannot read the Sets: %s').format(data.error)
+				]));
+				return;
+			}
+
 			const groups = groupSets(sets, info);
 			const names = Object.keys(groups).sort();
 
@@ -342,13 +357,20 @@ return view.extend({
 				: [E('div', { 'class': 'shunt-muted' }, [_('No sets found - is the service running?')])]);
 		};
 
+		let requests = 0;
+
 		const reload = function () {
 			const sel = document.getElementById('shunt-policy');
 			const search = document.getElementById('shunt-search');
+			const request = ++requests;
 
-			return L.resolveDefault(getSets(sel ? sel.value : '',
-				search ? search.value.trim() : ''), {})
-				.then(render_sets);
+			return loadSets(sel ? sel.value : '', search ? search.value.trim() : '')
+				.then(function (data) {
+					// A slow answer must not replace that of a newer search
+					if (request === requests) {
+						render_sets(data);
+					}
+				});
 		};
 
 		const options = [E('option', { 'value': '' }, _('all policies'))]
