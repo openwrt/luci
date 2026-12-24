@@ -1753,7 +1753,6 @@ return network.registerProtocol('openvpn', {
 					if (v && v.node)
 						v.node.dispatchEvent(new Event('change', { bubbles: true }));
 				} catch (e) {}
-				uci.unset(this.config, sid, 'config');
 				if (s && s.map)
 					s.map.save(null, true);
 			});
@@ -1839,23 +1838,23 @@ return network.registerProtocol('openvpn', {
 			} catch (e) { }
 		}
 
-		ovconf.cfgvalue = function(sid) {
-			attachDragDrop(sid);
+		/* the text of the managed file, or null if the interface uses another file or if it cannot be read */
+		ovconf.load = function(sid) {
 			const config_name = `/etc/openvpn/${sid}/${sid}_config.cfg`;
-			/* call unset if there is no on-disk config.cfg file for this profile */
-			return fs.read(config_name).then(readresult => {
-				attachDragDrop(sid);
-				if (readresult == null || readresult === '') {
-					uci.unset(this.config, sid, 'config');
-					return '';
-				}
-				uci.set(this.config, sid, 'config', config_name);
-				return readresult;
-			}).catch(() => {
-				attachDragDrop(sid);
+
+			delete this._attach_attempts;
+			attachDragDrop(sid);
+
+			if (uci.get(this.config, sid, 'config') != config_name)
+				return null;
+
+			return fs.read(config_name)
+				.catch((err) => ['NotFoundError', 'NoDataError'].includes(err.name) ? '' : null);
+		};
+		/* an interface cannot start with the path to a missing file */
+		ovconf.remove = function(sid) {
+			if (this.cfgvalue(sid) != null)
 				uci.unset(this.config, sid, 'config');
-				return '';
-			});
 		};
 		ovconf.write = function(sid, value) {
 			const config_name = `/etc/openvpn/${sid}/${sid}_config.cfg`;
