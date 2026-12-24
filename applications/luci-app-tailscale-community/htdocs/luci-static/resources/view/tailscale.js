@@ -360,7 +360,7 @@ function renderStatus(status) {
 			notificationElement.textContent = message;
 		}
 		else {
-			let newNotificationContent = E('p', { 'id': notificationId }, message);
+			let newNotificationContent = E('p', { 'id': notificationId }, [ message ]);
 			ui.addNotification(null, newNotificationContent, 'info');
 		}
 	}else{
@@ -418,7 +418,7 @@ function renderStatus(status) {
 	// Build the horizontal status table using the data array.
 	const statusTable = E('table', { 'style': 'width: 100%; border-spacing: 0 5px;' }, [
 		E('tr', {}, statusData.map(item => E('td', { 'style': 'padding-right: 20px;' }, E('strong', {}, item.label)))),
-		E('tr', {}, statusData.map(item => E('td', { 'style': 'padding-right: 20px;' }, item.value)))
+		E('tr', {}, statusData.map(item => E('td', { 'style': 'padding-right: 20px;' }, [ item.value ])))
 	]);
 
 	return statusTable;
@@ -487,10 +487,10 @@ function renderPeerRows(status, query) {
 					'title': (peer.exit_node ? _('Exit Node') + ' ' : '') + (peer.online ? _('Online') : _('Offline'))
 				}, peer.online ? '●' : '○')
 			),
-			E('td', { 'class': 'cbi-value-field', 'style': td_style }, E('strong', {}, hostname + (peer.exit_node_option ? ' (ExNode)' : ''))),
+			E('td', { 'class': 'cbi-value-field', 'style': td_style }, E('strong', {}, [ hostname + (peer.exit_node_option ? ' (ExNode)' : '') ])),
 			E('td', { 'class': 'cbi-value-field', 'style': td_style }, ip || 'N/A'),
-			E('td', { 'class': 'cbi-value-field', 'style': td_style }, ostype || 'N/A'),
-			E('td', { 'class': 'cbi-value-field', 'style': td_style }, formatConnectionInfo(peer.linkadress || '-')),
+			E('td', { 'class': 'cbi-value-field', 'style': td_style }, [ ostype || 'N/A' ]),
+			E('td', { 'class': 'cbi-value-field', 'style': td_style }, [ formatConnectionInfo(peer.linkadress || '-') ]),
 			E('td', { 'class': 'cbi-value-field', 'style': td_style }, formatBytes(peer.rx)),
 			E('td', { 'class': 'cbi-value-field', 'style': td_style }, formatBytes(peer.tx)),
 			E('td', { 'class': 'cbi-value-field', 'style': td_style }, formatLastSeen(peer.lastseen))
@@ -733,7 +733,7 @@ return view.extend({
 					throw err;
 				});
 			}).catch(function(err) {
-				ui.addNotification(null, E('p', {}, _('Failed to configure firewall: %s').format(err?.message || err?.error || err || _('Unknown error'))), 'error');
+				ui.addNotification(null, E('p', {}, [ _('Failed to configure firewall: %s').format(err?.message || err?.error || err || _('Unknown error')) ]), 'error');
 			});
 		}
 
@@ -840,11 +840,11 @@ return view.extend({
 					doc.body.innerHTML =
 						'<h2>' + _('Error') + '</h2>' +
 						'<p>' + _('Failed to get login URL. You may close this tab.') + '</p>';
-					notifyTimed(null, [ E('p', _('Failed to get login URL: %s').format(res?.error || _('Invalid response from server.'))) ], 7000, 'error');
+					notifyTimed(null, [ E('p', [ _('Failed to get login URL: %s').format(res?.error || _('Invalid response from server.')) ]) ], 7000, 'error');
 				}
 			}).catch(function(err) {
 				ui.hideModal();
-				notifyTimed(null, [ E('p', _('Failed to get login URL: %s').format(err.message || _('Unknown error'))) ], 7000, 'error');
+				notifyTimed(null, [ E('p', [ _('Failed to get login URL: %s').format(err.message || _('Unknown error')) ]) ], 7000, 'error');
 			});
 		};
 
@@ -871,7 +871,7 @@ return view.extend({
 								notifyTimed(null, [ E('p', _('Successfully logged out.')) ], 5000, 'info');
 							}).catch(function(err) {
 								ui.hideModal();
-								notifyTimed(null, [ E('p', _('Logout failed: %s').format(err.message || _('Unknown error'))) ], 7000, 'error');
+								notifyTimed(null, [ E('p', [ _('Logout failed: %s').format(err.message || _('Unknown error')) ]) ], 7000, 'error');
 							});
 						}
 					}, _('Logout'))
@@ -912,7 +912,7 @@ return view.extend({
 				}
 			}).catch(function(err) {
 				if (display) {
-					display.replaceChildren(E('em', {}, _('Failed to load logs: %s').format(err.message || _('Unknown error'))));
+					display.replaceChildren(E('em', {}, [ _('Failed to load logs: %s').format(err.message || _('Unknown error')) ]));
 				}
 			});
 		};
