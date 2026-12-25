@@ -6,6 +6,12 @@
 'require uci';
 'require view.dashboard.lib.charts as charts';
 
+const callUfpList = rpc.declare({
+	object: 'fingerprint',
+	method: 'fingerprint',
+	expect: { '': {} }
+});
+
 /* -67 dBm is the minimum RSSI Cisco specifies for voice-grade coverage;
    below it the client is still usable, just not at that level. */
 const GRADES = [
@@ -48,7 +54,8 @@ return baseclass.extend({
 		return Promise.all([
 			network.getWifiDevices(),
 			network.getWifiNetworks(),
-			network.getHostHints()
+			network.getHostHints(),
+			L.hasSystemFeature('ufpd') ? callUfpList() : null
 		]).then(radios_networks_hints => {
 			const tasks = [];
 
@@ -217,6 +224,7 @@ return baseclass.extend({
 				_('Hostname'),
 				_('IP Address'),
 				_('SSID'),
+				...(L.hasSystemFeature('ufpd') ? [_('Vendor')] : []),
 				_('Band'),
 				'%s / %s'.format(_('Signal'), _('Noise floor')),
 				'%s / %s'.format(_('Up.'), _('Down.')),
@@ -228,6 +236,7 @@ return baseclass.extend({
 					? E('div', { 'class': 'dashboard-client-addresses' }, device.addresses.value.map(address => E('div', {}, [ address ])))
 					: '-',
 				device.ssid.value,
+				...(L.hasSystemFeature('ufpd') ? [device.vendor.value] : []),
 				device.band.value || '-',
 				E('span', {}, [
 					charts.badge((device.signal.value.rssi != null) ? '%d %s'.format(device.signal.value.rssi, _('dBm')) : _('No RX signal'), signalGrade(device.signal.value.rssi).kind),
@@ -301,7 +310,7 @@ return baseclass.extend({
 		return [ ipv4, ipv6 ].filter(Boolean);
 	},
 
-	renderUpdateData(radios, networks, hosthints) {
+	renderUpdateData(radios, networks, hosthints, macdata) {
 		for (let i = 0; i < radios.sort((a, b) => a.getName().localeCompare(b.getName())).length; i++) {
 			const network_items = networks.filter(net => { return net.getWifiDeviceName() == radios[i].getName() });
 
@@ -367,6 +376,8 @@ return baseclass.extend({
 				const bss = networks[i].assoclist[k];
 				const mac = bss.mac.toUpperCase();
 				const name = hosthints.getHostnameByMACAddr(mac);
+				const ufpname = macdata?.[bss.mac.toLowerCase()]?.device_name;
+				const vendor = macdata?.[bss.mac.toLowerCase()]?.vendor;
 
 				this.params.wifi.devices.push(
 					{
@@ -379,7 +390,7 @@ return baseclass.extend({
 						hostname : {
 							title: _('Hostname'),
 							visible: true,
-							value: name || '?'
+							value: name || ufpname || '?'
 						},
 
 						addresses: {
@@ -392,6 +403,12 @@ return baseclass.extend({
 							title: _('SSID'),
 							visible: true,
 							value: networks[i].getActiveSSID()
+						},
+
+						vendor : {
+							title: _('Vendor'),
+							visible: true,
+							value: vendor || '?'
 						},
 
 						signal : {
@@ -427,14 +444,14 @@ return baseclass.extend({
 		}
 	},
 
-	render([radios, networks, hosthints]) {
+	render([radios, networks, hosthints, macdata]) {
 
 		this.params.wifi = {
 			radios: [],
 			devices: []
 		};
 
-		this.renderUpdateData(radios, networks, hosthints);
+		this.renderUpdateData(radios, networks, hosthints, macdata);
 
 		if (!this.params.wifi.radios.length)
 			return null;
