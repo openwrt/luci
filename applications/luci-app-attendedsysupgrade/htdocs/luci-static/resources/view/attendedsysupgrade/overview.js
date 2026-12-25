@@ -425,9 +425,9 @@ return view.extend({
 							} else if (image.sha256_unsigned == this.sha256_unsigned) {
 								view.innerText = '✅ %s'.format(server);
 							} else {
-								view.innerHTML = `⚠️ ${server} (<a href="${server}/store/${
-									response.bin_dir
-								}/${image.name}">${_('Download')}</a>)`;
+								view.replaceChildren(`⚠️ ${server} (`, E('a', {
+									href: `${server}/store/${response.bin_dir}/${image.name}`
+								}, [ _('Download') ]), ')');
 							}
 						}
 						break;
@@ -459,9 +459,9 @@ return view.extend({
 				firmware
 			);
 			poll.add(this.rebuilder_polls[rebuilder], 5);
-			document.getElementById(
-				'rebuilder_status'
-			).innerHTML += `<p id="${rebuilder}">⏳ ${rebuilder}</p>`;
+			document.getElementById('rebuilder_status').append(
+				E('p', { id: rebuilder }, [ `⏳ ${rebuilder}` ])
+			);
 		}
 		poll.start();
 	},
