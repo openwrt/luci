@@ -149,5 +149,18 @@
 			"function": "action_menu"
 		},
 		"auth": {}
+	},
+
+	"admin/session": {
+		"action": {
+			"type": "function",
+			"module": "luci.controller.admin.index",
+			"function": "action_session"
+		},
+		"auth": {
+			"methods": [ "cookie:sysauth_https", "cookie:sysauth_http" ],
+			"login": false
+		},
+		"firstchild_ineligible": true
 	}
 }

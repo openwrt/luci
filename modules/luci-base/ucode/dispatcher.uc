@@ -18,7 +18,12 @@ let uci = cursor();
 
 let indexcache = "/tmp/luci-indexcache";
 
-let http, runtime, tree, luabridge;
+let http, runtime, tree, luabridge, resumed;
+
+const persistent_off = [ '0', 'no', 'off', 'false', 'disabled' ];
+
+// RFC 6265bis lets browsers cap a cookie's lifetime at 400 days
+const persistent_max_age = 400 * 24 * 60 * 60;
 
 function error404(msg) {
 	http.status(404, 'Not Found');
@@ -469,6 +474,19 @@ function ctx_append(ctx, name, node) {
 	return ctx;
 }
 
+function build_url(...path) {
+	let url = [ http.getenv('SCRIPT_NAME') ?? '' ];
+
+	for (let p in path)
+		if (match(p, /^[A-Za-z0-9_%.\/,;-]+$/))
+			push(url, '/', p);
+
+	if (length(url) == 1)
+		push(url, '/');
+
+	return join('', url);
+}
+
 function session_retrieve(sid, allowed_users) {
 	let sdat = ubus.call("session", "get", { ubus_rpc_session: sid });
 	let sacl = ubus.call("session", "access", { ubus_rpc_session: sid });
@@ -521,6 +539,81 @@ function session_setup(user, pass, path) {
 	closelog();
 }
 
+function persistent_cookie_name() {
+	return (http.getenv('HTTPS') == 'on') ? 'sysauth_persistent_https' : 'sysauth_persistent_http';
+}
+
+function client_is_loopback() {
+	let addr = http.getenv('REMOTE_ADDR') ?? '';
+
+	return addr == '::1' || match(addr, /^(::ffff:)?127\./) != null;
+}
+
+function persistent_available() {
+	if (!client_is_loopback() || !ubus.list('session')?.[0]?.resume)
+		return false;
+
+	uci.load('rpcd');
+
+	return index(persistent_off, uci.get_first('rpcd', 'rpcd', 'persistent')) < 0;
+}
+
+function session_cookies_set(sid, token) {
+	let https = (http.getenv('HTTPS') == 'on');
+	let secure = https ? '; secure' : '';
+
+	http.header('Set-Cookie', `${https ? 'sysauth_https' : 'sysauth_http'}=${sid}; path=${build_url()}; SameSite=strict; HttpOnly${secure}`);
+
+	if (token)
+		http.header('Set-Cookie', `${persistent_cookie_name()}=${token}; path=${build_url()}; max-age=${persistent_max_age}; SameSite=strict; HttpOnly${secure}`);
+}
+
+function session_persist(session) {
+	if (!http.formvalue('luci_persistent') || !persistent_available())
+		return null;
+
+	return ubus.call('session', 'persist', {
+		ubus_rpc_session: session.sid,
+		label: http.getenv('HTTP_USER_AGENT') ?? '?'
+	})?.token;
+}
+
+function session_resume() {
+	let name = persistent_cookie_name();
+	let token = http.getcookie(name);
+
+	if (resumed != null || !token || !client_is_loopback())
+		return resumed || null;
+
+	let timeout = uci.get('luci', 'sauth', 'sessiontime');
+	let res = ubus.call('session', 'resume', { token, timeout: timeout ? +timeout : null });
+
+	resumed = false;
+	openlog('dispatcher.uc');
+
+	if (type(res?.ubus_rpc_session) != 'string') {
+		syslog(LOG_WARNING|LOG_AUTHPRIV, "luci: rejected persistent login %s from %s",
+			substr(token, 0, 8), http.getenv("REMOTE_ADDR") || "?");
+		closelog();
+		http.header('Set-Cookie', `${name}=; max-age=0; path=${build_url()}`);
+
+		return null;
+	}
+
+	ubus.call('session', 'set', {
+		ubus_rpc_session: res.ubus_rpc_session,
+		values: { token: randomid(16) }
+	});
+	syslog(LOG_INFO|LOG_AUTHPRIV, "luci: accepted persistent login for %s from %s",
+		urlencode(res.data?.username || "?"), http.getenv("REMOTE_ADDR") || "?");
+	closelog();
+
+	session_cookies_set(res.ubus_rpc_session, token);
+	resumed = session_retrieve(res.ubus_rpc_session);
+
+	return resumed;
+}
+
 function set_auth_required_plugins(session, plugin_ids) {
 	ubus.call("session", "set", {
 		ubus_rpc_session: session.sid,
@@ -558,6 +651,9 @@ function is_authenticated(auth) {
 		if (session)
 			return session;
 	}
+
+	if (length(filter(auth?.methods, m => match(m, /^cookie:/))))
+		return session_resume();
 
 	return null;
 }
@@ -750,19 +846,6 @@ function test_post_security(authtoken) {
 	return true;
 }
 
-function build_url(...path) {
-	let url = [ http.getenv('SCRIPT_NAME') ?? '' ];
-
-	for (let p in path)
-		if (match(p, /^[A-Za-z0-9_%.\/,;-]+$/))
-			push(url, '/', p);
-
-	if (length(url) == 1)
-		push(url, '/');
-
-	return join('', url);
-}
-
 function lookup(...segments) {
 	let node = menu_json();
 	let path = [];
@@ -910,6 +993,7 @@ function run_action(request_path, lang, tree, resolved, action) {
 
 dispatch = function(_http, path) {
 	http = _http;
+	resumed = null;
 
 	let version = determine_version();
 	let lang = determine_request_language();
@@ -931,6 +1015,7 @@ dispatch = function(_http, path) {
 			lookup,
 			menu_json,
 			build_url,
+			persistent_cookie_name,
 			randomid,
 			error404,
 			error500,
@@ -994,7 +1079,8 @@ dispatch = function(_http, path) {
 						auth_fields: auth_fields,
 						auth_message: auth_message,
 						auth_html: auth_html,
-						auth_assets: auth_assets
+						auth_assets: auth_assets,
+						persistent_offered: persistent_available()
 					};
 					let theme_sysauth = `themes/${basename(runtime.env.media)}/sysauth`;
 
@@ -1039,7 +1125,8 @@ dispatch = function(_http, path) {
 							auth_fields: auth_check.fields,
 							auth_message: auth_verify.message ?? auth_check.message,
 							auth_html: auth_check.html,
-							auth_assets: auth_check.assets
+							auth_assets: auth_check.assets,
+							persistent_offered: persistent_available()
 						};
 
 						let theme_sysauth = `themes/${basename(runtime.env.media)}/sysauth`;
@@ -1059,10 +1146,7 @@ dispatch = function(_http, path) {
 					set_auth_required_plugins(session, null);
 				}
 
-				let cookie_name = (http.getenv('HTTPS') == 'on') ? 'sysauth_https' : 'sysauth_http',
-				    cookie_secure = (http.getenv('HTTPS') == 'on') ? '; secure' : '';
-
-				http.header('Set-Cookie', `${cookie_name}=${session.sid}; path=${build_url()}; SameSite=strict; HttpOnly${cookie_secure}`);
+				session_cookies_set(session.sid, session_persist(session));
 
 				/*
 				 * Redirect to the requested path only. Without a path the

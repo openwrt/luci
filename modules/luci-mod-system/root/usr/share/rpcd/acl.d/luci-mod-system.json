@@ -220,5 +220,29 @@
 				"system": [ "reboot" ]
 			}
 		}
+	},
+
+	"luci-mod-system-persistent": {
+		"description": "Grant access to the user's own remembered logins",
+		"read": {
+			"ubus": {
+				"session": [ "persisted" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"session": [ "unpersist" ]
+			}
+		}
+	},
+
+	"luci-mod-system-persistent-all": {
+		"description": "Grant access to the remembered logins of all users",
+		"read": {
+			"persistent": [ "all-users" ]
+		},
+		"write": {
+			"persistent": [ "all-users" ]
+		}
 	}
 }

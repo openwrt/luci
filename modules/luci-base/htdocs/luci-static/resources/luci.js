@@ -2232,6 +2232,7 @@
 	let rpcBaseURL = null;
 	let sysFeatures = null;
 	let preloadClasses = null;
+	let sessionExpiryCheck = null;
 
 	/* "preload" builtin classes to make them available via require */
 	const classes = {
@@ -2688,6 +2689,21 @@
 		notifySessionExpiry() {
 			Poll.stop();
 
+			sessionExpiryCheck ??= fetch(LuCI.prototype.url('admin/session'), { credentials: 'same-origin', cache: 'no-store' })
+				.then(res => res.ok ? res.json() : null)
+				.then(session => {
+					if (session?.sessionid && session.sessionid != env.sessionid)
+						window.location.reload();
+					else
+						LuCI.prototype.showSessionExpiry();
+				})
+				.catch(() => LuCI.prototype.showSessionExpiry());
+
+			LuCI.prototype.raise('SessionError', 'Login session is expired');
+		},
+
+		/* private */
+		showSessionExpiry() {
 			classes.ui.showModal(_('Session expired'), [
 				E('div', { class: 'alert-message warning' },
 					_('A new login is required since the authentication session expired.')),
@@ -2700,8 +2716,6 @@
 						}
 					}, _('Log in…')))
 			]);
-
-			LuCI.prototype.raise('SessionError', 'Login session is expired');
 		},
 
 		/* private */
