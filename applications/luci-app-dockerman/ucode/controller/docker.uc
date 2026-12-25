@@ -236,6 +236,12 @@ let DockerController = {
 	docker_send: function(method, docker_path, docker_function, query_params, headers, haveFile) {
 		this.debug('docker_send called', method, docker_path, docker_function, query_params, headers, haveFile);
 
+		// Read-only accounts reach this controller too, for exports and downloads
+		if (method != 'GET' && dispatched?.readonly !== false) {
+			this.error_response(403, 'Access denied');
+			return;
+		}
+
 		if (!ds.is_valid_path(`${docker_path}${docker_function}`)) {
 			this.error_response(400, 'Invalid name');
 			return;
