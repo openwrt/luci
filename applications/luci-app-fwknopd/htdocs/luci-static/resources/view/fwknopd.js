@@ -4,6 +4,7 @@
 'require view';
 'require form';
 'require ui';
+'require uqr';
 'require tools.widgets as widgets';
 
 const domparser = new DOMParser();
@@ -216,22 +217,13 @@ const QrCodeValue = form.DummyValue.extend({
 			}, this));
 	},
 
-	qrEncodeSvg(qrcode) {
-		return fs.exec('/usr/bin/qrencode', ['--type', 'svg', '--inline', '-o', '-', qrcode])
-			.then(function(response) {
-				return response.stdout;
-			});
-	},
-
 	renderSvg(qrcode) {
-		if (qrcode)
-			return this.qrEncodeSvg(qrcode)
-				.then(function(rawsvg) {
-					return domparser.parseFromString(rawsvg, 'image/svg+xml')
-						.querySelector('svg');
-				});
-		else
+		if (!qrcode)
 			return Promise.resolve(null);
+
+		const rawsvg = uqr.renderSVG(qrcode, { border: 4, pixelSize: 4 });
+
+		return Promise.resolve(domparser.parseFromString(rawsvg, 'image/svg+xml').querySelector('svg'));
 	},
 });
 
