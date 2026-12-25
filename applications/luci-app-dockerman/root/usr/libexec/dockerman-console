@@ -1,0 +1,13 @@
+#!/bin/sh
+#
+# ttyd starts this for the console of a container:
+#   dockerman-console SOCKET UID CONTAINER COMMAND KEY
+#
+# ttyd lets in everybody who can reach its port and appends the arguments from
+# the address to the command. So the last one has to be the key that only the
+# page which asked for the console knows.
+
+read -r key < /var/run/dockerman-ttyd.key || exit 1
+[ "$#" = 5 ] && [ "$5" = "$key" ] || exit 1
+
+exec /usr/bin/docker -H "$1" exec -it ${2:+-u "$2"} "$3" "$4"

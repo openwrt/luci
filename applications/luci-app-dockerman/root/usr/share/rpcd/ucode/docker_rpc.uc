@@ -323,7 +323,9 @@ function run_ttyd(request) {
 	const sock_addr = ds.get_socket_dest();
 
 	/* Build the full command:
-	ttyd --writable -d 2 --once -p PORT docker -H unix://SOCKET exec -it [-u UID] CONTAINER CMD
+	ttyd --writable -d 2 --once --url-arg -p PORT dockerman-console unix://SOCKET UID CONTAINER CMD
+	which runs
+	docker -H unix://SOCKET exec -it [-u UID] CONTAINER CMD
 
 	if the socket is /var/run/docker.sock, prefix unix://
 
@@ -338,24 +340,30 @@ function run_ttyd(request) {
 	for (let i = 0; i < 20 && system(stop_cmd) == 0; i++)
 		sleep(50);
 
-	// Build ttyd argv
-	let ttyd_argv = [
-		'-q', '-d', '2', '--once', '--writable',
-		'-p', port,
-		'/usr/bin/docker', '-H', sock_str, 'exec', '-it'
-	];
-	if (uid && uid !== '') {
-		push(ttyd_argv, '-u', uid);
+	// Everybody who can reach the port gets to ttyd, so dockerman-console asks for a key.
+	// It is in a file because the list of processes shows the command line.
+	const key = hexenc(fs.readfile('/dev/urandom', 16));
+	const key_file = fs.open('/var/run/dockerman-ttyd.key', 'w', 0600);
+	if (length(key) != 32 || !key_file?.write(key + '\n') || !key_file.close()) {
+		return { error: 'Cannot store the key of the console' };
 	}
-	push(ttyd_argv, id, cmd);
+
+	// Build ttyd argv
+	const ttyd_argv = [
+		'-q', '-d', '2', '--once', '--writable', '--url-arg',
+		'-p', port,
+		'/usr/libexec/dockerman-console', sock_str, uid, id, cmd
+	];
 
 	// Start ttyd as background daemon
 	let start_cmd = ['start-stop-daemon', '-S', '-x', '/usr/bin/ttyd', '-a', 'ttyd', '-b', '-m', '-p', pid_file, '--'];
 	for (let arg in ttyd_argv)
 		push(start_cmd, arg);
-	system(start_cmd);
+	if (system(start_cmd) != 0) {
+		return { error: 'Cannot start ttyd' };
+	}
 
-	return { status: 'ttyd started' };
+	return { status: 'ttyd started', key };
 }
 
 // https://docs.docker.com/reference/api/engine/version/v1.47/
