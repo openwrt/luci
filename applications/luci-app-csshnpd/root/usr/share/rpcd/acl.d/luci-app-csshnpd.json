@@ -3,13 +3,21 @@
 		"description": "Grant UCI access for luci-app-csshnpd",
 		"read": {
 			"uci": [ "sshnpd" ],
+			"ubus": {
+				"file": ["stat"]
+			},
 			"file": {
-				"/usr/bin/at_enroll.sh": ["exec"],
-				"/root/.atsign/keys/*": ["stat"]
+				"/root/.atsign/keys/*": ["list"]
 			}
 		},
 		"write": {
-			"uci": [ "sshnpd" ]
+			"uci": [ "sshnpd" ],
+			"ubus": {
+				"file": ["exec"]
+			},
+			"file": {
+				"/usr/bin/at_enroll.sh": ["exec"]
+			}
 		}
 	}
 }
