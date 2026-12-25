@@ -9,7 +9,19 @@ function index()
 	entry( {"admin", "vpn", "openvpn", "basic"},    cbi("openvpn-basic"),    nil ).leaf = true
 	entry( {"admin", "vpn", "openvpn", "advanced"}, cbi("openvpn-advanced"), nil ).leaf = true
 	entry( {"admin", "vpn", "openvpn", "file"},     form("openvpn-file"),    nil ).leaf = true
-	entry( {"admin", "vpn", "openvpn", "upload"},   call("ovpn_upload"))
+	entry( {"admin", "vpn", "openvpn", "upload"},   post("ovpn_upload"))
+end
+
+-- Accounts with read access reach these pages as well
+function has_write_access()
+	local util = require("luci.util")
+	local rv   = util.ubus("session", "access", {
+		ubus_rpc_session = require("luci.dispatcher").context.authsession,
+		scope = "access-group", object = "luci-app-openvpn",
+		["function"] = "write"
+	})
+
+	return (type(rv) == "table" and rv.access == true)
 end
 
 function ovpn_upload()
@@ -19,6 +31,12 @@ function ovpn_upload()
 	local uci     = require("luci.model.uci").cursor()
 	local upload  = http.formvalue("ovpn_file")
 	local name    = http.formvalue("instance_name2")
+
+	if not has_write_access() then
+		http.status(403, "Forbidden")
+		http.write("Permission denied")
+		return
+	end
 
 	local basedir = "/etc/openvpn"
 	-- SECURITY FIX: Validate instance_name2 to prevent path traversal
