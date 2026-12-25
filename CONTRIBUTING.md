@@ -22,6 +22,14 @@ Not every LuCI account is root. The files in `root/usr/share/rpcd/acl.d/` of an 
 * Name complete command lines. A command without arguments allows every argument, and `*` also matches spaces, so it lets further options in. If a part of the command can change, call a small script that ignores its arguments and reads the value from UCI, like `luci-app-minidlna` does.
 * Test the pages also with an account that has only the permissions of your application. You can create one with `luci-app-acl`. Root gets the permissions of all installed packages, so a missing one does not show up there.
 
+## Values from outside
+
+Names of clients, SSIDs, file names, log lines and answers of other servers are chosen by somebody else. Treat settings and the arguments of RPC calls the same way. An account that may use only one application could otherwise run scripts in the browser of root or commands on the router.
+
+* LuCI inserts a string as HTML, for example in `E('span', value)`, in notifications, in dialogs and in table cells. Put it into an array, `E('span', [ value ])`, to insert it as text. An array alone has another meaning in a table cell, so use such an element or `'%h'.format(value)` there.
+* Start programs with an array of arguments, not with a string that a shell reads. Put `--` in front of a value that could start with `-`.
+* Check a value before it becomes part of a path, because `../` leaves the directory.
+
 ## AI policy
 
 This is the short version. [AI_POLICY.md](AI_POLICY.md) explains how to disclose, what your `Signed-off-by` covers, how to test and how the review bot fits in.

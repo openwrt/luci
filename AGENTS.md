@@ -32,6 +32,12 @@ the source of truth. Read them before you change anything.
   command lines. A command without arguments allows every argument, and `*`
   also matches spaces. Test the pages also with an account that has only the
   permissions of this application, not just as root.
+- Values from outside must not end up as HTML, in a command or in a path without
+  protection. That includes names of clients, SSIDs, file names, log lines,
+  settings and arguments of RPC calls. `E('span', value)` inserts HTML,
+  `E('span', [ value ])` inserts text. Use such an element in table cells too,
+  because a string is HTML there and an array alone has another meaning. Start
+  programs with an array of arguments, not with a string for the shell.
 - Test every changed page in a browser on a device or in QEMU before the human
   submits it. Report the OpenWrt, LuCI and browser versions, and never claim a
   test that did not run.
