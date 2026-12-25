@@ -34,19 +34,18 @@ return baseclass.extend({
 					info.state = "inactive";
 				}
 
-				info.name = "battery-" + dev.replace(" ", "-");
+				info.name = "battery-" + dev.replace(/ /g, "-");
 				ui.showIndicator(info.name, info.status, null, info.state);
-				if (typeof info.color != 'undefined') {
-					info.element = document.querySelector(`[data-indicator="${info.name}"]`);
-					info.element.innerHTML = `<span style="color:${info.color}">${info.status}</span>`;
-				}
+				info.element = document.querySelector(`[data-indicator="${info.name}"]`);
+				if (info.element)
+					info.element.style.color = info.color ?? '';
 
 				devices[dev] = info;
 			}
 
 			for (let dev in devices) {
 				if (!devs.hasOwnProperty(dev)) {
-					ui.hideIndicator('battery-%s'.format(dev));
+					ui.hideIndicator(devices[dev].name);
 					delete devices[dev];
 				}
 			}
