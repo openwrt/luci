@@ -1,0 +1,44 @@
+/* Right-to-left overrides, loaded for ar, fa, he and ur */
+html[dir="rtl"] body { direction: rtl; text-align: right; }
+html[dir="rtl"] .pull-right { float: left !important; }
+html[dir="rtl"] .pull-left { float: right !important; }
+
+/* header: brand and menu start from the right */
+html[dir="rtl"] header .brand { float: right; margin-left: 0; margin-right: -15px; }
+html[dir="rtl"] .nav { float: right; margin: 0 0 0 10px; }
+html[dir="rtl"] .nav > li { float: right; }
+html[dir="rtl"] header .pull-right { margin-left: 5px; margin-right: auto; }
+html[dir="rtl"] .dropdown-menu { left: auto; right: -9999px; }
+html[dir="rtl"] .dropdown:hover ul.dropdown-menu { left: auto; right: 0; }
+html[dir="rtl"] .dropdown-menu .dropdown-menu { left: auto; right: 159px; }
+html[dir="rtl"] header [data-indicator] { margin: .125em .4em .125em 0; }
+
+/* tables */
+html[dir="rtl"] .table .th, html[dir="rtl"] .table .td { text-align: right; unicode-bidi: plaintext; }
+html[dir="rtl"] .td.cbi-section-actions { text-align: left; }
+
+/* form rows */
+html[dir="rtl"] .cbi-value label.cbi-value-title { text-align: left; }
+html[dir="rtl"] .cbi-value-field { margin-left: 0; margin-right: 20px; }
+html[dir="rtl"] .cbi-page-actions { text-align: left; }
+html[dir="rtl"] .cbi-page-actions > :not([method="post"]):not(.cbi-button-apply):not(.cbi-button-negative):not(.cbi-button-save):not(.cbi-button-reset) { float: right; margin-right: 0; margin-left: .4em; }
+
+/* phones: keep the mobile.css spacing, mirrored */
+@media screen and (max-device-width: 600px) {
+	html[dir="rtl"] .cbi-value-field { margin: 0; }
+	html[dir="rtl"] header .nav { margin: 2px 0 2px 5px; }
+}
+
+/* park hidden tooltips off the right edge, a negative left would widen the page */
+html[dir="rtl"] .cbi-tooltip { left: 10000px; }
+
+/* progress bar labels */
+html[dir="rtl"] .cbi-progressbar::before { left: auto; right: 0; direction: ltr; unicode-bidi: plaintext; }
+
+/* keep code and inputs left-to-right */
+html[dir="rtl"] input, html[dir="rtl"] code, html[dir="rtl"] pre, html[dir="rtl"] textarea { direction: ltr; text-align: left; }
+
+/* swap alignment helpers */
+html[dir="rtl"] .left { text-align: right !important; }
+html[dir="rtl"] .right { text-align: left !important; }
+html[dir="rtl"] .table.cbi-section-table .td.cbi-section-table-cell { text-align: left; }
