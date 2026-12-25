@@ -12,7 +12,9 @@ LuCI can render translated strings as HTML, so a wrong or malicious translation 
 
 ## Application sources
 
-The sources of an application, including its JavaScript, its menu and ACL files and its translation template, live in this repository next to its Makefile. Do not fetch them from another repository or a release archive at build time. A version bump would then show only a new hash here, while the code and the translations inside the archive could change without any review. If you develop the application elsewhere, send each change here as a pull request.
+The sources of an application, including its JavaScript, its menu and ACL files and its translation template, live in this repository next to its Makefile. Do not fetch them from another repository or a release archive at build time. A version bump would then show only a new hash here, while the code and the translations inside the archive could change without any review.
+
+Applications and themes are developed here and not in a second repository that is synced from time to time. Such a sync puts many changes into one commit, so nobody can review it. It also brings back code that was changed here in the meantime, for example by a treewide commit, and nobody can repeat all these changes in every other repository. Send each change here as its own commit. If you need a copy elsewhere, update it from here and never the other way round.
 
 ## AI policy
 

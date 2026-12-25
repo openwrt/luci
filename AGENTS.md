@@ -26,6 +26,9 @@ the source of truth. Read them before you change anything.
   file, so that Weblate notices it.
 - Keep an application's sources in this repository next to its Makefile.
   Never fetch them at build time from another repository or a release archive.
+- Never sync an application or a theme from another repository. A sync puts
+  many changes into one commit and brings back code that was changed here in
+  the meantime. Submit each change as its own commit.
 - If the Makefile of a package you change sets `PKG_VERSION`, increment it.
 - Test every changed page in a browser on a device or in QEMU before the human
   submits it. Report the OpenWrt, LuCI and browser versions, and never claim a

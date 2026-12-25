@@ -14,6 +14,7 @@ MUST NOT:
 - Add merge commits to your PR - instead, rebase locally and force-push.
 - Change existing `*.po` files or add translated strings - instead, use Weblate.
 - Fetch the sources of an application from outside this repository at build time - instead, keep them next to its Makefile.
+- Sync an application or a theme from another repository - instead, develop it here and send each change as its own commit.
 
 MUST:
 - Increment any PKG_VERSION in the affected Makefile.
