@@ -50,10 +50,10 @@ return view.extend({
 		let title;
 
 		if (policy)
-			title = '%s <em>%s</em> <span>(%s: <em>%s</em>, %d %s, %.2mB %s)</span>'
+			title = '%s <em>%h</em> <span>(%s: <em>%s</em>, %d %s, %.2mB %s)</span>'
 				.format(_('Chain'), chain, _('Policy'), policy, packets, _('Packets'), bytes, _('Traffic'));
 		else
-			title = '%s <em>%s</em> <span class="references">(%d %s)</span>'
+			title = '%s <em>%h</em> <span class="references">(%d %s)</span>'
 				.format(_('Chain'), chain, references, _('References'));
 
 		if (!cdiv) {
@@ -171,7 +171,7 @@ return view.extend({
 					(outdev !== '*') ? E('span', { 'class': 'ifacebadge nowrap' }, [ outdev ]) : '*',
 					srcnet,
 					dstnet,
-					options,
+					'%h'.format(options),
 					[ comment, '%h'.format(comment) ]
 				]);
 
@@ -213,7 +213,7 @@ return view.extend({
 								'class': 'jump',
 								'data-num': num,
 								'click': this.handleJumpTarget
-							}, chain),
+							}, [ chain ]),
 							', %s #%d'.format(_('Rule'), num)
 						]));
 					}, this));
