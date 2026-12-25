@@ -1117,7 +1117,7 @@ return view.extend({
 					})
 					.catch((err) => {
 						// Display an error notification if loading the file list fails
-						pop(null, E('p', _('Failed to update file list: %s').format(err.message)), 'error');
+						pop(null, E('p', [ _('Failed to update file list: %s').format(err.message) ]), 'error');
 					});
 			} else if (tab === 'settings') {
 				// Load and display settings when the Settings tab is activated
@@ -1203,7 +1203,7 @@ return view.extend({
 					pop(null, E('p', _('The specified path does not appear to be a directory.')), 'error');
 				}
 			}).catch((err) => {
-				pop(null, E('p', _('Failed to access the specified path: %s').format(err.message)), 'error');
+				pop(null, E('p', [ _('Failed to access the specified path: %s').format(err.message) ]), 'error');
 			});
 		}
 	},
@@ -1327,7 +1327,7 @@ return view.extend({
 				if (statusInfo) {
 					statusInfo.textContent = _('File "%s" uploaded successfully.').format(file.name);
 				}
-				popTimeout(null, E('p', _('File "%s" uploaded successfully.').format(file.name)), 5000, 'info');
+				popTimeout(null, E('p', [ _('File "%s" uploaded successfully.').format(file.name) ]), 5000, 'info');
 				uploadedFiles++;
 				uploadNextFile(index + 1);
 			}).catch((err) => {
@@ -1337,7 +1337,7 @@ return view.extend({
 				if (statusInfo) {
 					statusInfo.textContent = _('Upload failed for file "%s": %s').format(file.name, err.message);
 				}
-				pop(null, E('p', _('Upload failed for file "%s": %s').format(file.name, err.message)), 'error');
+				pop(null, E('p', [ _('Upload failed for file "%s": %s').format(file.name, err.message) ]), 'error');
 				uploadNextFile(index + 1);
 			});
 		}
@@ -1388,7 +1388,7 @@ return view.extend({
 			if (res.code !== 0) {
 				return Promise.reject(new Error(res.stderr.trim()));
 			}
-			popTimeout(null, E('p', _('Directory "%s" created successfully.').format(trimmedDirName)), 5000, 'info');
+			popTimeout(null, E('p', [ _('Directory "%s" created successfully.').format(trimmedDirName) ]), 5000, 'info');
 			self.loadFileList(currentPath).then(() => {
 				self.initResizeableColumns();
 			});
@@ -1397,7 +1397,7 @@ return view.extend({
 			if (statusInfo) statusInfo.textContent = _('No directory selected.');
 			if (statusProgress) statusProgress.innerHTML = '';
 		}).catch((err) => {
-			pop(null, E('p', _('Failed to create directory "%s": %s').format(trimmedDirName, err.message)), 'error');
+			pop(null, E('p', [ _('Failed to create directory "%s": %s').format(trimmedDirName, err.message) ]), 'error');
 		});
 	},
 
@@ -1445,7 +1445,7 @@ return view.extend({
 			if (res.code !== 0) {
 				return Promise.reject(new Error(res.stderr.trim()));
 			}
-			popTimeout(null, E('p', _('File "%s" created successfully.').format(trimmedFileName)), 5000, 'info');
+			popTimeout(null, E('p', [ _('File "%s" created successfully.').format(trimmedFileName) ]), 5000, 'info');
 			self.loadFileList(currentPath).then(() => {
 				self.initResizeableColumns();
 			});
@@ -1454,7 +1454,7 @@ return view.extend({
 			if (statusInfo) statusInfo.textContent = _('No file selected.');
 			if (statusProgress) statusProgress.innerHTML = '';
 		}).catch((err) => {
-			pop(null, E('p', _('Failed to create file "%s": %s').format(trimmedFileName, err.message)), 'error');
+			pop(null, E('p', [ _('Failed to create file "%s": %s').format(trimmedFileName, err.message) ]), 'error');
 		});
 	},
 
@@ -1527,7 +1527,7 @@ return view.extend({
 		const promises = [];
 		selectedItems.forEach((filePath) => {
 			promises.push(fs.remove(filePath).catch((err) => {
-				pop(null, E('p', _('Failed to delete %s: %s').format(filePath, err.message)), 'error');
+				pop(null, E('p', [ _('Failed to delete %s: %s').format(filePath, err.message) ]), 'error');
 			}));
 		});
 		Promise.all(promises).then(() => {
@@ -1538,7 +1538,7 @@ return view.extend({
 				self.initResizeableColumns();
 			});
 		}).catch((err) => {
-			pop(null, E('p', _('Failed to delete selected files and directories: %s').format(err.message)), 'error');
+			pop(null, E('p', [ _('Failed to delete selected files and directories: %s').format(err.message) ]), 'error');
 		});
 	},
 
@@ -1624,7 +1624,7 @@ return view.extend({
 							self.handleFileClick(fullPath, event.altKey ? 'hex' : 'text');
 						}
 					}
-				}, file?.target ? `${file.name} → ${file.target?.name}` : file.name);
+				}, [ file?.target ? `${file.name} → ${file.target?.name}` : file.name ]);
 
 				const actions = [];
 				const checkbox = E('input', {
@@ -1705,7 +1705,7 @@ return view.extend({
 
 						default:
 							// Support future dynamically-added columns
-							td = E('td', {}, file[col] ?? '');
+							td = E('td', {}, [ file[col] ?? '' ]);
 							break;
 					}
 
@@ -1729,7 +1729,7 @@ return view.extend({
 			self.updateDeleteSelectedButton();
 			return Promise.resolve();
 		}).catch((err) => {
-			pop(null, E('p', _('Failed to load file list: %s').format(err.message)), 'error');
+			pop(null, E('p', [ _('Failed to load file list: %s').format(err.message) ]), 'error');
 			return Promise.reject(err);
 		});
 	},
@@ -1927,7 +1927,7 @@ return view.extend({
 			})
 			.catch(err => {
 				// Handle errors during file reading
-				pop(null, E('p', _('Failed to open file: %s').format(err.message)), 'error');
+				pop(null, E('p', [ _('Failed to open file: %s').format(err.message) ]), 'error');
 			});
 	},
 	// Adjust padding for line numbers in the editor
@@ -1962,7 +1962,7 @@ return view.extend({
 				a.remove();
 				window.URL.revokeObjectURL(url);
 			}).catch((err) => {
-				pop(null, E('p', _('Failed to download file "%s": %s').format(fileName, err.message)), 'error');
+				pop(null, E('p', [ _('Failed to download file "%s": %s').format(fileName, err.message) ]), 'error');
 			});
 	},
 
@@ -1975,7 +1975,7 @@ return view.extend({
 
 		if (confirm(_('Are you sure you want to delete this %s: "%s"?').format(itemTypeLabel, itemName))) {
 			fs.remove(filePath).then(() => {
-				popTimeout(null, E('p', _('Successfully deleted %s: "%s".').format(itemTypeLabel, itemName)), 5000, 'info');
+				popTimeout(null, E('p', [ _('Successfully deleted %s: "%s".').format(itemTypeLabel, itemName) ]), 5000, 'info');
 				self.loadFileList(currentPath).then(() => {
 					self.initResizeableColumns();
 				});
@@ -1984,7 +1984,7 @@ return view.extend({
 					statusInfo.textContent = _('Deleted %s: "%s".').format(itemTypeLabel, itemName);
 				}
 			}).catch((err) => {
-				pop(null, E('p', _('Failed to delete %s "%s": %s').format(itemTypeLabel, itemName, err.message)), 'error');
+				pop(null, E('p', [ _('Failed to delete %s "%s": %s').format(itemTypeLabel, itemName, err.message) ]), 'error');
 			});
 		}
 	},
@@ -2089,15 +2089,15 @@ return view.extend({
 				if (res.code !== 0) {
 					return Promise.reject(new Error(res.stderr.trim()));
 				}
-				popTimeout(null, E('p', _('Successfully duplicated %s "%s" as "%s".').format(_('item'), fileInfo.name, newName)), 5000, 'info');
+				popTimeout(null, E('p', [ _('Successfully duplicated %s "%s" as "%s".').format(_('item'), fileInfo.name, newName) ]), 5000, 'info');
 				self.loadFileList(currentPath).then(() => {
 					self.initResizeableColumns();
 				});
 			}).catch((err) => {
-				pop(null, E('p', _('Failed to duplicate %s "%s": %s').format(_('item'), fileInfo.name, err.message)), 'error');
+				pop(null, E('p', [ _('Failed to duplicate %s "%s": %s').format(_('item'), fileInfo.name, err.message) ]), 'error');
 			});
 		}).catch((err) => {
-			pop(null, E('p', _('Failed to get file list: %s').format(err.message)), 'error');
+			pop(null, E('p', [ _('Failed to get file list: %s').format(err.message) ]), 'error');
 		});
 	},
 
@@ -2183,18 +2183,18 @@ return view.extend({
 					if (statusInfo) {
 						statusInfo.textContent = _('File "%s" uploaded successfully.').format(fileName);
 					}
-					popTimeout(null, E('p', _('File "%s" uploaded successfully.').format(fileName)), 5000, 'info');
+					popTimeout(null, E('p', [ _('File "%s" uploaded successfully.').format(fileName) ]), 5000, 'info');
 					return self.loadFileList(currentPath).then(() => {
 						self.initResizeableColumns();
 					});
 				}).catch((err) => {
-					pop(null, E('p', _('Failed to apply permissions to file "%s": %s').format(fileName, err.message)), 'error');
+					pop(null, E('p', [ _('Failed to apply permissions to file "%s": %s').format(fileName, err.message) ]), 'error');
 				});
 			} else {
 				if (statusInfo) {
 					statusInfo.textContent = _('File "%s" uploaded successfully.').format(fileName);
 				}
-				popTimeout(null, E('p', _('File "%s" uploaded successfully.').format(fileName)), 5000, 'info');
+				popTimeout(null, E('p', [ _('File "%s" uploaded successfully.').format(fileName) ]), 5000, 'info');
 				return self.loadFileList(currentPath).then(() => {
 					self.initResizeableColumns();
 				});
@@ -2206,7 +2206,7 @@ return view.extend({
 			if (statusInfo) {
 				statusInfo.textContent = _('Failed to save file "%s": %s').format(fileName, err.message);
 			}
-			pop(null, E('p', _('Failed to save file "%s": %s').format(fileName, err.message)), 'error');
+			pop(null, E('p', [ _('Failed to save file "%s": %s').format(fileName, err.message) ]), 'error');
 		});
 	},
 
@@ -2226,7 +2226,7 @@ return view.extend({
 				pop(null, E('p', _('The symlink points to an unsupported type.')), 'error');
 			}
 		}).catch((err) => {
-			pop(null, E('p', _('Failed to access symlink target: %s').format(err.message)), 'error');
+			pop(null, E('p', [ _('Failed to access symlink target: %s').format(err.message) ]), 'error');
 		});
 		const statusInfo = document.getElementById('status-info');
 		if (statusInfo) {
@@ -2332,7 +2332,7 @@ return view.extend({
 					}
 				});
 			});
-			statusInfo.appendChild(E('span', {}, _('Editing %s: "%s"').format(_('item'), fileInfo.name)));
+			statusInfo.appendChild(E('span', {}, [ _('Editing %s: "%s"').format(_('item'), fileInfo.name) ]));
 			statusInfo.appendChild(nameInput);
 			statusInfo.appendChild(permsInput);
 			statusInfo.appendChild(ownerInput);
@@ -2377,7 +2377,7 @@ return view.extend({
 			});
 		});
 		promise.then(() => {
-			popTimeout(null, E('p', _('Changes to %s "%s" uploaded successfully.').format(_('item'), newItemName)), 5000, 'info');
+			popTimeout(null, E('p', [ _('Changes to %s "%s" uploaded successfully.').format(_('item'), newItemName) ]), 5000, 'info');
 			self.loadFileList(currentPath).then(() => {
 				self.initResizeableColumns();
 			});
@@ -2386,7 +2386,7 @@ return view.extend({
 			if (statusInfo) statusInfo.textContent = _('No item selected.');
 			if (statusProgress) statusProgress.innerHTML = '';
 		}).catch((err) => {
-			pop(null, E('p', _('Failed to save changes to %s "%s": %s').format(_('item'), newItemName, err.message)), 'error');
+			pop(null, E('p', [ _('Failed to save changes to %s "%s": %s').format(_('item'), newItemName, err.message) ]), 'error');
 		});
 	},
 
@@ -2436,7 +2436,7 @@ return view.extend({
 					editorContainer.style.height = editorSizes.height + 'px';
 				}
 			}).catch((err) => {
-				pop(null, E('p', _('Failed to save settings: %s').format(err.message)), 'error');
+				pop(null, E('p', [ _('Failed to save settings: %s').format(err.message) ]), 'error');
 			});
 	},
 
@@ -2681,7 +2681,7 @@ return view.extend({
 			try {
 				self.fileContent = decoder.decode(self.fileData);
 			} catch (error) {
-				pop(null, E('p', _('Failed to decode file data to text: %s').format(error.message)), 'error');
+				pop(null, E('p', [ _('Failed to decode file data to text: %s').format(error.message) ]), 'error');
 				return; // Abort the toggle if decoding fails
 			}
 			self.editorMode = 'text';
