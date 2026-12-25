@@ -90,11 +90,17 @@
 			"cgi-io": [ "exec" ],
 			"file": {
 				"/usr/sbin/nft --terse --json list ruleset": [ "exec" ],
-				"/usr/sbin/iptables --line-numbers -w -nvxL -t *": [ "exec" ],
-				"/usr/sbin/ip6tables --line-numbers -w -nvxL -t *": [ "exec" ],
+				"/usr/sbin/iptables --line-numbers -w -nvxL -t filter": [ "exec" ],
+				"/usr/sbin/iptables --line-numbers -w -nvxL -t nat": [ "exec" ],
+				"/usr/sbin/iptables --line-numbers -w -nvxL -t mangle": [ "exec" ],
+				"/usr/sbin/iptables --line-numbers -w -nvxL -t raw": [ "exec" ],
+				"/usr/sbin/ip6tables --line-numbers -w -nvxL -t filter": [ "exec" ],
+				"/usr/sbin/ip6tables --line-numbers -w -nvxL -t nat": [ "exec" ],
+				"/usr/sbin/ip6tables --line-numbers -w -nvxL -t mangle": [ "exec" ],
+				"/usr/sbin/ip6tables --line-numbers -w -nvxL -t raw": [ "exec" ],
 				"/usr/sbin/ip6tables": [ "list" ],
-				"/usr/sbin/iptables-save": [ "exec" ],
-				"/usr/sbin/ip6tables-save": [ "exec" ]
+				"/usr/sbin/iptables-save -c": [ "exec" ],
+				"/usr/sbin/ip6tables-save -c": [ "exec" ]
 			},
 			"ubus": {
 				"file": [ "stat" ]
