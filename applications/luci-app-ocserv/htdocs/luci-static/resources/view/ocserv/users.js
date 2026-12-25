@@ -2,21 +2,15 @@
 'require form';
 'require fs';
 'require ui';
-'require rpc';
 'require view';
 'require uci';
+'require ocserv.service as service';
 
 /* OpenConnect VPN JavaScript for LuCI 
    Converted from Lua to JavaScript by @systemcrash
    Copyright 2014 Nikos Mavrogiannopoulos <n.mavrogiannopoulos@gmail.com>
    Licensed to the public under the Apache License 2.0.
 */
-
-const callRcInit = rpc.declare({
-	object: 'rc',
-	method: 'init',
-	params: [ 'name', 'action' ],
-});
 
 return view.extend({
 	load() {
@@ -91,7 +85,7 @@ return view.extend({
 
 	render([occtl_output]) {
 		const users = this.parseUsers(occtl_output);
-		const auth_method = uci.get('ocserv', 'config', 'auth');
+		const auth_method = uci.get('ocserv', 'config', 'auth') || 'plain';
 
 		const m = new form.Map('ocserv', _('OpenConnect VPN'));
 
@@ -113,18 +107,24 @@ return view.extend({
 			o = s.option(form.Value, 'password', _('Password'));
 			o.password = true;
 			o.rmempty = false;
-			
-			// Custom write to handle password encryption
+
+			// ocserv compares with a hash, so encrypt a new password
 			o.write = function(section_id, formvalue) {
-				// Check if password is already hashed (starts with $)
-				if (formvalue.match(/^\$\d+\$/)) {
+				if (/^\$\d+\$/.test(formvalue))
 					return form.Value.prototype.write.call(this, section_id, formvalue);
-				} else {
-					// For new passwords, we'll store them as-is and let ocserv handle hashing
-					// In production, you might want to hash client-side or via RPC
-					return form.Value.prototype.write.call(this, section_id, formvalue);
-				}
+
+				return fs.exec('/usr/libexec/ocserv-hash', [ formvalue ]).then((res) => {
+					if (res.code !== 0 || !res.stdout)
+						throw new Error(res.stderr);
+
+					return form.Value.prototype.write.call(this, section_id, res.stdout.trim());
+				}).catch((e) => {
+					throw new Error(_('Unable to encrypt plaintext password: %s').format(e.message));
+				});
 			};
+		} else {
+			// Nothing to save without this table
+			this.handleSave = this.handleSaveApply = this.handleReset = null;
 		}
 
 		// Active Users section
@@ -194,18 +194,5 @@ return view.extend({
 		return m.render();
 	},
 
-	// handleSave(ev) {
-	// 	return this.super('handleSave', [ev]).then(() => {
-	// 		// Restart ocserv after user changes
-	// 		return callRcInit('ocserv', 'restart');
-	// 	}).then(() => {
-	// 		ui.addNotification(null, E('p', _('Configuration saved and ocserv restarted.')), 'info');
-	// 	}).catch(function(e) {
-	// 		ui.addNotification(null, E('p', _('Failed to restart ocserv: %s').format(e.message)), 'error');
-	// 	});
-	// }
-	handleSave: null,
-	handleSaveApply: null,
-	handleReset: null,
-
+	handleSaveApply: service.handleSaveApply
 });

@@ -19,7 +19,8 @@
 		"write": {
 			"file": {
 				"/etc/ocserv/ocserv.conf.template": [ "write" ],
-				"/usr/bin/occtl disconnect id *": ["exec"]
+				"/usr/bin/occtl disconnect id *": ["exec"],
+				"/usr/libexec/ocserv-hash *": ["exec"]
 			},
 			"ubus": {
 				"file": [ "write", "exec" ],
