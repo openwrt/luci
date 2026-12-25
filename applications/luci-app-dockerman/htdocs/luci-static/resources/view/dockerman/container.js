@@ -1732,8 +1732,8 @@ return dm2.dv.extend({
 		.then((response) => {
 			if (connectBtn) connectBtn.disabled = false;
 
-			if (response?.code >= 300) {
-				const errorMsg = response?.body?.error || response?.body?.message || _('Failed to start console');
+			if (!response?.key) {
+				const errorMsg = response?.error || _('Failed to start console');
 				view.showNotification(_('Error'), errorMsg, 7000, 'error');
 				return false;
 			}
@@ -1751,7 +1751,7 @@ return dm2.dv.extend({
 
 						setTimeout(() => {
 							const protocol = window.location.protocol === 'https:' ? 'https' : 'http';
-							const ttydUrl = `${protocol}://${window.location.hostname}:${port}`;
+							const ttydUrl = `${protocol}://${window.location.hostname}:${port}/?arg=${response.key}`;
 
 							// Test connection with a simple HEAD request
 							fetch(ttydUrl, { method: 'HEAD', mode: 'no-cors' })
