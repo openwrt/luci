@@ -331,8 +331,12 @@ function run_ttyd(request) {
 	*/
 	const sock_str = index(sock_addr, '/') != -1 && index(sock_addr, 'unix://') == -1 ? 'unix://' + sock_addr : sock_addr;
 
-	// Stop any existing ttyd
-	system(['start-stop-daemon', '-K', '-q', '-x', '/usr/bin/ttyd']);
+	// Stop our previous ttyd, but no other one like the service of luci-app-ttyd.
+	// Wait for its end, because start-stop-daemon starts nothing while it still runs.
+	const pid_file = '/var/run/dockerman-ttyd.pid';
+	const stop_cmd = ['start-stop-daemon', '-K', '-q', '-x', '/usr/bin/ttyd', '-p', pid_file];
+	for (let i = 0; i < 20 && system(stop_cmd) == 0; i++)
+		sleep(50);
 
 	// Build ttyd argv
 	let ttyd_argv = [
@@ -346,7 +350,7 @@ function run_ttyd(request) {
 	push(ttyd_argv, id, cmd);
 
 	// Start ttyd as background daemon
-	let start_cmd = ['start-stop-daemon', '-S', '-x', '/usr/bin/ttyd', '-a', 'ttyd', '-b', '--'];
+	let start_cmd = ['start-stop-daemon', '-S', '-x', '/usr/bin/ttyd', '-a', 'ttyd', '-b', '-m', '-p', pid_file, '--'];
 	for (let arg in ttyd_argv)
 		push(start_cmd, arg);
 	system(start_cmd);
