@@ -63,7 +63,7 @@ return baseclass.extend({
 				'';
 
 			return [
-				rule.host_hint || _('Unknown'),
+				'%h'.format(rule.host_hint || _('Unknown')),
 				rule.intaddr,
 				rule.intport,
 				rule.extport,
