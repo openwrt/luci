@@ -36,7 +36,7 @@ return view.extend({
 		for (let network in dawnNetworkData) {
 			
 			body.appendChild(
-				E('h3', 'SSID: ' + network)
+				E('h3', [ 'SSID: ' + network ])
 			);
 
 			let ap_table = E('table', { 'class': 'table cbi-section-table' }, [
@@ -79,8 +79,8 @@ return view.extend({
 				cbi_update_table(client_table[ap[0]], clients, E('em', _('No clients connected.')));
 			
 				return [
-					ap[1].hostname,
-					ap[1].iface,
+					'%h'.format(ap[1].hostname),
+					'%h'.format(ap[1].iface),
 					ap[0],
 					dawn.getFormattedNumber(ap[1].channel_utilization, 2, 2.55) + '%',
 					dawn.getFormattedNumber(ap[1].freq, 3, 1000) + ' GHz (' + _('Channel') + ': ' + dawn.getChannelFromFrequency(ap[1].freq) + ')',
