@@ -14,6 +14,14 @@ LuCI can render translated strings as HTML, so a wrong or malicious translation 
 
 The sources of an application, including its JavaScript, its menu and ACL files and its translation template, live in this repository next to its Makefile. Do not fetch them from another repository or a release archive at build time. A version bump would then show only a new hash here, while the code and the translations inside the archive could change without any review. If you develop the application elsewhere, send each change here as a pull request.
 
+## Permissions of limited accounts
+
+Not every LuCI account is root. The files in `root/usr/share/rpcd/acl.d/` of an application decide what a limited account may do, and everything they allow runs as root.
+
+* Put only what the pages need to show data into `read`. Everything that changes something belongs in `write`.
+* Name complete command lines. A command without arguments allows every argument, and `*` also matches spaces, so it lets further options in. If a part of the command can change, call a small script that ignores its arguments and reads the value from UCI, like `luci-app-minidlna` does.
+* Test the pages also with an account that has only the permissions of your application. You can create one with `luci-app-acl`. Root gets the permissions of all installed packages, so a missing one does not show up there.
+
 ## AI policy
 
 This is the short version. [AI_POLICY.md](AI_POLICY.md) explains how to disclose, what your `Signed-off-by` covers, how to test and how the review bot fits in.
