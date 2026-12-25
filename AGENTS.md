@@ -27,6 +27,11 @@ the source of truth. Read them before you change anything.
 - Keep an application's sources in this repository next to its Makefile.
   Never fetch them at build time from another repository or a release archive.
 - If the Makefile of a package you change sets `PKG_VERSION`, increment it.
+- In the files in `acl.d`, put only what the pages need to show data into
+  `read`, and everything that changes something into `write`. Name complete
+  command lines. A command without arguments allows every argument, and `*`
+  also matches spaces. Test the pages also with an account that has only the
+  permissions of this application, not just as root.
 - Test every changed page in a browser on a device or in QEMU before the human
   submits it. Report the OpenWrt, LuCI and browser versions, and never claim a
   test that did not run.
