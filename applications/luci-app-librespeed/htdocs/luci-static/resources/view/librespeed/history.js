@@ -45,16 +45,19 @@ return view.extend({
 	iface: '',
 	def: null,
 	page: 0,
+	requests: 0,
 
 	/* Which entries come back -- and at which resolution -- is the server's
 	 * decision, so every range switch is a fetch rather than a client-side
 	 * filter over one download. The previous window of the same length is
-	 * fetched alongside, so the summary can say how this period compares. */
+	 * fetched alongside, so the summary can say how this period compares.
+	 * Resolves to false when the reply came too late and was dropped. */
 	fetch() {
 		const now = Math.floor(Date.now() / 1000);
 		/* Zero, not undefined: the rpcd argument is typed as an integer and a
 		 * null would fail validation rather than mean "everything". */
 		const from = this.range ? now - this.range : 0;
+		const request = ++this.requests;
 
 		return Promise.all([
 			callHistory(from).catch(() => ({})),
@@ -62,6 +65,10 @@ return view.extend({
 				? callHistory(now - 2 * this.range, now - this.range).catch(() => ({}))
 				: Promise.resolve({})
 		]).then(L.bind(function(data) {
+			/* A long range may arrive after a short one that was picked later. */
+			if (request != this.requests)
+				return false;
+
 			this.entries = lscommon.byTime(data[0].entries);
 			this.resolution = data[0].resolution || 'raw';
 			this.prevEntries = lscommon.byTime(data[1].entries);
@@ -70,6 +77,8 @@ return view.extend({
 			 * message down to its newest entries and says so. */
 			this.truncated = data[0].truncated === true;
 			this.prevTruncated = data[1].truncated === true;
+
+			return true;
 		}, this));
 	},
 
@@ -425,7 +434,11 @@ return view.extend({
 					this.range = +v;
 					this.page = 0;
 					renderControls();
-					return this.fetch().then(L.bind(function() {
+					return this.fetch().then(L.bind(function(fresh) {
+						/* Drawing again would close a filter that is open. */
+						if (!fresh)
+							return;
+
 						renderControls();
 						this.redraw();
 					}, this));
