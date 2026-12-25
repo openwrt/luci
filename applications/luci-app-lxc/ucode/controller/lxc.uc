@@ -27,6 +27,15 @@ function is_valid_lxc_template(value) {
 	return type(value) == 'string' && match(value, /^.+:.+$/) != null;
 }
 
+// Accounts with read access reach this controller as well
+function deny_read_only() {
+	if (dispatched?.readonly === false)
+		return false;
+
+	http.status(403, 'Forbidden');
+	return true;
+}
+
 function statfs(path) {
 	let p = fs.popen('df -kP ' + path);
 	p.read('line');               // header
@@ -69,6 +78,9 @@ const LXCController = {
 	},
 
 	lxc_create: function(lxc_name, lxc_template) {
+		if (deny_read_only())
+			return;
+
 		http.prepare_content('text/plain');
 		if (!is_valid_lxc_name(lxc_name)) {
 			return;
@@ -92,6 +104,9 @@ const LXCController = {
 	},
 
 	lxc_action: function(lxc_action, lxc_name) {
+		if (lxc_action != 'list' && deny_read_only())
+			return;
+
 		let ubus = connect();
 		let data = ubus.call('lxc', lxc_action, { name: lxc_name });
 		ubus.disconnect();
@@ -148,6 +163,9 @@ const LXCController = {
 	},
 
 	lxc_configuration_set: function(lxc_name) {
+		if (deny_read_only())
+			return;
+
 		http.prepare_content('text/plain');
 
 		// Re-validate before fs.writefile as lxc_name,
