@@ -1,22 +1,14 @@
 'use strict';
 'require form';
 'require fs';
-'require rpc';
 'require view';
-'require uci';
-'require ui';
+'require ocserv.service as service';
 
 /* OpenConnect VPN JavaScript for LuCI 
    Converted from Lua to JavaScript by @systemcrash
    Copyright 2014 Nikos Mavrogiannopoulos <n.mavrogiannopoulos@gmail.com>
    Licensed to the public under the Apache License 2.0.
 */
-
-const callRcInit = rpc.declare({
-	object: 'rc',
-	method: 'init',
-	params: [ 'name', 'action' ],
-});
 
 return view.extend({
 	load() {
@@ -156,7 +148,7 @@ return view.extend({
 			_('Edit the template that is used for generating the ocserv configuration.'));
 		o.rows = 20;
 		o.monospace = true;
-		o.cfgvalue = function(section_id) {
+		o.load = function(section_id) {
 			return L.resolveDefault(fs.read('/etc/ocserv/ocserv.conf.template'), '');
 		};
 		o.write = function(section_id, formvalue) {
@@ -178,42 +170,5 @@ return view.extend({
 		return m.render();
 	},
 
-	addFooter() {
-		// Override to add custom behavior after form render
-	},
-
-	handleSave(ev) {
-		return this.super('handleSave', [ev]).then(() => {
-			// Reload occtl after save
-			return L.resolveDefault(fs.exec('/usr/bin/occtl', ['reload']), null);
-		});
-	},
-
-	handleSaveApply(ev) {
-		return this.handleSave(ev).then(() => {
-			// Get the enable flag value
-			const mapNode = document.querySelector('[data-name="ocserv"]');
-			if (!mapNode) return;
-
-			return uci.load('ocserv').then(() => {
-				const enable = uci.get('ocserv', 'config', 'enable');
-				
-				if (enable === '0') {
-					return Promise.all([
-						callRcInit('ocserv', 'stop'),
-						callRcInit('ocserv', 'disable')
-					]);
-				} else {
-					return Promise.all([
-						callRcInit('ocserv', 'enable'),
-						callRcInit('ocserv', 'restart')
-					]);
-				}
-			});
-		}).then(() => {
-			ui.addNotification(null, E('p', _('Configuration has been applied.')), 'info');
-		}).catch(function(e) {
-			ui.addNotification(null, E('p', _('Failed to apply configuration: %s').format(e.message)), 'error');
-		});
-	}
+	handleSaveApply: service.handleSaveApply
 });
