@@ -1,0 +1,7 @@
+#!/bin/sh
+# Prints the hash of a password in the form that ocserv expects.
+
+file=$(mktemp) || exit 1
+trap 'rm -f "$file"' EXIT
+
+printf '%s\n' "$1" | ocpasswd -c "$file" user && cut -d : -f 3 "$file"
