@@ -990,7 +990,7 @@ const dv = view.extend({
 	/**
 	 * Flexible file/URI transfer with progress tracking and API preference
 	 * @param {Object} options - Upload configuration
-	 * @param {string} [options.method] - method to use: POST, PUT, etc
+	 * @param {string} [options.method] - method to use for the docker API: POST, PUT, etc
 	 * @param {string} [options.commandCPath] - controller API endpoint path (e.g. '/images/load')
 	 * @param {string} [options.commandDPath] - docker API endpoint path (e.g. '/images/load')
 	 * @param {string} [options.commandTitle] - Title for the command modal
@@ -1051,11 +1051,13 @@ const dv = view.extend({
 
 		// Prefer JS API if available, else fallback to controller
 		let destUrl = `${this.dockerman_url}${commandCPath}${query_str}`;
+		let destMethod = 'POST'; // the controller knows the method for the Docker API
 		let useRawFile = false;
 		try {
 			const [ok, host] = await apiReady;
 			if (ok && host) {
 				destUrl = host + commandDPath + query_str;
+				destMethod = method;
 				useRawFile = true;
 			}
 		} catch { }
@@ -1158,9 +1160,9 @@ const dv = view.extend({
 		});
 
 		if (noFileUpload) {
-			this.handleURLOnlyForm(xhr, method, params, destUrl);
+			this.handleURLOnlyForm(xhr, destMethod, params, destUrl);
 		} else {
-			this.handleFileUploadForm(xhr, method, getFormData, destUrl, commandPath, useRawFile);
+			this.handleFileUploadForm(xhr, destMethod, getFormData, destUrl, commandPath, useRawFile);
 		}
 	},
 
