@@ -685,8 +685,10 @@ return view.extend({
 					break;
 
 		if (mac !== '00:00:00:00:00:00') {
-			this.kpi(tooltip.querySelector('#bubble-hostname'), name);
-			this.kpi(tooltip.querySelector('#bubble-vendor'), this.oui(mac));
+			const vendor = this.oui(mac);
+
+			this.kpi(tooltip.querySelector('#bubble-hostname'), name ? '%h'.format(name) : null);
+			this.kpi(tooltip.querySelector('#bubble-vendor'), vendor ? '%h'.format(vendor) : null);
 		}
 		else {
 			this.kpi(tooltip.querySelector('#bubble-hostname'));
