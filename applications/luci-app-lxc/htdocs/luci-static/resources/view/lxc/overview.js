@@ -46,6 +46,13 @@ return view.extend({
 			}
 		}
 
+		/* Changes are only accepted with the token of the session */
+		function lxc_post(path) {
+			return request.post(L.url('admin/services/lxc/' + path), 'token=' + encodeURIComponent(L.env.token), {
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+			});
+		}
+
 		function lxc_create() {
 			const lxc_name     = div_create.querySelector('#tx_name').value.replace(/[\s!@#$%^&*()+=[\]{};':'\\|,<>/?]/g,'');
 			const lxc_template = div_create.querySelector('#s_template').value;
@@ -68,7 +75,7 @@ return view.extend({
 
 			loading(loader_add);
 
-			request.get(`/cgi-bin/luci/admin/services/lxc/lxc_create/${lxc_name}/${lxc_template}`).then(function(res) {
+			lxc_post('lxc_create/%s/%s'.format(encodeURIComponent(lxc_name), encodeURIComponent(lxc_template))).then(function(res) {
 				bt_create.disabled = false;
 				loading(loader_add, 0);
 
@@ -152,7 +159,7 @@ return view.extend({
 			if (action == 'stop') {
 				loading(loader);
 
-				request.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name))).then(function(res) {
+				lxc_post('lxc_action/%h/%h'.format(action, lxc_name)).then(function(res) {
 					const ec = res_json(res);
 
 					loading(loader, 0);
@@ -167,7 +174,7 @@ return view.extend({
 			else if (action == 'start') {
 				loading(loader);
 
-				request.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name))).then(function(res) {
+				lxc_post('lxc_action/%h/%h'.format(action, lxc_name)).then(function(res) {
 					const data = res_json(res);
 
 					loading(loader, 0);
@@ -194,7 +201,7 @@ return view.extend({
 				}
 				loading(loader);
 
-				request.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(action, lxc_name))).then(function(res) {
+				lxc_post('lxc_action/%h/%h'.format(action, lxc_name)).then(function(res) {
 					const ec = res_json(res);
 
 					loading(loader, 0);
@@ -282,7 +289,7 @@ return view.extend({
 
 					loading(loader);
 
-					request.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name))).then(function(res) {
+					lxc_post('lxc_action/%h/%h'.format(option, lxc_name)).then(function(res) {
 						const ec = res_json(res);
 
 						loading(loader, 0)
@@ -301,7 +308,7 @@ return view.extend({
 
 					loading(loader);
 
-					request.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name))).then(function(res) {
+					lxc_post('lxc_action/%h/%h'.format(option, lxc_name)).then(function(res) {
 						const ec = res_json(res);
 
 						loading(loader, 0);
@@ -324,7 +331,7 @@ return view.extend({
 
 					loading(loader);
 
-					request.get(L.url('admin/services/lxc/lxc_action/%h/%h'.format(option, lxc_name))).then(function(res) {
+					lxc_post('lxc_action/%h/%h'.format(option, lxc_name)).then(function(res) {
 						const ec = res_json(res);
 
 						loading(loader, 0)
