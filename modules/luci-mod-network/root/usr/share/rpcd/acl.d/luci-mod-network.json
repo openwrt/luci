@@ -68,6 +68,7 @@
 	"luci-mod-network-diagnostics": {
 		"description": "Grant access to network diagnostic tools",
 		"read": {
+			"cgi-io": [ "exec" ],
 			"file": {
 				"/bin/ping": [ "exec" ],
 				"/bin/ping6": [ "exec", "list" ],
