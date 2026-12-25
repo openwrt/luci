@@ -238,7 +238,7 @@ return dm2.dv.extend({
 					actionDisplay,
 					view.objectToText(event.Actor),
 					event.scope || ''
-				];
+				].map(cell => '%h'.format(cell));
 			});
 
 			const output = JSON.stringify(ev_array, null, 2);
@@ -319,7 +319,7 @@ return dm2.dv.extend({
 				},
 				onError: (err) => {
 					view.tableSection.innerHTML = '';
-					view.tableSection.appendChild(E('em', { 'style': 'color: red;' }, _('Failed to load events: %s').format(err?.message || err)));
+					view.tableSection.appendChild(E('em', { 'style': 'color: red;' }, [ _('Failed to load events: %s').format(err?.message || err) ]));
 				}
 			}
 		);

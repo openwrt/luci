@@ -113,7 +113,7 @@ return dm2.dv.extend({
 				onUpdate: (msg) => {
 					try {
 						if(msg.error)
-							ui.addTimeLimitedNotification(dm2.ActionTypes['prune'].i18n, msg.error, 7000, 'error');
+							ui.addTimeLimitedNotification(dm2.ActionTypes['prune'].i18n, [ msg.error ], 7000, 'error');
 
 						const output = JSON.stringify(msg, null, 2) + '\n';
 						view.insertOutput(output);

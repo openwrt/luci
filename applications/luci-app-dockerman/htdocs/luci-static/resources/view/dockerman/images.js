@@ -114,7 +114,7 @@ return dm2.dv.extend({
 				onUpdate: (msg) => {
 					try {
 						if(msg.error)
-							ui.addTimeLimitedNotification(dm2.ActionTypes['build'].i18n, msg.error, 7000, 'error');
+							ui.addTimeLimitedNotification(dm2.ActionTypes['build'].i18n, [ msg.error ], 7000, 'error');
 
 						const output = JSON.stringify(msg, null, 2) + '\n';
 						view.insertOutput(output);
@@ -232,7 +232,7 @@ return dm2.dv.extend({
 				onUpdate: (msg) => {
 					try {
 						if(msg.error)
-							ui.addTimeLimitedNotification(dm2.ActionTypes['build'].i18n, msg.error, 7000, 'error');
+							ui.addTimeLimitedNotification(dm2.ActionTypes['build'].i18n, [ msg.error ], 7000, 'error');
 
 						const output = JSON.stringify(msg, null, 2) + '\n';
 						view.insertOutput(output);
@@ -258,7 +258,7 @@ return dm2.dv.extend({
 				onUpdate: (msg) => {
 					try {
 						if(msg.error)
-							ui.addTimeLimitedNotification(dm2.ActionTypes['clean'].i18n, msg.error, 7000, 'error');
+							ui.addTimeLimitedNotification(dm2.ActionTypes['clean'].i18n, [ msg.error ], 7000, 'error');
 
 						const output = JSON.stringify(msg, null, 2) + '\n';
 						view.insertOutput(output);
@@ -310,7 +310,7 @@ return dm2.dv.extend({
 				onUpdate: (msg) => {
 					try {
 						if(msg.error)
-							ui.addTimeLimitedNotification(dm2.Types['image'].sub['create'].i18n, msg.error, 7000, 'error');
+							ui.addTimeLimitedNotification(dm2.Types['image'].sub['create'].i18n, [ msg.error ], 7000, 'error');
 
 						const output = JSON.stringify(msg, null, 2) + '\n';
 						view.insertOutput(output);
@@ -351,7 +351,7 @@ return dm2.dv.extend({
 				onUpdate: (msg) => {
 					try {
 						if(msg.error)
-							ui.addTimeLimitedNotification(dm2.ActionTypes['prune'].i18n, msg.error, 7000, 'error');
+							ui.addTimeLimitedNotification(dm2.ActionTypes['prune'].i18n, [ msg.error ], 7000, 'error');
 
 						const output = JSON.stringify(msg, null, 2) + '\n';
 						view.insertOutput(output);
@@ -520,7 +520,7 @@ return dm2.dv.extend({
 
 			const tagLinks = tags.map(tag => {
 				if (tag === '<none>:<none>')
-					return E('span', {}, tag);
+					return E('span', {}, [ tag ]);
 
 				/* last tag - don't link it - last tag removal == delete */
 				if (tags.length === 1)
@@ -533,7 +533,7 @@ return dm2.dv.extend({
 
 						ev.preventDefault();
 						ui.showModal(_('Remove tag'), [
-							E('p', {}, _('Do you want to remove the tag "%s"?').format(tag)),
+							E('p', {}, [ _('Do you want to remove the tag "%s"?').format(tag) ]),
 							E('div', { 'class': 'right' }, [
 								E('button', {
 									'class': 'cbi-button',
@@ -561,7 +561,7 @@ return dm2.dv.extend({
 							])
 						]);
 					}, tag, image.Id)
-				}, tag);
+				}, [ tag ]);
 			});
 
 			// Join with commas and spaces
@@ -620,7 +620,7 @@ return dm2.dv.extend({
 
 					let repoInput, tagInput;
 					ui.showModal(_('New tag'), [
-						E('p', {}, _('Enter a new tag for image %s:').format(imageId.slice(7, 19))),
+						E('p', {}, [ _('Enter a new tag for image %s:').format(imageId.slice(7, 19)) ]),
 						E('div', { 'class': 'cbi-value' }, [
 							E('label', { 'class': 'cbi-value-title' }, _('Repository')),
 							E('div', { 'class': 'cbi-value-field' }, [
@@ -677,7 +677,7 @@ return dm2.dv.extend({
 						])
 					]);
 				}, fullId)
-			}, shortId);
+			}, [ shortId ]);
 		};
 
 		this.insertOutputFrame(s, m);

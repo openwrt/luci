@@ -404,7 +404,7 @@ return dm2.dv.extend({
 						E('span', { 'style': 'pointer-events: none;' }, '▼')
 					]),
 					E('datalist', { 'id': namesListId }, [
-						...volume_list.map(vol => E('option', { 'value': vol.Name }, vol.Name))
+						...volume_list.map(vol => E('option', { 'value': vol.Name }, [ vol.Name ]))
 					])
 				]);
 
@@ -599,7 +599,7 @@ return dm2.dv.extend({
 						'click': ui.createHandlerFn(view, () => {
 							showVolumeModal(idx, v);
 						})
-					}, v),
+					}, [ v ]),
 					E('button', {
 						'style': 'padding: 5px; color: #c44;',
 						'class': 'cbi-button-negative remove',

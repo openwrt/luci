@@ -1105,7 +1105,7 @@ const dv = view.extend({
 					if (msg.stream && msg.stream != '\n')
 						msgTxt.innerHTML = ansiToHtml(msg?.stream);
 					if (msg.status)
-						msgTitle.innerHTML = msg?.status
+						msgTitle.textContent = msg.status;
 					progressBar.style.width = percentComplete + '%';
 					progressText.textContent = percentComplete + '%';
 					if (onUpdate) onUpdate(msg);

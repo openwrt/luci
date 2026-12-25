@@ -171,8 +171,8 @@ return dm2.dv.extend({
 			[ _('Total Memory'), '%1024.2m'.format(info_response.body.MemTotal) ],
 			[ _('Docker Root Dir'), `${info_response.body.DockerRootDir} ${ (isLocal && this.freespace) ? this.freespace : '' }` ],
 			[ _('Index Server Address'), info_response.body.IndexServerAddress ],
-			[ _('Registry Mirrors'), info_response.body.RegistryConfig?.Mirrors || '-' ],
-		]);
+			[ _('Registry Mirrors'), info_response.body.RegistryConfig?.Mirrors?.join(', ') || '-' ],
+		].map(row => row.map(cell => '%h'.format(cell))));
 
 		// Wrap the table in a cbi-section
 		mainContainer.appendChild(E('div', { 'class': 'cbi-section' }, [
@@ -268,10 +268,10 @@ return dm2.dv.extend({
 					E('div', { style: 'flex: 1;' }, [
 						E('div', { style: 'font-size: 20px; font-weight: bold; color: #333; margin-bottom: 8px;' }, caption),
 						E('div', { style: 'font-size: 16px; margin: 4px 0;' }, [
-							E('span', { style: 'color: #666; margin-right: 10px;' }, [total_caption, E('strong', { style: 'color: #0066cc;' }, total_count)])
+							E('span', { style: 'color: #666; margin-right: 10px;' }, [total_caption, E('strong', { style: 'color: #0066cc;' }, [ total_count ])])
 						]),
 						E('div', { style: 'font-size: 16px; margin: 4px 0;' }, [
-							E('span', { style: 'color: #666;' }, [active_caption, E('strong', { style: 'color: #28a745;' }, active_count)])
+							E('span', { style: 'color: #666;' }, [active_caption, E('strong', { style: 'color: #28a745;' }, [ active_count ])])
 						])
 					])
 				])
