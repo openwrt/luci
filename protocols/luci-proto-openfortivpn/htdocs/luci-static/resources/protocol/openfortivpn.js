@@ -20,6 +20,11 @@ const callSetCertificateFiles = rpc.declare({
 
 network.registerPatternVirtual(/^vpn-.+$/);
 
+// Accounts without the right to read the key get empty fields, saving them keeps the files.
+function loadCertificateFiles(section_id) {
+	return L.resolveDefault(callGetCertificateFiles(section_id), {});
+}
+
 function sanitizeCert(s) {
 	if (typeof(s) != 'string')
 		return '';
@@ -108,7 +113,7 @@ return network.registerProtocol('openfortivpn', {
 		o.monospace = true;
 		o.validate = L.bind(validateCert, o, false);
 		o.load = function(section_id) {
-			certLoadPromise = certLoadPromise || callGetCertificateFiles(section_id);
+			certLoadPromise = certLoadPromise || loadCertificateFiles(section_id);
 			return certLoadPromise.then(function(certs) { return certs.user_cert });
 		};
 		o.write = function(section_id, value) {
@@ -121,7 +126,7 @@ return network.registerProtocol('openfortivpn', {
 		o.monospace = true;
 		o.validate = L.bind(validateCert, o, true);
 		o.load = function(section_id) {
-			certLoadPromise = certLoadPromise || callGetCertificateFiles(section_id);
+			certLoadPromise = certLoadPromise || loadCertificateFiles(section_id);
 			return certLoadPromise.then(function(certs) { return certs.user_key });
 		};
 		o.write = function(section_id, value) {
@@ -134,7 +139,7 @@ return network.registerProtocol('openfortivpn', {
 		o.monospace = true;
 		o.validate = L.bind(validateCert, o, false);
 		o.load = function(section_id) {
-			certLoadPromise = certLoadPromise || callGetCertificateFiles(section_id);
+			certLoadPromise = certLoadPromise || loadCertificateFiles(section_id);
 			return certLoadPromise.then(function(certs) { return certs.ca_file });
 		};
 		o.write = function(section_id, value) {
