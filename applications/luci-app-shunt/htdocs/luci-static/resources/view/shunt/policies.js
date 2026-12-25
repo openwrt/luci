@@ -186,12 +186,12 @@ return view.extend({
 		o = s.option(form.Value, 'gw4', _('IPv4 Gateway Override'),
 			_('Only needed when the gateway discovered from netifd is wrong, and only for a policy with a single interface. \
 				Point to point interfaces need no gateway at all.'));
-		o.datatype = 'ip4addr';
+		o.datatype = 'ip4addr("nomask")';
 		o.modalonly = true;
 
 		o = s.option(form.Value, 'gw6', _('IPv6 Gateway Override'),
 			_('The same for IPv6: only when the discovered gateway is wrong, and only for a policy with a single interface.'));
-		o.datatype = 'ip6addr';
+		o.datatype = 'ip6addr("nomask")';
 		o.modalonly = true;
 
 		s = m.section(form.TypedSection, 'global');
