@@ -82,28 +82,33 @@ return view.extend({
 	},
 
 	/** @private */
+	renderLines(lines) {
+		return E('span', {}, lines.flatMap((line, i) => i ? [ E('br'), line ] : [ line ]));
+	},
+
+	/** @private */
 	renderParam(param, value) {
 		if (typeof value === 'undefined')
 			return '';
 
 		return E('div', {}, [
 			E('span', { 'class': 'lldpd-param' }, param),
-			E('span', { 'class': 'lldpd-param-value' }, value)
+			E('span', { 'class': 'lldpd-param-value' }, [ value ])
 		]);
 	},
 
 	/** @private */
 	renderAge(v) {
 		if (typeof v === 'undefined')
-			return "&#8211;";
+			return '\u2013';
 
-		return E('nobr', {}, v);
+		return E('nobr', {}, [ v ]);
 	},
 
 	/** @private */
 	renderIdType(v) {
 		if (typeof v === 'undefined')
-			return "&#8211;";
+			return '\u2013';
 
 		if (v == 'mac')
 			return _('MAC address');
@@ -133,7 +138,7 @@ return view.extend({
 		else if (v == 'SONMP')
 			return E('span', { 'class': 'lldpd-protocol-badge lldpd-protocol-sonmp' }, v);
 		else
-			return E('span', { 'class': 'lldpd-protocol-badge' }, v);
+			return E('span', { 'class': 'lldpd-protocol-badge' }, [ v ]);
 	},
 
 	/** @private */
@@ -169,16 +174,16 @@ return view.extend({
 		if (portData) {
 			if (descrValue && idValue && descrValue !== idValue) {
 				return [
-					E('strong', {}, descrValue),
+					E('strong', {}, [ descrValue ]),
 					E('br', {}),
 					idValue
 				];
 			}
 
-			return descrValue ?? idValue;
+			return [ descrValue ?? idValue ?? '' ];
 		}
 
-		return '%s'.format(port.name);
+		return [ port.name ];
 	},
 
 	/** @private */
@@ -232,20 +237,20 @@ return view.extend({
 
 		if (nameValue && descrValue) {
 			return [
-				E('strong', {}, nameValue),
+				E('strong', {}, [ nameValue ]),
 				E('br', {}),
 				descrValue
 			];
 		}
 
 		if (nameValue)
-			return E('strong', {}, nameValue);
+			return E('strong', {}, [ nameValue ]);
 
 		if (descrValue)
-			return descrValue;
+			return [ descrValue ];
 
 		if (idValue)
-			return idValue;
+			return [ idValue ];
 
 		return _('Unknown');
 	},
@@ -274,8 +279,8 @@ return view.extend({
 		// Management addresses
 		const mgmtIps = ch?.['mgmt-ip'];
 		if (mgmtIps?.length > 0) {
-			const ips = mgmtIps.map(ip => ip.value).join('<br />');
-			items.push(this.renderParam(_('Management IP(s)'), ips));
+			const ips = mgmtIps.map(ip => ip.value);
+			items.push(this.renderParam(_('Management IP(s)'), this.renderLines(ips)));
 		}
 
 		// Capabilities
@@ -283,8 +288,8 @@ return view.extend({
 		if (capabilities?.length > 0) {
 			const caps = capabilities.map(cap => 
 				`${cap.type} (${cap.enabled ? _('enabled') : _('disabled')})`
-			).join('<br />');
-			items.push(this.renderParam(_('Capabilities'), caps));
+			);
+			items.push(this.renderParam(_('Capabilities'), this.renderLines(caps)));
 		}
 
 		return E('div', { 'class': 'lldpd-params' }, items);
@@ -411,7 +416,7 @@ return view.extend({
 		return this.makeFoldingTableRow([
 			row_id,
 			[
-				'%s'.format(obj.name),
+				[ obj.name ],
 				this.renderPortParamTableShort(obj)
 			],
 			this.renderProtocol(obj.via),
