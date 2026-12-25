@@ -5,6 +5,7 @@
 'require view.dashboard.lib.charts as charts';
 'require view.dashboard.lib.history as history';
 'require dom';
+'require tools.storage as storage';
 
 const read = rpc.declare({ object: 'luci.dashboard.temperature', method: 'read', params: [ 'since', 'id' ], expect: { '': {} } });
 const temperature = value => Number.isFinite(value) ? '%.1f °C'.format(value) : '—';
@@ -90,6 +91,130 @@ function componentTemperature(sensors, category, label) {
 	return present ? '%s\u00a0%s'.format(label, temperature(value).replace(' ', '\u00a0')) : null;
 }
 
+const HIGHLIGHT_BG = (typeof CSS !== 'undefined' && CSS.supports &&
+	CSS.supports('color', 'color-mix(in srgb, red 15%, transparent)'))
+	? 'color-mix(in srgb, var(--primary-color-high, #0069d6) 15%, transparent)'
+	: 'rgba(0, 105, 214, 0.15)';
+
+const highlightTimers = new WeakMap();
+let pendingNav = null;
+
+function clearPendingNav() {
+	if (!pendingNav)
+		return;
+	if (pendingNav.observer)
+		pendingNav.observer.disconnect();
+	if (pendingNav.timer)
+		clearTimeout(pendingNav.timer);
+	pendingNav = null;
+}
+
+function highlightRows(rows) {
+	rows[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+	rows.forEach(function(row) {
+		const prev = highlightTimers.get(row);
+		if (prev)
+			clearTimeout(prev);
+
+		const cells = row.querySelectorAll('td');
+		cells.forEach(td => {
+			td.style.transition = 'background-color 0.3s ease';
+			td.style.setProperty('background-color', HIGHLIGHT_BG, 'important');
+		});
+
+		highlightTimers.set(row, setTimeout(function() {
+			highlightTimers.delete(row);
+			cells.forEach(td => {
+				td.style.removeProperty('background-color');
+			});
+		}, 1800));
+	});
+}
+
+function jumpToStorageDevice(devName, byDisk, trigger) {
+	const scope = (trigger && trigger.closest('.cbi-map')) || document;
+	const tabPane = scope.querySelector('.cbi-map-tabbed > [data-tab="storage"]') ||
+		scope.querySelector('div[data-tab="storage"]');
+	const tabLink = scope.querySelector('.cbi-tabmenu [data-tab="storage"] a');
+
+	if (!tabLink || !tabPane)
+		return;
+
+	clearPendingNav();
+
+	const attr = byDisk ? 'data-disk' : 'data-dev';
+	const findRows = () => Array.from(tabPane.querySelectorAll('tr[' + attr + ']'))
+		.filter(tr => tr.getAttribute(attr) === devName);
+
+	tabLink.click();
+
+	requestAnimationFrame(function() {
+		const rows = findRows();
+		if (rows.length) {
+			highlightRows(rows);
+			return;
+		}
+
+		const observer = new MutationObserver(function() {
+			const nextRows = findRows();
+			if (nextRows.length) {
+				clearPendingNav();
+				highlightRows(nextRows);
+			}
+		});
+
+		observer.observe(tabPane, { childList: true, subtree: true });
+		pendingNav = {
+			observer: observer,
+			timer: setTimeout(clearPendingNav, 2000)
+		};
+	});
+}
+
+const callMountPoints = rpc.declare({
+	object: 'luci',
+	method: 'getMountPoints',
+	expect: { result: [] }
+});
+
+const MountSkipList = [ '/rom', '/tmp', '/dev', '/overlay', '/' ];
+
+function collectTreeDevices(node, set) {
+	if (!node)
+		return;
+	if (node.dev)
+		set.add(node.dev);
+	if (node.parentDisk)
+		set.add(node.parentDisk);
+	for (const s of (node.slaves || []))
+		collectTreeDevices(s, set);
+}
+
+function loadMountedStorageDevices(layout) {
+	if (!Array.isArray(layout?.tabs) || !layout.tabs.includes('storage'))
+		return Promise.resolve(null);
+
+	return L.resolveDefault(callMountPoints(), []).then(mounts => {
+		const storageMounts = (Array.isArray(mounts) ? mounts : []).filter(m =>
+			!MountSkipList.includes(m.mount) &&
+			m.device && m.device.indexOf('/dev/') === 0 &&
+			!/^\/dev\/(mtdblock|ubi)/.test(m.device)
+		);
+
+		if (!storageMounts.length)
+			return new Set();
+
+		const cache = {};
+		return Promise.all(
+			storageMounts.map(m => L.resolveDefault(storage.inspectBlockDevice(m.device.slice(5), null, cache), null))
+		).then(trees => {
+			const devices = new Set();
+			trees.forEach(tree => collectTreeDevices(tree, devices));
+			return devices;
+		});
+	});
+}
+
 return baseclass.extend({
 	widgets: [
 		{ id: 'temperature', slot: 'cards', title: _('Temperature'), order: 40 },
@@ -156,12 +281,14 @@ return baseclass.extend({
 		return channels;
 	},
 
-	load() {
+	load(layout) {
 		const now = performance.now();
 		const state = this.history ||= { samples: [], step: STEP, slots: 30, now: 0 };
+		const storageEnabled = Array.isArray(layout?.tabs) && layout.tabs.includes('storage');
+
 		if (this.pending)
 			return this.pending;
-		if (this.data && now < this.nextRead) {
+		if (this.data && now < this.nextRead && storageEnabled === (this.data.mountedDevices != null)) {
 			this.data.age_ms = this.age == null ? null : this.age + now - this.received;
 			state.now = this.receivedNow + now - this.received;
 			return Promise.resolve(this.data);
@@ -169,23 +296,26 @@ return baseclass.extend({
 
 		// Match backend sampling and fetch only new rows after the first load.
 		const last = state.samples[state.samples.length - 1];
-		const tempPromise = L.resolveDefault(read(last ? last[0] : 0, state.id || ''), { status: 'error', sensors: [] }).then(data => {
+		const tempPromise = L.resolveDefault(read(last ? last[0] : 0, state.id || ''), { status: 'error', sensors: [] });
+		const storagePromise = loadMountedStorageDevices(layout);
+		const fanPromise = L.require('view.dashboard.include.14_fan').then(mod => {
+			this.fan = mod;
+			return mod.load();
+		});
+
+		this.pending = Promise.all([
+			tempPromise,
+			storagePromise,
+			fanPromise
+		]).then(([ data, mountedDevices, fanData ]) => {
 			history.update(state, data);
+			data.mountedDevices = mountedDevices;
 			this.data = data;
 			this.received = performance.now();
 			this.receivedNow = state.now;
 			this.age = Number.isFinite(data.age_ms) ? data.age_ms : null;
 			this.nextRead = this.received + (data.status == 'unsupported' ? 60000
 				: this.age != null && this.age < state.step ? state.step - this.age : state.step);
-			return data;
-		});
-
-		const fanPromise = L.require('view.dashboard.include.14_fan').then(mod => {
-			this.fan = mod;
-			return mod.load();
-		});
-
-		this.pending = Promise.all([ tempPromise, fanPromise ]).then(([ data, fanData ]) => {
 			this.fanData = fanData;
 			const w = this.widgets.find(w => w.id === 'temperature_history');
 			if (w)
@@ -193,6 +323,7 @@ return baseclass.extend({
 			this.pending = null;
 			return data;
 		});
+
 		return this.pending;
 	},
 
@@ -382,12 +513,15 @@ return baseclass.extend({
 		return h.node;
 	},
 
-	render(data) {
+	render(data, layout) {
 		const age = data.age_ms >= 15000 ? Math.floor(data.age_ms / 1000) : 0;
-		if (data === this.renderedData && age === this.renderedAge && this.fanData === this.renderedFanData)
+		const storageEnabled = Array.isArray(layout?.tabs) && layout.tabs.includes('storage');
+		if (data === this.renderedData && age === this.renderedAge &&
+		    storageEnabled === this.renderedStorageEnabled && this.fanData === this.renderedFanData)
 			return this.sections;
 		this.renderedData = data;
 		this.renderedAge = age;
+		this.renderedStorageEnabled = storageEnabled;
 		this.renderedFanData = this.fanData;
 
 		if (data.status == 'unsupported') {
@@ -395,6 +529,7 @@ return baseclass.extend({
 			return this.sections = { cards: [], charts: [], tabs: [] };
 		}
 
+		const mountedDevices = storageEnabled ? data.mountedDevices : null;
 		const sensors = Array.isArray(data.sensors) ? data.sensors : [];
 		const channels = this.syncChannels(data);
 		const components = this.components;
@@ -431,12 +566,31 @@ return baseclass.extend({
 					head: hasZone
 						? [ _('Component'), _('Sensor'), _('Zone'), _('Temperature') ]
 						: [ _('Component'), _('Sensor'), _('Temperature') ],
-					rows: sensors.map(s => [
-						channels.get(s.id)?.name || components[s.category] || components.other,
-						s.label,
-						...(hasZone ? [ s.zone || '—' ] : []),
-						temperature(s.celsius)
-					])
+					rows: sensors.map(s => {
+						const label = channels.get(s.id)?.name || components[sensorCategory(s, components)];
+						const target = s.dev || s.disk;
+						const hasStorageEntry = target && mountedDevices && (
+							(s.dev && mountedDevices.has(s.dev)) ||
+							(s.disk && mountedDevices.has(s.disk))
+						);
+						const componentCell = hasStorageEntry
+							? E('a', {
+								'href': '#storage-' + target,
+								'title': _('Show %s in Storage tab').format('/dev/' + target),
+								'click': function(ev) {
+									ev.preventDefault();
+									jumpToStorageDevice(s.dev, s.disk, ev.currentTarget);
+								}
+							}, label)
+							: label;
+
+						return [
+							componentCell,
+							s.label,
+							...(hasZone ? [ s.zone || '—' ] : []),
+							temperature(s.celsius)
+						];
+					})
 				}) : charts.empty(unavailable)
 			]) }]
 		};
