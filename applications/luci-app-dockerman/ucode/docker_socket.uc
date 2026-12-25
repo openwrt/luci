@@ -73,6 +73,23 @@ export function get_socket_dest_compat() {
 
 
 /**
+ * Can this path go into a request? The ids and names in it come from the browser,
+ * and a space, a line break, a question mark or a hash would change the request.
+ * Checked byte by byte, because a regular expression ends at a null byte.
+ */
+export function is_valid_path(path) {
+	for (let i = 0; i < length(path); i++) {
+		const c = ord(path, i);
+
+		if (c <= 0x20 || c == 0x23 || c == 0x3f || c == 0x7f)
+			return false;
+	}
+
+	return true;
+};
+
+
+/**
  * Get the Docker socket path from uci config
  */
 export function get_socket_dest() {
