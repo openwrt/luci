@@ -35,7 +35,7 @@ return view.extend({
 
 		var button = '';
 		if (running && webinstalled)
-			button = '&#160;<a class="btn" href="http://' + window.location.hostname + ':' + port + '" target="_blank" rel="noreferrer noopener">' + _('Open Web Interface') + '</a>';
+			button = '&#160;<a class="btn" href="http://%s:%d" target="_blank" rel="noreferrer noopener">%s</a>'.format(window.location.hostname, port, _('Open Web Interface'));
 
 		let m, s, o;
 
