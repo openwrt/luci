@@ -105,6 +105,7 @@ else
 end
 
 local m = Map("openvpn")
+m.readinput = require("luci.controller.openvpn").has_write_access()
 m.redirect = luci.dispatcher.build_url("admin", "vpn", "openvpn")
 m.apply_on_parse = true
 
@@ -187,6 +188,11 @@ for _, option in ipairs(basicParams) do
 			o:depends(option[i])
 		end
 	end
+end
+
+-- cbi.load() would store the uploaded files before the form looks at readinput
+if not m.readinput then
+	m.upload_fields = nil
 end
 
 return m
