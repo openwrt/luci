@@ -22,12 +22,12 @@ network.registerPatternVirtual(/^vpn-.+$/);
 
 function sanitizeCert(s) {
 	if (typeof(s) != 'string')
-		return null;
+		return '';
 
 	s = s.trim();
 
 	if (s == '')
-		return null;
+		return s;
 
 	s = s.replace(/\r\n?/g, '\n');
 
@@ -112,7 +112,7 @@ return network.registerProtocol('openfortivpn', {
 			return certLoadPromise.then(function(certs) { return certs.user_cert });
 		};
 		o.write = function(section_id, value) {
-			return callSetCertificateFiles(section_id, sanitizeCert(value), null, null);
+			return callSetCertificateFiles(section_id, sanitizeCert(value), '', '');
 		};
 
 		o = s.taboption('general', form.TextValue, 'user_key', _('User key (PEM encoded)'));
@@ -125,7 +125,7 @@ return network.registerProtocol('openfortivpn', {
 			return certLoadPromise.then(function(certs) { return certs.user_key });
 		};
 		o.write = function(section_id, value) {
-			return callSetCertificateFiles(section_id, null, sanitizeCert(value), null);
+			return callSetCertificateFiles(section_id, '', sanitizeCert(value), '');
 		};
 
 		o = s.taboption('general', form.TextValue, 'ca_file', _('CA certificate (PEM encoded. Use instead of system-wide store to verify the gateway certificate.)'));
@@ -138,7 +138,7 @@ return network.registerProtocol('openfortivpn', {
 			return certLoadPromise.then(function(certs) { return certs.ca_file });
 		};
 		o.write = function(section_id, value) {
-			return callSetCertificateFiles(section_id, null, null, sanitizeCert(value));
+			return callSetCertificateFiles(section_id, '', '', sanitizeCert(value));
 		};
 
 		o = s.taboption('advanced', widgets.NetworkSelect, 'tunlink', _('Bind interface'), _('Bind the tunnel to this interface (optional).'));

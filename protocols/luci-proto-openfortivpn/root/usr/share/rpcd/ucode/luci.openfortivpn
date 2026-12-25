@@ -15,9 +15,9 @@ function _readfile(path) {
 	let _stat = stat(path);
 	if (_stat && _stat.type == "file") {
 		let content = readfile(path);
-		return content ? trim(content) : 'File empty';
+		return content ? trim(content) : null;
 	}
-	return 'File not found';
+	return null;
 }
 
 // Utility to write a file
@@ -62,14 +62,11 @@ const methods = {
 			const user_key_pem = _readfile(sprintf(user_key_string, _interface));
 			const ca_file_pem = _readfile(sprintf(ca_file_string, _interface));
 
-			if(user_cert_pem && user_key_pem && ca_file_pem){
-				return {
-					user_cert: user_cert_pem,
-					user_key: user_key_pem,
-					ca_file: ca_file_pem,
-				};
-			}
-
+			return {
+				user_cert: user_cert_pem,
+				user_key: user_key_pem,
+				ca_file: ca_file_pem,
+			};
 		}
 	},
 
@@ -91,7 +88,7 @@ const methods = {
 			}
 
 			/* the interface is set up to call 1 write per certificate,
-			with only one of the following arguments not null */
+			with only one of the following arguments not empty */
 			if (req.args?.user_cert) {
 				result = _writefile(sprintf(user_cert_string, interface), req.args?.user_cert);
 			}
