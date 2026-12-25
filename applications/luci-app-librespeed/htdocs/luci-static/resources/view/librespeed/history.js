@@ -49,6 +49,7 @@ return view.extend({
 	iface: '',
 	def: null,
 	page: 0,
+	requests: 0,
 
 	/* Which entries come back -- and at which resolution -- is the server's
 	 * decision, so every range switch is a fetch rather than a client-side
@@ -59,6 +60,7 @@ return view.extend({
 		/* Zero, not undefined: the rpcd argument is typed as an integer and a
 		 * null would fail validation rather than mean "everything". */
 		const from = this.range ? now - this.range : 0;
+		const request = ++this.requests;
 
 		return Promise.all([
 			callHistory(from).catch(() => ({})),
@@ -66,6 +68,10 @@ return view.extend({
 				? callHistory(now - 2 * this.range, now - this.range).catch(() => ({}))
 				: Promise.resolve({})
 		]).then(L.bind(function(data) {
+			/* A long range may arrive after a short one that was picked later. */
+			if (request != this.requests)
+				return;
+
 			this.entries = lscommon.byTime(data[0].entries);
 			this.resolution = data[0].resolution || 'raw';
 			this.prevEntries = lscommon.byTime(data[1].entries);
