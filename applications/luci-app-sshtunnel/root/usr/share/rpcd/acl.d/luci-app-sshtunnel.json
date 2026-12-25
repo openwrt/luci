@@ -7,13 +7,22 @@
 				"/root/.ssh/*.pub": [ "read" ],
 				"/root/.ssh/known_hosts": [ "read" ],
 				"/usr/bin/ssh-keygen": [ "list" ],
-				"/usr/bin/ssh-keygen *": [ "exec" ],
 				"/usr/bin/dropbearkey": [ "list" ],
-				"/usr/bin/dropbearkey *": [ "exec" ]
+				"/usr/bin/dropbearkey -y -f /root/.ssh/*": [ "exec" ]
+			},
+			"ubus": {
+				"file": [ "exec", "read", "stat" ]
 			},
 			"uci": [ "sshtunnel" ]
 		},
 		"write": {
+			"file": {
+				"/usr/bin/ssh-keygen *": [ "exec" ],
+				"/usr/bin/dropbearkey *": [ "exec" ]
+			},
+			"ubus": {
+				"file": [ "exec" ]
+			},
 			"uci": [ "sshtunnel" ]
 		}
 	}
