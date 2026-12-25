@@ -53,7 +53,7 @@ return view.extend({
 		for (let network in dawnHearingMapData) {
 			
 			body.appendChild(
-				E('h3', 'SSID: ' + network)
+				E('h3', [ 'SSID: ' + network ])
 			);
 
 			let hearing_map_table = E('table', { 'class': 'table cbi-section-table' }, [
