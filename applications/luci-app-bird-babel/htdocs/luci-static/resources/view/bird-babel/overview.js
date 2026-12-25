@@ -1263,7 +1263,7 @@ return view.extend({
 			const since = this.events.length ? this.events[this.events.length - 1].time : 0;
 			return callEvents(since).then(evs => {
 				for (const e of evs)
-					if (!this.events.some(x => x.time == e.time && x.type == e.type && x.key == e.key && x.to == e.to))
+					if (!this.events.some(x => x.time == e.time && x.type == e.type && x.family == e.family && x.key == e.key && x.to == e.to))
 						this.events.push(e);
 				this.stripSelf();
 				this.redraw();
