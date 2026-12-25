@@ -308,7 +308,7 @@ return baseclass.extend({
 				else if (name && (ipv4 || ipv6))
 					hint = '%h <span class="hide-xs">(%s)</span>'.format(name, ipv4 || ipv6);
 				else
-					hint = name || ipv4 || ipv6 || '?';
+					hint = '%h'.format(name || ipv4 || ipv6 || '?');
 
 				const row = [
 					E('span', {
