@@ -16,8 +16,6 @@ const DEFAULT_GOGC = '0';
 const DEFAULT_GOMAXPROCS = '0';
 const DEFAULT_GOMEMLIMIT = '0';
 
-const PATH_REGEX = new RegExp('^/etc(/[^/]+)?/?$');
-
 const POLL_INTERVAL = 5;
 
 const RUNNING_SPAN = `<span style="color: var(--success-color-high); font-weight: bold">${_('Running')}</span>`;
@@ -85,9 +83,6 @@ function validateConfigFile(_unused, value) {
 	if (value.endsWith('/')) {
 		return _('Path must not end with a slash.');
 	}
-	if (PATH_REGEX.test(value)) {
-		return _('Configuration file must be stored in its own directory, and not in \'/etc\'.');
-	}
 	return true;
 }
 
@@ -99,6 +94,17 @@ function validateWorkDir(_unused, value) {
 		return _('Path must be absolute.');
 	}
 	return true;
+}
+
+// The service takes over the directory, so let it decide before a path is saved
+async function writePath(section_id, value) {
+	const res = await fs.exec('/etc/init.d/adguardhome', ['validate_path', this.option, value]);
+	if (res.code !== 0) {
+		throw new TypeError(`${this.title}: ` + (res.code === 2
+			? _('The configuration would be lost after a reboot.')
+			: _('AdGuard Home needs a directory of its own, for example in \'/mnt\'.')));
+	}
+	return this.super('write', [section_id, value]);
 }
 
 return view.extend({
@@ -150,6 +156,7 @@ return view.extend({
 		);
 		configFileOpt.placeholder = DEFAULT_CONFIG_FILE;
 		configFileOpt.validate = validateConfigFile;
+		configFileOpt.write = writePath;
 
 		const workDirOpt = mainSect.taboption(
 			'general',
@@ -162,6 +169,7 @@ return view.extend({
 		);
 		workDirOpt.placeholder = DEFAULT_WORK_DIR;
 		workDirOpt.validate = validateWorkDir;
+		workDirOpt.write = writePath;
 
 		const userOpt = mainSect.taboption(
 			'general',

@@ -12,6 +12,9 @@
 			"uci": [ "adguardhome" ]
 		},
 		"write": {
+			"file": {
+				"/etc/init.d/adguardhome validate_path *": [ "exec" ]
+			},
 			"uci": [ "adguardhome" ]
 		}
 	}
