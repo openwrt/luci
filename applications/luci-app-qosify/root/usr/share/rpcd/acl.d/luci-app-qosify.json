@@ -1,6 +1,6 @@
 {
 	"luci-app-qosify": {
-		"description": "Grant access to LuCI app qosify",
+		"description": "Grant access to LuCI app qosify (write access is close to root access)",
 		"read": {
 			"ubus": {
 				"qosify": [ "status", "get_stats", "dump" ],
@@ -24,7 +24,6 @@
 		"write": {
 			"ubus": {
 				"qosify": [ "reload", "check_devices", "add", "remove" ],
-				"rc": [ "init" ],
 				"uci": [ "revert" ],
 				"file": [ "write", "exec" ]
 			},
@@ -32,6 +31,12 @@
 			"file": {
 				"/etc/config/qosify": [ "write" ],
 				"/etc/qosify/00-defaults.conf": [ "write" ],
+				"/etc/init.d/qosify start": [ "exec" ],
+				"/etc/init.d/qosify stop": [ "exec" ],
+				"/etc/init.d/qosify restart": [ "exec" ],
+				"/etc/init.d/qosify reload": [ "exec" ],
+				"/etc/init.d/qosify enable": [ "exec" ],
+				"/etc/init.d/qosify disable": [ "exec" ],
 				"/usr/sbin/qosify-status": [ "exec" ],
 				"/usr/share/qosify-luci/cleanup": [ "exec" ]
 			}
