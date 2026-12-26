@@ -33,6 +33,27 @@ load_hosts() {
 	json_dump
 }
 
+find_jsoninfo_port() {
+	local cfg="$1" ignore library
+
+	config_get_bool ignore "$cfg" ignore 0
+	[ "$ignore" -eq 0 ] || return 0
+
+	config_get library "$cfg" library
+	case "$library" in
+	olsrd_jsoninfo*) config_get JSONINFO_PORT "$cfg" port 9090 ;;
+	esac
+}
+
+# Visitors may ask for the data without a login, so the port comes from the
+# configuration and not from the caller.
+get_jsoninfo_port() {
+	JSONINFO_PORT=9090
+	config_load "$1"
+	config_foreach find_jsoninfo_port LoadPlugin
+	echo "$JSONINFO_PORT"
+}
+
 json_stringescape() {
 	awk '
 		NR>1 { r = r "\\n" }
@@ -51,8 +72,6 @@ list)
 	json_init
 	json_add_object "getjsondata"
 	json_add_string 'otable' 'String'
-	json_add_int 'v4_port' 'Integer'
-	json_add_int 'v6_port' 'Integer'
 	json_close_object
 	json_add_object "hasipip"
 	json_close_object
@@ -66,8 +85,15 @@ call)
 		json_init
 		json_load "$(cat)"
 		json_get_var otable otable
-		json_get_var v4_port v4_port
-		json_get_var v6_port v6_port
+
+		# Only what the status pages show, not the configuration of olsrd
+		case "$otable" in
+		gateways|hna|interfaces|links|mid|routes|topology) ;;
+		*) exit 1 ;;
+		esac
+
+		v4_port="$(get_jsoninfo_port olsrd)"
+		v6_port="$(get_jsoninfo_port olsrd6)"
 
 		{
 			printf '{"jsonreq4":"'

@@ -3,12 +3,22 @@
 		"description": "Grant UCI access for luci-app-olsr",
 		"read": {
 			"ubus": {
+				"iwinfo": [
+					"assoclist"
+				],
 				"luci-rpc": [
 					"*"
 				],
+				"network": [
+					"get_proto_handlers"
+				],
+				"network.interface": [
+					"dump"
+				],
 				"olsrinfo": [
 					"getjsondata",
-					"hasipip"
+					"hasipip",
+					"hosts"
 				]
 			},
 			"file": {
