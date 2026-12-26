@@ -74,7 +74,7 @@ return olsr.olsrview.extend({
 	load() {
 		let self = this;
 		poll.add(function () {
-			self.render();
+			return self.render().then(olsr.refresh_table);
 		}, 5);
 		return Promise.all([uci.load('olsrd'), uci.load('luci_olsr')]);
 	},
@@ -96,62 +96,6 @@ return olsr.olsrview.extend({
 				]);
 
 				let i = 1;
-
-				const rv = [];
-				for (let entry of hna_res) {
-					rv.push({
-						proto: entry.proto,
-						destination: entry.destination,
-						genmask: entry.genmask,
-						gateway: entry.gateway,
-						hostname: entry.hostname,
-						validityTime: entry.validityTime,
-					});
-				}
-
-				const info = rv;
-
-				const hnadiv = document.getElementById('olsrd_hna');
-				if (hnadiv) {
-					let s =
-						'<div class="tr cbi-section-table-titles">' +
-						'<div class="th cbi-section-table-cell">Announced network</div>' +
-						'<div class="th cbi-section-table-cell">OLSR gateway</div>' +
-						'<div class="th cbi-section-table-cell">Validity Time</div>' +
-						'</div>';
-
-					for (let idx = 0; idx < info.length; idx++) {
-						const hna = info[idx];
-						let linkgw = '';
-						s += '<div class="tr cbi-section-table-row cbi-rowstyle-' + (1 + (idx % 2)) + ' proto-' + hna.proto + '">';
-
-						if (hna.proto === '6') {
-							linkgw = '<a href="http://[' + hna.gateway + ']/cgi-bin-status.html">' + hna.gateway + '</a>';
-						} else {
-							linkgw = '<a href="http://' + hna.gateway + '/cgi-bin-status.html">' + hna.gateway + '</a>';
-						}
-
-						const validity = hna.validityTime !== undefined ? hna.validityTime + 's' : '-';
-						const hostname = hna.hostname !== null ? ' / <a href="http://%q/cgi-bin-status.html">%h</a>'.format(hna.hostname, hna.hostname) : '';
-
-						s +=
-							'<div class="td cbi-section-table-cell left">' +
-							(hna.destination + '/' + hna.genmask) +
-							'</div>' +
-							'<div class="td cbi-section-table-cell left">' +
-							(linkgw + hostname) +
-							'</div>' +
-							'<div class="td cbi-section-table-cell left">' +
-							validity +
-							'</div>' +
-							'</div>';
-					}
-
-					hnadiv.innerHTML = s;
-				}
-
-				i = 1;
-
 				for (let route of hna_res) {
 					const tr = E('div', { 'class': 'tr cbi-section-table-row cbi-rowstyle-' + i + ' proto-' + route.proto }, [
 						E('div', { 'class': 'td cbi-section-table-cell left' }, route.destination + '/' + route.genmask),

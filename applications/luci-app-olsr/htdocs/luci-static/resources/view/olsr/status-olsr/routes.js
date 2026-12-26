@@ -71,7 +71,7 @@ return olsr.olsrview.extend({
 	load() {
 		let self = this;
 		poll.add(function () {
-			self.render();
+			return self.render().then(olsr.refresh_table);
 		}, 5);
 		return Promise.all([uci.load('olsrd'), uci.load('luci_olsr')]);
 	},
@@ -94,80 +94,6 @@ return olsr.olsrview.extend({
 						E('div', { 'class': 'th cbi-section-table-cell' }, 'ETX'),
 					]),
 				]);
-				const rv = [];
-				for (let route of routes_res) {
-					const ETX = (parseFloat(route.etx) || 0).toFixed(3);
-					rv.push({
-						hostname: route.hostname,
-						dest: route.destination,
-						genmask: route.genmask,
-						gw: route.gateway,
-						interface: route.networkInterface,
-						metric: route.metric,
-						etx: ETX,
-						color: olsr.etx_color(parseFloat(ETX)),
-					});
-				}
-
-				const rt = document.getElementById('olsrd_routes');
-				if (rt) {
-					let s =
-						'<div class="tr cbi-section-table-cell">' +
-						'<div class="th cbi-section-table-cell">Announced network</div>' +
-						'<div class="th cbi-section-table-cell">OLSR gateway</div>' +
-						'<div class="th cbi-section-table-cell">Interface</div>' +
-						'<div class="th cbi-section-table-cell">Metric</div>' +
-						'<div class="th cbi-section-table-cell">ETX</div>' +
-						'</div>';
-
-					for (let idx = 0; idx < rv.length; idx++) {
-						const route = rv[idx];
-
-						s +=
-							'<div class="tr cbi-section-table-row cbi-rowstyle-' +
-							(1 + (idx % 2)) +
-							' proto-' +
-							route.proto +
-							'">' +
-							'<div class="td cbi-section-table-cell left">' +
-							route.dest +
-							'/' +
-							route.genmask +
-							'</div>' +
-							'<div class="td cbi-section-table-cell left">' +
-							'<a href="http://' +
-							route.gw +
-							'/cgi-bin-status.html">' +
-							route.gw +
-							'</a>';
-
-						if (route.hostname) {
-							if (route.proto == '6') {
-								s += ' / <a href="http://[%q]/cgi-bin-status.html">%h</a>'.format(route.hostname, route.hostname || '')
-							} else {
-								s += ' / <a href="http://%q/cgi-bin-status.html">%h</a>'.format(route.hostname, route.hostname || '');
-							}
-						}
-
-						s +=
-							'</div>' +
-							'<div class="td cbi-section-table-cell left">' +
-							route.interface +
-							'</div>' +
-							'<div class="td cbi-section-table-cell left">' +
-							route.metric +
-							'</div>' +
-							'<div class="td cbi-section-table-cell left" style="background-color:' +
-							route.color +
-							'">' +
-							(route.etx || '?') +
-							'</div>' +
-							'</div>';
-					}
-
-					rt.innerHTML = s;
-				}
-
 				let i = 1;
 
 				for (let route of routes_res) {

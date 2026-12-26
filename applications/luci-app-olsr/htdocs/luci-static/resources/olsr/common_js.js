@@ -67,6 +67,13 @@ window.onload = function () {
 };
 
 
+/* Put the table of a page that was rendered again in place of the old one */
+function refresh_table(page) {
+	const table = page?.querySelector('.table[id]');
+	if (table)
+		document.getElementById(table.id)?.replaceWith(table);
+}
+
 const olsrview = view.extend({
 
 	callGetJsonStatus: rpc.declare({
@@ -163,5 +170,5 @@ return baseclass.extend({
 	olsrview: olsrview,
 	etx_color: etx_color,
 	snr_colors: snr_colors,
-
+	refresh_table: refresh_table,
 });

@@ -41,7 +41,7 @@ return olsr.olsrview.extend({
 	load() {
 		let self = this;
 		poll.add(function () {
-			self.render();
+			return self.render().then(olsr.refresh_table);
 		}, 5);
 		return Promise.all([uci.load('olsrd'), uci.load('luci_olsr')]);
 	},
@@ -101,10 +101,6 @@ return olsr.olsrview.extend({
 						table.appendChild(tr);
 						i = (i % 2) + 1;
 					}
-
-					const current = document.getElementById('olsrd_smartgw');
-					if (current)
-						current.replaceWith(table);
 
 					const h2 = E('h2', { 'name': 'content' }, _('SmartGW announcements'));
 					const divToggleButtons = E('div', { 'id': 'togglebuttons' });
