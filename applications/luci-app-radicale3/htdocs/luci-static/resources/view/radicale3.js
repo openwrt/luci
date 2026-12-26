@@ -130,7 +130,7 @@ return view.extend({
 			};
 		}
 
-		o = s.taboption('advanced', form.Value, 'max_connection', _('Max Connections'), _('Maximum number of simultaneous connections'));
+		o = s.taboption('advanced', form.Value, 'max_connections', _('Max Connections'), _('Maximum number of simultaneous connections'));
 		o.rmempty = true;
 		o.placeholder = 20;
 		o.datatype = 'uinteger';
