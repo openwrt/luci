@@ -3912,11 +3912,11 @@ const CBITableSection = CBITypedSection.extend(/** @lends LuCI.form.TableSection
 				let name = null;
 
 				if ((name = this.titleFn('modaltitle', section_id)) != null)
-					title = name;
+					title = '%h'.format(name);
 				else if ((name = this.titleFn('sectiontitle', section_id)) != null)
-					title = '%s - %s'.format(parent.title, name);
+					title = '%s - %h'.format(parent.title, name);
 				else if (!this.anonymous)
-					title = '%s - %s'.format(parent.title, section_id);
+					title = '%s - %h'.format(parent.title, section_id);
 
 				if (stackedMap) {
 					mapNode.parentNode
