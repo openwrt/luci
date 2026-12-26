@@ -7,17 +7,28 @@ return baseclass.extend({
 	title: _('Thermal'),
 
 	rrdargs(graph, host, plugin, plugin_instance, dtype) {
+		const isCooling = plugin === 'thermal' &&
+			plugin_instance.startsWith('cooling_device');
+
+		const type = isCooling ? 'gauge' : 'temperature';
+
 		return {
-			title: "%H: Temperature of %pi",
+			title: isCooling
+				? "%H: Cooling state of %pi"
+				: "%H: Temperature of %pi",
+
+			vlabel: isCooling ? "Cooling state" : "Celsius",
+
+			number_format: isCooling ? "%3.0lf" : "%3.1lf%s",
+
 			alt_autoscale: true,
-			vlabel: "Celsius",
-			number_format: "%3.1lf%s",
+
 			data: {
-				types: [ "temperature" ],
+				types: [type],
 				options: {
-					temperature: {
-						color: "ff0000",
-						title: "Temperature",
+					[type]: {
+						color: isCooling ? "0000ff" : "ff0000",
+						title: isCooling ? "Cooling state" : "Temperature",
 						noarea: true
 					}
 				}
