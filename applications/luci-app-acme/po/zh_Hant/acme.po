@@ -1,14 +1,14 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-09-19 14:02+0000\n"
-"Last-Translator: Cerarin <sk_jiale233@qq.com>\n"
+"PO-Revision-Date: 2026-12-26 12:12+0000\n"
+"Last-Translator: TCP <tcp@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/openwrt/luciapplicationsacme/zh_Hant/>\n"
 "Language: zh_Hant\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:227
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:235
@@ -16,6 +16,7 @@ msgid "%s for the details of this process."
 msgstr "有關此行程的詳細資訊，請參閱 %s。"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:218
+#, fuzzy
 msgid "%s for the format of credentials required by each API."
 msgstr "%s 代表各 API 所要求的認證資訊格式。"
 
@@ -45,6 +46,7 @@ msgid "Account email"
 msgstr "帳號電子郵件"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:220
+#, fuzzy
 msgid ""
 "Add multiple entries here in KEY=VAL shell variable format to supply "
 "multiple credential variables."
@@ -208,8 +210,7 @@ msgstr "簽發於"
 msgid ""
 "It may be needed to change if your web server is behind reverse proxy and "
 "uses a different port."
-msgstr ""
-"如果您的 Web 伺服器位於反向代理後方，且使用不同的連接埠，可能需要修改此設定。"
+msgstr "如果您的 Web 伺服器位於反向代理後方並使用不同的連接埠，那此設定可能需要變更。"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:250
 msgid "Key size (and type) for the generated certificate."
@@ -233,7 +234,7 @@ msgstr "監聽連接埠"
 
 #: applications/luci-app-acme/root/usr/share/luci/menu.d/luci-app-acme.json:22
 msgid "Log View"
-msgstr "紀錄檢視"
+msgstr "紀錄頁面"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:524
 msgid "Main Domain"
@@ -243,13 +244,13 @@ msgstr "主要網域"
 msgid ""
 "Note that the domain names in the certificate must already be configured to "
 "point at the router's public IP address."
-msgstr "請注意，憑證中的網域名稱必須已設定指向路由器的公網 IP 位址。"
+msgstr "請注意！憑證中的網域名稱必須已配置為指向路由器的公網 IP 位址。"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:46
 msgid ""
 "Once configured, issuing certificates can take a while. Check the logs for "
 "progress and any errors."
-msgstr "設定完成後，簽發憑證可能需要一些時間。請查看日誌以了解進度及任何錯誤。"
+msgstr "配置完成後，簽發憑證可能需要一段時間。請查看紀錄以瞭解進度與任何錯誤。"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:106
 msgid "Package is not installed"
@@ -325,20 +326,23 @@ msgid "The challenge alias to use for ALL domains."
 msgstr "所有網域要使用的 challenge 別名。"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:217
+#, fuzzy
 msgid "The credentials for the DNS API mode selected above."
 msgstr "上方所選 DNS API 模式的認證資訊。"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:407
+#, fuzzy
 msgid ""
 "The domain %s in DDNS %s is already configured in %s. Please check it after "
 "the importing."
-msgstr "DDNS %s 中的網域 %s 已在 %s 中設定。匯入後請檢查相關設定。"
+msgstr "DDNS %s 中的網域 %s 已在 %s 中配置。匯入後請檢查相關設定。"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:234
 msgid "The domain alias to use for ALL domains."
 msgstr "所有網域要使用的網域別名。"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:41
+#, fuzzy
 msgid ""
 "This configures ACME (Letsencrypt) automatic certificate installation. "
 "Simply fill out this to have the router configured with Letsencrypt-issued "
@@ -348,6 +352,7 @@ msgstr ""
 "為 Web 介面設定由 Let’s Encrypt 簽發的憑證。"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:119
+#, fuzzy
 msgid "To temporary open port you can specify your web server port e.g. 80."
 msgstr "若要暫時開放連接埠，可以指定您的 Web 伺服器連接埠，例如 80。"
 
@@ -408,5 +413,6 @@ msgstr ""
 "ACME。Web 伺服器的 80 連接埠必須允許從網際網路存取。"
 
 #: applications/luci-app-acme/htdocs/luci-static/resources/view/acme/acme.js:147
+#, fuzzy
 msgid "wildcards * require Validation method: DNS"
-msgstr "萬用字元 * 憑證需要使用「DNS」驗證方式"
+msgstr "萬用字元 * 需要使用驗證方式: DNS"
