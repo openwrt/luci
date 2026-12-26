@@ -103,7 +103,7 @@ function _renderSshKeys(sshKeys) {
 				E('input', {
 					'type': 'text',
 					'name': 'keyName',
-					'value': 'id_ed25519',
+					'value': 'id_sshtunnel',
 					'pattern': '^[a-zA-Z][a-zA-Z0-9_.@\\-+]+',
 					'required': 'required',
 					'maxsize': '35',
