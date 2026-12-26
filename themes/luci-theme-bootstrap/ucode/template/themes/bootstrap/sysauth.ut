@@ -9,6 +9,7 @@
 	<form method="post" class="cbi-map">
 		<div class="cbi-section">
 			<div class="cbi-section-node">
+				{% if (!auth_challenge): %}
 				<div class="cbi-value">
 					<label class="cbi-value-title" for="luci_username">{{ _('Username') }}</label>
 					<div class="cbi-value-field">
@@ -21,6 +22,7 @@
 						<input name="luci_password" id="luci_password" type="password" autocomplete="current-password">
 					</div>
 				</div>
+				{% endif %}
 				{% if (auth_fields): %}
 					{% for (let field in auth_fields): %}
 						<div class="cbi-value">
@@ -67,9 +69,16 @@
 	<div class="alert-message error">
 		{{ _('Invalid username and/or password! Please try again.') }}
 	</div>
+	{% elif (auth_expired): %}
+	<div class="alert-message warning">
+		{{ _('A new login is required since the authentication session expired.') }}
+	</div>
 	{% endif %}
 
 	<button class="btn cbi-button-positive important">{{ _('Log in') }}</button>
+	{% if (auth_challenge): %}
+	<button class="btn cbi-button" name="luci_cancel">{{ _('Cancel') }}</button>
+	{% endif %}
 </section>
 
 <div id="view">
