@@ -725,6 +725,64 @@ var CBIWifiCountryValue = form.Value.extend({
 	}
 });
 
+var CBIWifiAntennaGainValue = form.Value.extend({
+	load: function(section_id) {
+		let devPhy = null;
+		if (this.wifiNetwork != null)
+			devPhy = this.wifiNetwork.ubus('dev', 'data', 'phy') ||
+				this.wifiNetwork.ubus('dev', 'iwinfo', 'phy');
+
+		const ifname = this.wifiNetwork != null
+			? this.wifiNetwork.getIfname() : null;
+		const phyMatch = (typeof devPhy == 'string')
+			? devPhy.match(/^(phy\d+)(?:\.\d+)?$/)
+			: ((typeof ifname == 'string')
+				? ifname.match(/^(phy\d+)(?:\.\d+)?-/) : null);
+		const phy = phyMatch ? phyMatch[1] : null;
+		const path = phy != null
+			? `/sys/class/ieee80211/${phy}/antenna_gain` : null;
+
+		return Promise.all([
+			form.Value.prototype.load.apply(this, [section_id]),
+			path != null ? L.resolveDefault(fs.read(path), null) : null
+		]).then(L.bind(function(data) {
+			const gain = data[1] != null ? String(data[1]).trim() : null;
+			const txPower = this.wifiNetwork != null
+				? this.wifiNetwork.getTXPower() : null;
+			const txPowerOffset = this.wifiNetwork != null
+				? this.wifiNetwork.getTXPowerOffset() : null;
+
+			this.effectiveGain = /^\d+$/.test(gain) ? +gain : null;
+			this.currentTxPower = txPower != null && Number.isFinite(+txPower)
+				? +txPower + (+txPowerOffset || 0) : null;
+			this.calculatedEirp = this.currentTxPower != null &&
+				this.effectiveGain != null
+				? this.currentTxPower + this.effectiveGain : null;
+			this.placeholder = this.effectiveGain != null
+				? String(this.effectiveGain) : _('device default');
+
+			return data[0];
+		}, this));
+	},
+
+	renderWidget: function(section_id, option_index, cfgvalue) {
+		const widget = form.Value.prototype.renderWidget.apply(
+			this, [section_id, option_index, cfgvalue]);
+
+		widget.firstElementChild.style.width = '7em';
+
+		dom.append(widget, E('span', [
+			' - ', _('Calculated EIRP'), ': ',
+			this.calculatedEirp != null
+				? `${this.currentTxPower} dBm + ${this.effectiveGain} dBi = ` +
+				  `${this.calculatedEirp} dBm`
+				: E('em', _('unknown'))
+		]));
+
+		return widget;
+	}
+});
+
 return view.extend({
 	poll_status: function(map, data) {
 		const rows = map.querySelectorAll('.cbi-section-table-row[data-sid]');
@@ -1067,6 +1125,11 @@ return view.extend({
 					o.depends({'_freq': '2g', '!contains': true});
 
 					o = ss.taboption('general', CBIWifiTxPowerValue, 'txpower', _('Maximum transmit power'), _('Specifies the maximum transmit power the wireless radio may use. Depending on regulatory requirements and wireless usage, the actual transmit power may be reduced by the driver.'));
+					o.wifiNetwork = radioNet;
+
+					o = ss.taboption('general', CBIWifiAntennaGainValue, 'antenna_gain', _('Antenna gain'), _('Active antenna gain reported by the kernel, in dBi. The device default may be supplied by the wireless driver or Device Tree. EIRP is the current transmit power plus this gain. Empty restores the device default; 0 dBi is valid.'));
+					o.datatype = 'and(uinteger,range(0,100))';
+					o.rmempty = true;
 					o.wifiNetwork = radioNet;
 
 					o = ss.taboption('general', CBIWifiCountryValue, 'country', _('Country Code'));
