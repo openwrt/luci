@@ -297,21 +297,41 @@ return view.extend({
 		});
 	},
 
-	/* "#host=<section>" (e.g. from the status page) opens that static lease */
+	/*
+	 * "#host=<section>" (e.g. from the status page) opens that static lease, a
+	 * tools.dhcp reserveURL() a new one with its values
+	 */
 	openStaticLeaseFromURL(mapEl) {
-		const match = /^#host=([A-Za-z0-9_]+)$/.exec(location.hash);
+		const host = /^#host=([A-Za-z0-9_]+)$/.exec(location.hash)?.[1];
+		const values = dhcptools.parseReserveURL(location.hash);
 
-		if (!match)
+		if (!host && !values)
 			return;
 
 		/* don't reopen it when the page is reloaded */
 		history.replaceState(null, '', location.pathname + location.search);
 
-		if (uci.get('dhcp', match[1])?.['.type'] != 'host')
+		if (host && uci.get('dhcp', host)?.['.type'] != 'host')
 			return;
 
 		mapEl.querySelector('.cbi-tabmenu > [data-tab="__leases__"] > a')?.click();
-		requestAnimationFrame(() => this.staticLeases.renderMoreOptionsModal(match[1]));
+		requestAnimationFrame(() => host
+			? this.staticLeases.renderMoreOptionsModal(host)
+			: this.openNewStaticLease(values));
+	},
+
+	/* Open the dialog of a new static lease with values; cancelling it removes the lease again */
+	openNewStaticLease(values) {
+		const ss = this.staticLeases;
+		const sid = ss.map.data.add('dhcp', 'host');
+
+		for (const [key, value] of Object.entries(values))
+			ss.map.data.set('dhcp', sid, key, value);
+
+		/* Remove it on cancel, as GridSection's handleAdd() does */
+		ss.map.addedSection = sid;
+
+		return ss.renderMoreOptionsModal(sid);
 	},
 
 	add_dnsmasq_cfg(m, networks, devices, services) {
