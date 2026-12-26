@@ -1,6 +1,5 @@
 'use strict';
 'require rpc';
-'require uci';
 'require view';
 'require baseclass';
 
@@ -73,7 +72,7 @@ const olsrview = view.extend({
 	callGetJsonStatus: rpc.declare({
 		object: 'olsrinfo',
 		method: 'getjsondata',
-		params: ['otable', 'v4_port', 'v6_port'],
+		params: ['otable'],
 	}),
 
 	callGetHosts: rpc.declare({
@@ -84,12 +83,10 @@ const olsrview = view.extend({
 	fetch_jsoninfo(otable) {
 		let jsonreq4 = '';
 		let jsonreq6 = '';
-		const v4_port = parseInt(uci.get('olsrd', 'olsrd_jsoninfo', 'port') || '') || 9090;
-		const v6_port = parseInt(uci.get('olsrd6', 'olsrd_jsoninfo', 'port') || '') || 9090;
 		let json;
 		let self = this;
 		return new Promise(function (resolve, reject) {
-			L.resolveDefault(self.callGetJsonStatus(otable, v4_port, v6_port), {})
+			L.resolveDefault(self.callGetJsonStatus(otable), {})
 				.then(function (res) {
 					json = res;
 
@@ -135,6 +132,15 @@ const olsrview = view.extend({
 						for (var j = 0; j < data6.length; j++) {
 							data6[j]['proto'] = '6';
 						}
+					}
+
+					if (otable === 'gateways') {
+						/* Not one list, but one for each protocol */
+						data4 = {
+							ipv4: [].concat(data4.ipv4 || [], data6.ipv4 || []),
+							ipv6: [].concat(data4.ipv6 || [], data6.ipv6 || []),
+						};
+						data6 = [];
 					}
 
 					for (let d6 of data6) {
