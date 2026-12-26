@@ -99,7 +99,12 @@ return baseclass.extend({
 						}
 					}
 				});
-				rows.push([name || _("Unknown"), address, port, forceDnsText]);
+				rows.push([
+					pkg.escapeInfo(name || _("Unknown")),
+					pkg.escapeInfo(address),
+					pkg.escapeInfo(port),
+					forceDnsText,
+				]);
 			});
 			cbi_update_table(table, rows, E("em", _("There are no active instances.")));
 
