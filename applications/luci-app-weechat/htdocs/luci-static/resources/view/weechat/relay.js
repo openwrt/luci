@@ -148,8 +148,12 @@ return view.extend({
 		optCertStatus.renderWidget = function(section_id, option_index, cfgvalue) {
 			var container = E('div', { 'class': 'cbi-value-field' });
 			var isReadonly = (this.readonly != null) ? this.readonly : this.map.readonly;
+			var lastRequest = 0;
 
 			function updateWidget(path) {
+				/* Replies can come out of order, show only the newest one */
+				var request = ++lastRequest;
+
 				while (container.firstChild)
 					container.removeChild(container.firstChild);
 
@@ -162,6 +166,9 @@ return view.extend({
 				container.appendChild(E('em', {}, _('Checking certificate status…')));
 
 				callGetCertStatus(path || defaultPath).then(function(res) {
+					if (request !== lastRequest)
+						return;
+
 					while (container.firstChild)
 						container.removeChild(container.firstChild);
 
@@ -174,7 +181,7 @@ return view.extend({
 
 						elements.push(E('p', { 'class': 'cbi-value-description' }, [
 							E('strong', {}, _('File: ')),
-							E('code', {}, res.path)
+							E('code', {}, [ res.path ])
 						]));
 
 						elements.push(E('button', {
@@ -222,10 +229,13 @@ return view.extend({
 					for (var i = 0; i < elements.length; i++)
 						container.appendChild(elements[i]);
 				}).catch(function(err) {
+					if (request !== lastRequest)
+						return;
+
 					while (container.firstChild)
 						container.removeChild(container.firstChild);
 					container.appendChild(E('div', { 'class': 'alert-message error' },
-						_('Unable to verify certificate status: %s').format(err.message || err)));
+						[ _('Unable to verify certificate status: %s').format(err.message || err) ]));
 				});
 			}
 
@@ -234,8 +244,9 @@ return view.extend({
 
 				var modalContent = [
 					E('div', { 'class': 'alert-message notice' }, [
-						E('p', {},
-							_('A self-signed certificate will be generated for WeeChat Relay at %s.').format(targetPath)),
+						E('p', {}, [
+							_('A self-signed certificate will be generated for WeeChat Relay at %s.').format(targetPath)
+						]),
 						E('p', {},
 							E('strong', {}, _('Self-signed certificates provide encryption but are not trusted automatically by browsers.'))),
 						E('p', {},
@@ -313,11 +324,11 @@ return view.extend({
 												msg = _('Self-signed certificate generated for %s. WeeChat uses it from its next start.');
 											else
 												msg = _('Self-signed certificate generated for %s. Save and apply TLS with this certificate to use it.');
-											ui.addNotification(null, E('p', msg.format(cnVal)), 'info');
+											ui.addNotification(null, E('p', {}, [ msg.format(cnVal) ]), 'info');
 										}).catch(function(err) {
-											ui.addNotification(null, E('p',
-												_('Self-signed certificate generated for %s, but WeeChat could not be restarted: %s').format(cnVal, err.message || err)),
-												'warning');
+											ui.addNotification(null, E('p', {}, [
+												_('Self-signed certificate generated for %s, but WeeChat could not be restarted: %s').format(cnVal, err.message || err)
+											]), 'warning');
 										});
 									} else {
 										btnGenerate.disabled = false;
@@ -326,7 +337,7 @@ return view.extend({
 										while (msgBox.firstChild)
 											msgBox.removeChild(msgBox.firstChild);
 										msgBox.appendChild(E('div', { 'class': 'alert-message error' },
-											res && res.error ? res.error : _('Certificate generation failed.')));
+											[ (res && res.error) ? res.error : _('Certificate generation failed.') ]));
 									}
 								}).catch(function(err) {
 									btnGenerate.disabled = false;
@@ -335,7 +346,7 @@ return view.extend({
 									while (msgBox.firstChild)
 										msgBox.removeChild(msgBox.firstChild);
 									msgBox.appendChild(E('div', { 'class': 'alert-message error' },
-										err.message || err));
+										[ err.message || err ]));
 								});
 							}
 						}, _('Generate'))

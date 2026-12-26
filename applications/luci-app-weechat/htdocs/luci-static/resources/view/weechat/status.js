@@ -34,17 +34,35 @@ function getServiceStatus(serviceData) {
 	return { running: isRunning, pid: pid };
 }
 
+function setServiceStatus(data, statusBadge, pidLabel, btnStart, btnRestart, btnStop, isReadonly) {
+	var st = getServiceStatus(data);
+	var unknown = (data == null);
+
+	statusBadge.className = 'label ' + (unknown ? '' : st.running ? 'success' : 'danger');
+	statusBadge.textContent = unknown ? _('Unknown') : st.running ? _('Running') : _('Stopped');
+	pidLabel.textContent = (st.running && st.pid) ? ('PID: ' + st.pid) : '';
+
+	btnStart.disabled = unknown || st.running || isReadonly;
+	btnRestart.disabled = !st.running || isReadonly;
+	btnStop.disabled = !st.running || isReadonly;
+}
+
 return view.extend({
+	statusRequest: 0,
+
 	callServiceList: rpc.declare({
 		object: 'service',
 		method: 'list',
 		params: ['name'],
+		reject: true,
 		expect: { '': {} }
 	}),
 
+	/* Only the enabled flag is used, so skip the running check of the script */
 	callRcList: rpc.declare({
 		object: 'rc',
 		method: 'list',
+		params: ['name', 'skip_running_check'],
 		expect: { '': {} }
 	}),
 
@@ -94,13 +112,24 @@ return view.extend({
 	load: function() {
 		return Promise.all([
 			uci.load('weechat'),
-			this.callServiceList('weechat'),
-			this.callRcList(),
+			L.resolveDefault(this.callServiceList('weechat'), null),
+			this.callRcList('weechat', true),
 			L.resolveDefault(this.callDaemonInfo(), {})
 		]);
 	},
 
-	handleServiceAction: function(statusBadge, pidLabel, btnStart, btnRestart, btnStop, isReadonly, action) {
+	/*
+	 * Not wrapped in ui.createHandlerFn(), which enables the clicked button
+	 * again once the action ends and so overrides updateServiceStatus().
+	 */
+	handleServiceAction: function(statusBadge, pidLabel, btnStart, btnRestart, btnStop, isReadonly, action, ev) {
+		var btn = ev.currentTarget;
+
+		if (this.serviceBusy)
+			return;
+
+		this.serviceBusy = true;
+		btn.classList.add('spinning');
 		btnStart.disabled = true;
 		btnRestart.disabled = true;
 		btnStop.disabled = true;
@@ -116,11 +145,13 @@ return view.extend({
 			return new Promise(function(resolve) {
 				window.setTimeout(resolve, 1000);
 			});
-		}, this)).then(L.bind(function() {
-			return this.updateServiceStatus(statusBadge, pidLabel, btnStart, btnRestart, btnStop, isReadonly);
 		}, this)).catch(function(e) {
-			ui.addNotification(null, E('p', _('Failed to execute "/etc/init.d/weechat %s": %s').format(action, e.message || e)));
-		});
+			ui.addNotification(null, E('p', {}, [ _('Failed to execute "/etc/init.d/weechat %s": %s').format(action, e.message || e) ]));
+		}).then(L.bind(function() {
+			this.serviceBusy = false;
+			btn.classList.remove('spinning');
+			return this.updateServiceStatus(statusBadge, pidLabel, btnStart, btnRestart, btnStop, isReadonly);
+		}, this));
 	},
 
 	handleToggleAutostart: function(enable, autostartBadge, autostartBtn, isReadonly, ev) {
@@ -142,47 +173,41 @@ return view.extend({
 			autostartBtn.onclick = isReadonly ? null : ui.createHandlerFn(this, 'handleToggleAutostart', !enable, autostartBadge, autostartBtn, isReadonly);
 		}, this)).catch(function(e) {
 			autostartBtn.disabled = false;
-			ui.addNotification(null, E('p', _('Failed to execute "/etc/init.d/weechat %s": %s').format(action, e.message || e)));
+			ui.addNotification(null, E('p', {}, [ _('Failed to execute "/etc/init.d/weechat %s": %s').format(action, e.message || e) ]));
 		});
 	},
 
 	updateServiceStatus: function(statusBadge, pidLabel, btnStart, btnRestart, btnStop, isReadonly) {
-		return this.callServiceList('weechat').then(function(res) {
-			var st = getServiceStatus(res);
-			var isRunning = st.running;
-			var pid = st.pid;
+		if (this.serviceBusy)
+			return Promise.resolve();
 
-			statusBadge.className = 'label ' + (isRunning ? 'success' : 'danger');
-			statusBadge.textContent = isRunning ? _('Running') : _('Stopped');
-			pidLabel.textContent = (isRunning && pid) ? ('PID: ' + pid) : '';
+		/* A poll may finish after a newer post-action refresh. */
+		var request = ++this.statusRequest;
 
-			btnStart.disabled = (isRunning || isReadonly);
-			btnRestart.disabled = (!isRunning || isReadonly);
-			btnStop.disabled = (!isRunning || isReadonly);
-		});
+		return L.resolveDefault(this.callServiceList('weechat'), null).then(L.bind(function(res) {
+			if (this.serviceBusy || request !== this.statusRequest)
+				return;
+
+			setServiceStatus(res, statusBadge, pidLabel, btnStart, btnRestart, btnStop, isReadonly);
+		}, this));
 	},
 
 	render: function(data) {
-		var serviceData = data[1] || {},
-		    rcData = data[2] || {},
+		var rcData = data[2] || {},
 		    daemonInfo = data[3] || {},
 		    isReadonly = !L.hasViewPermission(),
-		    st = getServiceStatus(serviceData),
-		    isRunning = st.running,
-		    pid = st.pid,
 		    isAutostart = !!(rcData && rcData.weechat && rcData.weechat.enabled),
 		    isEnabled = (uci.get('weechat', 'weechat', 'enabled') === '1'),
 		    version = (daemonInfo && daemonInfo.version) ? daemonInfo.version : '-';
 
 		var statusBadge = E('span', {
-			'class': 'label ' + (isRunning ? 'success' : 'danger'),
 			'style': 'padding: 4px 10px; font-size: 90%; font-weight: bold; border-radius: 4px;'
-		}, isRunning ? _('Running') : _('Stopped'));
+		});
 
 		var pidLabel = E('span', {
 			'class': 'cbi-value-description',
 			'style': 'margin-left: 8px; font-weight: normal;'
-		}, (isRunning && pid) ? ('PID: ' + pid) : '');
+		});
 
 		var autostartBadge = E('span', {
 			'class': 'label ' + (isAutostart ? 'success' : ''),
@@ -199,29 +224,28 @@ return view.extend({
 		}
 
 		var btnStart = E('button', {
-			'class': 'btn cbi-button cbi-button-action weechat-btn-control',
-			'disabled': (isRunning || isReadonly) ? 'disabled' : null
+			'class': 'btn cbi-button cbi-button-action weechat-btn-control'
 		}, _('Start'));
 
 		var btnRestart = E('button', {
-			'class': 'btn cbi-button cbi-button-reload weechat-btn-control',
-			'disabled': (!isRunning || isReadonly) ? 'disabled' : null
+			'class': 'btn cbi-button cbi-button-reload weechat-btn-control'
 		}, _('Restart'));
 
 		var btnStop = E('button', {
-			'class': 'btn cbi-button cbi-button-negative weechat-btn-control',
-			'disabled': (!isRunning || isReadonly) ? 'disabled' : null
+			'class': 'btn cbi-button cbi-button-negative weechat-btn-control'
 		}, _('Stop'));
+
+		setServiceStatus(data[1], statusBadge, pidLabel, btnStart, btnRestart, btnStop, isReadonly);
 
 		if (!isReadonly) {
 			btnStart.addEventListener('click',
-				ui.createHandlerFn(this, 'handleServiceAction',
+				L.bind(this.handleServiceAction, this,
 					statusBadge, pidLabel, btnStart, btnRestart, btnStop, isReadonly, 'start'));
 			btnRestart.addEventListener('click',
-				ui.createHandlerFn(this, 'handleServiceAction',
+				L.bind(this.handleServiceAction, this,
 					statusBadge, pidLabel, btnStart, btnRestart, btnStop, isReadonly, 'restart'));
 			btnStop.addEventListener('click',
-				ui.createHandlerFn(this, 'handleServiceAction',
+				L.bind(this.handleServiceAction, this,
 					statusBadge, pidLabel, btnStart, btnRestart, btnStop, isReadonly, 'stop'));
 		}
 
@@ -260,7 +284,7 @@ return view.extend({
 				]),
 				E('div', { 'class': 'cbi-value-description', 'style': 'margin-top: 4px;' },
 					relayListeners.map(function(l) {
-						return E('div', {}, _('Port %s · TLS %s').format(l.port, l.tls ? _('enabled') : _('disabled')));
+						return E('div', {}, [ _('Port %s · TLS %s').format(l.port, l.tls ? _('enabled') : _('disabled')) ]);
 					})),
 				E('div', { 'style': 'margin-top: 6px;' }, clientBtn)
 			]);
@@ -293,7 +317,7 @@ return view.extend({
 					chans.forEach(function(chan) {
 						chanNodes.push(E('code', {
 							'style': 'margin: 2px 4px 2px 0; display: inline-block; padding: 2px 6px; border-radius: 3px;'
-						}, chan));
+						}, [ chan ]));
 					});
 				} else {
 					chanNodes.push(E('em', { 'class': 'cbi-value-description' }, _('no channels')));
@@ -304,11 +328,11 @@ return view.extend({
 						isSrvEnabled
 							? E('span', { 'class': 'label success' }, _('Enabled'))
 							: E('span', { 'class': 'label' }, _('Disabled'))),
-					E('td', { 'class': 'td cbi-section-table-cell' }, E('strong', {}, s['.name'])),
-					E('td', { 'class': 'td cbi-section-table-cell' }, s.address || '-'),
-					E('td', { 'class': 'td cbi-section-table-cell' }, s.port || '6697'),
+					E('td', { 'class': 'td cbi-section-table-cell' }, E('strong', {}, [ s['.name'] ])),
+					E('td', { 'class': 'td cbi-section-table-cell' }, [ s.address || '-' ]),
+					E('td', { 'class': 'td cbi-section-table-cell' }, [ s.port || '6697' ]),
 					E('td', { 'class': 'td cbi-section-table-cell' }, isSrvSsl ? _('Yes') : _('No')),
-					E('td', { 'class': 'td cbi-section-table-cell' }, s.nicks || s.username || '-'),
+					E('td', { 'class': 'td cbi-section-table-cell' }, [ s.nicks || s.username || '-' ]),
 					E('td', { 'class': 'td cbi-section-table-cell' }, chanNodes),
 					E('td', { 'class': 'td cbi-section-table-cell cbi-section-actions', 'style': 'text-align: right; white-space: nowrap;' }, [
 						E('a', {
@@ -345,7 +369,7 @@ return view.extend({
 						]),
 						E('tr', { 'class': 'tr' }, [
 							E('td', { 'class': 'td left' }, _('Version')),
-							E('td', { 'class': 'td left' }, E('span', {}, version))
+							E('td', { 'class': 'td left' }, E('span', {}, [ version ]))
 						]),
 						E('tr', { 'class': 'tr' }, [
 							E('td', { 'class': 'td left' }, _('Service enabled')),

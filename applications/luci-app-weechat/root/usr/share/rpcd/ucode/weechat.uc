@@ -372,9 +372,14 @@ const methods = {
 			if (!f)
 				return failure('Failed to write certificate bundle.');
 			let written = f.write(combined);
-			f.close();
+			/*
+			 * A write that fits into the stdio buffer only fails when the
+			 * buffer is flushed. close() in older ucode does not report it.
+			 */
+			let flushed = f.flush();
+			let closed = f.close();
 
-			if (written != length(combined) ||
+			if (written != length(combined) || !flushed || !closed ||
 			    !chown(tmp_file, 'root', 'weechat') ||
 			    !chmod(tmp_file, 0640) ||
 			    !rename(tmp_file, path)) {
