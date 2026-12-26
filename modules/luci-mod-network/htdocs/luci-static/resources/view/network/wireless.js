@@ -775,7 +775,7 @@ return view.extend({
 			else if (name && (ipv4 ?? ipv6))
 				hint = `${'%h'.format(name)} <span class="hide-xs">(${ipv4 || ipv6})</span>`;
 			else
-				hint = name || ipv4 || ipv6 || '?';
+				hint = '%h'.format(name || ipv4 || ipv6 || '?');
 
 			let row = [
 				E('span', {

@@ -29,7 +29,7 @@ function renderStatus(isRunning, port) {
 	const spanTemp = '<span style="color:%s"><strong>%s %s</strong></span>';
 	let renderHTML;
 	if (isRunning) {
-		const button = String.format('&#160;<a class="btn cbi-button" href="http://%s:%s" target="_blank" rel="noreferrer noopener">%s</a>',
+		const button = String.format('&#160;<a class="btn cbi-button" href="http://%s:%d" target="_blank" rel="noreferrer noopener">%s</a>',
 			window.location.hostname, port, _('Open Web Interface'));
 		renderHTML = spanTemp.format('green', _('OpenList'), _('RUNNING')) + button;
 	} else {

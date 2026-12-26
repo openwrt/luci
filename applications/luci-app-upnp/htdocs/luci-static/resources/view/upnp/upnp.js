@@ -52,7 +52,7 @@ return view.extend({
 				'';
 
 			return [
-				rule.host_hint || _('Unknown'),
+				'%h'.format(rule.host_hint || _('Unknown')),
 				rule.intaddr,
 				rule.intport,
 				rule.extport,
@@ -103,7 +103,7 @@ return view.extend({
 
 			var rows = rules.map(function(rule) {
 				return [
-					rule.host_hint || _('Unknown'),
+					'%h'.format(rule.host_hint || _('Unknown')),
 					rule.intaddr,
 					rule.intport,
 					rule.extport,

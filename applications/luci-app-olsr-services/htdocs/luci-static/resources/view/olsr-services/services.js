@@ -21,9 +21,12 @@ function createTableData(servicesArray) {
         const sourceUrl = service.isIpv6 ? '[' + service.source + ']' : service.source;
         tableData.push(
             [
-                E('a', { 'href': service.url }, service.description),
-                service.protocol,
-                E('a', { 'href': 'http://' + sourceUrl + '/cgi-bin-status.html' }, service.source)
+                E('a', {
+                    'href': /^https?:\/\//i.test(service.url) ? service.url : null,
+                    'title': service.url
+                }, [ service.description ]),
+                '%h'.format(service.protocol),
+                E('a', { 'href': 'http://' + sourceUrl + '/cgi-bin-status.html' }, [ service.source ])
             ]
         );
     });
