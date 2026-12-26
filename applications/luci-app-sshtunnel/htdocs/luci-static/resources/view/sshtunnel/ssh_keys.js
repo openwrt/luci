@@ -175,7 +175,11 @@ function _loadPublicKey(sshPubKeyName) {
 			// If there is no the .pub file then this is probably a Dropbear key e.g. id_dropbear.
 			// We can extract it's public key by executing: dropbearkey -y -f /root/.ssh/id_dropbear
 			const sshKeyName = sshPubKeyName.substring(0, sshPubKeyName.length - 4);
-			return fs.exec('/usr/bin/dropbearkey', ['-y', '-f', '/root/.ssh/' + sshKeyName]).then((res) => {
+			let command = '/usr/bin/ssh-keygen';
+			if (!hasSshKeygen) {
+				command = '/usr/bin/dropbearkey';
+			}
+			return fs.exec(command, ['-y', '-f', '/root/.ssh/' + sshKeyName]).then((res) => {
 				if (res.code === 0) {
 					return _extractPubKeyFromOutput(res);
 				} else {
