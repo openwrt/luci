@@ -25,10 +25,10 @@
 		"description": "Grant access to SSH configuration",
 		"read": {
 			"file": {
-				"/etc/dropbear/authorized_keys": [ "read" ]
+				"/etc/dropbear/authorized_keys": [ "read", "list" ]
 			},
 			"ubus": {
-				"file": [ "read" ]
+				"file": [ "read", "stat" ]
 			},
 			"uci": [ "dropbear" ]
 		},
