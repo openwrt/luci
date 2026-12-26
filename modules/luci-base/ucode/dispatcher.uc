@@ -13,7 +13,7 @@ import { default as LuCIRuntime } from 'luci.runtime';
 import { urldecode, urlencode } from 'luci.http';
 import { get_challenges, verify } from 'luci.authplugins';
 
-let ubus = connect();
+let ubus;
 let uci = cursor();
 
 let indexcache = "/tmp/luci-indexcache";
@@ -910,6 +910,7 @@ function run_action(request_path, lang, tree, resolved, action) {
 
 dispatch = function(_http, path) {
 	http = _http;
+	ubus ??= connect();
 
 	let version = determine_version();
 	let lang = determine_request_language();
