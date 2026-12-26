@@ -266,10 +266,37 @@ return baseclass.extend({
 		const params = new URLSearchParams();
 
 		for (const [key, value] of Object.entries(values))
-			for (const item of L.toArray(value))
+			for (const item of L.toArray(value ?? []))
 				params.append(key, item);
 
 		return L.url('admin/network/dhcp') + '#reserve?' + params;
+	},
+
+	/* Return the static lease values (see reserveURL()) of a DHCPv4 lease */
+	staticLeaseValues4(lease) {
+		return {
+			name: lease.hostname,
+			ip: lease.ipaddr,
+			mac: lease.macaddr ? [ lease.macaddr.toLowerCase() ] : null
+		};
+	},
+
+	/* Return the static lease values (see reserveURL()) of a DHCPv6 lease */
+	staticLeaseValues6(lease) {
+		const ip6addr = lease.ip6addrs?.[0]?.replace(/\/128$/, '');
+		const ip6arr = ip6addr ? validation.parseIPv6(ip6addr) : null;
+		/* odhcpd reports the assigned IID, otherwise derive it from the address */
+		const hostid = lease.iid ??
+			(ip6arr ? ip6arr.slice(4).map(w => w.toString(16).padStart(4, '0')).join('').replace(/^0+(?=.)/, '') : null);
+		const id = leaseDUIDIAID(lease);
+
+		return {
+			name: lease.hostname,
+			duid: id ? [ id.iaid ? `${id.duid}%${id.iaid}` : id.duid ] : null,
+			mac: lease.macaddr ? [ lease.macaddr.toLowerCase() ] : null,
+			/* Pad to whole bytes, as the IPv6 token option expects */
+			hostid: hostid ? (hostid.length % 2 ? `0${hostid}` : hostid) : null
+		};
 	},
 
 	/* Return the values of a reserveURL() hash, or null if it isn't one */

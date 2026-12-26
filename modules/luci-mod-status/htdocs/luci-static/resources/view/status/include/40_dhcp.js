@@ -2,7 +2,6 @@
 'require baseclass';
 'require uci';
 'require network';
-'require validation';
 'require ui';
 'require tools.dhcp as dhcptools';
 
@@ -25,48 +24,9 @@ return baseclass.extend({
 		return null;
 	},
 
-	handleCreateStaticLease4(lease, ev) {
-		ev.currentTarget.classList.add('spinning');
-		ev.currentTarget.disabled = true;
-		ev.currentTarget.blur();
-
-		const cfg = uci.add('dhcp', 'host');
-		uci.set('dhcp', cfg, 'name', lease.hostname);
-		uci.set('dhcp', cfg, 'ip', lease.ipaddr);
-		uci.set('dhcp', cfg, 'mac', [lease.macaddr.toLowerCase()]);
-
-		return uci.save()
-			.then(L.bind(ui.changes.init, ui.changes))
-			.then(L.bind(ui.changes.displayChanges, ui.changes));
-	},
-
-	handleCreateStaticLease6(lease, ev) {
-		ev.currentTarget.classList.add('spinning');
-		ev.currentTarget.disabled = true;
-		ev.currentTarget.blur();
-
-		const cfg = uci.add('dhcp', 'host');
-		const ip6addr = lease.ip6addrs?.[0]?.replace(/\/128$/, '');
-		const ip6arr = ip6addr ? validation.parseIPv6(ip6addr) : null;
-		// odhcpd reports the assigned IID, otherwise derive it from the address
-		const hostid = lease.iid ??
-			(ip6arr ? ip6arr.slice(4).map(w => w.toString(16).padStart(4, '0')).join('').replace(/^0+(?=.)/, '') : null);
-
-		// Combine DUID and IAID if both available
-		const id = dhcptools.leaseDUIDIAID(lease);
-
-		uci.set('dhcp', cfg, 'name', lease.hostname);
-		if (id)
-			uci.set('dhcp', cfg, 'duid', [ id.iaid ? `${id.duid}%${id.iaid}` : id.duid ]);
-		if (lease.macaddr)
-			uci.set('dhcp', cfg, 'mac', [lease.macaddr.toLowerCase()]);
-		// Pad to whole bytes, as the IPv6 token option expects
-		if (hostid)
-			uci.set('dhcp', cfg, 'hostid', hostid.length % 2 ? `0${hostid}` : hostid);
-
-		return uci.save()
-			.then(L.bind(ui.changes.init, ui.changes))
-			.then(L.bind(ui.changes.displayChanges, ui.changes));
+	/* Open a new static lease with the values of a lease on the DHCP page */
+	handleCreateStaticLease(values) {
+		location.href = dhcptools.reserveURL(values);
 	},
 
 	handleRemoveLease(lease, forget, ev) {
@@ -125,7 +85,7 @@ return baseclass.extend({
 	},
 
 	/* "Edit static lease" for static leases, "Reserve IP" otherwise */
-	renderStaticLeaseAction(lease, handler, isStatic) {
+	renderStaticLeaseAction(lease, values, isStatic) {
 		const sid = dhcptools.staticLeaseSection(lease);
 
 		if (sid)
@@ -143,7 +103,7 @@ return baseclass.extend({
 
 		return E('button', {
 			'class': 'cbi-button cbi-button-apply',
-			'click': L.bind(handler, this, lease),
+			'click': L.bind(this.handleCreateStaticLease, this, values),
 			'data-tooltip': _('Reserve a specific IP address for this device'),
 			// Note: "disabled: false" doesn't work
 			'disabled': isStatic || null
@@ -166,7 +126,7 @@ return baseclass.extend({
 
 			if (!isReadonlyView && lease.macaddr != null)
 				columns.push(E('div', {}, [
-					this.renderStaticLeaseAction(lease, this.handleCreateStaticLease4, dhcptools.hasStaticLease4(lease)), ' ',
+					this.renderStaticLeaseAction(lease, dhcptools.staticLeaseValues4(lease), dhcptools.hasStaticLease4(lease)), ' ',
 					this.renderRemoveLeaseAction(lease)
 				]));
 
@@ -180,7 +140,7 @@ return baseclass.extend({
 
 			if (!isReadonlyView && lease.duid)
 				columns.push(E('div', {}, [
-					this.renderStaticLeaseAction(lease, this.handleCreateStaticLease6, dhcptools.hasStaticLease6(lease)), ' ',
+					this.renderStaticLeaseAction(lease, dhcptools.staticLeaseValues6(lease), dhcptools.hasStaticLease6(lease)), ' ',
 					this.renderRemoveLeaseAction(lease)
 				]));
 
