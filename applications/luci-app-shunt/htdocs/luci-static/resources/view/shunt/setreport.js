@@ -447,7 +447,7 @@ return view.extend({
 					'class': 'cbi-input-text',
 					'type': 'text',
 					'maxlength': 64,
-					'placeholder': _('Address begins with …'),
+					'placeholder': _('Address or its beginning …'),
 					'style': 'flex:1;min-width:10em;max-width:20em;',
 					'keydown': function (ev) {
 						if (ev.key === 'Enter') {

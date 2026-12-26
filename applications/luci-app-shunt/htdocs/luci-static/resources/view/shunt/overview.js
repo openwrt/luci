@@ -172,7 +172,10 @@ function renderSnoop(svc) {
 // probes are per interface, and every policy on it falls back together. Of a
 // policy with several interfaces, the one its new connections use is marked.
 function renderIface(p, devices, active) {
-	const name = p.interface || (p.tproxy_port ? ':%d'.format(p.tproxy_port) : '-');
+	// A tproxy policy without a port is one that cannot be proxied: only its
+	// rejects are in place.
+	const name = p.interface || (p.tproxy_port ? ':%d'.format(p.tproxy_port)
+		: (p.action === 'tproxy') ? _('blocked') : '-');
 	const h = (devices && p.iface) ? devices[p.iface] : null;
 	const inuse = (p.members > 1 && !p.inbound && active && active[p.name] === p.member)
 		? E('span', { 'class': 'shunt-key' }, _('in use')) : '';
@@ -277,7 +280,7 @@ function renderIssues(st) {
 	return E('div', { 'class': 'shunt-block' }, [
 		E('div', { 'class': 'shunt-label' }, _('Rejected settings')),
 		E('ul', { 'class': 'shunt-issues' }, items),
-		E('div', { 'class': 'shunt-sub' }, _('These entries were skipped. Everything else was applied - a rejected entry never takes the service down.'))
+		E('div', { 'class': 'shunt-sub' }, _('These entries are not used, everything else was applied. A policy that cannot work without them follows its fallback: with block its traffic is stopped.'))
 	]);
 }
 

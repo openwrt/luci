@@ -15,6 +15,15 @@ function validateFile(section_id, value) {
 	return true;
 }
 
+// A netifd interface of any name, or else the name of a device - in the shape
+// the service accepts.
+function validateInterface(section_id, value) {
+	if (value && uci.get('network', value, '.type') !== 'interface' && !/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,14}$/.test(value)) {
+		return _('Expecting a logical interface or a valid device name');
+	}
+	return true;
+}
+
 return view.extend({
 	load: function () {
 		return Promise.all([
@@ -81,6 +90,7 @@ return view.extend({
 			const v = L.toArray(this.cfgvalue(section_id));
 			return v.length ? v.join(' › ') : '-';
 		};
+		o.validate = validateInterface;
 
 		uci.sections('network', 'interface').forEach(function (n) {
 			if (n['.name'] !== 'loopback') {
@@ -97,10 +107,16 @@ return view.extend({
 
 		o = s.option(form.ListValue, 'fallback', _('Fallback Behavior'),
 			_('What new traffic does when the interface is down or, for a \
-				transparent proxy, when nothing listens on its port.'));
+				transparent proxy, when nothing listens on its port. Settings the service cannot use count as down.'));
 		o.value('main', _('Fall through to the normal uplink'));
 		o.value('block', _('Block the traffic (killswitch)'));
 		o.default = 'main';
+		// The service treats an unknown value as block. The select would show
+		// its first choice instead, and saving the policy would store that.
+		o.load = function (section_id) {
+			const v = form.ListValue.prototype.load.apply(this, arguments);
+			return (v == null || v === 'main' || v === 'block') ? v : 'block';
+		};
 		o.depends('action', 'route');
 		o.depends('action', 'tproxy');
 
