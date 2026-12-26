@@ -3,6 +3,7 @@
 'require network';
 'require rpc';
 'require uci';
+'require ui';
 'require validation';
 
 const callLeases = rpc.declare({
@@ -350,6 +351,118 @@ return baseclass.extend({
 			return null;
 
 		return (hostHasMAC(host, lease) || hostHasDUID(host, lease)) ? sid : null;
+	},
+
+	/*
+	 * Return the action buttons of a DHCPv4 lease (null if none): "Edit static lease" or "Reserve IP",
+	 * and for odhcpd "Renew lease" or "Forget lease". opts.edit(sid) and opts.reserve(values) handle
+	 * the first two, by default on the DHCP page.
+	 */
+	leaseActions4(lease, opts) {
+		if (lease.macaddr == null)
+			return null;
+
+		return E('div', {}, [
+			this.staticLeaseAction(lease, this.staticLeaseValues4(lease), this.hasStaticLease4(lease), opts), ' ',
+			this.removeLeaseAction(lease)
+		]);
+	},
+
+	/* Return the action buttons of a DHCPv6 lease, see leaseActions4() */
+	leaseActions6(lease, opts) {
+		if (!lease.duid)
+			return null;
+
+		return E('div', {}, [
+			this.staticLeaseAction(lease, this.staticLeaseValues6(lease), this.hasStaticLease6(lease), opts), ' ',
+			this.removeLeaseAction(lease)
+		]);
+	},
+
+	/* Return the action button of a self-generated address, see leaseActions4() */
+	selfGeneratedActions(lease) {
+		return this.removeLeaseAction(lease);
+	},
+
+	/* Return "Edit static lease" for static leases, "Reserve IP" otherwise, see leaseActions4() */
+	staticLeaseAction(lease, values, isStatic, opts) {
+		const sid = this.staticLeaseSection(lease);
+
+		if (sid)
+			return E('button', {
+				'class': 'cbi-button cbi-button-edit',
+				'click': () => opts?.edit ? opts.edit(sid) : (location.href = L.url('admin/network/dhcp') + '#host=' + sid),
+				'data-tooltip': _('Edit the static lease of this device')
+			}, [ _('Edit static lease') ]);
+
+		/* static, but not from (or no longer matching) a UCI host section */
+		if (lease.static)
+			return E('em', {
+				'data-tooltip': _('This lease is static, but its configuration was not found')
+			}, [ _('Static') ]);
+
+		return E('button', {
+			'class': 'cbi-button cbi-button-apply',
+			'click': () => opts?.reserve ? opts.reserve(values) : (location.href = this.reserveURL(values)),
+			'data-tooltip': _('Reserve a specific IP address for this device'),
+			// Note: "disabled: false" doesn't work
+			'disabled': isStatic || null
+		}, [ _('Reserve IP') ]);
+	},
+
+	/*
+	 * Return the button removing an odhcpd lease: clients which support it (accept_reconf) are
+	 * asked to renew first, other leases (and leases which are already being reconfigured) can
+	 * only be forgotten, as can registered (self-generated) addresses
+	 */
+	removeLeaseAction(lease) {
+		if (!('accept_reconf' in lease) || (lease.ip6addr && !lease.type))
+			return E([]);
+
+		if (lease.type == 'self-generated')
+			return E('button', {
+				'class': 'cbi-button cbi-button-negative',
+				'click': ev => this.handleRemoveLease(lease, true, ev),
+				'data-tooltip': _('Forget the addresses the device has registered; it registers them again if it still uses them')
+			}, [ _('Forget addresses') ]);
+
+		const forget = lease.reconfiguring || !lease.accept_reconf;
+
+		return E('button', {
+			'class': 'cbi-button cbi-button-negative',
+			'click': ev => this.handleRemoveLease(lease, forget, ev),
+			'data-tooltip': lease.reconfiguring
+				? _('The device has been asked to renew its lease; forget the lease without waiting for it')
+				: forget
+					? _('The device does not support being asked to renew; forget the lease')
+					: _('Ask the device to renew its lease now; the lease is forgotten if the device does not respond')
+		}, [ forget ? _('Forget lease') : _('Renew lease') ]);
+	},
+
+	/* Remove a lease (see removeLease()), after a warning if it is forgotten */
+	handleRemoveLease(lease, forget, ev) {
+		const btn = ev.currentTarget;
+		const remove = () => {
+			btn.classList.add('spinning');
+			btn.disabled = true;
+			return this.removeLease(lease, !forget).catch(e => ui.addNotification(null,
+				E('p', _('Unable to remove the lease: %s').format(e.message)), 'error'));
+		};
+
+		if (!forget || lease.type == 'self-generated')
+			return remove();
+
+		ui.showModal(_('Forget lease'), [
+			E('p', _('The lease is forgotten at once and its address can be given to another device. The device itself is not told: if it is still connected, it keeps using the address until it renews its lease, which can cause address conflicts.')),
+			E('p', _('Only forget leases of devices which are gone.')),
+			E('div', { 'class': 'right' }, [
+				E('button', { 'class': 'btn', 'click': ui.hideModal }, _('Cancel')), ' ',
+				E('button', {
+					'class': 'btn cbi-button-negative',
+					'click': () => { ui.hideModal(); remove(); }
+				}, _('Forget lease'))
+			])
+		]);
 	},
 
 	/* Return a DHCPv4 lease table with its header row; extra are the headers of the caller's own columns */

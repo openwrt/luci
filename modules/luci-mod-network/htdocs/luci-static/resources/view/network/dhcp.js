@@ -52,11 +52,15 @@ function leaseStatus(makeTable, title, id) {
 	});
 }
 
-const CBILease4Status = leaseStatus(attrs => dhcptools.leaseTable4(attrs),
+/* The header of the actions column of the lease tables, none for read-only users */
+const actionsHeader = () => L.hasViewPermission()
+	? [ E('th', { 'class': 'th cbi-section-actions' }, _('Actions')) ] : [];
+
+const CBILease4Status = leaseStatus(attrs => dhcptools.leaseTable4(attrs, actionsHeader()),
 	_('Active DHCPv4 Leases'), 'lease4_status_table');
-const CBILease6Status = leaseStatus(attrs => dhcptools.leaseTable6(attrs),
+const CBILease6Status = leaseStatus(attrs => dhcptools.leaseTable6(attrs, actionsHeader()),
 	_('Active DHCPv6 Leases'), 'lease6_status_table');
-const CBISelfGeneratedStatus = leaseStatus(attrs => dhcptools.selfGeneratedTable(attrs),
+const CBISelfGeneratedStatus = leaseStatus(attrs => dhcptools.selfGeneratedTable(attrs, actionsHeader()),
 	_('Self-generated IPv6 Addresses'),
 	'self_generated_status_table');
 
@@ -268,26 +272,37 @@ return view.extend({
 		return m.render().then(mapEl => {
 			this.openStaticLeaseFromURL(mapEl);
 
-			poll.add(function() {
-				return dhcptools.getLeases().then(function(leaseinfo) {
+			/* Open the static lease dialogs on this page */
+			const opts = {
+				edit: sid => this.staticLeases.renderMoreOptionsModal(sid),
+				reserve: values => this.openNewStaticLease(values)
+			};
+			const withActions = (columns, buttons) =>
+				(L.hasViewPermission() && buttons) ? [ ...columns, buttons ] : columns;
+
+			poll.add(() => {
+				return dhcptools.getLeases().then(leaseinfo => {
 					const leases4 = leaseinfo.dhcp_leases4;
 					const leases6 = leaseinfo.dhcp_leases6;
 
 					cbi_update_table('#lease4_status_table',
-						leases4.map(lease => dhcptools.leaseColumns4(lease, hosts, macdata)),
+						leases4.map(lease => withActions(dhcptools.leaseColumns4(lease, hosts, macdata),
+							dhcptools.leaseActions4(lease, opts))),
 						E('em', _('There are no active leases'))
 					);
 
 					cbi_update_table('#lease6_status_table',
 						leases6.filter(lease => !lease.self_generated)
-							.map(lease => dhcptools.leaseColumns6(lease, hosts)),
+							.map(lease => withActions(dhcptools.leaseColumns6(lease, hosts),
+								dhcptools.leaseActions6(lease, opts))),
 						E('em', _('There are no active leases'))
 					);
 
 					if (dhcptools.odhcpdServesDHCPv6())
 						cbi_update_table('#self_generated_status_table',
 							leases6.filter(lease => lease.self_generated)
-								.map(lease => dhcptools.selfGeneratedColumns(lease, hosts)),
+								.map(lease => withActions(dhcptools.selfGeneratedColumns(lease, hosts),
+									dhcptools.selfGeneratedActions(lease))),
 							E('em', _('There are no self-generated addresses'))
 						);
 				});
