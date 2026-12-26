@@ -20,14 +20,19 @@ const callSetCertificateFiles = rpc.declare({
 
 network.registerPatternVirtual(/^vpn-.+$/);
 
+// Accounts without the right to read the key get empty fields, saving them keeps the files.
+function loadCertificateFiles(section_id) {
+	return L.resolveDefault(callGetCertificateFiles(section_id), {});
+}
+
 function sanitizeCert(s) {
 	if (typeof(s) != 'string')
-		return null;
+		return '';
 
 	s = s.trim();
 
 	if (s == '')
-		return null;
+		return s;
 
 	s = s.replace(/\r\n?/g, '\n');
 
@@ -108,11 +113,11 @@ return network.registerProtocol('openfortivpn', {
 		o.monospace = true;
 		o.validate = L.bind(validateCert, o, false);
 		o.load = function(section_id) {
-			certLoadPromise = certLoadPromise || callGetCertificateFiles(section_id);
+			certLoadPromise = certLoadPromise || loadCertificateFiles(section_id);
 			return certLoadPromise.then(function(certs) { return certs.user_cert });
 		};
 		o.write = function(section_id, value) {
-			return callSetCertificateFiles(section_id, sanitizeCert(value), null, null);
+			return callSetCertificateFiles(section_id, sanitizeCert(value), '', '');
 		};
 
 		o = s.taboption('general', form.TextValue, 'user_key', _('User key (PEM encoded)'));
@@ -121,11 +126,11 @@ return network.registerProtocol('openfortivpn', {
 		o.monospace = true;
 		o.validate = L.bind(validateCert, o, true);
 		o.load = function(section_id) {
-			certLoadPromise = certLoadPromise || callGetCertificateFiles(section_id);
+			certLoadPromise = certLoadPromise || loadCertificateFiles(section_id);
 			return certLoadPromise.then(function(certs) { return certs.user_key });
 		};
 		o.write = function(section_id, value) {
-			return callSetCertificateFiles(section_id, null, sanitizeCert(value), null);
+			return callSetCertificateFiles(section_id, '', sanitizeCert(value), '');
 		};
 
 		o = s.taboption('general', form.TextValue, 'ca_file', _('CA certificate (PEM encoded. Use instead of system-wide store to verify the gateway certificate.)'));
@@ -134,11 +139,11 @@ return network.registerProtocol('openfortivpn', {
 		o.monospace = true;
 		o.validate = L.bind(validateCert, o, false);
 		o.load = function(section_id) {
-			certLoadPromise = certLoadPromise || callGetCertificateFiles(section_id);
+			certLoadPromise = certLoadPromise || loadCertificateFiles(section_id);
 			return certLoadPromise.then(function(certs) { return certs.ca_file });
 		};
 		o.write = function(section_id, value) {
-			return callSetCertificateFiles(section_id, null, null, sanitizeCert(value));
+			return callSetCertificateFiles(section_id, '', '', sanitizeCert(value));
 		};
 
 		o = s.taboption('advanced', widgets.NetworkSelect, 'tunlink', _('Bind interface'), _('Bind the tunnel to this interface (optional).'));

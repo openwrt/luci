@@ -11,7 +11,7 @@ const paths = {
 
 function _readfile(path) {
 	let s = stat(path);
-	return (s?.type == 'file') ? trim(readfile(path) ?? '') || 'File empty' : null;
+	return (s?.type == 'file') ? trim(readfile(path) ?? '') : null;
 }
 
 function _writefile(path, data) {
