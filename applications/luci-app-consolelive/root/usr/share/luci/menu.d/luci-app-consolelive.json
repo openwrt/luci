@@ -1,0 +1,23 @@
+{
+  "admin/services/consolelive": {
+    "title": "ConsoleLive",
+    "order": 65,
+    "action": {"type": "firstchild"},
+    "depends": {"acl": ["luci-app-consolelive"]}
+  },
+  "admin/services/consolelive/main": {
+    "title": "Live Management",
+    "order": 10,
+    "action": {"type": "view", "path": "consolelive"},
+    "depends": {"acl": ["luci-app-consolelive"]}
+  },
+  "admin/services/consolelive/panel": {
+    "title": "Live Dashboard",
+    "order": 20,
+    "action": {"type": "view", "path": "livepanel"},
+    "depends": {
+      "acl": ["luci-app-consolelive"],
+      "uci": {"livepanel": true}
+    }
+  }
+}
