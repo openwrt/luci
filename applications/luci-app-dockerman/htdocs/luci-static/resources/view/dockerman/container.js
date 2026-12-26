@@ -164,6 +164,13 @@ const ChangeTypes = Object.freeze({
 	2: 'Deleted',
 });
 
+/* These values come from the image or from the running container, so show them as text. */
+const asLines = (values) => values.length > 0
+	? E('span', {}, values.flatMap(value => [ E('br'), value ]).slice(1))
+	: '-';
+
+const asCells = (rows) => rows.map(row => row.map(cell => '%h'.format(cell)));
+
 return dm2.dv.extend({
 	load() {
 		const requestPath = L.env.requestpath;
@@ -336,7 +343,7 @@ return dm2.dv.extend({
 			E('h2', {}, _('Docker - Container')),
 			E('p', { 'style': 'margin: 10px 0; display: flex; gap: 6px; align-items: center;' }, [
 				this.wrapStatusText(containerName, containerStatus, 'font-weight:600;'),
-				E('span', { 'style': 'color:#666;' }, `(${containerIdShort})`)
+				E('span', { 'style': 'color:#666;' }, [ `(${containerIdShort})` ])
 			]),
 			E('p', { 'style': 'color: #666;' }, _('Manage and view container configuration'))
 		]);
@@ -498,59 +505,51 @@ return dm2.dv.extend({
 		};
 
 		o = s.taboption('info', form.DummyValue, 'env', _('Env'));
-		o.rawhtml = true;
 		o.cfgvalue = () => {
 			const env = this.getEnvList(this_container);
-			return env.length > 0 ? env.join('<br />') : '-';
+			return asLines(env);
 		};
 
 		o = s.taboption('info', form.DummyValue, 'ports', _('Ports'));
-		o.rawhtml = true;
 		o.cfgvalue = () => {
 			const ports = view.getPortsList(this_container);
-			return ports.length > 0 ? ports.join('<br />') : '-';
+			return asLines(ports);
 		};
 
 		o = s.taboption('info', form.DummyValue, 'links', _('Links'));
-		o.rawhtml = true;
 		o.cfgvalue = () => {
 			const links = this_container.HostConfig?.Links;
-			return Array.isArray(links) && links.length > 0 ? links.join('<br />') : '-';
+			return asLines(Array.isArray(links) ? links : []);
 		};
 
 		o = s.taboption('info', form.DummyValue, 'devices', _('Devices'));
-		o.rawhtml = true;
 		o.cfgvalue = () => {
 			const devices = this.getDevicesList(this_container);
-			return devices.length > 0 ? devices.join('<br />') : '-';
+			return asLines(devices);
 		};
 
 		o = s.taboption('info', form.DummyValue, 'tmpfs', _('Tmpfs Directories'));
-		o.rawhtml = true;
 		o.cfgvalue = () => {
 			const tmpfs = this.getTmpfsList(this_container);
-			return tmpfs.length > 0 ? tmpfs.join('<br />') : '-';
+			return asLines(tmpfs);
 		};
 
 		o = s.taboption('info', form.DummyValue, 'dns', _('DNS'));
-		o.rawhtml = true;
 		o.cfgvalue = () => {
 			const dns = view.getDnsList(this_container);
-			return dns.length > 0 ? dns.join('<br />') : '-';
+			return asLines(dns);
 		};
 
 		o = s.taboption('info', form.DummyValue, 'sysctl', _('Sysctl Settings'));
-		o.rawhtml = true;
 		o.cfgvalue = () => {
 			const sysctl = this.getSysctlList(this_container);
-			return sysctl.length > 0 ? sysctl.join('<br />') : '-';
+			return asLines(sysctl);
 		};
 
 		o = s.taboption('info', form.DummyValue, 'mounts', _('Mounts/Binds'));
-		o.rawhtml = true;
 		o.cfgvalue = () => {
 			const mounts = view.getMountsList(this_container);
-			return mounts.length > 0 ? mounts.join('<br />') : '-';
+			return asLines(mounts);
 		};
 
 		// NETWORKS TAB
@@ -696,7 +695,7 @@ return dm2.dv.extend({
 		o = ss.option(form.DummyValue, 'log_opt', _('Log Options'));
 		o.cfgvalue = () => {
 			const opts = this.getLogOptList(this_container);
-			return opts.length > 0 ? opts.join('<br />') : '-';
+			return asLines(opts);
 		};
 
 		// STATS TAB
@@ -711,7 +710,7 @@ return dm2.dv.extend({
 					const progressBarsSection = document.getElementById('stats-progress-bars');
 					if (progressBarsSection) {
 						progressBarsSection.innerHTML = '';
-						progressBarsSection.appendChild(E('p', {}, _('Container is not running') + ' (' + _('Status') + ': ' + status + ')'));
+						progressBarsSection.appendChild(E('p', {}, [ _('Container is not running') + ' (' + _('Status') + ': ' + status + ')' ]));
 					}
 					try { view.statsTable.update([]); } catch (e) {}
 				}
@@ -745,7 +744,7 @@ return dm2.dv.extend({
 			// If table already exists (polling update), update in-place
 			if (view.statsTable) {
 				try {
-					view.statsTable.update(rows);
+					view.statsTable.update(asCells(rows));
 				} catch (e) { console.error('Failed to update stats table', e); }
 
 				// Update progress bars
@@ -809,7 +808,7 @@ return dm2.dv.extend({
 			view.statsTable = statsTable;
 
 			// Initial data
-			statsTable.update(rows);
+			statsTable.update(asCells(rows));
 
 			return E('div', { 'class': 'cbi-section' }, [
 				progressBarsSection,
@@ -818,7 +817,7 @@ return dm2.dv.extend({
 				E('pre', { 
 					style: 'overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;', 
 					id: 'raw-stats-field' 
-				}, JSON.stringify(stats, null, 2))
+				}, [ JSON.stringify(stats, null, 2) ])
 			]);
 		};
 
@@ -861,7 +860,7 @@ return dm2.dv.extend({
 
 			// Initial data from dummy_ps
 			if (ps_top && ps_top.Processes) {
-				psTable.update(ps_top.Processes);
+				psTable.update(asCells(ps_top.Processes));
 			}
 
 			return E('div', { 'class': 'cbi-section' }, [
@@ -882,7 +881,7 @@ return dm2.dv.extend({
 				E('pre', { 
 					style: 'overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;', 
 					id: 'raw-ps-field' 
-				}, JSON.stringify(ps_top || dummy_ps, null, 2))
+				}, [ JSON.stringify(ps_top || dummy_ps, null, 2) ])
 			]);
 		}, this);
 
@@ -906,7 +905,7 @@ return dm2.dv.extend({
 				ChangeTypes[change?.Kind] || change?.Kind,
 				change?.Path
 			]);
-			changesTable.update(rows);
+			changesTable.update(asCells(rows));
 
 			return E('div', { 'class': 'cbi-section' }, [
 				changesTable.render(),
@@ -914,7 +913,7 @@ return dm2.dv.extend({
 				E('pre', { 
 					style: 'overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;', 
 					id: 'raw-changes-field' 
-				}, JSON.stringify(changes_data || dummy_changes, null, 2))
+				}, [ JSON.stringify(changes_data || dummy_changes, null, 2) ])
 			]);
 		}, this);
 
@@ -999,7 +998,7 @@ return dm2.dv.extend({
 		o = s.taboption('inspect', form.DummyValue, 'json');
 		o.cfgvalue = () => E('pre', { style: 'overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;',
 			id: 'container-inspect-output' }, 
-			JSON.stringify(this_container, null, 2));
+			[ JSON.stringify(this_container, null, 2) ]);
 
 
 		// TERMINAL TAB
@@ -1228,7 +1227,7 @@ return dm2.dv.extend({
 										ChangeTypes[change?.Kind] || change?.Kind,
 										change?.Path
 									] : []);
-									this.changesTable.update(rows);
+									this.changesTable.update(asCells(rows));
 								}
 
 								// Update the raw JSON field
@@ -1280,13 +1279,13 @@ return dm2.dv.extend({
 											{ id: 'ps-table' },
 											E('em', [_('No processes running')])
 										);
-										newTable.update(res.body.Processes);
+										newTable.update(asCells(res.body.Processes));
 										this.psTable = newTable;
 										psTableEl.parentNode.replaceChild(newTable.render(), psTableEl);
 									}
 								} else if (this.psTable) {
 									// Titles same, just update data
-									this.psTable.update(res.body.Processes);
+									this.psTable.update(asCells(res.body.Processes));
 								}
 
 								// Update raw JSON field
@@ -1674,13 +1673,15 @@ return dm2.dv.extend({
 
 		if (!logsDiv) return;
 
+		const showError = (message) => logsDiv.replaceChildren(
+			E('span', { 'style': 'color: #ff5555;' }, [ _('Error loading logs:') ]), E('br'), message);
+
 		logsDiv.innerHTML = '<em style="color: #999;">' + _('Loading logs…') + '</em>';
 
 		return dm2.container_logs({ id: container_id, query: { tail: lines, stdout: true, stderr: true } })
 			.then((response) => {
 				if (response?.code >= 300) {
-					logsDiv.innerHTML = '<span style="color: #ff5555;">' + _('Error loading logs:') + '</span><br/>' + 
-						(response?.body?.message || _('Unknown error'));
+					showError(response?.body?.message || _('Unknown error'));
 					this.showNotification(_('Error'), response?.body?.message || _('Failed to load logs'), 7000, 'error');
 					return false;
 				}
@@ -1698,7 +1699,7 @@ return dm2.dv.extend({
 			})
 			.catch((err) => {
 				const errorMsg = err?.message || String(err) || _('Failed to load logs');
-				logsDiv.innerHTML = '<span style="color: #ff5555;">' + _('Error loading logs:') + '</span><br/>' + errorMsg;
+				showError(errorMsg);
 				this.showNotification(_('Error'), errorMsg, 7000, 'error');
 				return false;
 			});
