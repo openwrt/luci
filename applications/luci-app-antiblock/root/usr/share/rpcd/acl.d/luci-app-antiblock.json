@@ -2,18 +2,20 @@
 	"luci-app-antiblock": {
 		"description": "Grant UCI and RPC access to LuCI app AntiBlock",
 		"read": {
+			"cgi-io": [
+				"download"
+			],
+			"ubus": {
+				"file": [
+					"read"
+				]
+			},
 			"file": {
 				"/tmp/antiblock/*": [
 					"read"
 				],
 				"/etc/antiblock/*": [
 					"read"
-				],
-				"/etc/init.d/antiblock restart": [
-					"exec"
-				],
-				"/bin/mkdir /etc/antiblock": [
-					"exec"
 				]
 			},
 			"uci": [
@@ -21,9 +23,21 @@
 			]
 		},
 		"write": {
+			"ubus": {
+				"file": [
+					"write",
+					"exec"
+				]
+			},
 			"file": {
 				"/etc/antiblock/*": [
 					"write"
+				],
+				"/etc/init.d/antiblock restart": [
+					"exec"
+				],
+				"/bin/mkdir -p /etc/antiblock": [
+					"exec"
 				]
 			},
 			"uci": [
