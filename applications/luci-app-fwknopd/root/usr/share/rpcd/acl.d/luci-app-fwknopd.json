@@ -2,15 +2,17 @@
 	"luci-app-fwknopd": {
 		"description": "Grant UCI access for luci-app-fwknopd",
 		"read": {
+			"uci": [ "fwknopd" ]
+		},
+		"write": {
 			"uci": [ "fwknopd" ],
 			"file": {
 				"/etc/fwknop/*": [ "read" ],
-				"/usr/bin/qrencode": [ "exec" ],
 				"/usr/sbin/fwknopd --key-gen": [ "exec" ]
+			},
+			"ubus": {
+				"file": [ "exec", "read", "stat" ]
 			}
-		},
-		"write": {
-			"uci": [ "fwknopd" ]
 		}
 	}
 }

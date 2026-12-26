@@ -3,6 +3,7 @@
 		"description": "Grant access to ddns procedures",
 		"read": {
 			"ubus": {
+				"file": [ "read", "stat" ],
 				"luci.ddns": [ "get_services_status", "get_ddns_state", "get_env", "get_services_log" ]
 			},
 			"file": {
@@ -10,15 +11,18 @@
 				"/usr/share/ddns/default/*": [ "read" ],
 				"/usr/share/ddns/custom": [ "list" ],
 				"/usr/share/ddns/custom/*": [ "read" ],
-				"/usr/share/ddns/list": [ "read" ],
-				"/usr/bin/ddns": [ "exec" ],
-				"/etc/init.d/ddns": [ "exec" ]
+				"/usr/share/ddns/list": [ "read" ]
 			},
 			"uci": [ "ddns" ]
 		},
 		"write": {
+			"file": {
+				"/usr/bin/ddns": [ "exec" ],
+				"/etc/init.d/ddns": [ "exec" ]
+			},
 			"uci": [ "ddns" ],
 			"ubus": {
+				"file": [ "exec" ],
 				"rc": [ "init" ]
 			}
 		}
