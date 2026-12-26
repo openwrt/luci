@@ -103,7 +103,7 @@ function _renderSshKeys(sshKeys) {
 				E('input', {
 					'type': 'text',
 					'name': 'keyName',
-					'value': 'id_ed25519',
+					'value': 'id_sshtunnel',
 					'pattern': '^[a-zA-Z][a-zA-Z0-9_.@\\-+]+',
 					'required': 'required',
 					'maxsize': '35',
@@ -140,10 +140,10 @@ function _handleKeyGenSubmit(event) {
 	}
 
 	let command = '/usr/bin/ssh-keygen';
-	let commandArgs = ['-t', 'ed25519', '-q', '-N', '', '-f', '/root/.ssh/' + keyName];
+	let commandArgs = ['-q', '-N', '', '-f', '/root/.ssh/' + keyName];
 	if (!hasSshKeygen) {
 		command = '/usr/bin/dropbearkey';
-		commandArgs = ['-t', 'ed25519', '-f', '/root/.ssh/' + keyName];
+		commandArgs = ['-f', '/root/.ssh/' + keyName];
 	}
 	fs.exec(command, commandArgs).then(function (res) {
 		if (res.code === 0) {
@@ -175,7 +175,11 @@ function _loadPublicKey(sshPubKeyName) {
 			// If there is no the .pub file then this is probably a Dropbear key e.g. id_dropbear.
 			// We can extract it's public key by executing: dropbearkey -y -f /root/.ssh/id_dropbear
 			const sshKeyName = sshPubKeyName.substring(0, sshPubKeyName.length - 4);
-			return fs.exec('/usr/bin/dropbearkey', ['-y', '-f', '/root/.ssh/' + sshKeyName]).then((res) => {
+			let command = '/usr/bin/ssh-keygen';
+			if (!hasSshKeygen) {
+				command = '/usr/bin/dropbearkey';
+			}
+			return fs.exec(command, ['-y', '-f', '/root/.ssh/' + sshKeyName]).then((res) => {
 				if (res.code === 0) {
 					return _extractPubKeyFromOutput(res);
 				} else {
