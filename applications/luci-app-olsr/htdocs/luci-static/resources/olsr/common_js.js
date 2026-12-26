@@ -32,41 +32,34 @@ function snr_colors(snr) {
 	return color;
 }
 
-function css(selector, property, value) {
-	for (let i = 0; i < document.styleSheets.length; i++) {
-		try {
-			document.styleSheets[i].insertRule(selector + ' {' + property + ':' + value + '}', document.styleSheets[i].cssRules.length);
-		} catch (err) {
-			try {
-				document.styleSheets[i].addRule(selector, property + ':' + value);
-			} catch (err) {}
-		} //IE
-	}
+/* The rule stays valid for the rows of a refreshed table */
+function toggle_button(proto, hide, show) {
+	const style = E('style');
+
+	return E('span', {}, [
+		style,
+		E('button', {
+			'class': 'btn cbi-button cbi-button-apply',
+			'click': function (ev) {
+				const hidden = !style.textContent;
+				const button = ev.currentTarget;
+
+				style.textContent = hidden ? `.tr.proto-${proto} { display: none !important }` : '';
+				button.textContent = hidden ? show : hide;
+				button.classList.toggle('cbi-button-apply', !hidden);
+				button.classList.toggle('cbi-button-reset', hidden);
+			},
+		}, [hide]),
+	]);
 }
 
-window.onload = function () {
-	let buttons = '<input type="button" name="show-proto-4" id="show-proto-4" class="cbi-button cbi-button-apply" style="margin-right: 5px" value="<%:Hide IPv4%>">';
-	buttons += '<input type="button" name="show-proto-6" id="show-proto-6" class="cbi-button cbi-button-apply" value="<%:Hide IPv6%>">';
-
-	document.getElementById('togglebuttons').innerHTML = buttons;
-
-	let visible = true;
-	document.getElementById('show-proto-4').onclick = function () {
-		visible = !visible;
-		document.getElementById('show-proto-4').value = visible ? '<%:Hide IPv4%>' : '<%:Show IPv4%>';
-		document.getElementById('show-proto-4').className = visible ? 'cbi-button cbi-button-apply' : 'cbi-button cbi-button-reset';
-		css('.proto-4', 'display', visible ? 'table-row' : 'none');
-	};
-
-	let visible6 = true;
-	document.getElementById('show-proto-6').onclick = function () {
-		visible6 = !visible6;
-		document.getElementById('show-proto-6').value = visible6 ? '<%:Hide IPv6%>' : '<%:Show IPv6%>';
-		document.getElementById('show-proto-6').className = visible6 ? 'cbi-button cbi-button-apply' : 'cbi-button cbi-button-reset';
-		css('.proto-6', 'display', visible6 ? 'table-row' : 'none');
-	};
-};
-
+function toggle_buttons(has_v4, has_v6) {
+	return E('div', { 'id': 'togglebuttons' }, has_v4 && has_v6 ? [
+		toggle_button('4', _('Hide IPv4'), _('Show IPv4')),
+		' ',
+		toggle_button('6', _('Hide IPv6'), _('Show IPv6')),
+	] : []);
+}
 
 /* Put the table of a page that was rendered again in place of the old one */
 function refresh_table(page) {
@@ -190,4 +183,5 @@ return baseclass.extend({
 	etx_color: etx_color,
 	snr_colors: snr_colors,
 	refresh_table: refresh_table,
+	toggle_buttons: toggle_buttons,
 });

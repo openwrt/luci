@@ -261,7 +261,7 @@ return olsr.olsrview.extend({
 				const fieldset = E('fieldset', { 'class': 'cbi-section' }, [E('legend', {}, _('Overview of currently established OLSR connections')), table]);
 
 				const h2 = E('h2', { 'name': 'content' }, _('OLSR connections'));
-				const divToggleButtons = E('div', { 'id': 'togglebuttons' });
+				const divToggleButtons = olsr.toggle_buttons(has_v4, has_v6);
 				const statusOlsrLegend = E('div', {}, [
 					E('h3', {}, [_('Legend') + ':']),
 					E('ul', {}, [
@@ -288,16 +288,7 @@ return olsr.olsrview.extend({
 					]),
 				]);
 
-				let statusOlsrCommonJs = null;
-
-				if (has_v4 && has_v6) {
-					statusOlsrCommonJs = E('script', {
-						type: 'text/javascript',
-						src: L.resource('olsr/common_js.js'),
-					});
-				}
-
-				const fresult = E([], {}, [h2, divToggleButtons, fieldset, statusOlsrLegend, statusOlsrCommonJs]);
+				const fresult = E([], {}, [h2, divToggleButtons, fieldset, statusOlsrLegend]);
 
 				return fresult;
 			})
