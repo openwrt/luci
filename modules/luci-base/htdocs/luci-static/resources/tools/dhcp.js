@@ -125,6 +125,9 @@ function addresses6(lease) {
 	return lease.ip6addrs ? lease.ip6addrs.join('<br />') : lease.ip6addr;
 }
 
+/* The static lease options a reserveURL() can fill in, true for lists */
+const reserveOptions = { name: false, ip: false, mac: true, duid: true, hostid: false };
+
 /* Return the sort key of an IPv4 address, '~' (after all keys) if there is none */
 function addrKey4(addr) {
 	const octets = validation.parseIPv4(addr ?? '');
@@ -253,6 +256,38 @@ return baseclass.extend({
 				lease.iaid ? parseInt(lease.iaid, 16) : undefined, reconf);
 
 		return callRemoveLease4(lease.interface, lease.ipaddr, lease.macaddr, reconf);
+	},
+
+	/*
+	 * Return the URL of the DHCP page which opens a new static lease with values, an object of
+	 * host section options (name, ip, mac, duid, hostid)
+	 */
+	reserveURL(values) {
+		const params = new URLSearchParams();
+
+		for (const [key, value] of Object.entries(values))
+			for (const item of L.toArray(value))
+				params.append(key, item);
+
+		return L.url('admin/network/dhcp') + '#reserve?' + params;
+	},
+
+	/* Return the values of a reserveURL() hash, or null if it isn't one */
+	parseReserveURL(hash) {
+		if (!hash.startsWith('#reserve?'))
+			return null;
+
+		const params = new URLSearchParams(hash.slice('#reserve?'.length));
+		const values = {};
+
+		for (const [key, isList] of Object.entries(reserveOptions)) {
+			const items = params.getAll(key).filter(item => item);
+
+			if (items.length)
+				values[key] = isList ? items : items[0];
+		}
+
+		return values;
 	},
 
 	/* Return the DUID and IAID of a '<duid>[%<iaid>]' value, see parseDUIDIAID() above */
