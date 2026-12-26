@@ -122,6 +122,14 @@ function call_docker(method, path, options) {
 	const headers = options.headers || {};
 	let payload = options.payload || null;
 
+	if (!ds.is_valid_path(path)) {
+		return {
+			code: 400,
+			headers: {},
+			body: { message: "Invalid name" }
+		};
+	}
+
 	/* requires ucode 2026-01-16 if get_socket_dest() provides ip:port e.g.
 	'127.0.0.1:2375'.
 	We use get_socket_dest_compat() which builds the SockAddress manually to

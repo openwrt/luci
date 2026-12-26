@@ -167,6 +167,11 @@ let DockerController = {
 		let id_param = '';
 		if (id) id_param = `/${id}`;
 
+		if (!ds.is_valid_path(`${docker_path}${id_param}${docker_function}`)) {
+			this.error_response(400, 'Invalid name');
+			return;
+		}
+
 		const sock_dest = ds.get_socket_dest_compat();
 		const sock = socket.create(sock_dest.family, socket.SOCK_STREAM);
 
@@ -230,6 +235,18 @@ let DockerController = {
 
 	docker_send: function(method, docker_path, docker_function, query_params, headers, haveFile) {
 		this.debug('docker_send called', method, docker_path, docker_function, query_params, headers, haveFile);
+
+		// Read-only accounts reach this controller too, for exports and downloads
+		if (method != 'GET' && dispatched?.readonly !== false) {
+			this.error_response(403, 'Access denied');
+			return;
+		}
+
+		if (!ds.is_valid_path(`${docker_path}${docker_function}`)) {
+			this.error_response(400, 'Invalid name');
+			return;
+		}
+
 		const sock_dest = ds.get_socket_dest_compat();
 		const sock = socket.create(sock_dest.family, socket.SOCK_STREAM);
 
