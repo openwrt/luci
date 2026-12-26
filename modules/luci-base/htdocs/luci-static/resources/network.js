@@ -1938,9 +1938,30 @@ Hosts = baseclass.extend(/** @lends LuCI.network.Hosts.prototype */ {
 	 * the corresponding host.
 	 */
 	getIPAddrByMACAddr(mac) {
-		return this.hosts[mac]
-			? (L.toArray(this.hosts[mac].ipaddrs || this.hosts[mac].ipv4)[0] || null)
-			: null;
+		return this.getIPAddrsByMACAddr(mac)[0] || null;
+	},
+
+	/**
+	 * Look up the IPv4 address hints associated with the given MAC address.
+	 *
+	 * @param {string} mac
+	 * The MAC address to look up.
+	 * @param {boolean} [preferNonLinkLocal=false]
+	 * Omit link-local addresses when other IPv4 addresses are available.
+	 * @returns {string[]}
+	 * The known IPv4 address hints, or an empty array.
+	 */
+	getIPAddrsByMACAddr(mac, preferNonLinkLocal = false) {
+		const host = this.hosts[mac];
+		const addresses = host ? L.toArray(host.ipaddrs || host.ipv4) : [];
+
+		if (preferNonLinkLocal) {
+			const nonLinkLocal = addresses.filter(addr => !addr.startsWith('169.254.'));
+			if (nonLinkLocal.length)
+				return nonLinkLocal;
+		}
+
+		return addresses;
 	},
 
 	/**

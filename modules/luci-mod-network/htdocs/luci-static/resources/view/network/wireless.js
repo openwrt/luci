@@ -765,7 +765,7 @@ return view.extend({
 		radios.forEach(zone => {
 			const bss = zone;
 			const name = hosts.getHostnameByMACAddr(bss.mac);
-			const ipv4 = hosts.getIPAddrByMACAddr(bss.mac);
+			const ipv4 = hosts.getIPAddrsByMACAddr(bss.mac, true).join(', ') || null;
 			const ipv6 = hosts.getIP6AddrByMACAddr(bss.mac);
 
 			let hint;

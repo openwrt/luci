@@ -271,7 +271,7 @@ return baseclass.extend({
 			for (let k = 0; k < networks[i].assoclist.length; k++) {
 				const bss = networks[i].assoclist[k];
 				const name = hosthints.getHostnameByMACAddr(bss.mac);
-				const ipv4 = hosthints.getIPAddrByMACAddr(bss.mac);
+				const ipv4 = hosthints.getIPAddrsByMACAddr(bss.mac, true).join(', ');
 				const ipv6 = hosthints.getIP6AddrByMACAddr(bss.mac);
 
 				let icon;
