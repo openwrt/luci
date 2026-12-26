@@ -178,7 +178,8 @@ return view.extend({
 		}
 		hte.value('autodetect', _('autodetect'), _('password file can have users with a mix of support encryption methods'));
 		hte.default = 'autodetect';
-		hte.rmempty = true;
+		// The service has another default, so always store the method
+		hte.rmempty = false;
 
 		s.tab('advanced', _('Advanced'));
 
@@ -231,7 +232,9 @@ return view.extend({
 		at.depends({ 'radicale3.auth.type': '', 'radicale3.auth.htpasswd_encryption': 'autodetect' });
 
 		at.cfgvalue = function () {
-			return hte.cfgvalue('auth');
+			const method = hte.cfgvalue('auth');
+			// This is no method for a single password, use the default
+			return (method == 'autodetect') ? null : method;
 		};
 
 		at.write = function () {};
