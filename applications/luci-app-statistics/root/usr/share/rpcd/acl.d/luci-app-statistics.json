@@ -2,7 +2,7 @@
 	"luci-app-statistics": {
 		"description": "Grant access to statistics resources",
 		"read": {
-			"cgi-io": [ "read", "exec" ],
+			"cgi-io": [ "download", "exec" ],
 			"file": {
 				"/etc/filesystems": [ "read" ],
 				"/etc/group": [ "read" ],
@@ -16,8 +16,8 @@
 				"/tmp/rrd": [ "list" ],
 				"/usr/bin/rrdtool graph - -a PNG -s *": [ "exec" ],
 				"/usr/lib/collectd": [ "list" ],
-				"/usr/sbin/iptables-save": [ "exec" ],
-				"/usr/sbin/ip6tables-save": [ "exec" ],
+				"/usr/sbin/iptables-save -c": [ "exec" ],
+				"/usr/sbin/ip6tables-save -c": [ "exec" ],
 				"/usr/sbin/sensors -j": [ "exec" ],
 				"/usr/share/luci/statistics/plugins": [ "list" ],
 				"/usr/share/luci/statistics/plugins/*.json": [ "read" ],
