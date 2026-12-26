@@ -2,25 +2,20 @@
 	"luci-proto-openvpn": {
 		"description": "Grant access to LuCI openvpn procedures",
 		"read": {
-			"file": {
-				"/bin/mkdir -p /etc/openvpn/*": [ "exec" ],
-				"/etc/openvpn/*": [ "read" ]
-			},
 			"ubus": {
-				"luci.openvpn": [
-					"*"
-				]
+				"luci.openvpn": [ "getSKeys" ]
 			},
 			"uci": [ "network" ]
 		},
 		"write": {
 			"file": {
-				"/etc/openvpn/*": [ "write", "remove" ]
+				"/bin/mkdir -p /etc/openvpn/*": [ "exec" ],
+				"/etc/openvpn/*": [ "write", "remove" ],
+				"/etc/openvpn/*_config.cfg": [ "read" ]
 			},
 			"ubus": {
-				"luci.openvpn": [
-					"*"
-				]
+				"file": [ "read", "exec", "write", "remove" ],
+				"luci.openvpn": [ "generateKey" ]
 			},
 			"uci": [ "network" ]
 		}
