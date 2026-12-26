@@ -147,7 +147,7 @@ return view.extend({
 			o.value(zone);
 
 		o.write = function(section_id, formvalue) {
-			const tz = timezones[formvalue] ? timezones[formvalue].tzstring : null;
+			const tz = formvalue == 'UTC' ? 'GMT0' : (timezones[formvalue] ? timezones[formvalue].tzstring : null);
 			uci.set('system', section_id, 'zonename', formvalue);
 			uci.set('system', section_id, 'timezone', tz);
 		};
