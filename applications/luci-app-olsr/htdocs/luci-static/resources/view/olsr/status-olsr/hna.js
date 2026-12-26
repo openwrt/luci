@@ -9,66 +9,28 @@
 
 return olsr.olsrview.extend({
 
-	action_hna() {
-		let self = this;
-		return new Promise(function (resolve, reject) {
-			self
-				.fetch_jsoninfo('hna')
-				.then(function ([data, has_v4, has_v6, error]) {
-					if (error) {
-						reject(error);
-					}
+	async action_hna() {
+		const [data, has_v4, has_v6] = await this.fetch_jsoninfo('hna');
+		const hostnames = await this.fetch_hostnames();
 
-					const resolveVal = uci.get('luci_olsr', 'general', 'resolve');
+		function compare(a, b) {
+			if (a.proto === b.proto) {
+				return a.genmask < b.genmask;
+			} else {
+				return a.proto < b.proto ? -1 : a.proto > b.proto ? 1 : 0;
+			}
+		}
 
-					function compare(a, b) {
-						if (a.proto === b.proto) {
-							return a.genmask < b.genmask;
-						} else {
-							return a.proto < b.proto ? -1 : a.proto > b.proto ? 1 : 0;
-						}
-					}
-					let modifiedData;
-					self
-					 .callGetHosts()
-						.then(function (res) {
-							function matchHostnames(ip) {
-								const lines = res.hosts.split('\n');
-								for (let line of lines) {
-									const ipandhostname = line.trim().split(/\s+/);
-									if (ipandhostname[0] === ip) {
-											return ipandhostname[1];
-									}
-							}
-							return null;
-							}
-							modifiedData = data.map(function (v) {
-								if (resolveVal === '1') {
-									const hostname = matchHostnames(v.gateway);
-									if (hostname) {
-										v.hostname = hostname;
-									}
-								}
-								if (v.validityTime) {
-									v.validityTime = parseInt((v.validityTime / 1000).toFixed(0));
-								}
-								return v;
-							});
+		for (let route of data) {
+			route.hostname = hostnames.get(route.gateway);
+			if (route.validityTime) {
+				route.validityTime = parseInt((route.validityTime / 1000).toFixed(0));
+			}
+		}
 
-							modifiedData.sort(compare);
+		data.sort(compare);
 
-							const result = { hna: modifiedData, has_v4: has_v4, has_v6: has_v6 };
-							resolve(result);
-						})
-						.catch(function (err) {
-							modifiedData = data;
-							console.error(err);
-						});
-				})
-				.catch(function (err) {
-					reject(err);
-				});
-		});
+		return { hna: data, has_v4: has_v4, has_v6: has_v6 };
 	},
 
 	load() {

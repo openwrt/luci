@@ -25,7 +25,7 @@ return olsr.olsrview.extend({
 			}
 
 			const assoclist = [];
-			const resolveVal = uci.get('luci_olsr', 'general', 'resolve');
+			const hostnames = await this.fetch_hostnames();
 			let devices;
 			let defaultgw;
 
@@ -55,39 +55,14 @@ return olsr.olsrview.extend({
 			});
 
 			await Promise.all(networkPromises);
-			let res = '';
-			let self = this;
-			await (async function () {
-				try {
-					res = await self.callGetHosts();
-				}
-				catch (e) {
-					console.error(e);
-				}
-			})();
 
-			function matchHostnames(ip) {
-				const lines = res.hosts.split('\n');
-				for (let line of lines) {
-					const ipandhostname = line.trim().split(/\s+/);
-					if (ipandhostname[0] === ip) {
-						return ipandhostname[1];
-					}
-				}
-				return null;
-			}
 			const modifiedData = await Promise.all(
 				data.map(async function (v) {
 					let snr = 0;
 					let signal = 0;
 					let noise = 0;
 
-					if (resolveVal === '1') {
-						const hostname = matchHostnames(v.remoteIP);
-						if (hostname) {
-							v.hostname = hostname;
-						}
-					}
+					v.hostname = hostnames.get(v.remoteIP);
 					const hosthints = await network.getHostHints();
 					const networkStatus = await network.getStatusByAddress(v.localIP);
 					const lmac = await hosthints.getMACAddrByIPAddr(v.localIP);

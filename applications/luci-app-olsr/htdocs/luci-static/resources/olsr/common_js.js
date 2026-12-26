@@ -1,5 +1,6 @@
 'use strict';
 'require rpc';
+'require uci';
 'require view';
 'require baseclass';
 
@@ -86,6 +87,24 @@ const olsrview = view.extend({
 		object: 'olsrinfo',
 		method: 'hosts',
 	}),
+
+	/* Names from the hosts file of olsrd by address, the tables stay usable without them */
+	async fetch_hostnames() {
+		const names = new Map();
+
+		if (uci.get('luci_olsr', 'general', 'resolve') !== '1')
+			return names;
+
+		const res = await L.resolveDefault(this.callGetHosts(), {});
+
+		for (let line of (res.hosts ?? '').split('\n')) {
+			const [ip, name] = line.trim().split(/\s+/);
+			if (name && !names.has(ip))
+				names.set(ip, name);
+		}
+
+		return names;
+	},
 
 	fetch_jsoninfo(otable) {
 		let jsonreq4 = '';
