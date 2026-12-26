@@ -55,7 +55,7 @@ function showUpgradeNotification(type, boardinfo, version, upgrade_info)
 		E('p', _('A new %s version of OpenWrt is available:').format(type)),
 		table,
 		E('p', [
-			_('Check') + ' ',
+			_('See') + ' ',
 			E('a', {href: '/cgi-bin/luci/admin/system/attendedsysupgrade'}, _('Attended Sysupgrade')),
 			' ' + _('and') + ' ',
 			E('a', {href: `https://openwrt.org/releases/${branch}/notes-${version}`}, _('release notes')),
