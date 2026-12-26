@@ -18,7 +18,7 @@ return olsr.olsrview.extend({
 
 			function compare(a, b) {
 				if (a.proto === b.proto) {
-					return a.linkCost < b.linkCost;
+					return a.linkCost - b.linkCost;
 				} else {
 					return a.proto < b.proto ? -1 : a.proto > b.proto ? 1 : 0;
 				}
@@ -146,11 +146,6 @@ return olsr.olsrview.extend({
 				let i = 1;
 
 				for (let link of neigh_res) {
-					link.linkCost = Number(link.linkCost).toFixed(3) || 0;
-					if (link.linkCost === 4194304) {
-						link.linkCost = 0;
-					}
-
 					const color = olsr.etx_color(link.linkCost);
 					const snr_color = olsr.snr_colors(link.snr);
 
@@ -244,7 +239,8 @@ return olsr.olsrview.extend({
 									'class': 'td cbi-section-table-cell left',
 									'style': 'background-color:' + color,
 								},
-								[E('div', {}, link.linkCost)]
+								/* olsrd reports 4194304 for a broken link */
+								[E('div', {}, link.linkCost < 4194304 ? link.linkCost.toFixed(3) : _('infinite'))]
 							),
 							E(
 								'div',

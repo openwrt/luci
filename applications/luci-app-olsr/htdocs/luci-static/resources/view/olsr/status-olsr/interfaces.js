@@ -16,7 +16,7 @@ return olsr.olsrview.extend({
 		}
 
 		function compare(a, b) {
-			return a.proto < b.proto;
+			return a.proto - b.proto;
 		}
 
 		const modifiedData = await Promise.all(

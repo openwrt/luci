@@ -20,9 +20,9 @@ return olsr.olsrview.extend({
 
 					function compare(a, b) {
 						if (a.proto === b.proto) {
-							return a.cost < b.cost;
+							return a.cost - b.cost;
 						} else {
-							return a.proto < b.proto;
+							return a.proto - b.proto;
 						}
 					}
 

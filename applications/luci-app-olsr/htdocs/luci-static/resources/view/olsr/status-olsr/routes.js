@@ -15,7 +15,7 @@ return olsr.olsrview.extend({
 
 		function compare(a, b) {
 			if (a.proto === b.proto) {
-				return a.rtpMetricCost < b.rtpMetricCost;
+				return a.rtpMetricCost - b.rtpMetricCost;
 			} else {
 				return a.proto < b.proto ? -1 : a.proto > b.proto ? 1 : 0;
 			}
@@ -59,7 +59,7 @@ return olsr.olsrview.extend({
 				let i = 1;
 
 				for (let route of routes_res) {
-					const ETX = parseInt(route.etx) || 0;
+					const ETX = parseFloat(route.etx) || 0;
 					const color = olsr.etx_color(ETX);
 
 					const tr = E('div', { 'class': 'tr cbi-section-table-row cbi-rowstyle-' + i + ' proto-' + route.proto }, [

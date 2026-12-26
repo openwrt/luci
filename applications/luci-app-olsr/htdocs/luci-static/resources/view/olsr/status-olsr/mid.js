@@ -19,9 +19,9 @@ return olsr.olsrview.extend({
 
 					function compare(a, b) {
 						if (a.proto === b.proto) {
-							return a.main.ipAddress < b.main.ipAddress;
+							return L.naturalCompare(a.main.ipAddress, b.main.ipAddress);
 						} else {
-							return a.proto < b.proto;
+							return a.proto - b.proto;
 						}
 					}
 
