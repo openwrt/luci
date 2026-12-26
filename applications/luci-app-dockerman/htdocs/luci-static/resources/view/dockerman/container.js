@@ -1719,6 +1719,10 @@ return dm2.dv.extend({
 		const port = parseInt(document.getElementById('console-port')?.value || '7682');
 		const view = this;
 
+		// Connect and Disconnect replace this, so an older connection knows that it is outdated
+		const connection = view.consoleConnection = {};
+		const outdated = () => view.consoleConnection !== connection;
+
 		const connectBtn = document.getElementById('console-connect-btn');
 		if (connectBtn) connectBtn.disabled = true;
 
@@ -1731,9 +1735,10 @@ return dm2.dv.extend({
 		})
 		.then((response) => {
 			if (connectBtn) connectBtn.disabled = false;
+			if (outdated()) return false;
 
-			if (response?.code >= 300) {
-				const errorMsg = response?.body?.error || response?.body?.message || _('Failed to start console');
+			if (!response?.key) {
+				const errorMsg = response?.error || _('Failed to start console');
 				view.showNotification(_('Error'), errorMsg, 7000, 'error');
 				return false;
 			}
@@ -1750,16 +1755,23 @@ return dm2.dv.extend({
 						const delay = initialDelay + (attempt * 200); // Increase delay on retries
 
 						setTimeout(() => {
+							if (outdated()) return;
+
 							const protocol = window.location.protocol === 'https:' ? 'https' : 'http';
-							const ttydUrl = `${protocol}://${window.location.hostname}:${port}`;
+							const ttydUrl = `${protocol}://${window.location.hostname}:${port}/?arg=${response.key}`;
 
 							// Test connection with a simple HEAD request
 							fetch(ttydUrl, { method: 'HEAD', mode: 'no-cors' })
 								.then(() => {
+									if (outdated()) return;
+
 									// Connection successful, load the iframe
 									ttydFrame.src = ttydUrl;
+									view.showNotification(_('Success'), _('Console connected'), 3000, 'info');
 								})
 								.catch(() => {
+									if (outdated()) return;
+
 									// Connection failed, retry if we haven't exceeded max attempts
 									if (attempt < maxAttempts - 1) {
 										waitForTtydReady(attempt + 1, maxAttempts, initialDelay);
@@ -1776,7 +1788,6 @@ return dm2.dv.extend({
 				}
 			}
 
-			view.showNotification(_('Success'), _('Console connected'), 3000, 'info');
 			return true;
 		})
 		.catch((err) => {
@@ -1788,6 +1799,8 @@ return dm2.dv.extend({
 	},
 
 	disconnectConsole() {
+		this.consoleConnection = null;
+
 		const frameContainer = document.getElementById('console-frame-container');
 		if (frameContainer) {
 			frameContainer.style.display = 'none';
