@@ -107,11 +107,6 @@ function text(path) {
 // Discovery is separate from sampling. No caller-provided paths enter the RPC.
 export function discover(root) {
 	const sensors = [], covered = {};
-	let available = false;
-	for (let base in [ `${root}/class/hwmon`, `${root}/class/thermal` ])
-		available ||= stat(base)?.type == 'directory';
-	if (!available)
-		return null;
 
 	for (let dir in sort(glob(`${root}/class/hwmon/hwmon*`) ?? [])) {
 		const name = text(`${dir}/name`) || 'hwmon';
