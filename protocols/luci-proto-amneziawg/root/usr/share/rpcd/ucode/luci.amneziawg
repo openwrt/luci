@@ -1,0 +1,153 @@
+// Copyright 2022 Jo-Philipp Wich <jo@mein.io>
+// Copyright (C) 2026 Karen Khachatryan <karen0734@gmail.com>
+// Licensed to the public under the Apache License 2.0.
+
+'use strict';
+
+import { cursor } from 'uci';
+import { popen } from 'fs';
+
+
+function shellquote(s) {
+	return `'${replace(s ?? '', "'", "'\\''")}'`;
+}
+
+function command(cmd) {
+	return trim(popen(cmd)?.read?.('all'));
+}
+
+function checkPeerHost(configHost, configPort, awgHost) {
+	const ips = popen(`resolveip ${shellquote(configHost)} 2>/dev/null`);
+	const hostIp = replace(awgHost, /\[|\]/g, "");
+	if (ips) {
+		for (let line = ips.read('line'); length(line); line = ips.read('line')) {
+			const ip = rtrim(line, '\n');
+			if (configPort && (ip + ":" + configPort == hostIp)) {
+				return true;
+			} else if (ip == substr(hostIp, 0, rindex(hostIp, ":"))) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+const methods = {
+	generatePsk: {
+		call: function() {
+			return { psk: command('awg genpsk 2>/dev/null') };
+		}
+	},
+
+	generateKeyPair: {
+		call: function() {
+			const priv = command('awg genkey 2>/dev/null');
+			const pub = command(`echo ${shellquote(priv)} | awg pubkey 2>/dev/null`);
+
+			return { keys: { priv, pub } };
+		}
+	},
+
+	getPublicAndPrivateKeyFromPrivate: {
+		args: { privkey: "privkey" },
+		call: function(req) {
+			const priv = req.args?.privkey;
+			const pub = command(`echo ${shellquote(priv)} | awg pubkey 2>/dev/null`);
+
+			return { keys: { priv, pub } };
+		}
+	},
+
+	getAwgInstances: {
+		call: function() {
+			const data = {};
+			let last_device;
+			let qr_pubkey = {};
+
+			const uci = cursor();
+			const awg_dump = popen("awg show all dump 2>/dev/null");
+
+			if (awg_dump) {
+				uci.load("network");
+
+				for (let line = awg_dump.read('line'); length(line); line = awg_dump.read('line')) {
+					const record = split(rtrim(line, '\n'), '\t');
+
+					if (last_device != record[0]) {
+						last_device = record[0];
+						data[last_device] = {
+							name: last_device,
+							public_key: record[2],
+							listen_port: record[3],
+							jc: record[4],
+							jmin: record[5],
+							jmax: record[6],
+							s1: record[7],
+							s2: record[8],
+							s3: record[9],
+							s4: record[10],
+							h1: record[11],
+							h2: record[12],
+							h3: record[13],
+							h4: record[14],
+							i1: record[15],
+							i2: record[16],
+							i3: record[17],
+							i4: record[18],
+							i5: record[19],
+							header_protection_key: record[20] == '(none)' ? '(none)' : '(hidden)',
+							content_padding_addition: record[21],
+							rekey_after_time: record[22],
+							rekey_timeout: record[23],
+							reject_after_time: record[24],
+							keepalive_timeout: record[25],
+							max_handshake_attempts: record[26],
+							random_trailers: record[27],
+							disable_cookies: record[28],
+							fwmark: record[length(record) - 1],
+							peers: []
+						};
+
+						if (!length(record[2]) || record[2] == '(none)')
+							qr_pubkey[last_device] = '';
+						else
+							qr_pubkey[last_device] = `PublicKey = ${record[2]}`;
+					}
+					else {
+						let peer_name;
+						let peer_name_legacy;
+
+						uci.foreach('network', `amneziawg_${last_device}`, (s) => {
+							if (!s.disabled && s.public_key == record[1] && (!s.endpoint_host || checkPeerHost(s.endpoint_host, s.endpoint_port, record[3])))
+								peer_name = s.description;
+							if (s.public_key == record[1])
+								peer_name_legacy = s.description;
+						});
+
+						if (!peer_name) peer_name = peer_name_legacy;
+
+						const peer = {
+							name: peer_name,
+							public_key: record[1],
+							endpoint: record[3],
+							allowed_ips: [],
+							latest_handshake: record[5],
+							transfer_rx: record[6],
+							transfer_tx: record[7],
+							persistent_keepalive: record[8]
+						};
+
+						if (record[3] != '(none)' && length(record[4]))
+							push(peer.allowed_ips, ...split(record[4], ','));
+
+						push(data[last_device].peers, peer);
+					}
+				}
+			}
+
+			return data;
+		}
+	}
+};
+
+return { 'luci.amneziawg': methods };
