@@ -114,7 +114,7 @@ export function discover(root) {
 		}
 	}
 	return sensors;
-}
+};
 
 export function sample(sources) {
 	const sensors = [];
@@ -144,8 +144,8 @@ export function sample(sources) {
 		status: !length(sources) ? 'unsupported' : valid == length(sources) ? 'ok' : valid ? 'partial' : 'error',
 		sensors
 	};
-}
+};
 
 export function start() {
 	return collector(discover, sample, labels, 'rpm');
-}
+};
