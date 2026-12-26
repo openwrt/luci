@@ -16,6 +16,18 @@
 
 var pkg = hdp.pkg;
 
+// The init script ignores a log file elsewhere, keep both checks in sync.
+function validateLogfile(section_id, value) {
+	if (!value) return true;
+	if (/^\/(var\/log|tmp\/log|mnt)\/\S+$/.test(value) && !value.includes("/../"))
+		return true;
+	return _("The log file has to be under %s, %s or %s, without spaces").format(
+		"/var/log",
+		"/tmp/log",
+		"/mnt",
+	);
+}
+
 return view.extend({
 	load: function () {
 		return Promise.all([
@@ -297,8 +309,18 @@ return view.extend({
 		o.optional = true;
 		o.placeholder = "";
 
-		o = s.taboption("global", form.Value, "logfile", _("Logging File Path"));
-		o.datatype = "file";
+		o = s.taboption(
+			"global",
+			form.Value,
+			"logfile",
+			_("Logging File Path"),
+			_("Full path to the log file, it has to be under %s, %s or %s.").format(
+				"/var/log",
+				"/tmp/log",
+				"/mnt",
+			),
+		);
+		o.validate = validateLogfile;
 		o.optional = true;
 		o.placeholder = "";
 
@@ -626,7 +648,17 @@ return view.extend({
 		o.value("4", _("4: Debug"));
 		o.default = "";
 
-		o = s.option(form.Value, "logfile", _("Logging File Path"));
+		o = s.option(
+			form.Value,
+			"logfile",
+			_("Logging File Path"),
+			_("Full path to the log file, it has to be under %s, %s or %s.").format(
+				"/var/log",
+				"/tmp/log",
+				"/mnt",
+			),
+		);
+		o.validate = validateLogfile;
 		o.modalonly = true;
 		o.optional = true;
 
