@@ -312,9 +312,6 @@ return network.registerProtocol('wireguard', {
 						if (!stubValidator.apply('ipaddr', pconf.peer_allowedips[j]))
 							return _('AllowedIPs setting is invalid');
 				}
-				else {
-					pconf.peer_allowedips = [ '0.0.0.0/0', '::/0' ];
-				}
 
 				if (pconf.peer_endpoint) {
 					var host_port = pconf.peer_endpoint.match(/^\[([a-fA-F0-9:]+)\]:(\d+)$/) || pconf.peer_endpoint.match(/^(.+):(\d+)$/);
