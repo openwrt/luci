@@ -4,7 +4,7 @@
 		"read": {
 			"file_comment": "so directory picker can browse the FS",
 			"file": {
-				"/*": ["list", "read"]
+				"/*": ["list"]
 			},
 			"ubus": {
 				"docker": [ "df", "events", "info", "ping", "version" ],
@@ -13,7 +13,7 @@
 				"docker.image": [ "get", "history", "inspect", "list", "load", "search" ],
 				"docker.network": [ "inspect", "list" ],
 				"docker.volume": [ "inspect", "list" ],
-				"file": [ "*" ],
+				"file": [ "list", "stat" ],
 				"luci": [ "getMountPoints" ],
 				"network.interface": [ "dump" ],
 				"rc": [ "init" ]
