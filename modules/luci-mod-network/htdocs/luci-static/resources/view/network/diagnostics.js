@@ -51,7 +51,7 @@ return view.extend({
 	handleArpScan(ev, cmd) {
 		const addr = ev.currentTarget.parentNode.previousSibling.value;
 
-		return this.handleCommand('arp-scan', [ '-l', '-I', addr ]);
+		return this.handleCommand('/usr/libexec/luci-arpscan', [ addr ]);
 	},
 
 	load() {

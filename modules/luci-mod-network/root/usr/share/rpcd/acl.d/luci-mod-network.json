@@ -68,6 +68,7 @@
 	"luci-mod-network-diagnostics": {
 		"description": "Grant access to network diagnostic tools",
 		"read": {
+			"cgi-io": [ "exec" ],
 			"file": {
 				"/bin/ping": [ "exec" ],
 				"/bin/ping6": [ "exec", "list" ],
@@ -78,7 +79,8 @@
 				"/usr/bin/ping6": [ "exec", "list" ],
 				"/usr/bin/traceroute": [ "exec" ],
 				"/usr/bin/traceroute6": [ "exec", "list" ],
-				"/usr/bin/arp-scan": [ "exec", "list" ]
+				"/usr/bin/arp-scan": [ "list" ],
+				"/usr/libexec/luci-arpscan": [ "exec" ]
 			},
 			"ubus": {
 				"file": [ "exec", "stat" ]
