@@ -62,8 +62,8 @@ print_query() {
 				printf '{ "%s": [ ' "$1"
 				for f in "$resolved/"*; do
 					[ -e "$f" ] || continue
-					printf '{ "name": "%s" }' "$(tr -d '\n' < "$f")"
 					[ $first -eq 0 ] && printf ','
+					printf '{ "name": "%s" }' "${f##*/}"
 					first=0
 				done
 				printf " ] }"
