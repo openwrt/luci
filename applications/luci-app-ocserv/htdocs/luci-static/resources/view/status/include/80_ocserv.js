@@ -112,16 +112,16 @@ return baseclass.extend({
 			for (let user of users) {
 				table.appendChild(
 					E('div', { 'class': 'tr' }, [
-						E('div', { 'class': 'td' }, user.user),
-						E('div', { 'class': 'td' }, user.group),
-						E('div', { 'class': 'td' }, user.vpn_ip),
-						E('div', { 'class': 'td' }, user.ip),
-						E('div', { 'class': 'td' }, user.device),
-						E('div', { 'class': 'td' }, user.time),
-						E('div', { 'class': 'td' }, user.cipher),
-						E('div', { 'class': 'td' }, user.status),
-						E('div', { 'class': 'td' }, user.tx),
-						E('div', { 'class': 'td' }, user.rx),
+						E('div', { 'class': 'td' }, [ user.user ]),
+						E('div', { 'class': 'td' }, [ user.group ]),
+						E('div', { 'class': 'td' }, [ user.vpn_ip ]),
+						E('div', { 'class': 'td' }, [ user.ip ]),
+						E('div', { 'class': 'td' }, [ user.device ]),
+						E('div', { 'class': 'td' }, [ user.time ]),
+						E('div', { 'class': 'td' }, [ user.cipher ]),
+						E('div', { 'class': 'td' }, [ user.status ]),
+						E('div', { 'class': 'td' }, [ user.tx ]),
+						E('div', { 'class': 'td' }, [ user.rx ]),
 						E('div', { 'class': 'td' },
 							E('button', {
 								'class': 'cbi-button cbi-button-remove',
