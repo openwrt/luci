@@ -71,15 +71,16 @@ return view.extend({
 	},
 
 	handleDisconnect(id, ev) {
-		return L.resolveDefault(
-			fs.exec('/usr/bin/occtl', ['disconnect', 'id', id]),
-			null
-		).then(() => {
-			ui.addNotification(null, E('p', _('User %s has been disconnected.').format(id)), 'info');
-			// Reload the page to refresh the user list
+		return fs.exec('/usr/bin/occtl', ['disconnect', 'id', String(id)]).then((res) => {
+			if (!res || res.code !== 0) {
+				const msg = (res && String(res.stderr || res.stdout || '').trim())
+					|| _('command failed');
+				throw new Error(msg);
+			}
+			ui.addNotification(null, E('p', [ _('User %s has been disconnected.').format(id) ]), 'info');
 			window.location.reload();
 		}).catch(function(e) {
-			ui.addNotification(null, E('p', _('Failed to disconnect user: %s').format(e.message)), 'error');
+			ui.addNotification(null, E('p', [ _('Failed to disconnect user: %s').format(e.message) ]), 'error');
 		});
 	},
 
