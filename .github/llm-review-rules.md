@@ -6,18 +6,26 @@ Signed-off-by, real-name author, line length) live in
 [`CONTRIBUTING.md`](../CONTRIBUTING.md) and are already enforced by
 the formality CI bot — don't duplicate those checks.
 
-## Out-of-tree luci apps
+## Syncs from another repository
 
-A few `luci-app-*` packages are maintained in their own repositories,
-not in `openwrt/luci`. PRs that re-introduce or modify these in-tree
-should be redirected upstream rather than reviewed line by line
-(recurring example: PRs #8462 and #8625 against
-`luci-app-https-dns-proxy`):
+Applications and themes are developed in `openwrt/luci`, see "Application
+sources" in CONTRIBUTING.md. Review their pull requests here, even if the
+Makefile or the README of the package links to another repository. Do not
+send the contributor there.
 
-- `luci-app-https-dns-proxy` --> https://github.com/mossdef-org/luci-app-https-dns-proxy
+Flag a pull request that copies a whole release from another repository.
+Its subject is usually "update to 1.2.3", and one commit holds many
+unrelated changes. Ask for one commit per change. An application that
+changes together with its service in `openwrt/packages` is not such a
+copy, even if the subject says "sync with" or "release".
 
-When a PR's diff matches one of these package paths, flag it and link
-the upstream repo.
+Compare the pull request with the history of the same files. If it
+brings back code that an earlier commit in `openwrt/luci` changed or
+removed and the description does not say why, name the file and that
+commit. Treewide commits are affected most often. For example,
+f41478a9b8 (`luci-app-pbr`: update to 1.1.8) put back `var` where
+e1d8f0e6f9 (treewide: declare rpc calls with const) had just changed it
+to `const`.
 
 ## Backend coupling across repos
 
