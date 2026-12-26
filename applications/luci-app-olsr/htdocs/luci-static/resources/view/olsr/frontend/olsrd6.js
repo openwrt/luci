@@ -40,7 +40,7 @@ return view.extend({
 		);
 
 
-		s = m.section(form.TypedSection, 'olsrd6', _('General settings'));
+		s = m.section(form.TypedSection, 'olsrd', _('General settings'));
 		s.anonymous = true;
 
 		s.tab('general', _('General Settings'));
