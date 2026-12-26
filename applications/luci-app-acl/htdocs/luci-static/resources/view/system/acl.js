@@ -300,7 +300,8 @@ return view.extend({
 		o = s.option(cbiACLLevel, '_write', _('Write access'));
 		o.modalonly = false;
 
-		o = s.option(form.ListValue, '_level', _('Access level'));
+		o = s.option(form.ListValue, '_level', _('Access level'),
+			_('Write access is often as good as root access, because many services run scripts or commands from their settings as root. Give it only to people who may also know the root password.'));
 		o.modalonly = true;
 		o.value('write', _('full', 'All permissions granted'));
 		o.value('read', _('readonly', 'Only read permissions granted'));
