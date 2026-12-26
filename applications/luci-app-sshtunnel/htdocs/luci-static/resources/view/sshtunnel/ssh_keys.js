@@ -140,10 +140,10 @@ function _handleKeyGenSubmit(event) {
 	}
 
 	let command = '/usr/bin/ssh-keygen';
-	let commandArgs = ['-t', 'ed25519', '-q', '-N', '', '-f', '/root/.ssh/' + keyName];
+	let commandArgs = ['-q', '-N', '', '-f', '/root/.ssh/' + keyName];
 	if (!hasSshKeygen) {
 		command = '/usr/bin/dropbearkey';
-		commandArgs = ['-t', 'ed25519', '-f', '/root/.ssh/' + keyName];
+		commandArgs = ['-f', '/root/.ssh/' + keyName];
 	}
 	fs.exec(command, commandArgs).then(function (res) {
 		if (res.code === 0) {
