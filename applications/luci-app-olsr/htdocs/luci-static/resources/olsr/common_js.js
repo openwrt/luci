@@ -90,15 +90,16 @@ const olsrview = view.extend({
 				.then(function (res) {
 					json = res;
 
-					if (json.jsonreq4 === '' && json.jsonreq6 === '') {
-						window.location.href = 'error_olsr';
+					if (!json.jsonreq4 && !json.jsonreq6) {
+						window.location.href = L.url('admin/olsr/error_olsr');
 						reject([null, 0, 0, true]);
 						return;
 					}
 
 
-					jsonreq4 = JSON.parse(json.jsonreq4);
-					jsonreq6 = json.jsonreq6 !== '' ? JSON.parse(json.jsonreq6) : [];
+					/* Only one of them has data if olsrd runs for one protocol */
+					jsonreq4 = json.jsonreq4 ? JSON.parse(json.jsonreq4) : '';
+					jsonreq6 = json.jsonreq6 ? JSON.parse(json.jsonreq6) : '';
 					let jsondata4 = {};
 					let jsondata6 = {};
 					let data4 = [];
