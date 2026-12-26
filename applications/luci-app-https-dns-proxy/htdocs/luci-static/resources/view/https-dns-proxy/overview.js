@@ -556,9 +556,9 @@ return view.extend({
 		o.placeholder = "127.0.0.1";
 		o.textvalue = function (section_id) {
 			var value = this.cfgvalue(section_id);
-			if (value) return value;
+			if (value) return pkg.escapeInfo(value);
 			var globalValue = this.map.data.get(this.map.config, "config", "listen_addr");
-			return globalValue || this.placeholder || _("auto");
+			return pkg.escapeInfo(globalValue) || this.placeholder || _("auto");
 		};
 
 		o = s.option(form.Value, "listen_port", _("Listen Port"));
@@ -567,7 +567,7 @@ return view.extend({
 		o.placeholder = "5053";
 		o.textvalue = function (section_id) {
 			var value = this.cfgvalue(section_id);
-			return value || _("auto");
+			return pkg.escapeInfo(value) || _("auto");
 		};
 
 		o = s.option(form.Value, "source_addr", _("Source (Bind To) Address"));
@@ -575,7 +575,7 @@ return view.extend({
 		o.optional = true;
 		o.textvalue = function (section_id) {
 			var value = this.cfgvalue(section_id);
-			return value || _("*");
+			return pkg.escapeInfo(value) || _("*");
 		};
 
 		o = s.option(form.Value, "user", _("Run As User"));
