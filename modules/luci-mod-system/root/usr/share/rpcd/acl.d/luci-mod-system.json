@@ -10,14 +10,24 @@
 				"luci": [ "getLEDs", "getTimezones", "getUSBDevices", "getUnixtime" ],
 				"rc": [ "list" ]
 			},
-			"uci": [ "luci", "system" ]
+			"uci": [ "system" ]
 		},
 		"write": {
 			"ubus": {
 				"luci": [ "setLocaltime", "setPassword" ],
 				"rc": [ "init" ]
 			},
-			"uci": [ "luci", "system" ]
+			"uci": [ "system" ]
+		}
+	},
+
+	"luci-mod-system-style": {
+		"description": "Grant access to LuCI language and style configuration",
+		"read": {
+			"uci": [ "luci" ]
+		},
+		"write": {
+			"uci": [ "luci" ]
 		}
 	},
 

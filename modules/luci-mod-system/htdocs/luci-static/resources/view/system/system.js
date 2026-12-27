@@ -101,7 +101,6 @@ return view.extend({
 			callTimezone(),
 			callGetUnixtime(),
 			L.hasSystemFeature('zram') ? L.resolveDefault(fs.trimmed('/sys/devices/virtual/block/zram0/comp_algorithm'), '') : '',
-			uci.load('luci'),
 			uci.load('system')
 		]);
 	},
@@ -113,8 +112,6 @@ return view.extend({
 			_('System'),
 			_('Here you can configure the basic aspects of your device like its hostname or the timezone.'));
 
-		m.chain('luci');
-
 		s = m.section(form.TypedSection, 'system', _('System Properties'));
 		s.anonymous = true;
 		s.addremove = false;
@@ -122,7 +119,6 @@ return view.extend({
 		s.tab('general', _('General Settings'));
 		s.tab('logging', _('Logging'));
 		s.tab('timesync', _('Time Synchronization'));
-		s.tab('language', _('Language and Style'));
 
 		/*
 		 * System Properties
@@ -237,38 +233,6 @@ return view.extend({
 			for (let algo of algos)
 				o.value(algo, algo);
 		}
-
-		/*
-		 * Language & Style
-		 */
-
-		o = s.taboption('language', form.ListValue, '_lang', _('Language'))
-		o.uciconfig = 'luci';
-		o.ucisection = 'main';
-		o.ucioption = 'lang';
-		o.value('auto', _('auto'));
-
-		const l = Object.assign({ en: 'English' }, uci.get('luci', 'languages'));
-		const keys = Object.keys(l).sort();
-		for (let k of keys)
-			if (k.charAt(0) != '.')
-				o.value(k, l[k]);
-
-		o = s.taboption('language', form.ListValue, '_mediaurlbase', _('Design'))
-		o.uciconfig = 'luci';
-		o.ucisection = 'main';
-		o.ucioption = 'mediaurlbase';
-
-		const th = Object.keys(uci.get('luci', 'themes') || {}).sort();
-		for (let t of th)
-			if (t.charAt(0) != '.')
-				o.value(uci.get('luci', 'themes', t), t);
-
-		o = s.taboption('language', form.Flag, '_tablefilters', _('Table Filters'));
-		o.default = o.disabled;
-		o.uciconfig = 'luci';
-		o.ucisection = 'main';
-		o.ucioption = 'tablefilters';
 
 		/*
 		 * NTP
