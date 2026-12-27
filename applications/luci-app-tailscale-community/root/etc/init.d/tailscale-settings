@@ -48,6 +48,14 @@ tailscale_running() {
 	"$TAILSCALE_INIT" running >/dev/null 2>&1
 }
 
+# Returns 0 when tailscaled has saved preferences, it does so from the first
+# login on.
+tailscale_has_prefs() {
+	local state_file
+	config_get state_file settings state_file '/etc/tailscale/tailscaled.state'
+	grep -q '"_current-profile"' "$state_file" 2>/dev/null
+}
+
 # Add/remove DNS forward entry in dnsmasq for MagicDNS via OpenWrt
 setup_tailscale_dns_forward() {
 	if [ ! -f /etc/config/dhcp ] || [ ! -x /etc/init.d/dnsmasq ]; then
@@ -174,19 +182,28 @@ apply_settings() {
 	local ssh shields_up runwebclient nosnat hostname
 	local enable_relay relay_server_port disable_fw_config
 
-	config_get accept_routes              settings accept_routes              '0'
-	config_get advertise_exit_node        settings advertise_exit_node        '0'
+	# An option that was never saved here can still be set with the command
+	# line. It stays empty below and 'tailscale set' does not get it. Before
+	# the first login there is nothing to keep and the defaults apply.
+	local flag='0' dns='disabled'
+	if tailscale_has_prefs; then
+		flag=''
+		dns=''
+	fi
+
+	config_get accept_routes              settings accept_routes              "$flag"
+	config_get advertise_exit_node        settings advertise_exit_node        "$flag"
 	config_get exit_node                  settings exit_node                  ''
-	config_get exit_node_allow_lan_access settings exit_node_allow_lan_access '0'
-	config_get ssh                        settings ssh                        '0'
-	config_get dns_mode                   settings dns_mode                   'disabled'
-	config_get shields_up                 settings shields_up                 '0'
-	config_get runwebclient               settings runwebclient               '0'
-	config_get nosnat                     settings nosnat                     '0'
+	config_get exit_node_allow_lan_access settings exit_node_allow_lan_access "$flag"
+	config_get ssh                        settings ssh                        "$flag"
+	config_get dns_mode                   settings dns_mode                   "$dns"
+	config_get shields_up                 settings shields_up                 "$flag"
+	config_get runwebclient               settings runwebclient               "$flag"
+	config_get nosnat                     settings nosnat                     "$flag"
 	config_get hostname                   settings hostname                   ''
-	config_get enable_relay               settings enable_relay               '0'
+	config_get enable_relay               settings enable_relay               "$flag"
 	config_get relay_server_port          settings relay_server_port          '40000'
-	config_get disable_fw_config          settings disable_fw_config          '0'
+	config_get disable_fw_config          settings disable_fw_config          "$flag"
 
 	# Collect advertise_routes UCI list into comma-separated string
 	local routes=""
@@ -203,33 +220,38 @@ apply_settings() {
 	set -- set
 
 	# --accept-routes
-	[ "$accept_routes" = "1" ] \
-		&& set -- "$@" --accept-routes=true \
-		|| set -- "$@" --accept-routes=false
+	case "$accept_routes" in
+		1) set -- "$@" --accept-routes=true ;;
+		0) set -- "$@" --accept-routes=false ;;
+	esac
 
 	# --advertise-exit-node (only when no exit node is selected)
 	if [ "$advertise_exit_node" = "1" ] && [ -z "$exit_node" ]; then
 		set -- "$@" --advertise-exit-node=true
-	else
+	elif [ -n "$advertise_exit_node$exit_node" ]; then
 		set -- "$@" --advertise-exit-node=false
 	fi
 
 	# --exit-node-allow-lan-access (only when no exit node is selected)
 	if [ -z "$exit_node" ]; then
-		[ "$exit_node_allow_lan_access" = "1" ] \
-			&& set -- "$@" --exit-node-allow-lan-access=true \
-			|| set -- "$@" --exit-node-allow-lan-access=false
+		case "$exit_node_allow_lan_access" in
+			1) set -- "$@" --exit-node-allow-lan-access=true ;;
+			0) set -- "$@" --exit-node-allow-lan-access=false ;;
+		esac
 	fi
 
 	# --ssh
-	[ "$ssh" = "1" ] \
-		&& set -- "$@" --ssh=true \
-		|| set -- "$@" --ssh=false
+	case "$ssh" in
+		1) set -- "$@" --ssh=true ;;
+		0) set -- "$@" --ssh=false ;;
+	esac
 
 	# --accept-dns based on dns_mode
 	case "$dns_mode" in
 		magicdns)
 			set -- "$@" --accept-dns=true
+			;;
+		'')
 			;;
 		*)
 			# openwrt_forward and disabled both let dnsmasq own resolution
@@ -238,14 +260,16 @@ apply_settings() {
 	esac
 
 	# --shields-up
-	[ "$shields_up" = "1" ] \
-		&& set -- "$@" --shields-up=true \
-		|| set -- "$@" --shields-up=false
+	case "$shields_up" in
+		1) set -- "$@" --shields-up=true ;;
+		0) set -- "$@" --shields-up=false ;;
+	esac
 
 	# --webclient
-	[ "$runwebclient" = "1" ] \
-		&& set -- "$@" --webclient=true \
-		|| set -- "$@" --webclient=false
+	case "$runwebclient" in
+		1) set -- "$@" --webclient=true ;;
+		0) set -- "$@" --webclient=false ;;
+	esac
 
 	# Everything below is handed to 'tailscale set' in one call, and 'set'
 	# aborts on an unknown flag. Gate the newer options on the first release
@@ -255,25 +279,30 @@ apply_settings() {
 
 	# --snat-subnet-routes (requires tailscale >= 1.66.1)
 	if [ -n "$ts_ver" ] && version_gte "$ts_ver" "1.66.1"; then
-		[ "$nosnat" = "1" ] \
-			&& set -- "$@" --snat-subnet-routes=false \
-			|| set -- "$@" --snat-subnet-routes=true
+		case "$nosnat" in
+			1) set -- "$@" --snat-subnet-routes=false ;;
+			0) set -- "$@" --snat-subnet-routes=true ;;
+		esac
 	fi
 
+	# The next two options are not in the configuration when they are empty.
+	# The page always saves advertise_exit_node with them, so without it they
+	# were never saved here and must not be cleared.
+
 	# --advertise-routes (comma-separated, empty clears routes)
-	set -- "$@" "--advertise-routes=$routes"
+	[ -n "$advertise_exit_node$routes" ] && set -- "$@" "--advertise-routes=$routes"
 
 	# --exit-node (empty clears the exit node)
-	set -- "$@" "--exit-node=$exit_node"
+	[ -n "$advertise_exit_node$exit_node" ] && set -- "$@" "--exit-node=$exit_node"
 
 	# when an exit node is configured, always allow LAN access
 	[ -n "$exit_node" ] && set -- "$@" --exit-node-allow-lan-access=true
 
-	# --hostname (empty resets it to the OS hostname)
-	set -- "$@" "--hostname=$hostname"
+	# --hostname (the page has no field for it, so a missing one is not reset)
+	[ -n "$hostname" ] && set -- "$@" "--hostname=$hostname"
 
 	# --relay-server-port (requires tailscale >= 1.84.0)
-	if [ -n "$ts_ver" ] && version_gte "$ts_ver" "1.84.0"; then
+	if [ -n "$enable_relay" ] && [ -n "$ts_ver" ] && version_gte "$ts_ver" "1.84.0"; then
 		if [ "$enable_relay" = "1" ]; then
 			set -- "$@" "--relay-server-port=${relay_server_port:-40000}"
 		else
@@ -284,13 +313,17 @@ apply_settings() {
 	# --netfilter-mode (off when disable_fw_config is enabled, back to on
 	# otherwise; requires tailscale >= 1.66.1)
 	if [ -n "$ts_ver" ] && version_gte "$ts_ver" "1.66.1"; then
-		if [ "$disable_fw_config" = "1" ]; then
-			set -- "$@" --netfilter-mode=off
-		else
-			set -- "$@" --netfilter-mode=on
-		fi
+		case "$disable_fw_config" in
+			1) set -- "$@" --netfilter-mode=off ;;
+			0) set -- "$@" --netfilter-mode=on ;;
+		esac
 	elif [ "$disable_fw_config" = "1" ]; then
 		logger -t "$NAME" "tailscale ${ts_ver:-before 1.66.1} has no --netfilter-mode in 'set', ignoring disable_fw_config"
+	fi
+
+	if [ $# -eq 1 ]; then
+		logger -t "$NAME" "No saved settings, keeping the preferences of tailscaled"
+		return 0
 	fi
 
 	logger -t "$NAME" "Applying settings"
