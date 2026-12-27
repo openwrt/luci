@@ -464,8 +464,14 @@ return baseclass.extend(/** @lends LuCI.uci.prototype */ {
 
 		for (const s in v)
 			if (!d || d[s] !== true)
-				if (!type || v[s]['.type'] == type)
-					sa.push(Object.assign({ }, v[s], c ? c[s] : null));
+				if (!type || v[s]['.type'] == type) {
+					const section = Object.assign({ }, v[s], c ? c[s] : null);
+
+					for (const opt in d?.[s])
+						delete section[opt];
+
+					sa.push(section);
+				}
 
 		if (n)
 			for (const s in n)
@@ -554,7 +560,8 @@ return baseclass.extend(/** @lends LuCI.uci.prototype */ {
 			if (d[conf]?.[sid] === true)
 				return null;
 
-			const s = v[conf][sid] || null;
+			/* use a copy, the merge must not change the loaded section */
+			const s = v[conf][sid] ? { ...v[conf][sid] } : null;
 
 			if (s) {
 				/* merge changes */
@@ -880,8 +887,13 @@ return baseclass.extend(/** @lends LuCI.uci.prototype */ {
 				return false;
 		}
 
-		for (let i = 0; i < sa.length; i++)
-			this.get(conf, sa[i]['.name'])['.index'] = i;
+		for (let i = 0; i < sa.length; i++) {
+			const sid = sa[i]['.name'];
+			/* form.JSONMap borrows this function, it has no state */
+			const s = this.state?.creates[conf]?.[sid] ?? this.state?.values[conf]?.[sid] ?? this.get(conf, sid);
+
+			s['.index'] = i;
+		}
 
 		if (this.state)
 			this.state.reorder[conf] = true;
