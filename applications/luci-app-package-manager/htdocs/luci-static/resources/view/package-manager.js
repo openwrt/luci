@@ -400,17 +400,12 @@ async function verifyApkUpgrade(result, argv)
 			return false;
 
 	const targets = argv.slice(1).filter(name => !name.startsWith('-'));
-	return targets.length > 0 && targets.every((name, i) => {
+	return targets.length > 0 && targets.every(name => {
 		const current = installed.pkgs[name];
-		if (!isPkgInstalled(current) || broken.has(name))
+		if (!isPkgInstalled(current) || broken.has(name) || !packages.upgradable[name])
 			return false;
 
-		if (packages.upgradable[name])
-			return current.version === packages.upgradable[name].version;
-
-		// Suggested translations precede the requested package and can already be current.
-		return i < targets.length - 1 && name.startsWith('luci-i18n-') &&
-			current.version === packages.installed.pkgs[name]?.version;
+		return current.version === packages.upgradable[name].version;
 	});
 }
 
@@ -953,7 +948,10 @@ function handleInstall(ev)
 		}
 
 		if (i18n_filter) {
-			for (let pkgname in packages.available.pkgs)
+			const candidates = installcmd === 'upgrade' && L.hasSystemFeature('apk')
+				? packages.upgradable : packages.available.pkgs;
+
+			for (const pkgname in candidates)
 				if (pkgname !== pkg.name && !packages.broken.has(pkgname) && pkgname.match(i18n_filter))
 					i18n_packages.push(pkgname);
 

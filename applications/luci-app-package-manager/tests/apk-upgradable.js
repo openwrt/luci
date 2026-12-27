@@ -163,6 +163,26 @@ const data = (result, local = installed) => [[], JSON.stringify(available), JSON
 	assert.ok(!JSON.stringify(modal).includes('26.236.50544'));
 	assert.ok(JSON.stringify(modal).includes('Tagged candidate'));
 
+	// apk upgrade cannot install a missing translation or upgrade a pinned one.
+	const zh = { name: 'luci-i18n-adguardhome-zh-cn', version: '1', status: ['installed'] };
+	const base = { ...zh, name: 'luci-i18n-base-zh-cn' };
+	const pair = plan([
+		'Upgrading luci-app-adguardhome@testing (3.0.0-r5 -> 3.1.0-r0)',
+		'Upgrading luci-i18n-adguardhome-zh-cn@testing (1 -> 2)'
+	]);
+	const suggestions = async (action, result, local) => {
+		const lists = data(result, local);
+		lists[1] = JSON.stringify([...available, { name: zh.name, version: '2' }]);
+		await api.updateLists(lists);
+		api.handleInstall({ target: { getAttribute: key => key === 'data-package' ? tagged.name : action } });
+		return JSON.stringify(modal).includes(zh.name);
+	};
+	assert.equal(await suggestions('upgrade', taggedPlan, [...installed, base]), false);
+	assert.equal(await suggestions('upgrade', taggedPlan, [...installed, base, zh]), false);
+	assert.equal(await suggestions('upgrade', pair, [...installed, base, zh]), true);
+	assert.equal(await suggestions('upgrade', pair, [...installed, zh]), false);
+	assert.equal(await suggestions('install', plan([]), [base]), true);
+
 	// Do not choose arbitrarily between two builds of the same version.
 	taggedData[4] = JSON.stringify([tagged, { ...tagged, description: 'Different build' }, ...available]);
 	await api.updateLists(taggedData);
@@ -231,8 +251,12 @@ const data = (result, local = installed) => [[], JSON.stringify(available), JSON
 	assert.equal(await verify([{ ...broken, status: ['installed', 'broken-script'] }, ...after.slice(1)]), false);
 	const lang = { name: 'luci-i18n-base-en', version: '1', status: ['installed'] };
 	packages.installed.pkgs[lang.name] = lang;
-	assert.equal(await verify([...after, lang], plan(steps, 1), [lang.name, 'base-files']), true);
+	assert.equal(await verify([...after, lang], plan(steps, 1), [lang.name, 'base-files']), false);
 	assert.equal(await verify([...after, lang], plan(steps, 1), [lang.name]), false);
+	const both = plan([...steps, 'Upgrading luci-i18n-base-en (1 -> 2)'], 1);
+	await api.updateLists(data(both, [...local, lang]));
+	assert.equal(await verify([...after, lang], both, [lang.name, 'base-files']), false);
+	assert.equal(await verify([...after, { ...lang, version: '2' }], both, [lang.name, 'base-files']), true);
 	ctx.fs.exec_direct = execDirect;
 	const translation = { name: 'luci-i18n-adguardhome-en', version: '1', status: ['installed', 'broken-script'] };
 	const failure = data({ code: 1, stdout: taggedPlan.stdout.replace('OK:', '1 error;') }, [...installed, translation]);
@@ -266,6 +290,9 @@ const data = (result, local = installed) => [[], JSON.stringify(available), JSON
 	assert.equal(rows('available').find(row => row[0] === 'kernel')[4].attrs['data-action'], 'upgrade');
 	assert.equal(rows('available').find(row => row[0] === tagged.name)[2][0], 200);
 	assert.equal(rows('available').find(row => row[0] === tagged.name)[3], 'Other repository');
+	packages.available.pkgs[translation.name] = { name: translation.name, version: '2' };
+	api.handleInstall({ target: { getAttribute: key => key === 'data-package' ? tagged.name : 'upgrade' } });
+	assert.ok(JSON.stringify(modal).includes(translation.name));
 
 	const acl = JSON.parse(readFileSync(join(root, 'root/usr/share/rpcd/acl.d/luci-app-package-manager.json'), 'utf8'));
 	assert.deepEqual(acl['luci-app-package-manager'].read.file['/usr/libexec/package-manager-call list-upgradable'], ['exec']);
