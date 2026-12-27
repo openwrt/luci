@@ -1571,9 +1571,9 @@ return view.extend({
 		};
 
 		s.handleRemove = function(section_id, ev) {
-			return network.deleteNetwork(section_id).then(L.bind(function(section_id, ev) {
-				return form.GridSection.prototype.handleRemove.apply(this, [section_id, ev]);
-			}, this, section_id, ev));
+			return this.map.transaction(() =>
+				network.deleteNetwork(section_id).then(() =>
+					form.GridSection.prototype.handleRemove.apply(this, [section_id, ev])));
 		};
 
 		o = s.option(form.DummyValue, '_ifacebox');
@@ -1783,14 +1783,16 @@ return view.extend({
 			const name = uci.get('network', section_id, 'name');
 			const type = uci.get('network', section_id, 'type');
 
-			if (name != null && type == 'bridge') {
-				uci.sections('network', 'bridge-vlan', function(bvs) {
-					if (bvs.device == name)
-						uci.remove('network', bvs['.name']);
-				});
-			}
+			return this.map.transaction(() => {
+				if (name != null && type == 'bridge') {
+					uci.sections('network', 'bridge-vlan', function(bvs) {
+						if (bvs.device == name)
+							uci.remove('network', bvs['.name']);
+					});
+				}
 
-			return form.GridSection.prototype.handleRemove.apply(this, arguments);
+				return form.GridSection.prototype.handleRemove.apply(this, arguments);
+			});
 		};
 
 		function getDevice(section_id) {
