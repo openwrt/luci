@@ -699,7 +699,7 @@ return network.registerProtocol('wireguard', {
 			const keep = this.section.formvalue(section_id, 'persistent_keepalive');
 
 			// If endpoint is IPv6 we must escape it with []
-			if (endpoint.indexOf(':') > 0) {
+			if (endpoint?.indexOf(':') > 0) {
 				endpoint = '['+endpoint+']';
 			}
 
