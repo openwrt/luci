@@ -1,0 +1,22 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+set -eu
+runtime=/usr/libexec/fwlive-poll-runtime
+[ -f "$runtime/abi-1" ] && [ ! -L "$runtime/abi-1" ] && [ -s "$runtime/guard" ] && [ -x "$runtime/guard" ] || {
+	[ "${1:-}" != list ] || printf '{}\n'
+	exit 125
+}
+# A failed exec cannot answer rpcd's discovery request.
+if [ "${1:-}" = list ]; then
+	for file in /usr/bin/ucode /usr/libexec/fwlive-poll/fwlive.uc; do
+		[ -s "$file" ] && [ -x "$file" ] && continue
+		printf '{}\n'
+		exit 125
+	done
+fi
+if [ "${1:-}" = call ] && [ "${2:-}" = logging_status ]; then
+	# shellcheck disable=SC3045
+	ulimit -v 32768 || exit 1
+fi
+export LC_ALL=C
+exec "$runtime/guard" "$@"
