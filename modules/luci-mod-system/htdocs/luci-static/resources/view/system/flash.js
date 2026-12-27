@@ -335,11 +335,24 @@ return view.extend({
 	},
 
 	handleSysupgradeConfirm(btn, opts, ev) {
-		btn.firstChild.data = _('Flashing…');
+		const keep = opts.keep[0].checked;
+		const msg = [
+			E('p', { 'class': 'spinning' }, E('span', {}, [
+				_('The system is flashing now.'), E('br'),
+				E('strong', {}, _('DO NOT POWER OFF THE DEVICE!')), E('br'),
+				keep
+					? _('Wait a few minutes while the device reboots; LuCI will reconnect automatically.')
+					: _('Wait a few minutes before you try to reconnect.')
+			]))
+		];
 
-		ui.showModal(_('Flashing…'), [
-			E('p', { 'class': 'spinning' }, _('The system is flashing now.<br /> DO NOT POWER OFF THE DEVICE!<br /> Wait a few minutes before you try to reconnect. It might be necessary to renew the address of your computer to reach the device again, depending on your settings.'))
-		]);
+		if (keep) {
+			msg.push(E('p', {}, _('Your current settings will be preserved, so the device address should remain available once the reboot completes.')));
+		} else {
+			msg.push(E('p', {}, _('Settings are not being kept, so the device will reset to its OpenWrt defaults. Once the reboot completes, renew your computer\'s DHCP lease and reconnect at %s or %s.').format('http://192.168.1.1', 'http://openwrt.lan')));
+		}
+		btn.firstChild.data = _('Flashing…');
+		ui.showModal(_('Flashing…'), msg);
 
 		const args = [];
 
@@ -353,7 +366,7 @@ return view.extend({
 		/* Currently the sysupgrade rpc call will not return, hence no promise handling */
 		fs.exec('/sbin/sysupgrade', args);
 
-		if (opts['keep'][0].checked)
+		if (keep)
 			ui.awaitReconnect(window.location.host);
 		else
 			ui.awaitReconnect(window.location.host, '192.168.1.1', 'openwrt.lan');
