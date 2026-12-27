@@ -5,11 +5,20 @@
 'require	uci';
 'require	ui';
 
+function certificateFiles(section_id) {
+	return ['cert', 'key'].map((opt) => uci.get('uhttpd', section_id, opt)).filter((file) => file);
+}
+
+/* The files may belong to another program, for example to an ACME client. */
+function confirmDelete(section_id) {
+	const files = certificateFiles(section_id);
+
+	return !files.length || confirm(_('Do you really want to delete "%s" ?').format(files.join('", "')));
+}
+
 /* Deletes the certificate and the key of an instance. */
 function deleteCertificate(section_id) {
-	const files = ['cert', 'key'].map((opt) => uci.get('uhttpd', section_id, opt)).filter((file) => file);
-
-	return Promise.all(files.map((file) => fs.remove(file).catch((err) => {
+	return Promise.all(certificateFiles(section_id).map((file) => fs.remove(file).catch((err) => {
 		if (err.name !== 'NotFoundError')
 			throw new Error(`${file}: ${err.message}`);
 	})));
@@ -123,9 +132,12 @@ return view.extend({
 		key_file.root_directory = '/';
 		key_file.enable_remove = false;
 
-		o = s.taboption('general', form.Button, 'remove_old', _('Remove old certificate and key'), _('uHTTPd will generate a new self-signed certificate using the configuration shown below.'));
+		o = s.taboption('general', form.Button, 'remove_old', _('Replace certificate and key'), _('uHTTPd will generate a new self-signed certificate using the configuration shown below.'));
 		o.inputstyle = 'remove';
 		o.onclick = function (ev, section_id) {
+			if (!confirmDelete(section_id))
+				return;
+
 			/* the restart cuts the connection, so its reply gets lost */
 			return deleteCertificate(section_id)
 				.then(() => L.resolveDefault(fs.exec('/etc/init.d/uhttpd', ['restart'])))
@@ -136,6 +148,9 @@ return view.extend({
 		o = s.taboption('general', form.Button, 'remove_conf', _('Remove configuration for certificate and key'), _('This permanently deletes the cert, key, and configuration to use same.'));
 		o.inputstyle = 'remove';
 		o.onclick = function (ev, section_id) {
+			if (!confirmDelete(section_id))
+				return;
+
 			/* no restart, with the old configuration uHTTPd would create new files */
 			return deleteCertificate(section_id)
 				.then(() => {
