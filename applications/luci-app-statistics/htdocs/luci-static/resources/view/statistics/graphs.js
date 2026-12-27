@@ -210,6 +210,8 @@ return view.extend({
 		const graphDiv = E('div', { 'data-name': 'graphs' });
 
 		const view = E([], [
+			/* only whole-number scales, others would distort text and thin lines */
+			E('style', [ '@media (resolution:2dppx), (resolution:3dppx), (resolution:4dppx) { [data-name="graphs"] img { image-rendering:pixelated } }' ]),
 			E('h2', {}, [ _('Statistics') ]),
 			E('div', {}, [
 				E('p', { 'class': 'controls' }, [
