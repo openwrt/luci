@@ -290,8 +290,7 @@ return view.extend({
 
 		o = s.taboption('advanced', form.MultiValue, 'icmp_type', _('Match ICMP type'));
 		o.modalonly = true;
-		o.multiple = true;
-		o.custom = true;
+		o.create = true;
 		o.cast = 'table';
 		o.placeholder = _('any/all');
 		o.value('address-mask-reply');
@@ -364,6 +363,31 @@ return view.extend({
 		o.value('v2-multicast-listener-report'); /* icmpv6 143 */
 		o.value('unknown-header-type'); /* icmpv6 4:1 */
 		o.value('unknown-option'); /* icmpv6 4:2 */
+
+		const icmpTypes = new Set([
+			...o.keylist, 'any', 'ping', 'pong', 'ttl-exceeded', 'extended-ping', 'extended-pong',
+			'neighbor-solicitation', 'neighbor-advertisement', 'seamoby-protocol-message',
+			'inverse-neighbor-discovery-solicitation-message',
+			'inverse-neighbor-discovery-advertisement-message'
+		]);
+
+		o.validate = function(section_id, value) {
+			// Dropdown validates both the custom input and the space-joined selection.
+			const selected = this.formvalue(section_id);
+			const isSelection = selected?.join(' ') === value;
+			const configured = L.toArray(this.cfgvalue(section_id));
+
+			for (const type of isSelection ? selected : L.toArray(value)) {
+				if (icmpTypes.has(type) || (isSelection && configured.includes(type)))
+					continue;
+
+				const m = type.match(/^(\d+)(?:\/(\d+))?$/);
+				if (!m || +m[1] > 255 || +m[2] > 255)
+					return _('Expecting an ICMP type name, type or type/code with numbers from 0 to 255');
+			}
+
+			return true;
+		};
 		o.depends({ proto: 'icmp', '!contains': true });
 		o.depends({ proto: 'icmpv6', '!contains': true });
 
