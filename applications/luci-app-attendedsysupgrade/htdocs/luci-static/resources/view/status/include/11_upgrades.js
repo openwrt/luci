@@ -138,6 +138,8 @@ return baseclass.extend({
 		var boardinfo = data[0];
 		const check_upgrades = uci.get_bool(...check_setting);
 
+		this.askForPreference();
+
 		if (check_upgrades) {
 			fetch('https://downloads.openwrt.org/.versions.json')
 			.then(response => response.json())
@@ -179,14 +181,16 @@ return baseclass.extend({
 		}
 	},
 
-	render: function(data) {
+	// This is not in render(), because the page calls that every few seconds
+	// and the dialog would open again after the user closed it.
+	askForPreference: function() {
 		const isReadOnlyView = !L.hasViewPermission();
 		if (isReadOnlyView)
-			return null;
+			return;
 
 		let check_upgrades = uci.get(...check_setting);
 		if (check_upgrades != null)
-			return null;
+			return;
 
 		let modal_body = [
 			E('p',  _('Checking for firmware upgrades requires access to several files ' +
@@ -205,7 +209,5 @@ return baseclass.extend({
 			]),
 		];
 		ui.showModal(_('Check online for firmware upgrades'), modal_body);
-
-		return null;
 	}
 });
