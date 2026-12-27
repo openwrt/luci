@@ -386,7 +386,7 @@ async function verifyApkUpgrade(result, argv)
 		return false;
 
 	const lines = apkSummary(result);
-	if (!lines || lines.some(line => /^\s*(?:ERROR|WARNING):/.test(line)))
+	if (!lines || lines.some(line => (/^\s*(?:ERROR|WARNING):/.test(line))))
 		return false;
 
 	const installed = { providers: {}, pkgs: {} };
