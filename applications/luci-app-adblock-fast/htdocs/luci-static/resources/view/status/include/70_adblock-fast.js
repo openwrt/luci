@@ -50,10 +50,10 @@ return baseclass.extend({
 							(pkg.statusTable && pkg.statusTable[status.status]) || _("Unknown")
 						),
 						E("td", { class: "td" }, status.version || _("-")),
-						E("td", { class: "td" }, status.dns || _("-")),
+						E("td", { class: "td" }, pkg.escapeInfo(status.dns) || _("-")),
 						E("td", { class: "td" }, status.entries != null ? String(status.entries) : _("-")),
 						E("td", { class: "td" }, cacheText),
-						E("td", { class: "td" }, forceDnsText),
+						E("td", { class: "td" }, pkg.escapeInfo(forceDnsText)),
 					]),
 				]
 			);
