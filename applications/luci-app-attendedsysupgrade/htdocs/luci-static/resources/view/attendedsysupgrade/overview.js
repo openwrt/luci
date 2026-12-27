@@ -749,7 +749,9 @@ return view.extend({
 		const firmware = {
 			client: 'luci/' + promises[0].packages['luci-app-attendedsysupgrade'],
 			packages: promises[0].packages,
-			profile: promises[1].board_name,
+			// A board can lack a name, for example x86 without DMI data.
+			// owut uses this profile then, too.
+			profile: promises[1].board_name ?? 'generic',
 			target: promises[1].release.target,
 			version: promises[1].release.version,
 			diff_packages: true,
