@@ -746,7 +746,7 @@ return view.extend({
 		o.datatype = 'range(30,300)';
 		o.rmempty = true;
 
-		o = s.taboption('additional', form.Value, 'trm_captiveurl', _('Captive Portal URL'), _('The selected URL will be used for connectivity- and captive portal checks.'));
+		o = s.taboption('additional', form.Value, 'trm_captiveurl', _('Captive Portal URL'), _('The selected URL will be used for connectivity- and captive portal checks. Captive portals that answer with their own page instead of a redirect are only detected with the pre-configured URLs.'));
 		o.value('http://detectportal.firefox.com', 'Firefox');
 		o.value('http://connectivity-check.ubuntu.com', 'Ubuntu');
 		o.value('http://captive.apple.com', 'Apple');

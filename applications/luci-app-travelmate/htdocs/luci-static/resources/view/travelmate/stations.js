@@ -827,7 +827,7 @@ return view.extend({
 		}
 
 		o = s.taboption('travelmate', form.FileUpload, '_script', _('Auto Login Script'),
-			_('External ucode script (/etc/travelmate/*.uc) which will be called for automated captive portal logins.'));
+			_('External ucode script (/etc/travelmate/*.uc) which will be called for automated captive portal logins. Use \'generic-click.uc\' for hotspots that only want you to accept their terms, the script accepts them in your name.'));
 		o.root_directory = '/etc/travelmate';
 		o.enable_remove = false;
 		o.enable_upload = false;

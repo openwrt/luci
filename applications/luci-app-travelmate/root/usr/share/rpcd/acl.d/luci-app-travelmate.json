@@ -41,6 +41,9 @@
 		},
 		"read": {
 			"file": {
+				"/sbin/logread -e trm-": [
+					"exec"
+				],
 				"/etc/travelmate": [
 					"list"
 				],
@@ -72,6 +75,7 @@
 			},
 			"ubus": {
 				"file": [
+					"exec",
 					"list",
 					"read",
 					"stat"
