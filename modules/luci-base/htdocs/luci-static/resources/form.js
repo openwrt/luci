@@ -21,6 +21,7 @@ const CBIJSONConfig = baseclass.extend({
 		data = Object.assign({}, data);
 
 		this.data = {};
+		this.saves = 0;
 
 		let num_sections = 0;
 		const section_ids = [];
@@ -89,6 +90,8 @@ const CBIJSONConfig = baseclass.extend({
 	},
 
 	save() {
+		this.saves++;
+
 		return Promise.resolve();
 	},
 
@@ -191,10 +194,40 @@ const CBIJSONConfig = baseclass.extend({
 		return section_id;
 	},
 
+	savepoint() {
+		const saves = this.saves;
+		const saved = Object.entries(this.data).map(([ sid, section ]) => [ sid, section, { ...section } ]);
+
+		return () => {
+			if (this.saves !== saves)
+				return;
+
+			for (const sid in this.data)
+				delete this.data[sid];
+
+			/* the view may read its data from these objects, so keep them */
+			for (const [ sid, section, values ] of saved) {
+				for (const option in section)
+					delete section[option];
+
+				this.data[sid] = Object.assign(section, values);
+			}
+		};
+	},
+
 	move(config, section_id1, section_id2, after) {
 		return uci.move.apply(this, [config, section_id1, section_id2, after]);
 	}
 });
+
+/* Like Promise.all(), but waits for all tasks before it reports a failure. */
+function waitForAll(tasks) {
+	return Promise.all(tasks).catch((e) =>
+		Promise.allSettled(tasks).then(() => Promise.reject(e)));
+}
+
+/* The transactions that run right now, a page may save several forms at once. */
+const transactions = [];
 
 /**
  * @class AbstractElement
@@ -606,13 +639,55 @@ const CBIMap = CBIAbstractElement.extend(/** @lends LuCI.form.Map.prototype */ {
 	 * not meet the validation constraints of their respective elements.
 	 */
 	parse() {
-		const tasks = [];
+		this.parsing = this.transaction(() => {
+			const tasks = [];
 
-		if (Array.isArray(this.children))
-			for (let i = 0; i < this.children.length; i++)
-				tasks.push(this.children[i].parse());
+			if (Array.isArray(this.children))
+				for (let i = 0; i < this.children.length; i++)
+					tasks.push(this.children[i].parse());
 
-		return Promise.all(tasks);
+			return waitForAll(tasks);
+		});
+
+		return this.parsing;
+	},
+
+	/**
+	 * Run a function that changes the configuration, and drop its changes
+	 * again if it fails.
+	 *
+	 * A view that adds or removes something on its own before it saves the
+	 * form has to do both in this function. If the form has an invalid value,
+	 * a later save would store the change of the view otherwise.
+	 *
+	 * @param {function()} fn
+	 * The function to run, it may return a promise.
+	 *
+	 * @returns {Promise<*>}
+	 * Returns a promise resolving to the result of the function.
+	 */
+	transaction(fn) {
+		const revert = this.data.savepoint();
+		const current = { map: this, others: [] };
+
+		for (const other of transactions) {
+			/* a JSONMap has its own data */
+			if (other.map !== this && other.map.data === this.data) {
+				other.others.push(this);
+				current.others.push(other.map);
+			}
+		}
+
+		transactions.push(current);
+
+		return new Promise((resolve) => resolve(fn())).catch((e) => {
+			/* leave the changes of forms that are saved at the same time to them */
+			const others = current.others.flatMap(map => map.parsechain);
+
+			revert(others.length ? this.parsechain.filter(config => !others.includes(config)) : null);
+
+			return Promise.reject(e);
+		}).finally(() => transactions.splice(transactions.indexOf(current), 1));
 	},
 
 	/**
@@ -620,6 +695,9 @@ const CBIMap = CBIAbstractElement.extend(/** @lends LuCI.form.Map.prototype */ {
 	 *
 	 * This function parses the current form, saves the resulting UCI changes,
 	 * reloads the UCI configuration data and redraws the form elements.
+	 *
+	 * If parsing the form or the callback fails, all changes made by them are
+	 * dropped, so that a later save does not store them.
 	 *
 	 * @param {function()} [cb]
 	 * An optional callback function that is invoked after the form is parsed
@@ -638,8 +716,9 @@ const CBIMap = CBIAbstractElement.extend(/** @lends LuCI.form.Map.prototype */ {
 	save(cb, silent) {
 		this.checkDepends();
 
-		return this.parse()
-			.then(cb)
+		return this.transaction(() => this.parse().then(cb))
+			/* this stores the changes of all forms, so wait until refused ones are dropped */
+			.then(() => Promise.allSettled(transactions.map(({ map }) => map.parsing)))
 			.then(this.data.save.bind(this.data))
 			.then(this.load.bind(this))
 			.catch((e) =>  {
@@ -994,7 +1073,7 @@ const CBIAbstractSection = CBIAbstractElement.extend(/** @lends LuCI.form.Abstra
 				for (let j = 0; j < this.children.length; j++)
 					tasks.push(this.children[j].parse(section_ids[i]));
 
-		return Promise.all(tasks);
+		return waitForAll(tasks);
 	},
 
 	/**
@@ -4163,7 +4242,7 @@ const CBIGridSection = CBITableSection.extend(/** @lends LuCI.form.GridSection.p
 			}
 		}
 
-		return Promise.all(tasks);
+		return waitForAll(tasks);
 	}
 });
 

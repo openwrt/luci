@@ -16,6 +16,20 @@ function isEmpty(object, ignore) {
 	return true;
 }
 
+function copyChanges(configs) {
+	const copy = { };
+
+	for (const conf in configs) {
+		copy[conf] = { };
+
+		/* a deleted section is stored as true instead of an object */
+		for (const sid in configs[conf])
+			copy[conf][sid] = (configs[conf][sid] === true) ? true : { ...configs[conf][sid] };
+	}
+
+	return copy;
+}
+
 /**
  * @class uci
  * @memberof LuCI
@@ -272,6 +286,49 @@ return baseclass.extend(/** @lends LuCI.uci.prototype */ {
 
 			delete this.loaded[packages[i]];
 		}
+	},
+
+	/**
+	 * Remembers which changes are not saved yet.
+	 *
+	 * @private
+	 * @returns {function(Array<string>=)}
+	 * Returns a function which drops all changes made after this call. It
+	 * leaves configurations alone that were loaded again in the meantime.
+	 * If an array of names is passed, only these configurations are reverted.
+	 */
+	savepoint() {
+		const values = { ...this.state.values };
+		const staged = [ this.state.creates, this.state.changes, this.state.deletes ];
+		const copies = staged.map(copyChanges);
+		const reorder = { ...this.state.reorder };
+		const order = { };
+
+		for (const conf in values)
+			order[conf] = Object.values(values[conf]).map(section => [ section, section['.index'] ]);
+
+		return packages => {
+			for (const conf in Object.assign({ }, values, ...staged, ...copies)) {
+				if (values[conf] && values[conf] !== this.state.values[conf])
+					continue;
+
+				if (packages && !packages.includes(conf))
+					continue;
+
+				staged.forEach((configs, i) => {
+					if (copies[i][conf])
+						configs[conf] = copies[i][conf];
+					else
+						delete configs[conf];
+				});
+
+				for (const [ section, index ] of order[conf] ?? [])
+					section['.index'] = index;
+
+				if (!reorder[conf])
+					delete this.state.reorder[conf];
+			}
+		};
 	},
 
 	/**
