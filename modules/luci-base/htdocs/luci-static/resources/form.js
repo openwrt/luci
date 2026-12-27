@@ -2486,8 +2486,10 @@ const CBITypedSection = CBIAbstractSection.extend(/** @lends LuCI.form.TypedSect
 	handleAdd(ev, name) {
 		const config_name = this.uciconfig ?? this.map.config;
 
-		this.map.data.add(config_name, this.sectiontype, name);
-		return this.map.save(null, true);
+		return this.map.transaction(() => {
+			this.map.data.add(config_name, this.sectiontype, name);
+			return this.map.save(null, true);
+		});
 	},
 
 	/**
@@ -2499,8 +2501,10 @@ const CBITypedSection = CBIAbstractSection.extend(/** @lends LuCI.form.TypedSect
 	handleRemove(section_id, ev) {
 		const config_name = this.uciconfig ?? this.map.config;
 
-		this.map.data?.remove(config_name, section_id);
-		return this.map.save(null, true);
+		return this.map.transaction(() => {
+			this.map.data?.remove(config_name, section_id);
+			return this.map.save(null, true);
+		});
 	},
 
 	/**
@@ -4114,13 +4118,16 @@ const CBIGridSection = CBITableSection.extend(/** @lends LuCI.form.GridSection.p
 	 */
 	handleAdd(ev, name) {
 		const config_name = this.uciconfig ?? this.map.config;
-		const section_id = this.map.data.add(config_name, this.sectiontype, name);
-		const mapNode = this.getPreviousModalMap();
-		const prevMap = mapNode ? dom.findClassInstance(mapNode) : this.map;
 
-		prevMap.addedSection = section_id;
+		return this.map.transaction(() => {
+			const section_id = this.map.data.add(config_name, this.sectiontype, name);
+			const mapNode = this.getPreviousModalMap();
+			const prevMap = mapNode ? dom.findClassInstance(mapNode) : this.map;
 
-		return this.renderMoreOptionsModal(section_id);
+			prevMap.addedSection = section_id;
+
+			return this.renderMoreOptionsModal(section_id);
+		});
 	},
 
 	/**
@@ -4339,8 +4346,10 @@ const CBINamedSection = CBIAbstractSection.extend(/** @lends LuCI.form.NamedSect
 		const section_id = this.section;
 		const config_name = this.uciconfig ?? this.map.config;
 
-		this.map.data.add(config_name, this.sectiontype, section_id);
-		return this.map.save(null, true);
+		return this.map.transaction(() => {
+			this.map.data.add(config_name, this.sectiontype, section_id);
+			return this.map.save(null, true);
+		});
 	},
 
 	/**
@@ -4352,8 +4361,10 @@ const CBINamedSection = CBIAbstractSection.extend(/** @lends LuCI.form.NamedSect
 		const section_id = this.section;
 		const config_name = this.uciconfig ?? this.map.config;
 
-		this.map.data?.remove(config_name, section_id);
-		return this.map.save(null, true);
+		return this.map.transaction(() => {
+			this.map.data?.remove(config_name, section_id);
+			return this.map.save(null, true);
+		});
 	},
 
 	/**
