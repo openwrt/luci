@@ -292,8 +292,12 @@ apply_settings() {
 	# --advertise-routes (comma-separated, empty clears routes)
 	[ -n "$advertise_exit_node$routes" ] && set -- "$@" "--advertise-routes=$routes"
 
-	# --exit-node (empty clears the exit node)
-	[ -n "$advertise_exit_node$exit_node" ] && set -- "$@" "--exit-node=$exit_node"
+	# --exit-node (empty clears the exit node). Without a connection the page
+	# knows only the ID of the current one and saves it with "keep:" before it.
+	case "$exit_node" in
+		keep:*) ;;
+		*) [ -n "$advertise_exit_node$exit_node" ] && set -- "$@" "--exit-node=$exit_node" ;;
+	esac
 
 	# when an exit node is configured, always allow LAN access
 	[ -n "$exit_node" ] && set -- "$@" --exit-node-allow-lan-access=true

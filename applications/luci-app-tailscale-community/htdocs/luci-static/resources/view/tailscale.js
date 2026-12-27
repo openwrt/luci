@@ -578,41 +578,16 @@ return view.extend({
 	load() {
 		return Promise.all([
 			L.resolveDefault(callGetStatus(), { status: 'stopped', peers: {} }),
-			L.resolveDefault(callGetSettings(), { accept_routes: false }),
+			L.resolveDefault(callGetSettings(), {}),
 			L.resolveDefault(callGetSubroutes(), { routes: [] })
 		])
 		.then(function([status, settings_from_rpc, subroutes]) {
 			return uci.load('tailscale').then(function() {
-				if (uci.get('tailscale', 'settings') === null) {
-					// No existing settings found; initialize UCI with RPC settings
+				if (uci.get('tailscale', 'settings') == null) {
 					uci.add('tailscale', 'settings', 'settings');
 					uci.set('tailscale', 'settings', 'service_enabled', '1');
-					uci.set('tailscale', 'settings', 'fw_mode', 'nftables');
-					uci.set('tailscale', 'settings', 'accept_routes', (settings_from_rpc.accept_routes ? '1' : '0'));
-					uci.set('tailscale', 'settings', 'advertise_exit_node', ((settings_from_rpc.advertise_exit_node || false) ? '1' : '0'));
-					uci.set('tailscale', 'settings', 'advertise_routes', (settings_from_rpc.advertise_routes || []).join(', '));
-					uci.set('tailscale', 'settings', 'exit_node', settings_from_rpc.exit_node || '');
-					uci.set('tailscale', 'settings', 'exit_node_allow_lan_access', ((settings_from_rpc.exit_node_allow_lan_access || false) ? '1' : '0'));
-					uci.set('tailscale', 'settings', 'ssh', ((settings_from_rpc.ssh || false) ? '1' : '0'));
-					uci.set('tailscale', 'settings', 'shields_up', ((settings_from_rpc.shields_up || false) ? '1' : '0'));
-					uci.set('tailscale', 'settings', 'runwebclient', ((settings_from_rpc.runwebclient || false) ? '1' : '0'));
-					uci.set('tailscale', 'settings', 'nosnat', ((settings_from_rpc.nosnat || false) ? '1' : '0'));
-					uci.set('tailscale', 'settings', 'dns_mode', 'disabled');
-					uci.set('tailscale', 'settings', 'disable_fw_config', '0');
+				}
 
-					uci.set('tailscale', 'settings', 'daemon_reduce_memory', '0');
-					uci.set('tailscale', 'settings', 'daemon_mtu', '');
-					return uci.save();
-				}
-			}).then(function() {
-				// Migrate from old disable_magic_dns to dns_mode if needed
-				if (uci.get('tailscale', 'settings', 'dns_mode') === null) {
-					var oldMagicDns = uci.get('tailscale', 'settings', 'disable_magic_dns');
-					uci.set('tailscale', 'settings', 'dns_mode', oldMagicDns === '1' ? 'disabled' : 'magicdns');
-					uci.unset('tailscale', 'settings', 'disable_magic_dns');
-					return uci.save();
-				}
-			}).then(function() {
 				return [status, settings_from_rpc, subroutes];
 			});
 		});
@@ -620,6 +595,20 @@ return view.extend({
 
 	render ([status = {}, settings = {}, subroutes_obj]) {
 		const subroutes = (subroutes_obj && subroutes_obj.routes) ? subroutes_obj.routes : [];
+
+		// The saved value of an option. If it was never saved here, the value
+		// that tailscaled uses, it may have been set with the command line.
+		// Empty routes and no exit node are not in the configuration either,
+		// but advertise_exit_node is always saved with them.
+		const stored = function(opt) {
+			const value = uci.get('tailscale', 'settings', opt);
+
+			if (value != null || (['advertise_routes', 'exit_node'].includes(opt) &&
+			    uci.get('tailscale', 'settings', 'advertise_exit_node') != null))
+				return value;
+
+			return (typeof settings[opt] == 'boolean') ? (settings[opt] ? '1' : '0') : settings[opt];
+		};
 
 		let s;
 		map = new form.Map('tailscale', _('Tailscale'), _('Tailscale is a mesh VPN solution that makes it easy to connect your devices securely. This configuration page allows you to manage Tailscale settings on your OpenWrt device.'));
@@ -664,17 +653,25 @@ return view.extend({
 			});
 		}
 		en.rmempty = true;
+		// The list shows the active exit node, so save it even if it was not changed.
+		en.forcewrite = true;
 		en.cfgvalue = function(section_id) {
 			if (status && status.status === 'running' && status.peers) {
-				for (const id in status.peers) {
-					if (status.peers[id].exit_node) {
-						return status.peers[id].ip.split('<br>')[0];
-					}
-				}
-				return '';
+				const active = Object.values(status.peers).find((peer) => peer.exit_node);
+
+				if (active && !settings.exit_node?.startsWith('auto:'))
+					return active.ip.split('<br>')[0];
+
+				return settings.exit_node || '';
 			}
-			return uci.get('tailscale', 'settings', 'exit_node') || '';
+			return stored('exit_node') || '';
 		};
+
+		// The current one is not among the peers if there is no connection or
+		// if tailscaled chooses it.
+		const current_exit = en.cfgvalue('settings');
+		if (current_exit && !en.keylist.includes(current_exit))
+			en.value(current_exit);
 
 		const o = s.taboption('general', form.DynamicList, 'advertise_routes', _('Advertise Routes'),_('Advertise subnet routes behind this device. Select from the detected subnets below or enter custom routes (comma-separated).'));
 		if (subroutes.length > 0) {
@@ -773,6 +770,15 @@ return view.extend({
 				])
 			]);
 		};
+
+		// Show what tailscaled uses and save it together with the changes.
+		s.children.forEach(function(o) {
+			// Before the first login the reply is empty and settings is 0.
+			if (settings[o.option] != null) {
+				o.load = () => stored(o.option);
+				o.forcewrite ||= uci.get('tailscale', 'settings', o.option) == null;
+			}
+		});
 
 		// Create the account settings
 		s.tab('account', _('Account Settings'));
