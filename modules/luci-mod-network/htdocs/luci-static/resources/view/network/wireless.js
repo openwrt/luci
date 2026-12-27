@@ -2317,6 +2317,13 @@ return view.extend({
 			return radioDev.getScanList().then(L.bind(function(results) {
 				const rows = [];
 
+				const radioName = radioDev.getName();
+				const band = uci.get('wireless', radioName, 'band');
+
+				// Multiple radios can share one wiphy and its scan cache.
+				if (band && uci.get('wireless', radioName, 'radio') != null)
+					results = results.filter(r => r.band == null || band === `${r.band}g`);
+
 				for (let r of results)
 					scanCache[r.bssid] = r;
 
