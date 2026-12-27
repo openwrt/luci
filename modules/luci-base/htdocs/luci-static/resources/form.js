@@ -3964,6 +3964,7 @@ const CBITableSection = CBITypedSection.extend(/** @lends LuCI.form.TableSection
 			m.parent = parent;
 			m.section = section_id;
 			m.readonly = parent.readonly;
+			m.revert = m.data.savepoint();
 
 			/* Clone tabs as both array and object. Otherwise calling renderMoreOptionsModal (reopening
 			the same Modal multiple times) results in errors when s.tab is called in the modal. This
@@ -4022,7 +4023,15 @@ const CBITableSection = CBITypedSection.extend(/** @lends LuCI.form.TableSection
 							E('button', {
 								'class': 'btn cbi-button',
 								'data-modal-cancel': true,
-								'click': ui.createHandlerFn(this, 'handleModalCancel', m)
+								'click': ui.createHandlerFn(this, (ev) => {
+									const activeNode = this.getActiveModalMap();
+
+									/* also drop what onchange handlers have changed */
+									if (activeNode)
+										dom.callClassMethod(activeNode, 'revert');
+
+									return this.handleModalCancel(m, ev);
+								})
 							}, [ _('Dismiss') ]), ' ',
 							E('button', {
 								'class': 'btn cbi-button cbi-button-positive important',
