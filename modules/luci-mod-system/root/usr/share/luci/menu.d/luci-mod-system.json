@@ -11,9 +11,21 @@
 		}
 	},
 
+	"admin/system/style": {
+		"title": "Language and Style",
+		"order": 2,
+		"action": {
+			"type": "view",
+			"path": "system/style"
+		},
+		"depends": {
+			"acl": [ "luci-mod-system-style" ]
+		}
+	},
+
 	"admin/system/admin": {
 		"title": "Administration",
-		"order": 2,
+		"order": 3,
 		"action": {
 			"type": "firstchild"
 		}
@@ -84,7 +96,7 @@
 
 	"admin/system/plugins": {
 		"title": "Plugins",
-		"order": 3,
+		"order": 4,
 		"action": {
 			"type": "view",
 			"path": "system/plugins"
