@@ -3,6 +3,21 @@
 'require	form';
 'require	fs';
 'require	uci';
+'require	ui';
+
+/* Deletes the certificate and the key of an instance. */
+function deleteCertificate(section_id) {
+	const files = ['cert', 'key'].map((opt) => uci.get('uhttpd', section_id, opt)).filter((file) => file);
+
+	return Promise.all(files.map((file) => fs.remove(file).catch((err) => {
+		if (err.name !== 'NotFoundError')
+			throw new Error(`${file}: ${err.message}`);
+	})));
+}
+
+function showError(err) {
+	ui.addNotification(null, E('p', [err.message]), 'danger');
+}
 
 return view.extend({
 	load: function () {
@@ -110,34 +125,27 @@ return view.extend({
 
 		o = s.taboption('general', form.Button, 'remove_old', _('Remove old certificate and key'), _('uHTTPd will generate a new self-signed certificate using the configuration shown below.'));
 		o.inputstyle = 'remove';
-		o.onclick = function (section_id) {
-			fs.remove(`${uci.get('uhttpd', 'main', 'cert')}`)
-				.then(() => fs.remove(`${uci.get('uhttpd', 'main', 'key')}`))
-				.then(() => {
-					return fs.exec('/etc/init.d/uhttpd', ['restart']);
-				})
-				.finally(() => {
-					window.location.reload();
-				});
+		o.onclick = function (ev, section_id) {
+			/* the restart cuts the connection, so its reply gets lost */
+			return deleteCertificate(section_id)
+				.then(() => L.resolveDefault(fs.exec('/etc/init.d/uhttpd', ['restart'])))
+				.then(() => window.location.reload())
+				.catch(showError);
 		};
 
 		o = s.taboption('general', form.Button, 'remove_conf', _('Remove configuration for certificate and key'), _('This permanently deletes the cert, key, and configuration to use same.'));
 		o.inputstyle = 'remove';
-		o.onclick = function (section_id) {
-			fs.remove(`${uci.get('uhttpd', 'main', 'cert')}`)
-				.then(() => fs.remove(`${uci.get('uhttpd', 'main', 'key')}`))
+		o.onclick = function (ev, section_id) {
+			/* no restart, with the old configuration uHTTPd would create new files */
+			return deleteCertificate(section_id)
 				.then(() => {
-					uci.unset('uhttpd', 'main', 'cert');
-					uci.unset('uhttpd', 'main', 'key');
-					uci.unset('uhttpd', 'main', 'listen_https');
+					uci.unset('uhttpd', section_id, 'cert');
+					uci.unset('uhttpd', section_id, 'key');
+					uci.unset('uhttpd', section_id, 'listen_https');
 					return uci.save();
 				})
-				.then(() => {
-					return fs.exec('/etc/init.d/uhttpd', ['restart']);
-				})
-				.finally(() => {
-					window.location.reload();
-				});
+				.then(() => window.location.reload())
+				.catch(showError);
 		};
 
 		o = s.taboption('server', form.DynamicList, 'index_page', _('Index page(s)'), _('E.g specify with index.html and index.php when using PHP'));
