@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"PO-Revision-Date: 2026-05-16 22:08+0000\n"
-"Last-Translator: Volenski <volenski@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-25 01:06+0000\n"
+"Last-Translator: Marcus Gama <marcus.gama@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "openwrt/luciapplicationsnut/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.6.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor_admin.js:67
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:65
@@ -19,6 +19,9 @@ msgid ""
 "double-quotes (\") if the value has a space in it. An empty password must be "
 "entered as an empty pair of double-quotes (\"\")"
 msgstr ""
+"O \"nome do certificado\" e a \"senha do certificado\" devem ser inseridos "
+"entre aspas duplas (\") caso o valor contenha um espaço. Uma senha vazia "
+"deve ser informada como um par de aspas duplas vazio (\"\")"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:233
 msgid "Additional Shutdown Time(s)"
@@ -38,6 +41,9 @@ msgid ""
 "An empty database was created in /etc/nut/cert_db at package install. To use "
 "it, SSH in, fill it using certutil, and put /etc/nut/cert_db in this field."
 msgstr ""
+"Um banco de dados vazio foi criado em /etc/nut/cert_db durante a instalação "
+"do pacote. Para utilizá-lo, acesse via SSH, preencha-o usando o certutil e "
+"insira /etc/nut/cert_db neste campo."
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_cgi.js:21
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:22
@@ -50,7 +56,7 @@ msgstr "Escravo"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:63
 msgid "Auxiliary (Deprecated)"
-msgstr ""
+msgstr "Auxiliar (Obsoleto)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:172
 msgid "Bytes to read from interrupt pipe"
@@ -59,20 +65,20 @@ msgstr "Bytes a serem lidos do pipe de interrupção"
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor_admin.js:53
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:51
 msgid "CA certificate(s)"
-msgstr ""
+msgstr "Certificado(s) de AC"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor_admin.js:67
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:65
 msgid "Certificate name and password"
-msgstr ""
+msgstr "Nome e senha do certificado"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:69
 msgid "Certificate request level"
-msgstr ""
+msgstr "Nível de solicitação de certificado"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor_admin.js:46
 msgid "Client certificate chain and private key"
-msgstr ""
+msgstr "Cadeia de certificados do cliente e chave privada"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_cgi_admin.js:17
 msgid "Control UPS via CGI"
@@ -80,7 +86,7 @@ msgstr "Controle do Nobreak via CGI"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:89
 msgid "Custom notification message for message type"
-msgstr ""
+msgstr "Mensagem de notificação personalizada para o tipo de mensagem"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:79
 msgid "Deadtime"
@@ -106,7 +112,7 @@ msgstr "Descrição (Display)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:74
 msgid "Disable weak SSL"
-msgstr ""
+msgstr "Desativar SSL fraco"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_cgi.js:33
 msgid "Display name"
@@ -164,12 +170,16 @@ msgid ""
 "For USB HID based UPSes, USB Product Id is required for NUT to set "
 "permissions so the driver can access the UPS"
 msgstr ""
+"Para nobreaks baseados em USB HID, é necessário o ID do produto USB para que "
+"o NUT defina as permissões, permitindo que o driver acesse o nobreak"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:142
 msgid ""
 "For USB HID based UPSes, USB Vendor Id is required for NUT to set "
 "permissions so the driver can access the UPS"
 msgstr ""
+"Para nobreaks baseados em USB HID, o ID do fabricante USB é necessário para "
+"que o NUT defina as permissões, permitindo que o driver acesse o nobreak"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:145
 msgid ""
@@ -177,6 +187,10 @@ msgid ""
 "(USB product and USB vendor are identical). Other UPSes may also use this "
 "value."
 msgstr ""
+"Para nobreaks baseados em USB HID, permite o uso de múltiplos dispositivos "
+"USB do mesmo tipo (o identificador de produto USB e o identificador de "
+"fabricante USB são idênticos). Outros nobreaks também podem utilizar esse "
+"valor."
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:54
 msgid "Forced Shutdown"
@@ -194,11 +208,11 @@ msgstr "Ir para o NUT CGI"
 
 #: applications/luci-app-nut/root/usr/share/rpcd/acl.d/luci-app-nut.json:13
 msgid "Grant admin UCI access for luci-app-nut"
-msgstr ""
+msgstr "Conceder acesso de administrador UCI para luci-app-nut"
 
 #: applications/luci-app-nut/root/usr/share/rpcd/acl.d/luci-app-nut.json:3
 msgid "Grant limited UCI read access for luci-app-nut"
-msgstr ""
+msgstr "Conceder acesso de leitura UCI limitado para luci-app-nut"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_cgi.js:17
 msgid "Host"
@@ -206,7 +220,7 @@ msgstr "Host"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:75
 msgid "Host Sync"
-msgstr ""
+msgstr "Sincronização com o host"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_cgi.js:24
 msgid "Hostname or IP address"
@@ -288,7 +302,7 @@ msgstr "Modelo (Display)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:70
 msgid "NO (do not request or verify a client certificate)"
-msgstr ""
+msgstr "NÃO (não solicitar nem verificar um certificado de cliente)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_cgi.js:13
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_cgi_admin.js:13
@@ -297,11 +311,11 @@ msgstr "Ferramentas de Rede do Nobreak (CGI)"
 
 #: applications/luci-app-nut/root/usr/share/luci/menu.d/luci-app-nut.json:100
 msgid "NUT CGI - admin"
-msgstr ""
+msgstr "NUT CGI - administrador"
 
 #: applications/luci-app-nut/root/usr/share/luci/menu.d/luci-app-nut.json:85
 msgid "NUT CGI - main"
-msgstr ""
+msgstr "NUT CGI - principal"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:53
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor_admin.js:28
@@ -319,19 +333,19 @@ msgstr "Usuários NUT"
 
 #: applications/luci-app-nut/root/usr/share/luci/menu.d/luci-app-nut.json:69
 msgid "NUT monitor - admin"
-msgstr ""
+msgstr "Monitor NUT - administrador"
 
 #: applications/luci-app-nut/root/usr/share/luci/menu.d/luci-app-nut.json:54
 msgid "NUT monitor - main"
-msgstr ""
+msgstr "Monitor NUT - principal"
 
 #: applications/luci-app-nut/root/usr/share/luci/menu.d/luci-app-nut.json:38
 msgid "NUT server - admin"
-msgstr ""
+msgstr "Servidor NUT - administrador"
 
 #: applications/luci-app-nut/root/usr/share/luci/menu.d/luci-app-nut.json:23
 msgid "NUT server - main"
-msgstr ""
+msgstr "Servidor NUT - principal"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:22
 msgid "Name of UPS"
@@ -366,11 +380,11 @@ msgstr "Não há OIDs de transferência de baixa/alta tensão"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:92
 msgid "Notification flags"
-msgstr ""
+msgstr "Bandeiras de notificação"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:84
 msgid "Notifications settings"
-msgstr ""
+msgstr "Configurações de notificações"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor_admin.js:38
 msgid "Notify command"
@@ -387,15 +401,19 @@ msgstr "Atraso(s) para Ligar"
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor_admin.js:46
 msgid "PEM file containing client certificate chain and private key (OpenSSL)"
 msgstr ""
+"Arquivo PEM contendo a cadeia de certificados do cliente e a chave privada "
+"(OpenSSL)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:44
 msgid "PEM file containing server certificate chain and private key (OpenSSL)"
 msgstr ""
+"Arquivo PEM contendo a cadeia de certificados do servidor e a chave privada "
+"(OpenSSL)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor_admin.js:53
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:51
 msgid "PEM file containing the CA certificate(s) (OpenSSL)"
-msgstr ""
+msgstr "Arquivo PEM contendo o(s) certificado(s) da AC (OpenSSL)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:42
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:47
@@ -405,7 +423,7 @@ msgstr "Senha"
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor_admin.js:62
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:60
 msgid "Path to NSS certificate and key databases"
-msgstr ""
+msgstr "Caminho para os bancos de dados de certificados e chaves NSS"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:39
 msgid "Path to state file"
@@ -413,7 +431,7 @@ msgstr "Caminho para o arquivo de estado"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor_admin.js:85
 msgid "Per-host override for certident, certverify, and forcessl"
-msgstr ""
+msgstr "Substituição por host para certident, certverify e forcessl"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:86
 msgid "Period after which data is considered stale"
@@ -452,7 +470,7 @@ msgstr "Primário"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:64
 msgid "Primary (Deprecated)"
-msgstr ""
+msgstr "Primário (Obsoleto)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:226
 msgid "Product (regex)"
@@ -460,27 +478,27 @@ msgstr "Produto (regex)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:71
 msgid "REQUEST (any client certificate)"
-msgstr ""
+msgstr "SOLICITAR (qualquer certificado de cliente)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:72
 msgid "REQUIRE (and verify)"
-msgstr ""
+msgstr "EXIGIR (e verificar)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor_admin.js:73
 msgid "Require SSL and verify host certificate"
-msgstr ""
+msgstr "Exigir SSL e verificar o certificado do host"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor_admin.js:78
 msgid "Require SSL even if not verifying host certificates"
-msgstr ""
+msgstr "Exigir SSL, mesmo que não sejam verificados os certificados do host"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor_admin.js:78
 msgid "Require SSL to connect"
-msgstr ""
+msgstr "Exigir SSL para conectar"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:74
 msgid "Require at least TLSv1.2 for SSL communications"
-msgstr ""
+msgstr "Exigir pelo menos TLSv1.2 para comunicações SSL"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:112
 msgid "Retry Delay"
@@ -533,7 +551,7 @@ msgstr "Número de Série"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:44
 msgid "Server certificate chain and private key"
-msgstr ""
+msgstr "Cadeia de certificados do servidor e chave privada"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:148
 msgid "Set USB serial port permissions"
@@ -563,6 +581,8 @@ msgid ""
 "This is passed through to the driver, so make sure your driver supports this "
 "option"
 msgstr ""
+"Isso é repassado ao driver; portanto, certifique-se de que o seu driver "
+"ofereça suporte a essa opção"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:112
 msgid "Time in seconds between driver start retry attempts."
@@ -576,15 +596,15 @@ msgstr ""
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:107
 msgid "UPS Auxiliary (Deprecated)"
-msgstr ""
+msgstr "Nobreak auxiliar (Obsoleto)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:95
 msgid "UPS Monitor User Settings"
-msgstr ""
+msgstr "Configurações de usuário do monitor de nobreak"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:104
 msgid "UPS Primary (Deprecated)"
-msgstr ""
+msgstr "Nobreak primário (Obsoleto)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:83
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:32
@@ -616,7 +636,7 @@ msgstr ""
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:98
 msgid "User type (Primary/Auxiliary)"
-msgstr ""
+msgstr "Tipo de usuário (Principal/Auxiliar)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:39
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:44
@@ -629,13 +649,15 @@ msgstr "Fornecedor (regex)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor_admin.js:73
 msgid "Verify all connections with SSL"
-msgstr ""
+msgstr "Verifica todas as conexões com SSL"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server_admin.js:69
 msgid ""
 "Whether to request a client certificate and whether to validate a requested "
 "client certificate"
 msgstr ""
+"Se deve ser solicitado um certificado de cliente e se um certificado de "
+"cliente solicitado deve ser validado"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:176
 msgid "Workaround for buggy firmware"
@@ -647,7 +669,7 @@ msgstr "Registrar no syslog"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_monitor.js:8
 msgid "Write to syslog and execute notify command"
-msgstr ""
+msgstr "Escrever no syslog e executar o comando de notificação"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:100
 msgid "chroot"
@@ -657,6 +679,8 @@ msgstr "chroot"
 msgid ""
 "hostname \"certificate name\" certverify (as 0 or 1) forcessl (as 0 or 1)"
 msgstr ""
+"hostname \"nome do certificado\" certverify (como 0 ou 1) forcessl (como 0 "
+"ou 1)"
 
 #: applications/luci-app-nut/htdocs/luci-static/resources/view/nut/nut_server.js:133
 msgid "install drivers"

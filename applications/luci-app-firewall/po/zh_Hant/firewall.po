@@ -1,15 +1,14 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-07 17:31+0000\n"
-"Last-Translator: 加尼瑪空格把變數都破壞了！ "
-"<roc_fe@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-27 03:04+0000\n"
+"Last-Translator: ROC_FE <roc_fe@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/openwrt/luciapplicationsfirewall/zh_Hant/>\n"
 "Language: zh_Hant\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:48
 msgid ""
@@ -27,16 +26,16 @@ msgid ""
 "&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
 "{helper.val}</var>}}"
 msgstr ""
-"%{src?%{dest?轉送:傳入}:傳出}%{ipv6?%{ipv4?<var>IPv4</var> 和 <var>IPv6</"
-"var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?，協定 %{proto#%{next?，}%"
+"%{src?%{dest?轉送:傳入}:傳出}%{ipv6?%{ipv4?<var>IPv4</var> 和 <var>IPv6</var>"
+":<var>IPv6</var>}:<var>IPv4</var>}%{proto?，協定 %{proto#%{next?，}%"
 "{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
 "class=\"cbi-tooltip\">ICMP 類型為 %{item.types#%{next?，}<var>%{item}</var>}"
 "</span></var>:<var>%{item.name}</var>}}}%{mark?，標記 <var%{mark.inv? data-"
-"tooltip=\"匹配除 %{mark.num}%{mark.mask? 帶有遮罩 %{mark.mask}} 外的 "
-"fwmarks。\":%{mark.mask? data-tooltip=\"對比前標記 fwmark 值為 %{mark.mask}。"
-"\"}}>%{mark.val}</var>}%{dscp?，DSCP%{dscp.inv?<var data-tooltip=\"匹配除 %"
+"tooltip=\"比對除 %{mark.num}%{mark.mask? 帶有遮罩 %{mark.mask}} 外的 fwmarks"
+"。\":%{mark.mask? data-tooltip=\"對比前標記 fwmark 值為 %{mark.mask}。\"}}>%"
+"{mark.val}</var>}%{dscp?，DSCP%{dscp.inv?<var data-tooltip=\"比對除 %"
 "{dscp.num?:%{dscp.name}} 外的 DSCP 類別。\">%{dscp.val}</var>:<var>%"
-"{dscp.val}</var>}}%{helper?，助手 %{helper.inv?<var data-tooltip=\"匹配除 "
+"{dscp.val}</var>}}%{helper?，助手 %{helper.inv?<var data-tooltip=\"比對除 "
 "&quot;%{helper.name}&quot; 外的任意助手\">%{helper.val}</var>:<var data-"
 "tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
 
@@ -149,7 +148,7 @@ msgid ""
 "traffic."
 msgstr ""
 "用於對區域目的流量進行分類的額外 <em>iptables</em> 參數。例如 <code>-p tcp --"
-"dport 443</code> 僅匹配傳出 HTTPS 流量。"
+"dport 443</code> 僅比對傳出 HTTPS 流量。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:325
 msgid ""
@@ -157,17 +156,17 @@ msgid ""
 "e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
 msgstr ""
 "用於對區域來源流量進行分類的額外 <em>iptables</em> 參數。例如 <code>-p tcp --"
-"sport 443</code> 僅匹配傳入 HTTPS 流量。"
+"sport 443</code> 僅比對傳入 HTTPS 流量。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:111
 msgid "Address family, Internal IP address must match"
-msgstr "位址家族、內部 IP 位址必須匹配"
+msgstr "位址系列、內部 IP 位址必須相符"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:139
 msgid ""
 "Address family, source address, destination address, rewrite IP address must "
 "match"
-msgstr "位址家族、來源位址、目的位址、重寫 IP 位址必須匹配"
+msgstr "位址系列、來源位址、目的位址、重寫 IP 位址必須相符"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:164
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:186
@@ -451,9 +450,9 @@ msgid ""
 "tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
 "</var>}"
 msgstr ""
-"轉送 %{ipv6?%{ipv4?<var>IPv4</var> 和 <var>IPv6</var>:<var>IPv6</var>}:"
-"<var>IPv4</var>}%{proto?，協定 %{proto#%{next?，}<var>%{item.name}</var>}}%"
-"{mark?，mark<var%{mark.inv? data-tooltip=\"匹配除 %{mark.num}%{mark.mask? "
+"轉送 %{ipv6?%{ipv4?<var>IPv4</var> 和 <var>IPv6</var>:<var>IPv6</var>}:<var>"
+"IPv4</var>}%{proto?，協定 %{proto#%{next?，}<var>%{item.name}</var>}}%"
+"{mark?，mark<var%{mark.inv? data-tooltip=\"比對除 %{mark.num}%{mark.mask? "
 "with mask %{mark.mask}} 的 fwmarks。\":%{mark.mask? data-tooltip=\"對比前設定"
 "遮罩 fwmark 值為 %{mark.mask}。\"}}>%{mark.val}</var>}"
 
@@ -471,9 +470,9 @@ msgid ""
 "{item.ival}</var>}}"
 msgstr ""
 "來自 %{src}%{src_device?，介面 <var>%{src_device}</var>}%{src_ip?，IP %"
-"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"匹配除 %{item.val} 外的 IP "
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"比對除 %{item.val} 外的 IP "
 "位址。\"}>%{item.ival}</var>}}%{src_port?，連接埠 %{src_port#%{next?，}<var%"
-"{item.inv? data-tooltip=\"匹配除 %{item.val} 外的連接埠。\"}>%{item.ival}</"
+"{item.inv? data-tooltip=\"比對除 %{item.val} 外的連接埠。\"}>%{item.ival}</"
 "var>}}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:64
@@ -488,10 +487,10 @@ msgid ""
 "{item.ival}</var>}}"
 msgstr ""
 "來自 %{src}%{src_device?，介面 <var>%{src_device}</var>}%{src_ip?，IP %"
-"{src_ip#%{next?，}<var%{item.inv? data-tooltip=\"匹配除 %{item.val}外的 IP 位"
+"{src_ip#%{next?，}<var%{item.inv? data-tooltip=\"比對除 %{item.val}外的 IP 位"
 "址。\"}>%{item.ival}</var>}}%{src_port?，連接埠 %{src_port#%{next?，}<var%"
-"{item.inv? data-tooltip=\"匹配除 %{item.val} 外的連接埠。\"}>%{item.ival}</"
-"var>}}%{src_mac?，MAC %{src_mac#%{next?，}<var%{item.inv? data-tooltip=\"匹配"
+"{item.inv? data-tooltip=\"比對除 %{item.val} 外的連接埠。\"}>%{item.ival}</"
+"var>}}%{src_mac?，MAC %{src_mac#%{next?，}<var%{item.inv? data-tooltip=\"比對"
 "除 %{item.val}%{item.hint.name? 或稱為 %{item.hint.name}} 外的MAC。\":%"
 "{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
 
@@ -505,11 +504,11 @@ msgid ""
 "{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
 "tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
 msgstr ""
-"來自 %{src}%{src_ip?，IP %{src_ip#%{next?，}<var%{item.inv? data-tooltip=\"匹"
-"配除 %{item.val} 外的 IP 位址。\"}>%{item.ival}</var>}}%{src_port?，連接埠 %"
-"{src_port#%{next?，}<var%{item.inv? data-tooltip=\"匹配除 %{item.val} 外的連"
+"來自 %{src}%{src_ip?，IP %{src_ip#%{next?，}<var%{item.inv? data-tooltip=\"比"
+"對除 %{item.val} 外的 IP 位址。\"}>%{item.ival}</var>}}%{src_port?，連接埠 %"
+"{src_port#%{next?，}<var%{item.inv? data-tooltip=\"比對除 %{item.val} 外的連"
 "接埠。\"}>%{item.ival}</var>}}%{src_mac?，MAC %{src_mac#%{next?，}<var%"
-"{item.inv? data-tooltip=\"匹配除 %{item.val}%{item.hint.name? 或稱為 %"
+"{item.inv? data-tooltip=\"比對除 %{item.val}%{item.hint.name? 或稱為 %"
 "{item.hint.name}} 外的 MAC。\":%{item.hint.name? data-tooltip=\"%"
 "{item.hint.name}\"}}>%{item.ival}</var>}}"
 
@@ -610,14 +609,14 @@ msgid ""
 "tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
 "</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
 msgstr ""
-"傳入 %{ipv6?%{ipv4?<var>IPv4</var> 和 <var>IPv6</var>:<var>IPv6</var>}:"
-"<var>IPv4</var>}%{proto?，協定 %{proto#%{next?，}%{item.types?<var "
-"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
-"類型為 %{item.types#%{next?，}<var>%{item}</var>}</span></var>:<var>%"
-"{item.name}</var>}}}%{mark?，標記<var%{mark.inv? data-tooltip=\"匹配除 %"
-"{mark.num}%{mark.mask?具有遮罩 %{mark.mask}} 外的 fwmarks。\":%{mark.mask? "
-"data-tooltip=\"對比前標記 fwmark 值為 %{mark.mask}。\"}}>%{mark.val}</var>}%"
-"{helper?，助手 %{helper.inv?<var data-tooltip=\"匹配除 &quot;%{helper.name}"
+"傳入 %{ipv6?%{ipv4?<var>IPv4</var> 和 <var>IPv6</var>:<var>IPv6</var>}:<var>"
+"IPv4</var>}%{proto?，協定 %{proto#%{next?，}%{item.types?<var class=\"cbi-"
+"tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP 類型為 %"
+"{item.types#%{next?，}<var>%{item}</var>}</span></var>:<var>%{item.name}</"
+"var>}}}%{mark?，標記<var%{mark.inv? data-tooltip=\"比對除 %{mark.num}%"
+"{mark.mask?具有遮罩 %{mark.mask}} 外的 fwmarks。\":%{mark.mask? data-"
+"tooltip=\"對比前標記 fwmark 值為 %{mark.mask}。\"}}>%{mark.val}</var>}%"
+"{helper?，助手 %{helper.inv?<var data-tooltip=\"比對除 &quot;%{helper.name}"
 "&quot; 外的任意助手\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}"
 "\">%{helper.val}</var>}}"
 
@@ -671,7 +670,7 @@ msgstr "限制紀錄訊息"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:348
 msgid "Limit matching"
-msgstr "限制匹配"
+msgstr "限制比對速率"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:80
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:97
@@ -680,8 +679,8 @@ msgid ""
 "Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
 "<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
 msgstr ""
-"將匹配封包數限制為每 <var>%{limit.unit}</var> %{limit.inv?%{gt}}<var>%"
-"{limit.num}</var> 個%{limit.burst?，突發 <var>%{limit.burst}</var>}"
+"限制比對速率為每 <var>%{limit.unit}</var> %{limit.inv?%{gt}}<var>%{limit.num}"
+"</var> 個%{limit.burst?，突發 <var>%{limit.burst}</var>}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:177
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:251
@@ -692,19 +691,17 @@ msgstr "已啟用受限 NAT"
 msgid ""
 "Limits traffic matching to the specified rate. Prefix with ! to match "
 "packets exceeding the rate."
-msgstr ""
-"將符合條件的流量限制在指定速率內。若要匹配超過該速率的封包，請在前面加上「!」"
-"。"
+msgstr "將流量比對限制在指定的速率內。在前面加上「!」可比對超出該速率的封包。。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:297
 msgid "Log matched packets on the selected tables to syslog."
-msgstr "將所選表中相符的封包記錄至系統紀錄。"
+msgstr "將所選表中符合的封包記錄至系統紀錄。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:350
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:470
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:343
 msgid "Log matched packets to syslog."
-msgstr "將匹配的封包記錄至系統紀錄。"
+msgstr "將符合的封包記錄至系統紀錄。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:313
 msgid "Loopback source IP"
@@ -722,69 +719,69 @@ msgstr "MSS 限制"
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:212
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:196
 msgid "Match"
-msgstr "匹配"
+msgstr "比對"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:262
 msgid "Match DSCP"
-msgstr "匹配 DSCP"
+msgstr "比對 DSCP"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:292
 msgid "Match ICMP type"
-msgstr "匹配 ICMP 類型"
+msgstr "比對 ICMP 類型"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:248
 msgid "Match device"
-msgstr "匹配裝置"
+msgstr "比對裝置"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:274
 msgid "Match forwarded traffic directed at the given IP address."
-msgstr "匹配指定 IP 位址的轉送流量。"
+msgstr "比對指定 IP 位址的轉送流量。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:282
 msgid ""
 "Match forwarded traffic directed at the given destination port or port range."
-msgstr "匹配指定目的連接埠或連接埠範圍的轉送流量。"
+msgstr "比對指定目的連接埠或連接埠範圍的轉送流量。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:257
 msgid "Match forwarded traffic from this IP or range."
-msgstr "匹配來自此 IP 或範圍的轉送流量。"
+msgstr "比對來自此 IP 或範圍的轉送流量。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:265
 msgid ""
 "Match forwarded traffic originating from the given source port or port range."
-msgstr "匹配指定來源連接埠或連接埠範圍的轉送流量。"
+msgstr "比對指定來源連接埠或連接埠範圍的轉送流量。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:328
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:447
 msgid "Match helper"
-msgstr "匹配助手"
+msgstr "比對助手"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:282
 msgid ""
 "Match incoming traffic directed at the given destination port or port range "
 "on this host"
-msgstr "匹配至該主機指定目的連接埠或連接埠範圍的傳入流量"
+msgstr "比對至該主機指定目的連接埠或連接埠範圍的傳入流量"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:315
 msgid "Match mark"
-msgstr "匹配標記"
+msgstr "比對標記"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:328
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:447
 msgid "Match traffic using the specified connection tracking helper."
-msgstr "使用指定的連線追蹤助手匹配流量。"
+msgstr "使用指定的連線追蹤助手比對流量。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:318
 msgid "Matches a specific firewall mark or a range of different marks."
-msgstr "匹配特定的防火牆標記或不同的範圍標記。"
+msgstr "比對特定的防火牆標記或不同的範圍標記。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:334
 msgid "Matches forwarded traffic using the specified outbound network device."
-msgstr "匹配使用指定網路裝置傳出的轉送流量。"
+msgstr "比對使用指定網路裝置傳出的轉送流量。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:263
 msgid "Matches traffic carrying the specified DSCP marking."
-msgstr "匹配攜帶指定 DSCP 標記的流量。"
+msgstr "比對攜帶指定 DSCP 標記的流量。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:114
 msgid "Max Entries"
@@ -798,8 +795,7 @@ msgstr "最大長度"
 msgid ""
 "Maximum initial number of packets to match: this number gets recharged by "
 "one every time the limit specified above is not reached, up to this number."
-msgstr ""
-"匹配的初始最大封包數: 當未達到上述指定的限制時，此數值將逐一增加直至最大值。"
+msgstr "比對的初始最大封包數: 當未達到上述指定的限制時，此數值將逐一增加直至最大值。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:490
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:359
@@ -845,21 +841,21 @@ msgstr "與 QoS/SQM 不完全相容。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:277
 msgid "Only match incoming traffic directed at the given IP address."
-msgstr "僅匹配指定 IP 位址的傳入流量。"
+msgstr "僅比對指定 IP 位址的傳入流量。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:258
 msgid "Only match incoming traffic from these MACs."
-msgstr "僅匹配來自這些 MAC 的傳入流量。"
+msgstr "僅比對來自這些 MAC 的傳入流量。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:263
 msgid "Only match incoming traffic from this IP or range."
-msgstr "僅匹配來自此 IP 或範圍的傳入流量。"
+msgstr "僅比對來自此 IP 或範圍的傳入流量。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:268
 msgid ""
 "Only match incoming traffic originating from the given source port or port "
 "range on the client host"
-msgstr "僅匹配來自用戶端主機指定來源連接埠或連接埠範圍的傳入流量"
+msgstr "僅比對來自用戶端主機指定來源連接埠或連接埠範圍的傳入流量"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:252
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:333
@@ -878,7 +874,7 @@ msgstr "傳出"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:76
 msgid "Packet Field Match"
-msgstr "封包字段匹配"
+msgstr "封包字段比對"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:77
 msgid ""
@@ -887,10 +883,10 @@ msgid ""
 "Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
 "optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
 msgstr ""
-"要匹配的封包欄位。<br />語法: <em>direction_datatype</em>。例如: "
-"<code>src_port, dest_net</code>。<br />方向: <code>src, dst</code>。資料類"
-"型: <code>ip, port, mac, net, set</code>。<br />方向首碼可選。<br />*注意: "
-"fw4 不支援資料類型 <code>set</code>。"
+"要比對的封包欄位。<br />語法: <em>direction_datatype</em>。例如: <code>"
+"src_port, dest_net</code>。<br />方向: <code>src, dst</code>。資料類型: "
+"<code>ip, port, mac, net, set</code>。<br />方向首碼可選。<br />*注意: fw4 不"
+"支援資料類型 <code>set</code>。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:360
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:480
@@ -907,7 +903,7 @@ msgid ""
 "all services."
 msgstr ""
 "將原始 iptables 參數傳遞給來源和目的流量分類規則可以根據介面或子網路以外的其"
-"他條件匹配封包。使用這些選項時應注意，因為無效值可能會破壞防火牆規則集，從而"
+"他條件比對封包。使用這些選項時應注意，因為無效值可能會破壞防火牆規則集，從而"
 "完全暴露所有服務。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:189
@@ -939,11 +935,11 @@ msgstr "協定"
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:300
 msgid ""
 "Redirect matched incoming traffic to the given port on the internal host"
-msgstr "匹配的傳入流量重新導向至內部主機上的指定連接埠"
+msgstr "符合的傳入流量重新導向至內部主機上的指定連接埠"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:295
 msgid "Redirect matched incoming traffic to the specified internal host"
-msgstr "匹配的傳入流量重新導向至指定的內部主機"
+msgstr "符合的傳入流量重新導向至指定的內部主機"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:123
 msgid "Refer To External Set"
@@ -970,7 +966,7 @@ msgstr "限制 NAT 來源子網路"
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:219
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:256
 msgid "Restrict to address family"
-msgstr "位址家族限制"
+msgstr "位址系列限制"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:300
 msgid "Rewrite IP address"
@@ -978,11 +974,11 @@ msgstr "重寫 IP 位址"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:301
 msgid "Rewrite matched traffic to the specified source IP address."
-msgstr "匹配的流量重寫為指定的來源 IP 位址。"
+msgstr "符合的流量重寫為指定的來源 IP 位址。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:315
 msgid "Rewrite matched traffic to the specified source port or port range."
-msgstr "匹配的流量重寫為指定的來源連接埠或連接埠範圍。"
+msgstr "符合的流量重寫為指定的來源連接埠或連接埠範圍。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:314
 msgid "Rewrite port"
@@ -1160,9 +1156,9 @@ msgid ""
 "{item.ival}</var>}}"
 msgstr ""
 "至 %{dest}%{dest_device?，介面 <var>%{dest_device}</var>}%{dest_ip?，IP %"
-"{dest_ip#%{next?，}<var%{item.inv? data-tooltip=\"匹配除 %{item.val} 外的 IP "
+"{dest_ip#%{next?，}<var%{item.inv? data-tooltip=\"比對除 %{item.val} 外的 IP "
 "位址。\"}>%{item.ival}</var>}}%{dest_port?，連接埠 %{dest_port#%{next?，}"
-"<var%{item.inv? data-tooltip=\"匹配除 %{item.val} 外的連接埠。\"}>%"
+"<var%{item.inv? data-tooltip=\"比對除 %{item.val} 外的連接埠。\"}>%"
 "{item.ival}</var>}}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:55
@@ -1174,9 +1170,9 @@ msgid ""
 "{item.val}.\"}>%{item.ival}</var>}}"
 msgstr ""
 "至 %{dest}%{dest_device?，透過介面 <var>%{dest_device}</var>}%{dest_ip?，IP %"
-"{dest_ip#%{next?，}<var%{item.inv? data-tooltip=\"匹配除 %{item.val} 外的 IP "
+"{dest_ip#%{next?，}<var%{item.inv? data-tooltip=\"比對除 %{item.val} 外的 IP "
 "位址。\"}>%{item.ival}</var>}}%{dest_port?，連接埠 %{dest_port#%{next?，}"
-"<var%{item.inv? data-tooltip=\"匹配除 %{item.val} 外的連接埠。\"}>%"
+"<var%{item.inv? data-tooltip=\"比對除 %{item.val} 外的連接埠。\"}>%"
 "{item.ival}</var>}}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:61
@@ -1187,8 +1183,8 @@ msgid ""
 "ports except %{item.val}.\"}>%{item.ival}</var>}}"
 msgstr ""
 "至 %{dest}%{dest_ip?，IP %{dest_ip#%{next?，}<var%{item.inv? data-"
-"tooltip=\"匹配除 %{item.val} 外的 IP 位址。\"}>%{item.ival}</var>}}%"
-"{dest_port?，連接埠 %{dest_port#%{next?，}<var%{item.inv? data-tooltip=\"匹配"
+"tooltip=\"比對除 %{item.val} 外的 IP 位址。\"}>%{item.ival}</var>}}%"
+"{dest_port?，連接埠 %{dest_port#%{next?，}<var%{item.inv? data-tooltip=\"比對"
 "除 %{item.val} 外的連接埠。\"}>%{item.ival}</var>}}"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:440
@@ -1438,8 +1434,8 @@ msgid ""
 "large address lists without the need to create one rule per item to match. "
 "Port ranges in ipsets are unsupported by firewall4.<br />"
 msgstr ""
-"firewall4 支援引用和建立 IP 集合，以簡化大型位址清單的匹配，而無需為每個項目"
-"建立規則來匹配。firewall4 不支援 IP 集合中的連接埠範圍。<br />"
+"firewall4 支援引用和建立 IP 集合，以簡化大型位址清單的比對，而無需為每個項目"
+"建立規則比對。firewall4 不支援 IP 集合中的連接埠範圍。<br />"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:160
 msgid "fromport-toport"
@@ -1465,7 +1461,7 @@ msgstr "ip[/cidr]<br />"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:146
 msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
-msgstr "ip[/cidr]<br />用於匹配資料類型: <code>*_ip</code>。"
+msgstr "ip[/cidr]<br />用於比對資料類型: <code>*_ip</code>。"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:134
 msgid "list"
