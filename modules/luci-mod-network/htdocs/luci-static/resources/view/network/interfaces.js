@@ -1216,7 +1216,7 @@ return view.extend({
 					so.depends({ dhcpv6: 'hybrid', master: '0' });
 
 					so = ss.taboption('dhcpv6', form.Value, 'dhcpv6_pd_min_len', _('<abbr title="Prefix Delegation">PD</abbr> minimum length'),
-						_('Configures the minimum delegated prefix length assigned to a requesting downstream router, potentially overriding a requested prefix length. If left unspecified, the device will assign the smallest available prefix greater than or equal to the requested prefix.'));
+						_('The shortest prefix length (largest prefix) that is delegated to a client. A client which requests a shorter prefix length gets a prefix of this length.'));
 					so.placeholder = '62';
 					so.datatype = 'range(1,64)';
 					so.depends({ dhcpv6: 'server', dhcpv6_pd: '1' });
