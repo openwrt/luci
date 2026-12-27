@@ -24,6 +24,7 @@
 #include <stdint.h>
 #include <inttypes.h>
 #include <fcntl.h>
+#include <poll.h>
 #include <time.h>
 #include <errno.h>
 #include <unistd.h>
@@ -135,6 +136,38 @@ static void reset_countdown(int sig)
 {
 	countdown = timeout;
 
+}
+
+/* Time of the current sample. The pages divide by the difference between two
+ * of them, so it has to grow by the time that has really passed. */
+static uint32_t sample_time;
+
+static int64_t monotonic_ms(void)
+{
+	struct timespec ts;
+
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+
+	return (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
+}
+
+/* Wait until full steps have passed since the last sample */
+static void wait_step(int64_t *last)
+{
+	int64_t now = monotonic_ms();
+	int64_t next = *last;
+
+	while (next <= now)
+		next += STEP_TIME * 1000;
+
+	/* The signal of a request interrupts poll() */
+	while ((now = monotonic_ms()) < next)
+		poll(NULL, 0, next - now);
+
+	sample_time += (now - *last + 500) / 1000;
+
+	/* A short delay must not move the next step, otherwise such delays add up */
+	*last = (now - next < 500) ? next : now;
 }
 
 
@@ -338,7 +371,7 @@ static int update_ifstat(
 		}
 	}
 
-	e.time = htobe32(time(NULL));
+	e.time = htobe32(sample_time);
 	e.rxb  = htobe64(rxb);
 	e.rxp  = htobe64(rxp);
 	e.txb  = htobe64(txb);
@@ -368,7 +401,7 @@ static int update_radiostat(
 		}
 	}
 
-	e.time  = htobe32(time(NULL));
+	e.time  = htobe32(sample_time);
 	e.rate  = htobe16(rate);
 	e.rssi  = rssi;
 	e.noise = noise;
@@ -396,7 +429,7 @@ static int update_cnstat(uint32_t udp, uint32_t tcp, uint32_t other)
 		}
 	}
 
-	e.time  = htobe32(time(NULL));
+	e.time  = htobe32(sample_time);
 	e.udp   = htobe32(udp);
 	e.tcp   = htobe32(tcp);
 	e.other = htobe32(other);
@@ -424,7 +457,7 @@ static int update_ldstat(uint16_t load1, uint16_t load5, uint16_t load15)
 		}
 	}
 
-	e.time   = htobe32(time(NULL));
+	e.time   = htobe32(sample_time);
 	e.load1  = htobe16(load1);
 	e.load5  = htobe16(load5);
 	e.load15 = htobe16(load15);
@@ -445,6 +478,7 @@ static int run_daemon(void)
 	char path[64];
 	char buf[32];
 	int i;
+	int64_t last;
 	void *iw;
 	struct sigaction sa;
 	struct dirent *e;
@@ -506,6 +540,9 @@ static int run_daemon(void)
 
 	/* initialize iwinfo */
 	iw = iw_open();
+
+	last = monotonic_ms();
+	sample_time = time(NULL);
 
 	/* go */
 	for (reset_countdown(0); countdown >= 0; countdown--)
@@ -597,7 +634,7 @@ static int run_daemon(void)
 			fclose(info);
 		}
 
-		sleep(STEP_TIME);
+		wait_step(&last);
 	}
 
 	unlink(PID_PATH);
