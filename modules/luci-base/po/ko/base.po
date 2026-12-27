@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2009-06-10 03:40+0200\n"
-"PO-Revision-Date: 2026-12-16 21:11+0000\n"
+"PO-Revision-Date: 2026-12-27 09:11+0000\n"
 "Last-Translator: Hyeonjeong Lee <hayden@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/openwrt/luci/ko/>"
 "\n"
@@ -522,11 +522,11 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2199
 msgid "802.11w Association SA Query maximum timeout"
-msgstr "802.11w Association SA 쿼리 최대 대기 시간"
+msgstr "802.11w 연결 SA 쿼리 최대 대기 시간"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2206
 msgid "802.11w Association SA Query retry timeout"
-msgstr "802.11w Association SA 쿼리 재시도 최대 대기 시간"
+msgstr "802.11w 연결 SA 쿼리 재시도 최대 대기 시간"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2180
 msgid "802.11w Management Frame Protection"
@@ -1292,7 +1292,7 @@ msgstr "주소 설정이 유효하지 않음"
 
 #: protocols/luci-proto-relay/htdocs/luci-static/resources/protocol/relay.js:151
 msgid "Address to access local relay bridge"
-msgstr "로컬 릴레이 브릿지에 액세스하는 주소"
+msgstr "로컬 릴레이 브리지에 접근할 주소입니다"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:222
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:783
@@ -1870,6 +1870,10 @@ msgid ""
 "to leave the channel when a radar is detected. Where all 5 GHz channels are "
 "DFS channels, no channel is found then."
 msgstr ""
+"자동 채널 선택 시 DFS 채널을 건너뜁니다. DFS 채널은 액세스 포인트 시작 전에 "
+"1~10분 동안 레이더 검사가 필요하며, 레이더가 감지되면 액세스 포인트에서 해당 "
+"채널 사용을 중단해야 합니다. 모든 5 GHz 채널이 DFS 채널인 경우에는 채널을 "
+"찾지 못합니다."
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:97
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:97
@@ -2186,7 +2190,7 @@ msgstr "\"릴레이 수신\"과 \"릴레이 대상 주소\"를 모두 지정해�
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:986
 msgid "Both apply to the same interfaces."
-msgstr ""
+msgstr "둘 다 동일한 인터페이스를 대상으로 합니다."
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:3118
 #: modules/luci-compat/luasrc/model/network.lua:1421
@@ -3457,7 +3461,7 @@ msgstr "연결 후 지연 시간 (초)"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:367
 msgid "Delay tun/tap open and up script execution"
-msgstr ""
+msgstr "TUN/TAP 열기 및 활성 스크립트 실행 지연 시간"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1355
 msgid "Delegate IPv6 prefixes"
@@ -3687,7 +3691,7 @@ msgstr "어둡기"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:140
 msgid "Dir"
-msgstr ""
+msgstr "방향"
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:3253
 msgid "Directory"
@@ -3695,7 +3699,7 @@ msgstr "디렉터리"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1404
 msgid "Directory for custom client config files"
-msgstr ""
+msgstr "사용자 지정 클라이언트 설정 파일 디렉터리"
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:3308
 msgid "Directory name"
@@ -3720,12 +3724,19 @@ msgid ""
 "global hosts directory (Network &gt; DHCP &gt; odhcpd) is used. Otherwise, a "
 "subdirectory of the global one is recommended (odhcpd only)."
 msgstr ""
+"이 인터페이스의 Hosts 파일 (IP 주소-호스트 이름 매핑)을 저장할 "
+"디렉터리입니다. (예: 별도의 DNS 서버 인스턴스 등에서 사용할 수 있도록) "
+"지정하지 않으면 전역 Hosts 디렉터리 (Network &gt; DHCP &gt; odhcpd)를 "
+"사용합니다. 지정하는 경우에는 전역 디렉터리의 하위 디렉터리를 사용하는 것이 "
+"좋습니다. (odhcpd 전용)"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:795
 msgid ""
 "Directory to store the lease files in (one file per interface, their "
 "contents are internal to <code>odhcpd</code>)."
 msgstr ""
+"임대 파일을 저장할 디렉터리입니다. (인터페이스당 파일 1개, 내용은 <code>"
+"odhcpd</code> 내부 전용)"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:2007
 msgid ""
@@ -4008,7 +4019,7 @@ msgstr "단편화 방지"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:618
 msgid "Don't actually execute ifconfig"
-msgstr ""
+msgstr "ifconfig를 실제로 실행하지 않음"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:655
 msgid "Don't add routes automatically"
@@ -4016,11 +4027,11 @@ msgstr "경로(Route) 자동 추가 안 함"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1205
 msgid "Don't cache --askpass or --auth-user-pass passwords"
-msgstr ""
+msgstr "--askpass 또는 --auth-user-pass 비밀번호 캐시 안 함"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:669
 msgid "Don't drop incoming tun packets with same destination as host"
-msgstr ""
+msgstr "호스트와 목적지가 같은 수신 TUN 패킷을 폐기하지 않음"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1343
 msgid "Don't inherit global push options"
@@ -4028,7 +4039,7 @@ msgstr "전역 푸시 옵션 상속 안 함"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:524
 msgid "Don't log timestamps"
-msgstr ""
+msgstr "타임스탬프 기록 안 함"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:662
 msgid "Don't pull routes automatically"
@@ -4036,11 +4047,11 @@ msgstr "경로(Route) 자동 가져오기 안 함"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:843
 msgid "Don't re-read key on restart"
-msgstr ""
+msgstr "재시작 시 키 다시 읽지 않음"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:625
 msgid "Don't warn on ifconfig inconsistencies"
-msgstr ""
+msgstr "ifconfig 불일치 경고 표시 안 함"
 
 #: modules/luci-compat/luasrc/view/cbi/tblsection.htm:152
 msgid "Down"
@@ -4072,7 +4083,7 @@ msgstr "하향 SNR 오프셋"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1754
 msgid "Drag and drop an ovpn config file here"
-msgstr ""
+msgstr "여기에 OVPN 설정 파일 드래그 앤 드롭"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:413
 msgid ""
@@ -4565,8 +4576,8 @@ msgid ""
 "sent back. Otherwise defaults including the platform, architecture and "
 "Yggdrasil version are included."
 msgstr ""
-"노드 정보 프라이버시를 활성화하면 “노드 정보”에 지정된 항목만 반환됩니다. 비"
-"활성화하면 플랫폼, 아키텍처, Yggdrasil 버전 같은 기본값이 포함됩니다."
+"노드 정보 개인정보 보호를 활성화하면 “노드 정보”에 지정된 항목만 반환됩니다. "
+"비활성화하면 플랫폼, 아키텍처, Yggdrasil 버전 같은 기본값이 포함됩니다."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:839
 msgid "Enable or disable DHCPv4 services on this interface."
@@ -4618,7 +4629,7 @@ msgstr "네트워크 활성화"
 #: protocols/luci-proto-ppp/htdocs/luci-static/resources/protocol/pppoe.js:73
 #: protocols/luci-proto-ppp/htdocs/luci-static/resources/protocol/pptp.js:80
 msgid "Enable to minimise the chance of prefix change after a restart"
-msgstr ""
+msgstr "활성화하면 재시작 후 접두사가 변경될 가능성을 최소화합니다"
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:173
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:173
@@ -4703,12 +4714,12 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1190
 msgid "Encrypt and authenticate all control channel packets with the key"
-msgstr ""
+msgstr "키로 모든 제어 채널 패킷 암호화 및 인증"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1198
 msgid ""
 "Encrypt and authenticate all control channel packets with the key, version 2."
-msgstr ""
+msgstr "키로 모든 제어 채널 패킷 암호화 및 인증. 버전 2."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:167
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:193
@@ -4825,23 +4836,27 @@ msgstr "제외 인터페이스"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:399
 msgid "Execute shell cmd after routes are added"
-msgstr ""
+msgstr "경로 추가 후 셸 명령 실행"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:407
 msgid "Execute shell command on remote IP change"
-msgstr "원격 IP 변경 시 셸 명령어 실행"
+msgstr "원격 IP 변경 시 셸 명령 실행"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:479
 msgid ""
 "Executed in server mode on new client connections, when the client is still "
 "untrusted"
 msgstr ""
+"서버 모드에서 새 클라이언트 연결 시(클라이언트가 아직 신뢰할 수 없는 상태일 "
+"때) 실행"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:471
 msgid ""
 "Executed in server mode whenever an IPv4 address/route or MAC address is "
 "added to OpenVPN's internal routing table"
 msgstr ""
+"서버 모드에서 IPv4 주소/경로 또는 MAC 주소가 OpenVPN 내부 라우팅 테이블에 "
+"추가될 때마다 실행"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/diagnostics.js:155
 msgid ""
@@ -4870,7 +4885,7 @@ msgstr "기존 장치"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1175
 msgid "Exit on TLS negotiation failure"
-msgstr ""
+msgstr "TLS 협상 실패 시 종료"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:218
 msgid "Expand hosts"
@@ -5500,7 +5515,7 @@ msgstr "단편화 임계값"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1692
 msgid "Freeform metadata to embed into the client key"
-msgstr ""
+msgstr "클라이언트 키에 포함할 자유 형식 메타데이터입니다"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:164
 msgid "From"
@@ -5681,7 +5696,7 @@ msgstr "QR코드 생성 중…"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:950
 msgid "Get certificate password from file before we daemonize"
-msgstr ""
+msgstr "데몬화 전에 파일에서 인증서 비밀번호 가져오기"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:169
 msgid "Given password confirmation did not match, password not changed!"
@@ -5923,7 +5938,7 @@ msgstr "반이중"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1488
 msgid "Handling of authentication failures"
-msgstr ""
+msgstr "인증 실패 처리"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1336
 msgid "Handover"
@@ -5960,7 +5975,7 @@ msgstr "Hello 주기"
 msgid ""
 "Helper directive to simplify the expression of --ping and --ping-restart in "
 "server mode configurations"
-msgstr ""
+msgstr "서버 모드 설정에서 --ping 및 --ping-restart 표현을 단순화하는 보조 지시어"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/system.js:109
 msgid ""
@@ -6019,7 +6034,7 @@ msgstr "호스트"
 
 #: protocols/luci-proto-relay/htdocs/luci-static/resources/protocol/relay.js:171
 msgid "Host expiry timeout"
-msgstr ""
+msgstr "호스트 만료 타임아웃"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:538
 msgid "Host requests this filename from the boot server."
@@ -6027,7 +6042,7 @@ msgstr "호스트가 부팅 서버에 요청할 파일 이름입니다."
 
 #: protocols/luci-proto-ppp/htdocs/luci-static/resources/protocol/pppoe.js:104
 msgid "Host-Uniq tag content"
-msgstr ""
+msgstr "Host-Uniq 태그 내용"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:1055
 msgid ""
@@ -6528,7 +6543,7 @@ msgstr "선택 시, 1DES를 활성화합니다"
 
 #: protocols/luci-proto-sstp/htdocs/luci-static/resources/protocol/sstp.js:55
 msgid "If checked, adds \"+ipv6\" to the pppd options"
-msgstr ""
+msgstr "선택하면 pppd 옵션에 \"+ipv6\"를 추가합니다"
 
 #: protocols/luci-proto-vpnc/htdocs/luci-static/resources/protocol/vpnc.js:93
 msgid "If checked, encryption is disabled"
@@ -6545,6 +6560,8 @@ msgid ""
 "If empty, all incoming connections will be allowed (default). This does not "
 "affect outgoing peerings, nor link-local peers discovered via multicast."
 msgstr ""
+"비워 두면 들어오는 모든 연결이 허용됩니다. (기본값) 이는 나가는 피어링이나 "
+"멀티캐스트로 탐색된 링크 로컬 피어에는 영향을 주지 않습니다."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1560
 msgid "If hostname resolve fails, retry"
@@ -6994,6 +7011,8 @@ msgid ""
 "Interfaces on which odhcpd offers this static lease. If unspecified, odhcpd "
 "offers it on all interfaces."
 msgstr ""
+"odhcpd가 이 정적 임대를 제공할 인터페이스입니다. 지정하지 않으면 모든 "
+"인터페이스에 제공합니다."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:74
 msgid "Interfaces → Devices"
@@ -7056,8 +7075,8 @@ msgid ""
 "Invalid DHCP lease time format. Use integer values optionally followed by s, "
 "m, h, d, or w."
 msgstr ""
-"잘못된 DHCP 임대 시간 형식. 정수 값 입력 후 필요에 따라 s(초), m(달), h(시"
-"간), d(일), w(주) 중 1개를 입력하세요."
+"DHCP 임대 시간 형식이 올바르지 않습니다. 정수를 입력하고, 필요하면 뒤에 s(초)"
+", m(분), h(시간), d(일), w(주) 중 하나를 붙이세요."
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:118
 msgid "Invalid IPv6 address"
@@ -7170,6 +7189,9 @@ msgid ""
 "direct peerings over internet with remote nodes running Yggdrasil Jumper "
 "without requiring firewall or port configuration."
 msgstr ""
+"활성 세션을 주기적으로 탐색하며 방화벽이나 포트 설정 없이도 Yggdrasil "
+"Jumper를 실행 중인 원격 노드와 인터넷을 통해 직접 피어링을 자동으로 "
+"수립합니다."
 
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:79
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:211
@@ -7220,7 +7242,7 @@ msgstr "기존 설정 및 현재 구성 유지"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:836
 msgid "Keep tun/tap device open on restart"
-msgstr ""
+msgstr "재시작 시 TUN/TAP 장치 열린 상태 유지"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/view/wireguard/status.js:69
 msgid "Keep-Alive"
@@ -7279,7 +7301,7 @@ msgstr "키 없음"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1161
 msgid "Key transition window"
-msgstr ""
+msgstr "키 전환 기간"
 
 #: protocols/luci-proto-unet/htdocs/luci-static/resources/protocol/unet.js:44
 msgid "Key used to sign network config"
@@ -7518,7 +7540,7 @@ msgstr "제한"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:517
 msgid "Limit repeated log messages"
-msgstr ""
+msgstr "반복 로그 메시지 제한"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:657
 msgid ""
@@ -8285,7 +8307,7 @@ msgstr "임대 주소의 최대 개수를 지정합니다."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1444
 msgid "Maximum number of queued TCP output packets"
-msgstr ""
+msgstr "대기열에 있는 최대 TCP 출력 패킷 수"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1205
 msgid ""
@@ -8683,6 +8705,8 @@ msgid ""
 "Must match the nft table family that holds the set, as shown by nft list "
 "sets."
 msgstr ""
+"해당 세트를 담고 있는 nft 테이블 체계와 일치해야 합니다. nft list sets 명령 "
+"결과로 확인할 수 있습니다."
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:197
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:197
@@ -9162,7 +9186,7 @@ msgstr "현재 체인에 규칙이 없습니다."
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:118
 msgid "No self-generated addresses found"
-msgstr ""
+msgstr "자체 생성된 주소를 찾을 수 없음"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1333
 msgid "No special configuration"
@@ -9188,7 +9212,7 @@ msgstr "노드 정보"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:250
 msgid "Node info privacy"
-msgstr "노드 정보 프라이버시"
+msgstr "노드 정보 개인정보 보호"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:65
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:92
@@ -9367,7 +9391,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:888
 msgid "Number of lines for log file history"
-msgstr ""
+msgstr "로그 파일 기록 줄 수"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:800
 msgid ""
@@ -9491,11 +9515,11 @@ msgstr "다음 중 하나 필수: %s"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:989
 msgid "One of them has an IPv4 address outside the DHCP pools."
-msgstr ""
+msgstr "그중 1개가 DHCP 풀 범위를 벗어난 IPv4 주소를 가지고 있습니다."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:987
 msgid "One of them ignores the host."
-msgstr ""
+msgstr "그중 1개가 호스트를 무시합니다."
 
 #: modules/luci-compat/luasrc/view/cbi/nullsection.htm:17
 #: modules/luci-compat/luasrc/view/cbi/ucisection.htm:22
@@ -9543,11 +9567,11 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:988
 msgid "Only one of them has an IPv4 address."
-msgstr ""
+msgstr "그중 1개만 IPv4 주소를 가지고 있습니다."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:829
 msgid "Only process ping timeouts if routes exist"
-msgstr ""
+msgstr "경로가 존재하는 경우에만 Ping 타임아웃 처리"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:805
 msgid "Open iptables rules overview…"
@@ -9656,6 +9680,9 @@ msgid ""
 "null. This is entirely optional but, if set, is visible to the whole network "
 "on request."
 msgstr ""
+"선택적 노드 정보입니다. { \"key\": \"value\", ... } 형식의 맵이거나 null로 "
+"설정해야 합니다. 전적으로 선택 사항이지만 설정하면 요청 시 전체 네트워크에 "
+"공개됩니다."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/system.js:137
 msgid "Optional, free-form notes about this device"
@@ -9663,7 +9690,7 @@ msgstr "이 장치에 대한 자유 형식 메모(선택 사항)"
 
 #: protocols/luci-proto-openfortivpn/htdocs/luci-static/resources/protocol/openfortivpn.js:149
 msgid "Optional, in seconds. If set to '0', no reconnect is attempted."
-msgstr ""
+msgstr "선택 사항. 초 단위. '0'으로 설정하면 재연결을 시도하지 않습니다."
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:182
 msgid ""
@@ -9774,6 +9801,8 @@ msgstr ""
 msgid ""
 "Optional. Specify the realm if your VPN gateway uses custom login portals."
 msgstr ""
+"선택 사항. VPN 게이트웨이가 사용자 지정 로그인 포털을 사용하는 경우 인증 "
+"영역을 지정합니다."
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:152
 msgid "Optional. UDP port used for outgoing and incoming packets."
@@ -9785,11 +9814,11 @@ msgstr "옵션"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1666
 msgid "Options marked with ² are OpenSSL only."
-msgstr ""
+msgstr "² 표시가 있는 옵션은 OpenSSL 전용입니다."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1664
 msgid "Options marked with ¹ are deprecated and will be removed."
-msgstr ""
+msgstr "¹ 표시가 있는 옵션은 더 이상 사용되지 않으며 추후 제거됩니다."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:651
 msgid "Options to be added for this tag."
@@ -9927,7 +9956,7 @@ msgstr "기본 인터페이스 이름을 수동으로 지정합니다"
 
 #: protocols/luci-proto-relay/htdocs/luci-static/resources/protocol/relay.js:167
 msgid "Override the gateway in DHCP responses"
-msgstr ""
+msgstr "DHCP 응답의 게이트웨이를 재정의합니다"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:868
 msgid ""
@@ -9939,7 +9968,7 @@ msgstr ""
 
 #: protocols/luci-proto-relay/htdocs/luci-static/resources/protocol/relay.js:179
 msgid "Override the table used for internal routes"
-msgstr ""
+msgstr "내부 경로에 사용되는 테이블을 재정의합니다"
 
 #: modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json:3
 msgid "Overview"
@@ -10030,7 +10059,7 @@ msgstr "PIO 디렉터리"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:175
 msgid "PKCS#12 file containing keys"
-msgstr ""
+msgstr "키를 포함한 PKCS#12 파일"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1997
 msgid "PMK R1 Push"
@@ -10149,7 +10178,7 @@ msgstr "스크립트에 환경 변수 전달"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:422
 msgid "Pass environment variables to script prepended with OPENVPN_"
-msgstr ""
+msgstr "OPENVPN_ 접두사를 붙여 스크립트에 환경 변수 전달"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:567
 msgctxt "MACVLAN mode"
@@ -10360,11 +10389,11 @@ msgstr "권한이 거부됨"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1036
 msgid "Persist replay-protection state"
-msgstr ""
+msgstr "재전송 보호 상태 유지"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1366
 msgid "Persist/unpersist ifconfig-pool"
-msgstr ""
+msgstr "ifconfig-pool 유지/해제"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:659
 msgid "Persistent Keep Alive"
@@ -10394,7 +10423,7 @@ msgstr "Ping"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:806
 msgid "Ping remote every n seconds over TCP/UDP port"
-msgstr ""
+msgstr "TCP/UDP 포트를 통해 원격 측에 Ping 전송 주기 (초)"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:23
 msgid "Pink"
@@ -10494,7 +10523,7 @@ msgstr "정책"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:350
 msgid "Policy level over usage of external programs and scripts"
-msgstr ""
+msgstr "외부 프로그램 및 스크립트 사용 정책 수준"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:716
 msgctxt "Chain hook policy"
@@ -10892,7 +10921,7 @@ msgstr "푸시"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1373
 msgid "Push an ifconfig option to remote"
-msgstr ""
+msgstr "원격 측에 ifconfig 옵션 푸시"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1330
 msgid "Push options to peer"
@@ -11071,7 +11100,7 @@ msgstr "OVPN 직접 설정"
 
 #: protocols/luci-proto-ppp/htdocs/luci-static/resources/protocol/pppoe.js:104
 msgid "Raw hex-encoded bytes. Leave empty unless your ISP require this"
-msgstr ""
+msgstr "16진수로 인코딩된 원시 바이트입니다. ISP에서 요구하지 않는 한 비워 두세요"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:444
 msgid "Read %s to configure the DHCP server."
@@ -11152,7 +11181,7 @@ msgstr "최근 방문"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:157
 msgid "Recommended. IP addresses of the WireGuard interface."
-msgstr "권장 사항. WireGuard 인터페이스의 IP 주소."
+msgstr "권장 사항. WireGuard 인터페이스의 IP 주소입니다."
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:195
 msgid "Reconnect Timeout"
@@ -11194,7 +11223,7 @@ msgstr "갱신 중"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1411
 msgid "Refuse connection if no custom client config"
-msgstr ""
+msgstr "사용자 지정 클라이언트 설정이 없으면 연결 거부"
 
 #: protocols/luci-proto-modemmanager/htdocs/luci-static/resources/view/modemmanager/status.js:102
 msgid "Registration State"
@@ -11253,7 +11282,7 @@ msgstr ""
 
 #: protocols/luci-proto-relay/htdocs/luci-static/resources/protocol/relay.js:154
 msgid "Relay between networks"
-msgstr ""
+msgstr "네트워크 간 릴레이"
 
 #: modules/luci-compat/luasrc/model/network/proto_relay.lua:12
 #: protocols/luci-proto-relay/htdocs/luci-static/resources/protocol/relay.js:64
@@ -11317,7 +11346,7 @@ msgstr "원격 호스트 이름 또는 IP 주소"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:814
 msgid "Remote ping timeout"
-msgstr "원격 Ping 응답 대기 시간"
+msgstr "원격 Ping 타임아웃"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:510
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:841
@@ -11419,15 +11448,15 @@ msgstr "응답에서 지정한 유형의 레코드를 제외합니다."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1129
 msgid "Renegotiate data chan. key after bytes"
-msgstr ""
+msgstr "바이트 수 도달 후 데이터 채널 키 재협상"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1137
 msgid "Renegotiate data chan. key after packets"
-msgstr ""
+msgstr "패킷 수 도달 후 데이터 채널 키 재협상"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1145
 msgid "Renegotiate data chan. key after seconds"
-msgstr ""
+msgstr "시간(초) 경과 후 데이터 채널 키 재협상"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2567
 msgid "Replace wireless configuration"
@@ -11435,7 +11464,7 @@ msgstr "무선 설정 교체"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1021
 msgid "Replay protection sliding window size"
-msgstr ""
+msgstr "재전송 보호 슬라이딩 윈도우 크기"
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:108
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:108
@@ -11480,12 +11509,12 @@ msgstr "숫자 포함 필수"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1225
 msgid "Require explicit designation on certificate"
-msgstr ""
+msgstr "인증서에 명시적 지정 요구"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1238
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1249
 msgid "Require explicit key usage on certificate"
-msgstr ""
+msgstr "인증서에 명시적 키 용도 요구"
 
 #: protocols/luci-proto-gre/htdocs/luci-static/resources/protocol/gre.js:100
 #: protocols/luci-proto-gre/htdocs/luci-static/resources/protocol/gretap.js:105
@@ -11503,7 +11532,7 @@ msgstr "수신 패킷 순서화를 요구합니다. (선택 사항)"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1231
 msgid "Require remote cert extended key usage on certificate"
-msgstr ""
+msgstr "인증서에 원격 인증서 확장 키 용도 요구"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/pwpolicy.js:50
 msgid "Require special characters <br/> (e.g., !, @, #, $, %, &)"
@@ -11547,7 +11576,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:39
 msgid "Requires --tls-server, --tls-client, or --secret"
-msgstr ""
+msgstr "--tls-server 또는 --tls-client 또는 --secret이 필요합니다"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1479
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1480
@@ -11720,7 +11749,7 @@ msgstr "방화벽 재시작"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:822
 msgid "Restart after remote ping timeout"
-msgstr ""
+msgstr "원격 Ping 타임아웃 후 재시작"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:992
 msgid "Restart radio interface"
@@ -11736,11 +11765,11 @@ msgstr "백업 복원"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1316
 msgid "Restrict the allowed ciphers to be negotiated"
-msgstr ""
+msgstr "협상할 허용 암호 제한"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1121
 msgid "Retransmit timeout on TLS control channel"
-msgstr ""
+msgstr "TLS 제어 채널 재전송 타임아웃"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:369
 msgid ""
@@ -11884,7 +11913,7 @@ msgstr "경로 단축 (RSC)"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1380
 msgid "Route subnet to client"
-msgstr ""
+msgstr "클라이언트로 서브넷 라우팅"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/routes.js:49
 msgid "Route type"
@@ -11892,7 +11921,7 @@ msgstr "경로 유형"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1387
 msgid "Route v6 subnet to client"
-msgstr ""
+msgstr "클라이언트로 IPv6 서브넷 라우팅"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1123
 msgid ""
@@ -11900,6 +11929,10 @@ msgid ""
 "134\">RA</abbr> messages. 0 means that this router is not a default router. "
 "Values above 9000 seconds might not work with some older hosts."
 msgstr ""
+"<abbr title=\"라우터 광고(Router Advertisement), ICMPv6 Type 134\">RA</abbr> "
+"메시지를 통해 전파할 라우터 수명입니다. 0이면 이 라우터가 기본 라우터가 "
+"아님을 뜻합니다. 9000초를 넘는 값은 일부 구형 호스트에서 동작하지 않을 수 "
+"있습니다."
 
 #: modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json:23
 msgid "Router Password"
@@ -12010,7 +12043,7 @@ msgstr "클라이언트 인증서 검증 스크립트"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:390
 msgid "Run up/down scripts for all restarts"
-msgstr ""
+msgstr "모든 재시작 시 활성/비활성 스크립트 실행"
 
 #: modules/luci-base/htdocs/luci-static/resources/luci.js:2383
 msgid "Runtime error"
@@ -12421,7 +12454,7 @@ msgstr "자원 레코드(RR) 유형을 원하는 대로 설정합니다."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1359
 msgid "Set aside a pool of subnets"
-msgstr ""
+msgstr "서브넷 풀 확보"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1539
 msgid "Set extended HTTP proxy options"
@@ -12495,11 +12528,11 @@ msgstr "TUN/TAP 어댑터 매개변수 설정"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:727
 msgid "Set tun/tap device MTU"
-msgstr "tun/tap 장치 MTU 설정"
+msgstr "TUN/TAP 장치 MTU 설정"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:735
 msgid "Set tun/tap device overhead"
-msgstr "tun/tap 장치 오버헤드 설정"
+msgstr "TUN/TAP 장치 오버헤드 설정"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:776
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:796
@@ -12561,15 +12594,15 @@ msgstr "피어 대역폭 셰이핑"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:359
 msgid "Shell cmd to execute after tun device open"
-msgstr ""
+msgstr "TUN 장치 열기 후 실행할 셸 명령"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:375
 msgid "Shell cmd to run after tun device close"
-msgstr ""
+msgstr "TUN 장치 닫기 후 실행할 셸 명령"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:431
 msgid "Shell command to verify X509 name"
-msgstr ""
+msgstr "X509 이름 검증 셸 명령"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:219
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/60_wifi.js:39
@@ -12654,7 +12687,7 @@ msgstr "신호:"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1028
 msgid "Silence the output of replay warnings"
-msgstr ""
+msgstr "재전송 경고 출력 숨기기"
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:5247
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/flash.js:224
@@ -12869,12 +12902,14 @@ msgid ""
 "Specifies the maximum amount of failed ARP requests until hosts are presumed "
 "to be dead"
 msgstr ""
+"호스트가 응답하지 않는 것으로 간주되기까지의 최대 ARP 요청 실패 횟수를 "
+"지정합니다"
 
 #: protocols/luci-proto-relay/htdocs/luci-static/resources/protocol/relay.js:171
 msgid ""
 "Specifies the maximum amount of seconds after which hosts are presumed to be "
 "dead"
-msgstr ""
+msgstr "호스트가 응답하지 않는 것으로 간주되기까지의 최대 시간(초)을 지정합니다"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1070
 msgid ""
@@ -12979,7 +13014,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:640
 msgid "Specify a placeholder gateway for routes"
-msgstr ""
+msgstr "경로(Route)의 기본 게이트웨이 지정"
 
 #: protocols/luci-proto-gre/htdocs/luci-static/resources/protocol/gre.js:64
 #: protocols/luci-proto-gre/htdocs/luci-static/resources/protocol/gretap.js:69
@@ -13000,7 +13035,7 @@ msgstr "기본값 (1280바이트) 대신 사용할 MTU (최대 전송 단위)를
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1008
 msgid "Specify the curve to use for ECDH"
-msgstr ""
+msgstr "ECDH에 사용할 곡선 지정"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:823
 msgid ""
@@ -13013,7 +13048,7 @@ msgstr "여기에 비밀 암호화 키를 입력하세요."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1574
 msgid "Specify whether the client is required to supply a valid certificate"
-msgstr ""
+msgstr "클라이언트의 유효한 인증서 제출 필요 여부 지정"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1163
 msgid "Speed"
@@ -13056,7 +13091,7 @@ msgstr "시작"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:880
 msgid "Start OpenVPN in a hibernating state"
-msgstr ""
+msgstr "최대 절전 상태로 OpenVPN 시작"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/60_wifi.js:149
 msgid "Start WPS"
@@ -13670,11 +13705,13 @@ msgstr "LED가 설정된 기본 상태 (켜짐 또는 꺼짐)로 유지됩니다
 msgid ""
 "The MAC address %h is already used by another static lease in the same DHCP "
 "pool"
-msgstr "%h MAC 주소는 동일한 DHCP 할당(Pool) 범위 내에서 이미 사용 중입니다"
+msgstr ""
+"MAC 주소(%h)가 이미 동일한 DHCP 풀(할당 범위)의 다른 정적 임대에서 사용 "
+"중입니다"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:992
 msgid "The MAC address %h is already used by another static lease."
-msgstr ""
+msgstr "MAC 주소(%h)가 이미 다른 정적 임대에서 사용 중입니다."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1113
 msgid "The MTU must not exceed the parent device MTU of %d bytes"
@@ -13784,7 +13821,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:855
 msgid "The default fw4 table uses inet (IPv4+6)."
-msgstr ""
+msgstr "기본 fw4 테이블은 inet (IPv4+6)을 사용합니다."
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:5648
 msgid ""
@@ -13832,6 +13869,8 @@ msgid ""
 "The files are rewritten whenever a lease changes: a directory on volatile "
 "storage (e.g. under <code>/tmp</code>) avoids flash wear."
 msgstr ""
+"임대 정보가 변경될 때마다 파일이 다시 기록됩니다. 휘발성 저장소 (예: <code>/"
+"tmp</code> 하위)의 디렉터리를 사용하면 플래시 마모를 줄일 수 있습니다."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/flash.js:222
 msgid ""
@@ -13928,7 +13967,7 @@ msgstr "인터페이스 이름이 너무 깁니다"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:167
 msgid "The key direction for 'tls-auth' and 'secret' options"
-msgstr ""
+msgstr "'tls-auth' 및 'secret' 옵션의 키 방향"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:824
 msgid "The last entry without an architecture becomes the default."
@@ -14255,7 +14294,7 @@ msgstr "어떤 호스트에 어떤 옵션을 적용할지 필터링하는 역할
 
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/6rd.js:49
 msgid "This IPv4 address of the relay"
-msgstr ""
+msgstr "릴레이의 IPv4 주소입니다"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2122
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2125
@@ -14276,7 +14315,7 @@ msgstr ""
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:48
 #: protocols/luci-proto-openfortivpn/htdocs/luci-static/resources/protocol/openfortivpn.js:56
 msgid "This does not look like a valid PEM file"
-msgstr ""
+msgstr "유효한 PEM 파일이 아닙니다"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1980
 msgid ""
@@ -14360,7 +14399,7 @@ msgstr "아래는 예정된 작업들이 정의된 시스템 crontab 내용입�
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/6in4.js:50
 msgid ""
 "This is usually the address of the nearest PoP operated by the tunnel broker"
-msgstr ""
+msgstr "보통 터널 브로커에서 운영하는 가장 가까운 PoP 주소입니다"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/repokeys.js:97
 msgid ""
@@ -14490,7 +14529,7 @@ msgstr "시간 초과"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1153
 msgid "Timeframe for key exchange"
-msgstr ""
+msgstr "키 교환 시간 범위"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1259
 msgid "Timeout in seconds"
@@ -14777,7 +14816,7 @@ msgstr "URI"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:43
 msgid "URI scheme %s not supported"
-msgstr ""
+msgstr "URI 스킴(%s)이 지원되지 않음"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:832
 msgid "URL"
@@ -14973,7 +15012,7 @@ msgstr "지원되지 않는 MAP 유형"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:37
 msgid "Unsupported URI scheme in %s"
-msgstr ""
+msgstr "%s의 URI 스킴이 지원되지 않음"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:50
 msgid "Unsupported VLAN configuration"
@@ -15064,6 +15103,8 @@ msgid ""
 "assigned with a name in the form <em>wifinet#</em> and the network will be "
 "restarted to apply the updated configuration."
 msgstr ""
+"\"계속\"을 누르면 이름이 없는 \"wifi-iface\" 섹션에 <em>wifinet#</em> 형식의 "
+"이름이 부여되며 변경된 설정을 적용하기 위해 네트워크가 재시작됩니다."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:499
 msgid ""
@@ -15271,7 +15312,7 @@ msgstr "팔레트 색상 사용"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:236
 msgid "Use these PVIDs"
-msgstr ""
+msgstr "사용할 PVID"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:210
 msgid "Use tun/tap device node"
@@ -15279,7 +15320,7 @@ msgstr "사용할 TUN/TAP 장치 노드"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1472
 msgid "Use username as common name"
-msgstr ""
+msgstr "사용자 이름을 일반 이름으로 사용"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/20_memory.js:36
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/mounts.js:209
@@ -15300,7 +15341,7 @@ msgstr ""
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:156
 msgid "Used with auth and cipher params"
-msgstr ""
+msgstr "인증 및 암호 매개변수와 함께 사용합니다"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:307
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:315
@@ -15336,7 +15377,7 @@ msgstr "사용자 이름"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:79
 msgid "Username and password file (one per line)"
-msgstr ""
+msgstr "사용자 이름 및 비밀번호 파일 (1줄에 1개씩)"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:141
 msgid "Utilise <strong>%h</strong> conntrack helper"
@@ -15718,6 +15759,8 @@ msgid ""
 "secondary IP addresses), and do not use --local to force binding to one "
 "specific address only"
 msgstr ""
+"IP 주소가 여러 개 (예: 다중 인터페이스 또는 보조 IP 주소)이고 --local 미사용 "
+"시(특정 주소 1개에 바인딩하지 않았을 때) 전용"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1278
 msgid ""
@@ -15835,12 +15878,16 @@ msgid ""
 "With inet, dnsmasq uses the UCI family option if set, otherwise infers it "
 "from the set name or type."
 msgstr ""
+"inet을 사용할 때 dnsmasq는 UCI 체계 옵션이 설정되어 있으면 이를 따르고, "
+"그렇지 않으면 세트 이름이나 유형에서 추론합니다."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:857
 msgid ""
 "With ip or ip6, dnsmasq adds only IPv4 or IPv6 addresses to the set, "
 "respectively."
 msgstr ""
+"ip 또는 ip6을 사용할 때 dnsmasq는 세트에 각각 IPv4 또는 IPv6 주소만 "
+"추가합니다."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2227
 msgid "Workaround mode can only be used when acting as an access point."
@@ -15959,6 +16006,8 @@ msgid ""
 "a DUID of an even number (20 to 260) of hexadecimal characters, optionally "
 "followed by \"%\" and an IAID of 1 to 8 hexadecimal characters"
 msgstr ""
+"짝수 개 (20~260자)의 16진수 문자로 된 DUID. 선택적으로 \"%\" 뒤에 1~8자의 "
+"16진수 문자로 된 IAID를 붙일 수 있음"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:1120
 msgctxt "interfaces"
