@@ -2,9 +2,9 @@
 'require form';
 'require fs';
 'require request';
-'require rpc';
 'require uci';
 'require view';
+'require unbound.service as service';
 
 const FILENAMES = {
 	adb: ['/var/lib/unbound/adb_list.overall', '/var/lib/unbound/adb_list.adblock-fast'],
@@ -76,13 +76,6 @@ function showContent(file) {
 
 const GUIDES_URL = 'https://openwrt.org/docs/guide-user/services/dns/unbound';
 const HELP_URL = 'https://github.com/openwrt/packages/blob/master/net/unbound/files/README.md';
-
-const callRcInit = rpc.declare({
-	object: 'rc',
-	method: 'init',
-	params: ['name', 'action'],
-	expect: { result: false }
-});
 
 return view.extend({
 	load() {
@@ -204,21 +197,7 @@ return view.extend({
 	// 	return Promise.all(tasks);
 	// },
 
-	handleSaveApply(ev, mode) {
-		this.handleSave(ev).then(() => {
-			// classes.ui.changes.apply(mode == '0');
-			mode = '1';
-			const enabled = uci.get('unbound', 'ub_main', 'enabled');
-			const cmd = enabled ? 'reload' : 'stop';
-
-			var Fn = L.bind(() => {
-				callRcInit('unbound', cmd);
-				document.removeEventListener('uci-applied', Fn);
-			});
-			document.addEventListener('uci-applied', Fn);
-			this.super('handleSaveApply', [ev, mode]);
-		});
-	},
+	handleSaveApply: service.handleSaveApply,
 
 	handleReset: null,
 });

@@ -1,20 +1,14 @@
 'use strict';
+'require dom';
 'require fs';
 'require form';
-'require rpc';
 'require uci';
 'require view';
 'require tools.widgets as widgets';
+'require unbound.service as service';
 
 const UBNET = 'https://nlnetlabs.nl/projects/unbound/about/';
 const README = 'https://github.com/openwrt/packages/blob/master/net/unbound/files/README.md';
-
-const callRcInit = rpc.declare({
-	object: 'rc',
-	method: 'init',
-	params: [ 'name', 'action' ],
-	expect: { result: false }
-});
 
 return view.extend({
 	load() {
@@ -45,6 +39,9 @@ return view.extend({
 		const ena = s.taboption('basic', form.Flag, 'enabled', _('Enable Unbound'),
 			_('Enable the initialization scripts for Unbound'));
 		ena.rmempty = false;
+		// Unbound has no option for this, only the state of the init script counts
+		ena.load = () => service.isEnabled().then(enabled => enabled ? '1' : '0');
+		ena.write = (section_id, value) => { this.enabled = (value == '1'); };
 
 		const mcf = s.taboption('basic', form.Flag, 'manual_conf', _('Manual Conf'),
 			_('Skip UCI and use /etc/unbound/unbound.conf'));
@@ -281,15 +278,13 @@ return view.extend({
 		return m.render();
 	},
 
-	handleSaveApply(ev, mode) {
-		const enabled = uci.get('unbound', 'ub_main', 'enabled');
-		const cmd = enabled ? 'reload' : 'stop';
+	// The switch cannot wait among the unsaved changes, so it takes effect here,
+	// after all fields are checked and before the page shows them again
+	handleSave() {
+		const map = document.querySelector('#maincontent .cbi-map');
 
-		const Fn = L.bind(() => {
-			callRcInit('unbound', cmd);
-			document.removeEventListener('uci-applied', Fn);
-		});
-		document.addEventListener('uci-applied', Fn);
-		this.super('handleSaveApply', [ev, mode]);
-	}
+		return dom.callClassMethod(map, 'save', () => service.setEnabled(this.enabled));
+	},
+
+	handleSaveApply: service.handleSaveApply
 });
