@@ -10,7 +10,7 @@ LUCI_DEPENDS:=@(aarch64||arm||x86_64) \
 	+ucode-mod-socket
 
 PKG_LICENSE:=AGPL-3.0
-PKG_MAINTAINER:=Paul Donald <newtwen+github@gmail.com> \
+PKG_MAINTAINER:=Paul Donald <newtwen+github@gmail.com>, \
 		Florian Eckert <fe@dev.tdt.de>
 
 

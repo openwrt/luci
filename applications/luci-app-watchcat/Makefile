@@ -6,8 +6,7 @@ LUCI_TITLE:=LuCI Support for Watchcat
 LUCI_DEPENDS:=+luci-base +watchcat
 
 PKG_LICENSE:=Apache-2.0
-PKG_MAINTAINER:=, \
-	Nicholas Smith <nicholas@nbembedded.com>
+PKG_MAINTAINER:=Nicholas Smith <nicholas@nbembedded.com>
 
 include ../../luci.mk
 
