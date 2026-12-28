@@ -258,9 +258,12 @@ return baseclass.extend({
 
 		if (unixtime) {
 			const date = new Date(unixtime * 1000);
-			const zn = uci.get('system', '@system[0]', 'zonename')?.replaceAll(' ', '_') || 'UTC';
+			let zn = uci.get('system', '@system[0]', 'zonename')?.replaceAll(' ', '_') || 'UTC';
 			const ts = uci.get('system', '@system[0]', 'clock_timestyle') || 0;
 			const hc = uci.get('system', '@system[0]', 'clock_hourcycle') || 0;
+
+			/* this browser may not know the zone */
+			try { new Intl.DateTimeFormat(undefined, { timeZone: zn }); } catch (e) { zn = 'UTC'; }
 
 			datestr = new Intl.DateTimeFormat(undefined, {
 				dateStyle: 'medium',
