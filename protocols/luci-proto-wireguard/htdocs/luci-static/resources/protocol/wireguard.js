@@ -175,6 +175,10 @@ return network.registerProtocol('wireguard', {
 		o.depends('watchdog', '1');
 		o.optional = true;
 
+		o = s.taboption('general', form.Flag, 'handshake_check', _('Handshake Check'), _('Optional. Restart the interface when the latest handshake is older than 180 seconds (or 120 seconds plus "Persistent Keep Alive" if greater). Recommended only when DNS traffic goes through the tunnel. Only checks peers with "Persistent Keep Alive" set.'));
+		o.depends({ watchdog: '1', nohostroute: '0' });
+		o.optional = true;
+
 		o = s.taboption('general', form.Button, '_import', _('Import configuration'), _('Imports settings from an existing WireGuard configuration file'));
 		o.inputtitle = _('Load configuration…');
 		o.onclick = function() {
