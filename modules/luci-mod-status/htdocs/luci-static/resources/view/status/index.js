@@ -69,14 +69,20 @@ return view.extend({
 				if (includes[i].failed)
 					continue;
 
-				if (typeof(includes[i].render) == 'function')
-					content = includes[i].render(results ? results[i] : null);
-				else if (includes[i].content != null)
-					content = includes[i].content;
+				try {
+					if (typeof(includes[i].render) == 'function')
+						content = includes[i].render(results ? results[i] : null);
+					else if (includes[i].content != null)
+						content = includes[i].content;
 
-				if (typeof (includes[i].oneshot) == 'function') {
-					includes[i].oneshot(results ? results[i] : null);
-					includes[i].oneshot = null;
+					if (typeof (includes[i].oneshot) == 'function') {
+						includes[i].oneshot(results ? results[i] : null);
+						includes[i].oneshot = null;
+					}
+				}
+				catch (e) {
+					/* show the error in place of this part, the others still work */
+					content = E('em', {}, [ String(e) ]);
 				}
 
 				if (content != null) {
