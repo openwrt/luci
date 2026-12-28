@@ -36,7 +36,7 @@ return view.extend({
 
 			//	# find -L /dev -maxdepth 3 -type c -name lp[0-9]
 			fs.exec_direct('/usr/bin/find', [ '-L', '/dev', '-maxdepth', '3', '-type', 'c', '-name', 'lp[0-9]' ]).catch(function(err) {
-				ui.addNotification(null, E('p', {}, _('Error executing "find" command: ' + err.message)));
+				ui.addNotification(null, E('p', {}, [ _('Error executing "find" command:') + ' ' + err.message ]));
 					return '';
 			}).then(data => {
 				if(data)
@@ -47,7 +47,7 @@ return view.extend({
 			// data[1]
 
 			fs.exec_direct('/usr/libexec/package-manager-call', [ 'list-installed' ], 'text').catch(function(err) {
-				ui.addNotification(null, E('p', {}, _('Error calling "package-manager-call list-installed": ' + err.message)));
+				ui.addNotification(null, E('p', {}, [ _('Error calling "package-manager-call list-installed":') + ' ' + err.message ]));
 				console.log(err);
 					return '';
 			}).then(data => {return data.trim().split('\n').sort().filter((string) => string.includes(': kmod-'));}),

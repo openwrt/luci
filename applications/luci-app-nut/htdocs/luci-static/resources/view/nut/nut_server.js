@@ -54,7 +54,7 @@ return view.extend({
 		o.value('fsd', _('Forced Shutdown'));
 		o.optional = true;
 
-		o = s.option(form.DynamicList, 'instcmd', _('Instant commands'), _('Use %s to see full list of commands your UPS supports (requires %s package)'.format('<code>upscmd -l</code>', '<code>upscmd</code>')));
+		o = s.option(form.DynamicList, 'instcmd', _('Instant commands'), _('Use %s to see full list of commands your UPS supports (requires %s package)').format('<code>upscmd -l</code>', '<code>upscmd</code>'));
 		o.optional = true;
 
 		o = s.option(form.ListValue, 'upsmon', _('Role'));
@@ -130,7 +130,7 @@ return view.extend({
 		s.anonymous = false;
 
 		o = s.option(form.ListValue, 'driver', _('Driver'),
-			_('If this list is empty you need to %s'.format('<a href="/cgi-bin/luci/admin/system/package-manager?query=nut-driver-">%s</a>'.format(_('install drivers')))));
+			_('If this list is empty you need to %s').format('<a href="/cgi-bin/luci/admin/system/package-manager?query=nut-driver-">%s</a>'.format(_('install drivers'))));
 		driver_list.forEach(driver => {
 			o.value(driver);
 		});
@@ -146,7 +146,7 @@ return view.extend({
 		o.optional = true;
 
 		o = s.option(form.Flag, 'enable_usb_serial', _('Set USB serial port permissions'),
-			_('Enables a hotplug script that makes all ttyUSB devices (e.g. serial USB) group read-write as user %s'.format('<code>nut</code>')));
+			_('Enables a hotplug script that makes all ttyUSB devices (e.g. serial USB) group read-write as user %s').format('<code>nut</code>'));
 		o.optional = true;
 		o.default = false;
 

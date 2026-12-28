@@ -47,8 +47,8 @@ return view.extend({
 			s.addremove = true;
 
 			o = s.option(form.Flag, 'rtccheck', _('RTC Check'),
-				_('Check for the presence of %s.'.format('<code>/dev/rtc0</code>'), 'Check for RTC character device') + '<br/>' +
-				_('Disables certificate time checks via %s if RTC is absent.'.format('<code>nocerttimecheck</code>') ) );
+				_('Check for the presence of %s.', 'Check for RTC character device').format('<code>/dev/rtc0</code>') + '<br/>' +
+				_('Disables certificate time checks via %s if RTC is absent.').format('<code>nocerttimecheck</code>'));
 			o.default = o.disabled;
 
 			o = s.option(form.Flag, 'systemcerts', _('Use system CA bundle'));

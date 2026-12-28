@@ -96,14 +96,14 @@ return view.extend({
 		o.rmempty = true;
 		o.depends({ enabled: '1' });
 
-		o = s.option(form.Value, 'offset', _('Offset'), _('PPP Offset'), _('Instead of numbering PPPoE sessions starting at 1, numbering starts at %s'.format('<code>offset</code>+1')));
+		o = s.option(form.Value, 'offset', _('Offset'), _('PPP Offset') + '<br />' + _('Instead of numbering PPPoE sessions starting at 1, numbering starts at %s').format('<code>offset</code>+1'));
 		o.optional = true;
 		o.datatype = 'uinteger';
 		o.placeholder = 0;
 		o.value('0');
 		o.depends({ enabled: '1' });
 
-		o = s.option(form.Value, 'timeout', _('Timeout'), _('Causes <code>pppoe</code> to exit if no session traffic is detected for %s seconds.'.format('<code>timeout</code>')));
+		o = s.option(form.Value, 'timeout', _('Timeout'), _('Causes <code>pppoe</code> to exit if no session traffic is detected for %s seconds.').format('<code>timeout</code>'));
 		// no default timeout is assumed
 		o.optional = true;
 		o.datatype = 'uinteger';
