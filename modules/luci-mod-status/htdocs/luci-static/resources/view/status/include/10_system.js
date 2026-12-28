@@ -54,6 +54,9 @@ return baseclass.extend({
 				ts = uci.get('system', '@system[0]', 'clock_timestyle') || 0,
 				hc = uci.get('system', '@system[0]', 'clock_hourcycle') || 0;
 
+			/* this browser may not know the zone */
+			try { new Intl.DateTimeFormat(undefined, { timeZone: zn }); } catch (e) { zn = 'UTC'; }
+
 			datestr = new Intl.DateTimeFormat(undefined, {
 				dateStyle: 'medium',
 				timeStyle: (ts == 0) ? 'long' : 'full',

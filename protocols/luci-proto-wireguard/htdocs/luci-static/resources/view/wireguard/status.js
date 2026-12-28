@@ -39,12 +39,16 @@ function timestampToStr(timestamp, unixtime) {
 
 	const date = new Date(timestamp * 1000);
 	const sys = uci.get('system', '@system[0]');
+	let zn = sys?.zonename?.replaceAll(' ', '_') || 'UTC';
+
+	/* this browser may not know the zone */
+	try { new Intl.DateTimeFormat(undefined, { timeZone: zn }); } catch (e) { zn = 'UTC'; }
 
 	return new Intl.DateTimeFormat(undefined, {
 		dateStyle: 'medium',
 		timeStyle: (!sys?.clock_timestyle) ? 'long' : 'full',
 		hourCycle: (!sys?.clock_hourcycle) ? undefined : sys.clock_hourcycle,
-		timeZone: sys?.zonename?.replaceAll(' ', '_') || 'UTC',
+		timeZone: zn,
 	}).format(date) + ' (' + ago + ')';
 }
 
