@@ -33,16 +33,15 @@ export function run_plugins(plugin_class_path) {
 		}
 
 		if (uci.get('luci_plugins', plugin_id, 'enabled') == '1') {
-			const mod = require(require_path + `.${plugin_id}`);
-			if (type(mod) === 'function') {
-				try {
+			try {
+				const mod = require(require_path + `.${plugin_id}`);
+				if (type(mod) === 'function')
 					results[plugin_id] = mod(plugin_id);
-				} catch (e) {
-					syslog(LOG_NOTICE|LOG_LOCAL0,
-						sprintf("Could not execute plugin %s: %s",
-						join('/', [PLUGINS_PATH, plugin_id]), e));
-				};
-			}
+			} catch (e) {
+				syslog(LOG_NOTICE|LOG_LOCAL0,
+					sprintf("Could not execute plugin %s: %s",
+					join('/', [PLUGINS_PATH, plugin_id]), e));
+			};
 		}
 	}
 
