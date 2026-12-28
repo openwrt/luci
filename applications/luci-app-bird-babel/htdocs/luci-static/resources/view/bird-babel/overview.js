@@ -443,7 +443,7 @@ return view.extend({
 	renderCards() {
 		const st = this.status ?? {};
 		const nbs = st.neighbors ?? [];
-		const card = (k, v, s) => E('div', { 'class': 'bb-card' }, [ E('div', { 'class': 'bb-k' }, k), E('div', { 'class': 'bb-v' }, v), E('div', { 'class': 'bb-s' }, s ?? '') ]);
+		const card = (k, v, s) => E('div', { 'class': 'bb-card' }, [ E('div', { 'class': 'bb-k' }, k), E('div', { 'class': 'bb-v' }, [ v ?? '' ]), E('div', { 'class': 'bb-s' }, s ?? '') ]);
 
 		const gw = fam => {
 			const n = nbs.find(x => x['role' + fam] == ROLE_SELECTED);
@@ -481,7 +481,7 @@ return view.extend({
 		const ident = r => JSON.stringify(r.trace?.hops?.length ? r.trace.hops.map(h => h.name ?? h.addr) : [ r.via?.key, r.gateway.router_id ]);
 		const same = routes.length == 2 && ident(routes[0][1]) == ident(routes[1][1]);
 		const box = (name, addr, cls, title) => E('div', { 'class': 'bb-hop ' + (cls ?? ''), 'title': title ?? '' }, [
-			E('div', { 'class': 'bb-hop-name' }, name), E('div', { 'class': 'bb-sub bb-mono' }, addr ?? '—') ]);
+			E('div', { 'class': 'bb-hop-name' }, [ name ]), E('div', { 'class': 'bb-sub bb-mono' }, [ addr ?? '—' ]) ]);
 		// the empty lines keep the arrow level with the middle of the boxes
 		const arrow = (label, title) => E('div', { 'class': 'bb-jump', 'title': title ?? '' },
 			[ E('span', label ?? ''), E('div', { 'class': 'bb-jump-line' }), E('span') ]);
@@ -535,7 +535,7 @@ return view.extend({
 			const last = (this.history?.neighbors?.[k]?.roles4 ?? []).filter(s => s[2] != ROLE_ABSENT).pop();
 			const seen = E('div', { 'class': 'bb-sub' }, _('not present, last seen %s').format(last ? fmtTime(last[1], true) : '?'));
 			return [
-				[ this.labelFor(k), E('div', { 'class': 'bb-gone' }, [ E('strong', this.labelFor(k)), seen,
+				[ this.labelFor(k), E('div', { 'class': 'bb-gone' }, [ E('strong', [ this.labelFor(k) ]), seen,
 					E('div', { 'class': 'bb-sub bb-mono' }, [ meta.ip4 ? meta.ip4 + ' · ' : '', meta.addr ?? k.split('|')[1] ]) ]) ],
 				[ meta.network ?? meta.iface, E('div', { 'class': 'bb-gone' }, [ meta.network ?? meta.iface ?? '', E('div', { 'class': 'bb-sub bb-mono' }, meta.iface ?? '') ]) ],
 				[ INF + 1, '—' ], p99cell(k, 'metric'), [ INF + 1, '—' ], p99cell(k, 'rtt'), [ -1, '—' ], [ -1, '—' ],
@@ -545,10 +545,10 @@ return view.extend({
 		const rows = current.map(nb => {
 			const hist = this.history?.neighbors?.[nb.key];
 			const name = E('div', [
-				E('strong', this.labelFor(nb.key)), ' ',
+				E('strong', [ this.labelFor(nb.key) ]), ' ',
 				nb.name_cached ? E('span', { 'class': 'bb-sub', 'title': _('Name found earlier, the neighbour could not be looked up since') }, _('(last known)')) : '',
 				(nb.vendor || nb.model) ? E('div', { 'class': 'bb-sub bb-board', 'title': _('Device model reported by the neighbour') },
-					[ nb.vendor ? E('span', nb.vendor) : '', nb.vendor && nb.model ? ' · ' : '', nb.model ?? '' ]) : '',
+					[ nb.vendor ? E('span', [ nb.vendor ]) : '', nb.vendor && nb.model ? ' · ' : '', nb.model ?? '' ]) : '',
 				E('div', { 'class': 'bb-sub bb-mono' }, [ nb.ip4 ? nb.ip4 + ' · ' : '', nb.addr ]),
 			]);
 			return [
@@ -995,7 +995,7 @@ return view.extend({
 			for (const k of keys) {
 				const seg = (h.neighbors[k]?.[field] ?? []).find(s => s[0] <= t && t < s[1]);
 				const role = seg ? seg[2] : ROLE_ABSENT;
-				lines.push(E('div', '%s: %s'.format(this.labelFor(k), this.inNoData(t) ? _('no data') : ROLE_LABELS[role])));
+				lines.push(E('div', [ '%s: %s'.format(this.labelFor(k), this.inNoData(t) ? _('no data') : ROLE_LABELS[role]) ]));
 			}
 			dom.content(tip, lines);
 			tip.style.display = 'block';
@@ -1202,7 +1202,7 @@ return view.extend({
 				text = e.type;
 			}
 			const day = fmtDate(e.time) != fmtDate(Date.now() / 1000);
-			return [ (day ? fmtDate(e.time) + ' ' : '') + fmtTime(e.time, true), text ];
+			return [ (day ? fmtDate(e.time) + ' ' : '') + fmtTime(e.time, true), E('span', [ text ]) ];
 		});
 		table.update(rows);
 		return E('div', { 'class': 'bb-events' }, table.render());
