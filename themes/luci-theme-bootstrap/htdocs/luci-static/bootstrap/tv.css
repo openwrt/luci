@@ -1,0 +1,137 @@
+:root {
+	font-size: max(20px, 1.875vw);
+}
+
+body { padding: 0; overflow: hidden; }
+[hidden] { display: none !important; }
+
+.tv-header {
+	position: fixed; inset: 0 0 auto; height: 4.5rem; margin: 0; padding: 0 2rem;
+	display: flex; align-items: center; gap: 1.2rem;
+	font-size: 1rem; line-height: 1.4; z-index: 100;
+}
+.tv-header .brand {
+	float: none; flex: 0 1 auto; margin: 0; padding: .4rem .6rem;
+	font-size: 1.2rem; line-height: 1.4; overflow-wrap: anywhere;
+}
+#indicators { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: .5rem; }
+#indicators > * { font-size: .8rem; line-height: 1.4; padding: .3rem .5rem; }
+
+#tv-navigation {
+	position: fixed; inset-block: 6rem 4.75rem; inset-inline-start: 2rem;
+	width: 9.3rem; overflow: auto; padding: .4rem; font-size: 1rem; line-height: 1.4;
+	scroll-padding: .5rem; scrollbar-width: thin;
+	scrollbar-color: var(--primary-color-high) var(--background-color-high);
+}
+#tv-navigation ul { margin: 0; padding: 0; list-style: none; }
+#tv-navigation li { margin: .35rem 0; padding: 0; }
+#tv-navigation a, #tv-navigation button {
+	display: flex; align-items: center; justify-content: space-between;
+	width: 100%; min-height: 2.4rem; padding: .55rem .6rem;
+	font: inherit; line-height: 1.4; color: var(--text-color-highest); background: transparent;
+	border: 2px solid transparent; border-radius: .3rem;
+	text-decoration: none; overflow-wrap: anywhere;
+}
+#tv-navigation li.active > button, #tv-navigation a[aria-current="page"] {
+	background: var(--background-color-medium); border-inline-start: 4px solid var(--primary-color-high);
+}
+#tv-navigation button > span { margin-inline-start: .4rem; }
+#tv-navigation button[aria-expanded="true"] > span { transform: rotate(90deg); }
+#tv-navigation ul ul { padding-inline-start: .5rem; }
+#tv-navigation ul ul a { font-size: .9rem; }
+#modemenu { margin-top: 1rem !important; }
+
+#maincontent {
+	position: fixed; inset-block: 5.75rem 4.75rem; inset-inline: 13.3rem 2rem;
+	width: auto; max-width: none; margin: 0; padding: .4rem; overflow: auto;
+	scroll-padding: .5rem; scrollbar-width: thin;
+	scrollbar-color: var(--primary-color-high) var(--background-color-high);
+}
+.tv-content { zoom: var(--tv-scale); padding: 4px; }
+.tv-content .cbi-section-table:not(.nft-rules) { display: flex; flex-direction: column; width: 100%; }
+.tv-content .cbi-section-table:not(.nft-rules) > .tr {
+	display: flex; flex-wrap: wrap; align-items: flex-start;
+	margin-bottom: .5em; padding: 5px; border-top: 1px solid var(--border-color-medium);
+}
+.tv-content .cbi-section-table:not(.nft-rules) .td {
+	display: block; flex: 1 1 50%; min-width: 0; max-width: 100%;
+	padding: 3px; border-top: 0; overflow-wrap: anywhere;
+}
+.tv-content .cbi-section-table:not(.nft-rules) > .table-titles,
+.tv-content .cbi-section-table:not(.nft-rules) > .cbi-section-table-titles,
+.tv-content .cbi-section-table:not(.nft-rules) > .cbi-section-table-descr { display: none; }
+.tv-content .cbi-section-table:not(.nft-rules) .td[data-title]::before {
+	content: attr(data-title); display: block; font-weight: bold; white-space: pre-line;
+}
+.tv-content .cbi-section-table:not(.nft-rules) .td.cbi-section-actions {
+	flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px; white-space: normal;
+}
+.tv-content .cbi-section-table:not(.nft-rules) .td[data-name="_ifacebox"] { flex-basis: 40%; }
+.tv-content .cbi-section-table:not(.nft-rules) .td[data-name="_ifacestat"] { flex-basis: 60%; }
+.tv-content .nft-rules .ifacebadge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+
+#modal_overlay { padding-bottom: 4.5rem; scroll-padding-bottom: 4.5rem; }
+.modal {
+	zoom: var(--tv-scale); width: 90%;
+	max-width: min(600px, calc((100vw - 4rem) / var(--tv-scale)));
+}
+.modal.login { margin-top: 2em; }
+
+.tv-select-overlay {
+	position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center;
+	justify-content: center; padding: 2rem; background: rgba(0, 0, 0, 0.7);
+	font-size: 1rem; line-height: 1.4;
+}
+.tv-select {
+	width: min(36rem, 100%); max-height: calc(100vh - 4rem); overflow: auto;
+	padding: .75rem; background: var(--background-color-high);
+	border: 1px solid var(--border-color-low); border-radius: .4rem;
+}
+.tv-select > button {
+	display: block; width: 100%; min-height: 2.4rem; text-align: start;
+	margin-block: .5rem; padding: .45rem .65rem; font: inherit;
+	color: var(--text-color-highest); background: var(--background-color-medium);
+	border: 1px solid var(--border-color-medium);
+}
+.tv-selected::after { content: "\2713"; float: inline-end; margin-inline-start: .5rem; }
+.tv-select-close { text-align: center !important; }
+
+.tv-footer {
+	position: fixed; inset: auto 2rem 0; height: 4rem; margin: 0; padding: 0;
+	display: flex; flex-wrap: wrap; align-content: center; align-items: center;
+	justify-content: space-between; gap: .4rem 1rem;
+	background: var(--background-color-high); font-size: .8rem; line-height: 1.4; z-index: 1300;
+}
+.tv-footer span { margin: 0; }
+.tv-keys { white-space: nowrap; }
+.tv-keys kbd {
+	display: inline-block; padding: .1rem .35rem; margin-inline: .5rem .2rem;
+	border: 1px solid var(--border-color-high); border-radius: .2rem;
+	background: var(--background-color-medium); color: var(--text-color-highest); font: inherit;
+}
+.tv-keys kbd:first-child { margin-inline-start: 0; }
+.tv-version { font-size: .7rem; overflow-wrap: anywhere; }
+
+body :is(a, button, input, select, textarea, [tabindex]:not(#maincontent), .btn, .cbi-button):focus {
+	outline: 4px solid var(--text-color-highest) !important; outline-offset: 4px;
+	background: var(--primary-color-high) !important; color: var(--on-primary-color) !important;
+	text-decoration: none; box-shadow: none;
+}
+body :is(.tv-content, .modal) :is(a, button, input, select, textarea, [tabindex]:not(#maincontent), .btn, .cbi-button):focus {
+	outline-width: calc(4px / var(--tv-scale)) !important;
+	outline-offset: calc(4px / var(--tv-scale));
+}
+body .cbi-dropdown[open]:focus-within { z-index: 1101; }
+.cbi-dropdown[open] > ul.dropdown > li.focus,
+.cbi-dropdown[open] > ul.dropdown > li[selected].focus {
+	background: var(--primary-color-high); color: var(--on-primary-color);
+}
+body [data-tv-editing]:focus { outline-style: double !important; }
+#maincontent:focus { outline: none; }
+@media (max-width: 900px) {
+	:root { font-size: 20px; }
+	#tv-navigation { inset-inline-start: .75rem; width: 8rem; }
+	#maincontent { inset-inline: 9.5rem .75rem; }
+	.tv-header { padding-inline: .75rem; }
+	.tv-footer { inset-inline: .75rem; height: 4.5rem; }
+}

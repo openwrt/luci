@@ -9,7 +9,8 @@
 	import { getuid, getspnam } from 'luci.core';
 
 	const boardinfo = ubus.call('system', 'board') ?? {};
-	const darkpref = (theme == 'bootstrap-dark' ? 'true' : (theme == 'bootstrap-light' ? 'false' : null));
+	const tvpref = require('luci.bootstrap').tv_active(http, config);
+	const darkpref = (theme == 'bootstrap-dark' || (tvpref && theme != 'bootstrap-light') ? 'true' : (theme == 'bootstrap-light' ? 'false' : null));
 
 	http.prepare_content('text/html; charset=UTF-8');
 -%}
@@ -32,7 +33,11 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="darkreader-lock">
 		<link rel="stylesheet" href="{{ media }}/cascade.css">
+		{% if (tvpref): %}
+		<link rel="stylesheet" href="{{ media }}/tv.css">
+		{% else %}
 		<link rel="stylesheet" media="only screen and (max-device-width: 854px)" href="{{ media }}/mobile.css" />
+		{% endif %}
 		<link rel="icon" href="{{ media }}/logo_48.png" sizes="48x48">
 		<link rel="icon" href="{{ media }}/logo.svg" sizes="any">
 		{% if (dispatched?.css): %}
@@ -47,13 +52,22 @@
 
 	<body class="lang_{{ dispatcher.lang }}" data-page="{{ entityencode(join('-', length(ctx.request_path) ? ctx.request_path : ctx.path), true) }}">
 		{% if (!blank_page): %}
+		{% if (tvpref): %}
+		<header class="tv-header">
+			<a class="brand" href="/">{{ striptags(boardinfo.hostname ?? '?') }}</a>
+			<div id="indicators"></div>
+		</header>
+		<aside id="tv-navigation"><ul id="topmenu"></ul><ul id="modemenu" hidden></ul></aside>
+		{% else %}
 		<header>
 			<a class="brand" href="/">{{ striptags(boardinfo.hostname ?? '?') }}</a>
 			<ul class="nav" id="topmenu" style="display:none"></ul>
 			<div id="indicators" class="pull-right"></div>
 		</header>
+		{% endif %}
 
 		<div id="maincontent" class="container">
+			{% if (tvpref): %}<div class="tv-content">{% endif %}
 			{% if (getuid() == 0 && getspnam('root')?.pwdp === ''): %}
 				<div class="alert-message warning">
 					<h4>{{ _('No password set!') }}</h4>

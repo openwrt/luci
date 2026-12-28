@@ -1,7 +1,17 @@
+{%
+	const tvpref = require('luci.bootstrap').tv_active(http, config);
+%}
 		{% if (!blank_page): %}
+		{% if (tvpref): %}</div>{% endif %}
 		</div>
-		<footer>
-			<span>
+		{% endif %}
+		{% if (!blank_page || tvpref): %}
+		<footer{{ tvpref ? ' class="tv-footer"' : '' }}>
+			{% if (tvpref): %}
+			<div class="tv-keys"><kbd aria-hidden="true">↑ ↓ ← →</kbd> <kbd>{{ _('OK') }}</kbd> {{ _('Select') }}</div>
+			{% endif %}
+			{% if (!blank_page): %}
+			<span{{ tvpref ? ' class="tv-version"' : '' }}>
 				Powered by
 				<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">
 					{{ version.luciname }} ({{ version.luciversion }})</a>
@@ -12,9 +22,16 @@
 					/ {{ _('Lua compatibility mode active') }}
 				{% endif %}
 			</span>
+			{% if (!tvpref): %}
 			<ul class="breadcrumb pull-right" id="modemenu" style="display:none"></ul>
+			{% endif %}
+			{% endif %}
 		</footer>
-		<script>L.require('menu-bootstrap')</script>
+		{% endif %}
+		{% if (!blank_page): %}
+		<script>L.require('{{ tvpref ? 'menu-bootstrap-tv' : 'menu-bootstrap' }}')</script>
+		{% elif (tvpref): %}
+		<script>L.require('focus-bootstrap-tv')</script>
 		{% endif %}
 	</body>
 </html>
