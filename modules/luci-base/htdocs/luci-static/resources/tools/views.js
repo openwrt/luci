@@ -128,7 +128,7 @@ var CBILogreadBox = function(logtag, name) {
 				};
 			}
 			catch (err) {
-				ui.addNotification(null, E('p', {}, _('Unable to load log data: ' + err.message)));
+				ui.addNotification(null, E('p', {}, [ _('Unable to load log data:') + ' ' + err.message ]));
 				return {
 					value: '',
 					rows: 0
@@ -253,7 +253,7 @@ var CBILogreadBox = function(logtag, name) {
 			return E([], [
 				E('h2', {}, [ this.logName ]),
 				E('div', { 'id': 'content_syslog', 'class': 'cbi-section' }, [
-					E('div', { class: 'cbi-section-descr' }, this.logTagFilter ? _('The syslog output, pre-filtered for messages related to: ' + this.logTagFilter) : '') ,
+					E('div', { class: 'cbi-section-descr' }, this.logTagFilter ? _('The syslog output, pre-filtered for messages related to:') + ' ' + this.logTagFilter : '') ,
 					E('div', { 'style': 'margin-bottom:10px' }, [
 						E('label', { 'for': 'invertLogFacilitySearch', 'style': 'margin-right:5px' }, _('Not')),
 						facilityInvert,

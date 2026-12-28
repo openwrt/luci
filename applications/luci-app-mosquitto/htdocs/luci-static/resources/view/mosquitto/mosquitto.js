@@ -26,11 +26,11 @@ return view.extend({
 		m = new form.Map('mosquitto', _('Mosquitto MQTT Broker'), _(
 			'mosquitto - the ' +
 			'%s' +
-			' MQTT messaging broker.'.format('<a href="http://www.mosquitto.org">blood thirsty</a>')) + '<br/>' +
+			' MQTT messaging broker.').format('<a href="http://www.mosquitto.org">blood thirsty</a>') + '<br/>' +
 			_('Note, only some of the available configuration files ' +
 			'are supported at this stage. Use the checkbox below to use config generated ' +
-			'by this page, or the stock mosquitto configuration file in %s.'
-			.format('<code>' + mosquitto_conf + '</code>')));
+			'by this page, or the stock mosquitto configuration file in %s.')
+			.format('<code>' + mosquitto_conf + '</code>'));
 
 		// Section: OpenWRT
 		s = m.section(form.TypedSection, 'owrt', 'OpenWRT');
@@ -38,8 +38,8 @@ return view.extend({
 
 		o = s.option(form.Flag, 'use_uci', _('Use this LuCI configuration page'), _(
 			'If checked, mosquitto runs with a config generated from this page. ' +
-			'If unchecked, mosquitto runs with the config in %s (and this page is ignored).'
-			.format('<code>' + mosquitto_conf + '</code>')));
+			'If unchecked, mosquitto runs with the config in %s (and this page is ignored).')
+			.format('<code>' + mosquitto_conf + '</code>'));
 
 		// Section: Mosquitto
 		s = m.section(form.TypedSection, 'mosquitto', _('Mosquitto'));

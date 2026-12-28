@@ -16,7 +16,7 @@ return view.extend({
 		let m, s, o;
 
 		m = new form.Map('qos', _('Quality of Service - legacy package'),
-			_('With %s you can prioritize network traffic selected by addresses, ports or services.'.format('<abbr title="Quality of Service">QoS</abbr>')));
+			_('With %s you can prioritize network traffic selected by addresses, ports or services.').format('<abbr title="Quality of Service">QoS</abbr>'));
 
 		s = m.section(form.TypedSection, 'interface', _('Interfaces'));
 		s.anonymous = false;
