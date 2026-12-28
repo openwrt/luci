@@ -146,6 +146,66 @@ struct msg {
 static void *array = NULL;
 static int n_entries = 0;
 static size_t offset = 0;
+static const char *po_file;
+
+/* Returns the type of the next placeholder and moves str behind it, or returns 0
+ * where format() in cbi.js stops, at the end or at a percent sign without a type.
+ * format() takes "% s" as well, but in an English text like "110% of" the space
+ * does not belong to a placeholder. */
+static char next_placeholder(const char **str, int space)
+{
+	const char *digits = "0123456789";
+	const char *p = *str + strcspn(*str, "%");
+
+	while (p[0] == '%' && p[1] == '%')
+		p += 2 + strcspn(p + 2, "%");
+
+	*str = p;
+
+	if (!*p++)
+		return 0;
+
+	if (*p == '\'' && p[1])
+		p += 2;
+	else if (*p == '0' || (*p == ' ' && space))
+		p++;
+
+	p += (*p == '-');
+	p += strspn(p, digits);
+
+	if (*p == '.' && strspn(p + 1, digits))
+		p += 1 + strspn(p + 1, digits);
+
+	if (!*p || !strchr("bcdufosxXqhjtm", *p))
+		return 0;
+
+	*str = p + 1;
+
+	return *p;
+}
+
+/* format() fills in the values one after the other. So a translation needs the
+ * placeholders of the text in the same order, only the last ones can be left out.
+ * ucode also reads "%1$s", but format() does not, so this counts as broken. */
+static int is_broken(const char *id, const char *val)
+{
+	char got, want = next_placeholder(&id, 0);
+
+	/* nothing is filled into a text without placeholders */
+	if (!want)
+		return 0;
+
+	while ((got = next_placeholder(&val, 1)) != 0) {
+		/* h, q and s can show a number too, but they escape a text differently */
+		if (got != want && (!want || strchr("hqs", want) || !strchr("hqs", got)))
+			return 1;
+
+		want = next_placeholder(&id, 0);
+	}
+
+	/* a value is missing and there is a percent sign that has lost its type */
+	return want && *val;
+}
 
 static void print_msg(struct msg *msg, FILE *out)
 {
@@ -159,6 +219,12 @@ static void print_msg(struct msg *msg, FILE *out)
 		for (i = 0; i <= msg->plural_num; i++) {
 			if (!msg->val[i])
 				continue;
+
+			/* the singular can be a text like "1 flag", so compare with the plural */
+			if (is_broken(msg->id_plural ? msg->id_plural : msg->id, msg->val[i])) {
+				fprintf(stderr, "%s: skipping a translation with broken placeholders: %s\n", po_file, msg->val[i]);
+				continue;
+			}
 
 			if (msg->ctxt && msg->id_plural)
 				snprintf(key, sizeof(key), "%s\1%s\2%d", msg->ctxt, msg->id, i);
@@ -254,6 +320,8 @@ int main(int argc, char *argv[])
 
 	if ((argc != 3) || ((in = fopen(argv[1], "r")) == NULL) || ((out = fopen(argv[2], "w")) == NULL))
 		usage(argv[0]);
+
+	po_file = argv[1];
 
 	while (1) {
 		line[0] = 0;
