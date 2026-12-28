@@ -80,6 +80,14 @@
 					<input class="cbi-input-text" type="password" name="luci_password" id="luci_password" autocomplete="current-password" autofocus />
 				</div>
 			</div>
+			{% if (persistent_offered): %}
+			<div class="cbi-value">
+				<label class="cbi-value-title" for="luci_persistent">{{ _('Stay logged in') }}</label>
+				<div class="cbi-value-field">
+					<input class="cbi-input-checkbox" type="checkbox" name="luci_persistent" id="luci_persistent" value="1" />
+				</div>
+			</div>
+			{% endif %}
 			{#
 			 The login backend's own fields: a pluggable backend puts its OTP input in `auth_fields`;
 			 a template that drops them never posts it and nobody can log in with 2FA, so this one

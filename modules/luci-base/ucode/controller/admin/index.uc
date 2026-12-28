@@ -137,6 +137,13 @@ return {
 
 	action_logout: function() {
 		const url = dispatcher.build_url();
+		const persistent = dispatcher.persistent_cookie_name();
+		const token = http.getcookie(persistent);
+
+		if (token) {
+			ubus.call('session', 'forget', { token });
+			http.header('Set-Cookie', `${persistent}=; expires=Thu, 01 Jan 1970 01:00:00 GMT; path=${url}`);
+		}
 
 		if (ctx.authsession) {
 			ubus.call('session', 'destroy', { ubus_rpc_session: ctx.authsession });
@@ -156,5 +163,15 @@ return {
 
 		http.prepare_content('application/json; charset=UTF-8');
 		http.write_json(menu);
+	},
+
+	action_session: function() {
+		const token = http.getcookie(dispatcher.persistent_cookie_name());
+
+		http.prepare_content('application/json; charset=UTF-8');
+		http.write_json({
+			sessionid: ctx.authsession,
+			persistent: token ? split(token, '.')[0] : null
+		});
 	}
 };
