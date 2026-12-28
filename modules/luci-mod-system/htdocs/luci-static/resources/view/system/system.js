@@ -142,6 +142,11 @@ return view.extend({
 		o = s.taboption('general', form.TextValue, 'notes', _('Notes'), _('Optional, free-form notes about this device'));
 		o.optional = true;
 
+		/* Keep a zone that is not in the list, or saving would change it to UTC */
+		const configured = uci.get('system', '@system[0]', 'zonename');
+		if (configured && configured != 'UTC' && !timezones[configured])
+			timezones[configured] = { tzstring: uci.get('system', '@system[0]', 'timezone') };
+
 		o = s.taboption('general', form.ListValue, 'zonename', _('Timezone'));
 		o.value('UTC');
 
