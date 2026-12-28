@@ -104,7 +104,7 @@ const cbiACLSelect = form.Value.extend({
 
 			table.appendChild(E('tr', { 'class': 'tr' }, [
 				E('td', { 'class': 'td' }, [ aclGroupName ]),
-				E('td', { 'class': 'td' }, [ aclList[aclGroupName].description || '-' ]),
+				E('td', { 'class': 'td' }, [ aclList[aclGroupName].description ? _(aclList[aclGroupName].description) : '-' ]),
 				E('td', { 'class': 'td' }, [
 					E('select', { 'data-acl-group': aclGroupName }, [
 						isRequired ? E([]) : E('option', { 'value': '' }, [ _('denied', 'No permissions granted') ]),
