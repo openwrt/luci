@@ -24,8 +24,8 @@ else
 fi
 
 # If you need to set a new default for [--ln=<never|file|full>], set it here:
-line_numbers="--ln=full"
-# line_numbers="--ln=never"
+# line_numbers="--ln=full"
+line_numbers="--ln=never"
 
 for arg in "$@"; do
 	case $arg in
