@@ -537,7 +537,7 @@ return view.extend({
 			return [
 				[ this.labelFor(k), E('div', { 'class': 'bb-gone' }, [ E('strong', [ this.labelFor(k) ]), seen,
 					E('div', { 'class': 'bb-sub bb-mono' }, [ meta.ip4 ? meta.ip4 + ' · ' : '', meta.addr ?? k.split('|')[1] ]) ]) ],
-				[ meta.network ?? meta.iface, E('div', { 'class': 'bb-gone' }, [ meta.network ?? meta.iface ?? '', E('div', { 'class': 'bb-sub bb-mono' }, meta.iface ?? '') ]) ],
+				[ meta.network ?? meta.iface, E('div', { 'class': 'bb-gone' }, [ meta.network ?? meta.iface ?? '', E('div', { 'class': 'bb-sub bb-mono' }, [ meta.iface ?? '' ]) ]) ],
 				[ INF + 1, '—' ], p99cell(k, 'metric'), [ INF + 1, '—' ], p99cell(k, 'rtt'), [ -1, '—' ], [ -1, '—' ],
 				E('span', { 'class': 'bb-gone', 'style': 'color:' + this.colorFor(k) }, sparkline(this.history?.neighbors?.[k]?.metric?.map(p => [ p[0], costPos(Math.log2(Math.max(1, p[1]))) ]), 110, 22)),
 			];
