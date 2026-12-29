@@ -71,6 +71,13 @@ const protocols = [
 	'rohc', 142, 'ROHC',
 ];
 
+/* nftables does not know these names and refuses the whole ruleset because of
+ * one of them, so these protocols are stored by their number. */
+const unnamed = [
+	'hopopt', 'igp', 'eigrp', 'ax.25', 'etherip', 'ipcomp', 'vrrp', 'l2tp', 'isis', 'fc',
+	'mh', 'ipv6-mh', 'mobility-header', 'mpls-in-ip', 'manet', 'hip', 'shim6', 'wesp', 'rohc'
+];
+
 function lookupProto(x) {
 	if (x == null || x === '')
 		return null;
@@ -79,7 +86,8 @@ function lookupProto(x) {
 
 	for (let i = 0; i < protocols.length; i += 3)
 		if (s == protocols[i] || s == protocols[i+1])
-			return [ protocols[i+1], protocols[i+2], protocols[i] ];
+			return [ protocols[i+1], protocols[i+2],
+				unnamed.includes(protocols[i]) ? String(protocols[i+1]) : protocols[i] ];
 
 	return [ -1, x, x ];
 }
