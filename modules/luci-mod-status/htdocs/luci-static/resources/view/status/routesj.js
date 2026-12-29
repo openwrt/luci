@@ -178,9 +178,9 @@ return view.extend({
 		macdata,
 	]) {
 
-		const device_title = _('Which is used to access this %s').format(_('Target'));
+		const device_title = _('Which is used to access this %s').format(_('Target', 'Route target'));
 		const target_title = _('Network and its mask that define the size of the destination');
-		const gateway_title = _('The address through which this %s is reachable').format(_('Target'));
+		const gateway_title = _('The address through which this %s is reachable').format(_('Target', 'Route target'));
 		const metric_title = _('Quantifies the cost or distance to a destination in a way that allows routers to make informed decisions about the optimal path to forward data packets');
 		const table_title = _('Common name or numeric ID of the %s in which this route is found').format(_('Table'));
 		const proto_title = _('The routing protocol identifier of this route');
@@ -198,7 +198,7 @@ return view.extend({
 		const route4tbl = E('table', { 'class': 'table' }, [
 			E('tr', { 'class': 'tr table-titles' }, [
 				E('th', { 'class': 'th', 'title': device_title }, [ _('Device') ]),
-				E('th', { 'class': 'th', 'title': target_title }, [ _('Target') ]),
+				E('th', { 'class': 'th', 'title': target_title }, [ _('Target', 'Route target') ]),
 				E('th', { 'class': 'th', 'title': gateway_title }, [ _('Gateway') ]),
 				E('th', { 'class': 'th', 'title': source_title }, [ _('Source') ]),
 				E('th', { 'class': 'th', 'title': metric_title }, [ _('Metric') ]),
@@ -235,7 +235,7 @@ return view.extend({
 		const route6tbl = E('table', { 'class': 'table' }, [
 			E('tr', { 'class': 'tr table-titles' }, [
 				E('th', { 'class': 'th', 'title': device_title }, [ _('Device') ]),
-				E('th', { 'class': 'th', 'title': target_title }, [ _('Target') ]),
+				E('th', { 'class': 'th', 'title': target_title }, [ _('Target', 'Route target') ]),
 				E('th', { 'class': 'th', 'title': gateway_title }, [ _('Gateway') ]),
 				E('th', { 'class': 'th', 'title': source_title }, [ _('Source') ]),
 				E('th', { 'class': 'th', 'title': metric_title }, [ _('Metric') ]),

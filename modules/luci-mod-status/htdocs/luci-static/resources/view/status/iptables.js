@@ -63,7 +63,7 @@ return view.extend({
 					E('tr', { 'class': 'tr table-titles' }, [
 						E('th', { 'class': 'th' }, _('Pkts.')),
 						E('th', { 'class': 'th' }, _('Traffic')),
-						E('th', { 'class': 'th' }, _('Target')),
+						E('th', { 'class': 'th' }, _('Target', 'iptables jump')),
 						E('th', { 'class': 'th' }, _('Prot.')),
 						E('th', { 'class': 'th' }, _('In')),
 						E('th', { 'class': 'th' }, _('Out')),

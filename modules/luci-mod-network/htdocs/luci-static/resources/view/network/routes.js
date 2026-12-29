@@ -58,7 +58,7 @@ return view.extend({
 			o.value('anycast');
 			o.value('throw');
 
-			o = s.taboption('general', form.Value, 'target', _('Target'), _('Network address'));
+			o = s.taboption('general', form.Value, 'target', _('Target', 'Route target'), _('Network address'));
 			o.rmempty = false;
 			o.datatype = (family == 6) ? 'cidr6' : 'cidr4';
 			o.placeholder = (family == 6) ? '::/0' : '0.0.0.0/0';
