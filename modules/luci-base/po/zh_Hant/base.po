@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"PO-Revision-Date: 2026-12-28 20:09+0000\n"
-"Last-Translator: weily77 <weily77@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-29 14:08+0000\n"
+"Last-Translator: ROC_FE <roc_fe@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/openwrt/luci/zh_Hant/>\n"
 "Language: zh_Hant\n"
@@ -32,7 +32,7 @@ msgstr "%d 位元"
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js:351
 msgid "%d device"
 msgid_plural "%d devices"
-msgstr[0] ""
+msgstr[0] "%d 個裝置"
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:5167
 msgid "%d invalid field(s)"
@@ -77,7 +77,7 @@ msgstr "%s 分別為 IPv4 和 IPv6 請求新增請求者的 /24 和 /96 子網�
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/50_dsl.js:97
 msgid "%s down / %s up"
-msgstr ""
+msgstr "下行 %s / 上行 %s"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:314
 msgid ""
@@ -89,7 +89,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:444
 msgid "%s is not available on 6 GHz and has been replaced by %s."
-msgstr ""
+msgstr "6 GHz 頻段不支援 %s，已改用 %s。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch.js:35
 msgid "%s is untagged in multiple VLANs!"
@@ -101,7 +101,7 @@ msgstr "%s 表示「執行 dnsmasq 的系統位址」。"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/50_dsl.js:142
 msgid "%s modem"
-msgstr ""
+msgstr "%s 數據機"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1999
 msgid ""
@@ -162,7 +162,7 @@ msgstr "(無介面連線)"
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js:348
 msgid "+ %d more"
 msgid_plural "+ %d more"
-msgstr[0] ""
+msgstr[0] "+ 另有 %d 個"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:631
 msgctxt "Label indicating further amount of allowed ips"
@@ -1132,7 +1132,7 @@ msgstr "新增裝置配置…"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1343
 msgid "Add execute permission to directories"
-msgstr ""
+msgstr "為目錄加上執行權限"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/dropbear.js:15
 msgid "Add instance"
@@ -1279,6 +1279,9 @@ msgid ""
 "unauthenticated and can read and replace the Thread dataset, including the "
 "network key: firewall any other address to trusted hosts."
 msgstr ""
+"REST API 的監聽位址，未設定時為 127.0.0.1。此 API 無身分驗證，且可讀取和替換 "
+"Thread 資料集 (包括網路金鑰): 若使用其他位址，請以防火牆限制僅受信任的主機可"
+"存取。"
 
 #: protocols/luci-proto-relay/htdocs/luci-static/resources/protocol/relay.js:151
 msgid "Address to access local relay bridge"
@@ -1399,7 +1402,7 @@ msgstr "所有 ARP 目標必須可到達才能認為此連結有效"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:805
 msgid "All instances"
-msgstr ""
+msgstr "所有實例"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:686
 msgid "All ports active"
@@ -1452,7 +1455,7 @@ msgstr "僅允許清單外"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1347
 msgid "Allow browsing directories"
-msgstr ""
+msgstr "允許瀏覽目錄"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:147
 msgid "Allow client-to-client traffic"
@@ -1522,7 +1525,7 @@ msgstr "允許的最大已連線用戶數"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1458
 msgid "Allowed maximum of internal routes per client"
-msgstr ""
+msgstr "每個用戶端允許的內部路由數量上限"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1465
 msgid "Allowed maximum of new connections"
@@ -1716,7 +1719,7 @@ msgstr "和檔案一樣"
 msgid ""
 "Ask the device to renew its lease now; the lease is forgotten if the device "
 "does not respond"
-msgstr ""
+msgstr "要求裝置立即更新租約；若裝置未回應則移除租約"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:672
 msgid "Assign VLAN %d as tagged on selected ports"
@@ -1961,11 +1964,11 @@ msgstr "回到設定"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:56
 msgid "Backbone network"
-msgstr ""
+msgstr "骨幹網路"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:25
 msgid "Backbone network is not configured"
-msgstr ""
+msgstr "骨幹網路未設定"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:496
 msgctxt "footstrap"
@@ -2215,7 +2218,7 @@ msgstr "橋接單元編號"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:173
 msgid "Brightness"
-msgstr ""
+msgstr "亮度"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1037
 msgid "Bring up empty bridge"
@@ -2495,7 +2498,7 @@ msgstr "變更已被暫存。請使用「儲存並套用」或右上角的「未
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:26
 msgid "Changes the administrator password for accessing the device"
-msgstr ""
+msgstr "變更存取裝置的管理員密碼"
 
 #: modules/luci-compat/luasrc/view/cbi/wireless_modefreq.htm:190
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:136
@@ -2528,7 +2531,7 @@ msgstr "檢查對等點憑證是否符合 CRL"
 msgid ""
 "Check that the DSL cable is plugged into this device and into the wall "
 "socket."
-msgstr ""
+msgstr "請檢查 DSL 線是否已插入本裝置和牆上插孔。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2666
 msgid "Check this option to delete the existing networks from this radio."
@@ -2880,7 +2883,7 @@ msgstr "已連線"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/50_dsl.js:96
 msgid "Connected for"
-msgstr ""
+msgstr "已連線時間"
 
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:33
 msgid "Connected on Hardware Interface"
@@ -2888,7 +2891,7 @@ msgstr "連線的硬體介面"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/50_dsl.js:115
 msgid "Connecting"
-msgstr ""
+msgstr "連線中"
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:9
 #: modules/luci-compat/luasrc/model/network.lua:27
@@ -3121,7 +3124,7 @@ msgstr "自訂: 使用不同的選項 (這些選項會加上 %s 前綴)。"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1363
 msgid "Customize permissions"
-msgstr ""
+msgstr "自訂權限"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:68
 msgid ""
@@ -3292,7 +3295,7 @@ msgstr "DSL 線路模式"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/50_dsl.js:145
 msgid "DSLAM (%s)"
-msgstr ""
+msgstr "DSLAM (%s)"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1402
 msgid "DTIM Interval"
@@ -3650,7 +3653,7 @@ msgstr "目錄"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1113
 msgid "Directories"
-msgstr ""
+msgstr "目錄"
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:3253
 msgid "Directory"
@@ -3811,7 +3814,7 @@ msgstr "斷線"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/50_dsl.js:116
 msgid "Disconnected"
-msgstr ""
+msgstr "未連線"
 
 #: modules/luci-compat/luasrc/model/network/proto_ncm.lua:64
 msgid "Disconnection attempt failed"
@@ -3865,6 +3868,8 @@ msgid ""
 "Dnsmasq instance to which this DHCP server is bound. If unspecified, the "
 "section is valid for all dnsmasq instances."
 msgstr ""
+"此 DHCP 伺服器繫結的 Dnsmasq 實例。若未指定，則此區域適用於所有 Dnsmasq 實例"
+"。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:600
 msgid ""
@@ -4033,7 +4038,7 @@ msgstr "下載對等點配置檔案"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/50_dsl.js:103
 msgid "Download speed in use"
-msgstr ""
+msgstr "目前下載速率"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:2072
 msgid "Downstream SNR offset"
@@ -4253,7 +4258,7 @@ msgstr "編輯上面的原始配置資料以修復錯誤，點擊「儲存」重
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:135
 msgid "Edit the static lease of this device"
-msgstr ""
+msgstr "編輯此裝置的靜態租約"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1111
 msgid "Edit this network"
@@ -4751,11 +4756,11 @@ msgstr "乙太網路交換器"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1085
 msgid "Everyone"
-msgstr ""
+msgstr "所有人"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1242
 msgid "Everyone: read/write"
-msgstr ""
+msgstr "所有人: 讀取/寫入"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1250
 msgid ""
@@ -4776,7 +4781,7 @@ msgstr "排除介面"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1034
 msgid "Execute"
-msgstr ""
+msgstr "執行"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:399
 msgid "Execute shell cmd after routes are added"
@@ -4853,11 +4858,11 @@ msgstr "需要一個十六進位值"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1416
 msgid "Expecting a preset or \"file/directory\" octal pair (e.g. 0640/0750)"
-msgstr ""
+msgstr "請選擇預設組合或輸入「檔案/目錄」格式的八進位值 (例如 0640/0750)"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1415
 msgid "Expecting a preset or octal permission mask (e.g. 0640)"
-msgstr ""
+msgstr "請選擇預設組合或輸入八進位權限遮罩 (例如 0640)"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:167
 msgid "Expecting a valid MAC address, optionally including wildcards"
@@ -4991,7 +4996,7 @@ msgstr "FT 協定"
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:889
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/60_wifi.js:326
 msgid "FT roam"
-msgstr ""
+msgstr "FT 漫遊"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/views.js:46
 msgid "FTP"
@@ -5037,7 +5042,7 @@ msgstr "無法取得金鑰"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/mounts.js:111
 msgid "Failed to generate the mount configuration"
-msgstr ""
+msgstr "產生掛載設定失敗"
 
 #: protocols/luci-proto-ncm/htdocs/luci-static/resources/protocol/ncm.js:25
 msgid "Failed to get modem information"
@@ -5369,19 +5374,19 @@ msgstr "強制使用 NAT-T"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:112
 msgid "Forget addresses"
-msgstr ""
+msgstr "移除位址"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:84
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:92
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:124
 msgid "Forget lease"
-msgstr ""
+msgstr "移除租約"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:111
 msgid ""
 "Forget the addresses the device has registered; it registers them again if "
 "it still uses them"
-msgstr ""
+msgstr "移除此裝置已註冊的位址；若裝置仍在使用，會重新註冊"
 
 #: modules/luci-base/ucode/template/csrftoken.ut:8
 msgid "Form token mismatch"
@@ -5838,7 +5843,7 @@ msgstr "綠色"
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1027
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1099
 msgid "Group"
-msgstr ""
+msgstr "群組"
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:124
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:124
@@ -5851,7 +5856,7 @@ msgstr "群組密碼"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1089
 msgid "Group only"
-msgstr ""
+msgstr "僅群組"
 
 #: protocols/luci-proto-hnet/htdocs/luci-static/resources/protocol/hnet.js:22
 msgid "Guest"
@@ -5943,6 +5948,8 @@ msgid ""
 "empty: the network is formed or joined from the OpenThread application "
 "instead."
 msgstr ""
+"啟動時套用的十六進位編碼運作資料集。通常留空: 改由 OpenThread 應用程式建立或"
+"加入網路。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:438
 msgid "Hexdata is automatically en/decoded on save and load"
@@ -6054,7 +6061,7 @@ msgstr "LED 開啟時間 (毫秒)"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:76
 msgid "How otbr-agent reaches the 802.15.4 radio."
-msgstr ""
+msgstr "otbr-agent 連接 802.15.4 無線模組的方式。"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/iptables.js:279
 msgid "Human-readable counters"
@@ -6574,6 +6581,8 @@ msgid ""
 "is absent or is an IP, the watchdog will not check this peer regardless of "
 "whether this flag is checked."
 msgstr ""
+"不勾選則停用看門狗對此對等點的檢測。當「端點主機」缺失或為IP時，無論是否勾選"
+"，看門狗都會跳過檢測此對等點。"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/mounts.js:358
 msgid ""
@@ -7439,7 +7448,7 @@ msgstr "留空以使用目前 WAN 位址"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:174
 msgid "Leave empty to use the maximum brightness supported by the LED."
-msgstr ""
+msgstr "留空則使用 LED 支援的最大亮度。"
 
 #: protocols/luci-proto-modemmanager/htdocs/luci-static/resources/protocol/modemmanager.js:172
 msgid "Leave unchanged (stored on modem)"
@@ -8684,7 +8693,7 @@ msgstr "OpenWrt 網路配置的名稱 (與無線網路名稱/SSID 無關)"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:69
 msgid "Name of the network device otbr-agent creates for the Thread interface."
-msgstr ""
+msgstr "otbr-agent 為 Thread 介面建立的網路裝置名稱。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2668
 msgid "Name of the new network"
@@ -8913,7 +8922,7 @@ msgstr "未配置 WireGuard 介面。"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1083
 msgid "No access"
-msgstr ""
+msgstr "無存取權限"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:157
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:174
@@ -9125,7 +9134,7 @@ msgstr "雜訊"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/50_dsl.js:97
 msgid "Noise margin"
-msgstr ""
+msgstr "雜訊邊限"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/wireless.js:272
 msgid "Noise:"
@@ -9388,7 +9397,7 @@ msgstr "在連結上"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:88
 msgid "On-mesh prefixes"
-msgstr ""
+msgstr "On-mesh 首碼"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:787
 msgid "On: use instance specific hosts file only"
@@ -9442,7 +9451,7 @@ msgstr "啟用後僅允許與非隔離橋接連接埠通訊"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:86
 msgid "Only forget leases of devices which are gone."
-msgstr ""
+msgstr "僅移除已離線裝置的租約。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/routes.js:98
 msgid "Only interfaces using this table (via override) will use this route."
@@ -9524,7 +9533,7 @@ msgstr "操作頻率"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:81
 msgid "Operational dataset"
-msgstr ""
+msgstr "運作資料集"
 
 #: protocols/luci-proto-modemmanager/htdocs/luci-static/resources/view/modemmanager/status.js:100
 msgid "Operator"
@@ -9661,7 +9670,7 @@ msgstr "可選。隧道介面的最大傳輸單元。"
 msgid ""
 "Optional. Periodically checks peer domain names and automatically updates "
 "their endpoints when the resolved IP addresses change."
-msgstr ""
+msgstr "可選，定期檢測每個對等點的網域並在IP變化時自動更新。"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:674
 msgid "Optional. Port of peer."
@@ -9693,7 +9702,7 @@ msgstr "可選，若 VPN 閘道使用自訂網頁認證入口，請指定安全�
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:172
 msgid ""
 "Optional. The interval between watchdog checks in seconds. Defaults to 60."
-msgstr ""
+msgstr "可選，看門狗檢測的間隔時間 (秒)，預設 60 秒。"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:152
 msgid "Optional. UDP port used for outgoing and incoming packets."
@@ -9742,11 +9751,11 @@ msgstr "其他:"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1028
 msgid "Others"
-msgstr ""
+msgstr "其他人"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1091
 msgid "Others only"
-msgstr ""
+msgstr "僅其他人"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/iptables.js:69
 msgid "Out"
@@ -9888,27 +9897,27 @@ msgstr "擁有者"
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1093
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1095
 msgid "Owner & group"
-msgstr ""
+msgstr "擁有者 & 群組"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1244
 msgid "Owner & group: read/write"
-msgstr ""
+msgstr "擁有者 & 群組: 讀取/寫入"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1243
 msgid "Owner & group: read/write, others: read-only"
-msgstr ""
+msgstr "擁有者 & 群組: 讀取/寫入，其他人: 唯讀"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1087
 msgid "Owner only"
-msgstr ""
+msgstr "僅擁有者"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1246
 msgid "Owner only: read/write"
-msgstr ""
+msgstr "僅擁有者: 讀取/寫入"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1245
 msgid "Owner: read/write, others: read-only"
-msgstr ""
+msgstr "擁有者: 讀取/寫入，其他人: 唯讀"
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:4120
 msgid "P2P Client"
@@ -10141,7 +10150,7 @@ msgstr "密碼 2"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1620
 msgid "Passwords do not match."
-msgstr ""
+msgstr "密碼不符。"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/repokeys.js:280
 msgid ""
@@ -10561,7 +10570,7 @@ msgstr "首碼抑制器"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:89
 msgid "Prefixes announced to the Thread network."
-msgstr ""
+msgstr "向 Thread 網路通告的首碼。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:646
 msgctxt "prepend a tag with ! to invert their meaning"
@@ -10735,7 +10744,7 @@ msgstr "向指定的介面提供 NTP 伺服器，若未指定則提供給所有�
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/50_dsl.js:144
 msgid "Provider"
-msgstr ""
+msgstr "供應商"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:97
 msgid "Proxy"
@@ -10928,11 +10937,11 @@ msgstr "RADIUS VLAN 標記介面"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:93
 msgid "REST API address"
-msgstr ""
+msgstr "REST API 位址"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:100
 msgid "REST API port"
-msgstr ""
+msgstr "REST API 連接埠"
 
 #: protocols/luci-proto-vpnc/htdocs/luci-static/resources/protocol/vpnc.js:88
 msgid "RFC3947 NAT-T mode"
@@ -10972,11 +10981,11 @@ msgstr "無線訊號資源測量 - 傳送信標以協助漫遊。並非所有用
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:75
 msgid "Radio URL"
-msgstr ""
+msgstr "無線模組 URL"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:28
 msgid "Radio URL is not configured"
-msgstr ""
+msgstr "無線模組 URL 未設定"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:67
 msgctxt "nft nat flag random"
@@ -11001,7 +11010,7 @@ msgstr "原始十六進位編碼位元組。除非您的 ISP 要求否則將其�
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1032
 msgid "Read"
-msgstr ""
+msgstr "讀取"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:470
 msgid "Read %s to configure the DHCP server."
@@ -11355,7 +11364,7 @@ msgstr "傳輸若干秒後重新協商資料隧道金鑰"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:124
 msgid "Renew lease"
-msgstr ""
+msgstr "更新租約"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2666
 msgid "Replace wireless configuration"
@@ -12958,7 +12967,7 @@ msgstr "狀態"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:142
 msgid "Static"
-msgstr ""
+msgstr "靜態"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/led-trigger/none.js:6
 msgid "Static (kernel: none)"
@@ -13205,7 +13214,7 @@ msgstr "系統紀錄緩衝區大小"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/system.js:174
 msgid "System log size"
-msgstr ""
+msgstr "系統紀錄大小"
 
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:69
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:202
@@ -13339,12 +13348,12 @@ msgstr "目標"
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:238
 msgctxt "Route target"
 msgid "Target"
-msgstr ""
+msgstr "目的地"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/iptables.js:66
 msgctxt "iptables jump"
 msgid "Target"
-msgstr ""
+msgstr "動作/目標鏈"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/10_system.js:72
 msgid "Target Platform"
@@ -13650,7 +13659,7 @@ msgstr ""
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:122
 msgid "The device does not support being asked to renew; forget the lease"
-msgstr ""
+msgstr "此裝置不支援按要求更新租約；移除租約"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/mounts.js:300
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/mounts.js:402
@@ -13665,7 +13674,7 @@ msgstr ""
 msgid ""
 "The device has been asked to renew its lease; forget the lease without "
 "waiting for it"
-msgstr ""
+msgstr "已要求此裝置更新租約；不等待回應直接移除租約"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:585
 msgid "The device name \"%s\" is already taken"
@@ -13795,6 +13804,8 @@ msgid ""
 "using the address until it renews its lease, which can cause address "
 "conflicts."
 msgstr ""
+"租約會立即移除，其位址可分配給其他裝置。此裝置不會收到通知，若它仍在連線中，"
+"在更新租約前會繼續使用該位址，可能導致位址衝突。"
 
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/6rd.js:61
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/map.js:55
@@ -13858,7 +13869,7 @@ msgstr ""
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/50_dsl.js:158
 msgid "The modem is negotiating with the provider side."
-msgstr ""
+msgstr "數據機正與供應商端協商中。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:806
 msgid "The netfilter components below are only regarded when running fw4."
@@ -13886,7 +13897,7 @@ msgstr ""
 msgid ""
 "The network whose interface carries mDNS, TREL and border routing for the "
 "Thread mesh; usually the LAN."
-msgstr ""
+msgstr "透過其介面為 Thread 網狀網路承載 mDNS、TREL 和邊界路由的網路；通常為 LAN。"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:182
 msgid "The peer key fingerprint"
@@ -14129,7 +14140,7 @@ msgstr ""
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/50_dsl.js:141
 msgid "This device"
-msgstr ""
+msgstr "本裝置"
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:48
 #: protocols/luci-proto-openfortivpn/htdocs/luci-static/resources/protocol/openfortivpn.js:56
@@ -14138,7 +14149,7 @@ msgstr "這看起來不像有效的 PEM 檔案"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1629
 msgid "This encryption mode is not allowed on 6 GHz."
-msgstr ""
+msgstr "6 GHz 頻段不允許使用此加密模式。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1991
 msgid ""
@@ -14237,7 +14248,7 @@ msgstr "此金鑰已受保護無法刪除。"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:141
 msgid "This lease is static, but its configuration was not found"
-msgstr ""
+msgstr "此租約為靜態租約，但未找到其設定"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/processes.js:76
 msgid ""
@@ -14308,19 +14319,19 @@ msgstr "此主題在路由器上尚未翻譯。"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:33
 msgid "Thread"
-msgstr ""
+msgstr "Thread"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:16
 msgid "Thread Radio"
-msgstr ""
+msgstr "Thread 無線裝置"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:68
 msgid "Thread network device"
-msgstr ""
+msgstr "Thread 網路裝置"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:27
 msgid "Thread network device is not configured"
-msgstr ""
+msgstr "Thread 網路裝置未設定"
 
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/view/batman-adv/status.js:64
 msgid "Throughput Override"
@@ -14677,7 +14688,7 @@ msgstr "無法確定外部 IP 位址"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:26
 msgid "Unable to determine the backbone network device"
-msgstr ""
+msgstr "無法確定骨幹網路裝置"
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:19
 #: modules/luci-compat/luasrc/model/network.lua:37
@@ -14705,11 +14716,11 @@ msgstr "無法取得掛載資訊"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:29
 msgid "Unable to reach the otbr ubus object"
-msgstr ""
+msgstr "無法存取 otbr ubus 物件"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:78
 msgid "Unable to remove the lease: %s"
-msgstr ""
+msgstr "無法移除租約: %s"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/iptables.js:310
 msgid "Unable to reset ip6tables counters: %s"
@@ -14929,7 +14940,7 @@ msgstr "上傳請求失敗: %s"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/50_dsl.js:106
 msgid "Upload speed in use"
-msgstr ""
+msgstr "目前上傳速率"
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:5250
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:5309
@@ -15077,7 +15088,7 @@ msgstr "使用預設閘道"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1508
 msgid "Use digits only. With a leading zero, use octal digits (0-7)."
-msgstr ""
+msgstr "僅限數字，若以 0 開頭，請使用八進位數字 (0-7)。"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1334
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/ipip6.js:73
@@ -15382,7 +15393,7 @@ msgstr "請求 DHCP 時傳送的供應商類別"
 
 #: protocols/luci-proto-openthread/htdocs/luci-static/resources/protocol/openthread.js:106
 msgid "Verbose logging"
-msgstr ""
+msgstr "詳細紀錄"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js:328
 msgid "Verdict map: <var>%h</var> is"
@@ -15512,11 +15523,11 @@ msgstr "警告: 未儲存的變更會在重新啟動時遺失！"
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:169
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:684
 msgid "Watchdog"
-msgstr ""
+msgstr "看門狗"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:172
 msgid "Watchdog Interval"
-msgstr ""
+msgstr "時間間隔"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1491
 msgid "Weak"
@@ -15730,7 +15741,7 @@ msgstr "變通模式只能用於存取點。"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1033
 msgid "Write"
-msgstr ""
+msgstr "寫入"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:494
 msgid "Write log to file"
@@ -15992,7 +16003,7 @@ msgstr "天"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1109
 msgid "directories not browsable"
-msgstr ""
+msgstr "目錄無法瀏覽"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1313
 msgid "disable"
@@ -16063,7 +16074,7 @@ msgstr "每 %d 秒"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1039
 msgid "execute-only"
-msgstr ""
+msgstr "僅執行"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/dhcp.js:87
 msgid "expired"
@@ -16103,7 +16114,7 @@ msgstr "轉至"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1099
 msgid "group"
-msgstr ""
+msgstr "群組"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:88
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch.js:84
@@ -16172,12 +16183,16 @@ msgid ""
 "kiB: Sets maximum log buffer size independently of maximum log file size; "
 "default is the same maximum as for the log file size"
 msgstr ""
+"kiB: 獨立於紀錄檔大小上限，單獨設定紀錄緩衝區大小上限；預設與紀錄檔大小上限相"
+"同"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/system.js:174
 msgid ""
 "kiB: Sets maximum log file and maximum log buffer size, unless maximum log "
 "buffer size is specified separately"
 msgstr ""
+"kiB: 設定紀錄檔及紀錄緩衝區的大小上限；若單獨指定紀錄緩衝區大小上限，則以該值"
+"為準"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:227
 msgid "known"
@@ -16324,7 +16339,7 @@ msgstr "其他配置 (O)"
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1095
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1100
 msgid "others"
-msgstr ""
+msgstr "其他人"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:101
 #: modules/luci-compat/luasrc/view/cbi/firewall_zonelist.htm:46
@@ -16371,19 +16386,19 @@ msgstr "隨機產生"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1042
 msgid "read-only"
-msgstr ""
+msgstr "唯讀"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1043
 msgid "read/execute"
-msgstr ""
+msgstr "讀取/執行"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1044
 msgid "read/write"
-msgstr ""
+msgstr "讀取/寫入"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1045
 msgid "read/write/execute"
-msgstr ""
+msgstr "讀取/寫入/執行"
 
 #: protocols/luci-proto-batman-adv/htdocs/luci-static/resources/protocol/batadv.js:51
 msgid ""
@@ -16569,7 +16584,7 @@ msgstr "有效 IPv4 位址"
 
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:556
 msgid "valid IPv4 address or address with prefix length"
-msgstr ""
+msgstr "有效 IPv4 位址或含首碼長度的位址"
 
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:557
 msgid "valid IPv4 address or network"
@@ -16586,7 +16601,7 @@ msgstr "有效 IPv4 位址:連接埠"
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:563
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:575
 msgid "valid IPv4 netmask"
-msgstr ""
+msgstr "有效 IPv4 網路遮罩"
 
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:736
 msgid "valid IPv4 network"
@@ -16797,11 +16812,11 @@ msgstr "空格"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1040
 msgid "write-only"
-msgstr ""
+msgstr "僅寫入"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1041
 msgid "write/execute"
-msgstr ""
+msgstr "寫入/執行"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:89
 msgid "yes"
