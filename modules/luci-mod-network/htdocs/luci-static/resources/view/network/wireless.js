@@ -1391,8 +1391,10 @@ return view.extend({
 						o.placeholder = '';
 
 					const macaddr = uci.get('wireless', radioNet.getName(), 'macaddr');
+					// not the BSSID, for a client that is the address of the access point
+					const default_mac = macaddr ? _('no override') : radioNet.getDevice().getMAC();
 					o = ss.taboption('advanced', form.Value, 'macaddr', _('MAC address'), _('Override default MAC address - the range of usable addresses might be limited by the driver'));
-					o.value('', _('driver default (%s)').format(!macaddr ? radioNet.getActiveBSSID() : _('no override')));
+					o.value('', default_mac ? _('driver default (%s)').format(default_mac) : _('driver default'));
 					o.value('random', _('randomly generated'));
 					o.datatype = "or('random',macaddr)";
 
