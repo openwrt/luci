@@ -1,15 +1,14 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-09-28 18:23+0000\n"
-"Last-Translator: Hosted Weblate user 54392 "
-"<hamburger2048@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-29 03:08+0000\n"
+"Last-Translator: CW <green-leek@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/openwrt/luciapplicationsaria2/zh_Hans/>\n"
 "Language: zh_Hans\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:433
 msgid "<abbr title=\"Local Peer Discovery\">LPD</abbr> enabled"
@@ -78,7 +77,7 @@ msgid ""
 "Close connection if download speed is lower than or equal to this value "
 "(bytes per sec). 0 means has no lowest speed limit."
 msgstr ""
-"如果速度小于或等于这个速度（字节/秒），关闭下载下载连接。0 表示不限制下载速"
+"如果速度少于或等于这个速度（字节/秒），关闭下载下载连接。0 表示不限制下载速"
 "度。"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:29
@@ -151,7 +150,7 @@ msgstr "启用本地 Peer 查找。"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:444
 msgid "Enable Peer Exchange extension."
-msgstr "启用 Peer 交换扩展。"
+msgstr "启用节点交换扩展。"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:579
 msgid "Enable disk cache (in bytes), set 0 to disabled."
@@ -163,7 +162,7 @@ msgstr "启用日志"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:442
 msgid "Enable peer exchange"
-msgstr "启用对等交换"
+msgstr "启用节点交换"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:306
 msgid "Enable proxy"
@@ -253,8 +252,8 @@ msgid ""
 "Configuring this option with your preferred download speed can increase your "
 "download speed in some cases."
 msgstr ""
-"如果某个 BT 任务的下载速度小于配置的速度，Aria2 会临时提高对端的数量来尝试获"
-"得更大的下载速度。在某些情况下，配置此选项能提高你的下载速度。"
+"如果某个 BT 任务的下载速度少于配置的速度，Aria2 会临时提高对端的数量来尝试提"
+"升的下载速度。在某些情况下，配置此选项能加快你的下载速度。"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:231
 msgid "Info"
@@ -589,15 +588,15 @@ msgstr ""
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:614
 msgid ""
 "Set max download speed per each download in bytes/sec. 0 means unrestricted."
-msgstr "设置每个任务的最大下载速度（字节/秒），0 表示不限制。"
+msgstr "设置每个任务的最高下载速度（字节/秒），0 表示不限制。"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:607
 msgid "Set max overall download speed in bytes/sec. 0 means unrestricted."
-msgstr "设置全局最大下载速度（字节/秒），0 表示不限制。"
+msgstr "设置全局最高下载速度（字节/秒），0 表示不限制。"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:492
 msgid "Set max overall upload speed in bytes/sec. 0 means unrestricted."
-msgstr "设置全局最大上传速度，0 表示不限制。"
+msgstr "设置全局最高上传速度，0 表示不限制。"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:499
 msgid ""
@@ -644,10 +643,10 @@ msgid ""
 "it blocks aria2 entirely until allocation finishes."
 msgstr ""
 "指定文件分配方式。如果你使用的文件系统较新，例如：ext4（支持扩展分区），"
-"btrfs，xfs 或者 NTFS（仅限 MinGW 版本），强烈推荐 \"falloc\"，这种方式几乎能"
-"立即分配比较大的文件（GB），但是它要求你的系统支持 posix_fallocate(3) 函数。"
-"不要在 ext3 或者 FAT32 这些旧文件系统中使用 \"falloc\"，因为它花费的时间和 "
-"\"prealloc\" 几乎一样多，而且在文件分配过程中会阻塞整个 Aria2 进程。"
+"btrfs，xfs 或者 NTFS（仅限 MinGW 版本），强烈推荐 \"falloc\"，它几乎可以瞬间"
+"分配大型文件（GB），但是它要求你的系统支持 posix_fallocate(3) 函数。请勿在 "
+"ext3 或者 FAT32 等旧文件系统中使用 \"falloc\"，因为它耗时与 \"prealloc\" 几乎"
+"相同，而且在文件分配过程中会阻塞整个 Aria2 进程。"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:505
 msgid ""
@@ -753,7 +752,7 @@ msgid ""
 "Use the certificate authorities in FILE to verify the peers. The certificate "
 "file must be in PEM format and can contain multiple CA certificates."
 msgstr ""
-"使用文件中的证书来验证对端。证书文件必须为 PEM 格式并且可以包含多个证书。"
+"使用文件中的证书来验证对端。证书文件必须为 PEM 格式并且可以包含多个 CA 证书。"
 
 #: applications/luci-app-aria2/htdocs/luci-static/resources/view/aria2/config.js:284
 msgid ""
