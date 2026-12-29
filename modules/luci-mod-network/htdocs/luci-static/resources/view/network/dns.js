@@ -157,7 +157,7 @@ return view.extend({
 			const sections = this.cfgsections();
 
 			return Promise.resolve(renderTask).then(function(nodes) {
-				if (sections.length < 2) {
+				if (sections.length == 1) {
 					nodes.querySelector('#cbi-dhcp-dnsmasq > h3').remove();
 					nodes.querySelector('#cbi-dhcp-dnsmasq > .cbi-section-remove').remove();
 				}
