@@ -20,9 +20,6 @@
 						/
 						<a href="{{ entityencode(version.disturl ?? '#', true) }}" target="_blank" rel="noreferrer">
 							{{ entityencode(version.distname, true) }} {{ entityencode(version.distversion, true) }} ({{ entityencode(version.distrevision, true) }})</a>
-						{% if (lua_active): %}
-							/ {{ _('Lua compatibility mode active') }}
-						{% endif %}
 					</span>
 				</footer>
 			</main>{# /.fs-main #}
