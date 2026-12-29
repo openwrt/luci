@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2009-06-10 03:40+0200\n"
-"PO-Revision-Date: 2026-12-27 09:11+0000\n"
+"PO-Revision-Date: 2026-12-28 20:09+0000\n"
 "Last-Translator: Hyeonjeong Lee <hayden@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/openwrt/luci/ko/>"
 "\n"
@@ -526,7 +526,7 @@ msgstr "802.11w 연결 SA 쿼리 최대 대기 시간"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2206
 msgid "802.11w Association SA Query retry timeout"
-msgstr "802.11w 연결 SA 쿼리 재시도 최대 대기 시간"
+msgstr "802.11w 연결 SA 쿼리 재시도 대기 시간"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2180
 msgid "802.11w Management Frame Protection"
@@ -534,11 +534,11 @@ msgstr "802.11w 관리 프레임 보호"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2199
 msgid "802.11w maximum timeout"
-msgstr "802.11w 최대 대기 시간"
+msgstr "802.11w 최대 타임아웃"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2206
 msgid "802.11w retry timeout"
-msgstr "802.11w 재시도 대기 시간"
+msgstr "802.11w 재시도 타임아웃"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:771
 msgid "802.3ad LACPDU packet rate"
@@ -4265,7 +4265,6 @@ msgid "Edit IP set"
 msgstr "IP 세트 편집"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:681
-#, fuzzy
 msgid "Edit Match"
 msgstr "매치 편집"
 
@@ -4344,6 +4343,8 @@ msgid ""
 "Either a prefix length hint (e.g. 56) only, whereby the operator selects the "
 "prefix, or specify a prefix also (e.g. %s)"
 msgstr ""
+"통신사에서 접두사를 선택하도록 접두사 길이 힌트 (예: 56)만 지정하세요. "
+"아니면 접두사도 함께 지정하세요 (예: %s)"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/views.js:62
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:809
@@ -4429,7 +4430,7 @@ msgstr "디버그 모드 활성화"
 
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/6in4.js:60
 msgid "Enable HE.net dynamic endpoint update"
-msgstr ""
+msgstr "HE.net 동적 엔드포인트 업데이트를 활성화합니다"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1267
 msgid "Enable IPv6"
@@ -7024,7 +7025,7 @@ msgstr "내부"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:669
 msgid "Internally, these configuration entries are called %s."
-msgstr "내부적으로 이 설정 항목의 명칭은 매치(%s)입니다."
+msgstr "내부적으로 이 설정 항목의 명칭은 %s입니다."
 
 #: protocols/luci-proto-modemmanager/htdocs/luci-static/resources/view/modemmanager/status.js:85
 msgid "International Mobile Station Equipment Identity"
@@ -8141,7 +8142,7 @@ msgstr "제조사"
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:485
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:569
 msgid "Mark VLAN as locally terminated on the bridge"
-msgstr ""
+msgstr "브리지에서 로컬 종료 VLAN으로 표시"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1334
 msgid "Master"
@@ -8153,7 +8154,7 @@ msgstr "마스터 (VLAN)"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:673
 msgid "Match %s, Tag %s, sets a tag of the same name"
-msgstr "매치 %s, 태그 %s로 지정하면, 동일한 이름의 태그가 할당되며"
+msgstr "일치 조건 %s, 태그 %s로 지정하면, 동일한 이름의 태그가 할당되며"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:1092
 msgid "Match Tag"
@@ -8604,6 +8605,9 @@ msgid ""
 "different VLAN than its untagged egress VLAN — a combination that is allowed "
 "by 802.1Q but very rarely intentional."
 msgstr ""
+"이런 경우 대개 포트의 기본 VLAN (PVID)이 Untagged 이그레스 VLAN과 다르게 "
+"설정되어 있음을 의미합니다. 이 조합은 802.1Q에서 허용되지만 의도적인 경우는 "
+"드뭅니다."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/mounts.js:207
 msgid "Mount Point"
@@ -9036,6 +9040,11 @@ msgid ""
 "switch ports. Bridges containing wireless, tunnel, VLAN sub-interfaces or "
 "other virtual members are intentionally excluded."
 msgstr ""
+"스위치 방식 설정에 적합한 브리지를 찾을 수 없습니다. 이 화면에는 VLAN "
+"필터링이 (명시적으로 또는 bridge-vlan 섹션을 통해 암시적으로) 활성화된 "
+"브리지가 필요하며, 멤버 포트가 모두 물리 이더넷 또는 DSA 스위치 포트여야 "
+"합니다. 무선, 터널, VLAN 하위 인터페이스 또는 기타 가상 멤버가 포함된 "
+"브리지는 의도적으로 제외됩니다."
 
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:70
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:203
@@ -9204,7 +9213,7 @@ msgstr "소속 영역 없음"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:161
 msgid "No-op"
-msgstr ""
+msgstr "무동작"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:246
 msgid "Node info"
@@ -10401,7 +10410,7 @@ msgstr "지속적 연결 유지"
 
 #: protocols/luci-proto-openfortivpn/htdocs/luci-static/resources/protocol/openfortivpn.js:149
 msgid "Persistent reconnect interval"
-msgstr ""
+msgstr "지속적 재연결 주기"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:316
 msgid "PersistentKeepAlive setting is invalid"
@@ -13631,6 +13640,8 @@ msgid ""
 "The HE.net endpoint update configuration changed, you must now use the plain "
 "username instead of the user ID!"
 msgstr ""
+"HE.net 엔드포인트 업데이트 설정이 변경되었습니다. 이제 사용자 ID 대신 일반 "
+"사용자 이름을 사용해야 합니다!"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:1033
 msgid "The IP address %h is already used by another static lease"
@@ -14096,6 +14107,9 @@ msgid ""
 "one or more selected ports. No change was made; a port cannot have the same "
 "VLAN as both native and tagged."
 msgstr ""
+"요청한 변경 사항이 선택한 1개 이상 포트의 기존 네이티브 VLAN 할당과 "
+"충돌합니다. 변경 사항이 적용되지 않았습니다. 포트에 동일한 VLAN을 네이티브와 "
+"Tagged로 동시에 지정할 수 없습니다."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/flash.js:147
 msgid "The restore command failed with code %d"
@@ -14337,6 +14351,8 @@ msgid ""
 "This is either the \"Update Key\" configured for the tunnel or the account "
 "password if no update key has been configured"
 msgstr ""
+"터널에 설정된 \"업데이트 키\" 또는 업데이트 키가 설정되지 않은 경우 계정 "
+"비밀번호입니다"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/routes.js:107
 msgid "This is only used if no default route matches the destination gateway"
@@ -14372,6 +14388,8 @@ msgid ""
 "This is the local endpoint address assigned by the tunnel broker, it usually "
 "ends with <code>...:2/64</code>"
 msgstr ""
+"터널 브로커에서 할당한 로컬 엔드포인트 주소입니다. 보통 <code>...:2/64</code>"
+"로 끝납니다"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:344
 msgid "This is the only DHCP server in the local network."
@@ -14379,12 +14397,12 @@ msgstr "로컬 네트워크의 유일한 DHCP 서버로 설정합니다."
 
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/6in4.js:73
 msgid "This is the plain username for logging into the account"
-msgstr ""
+msgstr "계정에 로그인할 때 사용하는 일반 사용자 이름입니다"
 
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/6in4.js:57
 msgid ""
 "This is the prefix routed to you by the tunnel broker for use by clients"
-msgstr ""
+msgstr "클라이언트에서 사용할 수 있도록 터널 브로커에서 라우팅해 주는 접두사입니다"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/protocol/wireguard.js:191
 msgid "This is the prefix routed to you by your provider for use by clients"
@@ -15281,7 +15299,7 @@ msgstr "<em>%s</em> 버튼을 사용하여 새 태그(%s)를 추가하세요."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:675
 msgid "Use the <em>Add</em> Button to add a new %s."
-msgstr "<em>추가</em> 버튼을 사용하여 새 매치(%s)를 추가하세요."
+msgstr "<em>추가</em> 버튼을 사용하여 새 %s를 추가하세요."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:742
 msgid "Use the <em>Add</em> Button to add a new UC."

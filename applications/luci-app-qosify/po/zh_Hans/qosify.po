@@ -7,7 +7,7 @@ msgstr ""
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/openwrt/luciapplicationsqosify/zh_Hans/>\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"PO-Revision-Date: 2026-12-26 07:30+0000\n"
+"PO-Revision-Date: 2026-12-28 13:07+0000\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1318
@@ -55,7 +55,7 @@ msgstr "%s (当前)"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:803
 msgid "%s (from bandwidth)"
-msgstr "%s (来自带宽)"
+msgstr "%s (来自 bandwidth)"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2520
 msgid ""
@@ -144,20 +144,21 @@ msgstr "%s, 已应用。"
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:548
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:557
 msgid "%s: %s \"%s\" is not a class, codepoint or 0-63 — qosify ignores it"
-msgstr "%s: %s \"%s\" 不是类、代码点或 0-63 — qosify 忽略它"
+msgstr "%s: %s \"%s\" 不是类、差分服务编码点或 0-63 — qosify 忽略它"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:545
 msgid ""
 "%s: %s \"%s\" is not a class, codepoint or 0-63 — qosify rejects the whole "
 "config and interface changes are not applied"
 msgstr ""
-"%s: %s \"%s\" 不是类、代码点或 0-63 — qosify 拒绝整个配置，接口更改未应用"
+"%s: %s \"%s\" 不是类、差分服务编码点或 0-63 — qosify 拒绝整个配置，接口更改未"
+"应用"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:554
 msgid ""
 "%s: %s \"%s\" is not a codepoint or 0-63 — qosify drops this class and the "
 "rules using it"
-msgstr "%s: %s \"%s\" 不是代码点或 0-63 — qosify 丢弃该类和使用它的规则"
+msgstr "%s: %s \"%s\" 不是差分服务编码点或 0-63 — qosify 丢弃该类和使用它的规则"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:536
 msgid ""
@@ -180,11 +181,13 @@ msgid ""
 "paste it into a tc command run with sh -c as root"
 msgstr ""
 "%s： %s 只能包含字母、数字、点、下划线和连字符—— 不然 qosify 143d71d (快照) "
-"会丢弃它， 24.10 和 25.12 将它粘贴进 tc 命令，通过 sh-c 以 root 权限运行"
+"会丢弃它， 24.10 和 25.12 将它合并进 tc 命令，通过 sh-c 以 root 权限运行"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:2084
 msgid "%s: multiqueue is set, but %s has one queue, so qosify uses plain cake"
-msgstr "%s： 设置了多队列，但 %s 有一个队列，因此 qosify 使用 plain cake"
+msgstr ""
+"%s： 设置了多队列（multiqueue），但 %s 有一个队列，因此 qosify 使用 plain "
+"cake"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:1215
 msgid "(alias)"
@@ -445,7 +448,7 @@ msgid ""
 "override only when the DSCP field is zero (as described from qosify c698349; "
 "24.10 and 25.12 do not honour it)."
 msgstr ""
-"DSCP 代码点： CS0–CS7, AF11–AF43, EF, VA, NQB, LE, DF （NQB 需要 2026 年 6 月"
+"DSCP 编码点： CS0–CS7, AF11–AF43, EF, VA, NQB, LE, DF （NQB 需要 2026 年 6 月"
 "的 qosify；24.10 和 25.12 没有它）。也接受 0 到 63 的原始值，任何 dscp_* 值也"
 "可以命名一个类。仅在 DSCP 字段为 0 时加上 + 前缀进行覆盖（如 qosify c698349 "
 "所述；24.10 和 25.12 不遵照它）。"
@@ -571,7 +574,7 @@ msgid ""
 "raw value, a codepoint like CS0, or a class name. DNS entries are compared "
 "in the order in which they are specified, using the first matching entry."
 msgstr ""
-"每行包含两个以空格分隔的字段：match 和 dscp。dscp 可以是原始值、代码点（例如 "
+"每行包含两个以空格分隔的字段：match 和 dscp。dscp 可以是原始值、编码点（例如 "
 "CS0）或类名。DNS 条目按照指定的顺序进行比较，使用第一个匹配的条目。"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:842
@@ -1554,7 +1557,7 @@ msgstr "除非 overhead_type 为手动，否则忽略 overhead 和 overhead_enca
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:336
 msgid "overhead_encap \"%s\" is not atm, noatm or ptm — tc refuses the qdisc"
-msgstr "overhead_encap 不是 atm、noatm 或 ptm——tc 拒绝 qdisc"
+msgstr "overhead_encap \"%s\" 不是 atm、noatm 或 ptm——tc 拒绝 qdisc"
 
 #: applications/luci-app-qosify/htdocs/luci-static/resources/view/qosify/main.js:333
 msgid ""
