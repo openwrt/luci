@@ -1,0 +1,73 @@
+{
+	"luci-app-mtun-xd": {
+		"description": "MTUN-XD LuCI frontend. Read-only actions are limited to fixed wrapper executables under /usr/libexec/mtun-xd (status, core state, latency probes) and require ubus file exec/read. panelinfo returns the controller secret and is restricted to write access. Mutating actions (runtime setup, component updates, service start/stop, 80-port exposure) and the tool password are only granted to users with write access. The backend /usr/sbin/mtun-xd is not executable through rpcd file ACLs.",
+		"read": {
+			"ubus": {
+				"file": [
+					"exec",
+					"read"
+				]
+			},
+			"file": {
+				"/usr/libexec/mtun-xd/status": [
+					"exec"
+				],
+				"/usr/libexec/mtun-xd/core-state": [
+					"exec"
+				],
+				"/usr/libexec/mtun-xd/nettest all": [
+					"exec"
+				],
+				"/usr/libexec/mtun-xd/nettest baidu": [
+					"exec"
+				],
+				"/usr/libexec/mtun-xd/nettest google": [
+					"exec"
+				],
+				"/usr/libexec/mtun-xd/nettest github": [
+					"exec"
+				],
+				"/tmp/mtun-xd.log": [
+					"read"
+				],
+				"/tmp/mtun-xd.done": [
+					"read"
+				]
+			}
+		},
+		"write": {
+			"file": {
+				"/usr/libexec/mtun-xd/setup": [
+					"exec"
+				],
+				"/usr/libexec/mtun-xd/update-core": [
+					"exec"
+				],
+				"/usr/libexec/mtun-xd/update-ui": [
+					"exec"
+				],
+				"/usr/libexec/mtun-xd/update-tool": [
+					"exec"
+				],
+				"/usr/libexec/mtun-xd/core-start": [
+					"exec"
+				],
+				"/usr/libexec/mtun-xd/core-stop": [
+					"exec"
+				],
+				"/usr/libexec/mtun-xd/expose-on": [
+					"exec"
+				],
+				"/usr/libexec/mtun-xd/expose-off": [
+					"exec"
+				],
+				"/usr/libexec/mtun-xd/toolpass": [
+					"exec"
+				],
+				"/usr/libexec/mtun-xd/panelinfo": [
+					"exec"
+				]
+			}
+		}
+	}
+}
