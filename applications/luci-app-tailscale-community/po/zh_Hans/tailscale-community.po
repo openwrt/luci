@@ -1,19 +1,19 @@
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
-"PO-Revision-Date: 2026-11-22 12:33+0000\n"
-"Last-Translator: Hosted Weblate user 54392 "
-"<hamburger2048@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-28 07:39+0000\n"
+"Last-Translator: Aethersailor <aethersailor@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/openwrt/luciapplicationstailscale-community/zh_Hans/>\n"
 "Language: zh_Hans\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:70
 msgid "%s failed"
-msgstr "%s 失败了"
+msgstr "%s失败"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:94
 msgid "(Experimental) Reduce Memory Usage"
@@ -21,16 +21,16 @@ msgstr "（实验性）减少内存占用"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:763
 msgid "1. Enable \"Advertise Exit Node\"."
-msgstr "1. 启用 \"通告出口节点\"。"
+msgstr "1. 启用“通告出口节点”。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:745
 msgid "1. Select \"Accept Routes\" (to access remote devices)."
-msgstr "1. 勾选“接受路由”（以访问远程设备）。"
+msgstr "1. 选中“接受路由”（以访问远程设备）。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:764
 msgid ""
 "2. Click \"Auto Configure Firewall\" (it forwards Tailscale traffic to WAN)."
-msgstr "2.单击 \"自动配置防火墙\" (它将 Tailscale 流量转发到 WAN)。"
+msgstr "2. 点击“自动配置防火墙”（此操作会将 Tailscale 流量转发到 WAN）。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:746
 msgid ""
@@ -46,8 +46,7 @@ msgstr "3. 点击“自动配置防火墙”（以允许流量转发）。"
 msgid ""
 "3. In the Tailscale admin console, edit this device under the route settings "
 "and approve it as an Exit Node."
-msgstr ""
-"3. 在 Tailscale 管理控制台中，在路由设置下编辑此设备并将其批准为出口节点。"
+msgstr "3. 在 Tailscale 管理控制台中编辑此设备的路由设置，并批准将其用作出口节点。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:770
 msgid "4. On the client, set this device as its exit node."
@@ -74,8 +73,8 @@ msgid ""
 "Advertise subnet routes behind this device. Select from the detected subnets "
 "below or enter custom routes (comma-separated)."
 msgstr ""
-"通告本设备后方子网的路由。从下方检测到的子网中选择，或输入自定义路由（以逗号"
-"分隔）。"
+"通告经由本设备可达的子网路由。从下方检测到的子网中选择，或输入自定义路由（以"
+"半角逗号分隔）。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:80
 msgid "Allow LAN Access"
@@ -95,7 +94,7 @@ msgstr "允许用户访问 Tailscale"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:230
 msgid "Another firewall reload is already running"
-msgstr "已经在运行另一个防火墙重新加载"
+msgstr "已有其他防火墙重载任务正在运行"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:851
 msgid "Are you sure you want to log out?"
@@ -111,11 +110,11 @@ msgstr "取消"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:894
 msgid "Click Refresh to load logs."
-msgstr "单击刷新加载日志。"
+msgstr "点击“刷新”以加载日志。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:802
 msgid "Click to Log out account on this device."
-msgstr "点击以在本设备上退出登录。"
+msgstr "点击此按钮可在本设备上退出登录。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:781
 msgid "Click to get a login URL for this device."
@@ -132,7 +131,7 @@ msgstr "正在收集数据…"
 msgid ""
 "Configuration committed, reloading network and firewall. This can take a "
 "moment."
-msgstr "配置已提交，正重新加载网络和防火墙。这可能需要一会儿。"
+msgstr "配置已提交，正在重载网络和防火墙。此过程可能需要一些时间。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:715
 msgid "Configuring firewall"
@@ -189,11 +188,12 @@ msgid ""
 "Disable Source NAT (SNAT) for traffic to advertised routes. Most users "
 "should leave this unchecked."
 msgstr ""
-"对发往所通告子网的流量禁用源地址转换（SNAT）。大多数用户应保持此项未勾选。"
+"对经由已通告路由转发的流量禁用源地址转换（SNAT）。建议大多数用户不要选中此项"
+"。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:86
 msgid "Disable Tailscale netfilter auto-configuration (--netfilter-mode=off)."
-msgstr "禁用 Tailscale 网络过滤器自动配置 (--netfilter-mode=off)。"
+msgstr "禁用 Tailscale 对 Netfilter 规则的自动配置（--netfilter-mode=off）。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:85
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:411
@@ -210,7 +210,7 @@ msgstr "断开与 Tailscale 的连接，并使当前节点密钥过期。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:64
 msgid "Empty reply from server"
-msgstr "来自服务前的空回复"
+msgstr "服务器返回了空响应"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:87
 msgid "Enable Peer Relay"
@@ -233,16 +233,16 @@ msgid ""
 "Enable or disable the Tailscale service. Turning it off here stops the "
 "daemon and disables autostart; turning it back on starts it again."
 msgstr ""
-"启用或禁用 Tailscale 服务。在此处关闭它停止 daemon 进程并禁用自启动；恢复开启"
-"将再次启动它。"
+"启用或禁用 Tailscale 服务。在此处禁用服务后，系统会停止守护进程并禁用开机自启"
+"动。重新启用服务后，守护进程会再次启动。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:87
 msgid ""
 "Enable this device as a Peer Relay server. Requires a public IP and an UDP "
 "port open on the router."
 msgstr ""
-"将本设备用作节点中继（Peer Relay）服务器。需要公网 IP 地址，并在路由器上开放"
-"一个 UDP 端口。"
+"在本设备上启用节点中继（Peer Relay）服务器功能。需具备公网 IP 地址，并在路由"
+"器上开放一个 UDP 端口。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:411
 msgid "Enabled"
@@ -305,7 +305,7 @@ msgstr "加载日志失败：%s"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:549
 msgid "Filter peers by name, IP, or OS..."
-msgstr "按名称、IP 或操作系统筛选 peers…"
+msgstr "按主机名、IP 地址或操作系统筛选对端设备…"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:566
 msgid "Filter:"
@@ -317,7 +317,7 @@ msgstr "防火墙模式"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:718
 msgid "Firewall configuration already applied."
-msgstr "已应用防火墙配置。"
+msgstr "此前已应用该防火墙配置。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:219
 msgid "Firewall configuration applied."
@@ -369,8 +369,8 @@ msgid ""
 "It creates the tailscale interface, adds it to a firewall zone, and sets up "
 "forwarding between LAN and Tailscale, plus Tailscale to WAN."
 msgstr ""
-"它创建 tailscale 接口，将它添加到防火墙区域，并设置 LAN 和 Tailscale 间及 "
-"Tailscale 到 WAN 的转发。"
+"此操作会创建 tailscale 接口，将其加入防火墙区域，并配置 LAN 与 Tailscale 之间"
+"的双向转发以及从 Tailscale 到 WAN 的转发。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:278
 msgid "Just now"
@@ -390,7 +390,7 @@ msgstr "留空以使用默认的 Tailscale 控制平面。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:907
 msgid "Loading logs"
-msgstr "正加载日志"
+msgstr "加载日志"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:864
 msgid "Logging out..."
@@ -422,7 +422,7 @@ msgstr "MagicDNS：Tailscale 会覆盖 resolv.conf。"
 msgid ""
 "Masquerading and MSS Clamping (MTU fix) are enabled to keep connections "
 "stable."
-msgstr "启用了伪装和 MSS 固定 (MTU 固定）保持连接稳定。"
+msgstr "已启用 IP 动态伪装和 TCP MSS 钳制（MTU 修正），以保持连接稳定。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:272
 msgid "N/A"
@@ -434,7 +434,7 @@ msgstr "未运行"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:501
 msgid "No matching peer devices found."
-msgstr "未找到匹配的 peer 设备。"
+msgstr "未找到匹配的对端设备。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:462
 msgid "No peer devices found."
@@ -442,7 +442,7 @@ msgstr "未找到对端设备。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:428
 msgid "No tailscale-related logs found."
-msgstr "未找到 tailscale 相关的日志。"
+msgstr "未找到与 Tailscale 相关的日志。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:655
 msgid "None"
@@ -470,7 +470,9 @@ msgstr "OpenWrt 转发"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:85
 msgid "OpenWrt Forward: MagicDNS via dnsmasq forwarding.(Only support ts.net)"
-msgstr "OpenWrt 转发：通过 dnsmasq 转发使用 MagicDNS（仅支持 ts.net）"
+msgstr ""
+"OpenWrt 转发：通过 dnsmasq 转发 DNS 查询以使用 MagicDNS。（仅支持 ts.net 域名"
+"）"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:62
 msgid "Operation"
@@ -480,7 +482,7 @@ msgstr "操作"
 msgid ""
 "Optional: Specify a custom control server URL (e.g., a Headscale instance, "
 "%s)."
-msgstr "可选：指定自定义控制服务器的 URL（例如 Headscale 实例的地址：%s）。"
+msgstr "可选：指定自定义控制服务器的 URL，例如 Headscale 实例的地址（%s）。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:795
 msgid ""
@@ -531,7 +533,7 @@ msgstr "正在请求 Tailscale 登录 URL…请稍候。"
 msgid ""
 "Select an exit node from the list. If enabled, Allow LAN Access is enabled "
 "implicitly."
-msgstr "从列表中选择出口节点。启用后，将自动允许访问本地局域网。"
+msgstr "从列表中选择出口节点。启用出口节点后，系统会自动启用“允许访问本地局域网”。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:77
 msgid ""
@@ -617,7 +619,8 @@ msgid ""
 "The Tailscale to WAN forwarding is what lets clients send their internet "
 "traffic through this device as an Exit Node."
 msgstr ""
-"Tailscale 到 WAN 转发让客户端通过作为出口节点的此设备发送它们的互联网流量。"
+"启用从 Tailscale 到 WAN 的转发后，客户端即可将本设备用作出口节点，通过它发送"
+"互联网流量。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:822
 msgid "This can take up to 30 seconds."
@@ -632,7 +635,7 @@ msgstr "此操作将断开本设备与您的 Tailnet 的连接，您需要重新
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:203
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:254
 msgid "Timed out waiting for the firewall reload"
-msgstr "防火墙重载等待超时"
+msgstr "等待防火墙重载超时"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:647
 msgid ""
@@ -661,13 +664,13 @@ msgstr "启用后，将阻止来自 Tailscale 网络的所有入站连接。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:80
 msgid "When using the exit node, access to the local LAN is allowed."
-msgstr "使用出口节点时，允许本设备访问本地局域网。"
+msgstr "使用出口节点时，允许访问本设备所在的局域网。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:702
 msgid ""
 "You have unapplied changes. Save & Apply them first so the firewall matches "
 "the form."
-msgstr "已经取消应用更改。先保存并应用它们以便防火墙匹配类型。"
+msgstr "您有尚未应用的更改。请先点击“保存并应用”，使防火墙配置与表单中的设置一致。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:748
 msgid ""
@@ -678,7 +681,7 @@ msgstr "【重要】登录 Tailscale 管理控制台，手动启用本设备的�
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:771
 msgid ""
 "[Important] Step 3 cannot be done here: it needs your Tailscale account."
-msgstr "[重要] 不能在此处完成步骤 3：它需要你的 Tailscale 账户。"
+msgstr "【重要】无法在此处完成第 3 步，因为该步骤需要使用您的 Tailscale 账户。"
 
 #: applications/luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:281
 msgid "ago"
