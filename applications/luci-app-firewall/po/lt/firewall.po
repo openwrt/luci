@@ -13,7 +13,7 @@ msgstr ""
 "(n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 2026.9.dev0\n"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:48
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:49
 msgid ""
 "%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
 "<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
@@ -43,11 +43,15 @@ msgstr ""
 "bet kokį padejėją, įskyrus &quot;%{helper.name}&quot;\">%{helper.val}</var>:"
 "<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:460
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:433
 msgid "-- add IP --"
 msgstr "-- Pridėti IP --"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:518
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:492
+msgid "-- add MAC --"
+msgstr "-- Pridėti „MAC“ --"
+
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:492
 msgid "-- add MAC or MAC range --"
 msgstr ""
 
@@ -59,7 +63,7 @@ msgstr "0-is"
 msgid "1024"
 msgstr "1024"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:122
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:127
 msgid ""
 "<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
 msgstr ""
@@ -70,7 +74,7 @@ msgstr ""
 msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
 msgstr "<var data-tooltip=\"ACCEPT\">Neleisti išteklio perrašymo</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:89
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:94
 msgid ""
 "<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
 "{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
@@ -78,14 +82,14 @@ msgstr ""
 "<var data-tooltip=\"DNAT\">Persiųsti</var> į %{dest}%{dest_ip? IP <var>%"
 "{dest_ip}</var>}%{dest_port? prievadas <var>%{dest_port}</var>}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:119
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:124
 msgid ""
 "<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
 msgstr ""
 "<var data-tooltip=\"DROP\">Mesti/Šalinti</var> %{src?%{dest?"
 "forward:input}:output}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:137
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:142
 msgid ""
 "<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
 "</var>"
@@ -93,7 +97,7 @@ msgstr ""
 "<var data-tooltip=\"DSCP\">Priskirti „DSCP“</var> classification <var>%"
 "{set_dscp}</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:131
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:136
 msgid ""
 "<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
 "{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
@@ -101,7 +105,7 @@ msgstr ""
 "<var data-tooltip=\"HELPER\">Priskirti „conntrack“</var> helper <var%"
 "{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:134
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:139
 msgid ""
 "<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
 "{set_mark?:%{set_xmark}}</var>"
@@ -114,7 +118,7 @@ msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
 msgstr ""
 "<var data-tooltip=\"MASQUERADE\">Automatiškai perrašyti</var> IP šaltinį"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:128
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:133
 msgid ""
 "<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
 "forward:input}:output}"
@@ -122,7 +126,7 @@ msgstr ""
 "<var data-tooltip=\"NOTRACK\">Nesekti</var> %{src?%{dest?"
 "forward:input}:output}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:125
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:130
 msgid ""
 "<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
 msgstr ""
@@ -137,23 +141,23 @@ msgstr ""
 "<var data-tooltip=\"SNAT\">Statistiškai perrašyti</var> į šaltinį %{snat_ip?"
 "IP <var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:309
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:298
 msgid "A rewrite IP must be specified!"
 msgstr "Turi būti nurodytas perrašymo IP!"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:295
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:284
 msgid "ACCEPT - Disable address rewriting"
 msgstr "PRIIMTI – išjungti adreso perrašymą"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:226
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:223
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:411
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:207
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:290
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:219
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:222
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:413
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:195
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:278
 msgid "Action"
 msgstr "Veiksmas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:335
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:341
 msgid ""
 "Additional raw <em>iptables</em> arguments to classify zone destination "
 "traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
@@ -163,7 +167,7 @@ msgstr ""
 "zonos paskirties srautą, pvz. „<code>-p tcp --dport 443</code>“, kad "
 "atitiktų tik išsiunčiamą „HTTPS“ srautą."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:325
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:331
 msgid ""
 "Additional raw <em>iptables</em> arguments to classify zone source traffic, "
 "e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
@@ -172,7 +176,7 @@ msgstr ""
 "klasifikuoti, pvz. „<code>-p tcp --sport 443</code>“, kad atitiktų tik "
 "atvykstantį „HTTPS“ srautą."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:111
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:116
 msgid "Address family, Internal IP address must match"
 msgstr "Adresų „šeima“, vidinis IP adresas turi atitikti"
 
@@ -184,33 +188,33 @@ msgstr ""
 "Adresų „šeima“, šaltinio adresas, paskirties adresas, perrašymo IP adresas "
 "turi atitikti"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:164
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:186
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:185
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:157
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:185
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:173
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:113
 msgid "Advanced Settings"
 msgstr "Pažangūs nustatymai"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:284
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:290
 msgid "Allow \"invalid\" traffic"
 msgstr "Leisti „techniškai neveikiančiai“ veiklai"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:398
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:404
 msgid "Allow forward from <em>source zones</em>:"
 msgstr "Leisti perleidimą iš <em>išteklio zonų</em>:"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:357
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:363
 msgid "Allow forward to <em>destination zones</em>:"
 msgstr "Leisti perleidimą į <em>paskirties zonas</em>:"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:549
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:517
 msgid "Any"
 msgstr "Bet koks"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:488
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:504
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:357
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:373
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:490
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:506
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:346
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:362
 msgid "Any day"
 msgstr "Bet kokią dieną"
 
@@ -229,15 +233,15 @@ msgstr ""
 msgid "Apply the given DSCP class or value to established connections."
 msgstr "Taikyti nurodyta „DSCP“ klasę arba reikšmę užmegztiems ryšiams."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:440
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:442
 msgid "Assign the specified connection tracking helper to matched traffic."
 msgstr "Priskirti nurodytą ryšio sekimo pagelbiklį atitinkančiam srautui."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:287
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:293
 msgid "Automatic helper assignment"
 msgstr "Automatinis pagelbiklio paskyrimas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:287
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:293
 msgid ""
 "Automatically assign conntrack helpers based on traffic protocol and port"
 msgstr ""
@@ -253,7 +257,7 @@ msgstr "Komentuoti"
 msgid "Conntrack Settings"
 msgstr "„Conntrack“ nustatymai"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:291
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:297
 msgid "Conntrack helpers"
 msgstr "„Conntrack“ pagelbikliai"
 
@@ -261,7 +265,7 @@ msgstr "„Conntrack“ pagelbikliai"
 msgid "Contents have been saved."
 msgstr "Tūriniai buvo išsaugoti."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:697
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:665
 msgid "Continue"
 msgstr "Tęsti"
 
@@ -269,15 +273,15 @@ msgstr "Tęsti"
 msgid "Counters"
 msgstr "Rodikliai"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:232
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:238
 msgid "Covered devices"
 msgstr "Įtraukti/Apgaubti įrenginiai"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:185
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:192
 msgid "Covered networks"
 msgstr "Įtraukti/Apgaubti tinklai"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:237
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:243
 msgid "Covered subnets"
 msgstr "Įtraukti/Apgaubti potinkliai"
 
@@ -296,7 +300,7 @@ msgstr ""
 "kiekvieno užkardo paleidimo iš naujo, iškart po to, kai įkeliamas "
 "numatytasis taisyklių rinkinys."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:422
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:424
 msgid "DSCP classification"
 msgstr "„DSCP“ klasifikacija"
 
@@ -308,25 +312,25 @@ msgstr "„DSCP“ žymė"
 msgid "DSCP mark required"
 msgstr "„DSCP“ žymė reikalinga"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:402
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:273
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:404
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:261
 msgid "Destination address"
 msgstr "Paskirties/Kelionės tikslo adresas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:404
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:281
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:406
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:269
 msgid "Destination port"
 msgstr "Paskirties/Kelionės tikslo prievadas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:396
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:398
 msgid "Destination zone"
 msgstr "Paskirties/Kelionės tikslo zona"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:268
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:267
 msgid "Device name"
 msgstr "Įrenginio pavadinimas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:284
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:290
 msgid ""
 "Do not install extra rules to reject forwarded traffic with conntrack state "
 "<em>invalid</em>. This may be required for complex asymmetric route setups."
@@ -339,13 +343,13 @@ msgstr ""
 msgid "Drop invalid packets"
 msgstr "Mesti/Šalinti netinkamus paketus"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:234
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:229
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:213
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:227
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:228
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:201
 msgid "Enable"
 msgstr "Įjungti/Įgalinti"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:308
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:300
 msgid "Enable NAT Loopback"
 msgstr "Įjungti/Įgalinti „NAT Loopback“"
 
@@ -353,14 +357,14 @@ msgstr "Įjungti/Įgalinti „NAT Loopback“"
 msgid "Enable SYN-flood protection"
 msgstr "Įjungti/Įgalinti „SYN-flood“ apsauga"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:350
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:470
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:343
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:297
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:342
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:472
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:332
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:303
 msgid "Enable logging"
 msgstr "Įjungti/Įgalinti žurnalinimą"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:170
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:177
 msgid ""
 "Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
 "outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
@@ -370,7 +374,7 @@ msgstr ""
 "išsiunčiamam srautui šitoje zonoje. Tai tipiškai įjungiama/įgalinima "
 "<em>„wan“</em> zonoje."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:244
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:250
 msgid ""
 "Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
 "outbound traffic on this zone."
@@ -394,25 +398,25 @@ msgstr ""
 msgid "Expecting: %s"
 msgstr "Tikimasi: „%s“"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:291
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:297
 msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
 msgstr "Aiškiai pasirenka leistinus ryšio sekimo pagelbiklius zonos srautui"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:276
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:268
 msgid "External IP address"
 msgstr "Išorinis IP adresas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:281
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:273
 msgid "External port"
 msgstr "Išorinis prievadas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:359
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:479
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:347
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:351
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:481
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:336
 msgid "Extra arguments"
 msgstr "Papildomi argumentai"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:335
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:341
 msgid "Extra destination arguments"
 msgstr "Papildomi paskirties/kelionės tikslo argumentai"
 
@@ -420,7 +424,7 @@ msgstr "Papildomi paskirties/kelionės tikslo argumentai"
 msgid "Extra iptables arguments"
 msgstr "Papildomi „iptables“ argumentai"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:325
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:331
 msgid "Extra source arguments"
 msgstr "Papildomi išteklio argumentai"
 
@@ -440,15 +444,15 @@ msgstr "Užkarda - Atskiros/Pasirinktinės taisyklės"
 msgid "Firewall - IP sets"
 msgstr "Užkarda – IP rinkiniai"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:174
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:162
 msgid "Firewall - NAT Rules"
 msgstr "Užkarda - „NAT“ taisyklės"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:153
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:146
 msgid "Firewall - Port Forwards"
 msgstr "Užkarda – Prievadų persiuntimas/-ai"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:175
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:174
 msgid "Firewall - Traffic Rules"
 msgstr "Užkarda - Srauto taisyklės"
 
@@ -456,7 +460,7 @@ msgstr "Užkarda - Srauto taisyklės"
 msgid "Firewall - Zone Settings"
 msgstr "Užkarda - Zonų nustatymai"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:690
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:658
 msgid "Firewall configuration migration"
 msgstr "Užkardos konfigūracijos migracija"
 
@@ -485,8 +489,8 @@ msgstr ""
 "tooltip=\"Mask „fwmark“ reikšmę su %{mark.mask} before compare.\"}}>%"
 "{mark.val}</var>}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:494
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:363
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:496
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:352
 msgid "Friday"
 msgstr "Penktadienis"
 
@@ -504,7 +508,7 @@ msgstr ""
 "prievadas %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Sutapatinti "
 "prievadus įskyrus %{item.val}.\"}>%{item.ival}</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:64
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:65
 msgid ""
 "From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
 "{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
@@ -524,7 +528,7 @@ msgstr ""
 "{item.val}%{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? "
 "data-tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:52
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:53
 msgid ""
 "From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
 "tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
@@ -543,9 +547,9 @@ msgstr ""
 "{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
 "{item.ival}</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:163
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:185
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:184
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:156
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:184
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:172
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:39
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:112
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:17
@@ -588,22 +592,22 @@ msgstr "IP(dgs.)/Tinklai/„MACs“"
 msgid "IPv4"
 msgstr "IPv4 – Interneto protokolo versija 4"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:169
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:176
 msgid "IPv4 Masquerading"
 msgstr "Privataus IP į viešojo IP konvertavimas su IPv4"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:193
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:186
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:68
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:279
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:222
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:257
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:278
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:210
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:263
 msgid "IPv4 and IPv6"
 msgstr "IPv4 ir IPv6"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:194
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:280
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:223
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:258
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:187
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:279
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:211
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:264
 msgid "IPv4 only"
 msgstr "Tik IPv4"
 
@@ -611,18 +615,18 @@ msgstr "Tik IPv4"
 msgid "IPv6"
 msgstr "IPv6"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:243
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:249
 msgid "IPv6 Masquerading"
 msgstr "IPv6 privataus IP į viešojo IP konvertavimas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:195
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:281
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:224
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:259
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:188
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:280
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:212
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:265
 msgid "IPv6 only"
 msgstr "Tik IPv6"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:251
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:250
 msgid "Inbound device"
 msgstr "Atvykstantis įrenginys"
 
@@ -630,7 +634,7 @@ msgstr "Atvykstantis įrenginys"
 msgid "Include File"
 msgstr "Įtraukti failą"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:40
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:41
 msgid ""
 "Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
 "<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
@@ -660,24 +664,24 @@ msgid "Initial Hash Size"
 msgstr "Pradinis maišos dydis"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:60
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:150
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:157
 msgctxt "firewall input"
 msgid "Input"
 msgstr "Įvestis"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:294
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:286
 msgid "Internal IP address"
 msgstr "Vidinis IP adresas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:299
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:291
 msgid "Internal port"
 msgstr "Vidinis prievadas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:289
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:281
 msgid "Internal zone"
 msgstr "Vidinė zona"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:152
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:159
 msgid "Intra zone forward"
 msgstr "Tarpzoninis persiuntimas"
 
@@ -697,9 +701,9 @@ msgstr "Neteisingas rinkinio pavadinimas"
 msgid "Limit burst"
 msgstr "Apriboti pliūpsnius"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:353
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:473
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:312
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:345
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:475
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:318
 msgid "Limit log messages"
 msgstr "Riboti žurnalo pranešimus"
 
@@ -707,16 +711,16 @@ msgstr "Riboti žurnalo pranešimus"
 msgid "Limit matching"
 msgstr "Apriboti atitikimą"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:80
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:97
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:85
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:102
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:75
 msgid ""
 "Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
 "<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
 msgstr ""
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:177
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:251
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:184
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:257
 msgid "Limited masquerading enabled"
 msgstr "Įjungtas ribotas privataus IP į viešojo IP konvertavimas"
 
@@ -726,33 +730,33 @@ msgid ""
 "packets exceeding the rate."
 msgstr ""
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:297
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:303
 msgid "Log matched packets on the selected tables to syslog."
 msgstr "Žurnalinti atitiktus paketus pasirinktose lentelėse į – „syslog“."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:350
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:470
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:343
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:342
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:472
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:332
 msgid "Log matched packets to syslog."
 msgstr "Žurnalinti atitiktus paketus į – „syslog“."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:313
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:305
 msgid "Loopback source IP"
 msgstr "IP ciklo grįžimo šaltinis"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:294
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:283
 msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
 msgstr ""
 "„MASQUERADE“ – Automatiškai perrašyti į išsiunčiamos sąsajos IP (privatus IP "
 "į viešąjį IP)"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:182
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:189
 msgid "MSS clamping"
 msgstr "„MSS“ prispaudimas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:215
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:212
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:196
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:208
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:211
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:184
 msgid "Match"
 msgstr "Atitikti"
 
@@ -760,42 +764,42 @@ msgstr "Atitikti"
 msgid "Match DSCP"
 msgstr "Atitikti „DSCP“"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:292
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:291
 msgid "Match ICMP type"
 msgstr "Atitikti „ICMP“ tipą"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:248
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:247
 msgid "Match device"
 msgstr "Atitikti įrenginį"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:274
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:262
 msgid "Match forwarded traffic directed at the given IP address."
 msgstr "Atitikti peradresuotą srautą, nukreiptą nurodytu IP adresu."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:282
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:270
 msgid ""
 "Match forwarded traffic directed at the given destination port or port range."
 msgstr ""
 "Atitikti persiųstą srautą, nukreiptą į nurodytą paskirties prievadą arba "
 "prievado diapazoną."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:257
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:245
 msgid "Match forwarded traffic from this IP or range."
 msgstr "Atitikti persiųstą srautą iš šio IP arba diapazono."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:265
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:253
 msgid ""
 "Match forwarded traffic originating from the given source port or port range."
 msgstr ""
 "Atitikti persiųstą srautą, kilusį iš nurodyto šaltinio prievado arba "
 "prievadų diapazono."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:328
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:447
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:320
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:449
 msgid "Match helper"
 msgstr "Atitikti pagelbiklį"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:282
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:274
 msgid ""
 "Match incoming traffic directed at the given destination port or port range "
 "on this host"
@@ -807,8 +811,8 @@ msgstr ""
 msgid "Match mark"
 msgstr "Atitiktį žymę"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:328
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:447
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:320
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:449
 msgid "Match traffic using the specified connection tracking helper."
 msgstr "Atitikti srautą naudodami nurodytą ryšio sekimo pagelbiklį."
 
@@ -816,7 +820,7 @@ msgstr "Atitikti srautą naudodami nurodytą ryšio sekimo pagelbiklį."
 msgid "Matches a specific firewall mark or a range of different marks."
 msgstr "Atitinka savitą užkardos žymę arba daugybę skirtingų žymių."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:334
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:323
 msgid "Matches forwarded traffic using the specified outbound network device."
 msgstr ""
 "Atitinka persiųstą srautą naudojant nurodytą išsiunčiamo tinklo įrenginį."
@@ -841,22 +845,22 @@ msgstr ""
 "Maksimalus pradinis paketų skaičius: šis skaičius įkraunamas vienu kaskart, "
 "kai nepasiekiama aukščiau nurodyta riba, iki šio skaičiaus."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:490
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:359
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:492
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:348
 msgid "Monday"
 msgstr "Pirmadienis"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:500
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:369
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:502
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:358
 msgid "Month Days"
 msgstr "Mėnesis/Mėnuo, dienos"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:177
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:165
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:44
 msgid "NAT Rules"
 msgstr "„NAT“ taisyklės"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:175
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:163
 msgid ""
 "NAT rules allow fine grained control over the source IP to use for outbound "
 "or forwarded traffic."
@@ -864,11 +868,11 @@ msgstr ""
 "„NAT“ taisyklės leidžia tiksliai valdyti šaltinio IP, kurią galima naudoti "
 "išsiunčiamam arba persiunčiamam srautui."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:185
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:178
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:42
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:52
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:208
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:192
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:207
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:180
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:128
 msgid "Name"
 msgstr "Pavadinimas"
@@ -885,19 +889,19 @@ msgstr "Joks (-ia/-ie/-ios)"
 msgid "Not fully compatible with QoS/SQM."
 msgstr "Nepilnai suderinamas su „QoS“/„SQM“."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:277
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:269
 msgid "Only match incoming traffic directed at the given IP address."
 msgstr "Atitikti tik įeinantį srautą, nukreiptą nurodytu IP adresu."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:258
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:251
 msgid "Only match incoming traffic from these MACs."
 msgstr "Atitikti tik įeinantį srautą iš šių „MAC“ adresų."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:263
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:255
 msgid "Only match incoming traffic from this IP or range."
 msgstr "Atitikti tik įeinantį srautą iš šio IP arba diapazono."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:268
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:260
 msgid ""
 "Only match incoming traffic originating from the given source port or port "
 "range on the client host"
@@ -905,17 +909,17 @@ msgstr ""
 "Atitikti tik gaunamą srautą, kilusį iš nurodyto šaltinio prievado arba "
 "prievadų diapazono kliento skleidėjo/vedėjo"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:252
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:333
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:251
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:322
 msgid "Outbound device"
 msgstr "Išsiunčiamasis įrenginys"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:249
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:237
 msgid "Outbound zone"
 msgstr "Išsiunčiamoji zona"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:61
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:151
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:158
 msgctxt "firewall output"
 msgid "Output"
 msgstr "Išvestis"
@@ -937,13 +941,13 @@ msgstr ""
 "net, set</code>.<br />“ Krypties priešdėliai yra pasirenkami.„<br />“ "
 "*Pastaba: duomenų tipas „<code>set</code>“ yra nepalaikomas per „fw4“."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:360
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:480
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:348
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:352
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:482
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:337
 msgid "Passes additional arguments to iptables. Use with care!"
 msgstr "Perduoda papildomus argumentus į „iptables“. Naudokite atsargiai!"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:322
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:328
 msgid ""
 "Passing raw iptables arguments to source and destination traffic "
 "classification rules allows to match packets based on other criteria than "
@@ -963,12 +967,12 @@ msgstr ""
 "Kelias į „CIDR“ (dgs.) failą , potinklius, skleidėjų/vedėjų IP (dgs.) ir kt."
 "<br />"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:156
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:149
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:26
 msgid "Port Forwards"
 msgstr "Prievadų persiuntimai"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:154
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:147
 msgid ""
 "Port forwarding allows remote computers on the Internet to connect to a "
 "specific computer or service within the private LAN."
@@ -981,20 +985,20 @@ msgstr ""
 msgid "Port range"
 msgstr "Prievadų diapazono pasiekiamumas/numatomas apribojimas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:239
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:288
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:245
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:232
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:287
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:233
 msgid "Protocol"
 msgstr "Protokolas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:300
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:292
 msgid ""
 "Redirect matched incoming traffic to the given port on the internal host"
 msgstr ""
 "Peradresuoti suderintą gaunamą srautą į nurodytą vidinio skleidėjo/vedėjo "
 "prievadą"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:295
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:287
 msgid "Redirect matched incoming traffic to the specified internal host"
 msgstr ""
 "Peradresuoti atitinkantį gaunamą srautą į nurodytą vidinį skleidėją/vedėją"
@@ -1003,7 +1007,7 @@ msgstr ""
 msgid "Refer To External Set"
 msgstr "Žr. Išorinis rinkinys"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:322
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:314
 msgid "Reflection zones"
 msgstr "Atspindžio zonos"
 
@@ -1011,40 +1015,40 @@ msgstr "Atspindžio zonos"
 msgid "Requires hardware NAT support."
 msgstr "Reikalingas techninės įrangos „NAT“ palaikymas."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:273
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:279
 msgid "Restrict Masquerading to given destination subnets"
 msgstr ""
 "Apriboti privataus IP į viešojo IP konvertavimą nurodytais paskirties "
 "potinkliais"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:262
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:268
 msgid "Restrict Masquerading to given source subnets"
 msgstr ""
 "Apriboti privataus IP į viešojo IP konvertavimą nurodytais šaltinio "
 "potinkliais"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:190
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:276
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:219
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:256
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:183
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:275
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:207
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:262
 msgid "Restrict to address family"
 msgstr "Apriboti į adreso „šeimą“"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:300
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:289
 msgid "Rewrite IP address"
 msgstr "Perrašyti IP adresą"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:301
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:290
 msgid "Rewrite matched traffic to the specified source IP address."
 msgstr "Perrašyti suderintą srautą į nurodytą šaltinio IP adresą."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:315
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:304
 msgid "Rewrite matched traffic to the specified source port or port range."
 msgstr ""
 "Perrašyti suderintą srautą į nurodytą šaltinio prievadą arba prievado "
 "diapazoną."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:314
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:303
 msgid "Rewrite port"
 msgstr "Perrašyti prievadą"
 
@@ -1052,12 +1056,12 @@ msgstr "Perrašyti prievadą"
 msgid "Routing/NAT Offloading"
 msgstr "Kelvados/„NAT“ iškrovos perkėlimas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:293
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:282
 msgid "SNAT - Rewrite to specific source IP or port"
 msgstr "„SNAT“ – perrašyti į savito šaltinio IP arba prievadą"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:495
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:364
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:497
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:353
 msgid "Saturday"
 msgstr "Šeštadienis"
 
@@ -1084,11 +1088,12 @@ msgstr ""
 msgid "Software flow offloading"
 msgstr "Taikomosios įrangos srauto iškrovos perkėlimas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:262
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:254
 msgid "Source IP address"
 msgstr "IP adreso šaltinis"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:257
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:250
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:388
 msgid "Source MAC address"
 msgstr "Šaltinio „MAC“ adresas"
 
@@ -1096,23 +1101,23 @@ msgstr "Šaltinio „MAC“ adresas"
 msgid "Source MAC address (range)"
 msgstr ""
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:387
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:256
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:389
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:244
 msgid "Source address"
 msgstr "Šaltinio adresas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:267
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:389
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:264
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:259
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:391
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:252
 msgid "Source port"
 msgstr "Šaltinio prievadas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:243
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:371
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:236
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:370
 msgid "Source zone"
 msgstr "Šaltinio zona"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:269
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:268
 msgid ""
 "Specifies whether to tie this traffic rule to a specific inbound or outbound "
 "network device."
@@ -1120,29 +1125,29 @@ msgstr ""
 "Nurodoma, ar susieti šią srauto taisyklę su savitu atvykstančiu ar "
 "išsiunčiamu tinklo įrenginiu."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:313
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:305
 msgid ""
 "Specifies whether to use the external or the internal IP address for "
 "reflected traffic."
 msgstr "Nurodo, ar atspindėtam srautui naudoti išorinį ar vidinį IP adresą."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:519
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:388
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:521
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:377
 msgid "Start Date (yyyy-mm-dd)"
 msgstr "Pradžios data (Metai-Mėnuo-Diena/pvz:1990-03-11)"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:511
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:380
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:513
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:369
 msgid "Start Time (hh:mm:ss)"
 msgstr "Pradėti laiką (val:min:sek)"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:523
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:392
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:525
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:381
 msgid "Stop Date (yyyy-mm-dd)"
 msgstr "Pabaigos data (Metai-Mėnuo-Diena/pvz:1993-08-31)"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:515
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:384
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:517
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:373
 msgid "Stop Time (hh:mm:ss)"
 msgstr "Stabdyti laiką (val:min:sek)"
 
@@ -1150,12 +1155,12 @@ msgstr "Stabdyti laiką (val:min:sek)"
 msgid "Storage Method"
 msgstr "Talpos metodas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:489
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:358
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:491
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:347
 msgid "Sunday"
 msgstr "Sekmadienis"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:691
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:659
 msgid ""
 "The existing firewall configuration needs to be changed for LuCI to function "
 "properly."
@@ -1169,8 +1174,8 @@ msgid ""
 "traffic flow."
 msgstr "Užkarda sukuria zonas tinklo sąsajose, kad valdytų tinklo srautą."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:228
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:353
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:234
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:359
 msgid ""
 "The options below control the forwarding policies between this zone (%s) and "
 "other zones. <em>Destination zones</em> cover forwarded traffic "
@@ -1186,6 +1191,10 @@ msgstr ""
 "<em>vienakryptė</em>, pvz. persiuntimas iš „LAN“ į „WAN“ taip pat "
 "<em>nereiškia</em> leidimo persiųsti iš „WAN“ į „LAN“."
 
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:136
+msgid "The zone name is already used by another zone"
+msgstr ""
+
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:124
 msgid ""
 "This section defines common properties of %q. The <em>input</em> and "
@@ -1200,22 +1209,22 @@ msgstr ""
 "politikos persiuntimo srautą tarp skirtingų tinklų zonos viduje. "
 "<em>Padengti tinklai</em> nurodo, kurie galimi tinklai yra šios zonos nariai."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:493
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:362
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:495
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:351
 msgid "Thursday"
 msgstr "Ketvirtadienis"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:187
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:186
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:186
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:174
 msgid "Time Restrictions"
 msgstr "Laiko ribojimai"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:527
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:396
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:529
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:385
 msgid "Time in UTC"
 msgstr "Laikas pagal GMT"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:243
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:242
 msgid "Time restrictions are enabled for this rule"
 msgstr "Laiko ribojimai yra įgalinti šiai taisyklei"
 
@@ -1223,7 +1232,7 @@ msgstr "Laiko ribojimai yra įgalinti šiai taisyklei"
 msgid "Timeout"
 msgstr "Pasibaigusios užklausos laikas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:77
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:82
 msgid ""
 "To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
 "%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
@@ -1251,7 +1260,7 @@ msgstr ""
 "prievadas %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Sutapatinti "
 "prievadus įskyrus %{item.val}.\"}>%{item.ival}</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:61
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:66
 msgid ""
 "To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
 "tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
@@ -1263,16 +1272,16 @@ msgstr ""
 "%{dest_port?, prievadas %{dest_port#%{next?, }<var%{item.inv? data-"
 "tooltip=\"Sutapatinti prievadus įskyrus %{item.val}.\"}>%{item.ival}</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:440
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:442
 msgid "Tracking helper"
 msgstr "Sekimo pagalbininkas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:178
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:177
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:35
 msgid "Traffic Rules"
 msgstr "Srauto taisyklės"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:176
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:175
 msgid ""
 "Traffic rules define policies for packets travelling between different "
 "zones, for example to reject traffic between certain hosts or to open WAN "
@@ -1282,8 +1291,8 @@ msgstr ""
 "politiką (pavyzdžiui, atmesti srautą tarp tam tikrų skleidėjų/vedėjų arba "
 "atidaryti maršrutizatoriaus „WAN“ prievadus)."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:491
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:360
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:493
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:349
 msgid "Tuesday"
 msgstr "Antradienis"
 
@@ -1299,23 +1308,23 @@ msgstr ""
 "Vienetas: sekundės. Numatytas <code>0</code>, reiškią, kad įvestis yra "
 "pridėtas visam laikui į rinkinį.<br />Maksimalus: 2147483 sekundės."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:343
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:462
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:335
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:464
 msgid "Unknown or not installed conntrack helper \"%s\""
 msgstr "Nežinomas arba neįdiegtas „conntrack“ pagelbiklis „%s“"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:189
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:193
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:177
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:181
 msgid "Unnamed NAT"
 msgstr "Nepavadintas „NAT“"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:171
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:186
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:164
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:179
 msgid "Unnamed forward"
 msgstr "Nepavadintas persiuntimas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:194
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:209
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:193
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:208
 msgid "Unnamed rule"
 msgstr "Nepavadinta taisyklė"
 
@@ -1327,11 +1336,11 @@ msgstr "Nepavadintas rinkinys"
 msgid "Unnamed zone"
 msgstr "Nepavadinta zona"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:595
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:563
 msgid "Unrecognized protocol"
 msgstr "Neatpažintas protokolas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:692
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:660
 msgid ""
 "Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
 "be converted to \"nat\" sections and the firewall will be restarted to apply "
@@ -1341,21 +1350,21 @@ msgstr ""
 "konvertuojamos į „nat“ skiltis, o užkarda bus paleista iš naujo, kad būtų "
 "pritaikyta atnaujinta konfigūracija."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:317
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:309
 msgid "Use external IP address"
 msgstr "Naudoti išorinį IP adresą"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:316
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:308
 msgid "Use internal IP address"
 msgstr "Naudoti vidinį IP adresą"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:249
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:377
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:324
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:242
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:376
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:313
 msgid "Use ipset"
 msgstr "Naudoti „ipset“"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:232
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:238
 msgid ""
 "Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
 "network devices."
@@ -1363,7 +1372,7 @@ msgstr ""
 "Naudoti šią parinktį, jei norite klasifikuoti zonos srautą pagal "
 "neapdorotus, ne<em>„uci“</em> valdomus tinklo įrenginius."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:237
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:243
 msgid ""
 "Use this option to classify zone traffic by source or destination subnet "
 "instead of networks or devices."
@@ -1375,17 +1384,17 @@ msgstr ""
 msgid "Valid firewall mark required"
 msgstr "Reikalinga galiojanti užkardos žymė"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:492
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:361
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:494
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:350
 msgid "Wednesday"
 msgstr "Trečiadienis"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:484
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:353
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:486
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:342
 msgid "Week Days"
 msgstr "Savaitės dienos"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:421
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:423
 msgid "XOR firewall mark"
 msgstr "„XOR“ užkardos žymė"
 
@@ -1401,7 +1410,7 @@ msgstr "Jūsų įrenginyje neveikia „firewall4“."
 msgid "Your device runs firewall4."
 msgstr "Jūsų įrenginyje veikia „firewall4“."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:142
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:149
 msgid "Zone ⇒ Forwards"
 msgstr "Zona ⇒ Perleidimai"
 
@@ -1409,7 +1418,7 @@ msgstr "Zona ⇒ Perleidimai"
 msgid "Zones"
 msgstr "Zonos"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:322
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:314
 msgid ""
 "Zones from which reflection rules shall be created. If unset, only the "
 "destination zone is used."
@@ -1417,50 +1426,50 @@ msgstr ""
 "Zonos, iš kurių turi būti kuriamos atspindžio taisyklės. Jei nenustatyta, "
 "bus naudojama tik paskirties zona."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:416
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:418
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:68
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:158
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:165
 msgid "accept"
 msgstr "priimti"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:267
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:460
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:483
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:272
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:303
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:330
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:392
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:407
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:442
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:449
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:269
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:285
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:433
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:456
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:264
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:295
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:322
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:394
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:409
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:444
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:451
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:257
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:273
 msgid "any"
 msgstr "bet koks"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:53
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:90
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:65
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:78
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:54
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:95
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:66
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:83
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:46
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:56
 msgid "any zone"
 msgstr "bet kokia zona"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:297
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:296
 msgid "any/all"
 msgstr "bet koks/visi"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:420
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:422
 msgid "apply firewall mark"
 msgstr "patvirtinti užkardos žymę"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:419
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:421
 msgid "assign conntrack helper"
 msgstr "Priskirti „conntract helper“"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:196
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:225
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:189
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:213
 msgid "automatic"
 msgstr "automatinis"
 
@@ -1472,8 +1481,8 @@ msgstr "„bitmap“"
 msgid "bitmap is ipv4 only"
 msgstr "„bitmap“ yra tik IPv4"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:72
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:89
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:77
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:94
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:67
 msgid "day"
 msgstr "diena"
@@ -1498,17 +1507,17 @@ msgstr "„dest_port“: Paskirties Prievadas"
 msgid "dest_set: Destination ipset*"
 msgstr "„dest_set“: Paskirties „ipset“*"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:318
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:307
 msgid "do not rewrite"
 msgstr "neperrašyti"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:418
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:420
 msgid "don't track"
 msgstr "nesekti"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:415
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:417
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:67
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:157
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:164
 msgid "drop"
 msgstr "mesti/šalinti"
 
@@ -1531,8 +1540,8 @@ msgstr "iš•prievado-į•prievadą"
 msgid "hash"
 msgstr "maiša"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:72
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:89
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:77
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:94
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:67
 msgid "hour"
 msgstr "valanda"
@@ -1562,8 +1571,8 @@ msgstr "„mac“: „MAC“ adresas"
 msgid "macaddr|ip[/cidr]<br />"
 msgstr "„macaddr|ip[/cidr]“<br />"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:72
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:89
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:77
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:94
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:67
 msgid "minute"
 msgstr "minutė"
@@ -1576,14 +1585,14 @@ msgstr "„net“: (po)tinklis/tinklas"
 msgid "port: Port"
 msgstr "„port“: Prievadas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:417
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:419
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:66
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:156
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:163
 msgid "reject"
 msgstr "atmesti"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:72
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:89
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:77
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:94
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:67
 msgid "second"
 msgstr "sekundė"
@@ -1612,18 +1621,18 @@ msgstr "„src_net“: Šaltinio (po)tinklis"
 msgid "src_port: Source Port"
 msgstr "„src_port“: Šaltinio prievadas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:53
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:62
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:90
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:65
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:78
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:54
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:67
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:95
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:66
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:83
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:56
 msgid "this device"
 msgstr "šis įrenginys"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:123
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:227
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:352
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:233
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:358
 msgid "this new zone"
 msgstr "ši nauja zona"
 
@@ -1631,7 +1640,7 @@ msgstr "ši nauja zona"
 msgid "unlimited"
 msgstr "neribotas"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:250
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:249
 msgid "unspecified"
 msgstr "nenustatyta/-s/-i"
 
@@ -1643,9 +1652,6 @@ msgstr "iki 65536 įrašų."
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:338
 msgid "valid firewall mark"
 msgstr "tinkamą užkardos žymę"
-
-#~ msgid "-- add MAC --"
-#~ msgstr "-- Pridėti „MAC“ --"
 
 #~ msgid ""
 #~ "Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"

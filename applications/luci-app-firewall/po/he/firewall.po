@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Weblate 2026.12.1.dev0\n"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:48
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:49
 msgid ""
 "%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
 "<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
@@ -42,11 +42,15 @@ msgstr ""
 "tooltip=\"התאם כל עוזר חוץ מ-&quot;%{helper.name}&quot;\">%{helper.val}</"
 "var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:460
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:433
 msgid "-- add IP --"
 msgstr "-- הוסף IP --"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:518
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:492
+msgid "-- add MAC --"
+msgstr "-- הוסף MAC --"
+
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:492
 msgid "-- add MAC or MAC range --"
 msgstr ""
 
@@ -58,7 +62,7 @@ msgstr "0"
 msgid "1024"
 msgstr "1024"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:122
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:127
 msgid ""
 "<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
 msgstr ""
@@ -68,7 +72,7 @@ msgstr ""
 msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
 msgstr "<var data-tooltip=\"ACCEPT\">מנע שכתוב מקור</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:89
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:94
 msgid ""
 "<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
 "{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
@@ -76,19 +80,19 @@ msgstr ""
 "<var data-tooltip=\"DNAT\">העבר</var> אל %{dest}%{dest_ip? IP <var>%{dest_ip}"
 "</var>}%{dest_port? פורט <var>%{dest_port}</var>}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:119
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:124
 msgid ""
 "<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
 msgstr "<var data-tooltip=\"DROP\">השמט</var> %{src?%{dest?העברה:כניסה}:יציאה}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:137
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:142
 msgid ""
 "<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
 "</var>"
 msgstr ""
 "<var data-tooltip=\"DSCP\">הקצה סיווג</var> DSCP <var>%{set_dscp}</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:131
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:136
 msgid ""
 "<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
 "{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
@@ -96,7 +100,7 @@ msgstr ""
 "<var data-tooltip=\"HELPER\">הקצה עוזר</var> conntrack <var%{helper_name? "
 "data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:134
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:139
 msgid ""
 "<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
 "{set_mark?:%{set_xmark}}</var>"
@@ -108,14 +112,14 @@ msgstr ""
 msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
 msgstr "<var data-tooltip=\"MASQUERADE\">שכתב אוטומטית</var> את IP המקור"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:128
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:133
 msgid ""
 "<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
 "forward:input}:output}"
 msgstr ""
 "<var data-tooltip=\"NOTRACK\">אל תעקוב</var> %{src?%{dest?העברה:כניסה}:יציאה}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:125
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:130
 msgid ""
 "<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
 msgstr ""
@@ -129,23 +133,23 @@ msgstr ""
 "<var data-tooltip=\"SNAT\">שכתב קבוע</var> למקור %{snat_ip?IP <var>%{snat_ip}"
 "</var>} %{snat_port?פורט <var>%{snat_port}</var>}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:309
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:298
 msgid "A rewrite IP must be specified!"
 msgstr "יש לציין כתובת IP לשכתוב!"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:295
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:284
 msgid "ACCEPT - Disable address rewriting"
 msgstr "ACCEPT - בטל שכתוב כתובות"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:226
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:223
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:411
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:207
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:290
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:219
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:222
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:413
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:195
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:278
 msgid "Action"
 msgstr "פעולה"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:335
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:341
 msgid ""
 "Additional raw <em>iptables</em> arguments to classify zone destination "
 "traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
@@ -154,7 +158,7 @@ msgstr ""
 "ארגומנטים גולמיים נוספים של <em>iptables</em> לסיווג תעבורת יעד של האזור, "
 "למשל <code>-p tcp --dport 443</code> כדי להתאים רק תעבורת HTTPS יוצאת."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:325
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:331
 msgid ""
 "Additional raw <em>iptables</em> arguments to classify zone source traffic, "
 "e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
@@ -162,7 +166,7 @@ msgstr ""
 "ארגומנטים גולמיים נוספים של <em>iptables</em> לסיווג תעבורת מקור של האזור, "
 "למשל <code>-p tcp --sport 443</code> כדי להתאים רק תעבורת HTTPS נכנסת."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:111
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:116
 msgid "Address family, Internal IP address must match"
 msgstr "אגד הכתובות והכתובת הפנימיות חייבות להתאים"
 
@@ -172,33 +176,33 @@ msgid ""
 "match"
 msgstr "משפחת הכתובות, כתובת המקור, כתובת היעד וכתובת השכתוב חייבות להתאים"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:164
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:186
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:185
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:157
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:185
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:173
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:113
 msgid "Advanced Settings"
 msgstr "הגדרות מתקדמות"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:284
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:290
 msgid "Allow \"invalid\" traffic"
 msgstr "אפשר תעבורה \"לא תקינה\""
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:398
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:404
 msgid "Allow forward from <em>source zones</em>:"
 msgstr "אפשר העברה מ<em>אזורי מקור</em>:"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:357
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:363
 msgid "Allow forward to <em>destination zones</em>:"
 msgstr "אפשר העברה ל<em>אזורי יעד</em>:"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:549
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:517
 msgid "Any"
 msgstr "כל"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:488
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:504
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:357
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:373
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:490
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:506
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:346
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:362
 msgid "Any day"
 msgstr "כל יום"
 
@@ -215,15 +219,15 @@ msgstr ""
 msgid "Apply the given DSCP class or value to established connections."
 msgstr "החל את מחלקת או ערך ה-DSCP שניתן על חיבורים פעילים."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:440
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:442
 msgid "Assign the specified connection tracking helper to matched traffic."
 msgstr "הקצה את עוזר מעקב החיבורים שצוין לתעבורה שהותאמה."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:287
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:293
 msgid "Automatic helper assignment"
 msgstr "הקצאת עוזר אוטומטית"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:287
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:293
 msgid ""
 "Automatically assign conntrack helpers based on traffic protocol and port"
 msgstr "הקצה עוזרי conntrack אוטומטית לפי פרוטוקול ופורט"
@@ -237,7 +241,7 @@ msgstr "תגובה"
 msgid "Conntrack Settings"
 msgstr "הגדרות Conntrack"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:291
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:297
 msgid "Conntrack helpers"
 msgstr "עוזרי Conntrack"
 
@@ -245,7 +249,7 @@ msgstr "עוזרי Conntrack"
 msgid "Contents have been saved."
 msgstr "התוכן נשמר."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:697
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:665
 msgid "Continue"
 msgstr "המשך"
 
@@ -253,15 +257,15 @@ msgstr "המשך"
 msgid "Counters"
 msgstr "מונים"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:232
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:238
 msgid "Covered devices"
 msgstr "התקנים כלולים"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:185
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:192
 msgid "Covered networks"
 msgstr "רשתות כלולות"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:237
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:243
 msgid "Covered subnets"
 msgstr "תתי רשתות כלולות"
 
@@ -279,7 +283,7 @@ msgstr ""
 "האש. הפקודות רצות אחרי כל הפעלה מחדש של חומת האש, מיד אחרי טעינת כללי ברירת "
 "המחדל."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:422
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:424
 msgid "DSCP classification"
 msgstr "סיווג DSCP"
 
@@ -291,25 +295,25 @@ msgstr "סימון DSCP"
 msgid "DSCP mark required"
 msgstr "נדרש סימון DSCP"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:402
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:273
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:404
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:261
 msgid "Destination address"
 msgstr "כתובת יעד"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:404
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:281
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:406
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:269
 msgid "Destination port"
 msgstr "פתחת היעד"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:396
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:398
 msgid "Destination zone"
 msgstr "אזור היעד"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:268
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:267
 msgid "Device name"
 msgstr "שם המכשיר"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:284
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:290
 msgid ""
 "Do not install extra rules to reject forwarded traffic with conntrack state "
 "<em>invalid</em>. This may be required for complex asymmetric route setups."
@@ -321,13 +325,13 @@ msgstr ""
 msgid "Drop invalid packets"
 msgstr "השמט חבילות לא תקינות"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:234
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:229
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:213
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:227
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:228
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:201
 msgid "Enable"
 msgstr "הפעלה"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:308
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:300
 msgid "Enable NAT Loopback"
 msgstr "הפעל NAT Loopback"
 
@@ -335,14 +339,14 @@ msgstr "הפעל NAT Loopback"
 msgid "Enable SYN-flood protection"
 msgstr "הפעל הגנה מפני SYN-flood"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:350
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:470
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:343
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:297
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:342
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:472
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:332
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:303
 msgid "Enable logging"
 msgstr "הפעל רישום"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:170
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:177
 msgid ""
 "Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
 "outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
@@ -351,7 +355,7 @@ msgstr ""
 "הפעל תרגום כתובות ופורטים IPv4 (NAT4 או NAPT4) לתעבורה יוצאת באזור הזה. בדרך "
 "כלל זה מופעל באזור <em>wan</em>."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:244
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:250
 msgid ""
 "Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
 "outbound traffic on this zone."
@@ -374,25 +378,25 @@ msgstr ""
 msgid "Expecting: %s"
 msgstr "נדרש: %s"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:291
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:297
 msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
 msgstr "בחירה מפורשת של עוזרי מעקב חיבורים מותרים לתעבורת האזור"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:276
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:268
 msgid "External IP address"
 msgstr "כתובת IP חיצונית"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:281
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:273
 msgid "External port"
 msgstr "פורט חיצוני"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:359
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:479
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:347
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:351
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:481
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:336
 msgid "Extra arguments"
 msgstr "ארגומנטים נוספים"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:335
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:341
 msgid "Extra destination arguments"
 msgstr "ארגומנטים נוספים ליעד"
 
@@ -400,7 +404,7 @@ msgstr "ארגומנטים נוספים ליעד"
 msgid "Extra iptables arguments"
 msgstr "ארגומנטים נוספים ל-iptables"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:325
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:331
 msgid "Extra source arguments"
 msgstr "ארגומנטים נוספים למקור"
 
@@ -420,15 +424,15 @@ msgstr "חומת אש - כללים מותאמים"
 msgid "Firewall - IP sets"
 msgstr "חומת אש - קבוצות IP"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:174
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:162
 msgid "Firewall - NAT Rules"
 msgstr "חומת אש - כללי NAT"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:153
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:146
 msgid "Firewall - Port Forwards"
 msgstr "חומת אש - העברת פורטים"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:175
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:174
 msgid "Firewall - Traffic Rules"
 msgstr "חומת אש - כללי תעבורה"
 
@@ -436,7 +440,7 @@ msgstr "חומת אש - כללי תעבורה"
 msgid "Firewall - Zone Settings"
 msgstr "חומת אש - הגדרות אזורים"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:690
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:658
 msgid "Firewall configuration migration"
 msgstr "העברת הגדרות חומת האש"
 
@@ -465,8 +469,8 @@ msgstr ""
 "tooltip=\"החל מסכה %{mark.mask} על ערך fwmark לפני השוואה.\"}}>%{mark.val}</"
 "var>}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:494
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:363
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:496
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:352
 msgid "Friday"
 msgstr "שישי"
 
@@ -483,7 +487,7 @@ msgstr ""
 ">%{item.ival}</var>}}%{src_port?, פורט %{src_port#%{next?, }<var%{item.inv? "
 "data-tooltip=\"התאם פורטים חוץ מ-%{item.val}.\"}>%{item.ival}</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:64
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:65
 msgid ""
 "From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
 "{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
@@ -502,7 +506,7 @@ msgstr ""
 "כתובות MAC חוץ מ-%{item.val}%{item.hint.name? שנקרא גם %{item.hint.name}}.\":"
 "%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:52
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:53
 msgid ""
 "From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
 "tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
@@ -520,9 +524,9 @@ msgstr ""
 "שנקרא גם %{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%"
 "{item.hint.name}\"}}>%{item.ival}</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:163
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:185
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:184
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:156
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:184
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:172
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:39
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:112
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:17
@@ -562,22 +566,22 @@ msgstr "כתובות IP, רשתות ו-MAC"
 msgid "IPv4"
 msgstr "IPv4"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:169
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:176
 msgid "IPv4 Masquerading"
 msgstr "מיסוך IPv4"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:193
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:186
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:68
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:279
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:222
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:257
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:278
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:210
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:263
 msgid "IPv4 and IPv6"
 msgstr "IPv4 ו-IPv6"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:194
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:280
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:223
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:258
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:187
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:279
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:211
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:264
 msgid "IPv4 only"
 msgstr "IPv4 בלבד"
 
@@ -585,18 +589,18 @@ msgstr "IPv4 בלבד"
 msgid "IPv6"
 msgstr "IPv6"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:243
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:249
 msgid "IPv6 Masquerading"
 msgstr "מיסוך IPv6"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:195
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:281
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:224
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:259
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:188
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:280
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:212
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:265
 msgid "IPv6 only"
 msgstr "IPv6 בלבד"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:251
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:250
 msgid "Inbound device"
 msgstr "התקן נכנס"
 
@@ -604,7 +608,7 @@ msgstr "התקן נכנס"
 msgid "Include File"
 msgstr "קובץ הכללה"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:40
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:41
 msgid ""
 "Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
 "<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
@@ -633,24 +637,24 @@ msgid "Initial Hash Size"
 msgstr "גודל Hash התחלתי"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:60
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:150
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:157
 msgctxt "firewall input"
 msgid "Input"
 msgstr "כניסה"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:294
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:286
 msgid "Internal IP address"
 msgstr "כתובת IP פנימית"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:299
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:291
 msgid "Internal port"
 msgstr "פורט פנימי"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:289
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:281
 msgid "Internal zone"
 msgstr "אזור פנימי"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:152
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:159
 msgid "Intra zone forward"
 msgstr "העברה בתוך האזור"
 
@@ -670,9 +674,9 @@ msgstr "שם קבוצה לא תקין"
 msgid "Limit burst"
 msgstr "הגבלת פרץ"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:353
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:473
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:312
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:345
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:475
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:318
 msgid "Limit log messages"
 msgstr "הגבל הודעות רישום"
 
@@ -680,16 +684,16 @@ msgstr "הגבל הודעות רישום"
 msgid "Limit matching"
 msgstr "הגבל התאמה"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:80
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:97
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:85
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:102
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:75
 msgid ""
 "Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
 "<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
 msgstr ""
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:177
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:251
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:184
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:257
 msgid "Limited masquerading enabled"
 msgstr "מיסוך מוגבל מופעל"
 
@@ -699,31 +703,31 @@ msgid ""
 "packets exceeding the rate."
 msgstr ""
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:297
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:303
 msgid "Log matched packets on the selected tables to syslog."
 msgstr "רשום ב-syslog חבילות שהותאמו בטבלאות שנבחרו."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:350
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:470
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:343
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:342
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:472
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:332
 msgid "Log matched packets to syslog."
 msgstr "רשום ב-syslog חבילות שהותאמו."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:313
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:305
 msgid "Loopback source IP"
 msgstr "IP מקור ל-Loopback"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:294
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:283
 msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
 msgstr "MASQUERADE - שכתב אוטומטית ל-IP של הממשק היוצא"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:182
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:189
 msgid "MSS clamping"
 msgstr "הגבלת MSS"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:215
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:212
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:196
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:208
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:211
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:184
 msgid "Match"
 msgstr "התאמה"
 
@@ -731,38 +735,38 @@ msgstr "התאמה"
 msgid "Match DSCP"
 msgstr "התאם DSCP"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:292
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:291
 msgid "Match ICMP type"
 msgstr "התאם סוג ICMP"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:248
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:247
 msgid "Match device"
 msgstr "התאם התקן"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:274
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:262
 msgid "Match forwarded traffic directed at the given IP address."
 msgstr "התאם תעבורה מועברת שמיועדת לכתובת ה-IP שניתנה."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:282
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:270
 msgid ""
 "Match forwarded traffic directed at the given destination port or port range."
 msgstr "התאם תעבורה מועברת שמיועדת לפורט היעד או לטווח הפורטים שניתן."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:257
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:245
 msgid "Match forwarded traffic from this IP or range."
 msgstr "התאם תעבורה מועברת מה-IP או מהטווח הזה."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:265
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:253
 msgid ""
 "Match forwarded traffic originating from the given source port or port range."
 msgstr "התאם תעבורה מועברת שמגיעה מפורט המקור או מטווח הפורטים שניתן."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:328
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:447
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:320
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:449
 msgid "Match helper"
 msgstr "התאם עוזר"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:282
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:274
 msgid ""
 "Match incoming traffic directed at the given destination port or port range "
 "on this host"
@@ -772,8 +776,8 @@ msgstr "התאם תעבורה נכנסת שמיועדת לפורט היעד או
 msgid "Match mark"
 msgstr "התאם סימון"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:328
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:447
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:320
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:449
 msgid "Match traffic using the specified connection tracking helper."
 msgstr "התאם תעבורה לפי עוזר מעקב החיבורים שצוין."
 
@@ -781,7 +785,7 @@ msgstr "התאם תעבורה לפי עוזר מעקב החיבורים שצוי
 msgid "Matches a specific firewall mark or a range of different marks."
 msgstr "מתאים סימון חומת אש מסוים או טווח של סימונים."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:334
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:323
 msgid "Matches forwarded traffic using the specified outbound network device."
 msgstr "מתאים תעבורה מועברת שיוצאת דרך התקן הרשת שצוין."
 
@@ -805,32 +809,32 @@ msgstr ""
 "מספר החבילות ההתחלתי המקסימלי להתאמה. המספר גדל באחד בכל פעם שלא מגיעים "
 "להגבלה שלמעלה, עד למספר הזה."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:490
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:359
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:492
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:348
 msgid "Monday"
 msgstr "שני"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:500
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:369
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:502
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:358
 msgid "Month Days"
 msgstr "ימים בחודש"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:177
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:165
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:44
 msgid "NAT Rules"
 msgstr "כללי NAT"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:175
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:163
 msgid ""
 "NAT rules allow fine grained control over the source IP to use for outbound "
 "or forwarded traffic."
 msgstr "כללי NAT מאפשרים שליטה מדויקת ב-IP המקור לתעבורה יוצאת או מועברת."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:185
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:178
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:42
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/ipsets.js:52
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:208
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:192
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:207
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:180
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:128
 msgid "Name"
 msgstr "שם"
@@ -847,36 +851,36 @@ msgstr "אין"
 msgid "Not fully compatible with QoS/SQM."
 msgstr "לא תואם לגמרי ל-QoS ו-SQM."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:277
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:269
 msgid "Only match incoming traffic directed at the given IP address."
 msgstr "התאם רק תעבורה נכנסת שמיועדת לכתובת ה-IP שניתנה."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:258
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:251
 msgid "Only match incoming traffic from these MACs."
 msgstr "התאם רק תעבורה נכנסת מכתובות ה-MAC האלה."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:263
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:255
 msgid "Only match incoming traffic from this IP or range."
 msgstr "התאם רק תעבורה נכנסת מה-IP או מהטווח הזה."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:268
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:260
 msgid ""
 "Only match incoming traffic originating from the given source port or port "
 "range on the client host"
 msgstr ""
 "התאם רק תעבורה נכנסת שמגיעה מפורט המקור או מטווח הפורטים שניתן במכשיר הלקוח"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:252
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:333
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:251
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:322
 msgid "Outbound device"
 msgstr "התקן יוצא"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:249
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:237
 msgid "Outbound zone"
 msgstr "אזור יוצא"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:61
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:151
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:158
 msgctxt "firewall output"
 msgid "Output"
 msgstr "יציאה"
@@ -897,13 +901,13 @@ msgstr ""
 "נתונים: <code>ip, port, mac, net, set</code>.<br />קידומת הכיוון היא "
 "אופציונלית.<br />*הערה: סוג הנתונים <code>set</code> לא נתמך ב-fw4."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:360
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:480
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:348
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:352
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:482
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:337
 msgid "Passes additional arguments to iptables. Use with care!"
 msgstr "מעביר ארגומנטים נוספים ל-iptables. להשתמש בזהירות!"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:322
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:328
 msgid ""
 "Passing raw iptables arguments to source and destination traffic "
 "classification rules allows to match packets based on other criteria than "
@@ -920,12 +924,12 @@ msgstr ""
 msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
 msgstr "נתיב לקובץ של CIDR, תתי רשתות, כתובות IP וכו'.<br />"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:156
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:149
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:26
 msgid "Port Forwards"
 msgstr "העברת פורטים"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:154
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:147
 msgid ""
 "Port forwarding allows remote computers on the Internet to connect to a "
 "specific computer or service within the private LAN."
@@ -937,18 +941,18 @@ msgstr ""
 msgid "Port range"
 msgstr "טווח פורטים"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:239
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:288
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:245
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:232
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:287
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:233
 msgid "Protocol"
 msgstr "פרוטוקול"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:300
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:292
 msgid ""
 "Redirect matched incoming traffic to the given port on the internal host"
 msgstr "הפנה תעבורה נכנסת שהותאמה לפורט שניתן במכשיר הפנימי"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:295
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:287
 msgid "Redirect matched incoming traffic to the specified internal host"
 msgstr "הפנה תעבורה נכנסת שהותאמה למכשיר הפנימי שצוין"
 
@@ -956,7 +960,7 @@ msgstr "הפנה תעבורה נכנסת שהותאמה למכשיר הפנימ�
 msgid "Refer To External Set"
 msgstr "הפניה לקבוצה חיצונית"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:322
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:314
 msgid "Reflection zones"
 msgstr "אזורי השתקפות"
 
@@ -964,34 +968,34 @@ msgstr "אזורי השתקפות"
 msgid "Requires hardware NAT support."
 msgstr "דורש תמיכה ב-NAT בחומרה."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:273
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:279
 msgid "Restrict Masquerading to given destination subnets"
 msgstr "הגבל מיסוך לתתי רשתות היעד שניתנו"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:262
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:268
 msgid "Restrict Masquerading to given source subnets"
 msgstr "הגבל מיסוך לתתי רשתות המקור שניתנו"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:190
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:276
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:219
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:256
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:183
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:275
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:207
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:262
 msgid "Restrict to address family"
 msgstr "הגבל למשפחת כתובות"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:300
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:289
 msgid "Rewrite IP address"
 msgstr "כתובת IP לשכתוב"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:301
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:290
 msgid "Rewrite matched traffic to the specified source IP address."
 msgstr "שכתב תעבורה שהותאמה לכתובת IP המקור שצוינה."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:315
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:304
 msgid "Rewrite matched traffic to the specified source port or port range."
 msgstr "שכתב תעבורה שהותאמה לפורט המקור או לטווח הפורטים שצוין."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:314
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:303
 msgid "Rewrite port"
 msgstr "פורט לשכתוב"
 
@@ -999,12 +1003,12 @@ msgstr "פורט לשכתוב"
 msgid "Routing/NAT Offloading"
 msgstr "האצת ניתוב ו-NAT"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:293
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:282
 msgid "SNAT - Rewrite to specific source IP or port"
 msgstr "SNAT - שכתב ל-IP או פורט מקור מסוים"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:495
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:364
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:497
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:353
 msgid "Saturday"
 msgstr "שבת"
 
@@ -1028,11 +1032,12 @@ msgstr "האצה בתוכנה לניתוב ו-NAT."
 msgid "Software flow offloading"
 msgstr "האצת זרימה בתוכנה"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:262
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:254
 msgid "Source IP address"
 msgstr "כתובת IP מקור"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:257
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:250
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:388
 msgid "Source MAC address"
 msgstr "כתובת MAC מקור"
 
@@ -1040,51 +1045,51 @@ msgstr "כתובת MAC מקור"
 msgid "Source MAC address (range)"
 msgstr ""
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:387
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:256
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:389
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:244
 msgid "Source address"
 msgstr "כתובת מקור"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:267
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:389
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:264
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:259
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:391
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:252
 msgid "Source port"
 msgstr "פורט מקור"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:243
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:371
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:236
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:370
 msgid "Source zone"
 msgstr "אזור מקור"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:269
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:268
 msgid ""
 "Specifies whether to tie this traffic rule to a specific inbound or outbound "
 "network device."
 msgstr "קובע אם לקשר את כלל התעבורה הזה להתקן רשת נכנס או יוצא מסוים."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:313
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:305
 msgid ""
 "Specifies whether to use the external or the internal IP address for "
 "reflected traffic."
 msgstr "קובע אם להשתמש בכתובת ה-IP החיצונית או הפנימית לתעבורה משתקפת."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:519
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:388
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:521
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:377
 msgid "Start Date (yyyy-mm-dd)"
 msgstr "תאריך התחלה (yyyy-mm-dd)"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:511
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:380
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:513
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:369
 msgid "Start Time (hh:mm:ss)"
 msgstr "שעת התחלה (hh:mm:ss)"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:523
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:392
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:525
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:381
 msgid "Stop Date (yyyy-mm-dd)"
 msgstr "תאריך סיום (yyyy-mm-dd)"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:515
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:384
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:517
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:373
 msgid "Stop Time (hh:mm:ss)"
 msgstr "שעת סיום (hh:mm:ss)"
 
@@ -1092,12 +1097,12 @@ msgstr "שעת סיום (hh:mm:ss)"
 msgid "Storage Method"
 msgstr "שיטת אחסון"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:489
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:358
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:491
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:347
 msgid "Sunday"
 msgstr "ראשון"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:691
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:659
 msgid ""
 "The existing firewall configuration needs to be changed for LuCI to function "
 "properly."
@@ -1109,8 +1114,8 @@ msgid ""
 "traffic flow."
 msgstr "חומת האש יוצרת אזורים מעל ממשקי הרשת כדי לשלוט בזרימת התעבורה."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:228
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:353
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:234
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:359
 msgid ""
 "The options below control the forwarding policies between this zone (%s) and "
 "other zones. <em>Destination zones</em> cover forwarded traffic "
@@ -1125,6 +1130,10 @@ msgstr ""
 "ל-%q</strong>. כלל ההעברה הוא <em>חד כיווני</em>, למשל העברה מ-lan ל-wan "
 "<em>לא</em> מתירה גם העברה מ-wan ל-lan."
 
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:136
+msgid "The zone name is already used by another zone"
+msgstr ""
+
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:124
 msgid ""
 "This section defines common properties of %q. The <em>input</em> and "
@@ -1138,22 +1147,22 @@ msgstr ""
 "<em>העברה</em> קובעת את המדיניות לתעבורה מועברת בין רשתות שונות בתוך האזור. "
 "<em>רשתות כלולות</em> קובע אילו רשתות שייכות לאזור הזה."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:493
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:362
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:495
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:351
 msgid "Thursday"
 msgstr "חמישי"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:187
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:186
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:186
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:174
 msgid "Time Restrictions"
 msgstr "הגבלות זמן"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:527
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:396
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:529
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:385
 msgid "Time in UTC"
 msgstr "זמן ב-UTC"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:243
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:242
 msgid "Time restrictions are enabled for this rule"
 msgstr "הגבלות זמן מופעלות לכלל הזה"
 
@@ -1161,7 +1170,7 @@ msgstr "הגבלות זמן מופעלות לכלל הזה"
 msgid "Timeout"
 msgstr "זמן קצוב"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:77
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:82
 msgid ""
 "To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
 "%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
@@ -1189,7 +1198,7 @@ msgstr ""
 "<var%{item.inv? data-tooltip=\"התאם פורטים חוץ מ-%{item.val}.\"}>%{item.ival}"
 "</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:61
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:66
 msgid ""
 "To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
 "tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
@@ -1201,16 +1210,16 @@ msgstr ""
 "{dest_port?, פורט %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"התאם "
 "פורטים חוץ מ-%{item.val}.\"}>%{item.ival}</var>}}"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:440
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:442
 msgid "Tracking helper"
 msgstr "עוזר מעקב"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:178
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:177
 #: applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json:35
 msgid "Traffic Rules"
 msgstr "כללי תעבורה"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:176
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:175
 msgid ""
 "Traffic rules define policies for packets travelling between different "
 "zones, for example to reject traffic between certain hosts or to open WAN "
@@ -1219,8 +1228,8 @@ msgstr ""
 "כללי תעבורה מגדירים מדיניות לחבילות שעוברות בין אזורים, למשל כדי לחסום "
 "תעבורה בין מכשירים מסוימים או לפתוח פורטים ב-WAN של הראוטר."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:491
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:360
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:493
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:349
 msgid "Tuesday"
 msgstr "שלישי"
 
@@ -1236,23 +1245,23 @@ msgstr ""
 "יחידה: שניות. ברירת המחדל <code>0</code> אומרת שהרשומה נוספת לקבוצה לצמיתות."
 "<br />מקסימום: 2147483 שניות."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:343
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:462
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:335
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:464
 msgid "Unknown or not installed conntrack helper \"%s\""
 msgstr "עוזר conntrack לא מוכר או לא מותקן \"%s\""
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:189
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:193
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:177
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:181
 msgid "Unnamed NAT"
 msgstr "NAT ללא שם"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:171
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:186
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:164
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:179
 msgid "Unnamed forward"
 msgstr "העברה ללא שם"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:194
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:209
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:193
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:208
 msgid "Unnamed rule"
 msgstr "כלל ללא שם"
 
@@ -1264,11 +1273,11 @@ msgstr "קבוצה ללא שם"
 msgid "Unnamed zone"
 msgstr "אזור ללא שם"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:595
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:563
 msgid "Unrecognized protocol"
 msgstr "פרוטוקול לא מוכר"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:692
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:660
 msgid ""
 "Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
 "be converted to \"nat\" sections and the firewall will be restarted to apply "
@@ -1277,21 +1286,21 @@ msgstr ""
 "בלחיצה על \"המשך\", חלקי \"redirect\" עם יעד \"SNAT\" יומרו לחלקי \"nat\", "
 "וחומת האש תופעל מחדש כדי להחיל את ההגדרות המעודכנות."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:317
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:309
 msgid "Use external IP address"
 msgstr "השתמש בכתובת IP חיצונית"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:316
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:308
 msgid "Use internal IP address"
 msgstr "השתמש בכתובת IP פנימית"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:249
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:377
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:324
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:242
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:376
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:313
 msgid "Use ipset"
 msgstr "השתמש ב-ipset"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:232
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:238
 msgid ""
 "Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
 "network devices."
@@ -1299,7 +1308,7 @@ msgstr ""
 "השתמש באפשרות הזו כדי לסווג את תעבורת האזור לפי התקני רשת גולמיים שלא "
 "מנוהלים ב-<em>uci</em>."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:237
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:243
 msgid ""
 "Use this option to classify zone traffic by source or destination subnet "
 "instead of networks or devices."
@@ -1311,17 +1320,17 @@ msgstr ""
 msgid "Valid firewall mark required"
 msgstr "נדרש סימון חומת אש תקין"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:492
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:361
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:494
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:350
 msgid "Wednesday"
 msgstr "רביעי"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:484
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:353
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:486
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:342
 msgid "Week Days"
 msgstr "ימים בשבוע"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:421
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:423
 msgid "XOR firewall mark"
 msgstr "XOR לסימון חומת אש"
 
@@ -1337,7 +1346,7 @@ msgstr "המכשיר שלך לא מריץ firewall4."
 msgid "Your device runs firewall4."
 msgstr "המכשיר שלך מריץ firewall4."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:142
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:149
 msgid "Zone ⇒ Forwards"
 msgstr "אזור ⇒ העברות"
 
@@ -1345,57 +1354,57 @@ msgstr "אזור ⇒ העברות"
 msgid "Zones"
 msgstr "אזורים"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:322
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:314
 msgid ""
 "Zones from which reflection rules shall be created. If unset, only the "
 "destination zone is used."
 msgstr ""
 "אזורים שמהם ייווצרו כללי השתקפות. אם לא מוגדר, נעשה שימוש רק באזור היעד."
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:416
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:418
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:68
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:158
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:165
 msgid "accept"
 msgstr "אשר"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:267
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:460
-#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:483
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:272
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:303
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:330
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:392
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:407
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:442
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:449
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:269
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:285
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:433
+#: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:456
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:264
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:295
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:322
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:394
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:409
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:444
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:451
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:257
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:273
 msgid "any"
 msgstr "כל"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:53
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:90
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:65
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:78
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:54
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:95
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:66
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:83
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:46
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:56
 msgid "any zone"
 msgstr "כל אזור"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:297
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:296
 msgid "any/all"
 msgstr "כל/הכל"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:420
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:422
 msgid "apply firewall mark"
 msgstr "החל סימון חומת אש"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:419
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:421
 msgid "assign conntrack helper"
 msgstr "הקצה עוזר conntrack"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:196
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:225
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:189
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:213
 msgid "automatic"
 msgstr "אוטומטי"
 
@@ -1407,8 +1416,8 @@ msgstr "bitmap"
 msgid "bitmap is ipv4 only"
 msgstr "bitmap הוא IPv4 בלבד"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:72
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:89
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:77
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:94
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:67
 msgid "day"
 msgstr "יום"
@@ -1433,17 +1442,17 @@ msgstr "dest_port: פורט יעד"
 msgid "dest_set: Destination ipset*"
 msgstr "dest_set: ipset יעד*"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:318
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:307
 msgid "do not rewrite"
 msgstr "אל תשכתב"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:418
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:420
 msgid "don't track"
 msgstr "אל תעקוב"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:415
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:417
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:67
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:157
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:164
 msgid "drop"
 msgstr "השמט"
 
@@ -1465,8 +1474,8 @@ msgstr "fromport-toport"
 msgid "hash"
 msgstr "hash"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:72
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:89
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:77
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:94
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:67
 msgid "hour"
 msgstr "שעה"
@@ -1495,8 +1504,8 @@ msgstr "mac: כתובת MAC"
 msgid "macaddr|ip[/cidr]<br />"
 msgstr "macaddr|ip[/cidr]<br />"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:72
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:89
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:77
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:94
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:67
 msgid "minute"
 msgstr "דקה"
@@ -1509,14 +1518,14 @@ msgstr "net: (תת) רשת"
 msgid "port: Port"
 msgstr "port: פורט"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:417
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:419
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:66
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:156
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:163
 msgid "reject"
 msgstr "דחה"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:72
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:89
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:77
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:94
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:67
 msgid "second"
 msgstr "שנייה"
@@ -1545,18 +1554,18 @@ msgstr "src_net: (תת) רשת מקור"
 msgid "src_port: Source Port"
 msgstr "src_port: פורט מקור"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:53
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:62
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:90
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:65
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:78
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:54
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:67
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/forwards.js:95
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:66
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:83
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/snats.js:56
 msgid "this device"
 msgstr "המכשיר הזה"
 
 #: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:123
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:227
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:352
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:233
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js:358
 msgid "this new zone"
 msgstr "האזור החדש הזה"
 
@@ -1564,7 +1573,7 @@ msgstr "האזור החדש הזה"
 msgid "unlimited"
 msgstr "ללא הגבלה"
 
-#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:250
+#: applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/rules.js:249
 msgid "unspecified"
 msgstr "לא צוין"
 
@@ -1576,6 +1585,3 @@ msgstr "עד 65536 רשומות."
 #: applications/luci-app-firewall/htdocs/luci-static/resources/tools/firewall.js:338
 msgid "valid firewall mark"
 msgstr "סימון חומת אש תקין"
-
-#~ msgid "-- add MAC --"
-#~ msgstr "-- הוסף MAC --"

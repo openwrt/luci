@@ -288,7 +288,8 @@ msgstr ""
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:830
 msgid ""
 "External ucode script (/etc/travelmate/*.uc) which will be called for "
-"automated captive portal logins."
+"automated captive portal logins. Use 'generic-click.uc' for hotspots that "
+"only want you to accept their terms, the script accepts them in your name."
 msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:653
@@ -488,7 +489,7 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:31
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:45
 msgid "No %s related logs yet!"
 msgstr "Ainda não há registos relacionados a %s!"
 
@@ -838,10 +839,10 @@ msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:749
 msgid ""
-"The selected URL will be used for connectivity- and captive portal checks."
+"The selected URL will be used for connectivity- and captive portal checks. "
+"Captive portals that answer with their own page instead of a redirect are "
+"only detected with the pre-configured URLs."
 msgstr ""
-"A URL selecionada será utilizada para as verificações do portal de "
-"conectividade e do portal cativo."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:714
 msgid "The selected priority will be used for travelmate processes."
@@ -855,7 +856,7 @@ msgstr ""
 "O agente de utilizador selecionado será utilizado para as verificações do "
 "portal de conectividade e do portal cativo."
 
-#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:42
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:61
 msgid "The syslog output, pre-filtered for messages related to: %s"
 msgstr "A saída syslog, pré-filtrada para mensagens relacionadas a: %s"
 
@@ -916,6 +917,10 @@ msgstr "Atraso do Gatilho"
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:442
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:452
 msgid "Unable to parse the travelmate runtime information!"
+msgstr ""
+
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:42
+msgid "Unable to read the system log, neither logd nor logread is available."
 msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:64
@@ -1126,3 +1131,9 @@ msgstr "parado"
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:1084
 msgid "unknown"
 msgstr ""
+
+#~ msgid ""
+#~ "The selected URL will be used for connectivity- and captive portal checks."
+#~ msgstr ""
+#~ "A URL selecionada será utilizada para as verificações do portal de "
+#~ "conectividade e do portal cativo."

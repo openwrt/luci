@@ -195,7 +195,8 @@ msgstr "Arraste para reordenar"
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:1340
 msgid "Duplicate wireless entry, the uplink station could not be saved."
-msgstr "Entrada sem fio duplicada; não foi possível salvar a estação de enlace."
+msgstr ""
+"Entrada sem fio duplicada; não foi possível salvar a estação de enlace."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:777
 msgid "E-Mail Notification"
@@ -301,10 +302,9 @@ msgstr "Esperado: nome do serviço ou service:down:up"
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:830
 msgid ""
 "External ucode script (/etc/travelmate/*.uc) which will be called for "
-"automated captive portal logins."
+"automated captive portal logins. Use 'generic-click.uc' for hotspots that "
+"only want you to accept their terms, the script accepts them in your name."
 msgstr ""
-"Script ucode externo (/etc/travelmate/*.uc) que será chamado para logins "
-"automatizados em portais cativos."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:653
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:1183
@@ -506,7 +506,7 @@ msgstr "Rede"
 msgid "No"
 msgstr "Não"
 
-#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:31
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:45
 msgid "No %s related logs yet!"
 msgstr "Ainda não há logs relacionados a %s!"
 
@@ -873,10 +873,10 @@ msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:749
 msgid ""
-"The selected URL will be used for connectivity- and captive portal checks."
+"The selected URL will be used for connectivity- and captive portal checks. "
+"Captive portals that answer with their own page instead of a redirect are "
+"only detected with the pre-configured URLs."
 msgstr ""
-"A URL selecionada será utilizada para as verificações do portal de "
-"conectividade e do portal cativo."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:714
 msgid "The selected priority will be used for travelmate processes."
@@ -890,7 +890,7 @@ msgstr ""
 "O agente de usuário selecionado será utilizado para as verificações do "
 "portal de conectividade e do portal cativo."
 
-#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:42
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:61
 msgid "The syslog output, pre-filtered for messages related to: %s"
 msgstr "Saída do syslog, pré-filtrada para mensagens relacionadas a: %s"
 
@@ -957,6 +957,10 @@ msgstr "Gatilho de Atraso"
 msgid "Unable to parse the travelmate runtime information!"
 msgstr ""
 "Não foi possível analisar as informações de tempo de execução do travelmate!"
+
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:42
+msgid "Unable to read the system log, neither logd nor logread is available."
+msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:64
 msgid "Unable to stop the travelmate service: %s"
@@ -1166,3 +1170,16 @@ msgstr "parado"
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:1084
 msgid "unknown"
 msgstr "desconhecido"
+
+#~ msgid ""
+#~ "External ucode script (/etc/travelmate/*.uc) which will be called for "
+#~ "automated captive portal logins."
+#~ msgstr ""
+#~ "Script ucode externo (/etc/travelmate/*.uc) que será chamado para logins "
+#~ "automatizados em portais cativos."
+
+#~ msgid ""
+#~ "The selected URL will be used for connectivity- and captive portal checks."
+#~ msgstr ""
+#~ "A URL selecionada será utilizada para as verificações do portal de "
+#~ "conectividade e do portal cativo."

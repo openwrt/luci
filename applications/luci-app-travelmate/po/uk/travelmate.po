@@ -299,7 +299,8 @@ msgstr ""
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:830
 msgid ""
 "External ucode script (/etc/travelmate/*.uc) which will be called for "
-"automated captive portal logins."
+"automated captive portal logins. Use 'generic-click.uc' for hotspots that "
+"only want you to accept their terms, the script accepts them in your name."
 msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:653
@@ -500,7 +501,7 @@ msgstr ""
 msgid "No"
 msgstr "Ні"
 
-#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:31
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:45
 msgid "No %s related logs yet!"
 msgstr "Поки що немає журналів, повʼязаних з %s!"
 
@@ -853,10 +854,10 @@ msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:749
 msgid ""
-"The selected URL will be used for connectivity- and captive portal checks."
+"The selected URL will be used for connectivity- and captive portal checks. "
+"Captive portals that answer with their own page instead of a redirect are "
+"only detected with the pre-configured URLs."
 msgstr ""
-"Вибрана URL-адреса використовуватиметься для перевірок зʼєднання та "
-"адаптивного порталу."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:714
 msgid "The selected priority will be used for travelmate processes."
@@ -870,7 +871,7 @@ msgstr ""
 "Вибраний агент користувача використовуватиметься для перевірки зʼєднання та "
 "адаптивного порталу."
 
-#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:42
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:61
 msgid "The syslog output, pre-filtered for messages related to: %s"
 msgstr ""
 "Вивід системного журналу, попередньо відфільтрований на наявність "
@@ -934,6 +935,10 @@ msgstr "Затримка запуску"
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:452
 msgid "Unable to parse the travelmate runtime information!"
 msgstr "Не вдалося обробити інформацію середовища виконання Travelmate!"
+
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:42
+msgid "Unable to read the system log, neither logd nor logread is available."
+msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:64
 msgid "Unable to stop the travelmate service: %s"
@@ -1143,3 +1148,9 @@ msgstr ""
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:1084
 msgid "unknown"
 msgstr "невідомо"
+
+#~ msgid ""
+#~ "The selected URL will be used for connectivity- and captive portal checks."
+#~ msgstr ""
+#~ "Вибрана URL-адреса використовуватиметься для перевірок зʼєднання та "
+#~ "адаптивного порталу."

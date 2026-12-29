@@ -289,7 +289,8 @@ msgstr ""
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:830
 msgid ""
 "External ucode script (/etc/travelmate/*.uc) which will be called for "
-"automated captive portal logins."
+"automated captive portal logins. Use 'generic-click.uc' for hotspots that "
+"only want you to accept their terms, the script accepts them in your name."
 msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:653
@@ -483,7 +484,7 @@ msgstr ""
 msgid "No"
 msgstr "ບໍ່"
 
-#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:31
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:45
 msgid "No %s related logs yet!"
 msgstr "ຍັງບໍ່ມີບັນທຶກເຫດການທີ່ກ່ຽວຂ້ອງກັບ %s!"
 
@@ -824,8 +825,10 @@ msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:749
 msgid ""
-"The selected URL will be used for connectivity- and captive portal checks."
-msgstr "URL ທີ່ເລືອກຈະຖືກໃຊ້ສຳລັບການກວດສອບການເຊື່ອມຕໍ່ ແລະ ໜ້າເວັບລົງທະບຽນ."
+"The selected URL will be used for connectivity- and captive portal checks. "
+"Captive portals that answer with their own page instead of a redirect are "
+"only detected with the pre-configured URLs."
+msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:714
 msgid "The selected priority will be used for travelmate processes."
@@ -837,7 +840,7 @@ msgid ""
 "checks."
 msgstr "User agent ທີ່ເລືອກຈະຖືກໃຊ້ສຳລັບການກວດສອບການເຊື່ອມຕໍ່ ແລະ ໜ້າເວັບລົງທະບຽນ."
 
-#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:42
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:61
 msgid "The syslog output, pre-filtered for messages related to: %s"
 msgstr "ຜົນລວມ Syslog, ຖືກກັ່ນກອງລ່ວງໜ້າສຳລັບຂໍ້ຄວາມທີ່ກ່ຽວຂ້ອງກັບ: %s"
 
@@ -897,6 +900,10 @@ msgstr "ເວລາໜ່ວງກະຕຸ້ນ"
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:452
 msgid "Unable to parse the travelmate runtime information!"
 msgstr "ບໍ່ສາມາດວິເຄາະຂໍ້ມູນການເຮັດວຽກຂອງ travelmate ໄດ້!"
+
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:42
+msgid "Unable to read the system log, neither logd nor logread is available."
+msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:64
 msgid "Unable to stop the travelmate service: %s"
@@ -1105,3 +1112,7 @@ msgstr ""
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:1084
 msgid "unknown"
 msgstr "ບໍ່ຮູ້ຈັກ"
+
+#~ msgid ""
+#~ "The selected URL will be used for connectivity- and captive portal checks."
+#~ msgstr "URL ທີ່ເລືອກຈະຖືກໃຊ້ສຳລັບການກວດສອບການເຊື່ອມຕໍ່ ແລະ ໜ້າເວັບລົງທະບຽນ."

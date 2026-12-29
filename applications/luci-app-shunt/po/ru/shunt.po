@@ -12,11 +12,23 @@ msgstr ""
 "PO-Revision-Date: 2026-12-08 22:08+0000\n"
 "X-Generator: Weblate 2026.12.2.dev0\n"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:372
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:208
+msgid "%d entries"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:187
+msgid "%d hits"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:262
+msgid "%d learned"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:395
 msgid "%d name(s) every %ds"
 msgstr "%d имён каждые %d с"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:161
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:166
 msgid ""
 "%d of %d observed responses were not used. That is normal: the observer sees "
 "every answer on the network, and only the ones for a domain you routed are "
@@ -26,52 +38,114 @@ msgstr ""
 "видит каждый ответ в сети, а интерес представляют только ответы для домена, "
 "который вы маршрутизировали."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:48
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:101
 msgid "%d of %d shown"
 msgstr "Показано %d из %d"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:101
-msgid "%d pkt matched"
-msgstr "Совпало пакетов: %d"
-
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:28
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:36
 msgid "%dh %dm"
 msgstr "%d ч %d мин"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:32
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:40
 msgid "%dm %ds"
 msgstr "%d мин %d с"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:34
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:42
 msgid "%ds"
 msgstr "%d с"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:132
-msgid "(limit)"
-msgstr "(лимит)"
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:165
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:186
+msgid "%s exceeds the limit of LuCI (64 KB) and has not been imported."
+msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:209
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:78
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:260
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:375
+msgid ""
+"%s exceeds the limit of LuCI (64 KB), modifications are only possible on the "
+"command line."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:383
+msgid ""
+"%s has been changed in the meantime. Please reload the page and redo your "
+"modifications."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:172
+msgid "%s has been imported with %d entries, review and save it."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:171
+msgid ""
+"%s has been imported with %d entries, review and save it. %d line(s) shunt "
+"can't use are commented out."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:408
+msgid "%s has been saved."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:405
+msgid ""
+"%s has been saved. The policies have unapplied changes, use Save & Restart "
+"there to load the file."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:159
+msgid "%s has not been imported, it contains no address or prefix."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:160
+msgid "%s has not been imported, it contains no usable entry."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:334
+msgid ""
+"%s is used as a domain list and as an address list. Use a file of its own "
+"for each to import."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:213
+msgid ""
+"A list from v2fly/domain-list-community has a syntax of its own, where a "
+"name includes its subdomains. Converting adds a *. entry for each of them."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:37
+msgid "A wildcard is only allowed as a leading *. label"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:217
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:74
 msgid "Action"
 msgstr "Действие"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:48
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:103
 msgid "Action failed: %s"
 msgstr "Действие не выполнено: %s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:58
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:122
+msgid "Active from all list files: %d domain entries, %d address entries."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:54
 msgid "Add policy"
 msgstr "Добавить политику"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:179
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:299
 msgid "Address"
 msgstr "Адрес"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:300
-msgid "Address begins with …"
-msgstr "Адрес начинается с …"
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:450
+msgid "Address or its beginning …"
+msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:476
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:42
+msgid "Addresses"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:499
 msgid ""
 "Addresses that answer ICMP echo, reachable through every policy interface - "
 "public resolvers are the usual choice. Every interface a route policy uses "
@@ -87,53 +161,49 @@ msgstr ""
 "начнёт отвечать. Пустое значение означает отсутствие отслеживания, см. "
 "README."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:93
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:98
 msgid "Answer carried no usable address"
 msgstr "Ответ не содержал пригодного адреса"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:156
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:161
 msgid "Answers used for a policy"
 msgstr "Ответы, использованные для политики"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:42
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:98
 msgid "Apply failed: %s"
 msgstr "Не удалось применить: %s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:115
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:112
 msgid "Block the traffic (killswitch)"
 msgstr "Блокировать трафик (killswitch)"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:82
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:78
 msgid "Bypass - leave the traffic alone"
 msgstr "Обход — оставить трафик без изменений"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:182
-msgid "Bytes routed"
-msgstr "Маршрутизировано байт"
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:218
+msgid "Cancel"
+msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:445
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:345
+msgid "Cannot read the Sets: %s"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:468
 msgid ""
 "Ceiling in seconds for a learned address in its Set. An address learned from "
-"a DNS answer expires with the TTL of that answer, clamped to the range 60 to "
-"this value; a polled address uses this value. Keep it well above the poll "
-"interval."
+"a DNS answer expires with the TTL of that answer, clamped to the range 300 "
+"to this value, and a later answer only ever extends it; a polled address "
+"uses this value. Keep it well above the poll interval."
 msgstr ""
-"Максимальное время жизни (в секундах) для изученного адреса в его наборе. "
-"Адрес, полученный из DNS-ответа, истекает по TTL этого ответа, ограниченному "
-"диапазоном от 60 до этого значения; опрашиваемый адрес использует его. "
-"Держите значительно больше интервала опроса."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:134
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:146
 msgid "Client MACs this policy applies to, ORed with the addresses above."
 msgstr ""
 "MAC-адреса клиентов, к которым применяется эта политика; объединяются по ИЛИ "
 "с адресами выше."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:226
-msgid "Client Selectors"
-msgstr "Селекторы клиентов"
-
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:129
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:137
 msgid ""
 "Client addresses or prefixes this policy applies to. Leave empty to apply to "
 "every client."
@@ -141,64 +211,94 @@ msgstr ""
 "Адреса или префиксы клиентов, к которым применяется эта политика. Оставьте "
 "пустым, чтобы применять ко всем клиентам."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:101
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:278
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:280
+msgid "Clients"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:106
 msgid "Compression pointer in the question"
 msgstr "Указатель сжатия в вопросе"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:424
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:223
+msgid "Connections"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:132
+msgid ""
+"Connections that come in on this policy's interfaces - a port forward, a "
+"service on the router - answer back through the same interface, also when "
+"the default route is elsewhere. Needs no selector of its own."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:223
+msgid "Convert v2fly list"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:447
 msgid "DNS Observer Settings"
 msgstr "Настройки наблюдателя DNS"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:151
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:156
 msgid "DNS responses observed on %s since the service started"
 msgstr "Ответы DNS, наблюдаемые на %s с момента запуска службы"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:431
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:454
 msgid "Debug Logging"
 msgstr "Отладочное журналирование"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:161
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:182
 msgid "Destination Address Files"
 msgstr "Файлы адресов назначения"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:156
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:177
 msgid "Destination Addresses"
 msgstr "Адреса назначения"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:151
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:167
 msgid "Destination Ports"
 msgstr "Порты назначения"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:157
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:178
 msgid "Destination addresses or prefixes to route into this policy."
 msgstr "Адреса или префиксы назначения для маршрутизации в эту политику."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:173
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:283
+msgid "Destinations"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:191
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:303
+msgid "Discard the unsaved modifications of %s?"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:195
 msgid "Domain Files"
 msgstr "Файлы доменов"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:91
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:96
 msgid "Domain is in no policy"
 msgstr "Домен не входит ни в одну политику"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:168
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:42
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:189
 msgid "Domains"
 msgstr "Домены"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:428
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:451
 msgid "Enable the shunt service."
 msgstr "Включить службу shunt."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:427
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:73
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:450
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:69
 msgid "Enabled"
 msgstr "Включено"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:95
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:100
 msgid "Error reply, e.g. NXDOMAIN"
 msgstr "Ответ с ошибкой, например NXDOMAIN"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:51
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:47
 msgid ""
 "Evaluated top to bottom - the first policy a packet matches wins. Within one "
 "policy the selectors are ANDed: source plus domain means only that client, "
@@ -208,7 +308,7 @@ msgstr ""
 "пакет. В рамках одной политики селекторы объединяются (AND): источник плюс "
 "домен означает только этого клиента и только для этих доменов."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:139
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:155
 msgid ""
 "Everything arriving on these devices, ORed with the client selectors above - "
 "a whole guest network or VLAN, in IPv4 and IPv6 alike, whatever prefix it "
@@ -221,58 +321,64 @@ msgstr ""
 "роутера. Для доменов также добавьте это устройство в список наблюдаемых "
 "устройств."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:15
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:13
 msgid "Expecting a bare file name or an absolute path, without whitespace"
 msgstr "Ожидается простое имя файла или абсолютный путь без пробелов"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:180
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:39
+msgid "Expecting a domain like example.com or *.example.com"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:22
+msgid "Expecting a logical interface or a valid device name"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:301
 msgid "Expires"
 msgstr "Истекает"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:113
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:274
+msgid "Expiring within a minute"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:118
 msgid "Extension header chain too long"
 msgstr "Цепочка заголовков расширения слишком длинна"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:114
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:111
 msgid "Fall through to the normal uplink"
 msgstr "Передавать в обычный вышестоящий канал"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:215
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:224
 msgid "Fallback"
 msgstr "Резервный вариант"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:111
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:108
 msgid "Fallback Behavior"
 msgstr "Поведение при сбое"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:162
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:183
 msgid ""
 "Files with one address or prefix per line, IPv4 and IPv6 mixed, for large "
 "published ranges. A bare name lives under /tmp/shunt, an absolute path is "
-"used as given. After the file changed, refresh below."
+"used as given, and files directly in /etc/shunt can be edited in LuCI. After "
+"the file changed, refresh below."
 msgstr ""
-"Файлы с одним адресом или префиксом на строку, IPv4 и IPv6 вместе, для "
-"больших опубликованных диапазонов. Простое имя размещается в /tmp/shunt, "
-"абсолютный путь используется как указан. После изменения файла обновите "
-"список ниже."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:174
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:196
 msgid ""
 "Files with one domain pattern per line, for large or community-maintained "
 "lists. A bare name lives under /tmp/shunt, an absolute path is used as "
-"given. Entries from a file are learned by the DNS observer only, never "
-"polled; after the file changed, refresh below."
+"given, and files directly in /etc/shunt can be edited in LuCI. Entries from "
+"a file are learned by the DNS observer only, never polled; after the file "
+"changed, refresh below."
 msgstr ""
-"Файлы с одним шаблоном домена на строку, для больших списков или списков, "
-"поддерживаемых сообществом. Простое имя размещается в /tmp/shunt, абсолютный "
-"путь используется как указан. Записи из файла изучаются только наблюдателем "
-"DNS и никогда не опрашиваются; после изменения файла обновите список ниже."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:108
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:113
 msgid "Frame ends mid-structure"
 msgstr "Кадр заканчивается посреди структуры"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:423
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:446
 msgid "General Settings"
 msgstr "Основные настройки"
 
@@ -280,58 +386,83 @@ msgstr "Основные настройки"
 msgid "Grant access to LuCI app shunt"
 msgstr "Предоставить доступ к LuCI-приложению Shunt"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:400
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:425
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:423
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:448
 msgid "Health Tracking"
 msgstr "Отслеживание состояния"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:112
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:302
+msgid "Hits"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:117
 msgid "IP fragment"
 msgstr "IP-фрагмент"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:180
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:269
+msgid "IPv4"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:202
 msgid "IPv4 Gateway Override"
 msgstr "Переопределение шлюза IPv4"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:186
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:271
+msgid "IPv6"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:208
 msgid "IPv6 Gateway Override"
 msgstr "Переопределение шлюза IPv6"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:111
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:211
+msgid "Import List File"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:228
+msgid "Import plain list"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:339
+msgid "Import..."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:131
+msgid "Inbound Connections"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:116
 msgid "Inconsistent IP header length"
 msgstr "Несогласованная длина заголовка IP"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:115
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:120
 msgid "Inconsistent UDP length"
 msgstr "Несогласованная длина UDP"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:210
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:87
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:218
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:83
 msgid "Interface"
 msgstr "Интерфейс"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:120
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:123
 msgid "Keep Local Traffic"
 msgstr "Сохранять локальный трафик"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:459
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:482
 msgid "Learned Address Limit"
 msgstr "Лимит изученных адресов"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:395
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:171
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:418
 msgid "Learned addresses"
 msgstr "Изученные адреса"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:198
-msgid "Learned addresses (%d of %d shown)"
-msgstr "Изученные адреса (показано %d из %d)"
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:285
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:343
+#: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:39
+msgid "List File Editor"
+msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:199
-msgid "Learned addresses (%d)"
-msgstr "Изученные адреса (%d)"
-
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:432
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:455
 msgid ""
 "Log every observed DNS answer and every set write. Useful for a bug report, "
 "noisy in normal operation - on a router running adblock roughly half of all "
@@ -342,27 +473,27 @@ msgstr ""
 "роутере с Adblock примерно половина всех ответов являются ответами с "
 "ошибкой, и каждый из них попадает в журнал."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:435
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:458
 msgid "Manage rp_filter"
 msgstr "Управлять rp_filter"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:211
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:219
 msgid "Mark"
 msgstr "Метка"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:444
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:467
 msgid "Maximum Entry Lifetime"
 msgstr "Максимальное время жизни записи"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:99
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:104
 msgid "Message ends mid-structure"
 msgstr "Сообщение заканчивается посреди структуры"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:100
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:105
 msgid "Message too long"
 msgstr "Сообщение слишком длинное"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:460
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:483
 msgid ""
 "Most addresses one learned Set holds, per policy and address family. An "
 "address beyond it is not learned until older ones expire and takes the "
@@ -377,56 +508,59 @@ msgstr ""
 "наблюдаемом сегменте при использовании поддельных DNS-ответов; увеличивайте "
 "лимит, только если политика с очень большим списком достигает его."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:104
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:109
 msgid "Name has a byte outside a-z 0-9 - _"
 msgstr "Имя содержит байт вне a-z 0-9 - _"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:103
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:108
 msgid "Name too long"
 msgstr "Имя слишком длинное"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:109
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:114
 msgid "Neither IPv4 nor IPv6"
 msgstr "Ни IPv4, ни IPv6"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/logtemplate.js:33
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/logtemplate.js:52
 msgid "No %s related logs yet!"
 msgstr "Пока нет журналов, связанных с %s!"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:227
-msgid "No client is selected, so every client is covered."
-msgstr "Клиент не выбран, поэтому охватываются все клиенты."
-
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:25
-msgid "No output"
-msgstr "Нет вывода"
-
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:203
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:211
 msgid "No policy is active."
 msgstr "Нет активной политики."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:277
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:44
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:289
+msgid ""
+"No policy uses a file in %s yet. Enter a path like %s under Domain Files or "
+"Destination Address Files in a policy, the file is created with the first "
+"save here."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:357
+msgid "No sets found - is the service running?"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:300
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:40
 msgid "No shunt config found!"
 msgstr "Конфигурация Shunt не найдена!"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:114
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:119
 msgid "Not UDP"
 msgstr "Не UDP"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:96
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:101
 msgid "Not a response"
 msgstr "Не является ответом"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:92
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:97
 msgid "Not an address query"
 msgstr "Не является запросом адреса"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:98
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:103
 msgid "Not exactly one question"
 msgstr "Не ровно один вопрос"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:172
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:306
 msgid ""
 "Nothing learned yet. The service fills these from its poll cycle and from "
 "observed DNS answers."
@@ -434,11 +568,11 @@ msgstr ""
 "Пока ничего не изучено. Служба заполняет их в цикле опроса и из наблюдаемых "
 "ответов DNS."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:469
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:492
 msgid "Observed Devices"
 msgstr "Наблюдаемые устройства"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:181
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:203
 msgid ""
 "Only needed when the gateway discovered from netifd is wrong, and only for a "
 "policy with a single interface. Point to point interfaces need no gateway at "
@@ -448,29 +582,40 @@ msgstr ""
 "для политики с одним интерфейсом. Для интерфейсов точка-точка шлюз вообще не "
 "нужен."
 
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:223
+msgid ""
+"Open connections carrying this mark, from the conntrack table - running "
+"flows included, refreshed every 10 seconds."
+msgstr ""
+
 #: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:23
 msgid "Overview"
 msgstr "Обзор"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:181
-msgid "Packets routed"
-msgstr "Маршрутизировано пакетов"
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:56
+msgid ""
+"Packets that opened a connection to this address - not the volume "
+"transferred over it."
+msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:464
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:487
 msgid "Passive DNS Observer"
 msgstr "Пассивный наблюдатель DNS"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:50
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:46
 #: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:31
 msgid "Policies"
 msgstr "Политики"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:208
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:178
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:216
 msgid "Policy"
 msgstr "Политика"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:284
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:125
+msgid "Policy %s, %s: %s"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:307
 msgid ""
 "Policy based routing by mac, source, destination and domain. For further "
 "information please check the %s."
@@ -478,31 +623,31 @@ msgstr ""
 "Маршрутизация на основе политик по MAC, источнику, назначению и домену. "
 "Подробнее: %s."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:398
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:421
 msgid "Poll"
 msgstr "Опрос"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:439
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:462
 msgid "Poll Interval"
 msgstr "Интервал опроса"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:475
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:498
 msgid "Probe Targets"
 msgstr "Цели проверки"
 
-#: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:47
+#: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:55
 msgid "Processing Log"
 msgstr "Журнал обработки"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:145
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:161
 msgid "Protocols"
 msgstr "Протоколы"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:104
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:101
 msgid "Proxy Port"
 msgstr "Порт прокси-сервера"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:465
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:488
 msgid ""
 "Read DNS answers as they pass the LAN device, whichever resolver produced "
 "them. Required for wildcard domains, which cannot be resolved ahead of time."
@@ -511,43 +656,43 @@ msgstr ""
 "того, какой резолвер их создал. Требуется для доменов с подстановочными "
 "знаками (wildcard), которые невозможно разрешить заранее."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:105
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:110
 msgid "Record length does not fit the type"
 msgstr "Длина записи не соответствует типу"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:313
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:462
 msgid "Refresh"
 msgstr "Обновить"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:213
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:236
 msgid "Refresh List Files"
 msgstr "Обновить файлы списков"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:30
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:137
 msgid "Refresh failed: %s"
 msgstr "Не удалось обновить: %s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:258
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:281
 msgid "Rejected settings"
 msgstr "Отклонённые настройки"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:102
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:107
 msgid "Reserved label type"
 msgstr "Зарезервированный тип метки"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:146
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:162
 msgid "Restrict to tcp, udp or both. A port without a protocol covers both."
 msgstr "Ограничить до TCP, UDP или обоих. Порт без протокола охватывает оба."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:349
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:372
 msgid "Reverse path filtering is strict"
 msgstr "Строгая фильтрация обратного пути"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:81
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:77
 msgid "Route into a policy interface"
 msgstr "Маршрутизировать в интерфейс политики"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:79
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:75
 msgid ""
 "Route the selected traffic into the interface below, bypass it - a bypass "
 "policy marks nothing and exempts the traffic from every policy after it - or "
@@ -557,37 +702,37 @@ msgstr ""
 "политика обхода ничего не помечает и освобождает трафик от всех последующих "
 "политик — или передавать его прозрачному прокси-серверу на роутере."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:214
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:222
 msgid "Routes"
 msgstr "Маршруты"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:213
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:221
 msgid "Rules"
 msgstr "Правила"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:502
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:204
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:525
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:227
 msgid "Save & Restart"
 msgstr "Сохранить и перезапустить"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:440
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:463
 msgid "Seconds between poll cycles."
 msgstr "Секунды между циклами опроса."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:90
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:95
 msgid "Sent into the router, not an answer to a client"
 msgstr "Отправлено в маршрутизатор, а не является ответом клиенту"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:390
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:413
 msgid "Service"
 msgstr "Служба"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:282
-#: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:39
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:435
+#: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:47
 msgid "Set Reporting"
 msgstr "Отчёт по наборам"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:436
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:459
 msgid ""
 "Set rp_filter to 2 on shunt's own policy interfaces, at start and when one "
 "comes up."
@@ -595,11 +740,11 @@ msgstr ""
 "Устанавливать rp_filter в 2 на собственных интерфейсах политик Shunt при "
 "запуске и при поднятии интерфейса."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:420
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:443
 msgid "Settings"
 msgstr "Настройки"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:453
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:476
 msgid ""
 "Should be at least twice the poll interval (%d), otherwise entries expire "
 "between cycles."
@@ -607,7 +752,11 @@ msgstr ""
 "Должно быть не меньше удвоенного интервала опроса (%d), иначе записи "
 "истекают между циклами."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:152
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:214
+msgid "Show all"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:168
 msgid ""
 "Single ports or ranges like 8000-8080, ANDed with the addresses below. Ports "
 "alone select that traffic from every client."
@@ -615,27 +764,33 @@ msgstr ""
 "Отдельные порты или диапазоны, например 8000-8080, объединяются по И с "
 "адресами ниже. Одни только порты выбирают этот трафик от всех клиентов."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:128
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:173
+msgid ""
+"Single ports or ranges, the port a connection is opened from. Not the "
+"replies of a server - see Inbound Connections for those."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:136
 msgid "Source Addresses"
 msgstr "Адреса источника"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:138
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:154
 msgid "Source Devices"
 msgstr "Устройства источника"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:133
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:145
 msgid "Source MAC Addresses"
 msgstr "MAC-адреса источника"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:228
-msgid "Static Destinations"
-msgstr "Статические назначения"
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:172
+msgid "Source Ports"
+msgstr ""
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:494
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:517
 msgid "Stop"
 msgstr "Остановить"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:351
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:374
 msgid ""
 "Strict rp_filter will drop shunt's marked traffic on %s. Set rp_filter to 2 "
 "on the policy interface, enable rp_filter_manage to have shunt do it, or "
@@ -645,11 +800,11 @@ msgstr ""
 "Установите rp_filter в 2 на интерфейсе политики, включите rp_filter_manage, "
 "чтобы Shunt сделал это сам, или ослабьте его для всей системы; см. README."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:212
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:220
 msgid "Table"
 msgstr "Таблица"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:470
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:493
 msgid ""
 "The LAN device the DNS answers cross on their way to the clients, normally "
 "br-lan. One entry per network segment, see the README."
@@ -657,7 +812,7 @@ msgstr ""
 "Устройство LAN, через которое проходят DNS-ответы на пути к клиентам, обычно "
 "br-lan. По одной записи на сетевой сегмент, см. README."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:88
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:84
 msgid ""
 "The device or logical interface this policy routes into. A netifd name is "
 "resolved to its device; any other device name is used as entered. Several "
@@ -672,7 +827,14 @@ msgstr ""
 "следующий, когда он отключается или, если заданы цели проверки, перестаёт "
 "отвечать; активные подключения остаются там, где начались."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:105
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:278
+msgid ""
+"The domain and address files in %s that the policies use. One entry per "
+"line, # starts a comment, also behind an entry. The file is saved as typed, "
+"comments and blank lines included."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:102
 msgid ""
 "The port the transparent proxy listens on, for tcp and udp. It must listen "
 "on loopback or on the wildcard address. Needs kmod-nft-tproxy."
@@ -680,28 +842,33 @@ msgstr ""
 "Порт, который прослушивает прозрачный прокси, для TCP и UDP. Он должен "
 "прослушивать loopback или wildcard-адрес. Требуется kmod-nft-tproxy."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/logtemplate.js:44
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:209
+msgid ""
+"The same for IPv6: only when the discovered gateway is wrong, and only for a "
+"policy with a single interface."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/logtemplate.js:75
 msgid "The syslog output, pre-filtered for messages related to: %s"
 msgstr ""
 "Вывод syslog, предварительно отфильтрованный по сообщениям, связанным с: %s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:260
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:283
 msgid ""
-"These entries were skipped. Everything else was applied - a rejected entry "
-"never takes the service down."
+"These entries are not used, everything else was applied. A policy that "
+"cannot work without them follows its fallback: with block its traffic is "
+"stopped."
 msgstr ""
-"Эти записи были пропущены. Всё остальное применено — отклонённая запись "
-"никогда не останавливает службу."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:106
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:111
 msgid "Too many answers"
 msgstr "Слишком много ответов"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:110
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:115
 msgid "Too many stacked VLAN tags"
 msgstr "Слишком много вложенных VLAN-тегов"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:121
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:124
 msgid ""
 "Traffic to networks the routing table already has a route for - your other "
 "subnets, your static routes - stays on the normal path instead of entering "
@@ -712,123 +879,274 @@ msgstr ""
 "в интерфейс политики. Отключайте это только для полностью изолирующей "
 "аварийной блокировки (killswitch)."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:83
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:79
 msgid "Transparent proxy on the router"
 msgstr "Прозрачный прокси-сервер на роутере"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:97
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:102
 msgid "Truncated response"
 msgstr "Усечённый ответ"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:392
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:232
+msgid "Unable to import %s: %s"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:267
+msgid "Unable to read %s: %s"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/logtemplate.js:49
+msgid "Unable to read the system log, neither logd nor logread is available."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:411
+msgid "Unable to save %s: %s"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:415
 msgid "Version"
 msgstr "Версия"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:112
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:109
 msgid ""
 "What new traffic does when the interface is down or, for a transparent "
-"proxy, when nothing listens on its port."
+"proxy, when nothing listens on its port. Settings the service cannot use "
+"count as down."
 msgstr ""
-"Что происходит с новым трафиком, когда интерфейс недоступен или, для "
-"прозрачного прокси, когда на его порту ничего не прослушивается."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:285
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:437
 msgid ""
-"What the nftables Sets currently hold. Counters are reset whenever an entry "
-"is refreshed, so they show recent activity, not a lifetime total. A large "
-"Set is shown in part, the entries with the most traffic first - to find one "
-"address in it, enter how it begins."
+"What the nftables Sets hold now. Hits count the packets that opened a "
+"connection, not the data sent over it, and restart with every refresh of an "
+"entry; a large Set shows the entries with the most hits first."
 msgstr ""
-"Что сейчас содержат наборы nftables. Счётчики сбрасываются при каждом "
-"обновлении записи, поэтому они показывают недавнюю активность, а не "
-"суммарное значение за всё время. Большой набор показывается частично, "
-"сначала записи с наибольшим трафиком; чтобы найти в нём один адрес, введите "
-"его начало."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:397
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:420
 msgid "across all policies"
 msgstr "по всем политикам"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:242
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:376
 msgid "all policies"
 msgstr "все политики"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:182
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:190
 msgid "answers the health probes"
 msgstr "отвечает на проверки состояния"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:169
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:178
+msgid "blocked"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:281
+msgid "every client"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:190
 msgid ""
 "example.com matches that name only, *.example.com matches its subdomains but "
-"not the apex - list both to cover both."
+"not the apex - list both to cover both. A CDN name the domain points to by "
+"CNAME matches as well."
 msgstr ""
-"example.com соответствует только этому имени, *.example.com соответствует "
-"его поддоменам, но не самому домену (apex) — укажите оба, чтобы охватить и "
-"то, и другое."
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:173
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:20
+msgid "exit code %d"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:181
 msgid "in use"
 msgstr "используется"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:100
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:247
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:252
+msgid "inbound"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:97
 msgid "interface"
 msgstr "интерфейс"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:367
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:390
 msgid "limit reached: %s"
 msgstr "достигнут лимит: %s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:359
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:382
 msgid "n/a"
 msgstr "н/д"
 
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:117
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:53
 msgid "no answer from the backend"
 msgstr "нет ответа от внутренней службы"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:183
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:191
 msgid "no answer to the health probes since %s"
 msgstr "нет ответа на проверки работоспособности с %s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:285
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:210
+msgid "no hits yet"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:255
+msgid "not a regular file"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:198
+msgid "not a text file"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:308
 msgid "online documentation"
 msgstr "документация"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:401
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:424
 msgid "policy interfaces answering the probes"
 msgstr "интерфейсы политик, отвечающие на проверки"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:78
-msgid "ruleset present, service not running"
-msgstr "набор правил присутствует, служба не работает"
-
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:66
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:71
 msgid "ruleset re-applied %d time(s)"
 msgstr "набор правил повторно применён %d раз(а)"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:72
-msgid "running, but no ruleset in the kernel"
-msgstr "работает, но в ядре нет набора правил"
-
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:64
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:68
 msgid "running, policy applied"
 msgstr "работает, политика применена"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:77
+msgid "running, ruleset missing"
+msgstr ""
 
 #: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:3
 msgid "shunt"
 msgstr "Shunt"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:83
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:131
+msgid "shunt is not running, the list files are read at its next start."
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:88
 msgid "stopped"
 msgstr "остановлен"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:373
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:83
+msgid "stopped, ruleset present"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/listfiles.js:391
+msgid "the directory %s does not exist"
+msgstr ""
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:396
 msgid "unavailable - ucode-mod-resolv missing"
 msgstr "недоступно — отсутствует ucode-mod-resolv"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:399
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:422
 msgid "wildcards are covered by the observer only"
 msgstr "wildard-адреса обрабатываются только наблюдателем"
+
+#~ msgid "%d pkt matched"
+#~ msgstr "Совпало пакетов: %d"
+
+#~ msgid "(limit)"
+#~ msgstr "(лимит)"
+
+#~ msgid "Address begins with …"
+#~ msgstr "Адрес начинается с …"
+
+#~ msgid "Bytes routed"
+#~ msgstr "Маршрутизировано байт"
+
+#~ msgid ""
+#~ "Ceiling in seconds for a learned address in its Set. An address learned "
+#~ "from a DNS answer expires with the TTL of that answer, clamped to the "
+#~ "range 60 to this value; a polled address uses this value. Keep it well "
+#~ "above the poll interval."
+#~ msgstr ""
+#~ "Максимальное время жизни (в секундах) для изученного адреса в его наборе. "
+#~ "Адрес, полученный из DNS-ответа, истекает по TTL этого ответа, "
+#~ "ограниченному диапазоном от 60 до этого значения; опрашиваемый адрес "
+#~ "использует его. Держите значительно больше интервала опроса."
+
+#~ msgid "Client Selectors"
+#~ msgstr "Селекторы клиентов"
+
+#~ msgid ""
+#~ "Files with one address or prefix per line, IPv4 and IPv6 mixed, for large "
+#~ "published ranges. A bare name lives under /tmp/shunt, an absolute path is "
+#~ "used as given. After the file changed, refresh below."
+#~ msgstr ""
+#~ "Файлы с одним адресом или префиксом на строку, IPv4 и IPv6 вместе, для "
+#~ "больших опубликованных диапазонов. Простое имя размещается в /tmp/shunt, "
+#~ "абсолютный путь используется как указан. После изменения файла обновите "
+#~ "список ниже."
+
+#~ msgid ""
+#~ "Files with one domain pattern per line, for large or community-maintained "
+#~ "lists. A bare name lives under /tmp/shunt, an absolute path is used as "
+#~ "given. Entries from a file are learned by the DNS observer only, never "
+#~ "polled; after the file changed, refresh below."
+#~ msgstr ""
+#~ "Файлы с одним шаблоном домена на строку, для больших списков или списков, "
+#~ "поддерживаемых сообществом. Простое имя размещается в /tmp/shunt, "
+#~ "абсолютный путь используется как указан. Записи из файла изучаются только "
+#~ "наблюдателем DNS и никогда не опрашиваются; после изменения файла "
+#~ "обновите список ниже."
+
+#~ msgid "Learned addresses (%d of %d shown)"
+#~ msgstr "Изученные адреса (показано %d из %d)"
+
+#~ msgid "Learned addresses (%d)"
+#~ msgstr "Изученные адреса (%d)"
+
+#~ msgid "No client is selected, so every client is covered."
+#~ msgstr "Клиент не выбран, поэтому охватываются все клиенты."
+
+#~ msgid "No output"
+#~ msgstr "Нет вывода"
+
+#~ msgid "Packets routed"
+#~ msgstr "Маршрутизировано пакетов"
+
+#~ msgid "Static Destinations"
+#~ msgstr "Статические назначения"
+
+#~ msgid ""
+#~ "These entries were skipped. Everything else was applied - a rejected "
+#~ "entry never takes the service down."
+#~ msgstr ""
+#~ "Эти записи были пропущены. Всё остальное применено — отклонённая запись "
+#~ "никогда не останавливает службу."
+
+#~ msgid ""
+#~ "What new traffic does when the interface is down or, for a transparent "
+#~ "proxy, when nothing listens on its port."
+#~ msgstr ""
+#~ "Что происходит с новым трафиком, когда интерфейс недоступен или, для "
+#~ "прозрачного прокси, когда на его порту ничего не прослушивается."
+
+#~ msgid ""
+#~ "What the nftables Sets currently hold. Counters are reset whenever an "
+#~ "entry is refreshed, so they show recent activity, not a lifetime total. A "
+#~ "large Set is shown in part, the entries with the most traffic first - to "
+#~ "find one address in it, enter how it begins."
+#~ msgstr ""
+#~ "Что сейчас содержат наборы nftables. Счётчики сбрасываются при каждом "
+#~ "обновлении записи, поэтому они показывают недавнюю активность, а не "
+#~ "суммарное значение за всё время. Большой набор показывается частично, "
+#~ "сначала записи с наибольшим трафиком; чтобы найти в нём один адрес, "
+#~ "введите его начало."
+
+#~ msgid ""
+#~ "example.com matches that name only, *.example.com matches its subdomains "
+#~ "but not the apex - list both to cover both."
+#~ msgstr ""
+#~ "example.com соответствует только этому имени, *.example.com соответствует "
+#~ "его поддоменам, но не самому домену (apex) — укажите оба, чтобы охватить "
+#~ "и то, и другое."
+
+#~ msgid "ruleset present, service not running"
+#~ msgstr "набор правил присутствует, служба не работает"
+
+#~ msgid "running, but no ruleset in the kernel"
+#~ msgstr "работает, но в ядре нет набора правил"
 
 #~ msgid ""
 #~ "Only needed when the gateway discovered from netifd is wrong. Point to "

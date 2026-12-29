@@ -297,10 +297,9 @@ msgstr "Ag súil le: ainm seirbhse nó service:down:up"
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:830
 msgid ""
 "External ucode script (/etc/travelmate/*.uc) which will be called for "
-"automated captive portal logins."
+"automated captive portal logins. Use 'generic-click.uc' for hotspots that "
+"only want you to accept their terms, the script accepts them in your name."
 msgstr ""
-"Script ucode seachtrach (/etc/travelmate/*.uc) a ghlaofar air le haghaidh "
-"logáil isteach uathoibrithe ar an tairseach chuing."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:653
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:1183
@@ -501,7 +500,7 @@ msgstr "Líonra"
 msgid "No"
 msgstr "Níl"
 
-#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:31
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:45
 msgid "No %s related logs yet!"
 msgstr "Níl aon logaí a bhaineann le %s ann go fóill!"
 
@@ -870,10 +869,10 @@ msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:749
 msgid ""
-"The selected URL will be used for connectivity- and captive portal checks."
+"The selected URL will be used for connectivity- and captive portal checks. "
+"Captive portals that answer with their own page instead of a redirect are "
+"only detected with the pre-configured URLs."
 msgstr ""
-"Úsáidfear an URL roghnaithe le haghaidh seiceálacha nascachta agus "
-"tairseacha caingne."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:714
 msgid "The selected priority will be used for travelmate processes."
@@ -888,7 +887,7 @@ msgstr ""
 "Úsáidfear an gníomhaire úsáideora roghnaithe le haghaidh seiceálacha "
 "nascachta agus tairseacha caingne."
 
-#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:42
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:61
 msgid "The syslog output, pre-filtered for messages related to: %s"
 msgstr ""
 "Aschur syslog, réamhscagtha le haghaidh teachtaireachtaí a bhaineann le: %s"
@@ -955,6 +954,10 @@ msgstr "Moill Scorraitheoir"
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:452
 msgid "Unable to parse the travelmate runtime information!"
 msgstr "Ní féidir faisnéis rith-ama Travelmate a pharsáil!"
+
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:42
+msgid "Unable to read the system log, neither logd nor logread is available."
+msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:64
 msgid "Unable to stop the travelmate service: %s"
@@ -1163,3 +1166,16 @@ msgstr "stad"
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:1084
 msgid "unknown"
 msgstr "anaithnid"
+
+#~ msgid ""
+#~ "External ucode script (/etc/travelmate/*.uc) which will be called for "
+#~ "automated captive portal logins."
+#~ msgstr ""
+#~ "Script ucode seachtrach (/etc/travelmate/*.uc) a ghlaofar air le haghaidh "
+#~ "logáil isteach uathoibrithe ar an tairseach chuing."
+
+#~ msgid ""
+#~ "The selected URL will be used for connectivity- and captive portal checks."
+#~ msgstr ""
+#~ "Úsáidfear an URL roghnaithe le haghaidh seiceálacha nascachta agus "
+#~ "tairseacha caingne."

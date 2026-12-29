@@ -300,10 +300,9 @@ msgstr "S'espera: nom de servei o service:down:up"
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:830
 msgid ""
 "External ucode script (/etc/travelmate/*.uc) which will be called for "
-"automated captive portal logins."
+"automated captive portal logins. Use 'generic-click.uc' for hotspots that "
+"only want you to accept their terms, the script accepts them in your name."
 msgstr ""
-"Script ucode extern (/etc/travelmate/*.uc) que es crida per iniciar sessió "
-"automàticament als portals captius."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:653
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:1183
@@ -507,7 +506,7 @@ msgstr "Xarxa"
 msgid "No"
 msgstr "No"
 
-#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:31
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:45
 msgid "No %s related logs yet!"
 msgstr "Encara no hi ha registres relacionats amb %s!"
 
@@ -868,15 +867,15 @@ msgstr ""
 "Els únics serveis d'inici que els enllaços ascendents poden aturar per "
 "iniciar la sessió en un portal captiu, p. ex. un DNS xifrat o una VPN en "
 "malla. Seleccioneu-los per a cada enllaç ascendent als paràmetres de "
-"l'estació. Cada entrada és el nom d'un script d'inici, que es crida amb «stop"
-"» i «start», o bé «service:down:up» per definir cada acció per separat."
+"l'estació. Cada entrada és el nom d'un script d'inici, que es crida amb "
+"«stop» i «start», o bé «service:down:up» per definir cada acció per separat."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:749
 msgid ""
-"The selected URL will be used for connectivity- and captive portal checks."
+"The selected URL will be used for connectivity- and captive portal checks. "
+"Captive portals that answer with their own page instead of a redirect are "
+"only detected with the pre-configured URLs."
 msgstr ""
-"L'URL seleccionat s'utilitzarà per a les comprovacions de connectivitat i de "
-"portal captiu."
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:714
 msgid "The selected priority will be used for travelmate processes."
@@ -891,7 +890,7 @@ msgstr ""
 "L'agent d'usuari seleccionat s'utilitzarà per a les comprovacions de "
 "connectivitat i de portal captiu."
 
-#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:42
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:61
 msgid "The syslog output, pre-filtered for messages related to: %s"
 msgstr ""
 "La sortida del registre del sistema, prefiltrada amb els missatges "
@@ -959,6 +958,10 @@ msgstr "Retard de l'activador"
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:452
 msgid "Unable to parse the travelmate runtime information!"
 msgstr "No s'ha pogut analitzar la informació d'execució de travelmate!"
+
+#: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/logtemplate.js:42
+msgid "Unable to read the system log, neither logd nor logread is available."
+msgstr ""
 
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/overview.js:64
 msgid "Unable to stop the travelmate service: %s"
@@ -1168,6 +1171,19 @@ msgstr "aturat"
 #: applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js:1084
 msgid "unknown"
 msgstr "desconegut"
+
+#~ msgid ""
+#~ "External ucode script (/etc/travelmate/*.uc) which will be called for "
+#~ "automated captive portal logins."
+#~ msgstr ""
+#~ "Script ucode extern (/etc/travelmate/*.uc) que es crida per iniciar "
+#~ "sessió automàticament als portals captius."
+
+#~ msgid ""
+#~ "The selected URL will be used for connectivity- and captive portal checks."
+#~ msgstr ""
+#~ "L'URL seleccionat s'utilitzarà per a les comprovacions de connectivitat i "
+#~ "de portal captiu."
 
 #~ msgid "Information"
 #~ msgstr "Informació"

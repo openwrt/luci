@@ -11,7 +11,7 @@ msgstr ""
 "PO-Revision-Date: 2026-12-04 08:21+0000\n"
 "X-Generator: Weblate 2026.12.1.dev0\n"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:266
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:275
 msgid "%d configured · %d enabled"
 msgstr "%d skonfigurowano · %d włączono"
 
@@ -23,7 +23,7 @@ msgstr "Hasło NickServ nie może zawierać $nick, $channel ani $server"
 msgid "A password is required for this authentication method"
 msgstr "W przypadku tej metody uwierzytelniania wymagane jest hasło"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:239
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:238
 msgid "A self-signed certificate will be generated for WeeChat Relay at %s."
 msgstr ""
 "Dla WeeChat Relay zostanie wygenerowany certyfikat z własnym podpisem w %s."
@@ -40,7 +40,11 @@ msgstr "Dodaj serwer"
 msgid "Add channel"
 msgstr "Dodaj kanał"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:99
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:410
+msgid "Additional ports"
+msgstr ""
+
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:100
 msgid "All interfaces"
 msgstr "Wszystkie interfejsy"
 
@@ -65,30 +69,30 @@ msgstr "Automatyczne łączenie"
 msgid "Auto-join Channels"
 msgstr "Automatyczne dołączanie do kanałów"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:346
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:355
 msgid "Autostart at boot"
 msgstr "Automatyczne uruchamianie przy rozruchu"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:282
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:281
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:349
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:348
 msgid ""
 "Cannot generate certificate: neither %s nor %s is installed on this router."
 msgstr ""
 "Nie można wygenerować certyfikatu: na tym routerze nie jest zainstalowany "
 "ani %s, ani %s."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:124
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:125
 msgid "Certificate"
 msgstr "Certyfikat"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:173
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:172
 msgid "Certificate and key present"
 msgstr "Certyfikat i klucz są obecne"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:192
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:191
 msgid ""
 "Certificate file exists but is incomplete (must contain both certificate and "
 "private key)."
@@ -96,15 +100,15 @@ msgstr ""
 "Plik certyfikatu istnieje, ale jest niekompletny (musi zawierać zarówno "
 "certyfikat, jak i klucz prywatny)."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:330
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:329
 msgid "Certificate generation failed."
 msgstr "Generowanie certyfikatu nie powiodło się."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:220
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:219
 msgid "Certificate generation requires the %s or %s utility."
 msgstr "Generowanie certyfikatu wymaga narzędzia %s lub %s."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:246
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:245
 msgid "Certificate identity"
 msgstr "Tożsamość certyfikatu"
 
@@ -130,7 +134,7 @@ msgid "Channel name \"%s\" cannot contain commas or spaces"
 msgstr "Nazwa kanału „%s” nie może zawierać przecinków ani spacji"
 
 #: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/servers.js:240
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:383
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:392
 msgid "Channels"
 msgstr "Kanały"
 
@@ -144,11 +148,11 @@ msgstr ""
 "Kanały, do których następuje automatyczne dołączenie po połączeniu z tym "
 "serwerem."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:163
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:162
 msgid "Checking certificate status…"
 msgstr "Sprawdzanie stanu certyfikatu…"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:272
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:271
 msgid ""
 "Comma-separated list of host names and IP addresses used to reach the relay."
 msgstr ""
@@ -165,7 +169,7 @@ msgstr "Rozdzielona przecinkami lista pseudonimów do wypróbowania."
 msgid "Command failed with return code %d"
 msgstr "Polecenie nie powiodło się z kodem zwrotnym %d"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:249
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:248
 msgid "Common name"
 msgstr "Nazwa zwyczajowa"
 
@@ -176,11 +180,11 @@ msgstr ""
 "Skonfiguruj połączenia z serwerami IRC, uwierzytelnianie oraz automatyczne "
 "dołączanie do kanałów."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:87
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:88
 msgid "Configure the WeeChat relay and chat logging."
 msgstr "Skonfiguruj przekaźnik oraz rejestrowanie czatów WeeChat."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:374
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:383
 msgid "Configured IRC Servers"
 msgstr "Skonfigurowane serwery IRC"
 
@@ -196,7 +200,7 @@ msgstr "Połączenie"
 msgid "Could not enable the service in /etc/config/weechat"
 msgstr "Nie można włączyć usługi w pliku /etc/config/weechat"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:385
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:462
 msgid ""
 "Directory where WeeChat stores chat logs. The default /var/log/weechat is "
 "created automatically, any other directory must exist and be writable by the "
@@ -219,30 +223,40 @@ msgstr "Wyłącz IPv6"
 #: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:13
 #: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:139
 #: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:190
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:260
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:297
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:269
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:306
 msgid "Disabled"
 msgstr "Wyłączone"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:308
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:309
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:411
+msgid ""
+"Each row adds a port next to the one above, for example a TLS port next to a "
+"plain one. WeeChat allows only one port with TLS and one without."
+msgstr ""
+
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:317
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:318
 msgid "Edit server"
 msgstr "Edytuj serwer"
+
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:430
+msgid "Enable"
+msgstr ""
 
 #: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:140
 #: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:195
 msgid "Enable Autostart"
 msgstr "Włącz autostart"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:380
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:457
 msgid "Enable Logging"
 msgstr "Włącz rejestrowanie"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:92
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:93
 msgid "Enable Relay Server"
 msgstr "Włącz serwer przekaźnikowy"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:120
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:121
 msgid "Enable TLS"
 msgstr "Włącz TLS"
 
@@ -250,12 +264,12 @@ msgstr "Włącz TLS"
 #: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:12
 #: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:139
 #: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:190
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:252
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:296
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:259
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:305
 msgid "Enabled"
 msgstr "Włączone"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:121
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:122
 msgid "Encrypt relay connections with TLS."
 msgstr "Szyfruj połączenia przekaźnikowe z TLS."
 
@@ -272,11 +286,11 @@ msgstr "Wpisz jeden kanał w każdym wierszu, bez przecinków ani spacji"
 msgid "Failed to execute \"/etc/init.d/weechat %s\": %s"
 msgstr "Nie udało się wykonać „/etc/init.d/weechat %s”: %s"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:177
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:176
 msgid "File:"
 msgstr "Plik:"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:243
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:242
 msgid ""
 "For Internet-facing deployments, use a certificate issued by a trusted CA."
 msgstr ""
@@ -288,34 +302,34 @@ msgstr ""
 msgid "Force IPv6"
 msgstr "Wymuś IPv6"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:326
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:335
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:342
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:325
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:334
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:341
 msgid "Generate"
 msgstr "Wygeneruj"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:352
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:351
 msgid "Generate certificate?"
 msgstr "Wygenerować certyfikat?"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:189
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:188
 msgid "Generate new certificate"
 msgstr "Wygeneruj nowy certyfikat"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:202
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:215
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:201
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:214
 msgid "Generate self-signed certificate"
 msgstr "Wygeneruj certyfikat z własnym podpisem"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:302
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:301
 msgid "Generating self-signed certificate…"
 msgstr "Generowanie certyfikatu z własnym podpisem…"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:298
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:297
 msgid "Generating…"
 msgstr "Generowanie…"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:399
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:476
 msgid ""
 "Glowing Bear is a web client that connects to WeeChat using the relay "
 "configured above."
@@ -327,11 +341,11 @@ msgstr ""
 msgid "Grant access for luci-app-weechat"
 msgstr "Udziel dostępu do luci-app-weechat"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:258
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:257
 msgid "Host name identifying this router."
 msgstr "Nazwa hosta identyfikująca ten router."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:379
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:388
 msgid "Hostname"
 msgstr "Nazwa hosta"
 
@@ -339,7 +353,7 @@ msgstr "Nazwa hosta"
 msgid "Hostname or IP address of the IRC server."
 msgstr "Nazwa hosta lub adres IP serwera IRC."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:97
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:98
 msgid ""
 "IP address to bind (leave empty for all interfaces). The address must exist "
 "when WeeChat starts."
@@ -359,31 +373,32 @@ msgstr "Tryb połączenia IPv6 dla tego serwera IRC."
 msgid "IRC Servers"
 msgstr "Serwery IRC"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:365
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:374
 msgid "IRC servers"
 msgstr "Serwery IRC"
 
 #: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/servers.js:238
+msgctxt "IRC identity"
 msgid "Identity"
-msgstr "Tożsamość"
+msgstr ""
 
 #: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/servers.js:89
 msgid "Key"
 msgstr "Klucz"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:104
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:105
 msgid "Leading zeros are not allowed in an IPv4 address"
 msgstr "W adresie IPv4 niedozwolone są zera wiodące"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:96
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:97
 msgid "Listen Address"
 msgstr "Adres nasłuchiwania"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:384
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:461
 msgid "Log Directory"
 msgstr "Katalog dzienników"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:378
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:455
 msgid "Logging"
 msgstr "Rejestrowanie"
 
@@ -409,15 +424,15 @@ msgid "NickServ (/msg nickserv identify)"
 msgstr "NickServ (/msg nickserv identify)"
 
 #: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/servers.js:293
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:382
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:391
 msgid "Nicknames"
 msgstr "Pseudonimy"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:301
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:310
 msgid "No"
 msgstr "Nie"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:273
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:282
 msgid "No IRC servers configured. Go to Servers tab to add one."
 msgstr ""
 "Brak skonfigurowanych serwerów IRC. Przejdź do karty Serwery, aby dodać "
@@ -427,11 +442,11 @@ msgstr ""
 msgid "None"
 msgstr "Brak"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:406
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:483
 msgid "Open Glowing Bear (Hosted)"
 msgstr "Otwórz Glowing Bear (hostowany)"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:248
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:255
 msgid "Open Web Client (Hosted)"
 msgstr "Otwórz klienta internetowego (hostowany)"
 
@@ -439,11 +454,11 @@ msgstr "Otwórz klienta internetowego (hostowany)"
 msgid "Optional key"
 msgstr "Klucz opcjonalny"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:358
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:367
 msgid "Overview"
 msgstr "Przegląd"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:125
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:126
 msgid ""
 "PEM file containing the certificate and private key. It must be readable by "
 "the weechat user."
@@ -455,25 +470,26 @@ msgstr ""
 msgid "Password"
 msgstr "Hasło"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:366
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:365
 msgid "Password required by clients to connect."
 msgstr "Hasło wymagane od klientów w celu nawiązania połączenia."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:292
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:291
 msgid "Please enter a valid Common Name."
 msgstr "Podaj poprawną nazwę zwyczajową."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:110
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:111
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:434
 #: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/servers.js:249
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:380
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:389
 msgid "Port"
 msgstr "Port"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:255
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:263
 msgid "Port %s · TLS %s"
 msgstr "Port %s · TLS %s"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:111
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:112
 msgid "Port for relay connections (WebSocket)."
 msgstr "Port do połączeń przekaźnikowych (WebSocket)."
 
@@ -481,27 +497,27 @@ msgstr "Port do połączeń przekaźnikowych (WebSocket)."
 msgid "Real Name"
 msgstr "Imię"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:381
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:458
 msgid "Record chat logs to disk. Disabled by default to protect flash memory."
 msgstr ""
 "Zapisuj dzienniki czatu na dysku. Domyślnie wyłączone w celu ochrony pamięci "
 "flash."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:90
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:91
 #: applications/luci-app-weechat/root/usr/share/luci/menu.d/luci-app-weechat.json:30
 msgid "Relay"
 msgstr "Przekaźnik"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:365
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:364
 msgid "Relay Password"
 msgstr "Hasło przekaźnika"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:372
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:371
 msgid "Relay password is required when relay server is enabled."
 msgstr ""
 "Jeśli serwer przekaźnikowy jest włączony, wymagane jest hasło przekaźnika."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:361
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:370
 msgid "Relay server"
 msgstr "Serwer przekaźnikowy"
 
@@ -534,7 +550,7 @@ msgstr "SASL SCRAM-SHA-512"
 msgid "SASL Username"
 msgstr "Nazwa użytkownika SASL"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:118
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:119
 msgid "Security"
 msgstr "Bezpieczeństwo"
 
@@ -542,7 +558,7 @@ msgstr "Bezpieczeństwo"
 msgid "Select the authentication method required by the IRC network."
 msgstr "Wybierz metodę uwierzytelniania wymaganą przez sieć IRC."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:320
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:319
 msgid ""
 "Self-signed certificate generated for %s, but WeeChat could not be "
 "restarted: %s"
@@ -550,7 +566,7 @@ msgstr ""
 "Dla %s wygenerowano certyfikat z własnym podpisem, ale nie udało się "
 "zrestartować WeeChat: %s"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:316
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:315
 msgid ""
 "Self-signed certificate generated for %s. Save and apply TLS with this "
 "certificate to use it."
@@ -558,7 +574,7 @@ msgstr ""
 "Dla %s wygenerowano certyfikat z podpisem własnym. Zapisz go i zastosuj w "
 "konfiguracji TLS, aby móc z niego korzystać."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:314
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:313
 msgid ""
 "Self-signed certificate generated for %s. WeeChat uses it from its next "
 "start."
@@ -566,14 +582,14 @@ msgstr ""
 "Dla %s wygenerowano certyfikat z własnym podpisem. WeeChat zacznie z niego "
 "korzystać od następnego uruchomienia."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:312
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:311
 msgid ""
 "Self-signed certificate generated for %s. WeeChat was restarted to use it."
 msgstr ""
 "Dla %s wygenerowano certyfikat z własnym podpisem. WeeChat został "
 "zrestartowany, aby z niego korzystać."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:241
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:240
 msgid ""
 "Self-signed certificates provide encryption but are not trusted "
 "automatically by browsers."
@@ -581,7 +597,7 @@ msgstr ""
 "Certyfikaty z podpisem własnym zapewniają szyfrowanie, ale nie są "
 "automatycznie uznawane za zaufane przez przeglądarki."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:378
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:387
 msgid "Server"
 msgstr "Serwer"
 
@@ -593,15 +609,15 @@ msgstr "Nazwa hosta serwera"
 msgid "Servers"
 msgstr "Serwery"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:331
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:340
 msgid "Service Status"
 msgstr "Status usługi"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:350
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:359
 msgid "Service control"
 msgstr "Kontrola usługi"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:342
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:351
 msgid "Service enabled"
 msgstr "Usługa włączona"
 
@@ -617,7 +633,7 @@ msgstr "Usługa jest wyłączona w konfiguracji."
 msgid "Start"
 msgstr "Uruchom"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:377
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:386
 #: applications/luci-app-weechat/root/usr/share/luci/menu.d/luci-app-weechat.json:14
 msgid "Status"
 msgstr "Status"
@@ -631,19 +647,20 @@ msgstr "Zatrzymaj"
 msgid "Stopped"
 msgstr "Zatrzymane"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:263
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:262
 msgid "Subject alternative names"
 msgstr "Alternatywne nazwy podmiotu"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:381
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:441
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:390
 msgid "TLS"
 msgstr "TLS"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:205
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:204
 msgid "TLS is enabled but no certificate file was found."
 msgstr "Protokół TLS jest włączony, ale nie znaleziono pliku certyfikatu."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:159
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:158
 msgid ""
 "This certificate is managed outside of LuCI, so it is not checked here. The "
 "service refuses to start if the file does not exist."
@@ -651,7 +668,11 @@ msgstr ""
 "Ten certyfikat jest zarządzany poza LuCI, dlatego nie jest tutaj "
 "weryfikowany. Jeśli plik nie istnieje, usługa odmawia uruchomienia."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:229
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:402
+msgid "This port is already used by another listener"
+msgstr ""
+
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:228
 msgid "Unable to verify certificate status: %s"
 msgstr "Nie można zweryfikować stanu certyfikatu: %s"
 
@@ -663,11 +684,11 @@ msgstr "Użyj TLS"
 msgid "Username"
 msgstr "Nazwa użytkownika"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:338
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:347
 msgid "Version"
 msgstr "Wersja"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:393
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:470
 msgid "Web Client"
 msgstr "Klient internetowy"
 
@@ -679,19 +700,23 @@ msgstr "WeeChat"
 msgid "WeeChat - IRC Servers"
 msgstr "WeeChat - Serwery IRC"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:86
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:87
 msgid "WeeChat - Relay"
 msgstr "WeeChat - Przekaźnik"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:323
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:332
 msgid "WeeChat - Status"
 msgstr "WeeChat - Status"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:334
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:343
 msgid "WeeChat Daemon"
 msgstr "Demon WeeChat"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:325
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/relay.js:404
+msgid "WeeChat allows only one listener with TLS and one without"
+msgstr ""
+
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:334
 msgid ""
 "WeeChat runs as a headless daemon on your router. It keeps you connected to "
 "IRC networks and exposes a secure Relay API for web or mobile clients."
@@ -700,18 +725,21 @@ msgstr ""
 "połączenie z sieciami IRC i udostępnia bezpieczny interfejs API dla klientów "
 "internetowych lub mobilnych."
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:301
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:310
 msgid "Yes"
 msgstr "Tak"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:255
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:263
 msgid "disabled"
 msgstr "wyłączony"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:255
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:263
 msgid "enabled"
 msgstr "włączony"
 
-#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:290
+#: applications/luci-app-weechat/htdocs/luci-static/resources/view/weechat/status.js:299
 msgid "no channels"
 msgstr "brak kanałów"
+
+#~ msgid "Identity"
+#~ msgstr "Tożsamość"
