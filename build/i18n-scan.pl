@@ -12,7 +12,7 @@ POSIX::setlocale(POSIX::LC_ALL, 'C');
 
 # Default value for msgmerge flag --add-location=
 # my $add_location = "full";
-my $add_location = "never";
+my $add_location = "file";
 
 
 # Parse command-line options
