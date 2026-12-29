@@ -159,17 +159,18 @@ return view.extend({
 	},
 
 	load() {
+		// iptables-save gets '-c' only so that the permissions can name the complete command
 		return Promise.all([
 			L.resolveDefault(fs.exec_direct('/usr/sbin/nft', ['--terse', '--json', 'list', 'ruleset'], 'json'), {}),
 			fs.stat('/usr/sbin/iptables-legacy-save').then(function() {
-				return L.resolveDefault(fs.exec_direct('/usr/sbin/iptables-legacy-save'), '');
+				return L.resolveDefault(fs.exec_direct('/usr/sbin/iptables-legacy-save', [ '-c' ]), '');
 			}).catch(function() {
-				return L.resolveDefault(fs.exec_direct('/usr/sbin/iptables-save'), '');
+				return L.resolveDefault(fs.exec_direct('/usr/sbin/iptables-save', [ '-c' ]), '');
 			}),
 			fs.stat('/usr/sbin/ip6tables-legacy-save').then(function() {
-				return L.resolveDefault(fs.exec_direct('/usr/sbin/ip6tables-legacy-save'), '');
+				return L.resolveDefault(fs.exec_direct('/usr/sbin/ip6tables-legacy-save', [ '-c' ]), '');
 			}).catch(function() {
-				return L.resolveDefault(fs.exec_direct('/usr/sbin/ip6tables-save'), '');
+				return L.resolveDefault(fs.exec_direct('/usr/sbin/ip6tables-save', [ '-c' ]), '');
 			})
 		]);
 	},
@@ -796,7 +797,7 @@ return view.extend({
 	},
 
 	checkLegacyRules(ipt4save, ipt6save) {
-		const legacy = /\n-A |\n:(INPUT|FORWARD|OUTPUT|PREROUTING|POSTROUTING) (?!ACCEPT)[A-Z]+ /;
+		const legacy = /\n(\[\d+:\d+\] )?-A |\n:(INPUT|FORWARD|OUTPUT|PREROUTING|POSTROUTING) (?!ACCEPT)[A-Z]+ /;
 
 		if (legacy.test(ipt4save) || legacy.test(ipt6save)) {
 			ui.addNotification(_('Legacy rules detected'), [
