@@ -22,7 +22,7 @@ return baseclass.extend({
 
 			o.depends('enable', '1');
 			o.load = L.bind(function(suffix, section_id) {
-				return L.resolveDefault(fs.exec_direct('/usr/sbin/ip' + suffix + 'tables-save', []), '').then(L.bind(function(res) {
+				return L.resolveDefault(fs.exec_direct('/usr/sbin/ip' + suffix + 'tables-save', [ '-c' ]), '').then(L.bind(function(res) {
 					const lines = res.split(/\n/);
 					let table, count;
 					const iptables = {};
@@ -34,7 +34,7 @@ return baseclass.extend({
 							table = m[1];
 							count = {};
 						}
-						else if ((m = line.match(/^-A (.+?) ([!-].+)$/)) != null) {
+						else if ((m = line.match(/^(?:\[\d+:\d+\] )?-A (.+?) ([!-].+)$/)) != null) {
 							count[m[1]] = (count[m[1]] || 0) + 1;
 
 							iptables[table] = iptables[table] || {};
