@@ -198,7 +198,7 @@ return view.extend({
 				fields.push(
 					_('Profile'),
 					response.id,
-					_('Target'),
+					_('Build Platform'),
 					response.target,
 					_('Build Date'),
 					response.build_at,
