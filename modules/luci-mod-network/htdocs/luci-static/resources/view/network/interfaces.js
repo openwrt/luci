@@ -73,16 +73,18 @@ function has_link(dev) {
 }
 
 function render_iface(dev, alias) {
-	var type = dev ? dev.getType() : 'ethernet',
-	    up   = has_link(dev);
+	var type   = dev ? dev.getType() : 'ethernet',
+	    up     = has_link(dev),
+	    suffix = up ? '' : '_disabled',
+	    icon   = dev && dev.isDSAPort()
+	        ? (up ? 'port_up' : 'port_down')
+	        : type + suffix;
 
 	return E('span', { class: 'cbi-tooltip-container' }, [
-		E('img', { 'class' : 'middle', 'src': L.resource('icons/%s%s.svg').format(
-			alias ? 'alias' : type,
-			up ? '' : '_disabled') }),
+		E('img', { 'class' : 'middle', 'src': L.resource('icons/%s.svg').format(
+			alias ? 'alias' + suffix : icon) }),
 		E('span', { 'class': 'cbi-tooltip ifacebadge large' }, [
-			E('img', { 'src': L.resource('icons/%s%s.svg').format(
-				type, up ? '' : '_disabled') }),
+			E('img', { 'src': L.resource('icons/%s.svg').format(icon) }),
 			ui.itemlist(E('span', { 'class': 'left' }), [
 				_('Type'),      dev ? dev.getTypeI18n() : null,
 				_('Device'),    dev ? dev.getName() : _('Not present'),

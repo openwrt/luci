@@ -3313,6 +3313,16 @@ Device = baseclass.extend(/** @lends LuCI.network.Device.prototype */ {
 	},
 
 	/**
+	 * Checks whether this device is a DSA port.
+	 *
+	 * @returns {boolean}
+	 * Returns `true` when this network device is a DSA port, else `false`.
+	 */
+	isDSAPort() {
+		return this.dev.devtype == 'dsa';
+	},
+
+	/**
 	 * Get the amount of transmitted bytes.
 	 *
 	 * @returns {number}
