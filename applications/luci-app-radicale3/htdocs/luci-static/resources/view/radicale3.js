@@ -6,12 +6,6 @@
 'require uci';
 'require ui';
 
-// cspell:words Radicale addremove authtype cfgsections cfgvalue formvalue
-// cspell:words hostport htpasswd ipaddrport noopener noreferrer nsections
-// cspell:words origcfgsections plainpass ppconfirm rmempty sslon taboption
-// cspell:words uinteger multifilesystem hidetitle packagelist libpass
-// cspell:words passlib cffi
-
 const callServiceList = rpc.declare({
 	object: 'service',
 	method: 'list',
