@@ -7,7 +7,7 @@
 include $(TOPDIR)/rules.mk
 
 LUCI_TITLE:=Support for OpenVPN
-LUCI_DEPENDS:=+openvpn
+LUCI_DEPENDS:=+openvpn +ucode-mod-socket
 LUCI_PKGARCH:=all
 
 PKG_LICENSE:=Apache-2.0
