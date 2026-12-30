@@ -2,6 +2,7 @@
 'require view';
 'require fs';
 'require ui';
+'require dom';
 'require uci';
 'require rpc';
 'require form';
@@ -104,6 +105,128 @@ function device_textvalue(devices, section_id) {
 	}
 }
 
+function normalizePath(p) {
+	if (!p || typeof p !== 'string')
+		return '';
+	return (p.length > 1) ? p.replace(/\/+$/, '') : p;
+}
+
+function findStaleEntries(mntEntries, mountList) {
+	const mounts = Array.isArray(mountList) ? mountList : [];
+	const entries = Array.isArray(mntEntries) ? mntEntries : [];
+
+	const activeTargets = new Set(
+		mounts.map(m => normalizePath(m.mount)).filter(Boolean)
+	);
+	const fstabTargets = new Set(
+		uci.sections('fstab', 'mount')
+			.map(s => normalizePath(s.target))
+			.filter(Boolean)
+	);
+	const existingMntDirs = new Set(
+		entries
+			.filter(e => e.type === 'directory' && e.name && !e.name.startsWith('.'))
+			.map(e => '/mnt/' + e.name)
+	);
+
+	const orphanDirs = [];
+	for (let fullPath of existingMntDirs) {
+		if (!activeTargets.has(fullPath) && !fstabTargets.has(fullPath))
+			orphanDirs.push(fullPath);
+	}
+	orphanDirs.sort();
+
+	const staleShares = [];
+	for (let [ pkg, secType ] of [ [ 'samba4', 'sambashare' ], [ 'ksmbd', 'share' ] ]) {
+		for (let s of uci.sections(pkg, secType)) {
+			const sharePath = normalizePath(s.path);
+			if (!sharePath || (!sharePath.startsWith('/mnt/') && sharePath !== '/mnt'))
+				continue;
+
+			const isMounted = Array.from(activeTargets).some(target =>
+				sharePath === target || sharePath.startsWith(target + '/')
+			);
+			const dirExists = sharePath === '/mnt' || Array.from(existingMntDirs).some(dir =>
+				sharePath === dir || sharePath.startsWith(dir + '/')
+			);
+
+			if (!isMounted) {
+				staleShares.push({
+					pkg: pkg,
+					name: s.name || s['.name'],
+					path: sharePath,
+					missing: !dirExists
+				});
+			}
+		}
+	}
+
+	return { orphanDirs, staleShares };
+}
+
+function renderStaleBanner(view, container, mntEntries, mountList) {
+	const { orphanDirs, staleShares } = findStaleEntries(mntEntries, mountList);
+	dom.content(container, null);
+
+	if (!orphanDirs.length && !staleShares.length) {
+		container.style.display = 'none';
+		return;
+	}
+
+	container.style.display = '';
+	const items = [];
+
+	for (let dir of orphanDirs) {
+		items.push(E('li', { 'style': 'margin: 0.35em 0;' }, [
+			E('code', {}, [ dir ]),
+			' — ',
+			_('Unmounted directory not configured in Mount Points.'),
+			' ',
+			E('button', {
+				'class': 'btn cbi-button-remove',
+				'style': 'margin-left: 0.5em;',
+				'click': ui.createHandlerFn(view, function() {
+					return fs.exec('/bin/rmdir', [dir])
+						.then(function(res) {
+							if (res.code !== 0)
+								throw new Error((res.stderr || '').trim() || _('exit code %d').format(res.code));
+							ui.addTimeLimitedNotification(null, E('p', [ _('Removed empty directory %s').format(dir) ]), 5000, 'info');
+							return Promise.all([
+								L.resolveDefault(fs.list('/mnt'), []),
+								L.resolveDefault(callMountPoints(), [])
+							]);
+						})
+						.then(function([updatedEntries, updatedMounts]) {
+							renderStaleBanner(view, container, updatedEntries, updatedMounts);
+						})
+						.catch(function(err) {
+							ui.addNotification(null, E('p', [ _('Could not remove %s (directory may not be empty): %s').format(dir, err.message) ]));
+						});
+				})
+			}, _('Remove empty directory'))
+		]));
+	}
+
+	for (let sh of staleShares) {
+		items.push(E('li', { 'style': 'margin: 0.35em 0;' }, [
+			_('Network Share'),
+			' ',
+			E('strong', {}, [ sh.name ]),
+			' (',
+			E('code', {}, [ sh.path ]),
+			') — ',
+			sh.missing
+				? _('Target directory does not exist.')
+				: _('Target mount point is not mounted; writes would go to internal root flash!')
+		]));
+	}
+
+	dom.content(container, [
+		E('h4', {}, _('Stale Mount Points & Shares Detected')),
+		E('ul', {}, items)
+	]);
+}
+
 return view.extend({
 	handleDetect(m, ev) {
 		return callBlockDetect().then(ok => {
@@ -140,10 +263,14 @@ return view.extend({
 			fs.lines('/proc/filesystems'),
 			fs.lines('/etc/filesystems'),
 			uci.load('fstab'),
+			L.resolveDefault(fs.list('/mnt'), []),
+			L.resolveDefault(callMountPoints(), []),
+			L.resolveDefault(uci.load('samba4'), null),
+			L.resolveDefault(uci.load('ksmbd'), null)
 		]);
 	},
 
-	render([devices, procfs, etcfs]) {
+	render([devices, procfs, etcfs, _fstab, mntEntries, initialMounts]) {
 		let m, s, o;
 
 		let filesystems = {};
@@ -163,6 +290,9 @@ return view.extend({
 			uci.add('fstab', 'global');
 
 		m = new form.Map('fstab', _('Mount Points'));
+
+		const staleBanner = E('div', { 'class': 'alert-message warning', 'style': 'display:none;' });
+		renderStaleBanner(this, staleBanner, mntEntries, initialMounts);
 
 		s = m.section(form.TypedSection, 'global', _('Global Settings'));
 		s.addremove = false;
@@ -414,6 +544,8 @@ return view.extend({
 				o.value(dev.dev);
 		}
 
-		return m.render();
+		return m.render().then(function(mapEl) {
+			return E([], [ staleBanner, mapEl ]);
+		});
 	}
 });
