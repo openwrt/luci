@@ -242,6 +242,8 @@ return view.extend({
 	},
 
 	render([svg, devs]) {
+		/* This page could be shown again without being reloaded, so reset the polls history. */
+		graphPolls.length = 0;
 
 		const v = E('div', { 'class': 'cbi-map', 'id': 'map' }, E('div'));
 
