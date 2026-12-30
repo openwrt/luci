@@ -175,6 +175,8 @@ return view.extend({
 
 		// Parse cron entry into virtual config values
 		var cronConfig = this.parseCronEntry(reply.cronEntry);
+		this._cronConfig = cronConfig;
+		this._appliedCron = Object.assign({}, cronConfig);
 
 		var queryLogData =
 			(data[5] && data[5][pkg.Name]) || {};
@@ -1144,23 +1146,38 @@ return view.extend({
 		return schedule;
 	},
 
-	handleSaveApply: function (ev, mode) {
-		var self = this, map = this._map;
-		return this.handleSave(ev)
-			.then(function () {
-				return ui.changes.apply(mode == "0");
-			})
-			.then(function () {
-				return L.resolveDefault(
-					adb.syncCron(pkg.Name, null, self.collectSchedule(map)),
-					false,
-				).then(function (result) {
-					if (result === false)
-						ui.addNotification(
-							null,
-							E("p", {}, _("Failed to update cron schedule.")),
-						);
-				});
-			});
+	handleSave: async function (ev) {
+		// Save redraws these virtual fields from cronConfig, not UCI.
+		var schedule = this.collectSchedule(this._map);
+		var previous = Object.assign({}, this._cronConfig);
+		Object.assign(this._cronConfig, schedule);
+
+		try {
+			await this.super("handleSave", [ev]);
+		} catch (err) {
+			Object.assign(this._cronConfig, previous);
+			throw err;
+		}
+
+		return schedule;
+	},
+
+	handleReset: function (ev) {
+		Object.assign(this._cronConfig, this._appliedCron);
+		return this.super("handleReset", [ev]);
+	},
+
+	handleSaveApply: async function (ev, mode) {
+		var schedule = await this.handleSave(ev);
+		await ui.changes.apply(mode == "0");
+
+		var result = await L.resolveDefault(
+			adb.syncCron(pkg.Name, undefined, schedule),
+			false,
+		);
+		if (result === false)
+			ui.addNotification(null, E("p", {}, _("Failed to update cron schedule.")));
+		else
+			Object.assign(this._appliedCron, schedule);
 	},
 });
