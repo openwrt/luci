@@ -28,6 +28,11 @@ case "$action" in
 		fi
 	;;
 	install|update|upgrade|remove)
+		# LuCI runs this script in the cgroup of uhttpd. procd kills that cgroup when a
+		# package script stops uhttpd, and apk must live on to finish.
+		grep -qs '^0::/services/' /proc/$$/cgroup &&
+			echo $$ > /sys/fs/cgroup/cgroup.procs
+
 		(
 			cmd="$ipkg_bin"
 
