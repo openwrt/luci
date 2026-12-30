@@ -1,8 +1,6 @@
 
 include $(TOPDIR)/rules.mk
 
-# cspell:words TOPDIR LUCI Radicale buildroot rpcd
-
 LUCI_TITLE:=Radicale v3 CalDAV/CardDAV Server
 LUCI_DEPENDS:=+luci-base +radicale3 +rpcd +rpcd-mod-rad3-enc +rpcd-mod-rpcsys
 
