@@ -514,7 +514,7 @@ function navigate(pathname, push, kbd) {
 	if (_menuFlushed) return false;
 
 	/* an extension's lodash/underscore replaced window._: LuCI's own `_('x').format()` then throws on every view; a full load restores it */
-	if (typeof _ !== 'function' || typeof _('') !== 'string') return false;
+	if (typeof _ !== 'function' || typeof _(String()) !== 'string') return false;
 
 	if (_expired) return false;
 
