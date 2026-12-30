@@ -149,15 +149,9 @@ return view.extend({
 		s.addremove = true;
 
 		let python_bcrypt_version, has_bcrypt, python_argon2_version, has_argon2;
-		let python_libpass_version, has_libpass;
 
-		python_libpass_version = package_list['python3-libpass'];
-		has_libpass = (python_libpass_version != null) && (python_libpass_version != '');
 		python_bcrypt_version = package_list['python3-bcrypt'];
-		// Until we update radicale to the latest release that uses libpass instead
-		// of passlib, bcrypt is only usable before version 5.0.0
-		has_bcrypt = (python_bcrypt_version != null) && (python_bcrypt_version != ''
-			&& !((!has_libpass) && (python_bcrypt_version.startsWith('5'))));
+		has_bcrypt = (python_bcrypt_version != null) && (python_bcrypt_version != '');
 		python_argon2_version = package_list['python3-argon2-cffi'];
 		has_argon2 = (python_argon2_version != null) && (python_argon2_version != '');
 
