@@ -86,7 +86,7 @@ return view.extend({
 	load() {
 		return Promise.all([
 			network.getHostHints(),
-			uci.load('firewall')
+			L.resolveDefault(uci.load('firewall')),
 		]);
 	},
 
