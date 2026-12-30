@@ -44,6 +44,7 @@ return baseclass.extend({
 						},
 						cpu_interrupt: {
 							color: "a000a0",
+							dark_color: "00c0c0",	/* too close to softirq when lightened */
 							title: "Interrupt"
 						},
 						cpu_nice: {
@@ -101,6 +102,7 @@ return baseclass.extend({
 						},
 						percent_interrupt: {
 							color: "a000a0",
+							dark_color: "00c0c0",	/* too close to softirq when lightened */
 							title: "Interrupt"
 						},
 						percent_nice: {

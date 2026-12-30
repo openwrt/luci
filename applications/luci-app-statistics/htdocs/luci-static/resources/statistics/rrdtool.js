@@ -128,6 +128,35 @@ const colors = baseclass.singleton({
 			(alpha * fg[1]) + ((1.0 - alpha) * bg[1]),
 			(alpha * fg[2]) + ((1.0 - alpha) * bg[2])
 		];
+	},
+
+	/* relative luminance as defined by WCAG */
+	luminance(c) {
+		const [ r, g, b ] = c.map(function(v) {
+			v /= 255;
+			return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+		});
+
+		return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+	},
+
+	/* soften a color, then lighten it until its contrast on the dark background is at least 4.5:1 */
+	readable(fg, bg) {
+		if (!this.fromString(fg))
+			return fg;
+
+		const c = this.faded(fg, 'b0b0b0', 0.65);
+
+		const min = 4.5 * (this.luminance(this.fromString(bg)) + 0.05) - 0.05;
+
+		for (let alpha = 1; alpha > 0; alpha -= 0.01) {
+			const s = this.asString(this.faded(c, [255, 255, 255], alpha));
+
+			if (this.luminance(this.fromString(s)) >= min)
+				return s;
+		}
+
+		return 'ffffff';
 	}
 });
 
@@ -302,6 +331,29 @@ return baseclass.extend({
 		return false;
 	},
 
+	isDarkMode() {
+		return document.documentElement.getAttribute('data-darkmode') == 'true';
+	},
+
+	/* find the background color of the page, so that the graphs blend in with any dark theme */
+	_darkCanvas() {
+		for (let node = document.querySelector('#view'); node; node = node.parentElement) {
+			const m = getComputedStyle(node).backgroundColor.match(/^rgb\((\d+), (\d+), (\d+)\)$/);
+
+			if (!m)
+				continue;
+
+			const c = [ +m[1], +m[2], +m[3] ];
+
+			if (colors.luminance(c) < 0.05)
+				return colors.asString(c);
+
+			break;
+		}
+
+		return '1a1a1a';
+	},
+
 	_mkpath(host, plugin, plugin_instance, dtype, data_instance) {
 		let path = host + '/' + plugin;
 
@@ -360,6 +412,8 @@ return baseclass.extend({
 	_generic(opts, host, plugin, plugin_instance, dtype, index) {
 		const defs = [];
 		const gopts = this.opts;
+		const dark = this.isDarkMode();
+		const canvas = dark ? this._darkCanvas() : null;
 		let _args = [];
 		let _sources = [];
 		let _stack_neg = [];
@@ -483,8 +537,13 @@ return baseclass.extend({
 				line_color = colors.asString(area_color);
 			}
 
+			if (dark) {
+				line_color = colors.readable(source.dark_color || line_color, canvas);
+				area_color = colors.fromString(line_color);
+			}
+
 			/* derive area background color from line color */
-			area_color = colors.asString(colors.faded(area_color));
+			area_color = colors.asString(dark ? colors.faded(area_color, canvas, 0.4) : colors.faded(area_color));
 
 			/* choose source_plot or source_neg variable depending on flip state */
 			variable = source.flip ? 'neg' : 'plot';
@@ -598,6 +657,7 @@ return baseclass.extend({
 					const source = {
 						rrd: dopts.rrd || this.mkrrdpath(host, plugin, plugin_instance, dt, di),
 						color: dopts.color || colors.asString(colors.random()),
+						dark_color: dopts.dark_color,
 						flip: dopts.flip || false,
 						total: dopts.total || false,
 						overlay: dopts.overlay || false,
@@ -646,6 +706,24 @@ return baseclass.extend({
 				'-t', i18n.title(host, plugin, plugin_instance, _sources[0].type, inst, opts.title),
 				'-v', i18n.label(host, plugin, plugin_instance, _sources[0].type, inst, opts.vlabel)
 			);
+
+			if (dark) {
+				const grey = (alpha) => colors.asString(colors.faded('ffffff', canvas, alpha));
+				const chrome = {
+					BACK:   canvas,
+					CANVAS: canvas,
+					SHADEA: canvas,
+					SHADEB: canvas,
+					FONT:   'e0e0e0',
+					GRID:   grey(0.14),
+					MGRID:  grey(0.3),
+					FRAME:  grey(0.45),
+					ARROW:  grey(0.45)
+				};
+
+				for (let tag in chrome)
+					_args.push('-c', '%s#%s'.format(tag, chrome[tag]));
+			}
 
 			if (opts.y_max)
 				_args.push('-u', String(opts.y_max));

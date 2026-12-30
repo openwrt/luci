@@ -250,6 +250,16 @@ return view.extend({
 		const rgCallback = L.bind(this.refreshGraphs, this, hostSel, spanSel, timeSel, graphDiv);
 		addEventListener('resize', function() { clearTimeout(resizeTimeout); resizeTimeout = setTimeout(rgCallback, 250); });
 
+		/* the colors are part of the images, render all of them again when the theme changes */
+		let dark = rrdtool.isDarkMode();
+		new MutationObserver(L.bind(function() {
+			if (dark == rrdtool.isDarkMode())
+				return;
+
+			dark = !dark;
+			this.updateGraphs(hostSel, spanSel, timeSel, graphDiv);
+		}, this)).observe(document.documentElement, { attributeFilter: [ 'data-darkmode' ] });
+
 		return view;
 	},
 
