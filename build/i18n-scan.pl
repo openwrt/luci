@@ -320,6 +320,14 @@ while (@pot > 0) {
 			push @locs, shift @pot;
 		}
 
+		# --ln=file: keep file names only, without line numbers
+		if ($add_location eq 'file') {
+			my %seen;
+			print map { "#: $_\n" } sort grep { !$seen{$_}++ }
+				map { /(\S+):\d+/g } @locs;
+			next;
+		}
+
 		print
 			map { join(':', @$_) . "\n" }
 			sort { ($a->[0] cmp $b->[0]) || ($a->[1] <=> $b->[1]) }
