@@ -1474,7 +1474,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Flag,
 		name: 'pull',
 		label: _('Accept options pushed from server'),
@@ -1482,21 +1482,20 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'auth_retry',
 		label: _('Handling of authentication failures')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
 		type: form.Value,
 		name: 'explicit_exit_notify',
 		label: _('Send notification to peer on disconnect')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Flag,
 		name: 'remote_random',
 		label: _('Randomly choose remote server'),
@@ -1504,21 +1503,21 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'connect_retry',
 		label: _('Connection retry interval')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'http_proxy',
 		label: _('Connect to remote host through an HTTP proxy')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Flag,
 		name: 'http_proxy_retry',
 		label: _('Retry indefinitely on HTTP proxy errors'),
@@ -1526,42 +1525,42 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'http_proxy_timeout',
 		label: _('Proxy timeout in seconds')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.DynamicList,
 		name: 'http_proxy_option',
 		label: _('Set extended HTTP proxy options')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'socks_proxy',
 		label: _('Connect through Socks5 proxy')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'socks_proxy_retry',
 		label: _('Retry indefinitely on Socks proxy errors')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'resolv_retry',
 		label: _('If hostname resolve fails, retry')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'redirect_gateway',
 		label: _('Automatically redirect default route')
