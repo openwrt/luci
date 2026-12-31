@@ -164,8 +164,7 @@ const openvpnOptions = [
 			0,
 			1
 		],
-		label: _('The key direction for \'tls-auth\' and \'secret\' options'),
-		default: 0
+		label: _('The key direction for \'tls-auth\' and \'secret\' options')
 	},
 	{
 		tab: 'basic',
