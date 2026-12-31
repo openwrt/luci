@@ -160,7 +160,7 @@ return view.extend({
 
 		let m, s, o;
 
-		m = new form.Map('mdns-gate', 'mdns-gate',
+		m = new form.Map('mdns-gate', _('mDNS Gate'),
 			_('Directional mDNS reflector: clients find services in other networks, but not the other way round. For further information please check the %s.')
 				.format(`<a href="https://github.com/openwrt/packages/blob/master/net/mdns-gate/README.md" target="_blank" rel="noreferrer noopener">${_('online documentation')}</a>`));
 
@@ -190,12 +190,16 @@ return view.extend({
 		o.rmempty = false;
 
 		o = s.option(widgets.NetworkSelect, 'service', _('Service Networks'),
-			_('Networks which offer services, e.g. an IoT network with your speakers and printers. The firewall has to accept UDP port 5353 from every network that rejects input, and connections from the client to the service networks.'));
+			_('Networks which offer services, e.g. an IoT network with your speakers and printers.'));
 		o.multiple = true;
 		o.nocreate = true;
 		o.keepunknown = true;
 		o.createlabel = _('not available');
 		o.rmempty = false;
+
+		o = s.option(form.Flag, 'firewall', _('Firewall Rules'),
+			_('Add dynamic firewall rules to accept mDNS (UDP port 5353) from the zones of these networks, they only exist while the service is running.') + '<br />' +
+			_('Connections from the client to the service networks still have to be allowed in the firewall settings.'));
 
 		s = m.section(form.NamedSection, 'global', 'mdns-gate');
 		s.render = () => E('div', { 'class': 'cbi-page-actions' }, [
