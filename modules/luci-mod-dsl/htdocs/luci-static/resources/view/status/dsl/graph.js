@@ -7,11 +7,12 @@
 
 class DataSet {
 	constructor (input, extractFunction) {
-		this.groupSize = input.groupsize;
-		this.numData = input.groups;
+		input = input || {};
+		this.groupSize = input.groupsize || 0;
+		this.numData = input.groups || 0;
 		// needs to be validated with various input
 		this.maxX = this.numData * this.groupSize;
-		this.data = input.data.map(extractFunction,
+		this.data = (input.data || []).map(extractFunction,
 			{groupSize: this.groupSize}
 		);
 	}
@@ -81,14 +82,14 @@ function myHLOGFunction(value, index, array) {
 	return(result);
 }
 
-const usSnrData  = new DataSet(window.json['snr']['upstream'], mySnrFunction);
-const dsSnrData  = new DataSet(window.json['snr']['downstream'], mySnrFunction);
-const usBitsData = new DataSet(window.json['bits']['upstream'], myBitsFunction);
-const dsBitsData = new DataSet(window.json['bits']['downstream'], myBitsFunction);
-const usQLNData  = new DataSet(window.json['qln']['upstream'], myQLNFunction);
-const dsQLNData  = new DataSet(window.json['qln']['downstream'], myQLNFunction);
-const usHLOGData = new DataSet(window.json['hlog']['upstream'], myHLOGFunction);
-const dsHLOGData = new DataSet(window.json['hlog']['downstream'], myHLOGFunction);
+const usSnrData  = new DataSet((window.json.snr || {}).upstream, mySnrFunction);
+const dsSnrData  = new DataSet((window.json.snr || {}).downstream, mySnrFunction);
+const usBitsData = new DataSet((window.json.bits || {}).upstream, myBitsFunction);
+const dsBitsData = new DataSet((window.json.bits || {}).downstream, myBitsFunction);
+const usQLNData  = new DataSet((window.json.qln || {}).upstream, myQLNFunction);
+const dsQLNData  = new DataSet((window.json.qln || {}).downstream, myQLNFunction);
+const usHLOGData = new DataSet((window.json.hlog || {}).upstream, myHLOGFunction);
+const dsHLOGData = new DataSet((window.json.hlog || {}).downstream, myHLOGFunction);
 const pilotTonesData = window.json['pilot_tones'] || [];
 
 const marginX = 50;
@@ -260,6 +261,10 @@ function drawData(config, dataPoints, color) {
 	let maxX = config.maxX;
 	let minY = config.minY;
 	let maxY = config.maxY;
+
+	if (len === 0)
+		return;
+
 	let startX = (dataPoints[0].x  - config.minX) / (config.maxX - config.minX)
 	let startY = (dataPoints[0].y - config.minY) / (config.maxY - config.minY)
 
@@ -277,7 +282,7 @@ function drawData(config, dataPoints, color) {
 	let endY = (config.minY - minY) / (maxY - minY)
 
 	ctx.lineTo(endX * config.graphWidth + marginX, marginY + config.graphHeight - endY * config.graphHeight);
-	ctx.lineTo(startX * config.graphWidth + marginX, marginY + config.graphHeight - startY * config.graphHeight);
+	ctx.lineTo(startX * config.graphWidth + marginX, marginY + config.graphHeight - endY * config.graphHeight);
 	ctx.closePath();
 	ctx.fill();
 }
@@ -319,6 +324,9 @@ function drawLegend(config, dataSet){
 }
 
 function drawAxisX(config, minValue, maxValue, step, title) {
+	if (!(step > 0))
+		return;
+
 	let ctx = config.ctx;
 	let graphWidth = config.graphWidth;
 
