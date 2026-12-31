@@ -667,6 +667,22 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'networking',
+		depends: { script_security: /[23]/ },
+		type: form.Flag,
+		name: 'nohostroute',
+		label: _('Do not create host route to peer (optional).'),
+		default: 0
+	},
+	{
+		tab: 'networking',
+		depends: { script_security: /[23]/ },
+		type: form.Flag,
+		name: 'ipv6',
+		label: _('Use the IPv6 addresses, routes and DNS servers of the tunnel'),
+		default: 1
+	},
+	{
+		tab: 'networking',
 		type: form.Flag,
 		name: 'allow_recursive_routing',
 		label: _('Don\'t drop incoming tun packets with same destination as host'),
