@@ -100,7 +100,9 @@ const callMountPoints = rpc.declare({
 
 const packages = {
 	available: { providers: {}, pkgs: {} },
-	installed: { providers: {}, pkgs: {} }
+	installed: { providers: {}, pkgs: {} },
+	upgradable: Object.create(null),
+	broken: new Map()
 };
 
 const languages = ['en'];
@@ -260,6 +262,153 @@ function isPkgInstalled(pkg) {
 	return pkg && Array.isArray(pkg.status) && pkg.status.includes('installed');
 }
 
+function apkProblems(installed)
+{
+	const broken = new Map();
+	let errors = 0;
+
+	for (const pkg of Object.values(installed.pkgs)) {
+		if (!isPkgInstalled(pkg))
+			continue;
+
+		const issues = [];
+		if (pkg.status.includes('broken-script'))
+			issues.push(_('Package script failed'));
+		if (pkg.status.includes('broken-files'))
+			issues.push(_('Incomplete package files'));
+
+		// apk counts affected packages once, and ignores xattr-only failures.
+		if (issues.length)
+			errors++;
+
+		if (pkg.status.includes('broken-xattr'))
+			issues.push(_('Could not set extended attributes'));
+
+		if (issues.length)
+			broken.set(pkg.name, { version: pkg.version, issues });
+	}
+
+	return { broken, errors };
+}
+
+function apkSummary(result)
+{
+	if (typeof result?.stdout !== 'string' || result.stderr)
+		return null;
+
+	const lines = result.stdout.trim().split(/\r?\n/);
+	const summary = lines.pop().match(/^(?:OK:|([1-9]\d*) errors?;) [\d.]+ [KMGT]?i?B in \d+ packages?$/);
+	if (!summary || +(summary[1] || 0) !== result.code)
+		return null;
+
+	return lines;
+}
+
+function parseApkUpgradable(plan, problems, providers)
+{
+	const lines = apkSummary(plan);
+	if (!lines || plan.code !== problems.errors)
+		return null;
+
+	const changes = Object.create(null);
+	for (const [i, line] of lines.entries()) {
+		const step = line.match(/^\(\s*(\d+)\/(\d+)\) (.+)$/);
+		if (!step || +step[1] !== i + 1 || +step[2] !== lines.length)
+			return null;
+
+		if (/^(?:Installing|Reinstalling|Purging|Updating pinning|Downgrading|Replacing) \S+ \(.+\)$/.test(step[3]))
+			continue;
+
+		const match = step[3].match(/^Upgrading ([\w.+][\w.+-]*)(@[\w.+-]+)? \((\S+) -> ([\w.+~-]+)\)$/);
+		if (!match)
+			return null;
+
+		const [, name, tag, from, version] = match;
+		const installed = packages.installed.pkgs[name];
+		if (name in changes || !isPkgInstalled(installed) || installed.version !== from)
+			return null;
+
+		// Do not borrow metadata from another version or guess between builds.
+		const matches = (providers[name] || [])
+			.filter(pkg => pkg.name === name && pkg.version === version);
+		const pkg = matches.length === 1 ? matches[0] : {};
+		changes[name] = { ...pkg, name, tag, version, installsize: pkg['installed-size'] };
+	}
+
+	for (const name of problems.broken.keys())
+		delete changes[name];
+
+	return changes;
+}
+
+function updateApkStatus(plan, providers)
+{
+	const problems = apkProblems(packages.installed);
+	const changes = parseApkUpgradable(plan, problems, providers);
+	packages.upgradable = changes || Object.create(null);
+	packages.broken = problems.broken;
+
+	const status = document.querySelector('#apk-status');
+	status.replaceChildren();
+
+	if (!changes) {
+		let message = _('Unable to verify the APK upgrade list. Check the upgrade plan with this command.');
+		if (/^ERROR: unable to select packages/m.test(plan?.stdout))
+			message = _('APK could not resolve dependencies. Check package constraints and repositories.');
+		else if (/^WARNING:/m.test(plan?.stdout))
+			message = _('APK reported a warning. Check the configured repositories and update the package lists.');
+
+		status.appendChild(E('p', { 'class': 'alert-message warning' }, [
+			message, ' ', E('code', {}, 'apk --simulate --no-progress upgrade --no-self-upgrade')
+		]));
+	}
+
+	if (problems.broken.size) {
+		const items = [];
+		for (const [name, { version, issues }] of problems.broken) {
+			const item = [ document.createTextNode('%s %s: %s'.format(name, version, issues.join(', '))) ];
+			if (/^[\w.+][\w.+-]*$/.test(name))
+				item.push(' ', E('code', {}, [ document.createTextNode('apk fix ' + name) ]));
+			items.push(E('li', {}, item));
+		}
+
+		status.appendChild(E('div', { 'class': 'alert-message warning' }, [
+			_('These packages need repair. Resolve the reported issues before running the suggested commands, then reload this page.'),
+			E('ul', {}, items)
+		]));
+	}
+}
+
+// A previous failure can also affect the exit status of a real upgrade.
+async function verifyApkUpgrade(result, argv)
+{
+	if (!L.hasSystemFeature('apk') || argv[0] !== 'upgrade' || !result.code || !packages.broken.size)
+		return false;
+
+	const lines = apkSummary(result);
+	if (!lines || lines.some(line => (/^\s*(?:ERROR|WARNING):/.test(line))))
+		return false;
+
+	const installed = { providers: {}, pkgs: {} };
+	parseApkQueryJson(await fs.exec_direct('/usr/libexec/package-manager-call', [ 'list-installed' ]), installed);
+	const { broken, errors } = apkProblems(installed);
+	if (errors !== result.code || broken.size !== packages.broken.size)
+		return false;
+
+	for (const [name, problem] of broken)
+		if (JSON.stringify(problem) !== JSON.stringify(packages.broken.get(name)))
+			return false;
+
+	const targets = argv.slice(1).filter(name => !name.startsWith('-'));
+	return targets.length > 0 && targets.every(name => {
+		const current = installed.pkgs[name];
+		if (!isPkgInstalled(current) || broken.has(name) || !packages.upgradable[name])
+			return false;
+
+		return current.version === packages.upgradable[name].version;
+	});
+}
+
 function display(pattern)
 {
 	const src = packages[currentDisplayMode === 'updates' ? 'installed' : currentDisplayMode];
@@ -282,15 +431,11 @@ function display(pattern)
 	}
 
 	for (let name in src.pkgs) {
-		const pkg = src.pkgs[name];
-		let desc = pkg.description || '';
-		let altsize = null;
-
-		if (!pkg.size && packages.available.pkgs[name])
-			altsize = packages.available.pkgs[name].size;
-
-		if (!desc && packages.available.pkgs[name])
-			desc = packages.available.pkgs[name].description || '';
+		const candidate = L.hasSystemFeature('apk') && currentDisplayMode !== 'installed' ? packages.upgradable[name] : null;
+		const pkg = candidate || src.pkgs[name];
+		const fallback = candidate || packages.available.pkgs[name] || {};
+		let desc = pkg.description || fallback.description || '';
+		const altsize = !pkg.size && fallback.size;
 
 		desc = desc.split(/\n/);
 		desc = desc[0].trim() + (desc.length > 1 ? '…' : '');
@@ -305,18 +450,18 @@ function display(pattern)
 		let btn, ver;
 
 		if (currentDisplayMode === 'updates') {
-			const avail = packages.available.pkgs[name];
+			const avail = L.hasSystemFeature('apk') ? candidate : packages.available.pkgs[name];
 			const inst  = packages.installed.pkgs[name];
 
 			if (!isPkgInstalled(inst))
 				continue;
 
-			if (!avail || compareVersion(avail.version, pkg.version) <= 0)
+			if (!avail || (!L.hasSystemFeature('apk') && compareVersion(avail.version, inst.version) <= 0))
 				continue;
 
 			ver = '%s » %s'.format(
-				truncateVersion(pkg.version || '-'),
-				truncateVersion(avail.version || '-'));
+				truncateVersion(inst.version || '-'),
+				truncateVersion(avail.version || '-')) + (candidate?.tag ? ' ' + candidate.tag : '');
 
 			btn = E('div', {
 				'class': 'btn cbi-button-positive',
@@ -338,8 +483,9 @@ function display(pattern)
 		}
 		else {
 			const inst = packages.installed.pkgs[name];
+			const upgrade = L.hasSystemFeature('apk') ? !!candidate : isPkgInstalled(inst) && inst.version !== pkg.version;
 
-			ver = truncateVersion(pkg.version || '-');
+			ver = truncateVersion(pkg.version || '-') + (candidate?.tag ? ' ' + candidate.tag : '');
 
 			if (!isPkgInstalled(inst))
 				btn = E('div', {
@@ -348,7 +494,7 @@ function display(pattern)
 					'data-action': 'install',
 					'click': handleInstall
 				}, _('Install…'));
-			else if (isPkgInstalled(inst) && inst.version !== pkg.version)
+			else if (upgrade)
 				btn = E('div', {
 					'class': 'btn cbi-button-positive',
 					'data-package': name,
@@ -746,7 +892,7 @@ function handleInstall(ev)
 {
 	const name = ev.target.getAttribute('data-package');
 	const installcmd = ev.target.getAttribute('data-action');
-	const pkg = packages.available.pkgs[name];
+	const pkg = (installcmd === 'upgrade' && packages.upgradable[name]) || packages.available.pkgs[name];
 	const depcache = {};
 	let size;
 
@@ -802,8 +948,11 @@ function handleInstall(ev)
 		}
 
 		if (i18n_filter) {
-			for (let pkgname in packages.available.pkgs)
-				if (pkgname !== pkg.name && pkgname.match(i18n_filter))
+			const candidates = installcmd === 'upgrade' && L.hasSystemFeature('apk')
+				? packages.upgradable : packages.available.pkgs;
+
+			for (const pkgname in candidates)
+				if (pkgname !== pkg.name && !packages.broken.has(pkgname) && pkgname.match(i18n_filter))
 					i18n_packages.push(pkgname);
 
 			const i18ncache = {};
@@ -839,7 +988,7 @@ function handleInstall(ev)
 
 	ui.showModal(_('Details for package <em>%h</em>').format(pkg.name), [
 		E('ul', {}, [
-			E('li', '<strong>%s:</strong> %h'.format(_('Version'), pkg.version)),
+			E('li', '<strong>%s:</strong> %h'.format(_('Version'), pkg.version + (pkg.tag ? ' ' + pkg.tag : ''))),
 			E('li', '<strong>%s:</strong> %h'.format(_('Size'), size)),
 			tree || '',
 			i18n_packages.length ? E('li', [
@@ -1105,7 +1254,8 @@ function handlePkg(ev)
 		if (pkg != null)
 			argv.push(pkg);
 
-		fs.exec_direct('/usr/libexec/package-manager-call', argv, 'json').then(function(res) {
+		fs.exec_direct('/usr/libexec/package-manager-call', argv, 'json').then(async function(res) {
+			const verified = await verifyApkUpgrade(res, argv).catch(() => false);
 			dlg.removeChild(dlg.lastChild);
 
 			if (res.pkmcmd)
@@ -1119,7 +1269,9 @@ function handlePkg(ev)
 				dlg.appendChild(E('pre', { 'class': 'errors' }, [ res.stderr ]));
 			}
 
-			if (res.code !== 0)
+			if (verified)
+				dlg.appendChild(E('p', {}, _('The selected packages are at the requested versions. APK still reports the previously broken packages.')));
+			else if (res.code !== 0)
 				dlg.appendChild(E('p', _('The <em>%s %h</em> command failed with code <code>%d</code>.').format(L.hasSystemFeature('apk') ? 'apk' : 'opkg', cmd, (res.code & 0xff) || -1)));
 
 			dlg.appendChild(E('div', { 'class': 'button-row' },
@@ -1132,7 +1284,7 @@ function handlePkg(ev)
 						ui.hideModal();
 						updateLists();
 
-						if (res.code !== 0)
+						if (res.code !== 0 && !verified)
 							rejectFn(new Error(res.stderr || '%s error %d'.format(L.hasSystemFeature('apk') ? 'apk' : 'opkg', res.code)));
 						else
 							resolveFn(res);
@@ -1184,7 +1336,9 @@ function downloadLists()
 	return Promise.all([
 		callMountPoints(),
 		fs.exec_direct('/usr/libexec/package-manager-call', [ 'list-available' ]),
-		fs.exec_direct('/usr/libexec/package-manager-call', [ 'list-installed' ])
+		fs.exec_direct('/usr/libexec/package-manager-call', [ 'list-installed' ]),
+		L.hasSystemFeature('apk') ? fs.exec_direct('/usr/libexec/package-manager-call', [ 'list-upgradable' ], 'json').catch(() => null) : null,
+		L.hasSystemFeature('apk') ? fs.exec_direct('/usr/libexec/package-manager-call', [ 'list-available-versions' ]).catch(() => null) : null
 	]);
 }
 
@@ -1195,6 +1349,8 @@ function updateLists(data)
 
 	packages.available = { providers: {}, pkgs: {} };
 	packages.installed = { providers: {}, pkgs: {} };
+	packages.upgradable = Object.create(null);
+	packages.broken = new Map();
 
 	return (data ? Promise.resolve(data) : downloadLists()).then(function(data) {
 		const pg = document.querySelector('.cbi-progressbar');
@@ -1206,6 +1362,14 @@ function updateLists(data)
 
 		parsePackageData(data[1], packages.available);
 		parsePackageData(data[2], packages.installed);
+		if (L.hasSystemFeature('apk')) {
+			// Use APK's default matches for package browsing and dependency display.
+			// Extra versions are only used to look up metadata for the upgrade plan.
+			const versions = { providers: {}, pkgs: {} };
+			if (data[4])
+				parseApkQueryJson(data[4], versions);
+			updateApkStatus(data[3], versions.providers);
+		}
 
 		languages.splice(0, languages.length, 'en');
 
@@ -1240,6 +1404,7 @@ return view.extend({
 			E('style', { 'type': 'text/css' }, [ css ]),
 
 			E('h2', {}, _('Software')),
+			E('div', { 'id': 'apk-status', 'aria-live': 'polite' }),
 
 			E('div', { 'class': 'cbi-map-descr' }, [
 				E('span', _('Install additional software and upgrade existing packages with %s.').format(L.hasSystemFeature('apk') ? 'apk' : 'opkg')),
