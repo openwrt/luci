@@ -352,7 +352,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'up',
 		placeholder: '/usr/bin/ovpn-up',
@@ -360,7 +360,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'up_delay',
 		placeholder: '5',
@@ -368,7 +368,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'down',
 		placeholder: '/usr/bin/ovpn-down',
@@ -376,7 +376,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Flag,
 		name: 'down_pre',
 		label: _('Call down cmd/script before TUN/TAP close'),
@@ -384,7 +384,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Flag,
 		name: 'up_restart',
 		label: _('Run up/down scripts for all restarts'),
@@ -392,7 +392,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'route_up',
 		placeholder: '/usr/bin/ovpn-routeup',
@@ -400,7 +400,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'ipchange',
 		placeholder: '/usr/bin/ovpn-ipchange',
@@ -408,7 +408,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.DynamicList,
 		name: 'setenv',
 		label: _('Pass environment variables to script'),
@@ -416,7 +416,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.DynamicList,
 		name: 'setenv_safe',
 		label: _('Pass environment variables to script prepended with OPENVPN_'),
@@ -424,7 +424,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'tls_verify',
 		placeholder: '/usr/bin/ovpn-tlsverify',
@@ -432,7 +432,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'client_connect',
 		placeholder: '/usr/bin/ovpn-clientconnect',
@@ -440,7 +440,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'client_crresponse',
 		placeholder: '/usr/bin/ovpn-clientcrresponse',
@@ -448,7 +448,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'client_disconnect',
 		placeholder: '/usr/bin/ovpn-clientdisconnect',
@@ -456,7 +456,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'tls_crypt_v2_verify',
 		placeholder: '/usr/bin/ovpn-tlscryptv2verify',
@@ -464,7 +464,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'learn_address',
 		placeholder: '/usr/bin/ovpn-learnaddress',
@@ -472,7 +472,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'auth_user_pass_verify',
 		placeholder: '/usr/bin/ovpn-userpass via-env',
