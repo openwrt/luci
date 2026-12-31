@@ -1,0 +1,17 @@
+{
+	"luci-app-cjdns": {
+		"description": "Grant access to LuCI app cjdns",
+		"read": {
+			"uci": [ "cjdns" ],
+			"ubus": {
+				"service": [ "list" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"luci.cjdns": [ "getJSON", "setJSON" ]
+			},
+			"uci": [ "cjdns" ]
+		}
+	}
+}
