@@ -1,0 +1,24 @@
+#!/usr/bin/ucode
+import { rpc } from 'consolelive.ipc';
+import { status } from 'consolelive.status';
+import { command, configure } from 'consolelive.control';
+
+const fields = { action: 'string', profile: 'string', revision: 'string', value: 'string' };
+
+rpc({
+	status: {}, comments: {}, studio: {}, diagnose: {},
+	volume: { level: 0 },
+	pair_chat: { ref: 'string', key: 'string', approved: false },
+	control: fields, account: fields
+}, (method, data) => {
+	switch (method) {
+	case 'account':
+	case 'control':
+		return command(method, data);
+	case 'pair_chat':
+	case 'volume':
+		return configure(method, data);
+	default:
+		return status(method);
+	}
+});

@@ -1,0 +1,25 @@
+{
+  "luci-app-consolelive": {
+    "description": "View ConsoleLive status, LAN preview link, live dashboard and filtered comments",
+    "read": {
+      "ubus": {
+        "consolelive": ["status", "comments", "studio", "diagnose"],
+        "livepanel": ["status"]
+      }
+    }
+  },
+  "luci-app-consolelive-admin": {
+    "description": "Read ConsoleLive credentials, configure outputs, control live sessions and manage dashboard",
+    "read": {
+      "uci": ["consolelive", "livepanel"],
+      "ubus": {"luci-rpc": ["getHostHints"]}
+    },
+    "write": {
+      "uci": ["consolelive", "livepanel"],
+      "ubus": {
+        "consolelive": ["control", "account", "pair_chat", "volume"],
+        "livepanel": ["control"]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+#!/usr/bin/ucode
+import * as loop from 'uloop';
+import { serve } from 'consolelive.chat';
+import { config } from 'consolelive.core';
+
+try {
+	gc('start', 1000);
+	loop.init();
+	loop.signal('SIGINT', () => loop.end());
+	loop.signal('SIGTERM', () => loop.end());
+	let app = serve('/var/run/consolelive', config().main,
+		getenv('CONSOLELIVE_ADDRESS'), getenv('CONSOLELIVE_NETWORK'));
+	loop.run();
+	app.close();
+}
+catch (_) {
+	warn('ConsoleLive: comments unavailable\n');
+	exit(1);
+}

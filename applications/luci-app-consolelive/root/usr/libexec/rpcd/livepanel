@@ -1,0 +1,5 @@
+#!/usr/bin/ucode
+import { rpc } from 'consolelive.ipc';
+import { admin } from 'consolelive.viewer';
+
+rpc({ status: {}, control: { action: 'string', input: 'string' } }, admin);

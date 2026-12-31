@@ -1,0 +1,158 @@
+#!/usr/bin/ucode
+// procd owns this supervisor. A listener restart keeps the forward guard in place.
+import { command } from 'consolelive.descriptors';
+import * as fs from 'fs';
+import * as loop from 'uloop';
+import { run, directory, pid } from 'consolelive.process';
+import { compact } from 'consolelive.core';
+import { lines } from 'consolelive.stream';
+import { connect } from 'ubus';
+import { cursor } from 'uci';
+import { settings, installRules } from 'consolelive.ingest';
+
+const work = '/var/run/consolelive';
+let config, child, stopping = false, result = 0;
+
+function load() {
+	let main = cursor().get_all('consolelive', 'main') || {};
+	let name = main.interface || 'lan';
+	if (!match(name, /^[a-zA-Z0-9_]{1,32}$/))
+		die('invalid interface');
+	let bus = connect();
+	let net = bus?.call('network.interface.' + name, 'status');
+	bus?.disconnect();
+	return settings(main, net);
+}
+
+function remove(names) {
+	for (let name in names)
+		fs.unlink(work + '/' + name);
+}
+
+function write(name, data) {
+	return fs.writefile(work + '/' + name, data, 0600) == length(data);
+}
+
+function clear() {
+	remove([ 'session', 'http', 'studio', 'control.sock', 'progress', 'progress.new', 'updates' ]);
+}
+
+// Consume FFmpeg progress on a private descriptor. Save one bounded snapshot,
+// only when frames, timestamps or output bytes actually advance.
+function reader() {
+	let values = {}, previous = 0, last = '';
+	return lines(line => {
+		let parts = split(line, '=');
+		if (parts[0] != 'progress') {
+			values[parts[0]] = parts[1];
+			return;
+		}
+		let size = int(values.total_size) || 0;
+		let marker = previous && size > previous ? 'bytes:' + size : '';
+		previous = size;
+		for (let name in [ 'out_time_us', 'frame' ])
+			if (match(values[name] || '', /^[1-9][0-9]*$/))
+				marker = name + ':' + values[name];
+		if (!marker || marker == last)
+			return;
+		let record = '';
+		for (let name in [ 'frame', 'fps', 'bitrate', 'out_time_us' ])
+			record += name + '=' + (values[name] || '') + '\n';
+		if (write('progress.new', record) && fs.rename(work + '/progress.new', work + '/progress'))
+			last = marker;
+	}, 1024);
+}
+
+function stop() {
+	stopping = true;
+	if (child)
+		child.stop();
+	else
+		loop.end();
+}
+
+function failed() {
+	warn('ConsoleLive: stream ended with an error\n');
+	write('last_error', time() + '\n');
+}
+
+function launch() {
+	if (stopping)
+		return;
+	let mode = config.mode, router = config.router;
+	function exited(code) {
+		child = null;
+		let error = code != 0 || mode == 'studio' || fs.access(work + '/http') || fs.access(work + '/control.sock');
+		clear();
+		if (stopping) {
+			loop.end();
+			return;
+		}
+		if (error)
+			failed();
+		loop.timer(error ? 2000 : 1, launch);
+	}
+	try {
+		if (mode == 'lan') {
+			if (!write('session', fs.readfile('/proc/sys/kernel/random/uuid')))
+				die('session ID');
+			child = run('ffmpeg', [ '-stats_period', '5', '-progress', 'pipe:1', '-nostdin', '-hide_banner',
+				'-loglevel', 'quiet', '-listen', '1', '-rw_timeout', '45000000',
+				'-analyzeduration', '750000', '-probesize', '65536', '-f', 'flv',
+				'-i', 'rtmp://' + router + ':11935/app', '-map', '0:v:0', '-map', '0:a?',
+				'-map_metadata', '-1', '-c', 'copy', '-f', 'mpegts', config.url ],
+				{ output: reader(), exit: exited });
+		}
+		else {
+			child = run('ucode', [ '-L', directory + '/..', directory + '/media.uc', pid ],
+				{ input: true, grace: 33000, exit: exited });
+			child.input.end(compact({ ...config, work }));
+		}
+	}
+	catch (e) {
+		clear();
+		failed();
+		loop.timer(2000, launch);
+	}
+}
+
+function start() {
+	if (!write('ingest', 'rtmp://' + config.router + ':11935/app\n') || !write('worker', pid + '\n')) {
+		loop.timer(5000, start);
+		return;
+	}
+	if (config.reuse)
+		write('preview-id', fs.readfile('/proc/sys/kernel/random/uuid'));
+	launch();
+}
+
+let installed = false;
+try {
+	gc('start', 1000);
+	config = load();
+	fs.mkdir(work, 0700);
+	if (fs.lstat(work)?.type != 'directory' || !fs.chmod(work, 0700))
+		die('runtime directory');
+	loop.init();
+	loop.signal('SIGTERM', stop);
+	loop.signal('SIGINT', stop);
+	clear();
+	remove([ 'last_error', 'preview-id' ]);
+	installRules(config);
+	installed = true;
+	start();
+	loop.run();
+}
+catch (e) {
+	warn('ConsoleLive: cannot start receiver\n');
+	result = 1;
+}
+if (installed) {
+	clear();
+	remove([ 'ingest', 'worker', 'last_error', 'preview-id' ]);
+	// procd may replace this instance. Only init can tell a confirmed
+	// service stop from a restart and release the PS5 forward guard.
+	if (!config.redirect)
+		command([ 'nft', 'delete', 'table', 'ip', 'consolelive' ]);
+}
+exit(result);

@@ -1,0 +1,56 @@
+#!/usr/bin/ucode
+import * as fs from 'fs';
+import * as loop from 'uloop';
+import { check, config, problem, kind, millis } from 'consolelive.core';
+import { serveJSON } from 'consolelive.stream';
+import { settings, network } from 'consolelive.primary';
+import { panel } from 'consolelive.panel';
+import { video } from 'consolelive.video';
+
+const work = '/var/run/livepanel';
+try {
+	gc('start', 1000);
+	loop.init();
+	let opts = settings(config('livepanel').main);
+	fs.mkdir(work, 0700);
+	let info = fs.lstat(work);
+	check(info?.type == 'directory' && info.uid == fs.stat('/proc/self').uid && !(info.mode & 0077));
+	let app = panel(opts, network(opts.name), { video });
+	let server = serveJSON(work + '/control.sock', (data, reply) => {
+		try { reply({ ok: true, ...app.route(data) }); }
+		catch (e) { reply({ ok: false, error: kind(problem(e, 'invalid')) }); }
+	}, 24576);
+	let checkAt = millis() + 5000, stopping = false;
+
+	function stop() {
+		if (!stopping) {
+			stopping = true;
+			server.close();
+			app.stop();
+			if (!app.closing())
+				loop.end();
+		}
+	}
+
+	loop.interval(500, () => {
+		if (stopping) {
+			if (!app.closing())
+				loop.end();
+			return;
+		}
+		app.tick();
+		if (millis() >= checkAt) {
+			app.update(network(opts.name));
+			checkAt = millis() + 5000;
+		}
+	});
+	loop.signal('SIGTERM', stop);
+	loop.signal('SIGINT', stop);
+	loop.run();
+	stop();
+	fs.rmdir(work);
+}
+catch (_) {
+	warn('ConsoleLive: dashboard unavailable\n');
+	exit(1);
+}
