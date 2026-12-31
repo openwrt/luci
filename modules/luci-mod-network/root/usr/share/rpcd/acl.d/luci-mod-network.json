@@ -5,6 +5,8 @@
 			"cgi-io": [ "exec" ],
 			"file": {
 				"/etc/iproute2/rt_tables": [ "read" ],
+				"/sys/class/ieee80211/*/antenna_gain": [ "read" ],
+				"/sys/devices/*/ieee80211/*/antenna_gain": [ "read" ],
 				"/proc/sys/net/ipv6/conf/*/mtu": [ "read" ],
 				"/proc/sys/net/ipv6/conf/*/hop_limit": [ "read" ],
 				"/usr/libexec/luci-peeraddr": [ "exec" ],
