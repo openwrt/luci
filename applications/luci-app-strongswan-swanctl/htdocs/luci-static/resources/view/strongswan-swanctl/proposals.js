@@ -162,6 +162,16 @@ return view.extend({
 		addAlgorithms(o, algorithms.integrity);
 		o.modalonly = true;
 
+		if (result.algorithms.missing_esp_sha256 && encryptionAlgorithmNames?.length) {
+			o = s.option(form.DummyValue, '_esp_sha256_package', _('Kernel support'));
+			o.default = _('When using kernel-netlink, install kmod-crypto-sha256 to use SHA-256 integrity for ESP.');
+			o.modalonly = true;
+			for (const encryption of encryptionAlgorithmNames) {
+				for (const hash of [ 'sha256', 'sha2_256', 'sha256_96', 'sha2_256_96' ])
+					o.depends({ is_esp: '1', use_custom_proposal: '0', encryption_algorithm: encryption, hash_algorithm: hash });
+			}
+		}
+
 		o = s.option(form.ListValue, 'dh_group', _('Diffie-Hellman Group'),
 			_('Algorithms marked with * are considered insecure'));
 		o.tooltip = proposalTooltip;
