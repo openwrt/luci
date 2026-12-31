@@ -357,6 +357,8 @@ function addChildOptions(s) {
 	o.value('yes');
 	o.value('no');
 	o.value('auto');
+	o.value('crypto');
+	o.value('packet');
 	o.optional = true;
 	o.modalonly = true;
 
