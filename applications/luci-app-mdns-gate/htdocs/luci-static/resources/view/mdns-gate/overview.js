@@ -197,6 +197,30 @@ return view.extend({
 		o.createlabel = _('not available');
 		o.rmempty = false;
 
+		o = s.option(form.DynamicList, 'filter', _('Service Filter'),
+			_('Only forward these service types, leave it empty to forward all services.') + '<br />' +
+			_('Many apps need more than one type.'));
+		o.placeholder = _('all services');
+		o.value('_airplay._tcp', '_airplay._tcp (AirPlay)');
+		o.value('_raop._tcp', '_raop._tcp (AirPlay Audio)');
+		o.value('_googlecast._tcp', '_googlecast._tcp (Google Cast)');
+		o.value('_spotify-connect._tcp', '_spotify-connect._tcp (Spotify Connect)');
+		o.value('_sonos._tcp', '_sonos._tcp (Sonos)');
+		o.value('_heos-audio._tcp', '_heos-audio._tcp (HEOS)');
+		o.value('_linkplay._tcp', '_linkplay._tcp (LinkPlay, WiiM)');
+		o.value('_androidtvremote2._tcp', '_androidtvremote2._tcp (Android TV)');
+		o.value('_ipp._tcp', '_ipp._tcp (IPP)');
+		o.value('_ipps._tcp', '_ipps._tcp (IPP over TLS)');
+		o.value('_uscan._tcp', '_uscan._tcp (AirScan)');
+		o.value('_hap._tcp', '_hap._tcp (HomeKit)');
+		o.value('_matter._tcp', '_matter._tcp (Matter)');
+		o.value('_matterc._udp', '_matterc._udp (Matter Commissioning)');
+		o.value('_hue._tcp', '_hue._tcp (Philips Hue)');
+		o.value('_shelly._tcp', '_shelly._tcp (Shelly)');
+		o.value('_esphomelib._tcp', '_esphomelib._tcp (ESPHome)');
+		o.validate = (section_id, value) => !value || /^_[A-Za-z0-9_-]+\._(tcp|udp)(\.local\.?)?$/.test(value) ||
+			_('Expecting: a service type like %s').format('_ipp._tcp');
+
 		o = s.option(form.Flag, 'firewall', _('Firewall Rules'),
 			_('Add dynamic firewall rules to accept mDNS (UDP port 5353) from the zones of these networks, they only exist while the service is running.') + '<br />' +
 			_('Connections from the client to the service networks still have to be allowed in the firewall settings.'));
