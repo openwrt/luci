@@ -104,6 +104,22 @@ function ubus_request(req) {
 }
 
 
+// A copy of a menu node without the entries the session may not use. The
+// menu is also served without a login and would list them to anyone.
+function visible_menu(node) {
+	if (!node.children)
+		return node;
+
+	const children = {};
+
+	for (let name, child in node.children)
+		if (child.satisfied)
+			children[name] = visible_menu(child);
+
+	return { ...node, children };
+}
+
+
 return {
 	action_ubus: function() {
 		let request;
@@ -155,6 +171,6 @@ return {
 		const menu = dispatcher.menu_json(session?.acls ?? {}) ?? {};
 
 		http.prepare_content('application/json; charset=UTF-8');
-		http.write_json(menu);
+		http.write_json(visible_menu(menu));
 	}
 };
