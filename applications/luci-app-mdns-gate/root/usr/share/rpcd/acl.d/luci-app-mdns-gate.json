@@ -1,0 +1,36 @@
+{
+	"luci-app-mdns-gate": {
+		"description": "Grant access to LuCI app mdns-gate",
+		"write": {
+			"uci": [
+				"mdns-gate"
+			],
+			"file": {
+				"/etc/init.d/mdns-gate restart": [
+					"exec"
+				],
+				"/etc/init.d/mdns-gate stop": [
+					"exec"
+				]
+			}
+		},
+		"read": {
+			"ubus": {
+				"file": [
+					"exec"
+				],
+				"rpc-sys": [
+					"packagelist"
+				]
+			},
+			"uci": [
+				"mdns-gate"
+			],
+			"file": {
+				"/etc/init.d/mdns-gate running": [
+					"exec"
+				]
+			}
+		}
+	}
+}

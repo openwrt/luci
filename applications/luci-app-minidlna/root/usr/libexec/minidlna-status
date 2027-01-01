@@ -1,0 +1,23 @@
+#!/usr/bin/ucode
+'use strict';
+
+// Fetch the miniDLNA status page. The port comes from UCI, never from
+// the caller: the rpcd ACL grants exec on this helper with no arguments,
+// unlike a wget grant with a port glob, which would also match extra
+// wget arguments appended by a read-only user.
+
+import { popen } from 'fs';
+import { cursor } from 'uci';
+
+let port = int(cursor().get_first('minidlna', 'minidlna', 'port'));
+
+if (!(port >= 1 && port <= 65535))
+	port = 8200;
+
+const fd = popen('/usr/bin/wget -q http://127.0.0.1:' + port + '/ -O -');
+
+if (!fd)
+	exit(1);
+
+print(fd.read('all'));
+exit(fd.close());

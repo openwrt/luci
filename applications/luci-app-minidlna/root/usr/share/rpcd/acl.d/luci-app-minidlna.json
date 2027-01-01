@@ -1,0 +1,19 @@
+{
+	"luci-app-minidlna": {
+		"description": "Grant access to minidlna status and configuration",
+		"read": {
+			"cgi-io": [ "exec" ],
+			"file": {
+				"/usr/libexec/minidlna-status": [ "exec" ]
+			},
+			"uci": [
+				"minidlna"
+			]
+		},
+		"write": {
+			"uci": [
+				"minidlna"
+			]
+		}
+	}
+}

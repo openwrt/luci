@@ -1,0 +1,1261 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"PO-Revision-Date: 2026-12-28 09:34+0000\n"
+"Last-Translator: Josef Schlehofer <pepes@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Ukrainian <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsfirewall/uk/>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+msgstr ""
+"%{src?%{dest?Переспрямовування:Вхідний}:Вихідний} %{ipv6?%{ipv4?<var>IPv4</"
+"var> та <var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, протокол %"
+"{proto#%{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%"
+"{item.name}<span class=\"cbi-tooltip\">ICMP із типами %{item.types#%{next?, }"
+"<var>%{item}</var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, позначка "
+"<var%{mark.inv? data-tooltip=\"Зіставляння fwmarks окрім %{mark.num}%"
+"{mark.mask? із маскою %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Застосування маски %{mark.mask} до значення fwmark перед "
+"зіставлянням.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?<var data-"
+"tooltip=\"Зіставляння класифікатора DSCP окрім %{dscp.num?:%{dscp.name}}\">%"
+"{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, помічник %{helper.inv?"
+"<var data-tooltip=\"Зіставляння будь-якому помічнику оккрім &quot;%"
+"{helper.name}&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}"
+"\">%{helper.val}</var>}}"
+
+msgid "-- add IP --"
+msgstr "-- додати IP-адресу --"
+
+msgid "-- add MAC --"
+msgstr "-- додати MAC-адресу --"
+
+msgid "-- add MAC or MAC range --"
+msgstr ""
+
+msgid "0"
+msgstr "0"
+
+msgid "1024"
+msgstr "1024"
+
+msgid ""
+"<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"ACCEPT\">Приймати</var> %{src?%{dest?"
+"переспрямований:вхідний}:вихідний} трафік"
+
+msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
+msgstr "<var data-tooltip=\"ACCEPT\">Запобігати перезапису джерела</var>"
+
+msgid ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"DNAT\">Переспрямовувати</var> на %{dest}%{dest_ip? IP-"
+"адресу <var>%{dest_ip}</var>}%{dest_port? порт <var>%{dest_port}</var>}"
+
+msgid ""
+"<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"DROP\">Відхиляти</var> %{src?%{dest?"
+"переспрямований:вхідний}:вихідний} трафік"
+
+msgid ""
+"<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
+"</var>"
+msgstr ""
+"<var data-tooltip=\"DSCP\">Призначити DSCP</var> класифікатор <var>%"
+"{set_dscp}</var>"
+
+msgid ""
+"<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+msgstr ""
+"<var data-tooltip=\"HELPER\">Призначити помічника</var> відслідковування "
+"зʼєднань <var%{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</"
+"var>"
+
+msgid ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+msgstr ""
+"<var data-tooltip=\"MARK\">%{set_mark?Призначити мітку:XOR мітки}</var> "
+"брандмауера <var>%{set_mark?:%{set_xmark}}</var>"
+
+msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+msgstr ""
+"<var data-tooltip=\"MASQUERADE\">Автоматично перезаписувати</var> IP-адресу "
+"джерела"
+
+msgid ""
+"<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"NOTRACK\">Не відслідковувати</var> %{src?%{dest?"
+"переспрямований:вхідний}:вихідний} трафік"
+
+msgid ""
+"<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"REJECT\">Відхиляти</var> %{src?%{dest?"
+"переспрямований:вхідний}:вихідний} трафік"
+
+msgid ""
+"<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"SNAT\">Статично перезаписувати</var> %{snat_ip?IP-адресу "
+"джерела на <var>%{snat_ip}</var>} %{snat_port?порт джерела на <var>%"
+"{snat_port}</var>}"
+
+msgid "A rewrite IP must be specified!"
+msgstr "Потрібно вказати IP-адресу для перезапису!"
+
+msgid "ACCEPT - Disable address rewriting"
+msgstr "ACCEPT — Вимкнути перезапис адреси"
+
+msgid "Action"
+msgstr "Дія"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone destination "
+"traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
+"traffic."
+msgstr ""
+"Додаткові аргументи raw <em>iptables</em> для класифікації трафіку "
+"призначення зони, наприклад, <code>-p tcp --dport 443</code>, щоб зіставляти "
+"лише вихідний трафік HTTPS."
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone source traffic, "
+"e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
+msgstr ""
+"Додаткові аргументи raw <em>iptables</em> для класифікації трафіку джерела "
+"зони, наприклад, <code>-p tcp --sport 443</code>, щоб зіставляти лише "
+"вхідний трафік HTTPS."
+
+msgid "Address family, Internal IP address must match"
+msgstr "Сімейство адрес, внутрішня IP-адреса має збігатися"
+
+msgid ""
+"Address family, source address, destination address, rewrite IP address must "
+"match"
+msgstr ""
+"Сімейство адрес, адреса джерела, адреса призначення, IP-адреса перезапису "
+"мають збігатися"
+
+msgid "Advanced Settings"
+msgstr "Розширені налаштування"
+
+msgid "Allow \"invalid\" traffic"
+msgstr "Дозволити «неправильний» трафік"
+
+msgid "Allow forward from <em>source zones</em>:"
+msgstr "Дозволити переспрямовування від <em>зон джерела</em>:"
+
+msgid "Allow forward to <em>destination zones</em>:"
+msgstr "Дозволити переспрямовування до <em>зон призначення</em>:"
+
+msgid "Any"
+msgstr "Будь-який"
+
+msgid "Any day"
+msgstr "Будь-який день"
+
+msgid ""
+"Apply a bitwise XOR of the given value and the existing mark value on "
+"established connections. Format is value[/mask]. If a mask is specified then "
+"those bits set in the mask are zeroed out."
+msgstr ""
+"Застосувати побітове XOR заданого та наявного значень мітки для вже "
+"встановлених зʼєднань. Формат — значення[/маска]. Якщо маску вказано, то "
+"біти, встановлені в масці, обнуляються."
+
+msgid "Apply the given DSCP class or value to established connections."
+msgstr "Застосувати заданий клас або значення DSCP до встановлених зʼєднань."
+
+msgid "Assign the specified connection tracking helper to matched traffic."
+msgstr ""
+"Призначити вказаного помічника відслідковування зʼєднань для відповідного "
+"трафіку."
+
+msgid "Automatic helper assignment"
+msgstr "Автоматичне призначення помічника"
+
+msgid ""
+"Automatically assign conntrack helpers based on traffic protocol and port"
+msgstr ""
+"Автоматично призначати помічників відслідковування зʼєднань (<abbr "
+"title=\"Connection tracking\">Conntrack</abbr>) на підставі протоколу та "
+"порту трафіку"
+
+msgid "Comment"
+msgstr "Примітка"
+
+msgid "Conntrack Settings"
+msgstr ""
+"Параметри відслідковування зʼєднань (<abbr title=\"Connection "
+"tracking\">Conntrack</abbr>)"
+
+msgid "Conntrack helpers"
+msgstr ""
+"Помічники відслідковування зʼєднань (<abbr title=\"Connection "
+"tracking\">Conntrack</abbr>)"
+
+msgid "Contents have been saved."
+msgstr "Вміст збережено."
+
+msgid "Continue"
+msgstr "Продовжити"
+
+msgid "Counters"
+msgstr "Лічильники"
+
+msgid "Covered devices"
+msgstr "Охоплені пристрої"
+
+msgid "Covered networks"
+msgstr "Охоплені мережі"
+
+msgid "Covered subnets"
+msgstr "Охоплені підмережі"
+
+msgid "Custom Rules"
+msgstr "Настроювані правила"
+
+msgid ""
+"Custom rules allow you to execute arbitrary iptables commands which are not "
+"otherwise covered by the firewall framework. The commands are executed after "
+"each firewall restart, right after the default ruleset has been loaded."
+msgstr ""
+"Настроювані правила дозволяють виконувати довільні команди <em>iptables</"
+"em>, які в іншому випадку не охоплено в межах брандмауера. Команди "
+"виконуються після кожного перезавантаження брандмауера, відразу після "
+"завантаження типового набору правил."
+
+msgid "DSCP classification"
+msgstr "Класифікація DSCP"
+
+msgid "DSCP mark"
+msgstr "Позначка DSCP"
+
+msgid "DSCP mark required"
+msgstr "Потрібна позначка DSCP"
+
+msgid "Destination address"
+msgstr "Адреса призначення"
+
+msgid "Destination port"
+msgstr "Порт призначення"
+
+msgid "Destination zone"
+msgstr "Зона призначення"
+
+msgid "Device name"
+msgstr "Назва пристрою"
+
+msgid ""
+"Do not install extra rules to reject forwarded traffic with conntrack state "
+"<em>invalid</em>. This may be required for complex asymmetric route setups."
+msgstr ""
+"Не встановлювати додаткові правила для відхилення переспрямованого трафіку "
+"зі станом відслідковування зʼєднань <em>invalid</em>. Це може знадобитися "
+"для складних налаштувань асиметричного маршруту."
+
+msgid "Drop invalid packets"
+msgstr "Відхиляти помилкові пакети"
+
+msgid "Enable"
+msgstr "Увімкнути"
+
+msgid "Enable NAT Loopback"
+msgstr "Увімкнути NAT Loopback"
+
+msgid "Enable SYN-flood protection"
+msgstr "Увімкнути захист від SYN-flood"
+
+msgid "Enable logging"
+msgstr "Увімкнути журналювання"
+
+msgid ""
+"Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
+"outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
+"zone."
+msgstr ""
+"Увімкніть трансляцію мережевих адрес і портів IPv4 (NAT4 або NAPT4) для "
+"вихідного трафіку в цій зоні. Зазвичай це ввімкнено в зоні <em>wan</em>."
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr ""
+"Увімкніть трансляцію мережевих адрес і портів IPv6 (NAT6 або NAPT6) для "
+"вихідного трафіку в цій зоні."
+
+msgid "Enabled"
+msgstr "Увімкнено"
+
+msgid "Enables packet and byte count tracking for the set."
+msgstr "Вмикає відстеження кількості пакетів і байтів для набору."
+
+msgid "Enter a MAC address or a range"
+msgstr ""
+
+msgid "Expecting: %s"
+msgstr "Очікується: %s"
+
+msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
+msgstr ""
+"В явному вигляді дозволені помічники відслідковування зʼєднань для трафіку "
+"зони"
+
+msgid "External IP address"
+msgstr "Зовнішня IP-адреса"
+
+msgid "External port"
+msgstr "Зовнішній порт"
+
+msgid "Extra arguments"
+msgstr "Додаткові аргументи"
+
+msgid "Extra destination arguments"
+msgstr "Додаткові аргументи для призначення"
+
+msgid "Extra iptables arguments"
+msgstr "Додаткові аргументи iptables"
+
+msgid "Extra source arguments"
+msgstr "Додаткові аргументи для джерела"
+
+msgid "Family"
+msgstr "Сімейство"
+
+msgid "Firewall"
+msgstr "Міжмережевий екран"
+
+msgid "Firewall - Custom Rules"
+msgstr "Брандмауер — Настроювані правила"
+
+msgid "Firewall - IP sets"
+msgstr "Брандмауер — Набори IP"
+
+msgid "Firewall - NAT Rules"
+msgstr "Брандмауер — Правила NAT"
+
+msgid "Firewall - Port Forwards"
+msgstr "Брандмауер — Переспрямовування портів"
+
+msgid "Firewall - Traffic Rules"
+msgstr "Брандмауер — Правила трафіку"
+
+msgid "Firewall - Zone Settings"
+msgstr "Брандмауер — Параметри зон"
+
+msgid "Firewall configuration migration"
+msgstr "Переміщення конфігурації брандмауера"
+
+msgid "Flow offloading type"
+msgstr "Тип розвантаження потоку"
+
+msgctxt "firewall forward"
+msgid "Forward"
+msgstr "Перенаправлення"
+
+msgid ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+msgstr ""
+"Перенаправлено %{ipv6?%{ipv4?<var>IPv4</var> і <var>IPv6</var>:<var>IPv6</"
+"var>}:<var>IPv4</var>}%{proto? , протокол %{proto#%{next?, }<var>%{item.name}"
+"</var>}}%{mark?, позначка <var%{mark.inv? data-tooltip=\"Збіг fwmarks крім %"
+"{mark.num}%{mark.mask? з маскою %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Маскувати значення fwmark за допомогою %{mark.mask} перед "
+"порівнянням.\"}}>%{mark.val}</var>}"
+
+msgid "Friday"
+msgstr "Пʼятниця"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Із %{src}%{src_device?, інтерфейс <var>%{src_device}</var>}%{src_ip?, IP-"
+"адреса %{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Зіставляння IP-"
+"адресам окрім %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, порт %"
+"{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Зіставляння портам окрім %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Із %{src}%{src_device?, інтерфейс <var>%{src_device}</var>}%{src_ip?, IP-"
+"адреса %{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Зіставляння IP-"
+"адресам окрім %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, порт %"
+"{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Зіставляння портам окрім %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC-адреса %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Зіставляння MAC-адрес окрім %"
+"{item.val}%{item.hint.name? (%{item.hint.name})}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+msgstr ""
+"Із %{src}%{src_ip?, IP-адреса %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Зіставляння IP-адресам окрім %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, порт %{src_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Зіставляння портам окрім %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_mac?, MAC-адреса %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Зіставляння MAC-адрес окрім %{item.val}%{item.hint.name? (%"
+"{item.hint.name})}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}"
+">%{item.ival}</var>}}"
+
+msgid "General Settings"
+msgstr "Загальні налаштування"
+
+msgid "Grant access to firewall configuration"
+msgstr "Надати доступ до конфігурування брандмауера"
+
+msgid "Hardware based offloading for routing with/without NAT."
+msgstr "Апаратне розвантаження для маршрутизації з/без NAT."
+
+msgid "Hardware flow offloading"
+msgstr "Апаратні засоби розвантаження потоку"
+
+msgid "IP (range)"
+msgstr "IP (діапазон)"
+
+msgid "IP Sets"
+msgstr "Набори IP"
+
+msgid "IPs/Networks"
+msgstr "IP/Мережі"
+
+msgid "IPs/Networks/MACs"
+msgstr "IP-адреси/мережі/MAC-адреси"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv4 Masquerading"
+msgstr "Маскування IPv4"
+
+msgid "IPv4 and IPv6"
+msgstr "IPv4 і IPv6"
+
+msgid "IPv4 only"
+msgstr "Лише IPv4"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Masquerading"
+msgstr "Маскування IPv6"
+
+msgid "IPv6 only"
+msgstr "Лише IPv6"
+
+msgid "Inbound device"
+msgstr "Вхідний пристрій"
+
+msgid "Include File"
+msgstr "Долучити файл"
+
+msgid ""
+"Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+msgstr ""
+"Вхідні %{ipv6?%{ipv4?<var>IPv4</var> та <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto? , протокол %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"із типами %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Збіг "
+"fwmarks крім %{mark.num}%{mark.mask? з маскою %{mark.mask}}.\":%{mark.mask? "
+"data-tooltip=\"Маскувати значення fwmark за допомогою %{mark.mask} перед "
+"порівнянням.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Збігається з будь-яким помічником, крім &quot;%{helper.name}&quot;"
+"\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</"
+"var>}}"
+
+msgid "Initial Hash Size"
+msgstr "Початковий розмір хешу"
+
+msgctxt "firewall input"
+msgid "Input"
+msgstr "Вхідний трафік"
+
+msgid "Internal IP address"
+msgstr "Внутрішня IP-адреса"
+
+msgid "Internal port"
+msgstr "Внутрішній порт"
+
+msgid "Internal zone"
+msgstr "Внутрішня зона"
+
+msgid "Intra zone forward"
+msgstr "Внутрішньозонне переспрямування"
+
+msgid "Invalid DSCP mark"
+msgstr "Неприпустима позначка DSCP"
+
+msgid "Invalid limit value"
+msgstr "Неприпустиме значення обмеження"
+
+msgid "Invalid set name"
+msgstr "Недійсна назва набору"
+
+msgid "Limit burst"
+msgstr "Обмеження блоку"
+
+msgid "Limit log messages"
+msgstr "Обмеження повідомлень журналу"
+
+msgid "Limit matching"
+msgstr "Обмеження зіставляння"
+
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+
+msgid "Limited masquerading enabled"
+msgstr "Увімкнено обмежене маскування"
+
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+
+msgid "Log matched packets on the selected tables to syslog."
+msgstr "Реєстрація відповідних пакетів у вибраних таблицях у системний журнал."
+
+msgid "Log matched packets to syslog."
+msgstr "Запис відповідних пакетів у системний журнал."
+
+msgid "Loopback source IP"
+msgstr "IP-адреса джерела зворотної петлі"
+
+msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
+msgstr ""
+"MASQUERADE — Автоматично перезаписувати на IP-адресу вихідного інтерфейсу"
+
+msgid "MSS clamping"
+msgstr "Обмежування MSS"
+
+msgid "Match"
+msgstr "Зіставляти"
+
+msgid "Match DSCP"
+msgstr "Зіставляти DSCP"
+
+msgid "Match ICMP type"
+msgstr "Зіставляти ICMP типу"
+
+msgid "Match device"
+msgstr "Зіставляти пристрою"
+
+msgid "Match forwarded traffic directed at the given IP address."
+msgstr ""
+"Зіставляння переспрямованого трафіку, спрямованого на вказану IP-адресу."
+
+msgid ""
+"Match forwarded traffic directed at the given destination port or port range."
+msgstr ""
+"Зіставляння переспрямованого трафіку, спрямованого на вказаний порт "
+"призначення або діапазон портів."
+
+msgid "Match forwarded traffic from this IP or range."
+msgstr "Зіставляння переспрямованого трафіку від цієї IP-адреси або діапазону."
+
+msgid ""
+"Match forwarded traffic originating from the given source port or port range."
+msgstr ""
+"Зіставляння переспрямованого трафіку, що походить із заданого порту джерела "
+"або діапазону портів."
+
+msgid "Match helper"
+msgstr "Зіставляти помічнику"
+
+msgid ""
+"Match incoming traffic directed at the given destination port or port range "
+"on this host"
+msgstr ""
+"Зіставляти вхідний трафік, спрямований на заданий порт призначення або "
+"діапазон портів цього вузла"
+
+msgid "Match mark"
+msgstr "Зіставляти позначці"
+
+msgid "Match traffic using the specified connection tracking helper."
+msgstr ""
+"Зіставляти трафік за допомогою вказаного помічника відслідковування зʼєднань."
+
+msgid "Matches a specific firewall mark or a range of different marks."
+msgstr ""
+"Зіставляти вказаній позначці брандмауера або діапазону різних позначок."
+
+msgid "Matches forwarded traffic using the specified outbound network device."
+msgstr ""
+"Зіставляння переспрямованого трафіку за допомогою вказаного вихідного "
+"мережевого пристрою."
+
+msgid "Matches traffic carrying the specified DSCP marking."
+msgstr "Зіставляти трафік із вказаною позначкою DSCP."
+
+msgid "Max Entries"
+msgstr "Максимальна кількість записів"
+
+msgid "Max Length"
+msgstr "Максимальна довжина"
+
+msgid ""
+"Maximum initial number of packets to match: this number gets recharged by "
+"one every time the limit specified above is not reached, up to this number."
+msgstr ""
+"Максимальна початкова кількість пакетів, що зіставляються: це число "
+"збільшується на одиницю щоразу, коли вказане вище обмеження не досягнуто, аж "
+"до цього числа."
+
+msgid "Monday"
+msgstr "Понеділок"
+
+msgid "Month Days"
+msgstr "Дні місяця"
+
+msgid "NAT Rules"
+msgstr "Правила NAT"
+
+msgid ""
+"NAT rules allow fine grained control over the source IP to use for outbound "
+"or forwarded traffic."
+msgstr ""
+"Правила NAT дозволяють тонко контролювати IP-адресу джерела, що "
+"використовується для вихідного чи переспрямованого трафіку."
+
+msgid "Name"
+msgstr "Назва"
+
+msgid "Netmask"
+msgstr "Маска мережі"
+
+msgid "None"
+msgstr "Немає"
+
+msgid "Not fully compatible with QoS/SQM."
+msgstr "Не повністю сумісно з QoS / SQM."
+
+msgid "Only match incoming traffic directed at the given IP address."
+msgstr "Зіставляти тільки вхідний трафік, спрямований на вказану IP-адресу."
+
+msgid "Only match incoming traffic from these MACs."
+msgstr "Зіставляти тільки вхідний трафік від цих MAC-адрес."
+
+msgid "Only match incoming traffic from this IP or range."
+msgstr "Зіставляти тільки вхідний трафік від цього IP чи діапазону."
+
+msgid ""
+"Only match incoming traffic originating from the given source port or port "
+"range on the client host"
+msgstr ""
+"Зіставляти тільки вхідний трафік, що виникає на заданому порту джерела або "
+"діапазоні портів вузла клієнта"
+
+msgid "Outbound device"
+msgstr "Вихідний пристрій"
+
+msgid "Outbound zone"
+msgstr "Вихідна зона"
+
+msgctxt "firewall output"
+msgid "Output"
+msgstr "Вихідний трафік"
+
+msgid "Packet Field Match"
+msgstr "Збіг полів пакета"
+
+msgid ""
+"Packet fields to match upon.<br />Syntax: <em>direction_datatype</em>. e.g.: "
+"<code>src_port, dest_net</code>.<br />Directions: <code>src, dst</code>. "
+"Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
+"optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
+msgstr ""
+"Поля пакета для відповідності.<br />Синтаксис: <em>direction_datatype</em>. "
+"наприклад: <code>src_port, dest_net</code>.<br />Напрямки: <code>src, dst</"
+"code>. Типи даних: <code>ip, port, mac, net, set</code>.<br />Префікси "
+"напрямків необовʼязкові.<br />*Примітка: тип даних <code>set</code> не "
+"підтримується у fw4."
+
+msgid "Passes additional arguments to iptables. Use with care!"
+msgstr ""
+"Передає додаткові аргументи до iptables. Використовувати з обережністю!"
+
+msgid ""
+"Passing raw iptables arguments to source and destination traffic "
+"classification rules allows to match packets based on other criteria than "
+"interfaces or subnets. These options should be used with extreme care as "
+"invalid values could render the firewall ruleset broken, completely exposing "
+"all services."
+msgstr ""
+"Передавання аргументів raw iptables до правил класифікації вихідного трафіку "
+"та трафіку призначення дозволяє зіставляти пакети на підставі інших "
+"критеріїв, ніж інтерфейси чи підмережі. Ці параметри слід використовувати з "
+"особливою обережністю, оскільки невірні значення можуть призвести до "
+"порушення набору правил брандмауера, повністю відкриваючи всі служби."
+
+msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
+msgstr "Шлях до файлу CIDR, підмереж, IP-адрес вузлів тощо<br />"
+
+msgid "Port Forwards"
+msgstr "Переспрямовування портів"
+
+msgid ""
+"Port forwarding allows remote computers on the Internet to connect to a "
+"specific computer or service within the private LAN."
+msgstr ""
+"Переспрямовування портів дозволяє віддаленим компʼютерам з Інтернету "
+"підключатися до певного компʼютера або служби у приватній мережі."
+
+msgid "Port range"
+msgstr "Діапазон портів"
+
+msgid "Protocol"
+msgstr "Протокол"
+
+msgid ""
+"Redirect matched incoming traffic to the given port on the internal host"
+msgstr ""
+"Переспрямувати відповідний вхідний трафік на заданий порт внутрішнього вузла"
+
+msgid "Redirect matched incoming traffic to the specified internal host"
+msgstr "Переспрямувати відповідний вхідний трафік на заданий внутрішній вузол"
+
+msgid "Refer To External Set"
+msgstr "Послатися на зовнішній набір"
+
+msgid "Reflection zones"
+msgstr "Зони відбиття"
+
+msgid "Requires hardware NAT support."
+msgstr "Необхідна апаратна підтримка NAT."
+
+msgid "Restrict Masquerading to given destination subnets"
+msgstr "Обмежити маскування заданими підмережами призначення"
+
+msgid "Restrict Masquerading to given source subnets"
+msgstr "Обмежити маскування заданими підмережами джерела"
+
+msgid "Restrict to address family"
+msgstr "Обмежити сімейством адрес"
+
+msgid "Rewrite IP address"
+msgstr "IP-адреса для перезапису"
+
+msgid "Rewrite matched traffic to the specified source IP address."
+msgstr "Перезаписати відповідний трафік на вказану IP-адресу джерела."
+
+msgid "Rewrite matched traffic to the specified source port or port range."
+msgstr ""
+"Перезаписати відповідний трафік на вказаний порт джерела або діапазон портів."
+
+msgid "Rewrite port"
+msgstr "Порт для перезапису"
+
+msgid "Routing/NAT Offloading"
+msgstr "Розвантаження маршрутизації/NAT"
+
+msgid "SNAT - Rewrite to specific source IP or port"
+msgstr "SNAT — Перезаписати на вказану IP-адресу джерела або порт"
+
+msgid "Saturday"
+msgstr "Субота"
+
+msgid "Set mark"
+msgstr "Установити позначку"
+
+msgid ""
+"Set the given mark value on established connections. Format is value[/mask]. "
+"If a mask is specified then only those bits set in the mask are modified."
+msgstr ""
+"Встановити задане значення позначки на встановлених зʼєднаннях. Формат — "
+"значення[/маска]. Якщо вказано маску, то змінюються лише ті біти, які "
+"встановлені в масці."
+
+msgid "Software based offloading for routing/NAT."
+msgstr "Програмне розвантаження для маршрутизації/NAT."
+
+msgid "Software flow offloading"
+msgstr "Програмне розвантаження потоку"
+
+msgid "Source IP address"
+msgstr "IP-адреса джерела"
+
+msgid "Source MAC address"
+msgstr "MAC-адреса джерела"
+
+msgid "Source MAC address (range)"
+msgstr ""
+
+msgid "Source address"
+msgstr "Адреса джерела"
+
+msgid "Source port"
+msgstr "Порт джерела"
+
+msgid "Source zone"
+msgstr "Зона джерела"
+
+msgid ""
+"Specifies whether to tie this traffic rule to a specific inbound or outbound "
+"network device."
+msgstr ""
+"Визначає, чи слід привʼязувати це правило трафіку до певного вхідного або "
+"вихідного мережевого пристрою."
+
+msgid ""
+"Specifies whether to use the external or the internal IP address for "
+"reflected traffic."
+msgstr ""
+"Визначає, чи використовувати зовнішню або внутрішню IP-адресу для відбитого "
+"трафіку."
+
+msgid "Start Date (yyyy-mm-dd)"
+msgstr "Дата початку (рррр-мм-дд)"
+
+msgid "Start Time (hh:mm:ss)"
+msgstr "Час початку (гг:хх:сс)"
+
+msgid "Stop Date (yyyy-mm-dd)"
+msgstr "Дата зупинки (рррр-мм-дд)"
+
+msgid "Stop Time (hh:mm:ss)"
+msgstr "Час зупинки (гг:хх:сс)"
+
+msgid "Storage Method"
+msgstr "Спосіб зберігання"
+
+msgid "Sunday"
+msgstr "Неділя"
+
+msgid ""
+"The existing firewall configuration needs to be changed for LuCI to function "
+"properly."
+msgstr ""
+"Для належного функціонування LuCI потрібно змінити наявну конфігурацію "
+"брандмауера."
+
+msgid ""
+"The firewall creates zones over your network interfaces to control network "
+"traffic flow."
+msgstr ""
+"Брандмауер створює зони поверх ваших мережевих інтерфейсів для управління "
+"потоком мережевого трафіку."
+
+msgid ""
+"The options below control the forwarding policies between this zone (%s) and "
+"other zones. <em>Destination zones</em> cover forwarded traffic "
+"<strong>originating from %q</strong>. <em>Source zones</em> match forwarded "
+"traffic from other zones <strong>targeted at %q</strong>. The forwarding "
+"rule is <em>unidirectional</em>, e.g. a forward from lan to wan does "
+"<em>not</em> imply a permission to forward from wan to lan as well."
+msgstr ""
+"Опції, наведені нижче, керують політиками переспрямовування між цією (%s) та "
+"іншими зонами. <em>Зони призначення</em> охоплюють переспрямований трафік, "
+"що <strong>виходить з %q</strong>. <em>Зони джерела</em> зіставляються з "
+"переспрямованим трафіком з інших зон, <strong>націленим на %q</strong>. "
+"Правило переспрямовування є <em>односпрямованим</em>, тобто, спрямовування "
+"від LAN до WAN <em>не</em> означає, що є також дозвіл спрямовувати від WAN "
+"до LAN."
+
+msgid "The zone name is already used by another zone"
+msgstr ""
+
+msgid ""
+"This section defines common properties of %q. The <em>input</em> and "
+"<em>output</em> options set the default policies for traffic entering and "
+"leaving this zone while the <em>forward</em> option describes the policy for "
+"forwarded traffic between different networks within the zone. <em>Covered "
+"networks</em> specifies which available networks are members of this zone."
+msgstr ""
+"Цей розділ визначає загальні властивості %q. Параметри <em>вхідний</em> і "
+"<em>вихідний</em> задають типову політику для трафіку на вході й виході з "
+"цієї зони, а параметр <em>переспрямовування</em> описує політику "
+"спрямовування трафіку між різними мережами в межах зони. Пункт <em>Охоплені "
+"мережі</em> визначає, які доступні мережі є членами цієї зони."
+
+msgid "Thursday"
+msgstr "Четвер"
+
+msgid "Time Restrictions"
+msgstr "Часові обмеження"
+
+msgid "Time in UTC"
+msgstr "Час в UTC"
+
+msgid "Time restrictions are enabled for this rule"
+msgstr "Для цього правила ввімкнено обмеження часу"
+
+msgid "Timeout"
+msgstr "Тайм-аут"
+
+msgid ""
+"To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
+"%{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"До %{dest}%{dest_device?, інтерфейс <var>%{dest_device}</var>}%{dest_ip?, IP-"
+"адреса %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Зіставляння IP-"
+"адресам окрім %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, порт %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Зіставляння портам окром "
+"%{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"До %{dest}%{dest_device?, через інтерфейс <var>%{dest_device}</var>}%"
+"{dest_ip?, IP-адреса %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Зіставляння IP-адресам окрім %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, порт %{dest_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Зіставляння портам окрім %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"До %{dest}%{dest_ip?, IP-адреса %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Зіставляння IP-адресам окрім %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, порт %{dest_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Зіставляння портам окрім %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid "Tracking helper"
+msgstr "Помічник відслідковування"
+
+msgid "Traffic Rules"
+msgstr "Правила трафіку"
+
+msgid ""
+"Traffic rules define policies for packets travelling between different "
+"zones, for example to reject traffic between certain hosts or to open WAN "
+"ports on the router."
+msgstr ""
+"Правила трафіку визначають політику для пакетів, що пересилаються між "
+"різними зонами, наприклад, відхиляти трафік між певними вузлами або відкрити "
+"порти WAN на маршрутизаторі."
+
+msgid "Tuesday"
+msgstr "Вівторок"
+
+msgid "Unable to save contents: %s"
+msgstr "Не вдалося зберегти вміст: %s"
+
+msgid ""
+"Unit: seconds. Default <code>0</code> means the entry is added permanently "
+"to the set.<br />Max: 2147483 seconds."
+msgstr ""
+"Одиниця: секунди. Типово <code>0</code> означає, що запис додається назавжди "
+"до набору.<br />Макс.: 2147483 секунди."
+
+msgid "Unknown or not installed conntrack helper \"%s\""
+msgstr ""
+"Невідомий або не інстальований помічник відслідковування зʼєднань \"%s\""
+
+msgid "Unnamed NAT"
+msgstr "NAT без назви"
+
+msgid "Unnamed forward"
+msgstr "Переспрямовування без назви"
+
+msgid "Unnamed rule"
+msgstr "Правило без назви"
+
+msgid "Unnamed set"
+msgstr "Безіменний набір"
+
+msgid "Unnamed zone"
+msgstr "Зона без назви"
+
+msgid "Unrecognized protocol"
+msgstr "Нерозпізнаний протокол"
+
+msgid ""
+"Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
+"be converted to \"nat\" sections and the firewall will be restarted to apply "
+"the updated configuration."
+msgstr ""
+"Після натискання кнопки «Продовжити» розділи \"redirect\" з ціллю \"SNAT\" "
+"буде перетворено на розділи \"nat\", і брандмауер буде перезапущено для "
+"застосування оновленої конфігурації."
+
+msgid "Use external IP address"
+msgstr "Використовувати зовнішню IP-адресу"
+
+msgid "Use internal IP address"
+msgstr "Використовувати внутрішню IP-адресу"
+
+msgid "Use ipset"
+msgstr "Використовувати ipset"
+
+msgid ""
+"Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
+"network devices."
+msgstr ""
+"Використовуйте цей параметр для класифікації трафіку зон за мережевими "
+"пристроями raw, які не управляються через <em>uci</em>."
+
+msgid ""
+"Use this option to classify zone traffic by source or destination subnet "
+"instead of networks or devices."
+msgstr ""
+"Використовуйте цей параметр для класифікації трафіку зон за підмережею "
+"джерела чи призначення замість мереж або пристроїв."
+
+msgid "Valid firewall mark required"
+msgstr "Потрібна дійсна позначка брандмауера"
+
+msgid "Wednesday"
+msgstr "Середа"
+
+msgid "Week Days"
+msgstr "Дні тижня"
+
+msgid "XOR firewall mark"
+msgstr "XOR позначки брандмауера"
+
+msgid "XOR mark"
+msgstr "XOR позначки"
+
+msgid "Your device does not run firewall4."
+msgstr "На вашому пристрої не працює firewall4."
+
+msgid "Your device runs firewall4."
+msgstr "На вашому пристрої працює firewall4."
+
+msgid "Zone ⇒ Forwards"
+msgstr "Зона ⇒ Переспрямовування"
+
+msgid "Zones"
+msgstr "Зони"
+
+msgid ""
+"Zones from which reflection rules shall be created. If unset, only the "
+"destination zone is used."
+msgstr ""
+"Зони, з яких створюються правила відображення. Якщо не встановлено, "
+"використовується лише зона призначення."
+
+msgid "accept"
+msgstr "приймати"
+
+msgid "any"
+msgstr "будь-який"
+
+msgid "any zone"
+msgstr "будь-якої зони"
+
+msgid "any/all"
+msgstr "будь-які/всі"
+
+msgid "apply firewall mark"
+msgstr "застосувати позначку брандмауера"
+
+msgid "assign conntrack helper"
+msgstr "призначити помічника відслідковування зʼєднань"
+
+msgid "automatic"
+msgstr "автоматичний"
+
+msgid "bitmap"
+msgstr "bitmap"
+
+msgid "bitmap is ipv4 only"
+msgstr "bitmap лише ipv4"
+
+msgid "day"
+msgstr "день"
+
+msgid "dest_ip: Destination IP"
+msgstr "dest_ip: IP призначення"
+
+msgid "dest_mac: Destination MAC addr"
+msgstr "dest_mac: MAC-адреса призначення"
+
+msgid "dest_net: Destination (sub)net"
+msgstr "dest_net: (під)мережа призначення"
+
+msgid "dest_port: Destination Port"
+msgstr "dest_port: Порт призначення"
+
+msgid "dest_set: Destination ipset*"
+msgstr "dest_set: ipset призначення*"
+
+msgid "do not rewrite"
+msgstr "не переписувати"
+
+msgid "don't track"
+msgstr "не відслідковувати"
+
+msgid "drop"
+msgstr "відкинути"
+
+msgid ""
+"firewall4 supports referencing and creating IP sets to simplify matching of "
+"large address lists without the need to create one rule per item to match. "
+"Port ranges in ipsets are unsupported by firewall4.<br />"
+msgstr ""
+"firewall4 підтримує посилання та створення наборів IP для спрощення "
+"зіставлення великих списків адрес без необхідності створення одного правила "
+"для кожного елемента для збігу. Діапазони портів в ipsets не підтримуються "
+"firewall4.<br />"
+
+msgid "fromport-toport"
+msgstr "зпорту-допорту"
+
+msgid "hash"
+msgstr "хеш"
+
+msgid "hour"
+msgstr "година"
+
+msgid "ip: IP addr"
+msgstr "ip: IP-адреса"
+
+msgid "ip[/cidr]<br />"
+msgstr "ip[/cidr]<br />"
+
+msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
+msgstr ""
+"ip[/cidr]<br />Для використання з типами даних Match: <code>*_ip</code>."
+
+msgid "list"
+msgstr "список"
+
+msgid "mac: MAC addr"
+msgstr "mac: MAC-адреса"
+
+msgid "macaddr|ip[/cidr]<br />"
+msgstr "macaddr|ip[/cidr]<br />"
+
+msgid "minute"
+msgstr "хвилина"
+
+msgid "net: (sub)net"
+msgstr "net: (sub)net"
+
+msgid "port: Port"
+msgstr "порт: Порт"
+
+msgid "reject"
+msgstr "відхиляти"
+
+msgid "second"
+msgstr "секунду"
+
+msgid "set: ipset*"
+msgstr "set: ipset*"
+
+msgid "src_Set: Source ipset*"
+msgstr "src_Set: ipset джерела*"
+
+msgid "src_ip: Source IP"
+msgstr "src_ip: IP джерела"
+
+msgid "src_mac: Source MAC addr"
+msgstr "src_mac: MAC-адреса джерела"
+
+msgid "src_net: Source (sub)net"
+msgstr "src_net: (під)мережа джерела"
+
+msgid "src_port: Source Port"
+msgstr "src_port: порт джерела"
+
+msgid "this device"
+msgstr "цього пристрою"
+
+msgid "this new zone"
+msgstr "ця нова зона"
+
+msgid "unlimited"
+msgstr "необмежено"
+
+msgid "unspecified"
+msgstr "невизначено"
+
+msgid "up to 65536 entries."
+msgstr "до 65536 записів."
+
+msgid "valid firewall mark"
+msgstr "дійсна позначка брандмауера"
+
+#~ msgid ""
+#~ "Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"
+#~ "var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+#~ msgstr ""
+#~ "Обмеження зіставляння до <var>%{limit.num}</var> пакетів на <var>%"
+#~ "{limit.unit}</var>%{limit.burst? блок <var>%{limit.burst}</var>}"
+
+#~ msgid "Limits traffic matching to the specified rate."
+#~ msgstr "Обмеження зіставляння трафіку із вказаною швидкістю."
+
+#~ msgid "Forward"
+#~ msgstr "Переспрямовування"
+
+#~ msgid "Input"
+#~ msgstr "Вхідний трафік"
+
+#~ msgid "Output"
+#~ msgstr "Вихід"

@@ -1,0 +1,1258 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2010-03-30 17:00+0200\n"
+"PO-Revision-Date: 2026-12-28 09:35+0000\n"
+"Last-Translator: Josef Schlehofer <pepes@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Irish <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsfirewall/ga/>\n"
+"Language: ga\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : (n>2 && n<7) ? 2 :(n>"
+"6 && n<11) ? 3 : 4;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+msgstr ""
+"%{src?%{dest?Ar Aghaidh:Isteach}:Amach} %{ipv6?%{ipv4?<var>IPv4</var> agus "
+"<var>IPv6</var>:<var>IPv6</var>} :<var>IPv4</var>}%{proto?, prótacal %"
+"{proto#%{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%"
+"{item.name} <span class=\"cbi-tooltip\">ICMP le cineálacha %{item.types#%"
+"{next?, }<var>%{item}</var>}</span></var>:<var>%{item.name}</var>}}} %"
+"{mark?, marcáil <var %{mark.inv? data-tooltip=\"Meaitseáil fwmarks seachas %"
+"{mark.num}%{mark.mask? le masc %{mark.mask}}.\": %{mark.mask? data-"
+"tooltip=\"Masc fwmark luach le %{mark.mask} roimh chur i gcomparáid.\"}}> %"
+"{mark.val}</var>} %{dscp?, DSCP %{dscp.inv?<var data-tooltip = \"Meaitseáil "
+"aicmithe DSCP seachas %{dscp.num?: %{dscp.name}}\"> %{dscp.val}</var>: <var> "
+"%{dscp.val}</var> }} %{helper?, cúntóir %{helper.inv?<var data-"
+"tooltip=\"Meaitseáil cúntóir ar bith seachas &quot;%{helper.name}&quot;\"> %"
+"{helper.val}</var>:<var data-tooltip= \"%{helper.name}\" > %{helper.val}</"
+"var>}}"
+
+msgid "-- add IP --"
+msgstr "- Cuir IP leis -"
+
+msgid "-- add MAC --"
+msgstr "- cuir MAC leis -"
+
+msgid "-- add MAC or MAC range --"
+msgstr "-- cuir MAC nó raon MAC leis --"
+
+msgid "0"
+msgstr "0"
+
+msgid "1024"
+msgstr "1024"
+
+msgid ""
+"<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"AGCEPT\">Glac le</var> %{src?%{dest?"
+"forward:input}:output}"
+
+msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
+msgstr "<var data-tooltip=\"ACCEPT\">Cosc ar athscríobh foinse</var>"
+
+msgid ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"DNAT\">Ar aghaidh</var> chuig %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>} %{dest_port? port <var> %{dest_port}</var>}"
+
+msgid ""
+"<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"DROP\">Buail</var> %{src?%{dest?forward:input}:aschur}"
+
+msgid ""
+"<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
+"</var>"
+msgstr ""
+"<var data-tooltip=\"DSCP\">Sann DSCP</var> rangú <var>%{set_dscp}</var>"
+
+msgid ""
+"<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+msgstr ""
+"<var data-tooltip=\"HELPER\">An bhfuil fonn ort cúntóir a shannadh</var> "
+"<var %{helper_name? data-tooltip=\"%{helper_name}\" }> %{set_helper}</var>"
+
+msgid ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+msgstr ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> marc balla dóiteáin "
+"<var>%{set_mark?:%{set_xmark}}</var>"
+
+msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+msgstr ""
+"<var data-tooltip=\"MASQUERADE\">Athscríobh go huathoibríoch</var> IP foinse"
+
+msgid ""
+"<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"NOTRACK\">Ná rianaigh</var> %{src?%{dest?"
+"forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"REJECT\">Diúltaigh</var> %{src?%{dest?"
+"forward:input}:aschur}"
+
+msgid ""
+"<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"SNAT\">Athscríobh go statach</var> chuig foinse %"
+"{snat_ip?IP <var> %{snat_ip}</var>} %{snat_port?port <var> %{snat_port}</var "
+">}"
+
+msgid "A rewrite IP must be specified!"
+msgstr "Ní mór IP athscríobh a shonrú!"
+
+msgid "ACCEPT - Disable address rewriting"
+msgstr "GLACADH - Díchumasaigh athscríobh seoltaí"
+
+msgid "Action"
+msgstr "Gníomh"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone destination "
+"traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
+"traffic."
+msgstr ""
+"Argóintí breise amh <em>iptables</em> chun trácht ceann scríbe crios a "
+"rangú, m.sh. <code> -p tcp --dport 443</code> chun trácht HTTPS amach a "
+"mheaitseáil amháin."
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone source traffic, "
+"e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
+msgstr ""
+"Argóintí breise amh <em>iptables</em> chun trácht foinse crios a rangú, "
+"m.sh. <code> -p tcp --sport 443</code> chun trácht HTTPS isteach a "
+"mheaitseáil amháin."
+
+msgid "Address family, Internal IP address must match"
+msgstr "Teaghlach seoladh, Caithfidh seoladh IP inmheánach"
+
+msgid ""
+"Address family, source address, destination address, rewrite IP address must "
+"match"
+msgstr ""
+"Caithfidh seoladh teaghlach, seoladh foinse, seoladh ceann scríbe, "
+"athscríobh seoladh"
+
+msgid "Advanced Settings"
+msgstr "Socruithe Ardleibhéil"
+
+msgid "Allow \"invalid\" traffic"
+msgstr "Ceadaigh trácht “neamhbhailí”"
+
+msgid "Allow forward from <em>source zones</em>:"
+msgstr "Ceadaigh ar aghaidh ó <em>criosanna foinse</em>:"
+
+msgid "Allow forward to <em>destination zones</em>:"
+msgstr "Ceadaigh ar aghaidh chuig <em>criosanna</em>:"
+
+msgid "Any"
+msgstr "Aon"
+
+msgid "Any day"
+msgstr "Lá ar bith"
+
+msgid ""
+"Apply a bitwise XOR of the given value and the existing mark value on "
+"established connections. Format is value[/mask]. If a mask is specified then "
+"those bits set in the mask are zeroed out."
+msgstr ""
+"Cuir XOR giotáin den luach tugtha agus an luach marc atá ann cheana i "
+"bhfeidhm ar naisc bhunaithe. Is é an fhormáid luach [/mask]. Má shonraítear "
+"masc ansin déantar na giotáin sin a leagtar amach sa masc a nialú."
+
+msgid "Apply the given DSCP class or value to established connections."
+msgstr "Cuir an rang nó an luach DSCP a thugtar i bhfeidhm ar naisc bhunaithe."
+
+msgid "Assign the specified connection tracking helper to matched traffic."
+msgstr "Sann an cúntóir rianaithe nasc sonraithe le trácht comhoiriúnach."
+
+msgid "Automatic helper assignment"
+msgstr "Sannadh cúntóir uathoi"
+
+msgid ""
+"Automatically assign conntrack helpers based on traffic protocol and port"
+msgstr ""
+"Cúntóirí conntrack a shannadh go huathoibríoch bunaithe ar phrótacal tráchta "
+"agus"
+
+msgid "Comment"
+msgstr "Trácht"
+
+msgid "Conntrack Settings"
+msgstr "Socruithe Conntrack"
+
+msgid "Conntrack helpers"
+msgstr "Cúntóirí Conntrack"
+
+msgid "Contents have been saved."
+msgstr "Tá an t-ábhar sábháilte."
+
+msgid "Continue"
+msgstr "Lean ar aghaidh"
+
+msgid "Counters"
+msgstr "Cuntair"
+
+msgid "Covered devices"
+msgstr "Feistí clúdaithe"
+
+msgid "Covered networks"
+msgstr "Líonraí clúdaithe"
+
+msgid "Covered subnets"
+msgstr "Fo-líontaí clúdaithe"
+
+msgid "Custom Rules"
+msgstr "Rialacha Saincheaptha"
+
+msgid ""
+"Custom rules allow you to execute arbitrary iptables commands which are not "
+"otherwise covered by the firewall framework. The commands are executed after "
+"each firewall restart, right after the default ruleset has been loaded."
+msgstr ""
+"Ligeann rialacha saincheaptha duit orduithe iptables treallach a "
+"fhorghníomhú nach bhfuil clúdaithe ag an gcreat balla dóiteáin ar shlí eile. "
+"Déantar na horduithe a fhorghníomhú tar éis gach balla dóiteáin a atosú, "
+"díreach tar éis an tacar rialacha réamhshocraithe a luchtú."
+
+msgid "DSCP classification"
+msgstr "Aicmiú DSCP"
+
+msgid "DSCP mark"
+msgstr "Marca DSCP"
+
+msgid "DSCP mark required"
+msgstr "Marca DSCP ag teastáil"
+
+msgid "Destination address"
+msgstr "Seoladh scríbe"
+
+msgid "Destination port"
+msgstr "Port ceann scríbe"
+
+msgid "Destination zone"
+msgstr "Crios ceann scríbe"
+
+msgid "Device name"
+msgstr "Ainm an ghléis"
+
+msgid ""
+"Do not install extra rules to reject forwarded traffic with conntrack state "
+"<em>invalid</em>. This may be required for complex asymmetric route setups."
+msgstr ""
+"Ná suiteáil rialacha breise chun trácht ar aghaidh a dhiúltú le staid "
+"conntrack <em>neamhbhailí</em>. D'fhéadfadh sé seo a bheith ag teastáil le "
+"haghaidh socruithe casta bealaí neamhshiméadracha."
+
+msgid "Drop invalid packets"
+msgstr "Scaoil pacáid neamhbhailí"
+
+msgid "Enable"
+msgstr "Cumasaigh"
+
+msgid "Enable NAT Loopback"
+msgstr "Cumasaigh NAT Loopback"
+
+msgid "Enable SYN-flood protection"
+msgstr "Cumasaigh cosaint tuilte Sync"
+
+msgid "Enable logging"
+msgstr "Cumasaigh logáil"
+
+msgid ""
+"Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
+"outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
+"zone."
+msgstr ""
+"Cumasaigh seoladh líonra agus aistriúchán poirt IPv4 (NAT4 nó NAPT4) le "
+"haghaidh tráchta amach sa chrios seo. Is gnách é seo a chumasú sa chrios "
+"<em>wan</em>."
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr ""
+"Cumasaigh seoladh líonra agus aistriúchán calafoirt IPv6 (NAT6 nó NAPT6) le "
+"haghaidh tráchta amach ar an gcrios seo."
+
+msgid "Enabled"
+msgstr "Cumasaithe"
+
+msgid "Enables packet and byte count tracking for the set."
+msgstr "Cumasaíonn sé rianú comhaireamh paicéad agus béite don tacar."
+
+msgid "Enter a MAC address or a range"
+msgstr "Cuir isteach seoladh MAC nó raon"
+
+msgid "Expecting: %s"
+msgstr "Ag súil le: %s"
+
+msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
+msgstr ""
+"Roghnaíonn sé go sainráite cúntóirí rianaithe nasc ceadaithe do thrácht"
+
+msgid "External IP address"
+msgstr "Seoladh IP seachtrach"
+
+msgid "External port"
+msgstr "Calafort seachtrach"
+
+msgid "Extra arguments"
+msgstr "Argóintí breise"
+
+msgid "Extra destination arguments"
+msgstr "Argóintí scríbe breise"
+
+msgid "Extra iptables arguments"
+msgstr "Argóintí breise iptables"
+
+msgid "Extra source arguments"
+msgstr "Argóintí foinse breise"
+
+msgid "Family"
+msgstr "Teaghlach"
+
+msgid "Firewall"
+msgstr "Balla dóiteáin"
+
+msgid "Firewall - Custom Rules"
+msgstr "Dóiteáin - Rialacha Saincheaptha"
+
+msgid "Firewall - IP sets"
+msgstr "Balla dóiteáin - tacair IP"
+
+msgid "Firewall - NAT Rules"
+msgstr "Balla dóiteáin - Rialacha NAT"
+
+msgid "Firewall - Port Forwards"
+msgstr "Balla dóiteáin - Port Forwards"
+
+msgid "Firewall - Traffic Rules"
+msgstr "Balla Dóiteáin - Rialacha Tráchta"
+
+msgid "Firewall - Zone Settings"
+msgstr "Balla dóiteáin - Socruithe Crios"
+
+msgid "Firewall configuration migration"
+msgstr "Imirce cumraíochta dóiteáin"
+
+msgid "Flow offloading type"
+msgstr "Cineál díluchtaithe sreabhadh"
+
+msgctxt "firewall forward"
+msgid "Forward"
+msgstr "Ar Aghaidh"
+
+msgid ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+msgstr ""
+"Curtha ar aghaidh %{ipv6?%{ipv4?<var>IPv4</var> agus <var>IPv6</var>:"
+"<var>IPv6</var>}:<var>IPv4</var>}%{ proto? , prótacal %{proto#%{next?, }"
+"<var>%{item.name}</var> }} %{mark?, marc <var %{mark.inv? data-"
+"tooltip=\"Meaitseáil fwmarks seachas %{mark.num}%{mark.mask? le masc %"
+"{mark.mask}}.\": %{mark.mask? data-tooltip=\"Masc luach fwmark le %"
+"{mark.mask} roimh chomparáid a dhéanamh.\"}}> %{mark.val}</var>}"
+
+msgid "Friday"
+msgstr "Dé hAoine"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Ó %{src}%{src_device?, comhéadan <var>%{src_device}</var>} %{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Meaitseáil seoltaí IP ach "
+"amháin %{item.val}.\"}> %{item.ival}</var> }} %{src_port?, port %{src_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Meaitseáil poirt seachas %{item.val}."
+"\"}> %{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Ó %{src}%{src_device?, comhéadan <var>%{src_device}</var>} %{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Meaitseáil seoltaí IP ach "
+"amháin %{item.val}.\"}> %{item.ival}</var> }} %{src_port?, port %{src_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Meaitseáil poirt seachas %{item.val}."
+"\"}> %{item.ival}</var> }} %{src_mac?, MAC %{src_mac#%{next?, }<var %"
+"{item.inv? data-tooltip=\"Meaitseáil MAC seachas %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\": %{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\" }}> %{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+msgstr ""
+"Ó %{src}%{src_ip?, IP %{src_ip#%{next?, }<var %{item.inv? data-"
+"tooltip=\"Meaitseáil seoltaí IP ach amháin %{item.val}.\"}> %{item.ival}</"
+"var> }} %{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Meaitseáil poirt seachas %{item.val}.\"}> %{item.ival}</var> }} %"
+"{src_mac?, MAC %{src_mac#%{next?, }<var %{item.inv? data-"
+"tooltip=\"Meaitseáil MAC seachas %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\": %{item.hint.name? data-tooltip=\"%{item.hint.name}\" }}"
+"> %{item.ival}</var>}}"
+
+msgid "General Settings"
+msgstr "Socruithe Ginearálta"
+
+msgid "Grant access to firewall configuration"
+msgstr "Rochtain a dheonú ar chumraíocht dóiteáin"
+
+msgid "Hardware based offloading for routing with/without NAT."
+msgstr "Díluchtú bunaithe ar chrua-earraí le haghaidh ródú le/gan NAT."
+
+msgid "Hardware flow offloading"
+msgstr "Díluchtú sreafa crua-earraí"
+
+msgid "IP (range)"
+msgstr "IP (raon)"
+
+msgid "IP Sets"
+msgstr "Tacair IP"
+
+msgid "IPs/Networks"
+msgstr "IPS/líonraí"
+
+msgid "IPs/Networks/MACs"
+msgstr "IPS/líonraí/Macanna"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv4 Masquerading"
+msgstr "Masquerating"
+
+msgid "IPv4 and IPv6"
+msgstr "IPv4 agus IPv6"
+
+msgid "IPv4 only"
+msgstr "IPv4 amháin"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Masquerading"
+msgstr "Mascaradh IPv6"
+
+msgid "IPv6 only"
+msgstr "IPv6 amháin"
+
+msgid "Inbound device"
+msgstr "Gléas isteach"
+
+msgid "Include File"
+msgstr "Cuimsigh Comhad"
+
+msgid ""
+"Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+msgstr ""
+"Ag teacht isteach %{ipv6?%{ipv4?<var>IPv4</var> agus <var>IPv6</var>:"
+"<var>IPv6</var>}:<var>IPv4</var>}%{ proto? , prótacal %{proto#%{next?, }%"
+"{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP le cineálacha %{item.types#%{next?, }<var>%{item}"
+"</var>}</span></var>: <var>%{item.name}</var> }}} %{mark?, marcáil <var %"
+"{mark.inv? data-tooltip=\"Meaitseáil fwmarks seachas %{mark.num}%{mark.mask? "
+"le masc %{mark.mask}}.\": %{mark.mask? data-tooltip=\"Masc fwmark luach le %"
+"{mark.mask} roimh chur i gcomparáid.\"}}> %{mark.val}</var>} %{helper?, "
+"cúntóir %{helper.inv?<var data-tooltip = \"Meaitseáil cúntóir ar bith ach "
+"amháin &quot;%{helper.name}&quot;\"> %{helper.val}</var>:<var data-"
+"tooltip=\"%{helper.name}\"> %{helper.val} </var> }}"
+
+msgid "Initial Hash Size"
+msgstr "Méid Hash Tosaigh"
+
+msgctxt "firewall input"
+msgid "Input"
+msgstr "Ionchur"
+
+msgid "Internal IP address"
+msgstr "Seoladh IP inmheánach"
+
+msgid "Internal port"
+msgstr "Port inmheánach"
+
+msgid "Internal zone"
+msgstr "Crios inmheánach"
+
+msgid "Intra zone forward"
+msgstr "Intra chrios ar aghaidh"
+
+msgid "Invalid DSCP mark"
+msgstr "Marca DSCP neamhbhailí"
+
+msgid "Invalid limit value"
+msgstr "Luach teorann neamhbhailí"
+
+msgid "Invalid set name"
+msgstr "Ainm tacar neamhbhailí"
+
+msgid "Limit burst"
+msgstr "Pléascadh teorainn"
+
+msgid "Limit log messages"
+msgstr "Teachtaireachtaí logála teorainn"
+
+msgid "Limit matching"
+msgstr "Meaitseáil teorainn"
+
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+"Teorainn a mheaitseálann le %{limit.inv?%{gt}}<var>%{limit.num}</var> "
+"paicéad in aghaidh an <var>%{limit.unit}</var> %{limit.burst? pléasctha "
+"<var>%{limit.burst}</var>}"
+
+msgid "Limited masquerading enabled"
+msgstr "Cumasaithe masquerading teoranta"
+
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+"Cuireann sé teorainn le meaitseáil tráchta de réir an ráta shonraithe. "
+"Cuir ! roimhe chun paicéid a sháraíonn an ráta a mheaitseáil."
+
+msgid "Log matched packets on the selected tables to syslog."
+msgstr "Logáil paicéid chomhoiriúnaithe ar na táblaí roghnaithe chuig syslog."
+
+msgid "Log matched packets to syslog."
+msgstr "Logáil paicéid mheaitseáil leis an syslog."
+
+msgid "Loopback source IP"
+msgstr "Foinse Loopback IP"
+
+msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
+msgstr "MASQUERADE - Athscríobh go huathoibríoch chuig IP comhéadan amach"
+
+msgid "MSS clamping"
+msgstr "Clampáil MSS"
+
+msgid "Match"
+msgstr "Meaitseáil"
+
+msgid "Match DSCP"
+msgstr "Meaitseáil DSCP"
+
+msgid "Match ICMP type"
+msgstr "Meaitseáil cineál ICMP"
+
+msgid "Match device"
+msgstr "Gléas meaitseála"
+
+msgid "Match forwarded traffic directed at the given IP address."
+msgstr "Meaitseáil trácht ar aghaidh atá dírithe ar an seoladh IP ar leith."
+
+msgid ""
+"Match forwarded traffic directed at the given destination port or port range."
+msgstr ""
+"Meaitseáil an trácht ar aghaidh atá dírithe ar an gcalafort ceann scríbe nó "
+"ar an raon poirt a thugtar."
+
+msgid "Match forwarded traffic from this IP or range."
+msgstr "Meaitseáil trácht ar aghaidh ón IP nó an raon seo."
+
+msgid ""
+"Match forwarded traffic originating from the given source port or port range."
+msgstr ""
+"Meaitseáil an trácht ar aghaidh a thagann as an gcalafort foinseach nó as an "
+"raon poirt a thugtar."
+
+msgid "Match helper"
+msgstr "Cúntóir meaitseála"
+
+msgid ""
+"Match incoming traffic directed at the given destination port or port range "
+"on this host"
+msgstr ""
+"Meaitseáil trácht isteach atá dírithe ar an gcalafort ceann scríbe nó an "
+"raon calafoirt ar leith"
+
+msgid "Match mark"
+msgstr "Marca meaitseála"
+
+msgid "Match traffic using the specified connection tracking helper."
+msgstr ""
+"Meaitseáil an trácht ag baint úsáide as an gcúntóir rianaithe nasc sonraithe."
+
+msgid "Matches a specific firewall mark or a range of different marks."
+msgstr ""
+"Meaitseálann sé le marc balla dóiteáin sonrach nó raon marcanna éagsúla."
+
+msgid "Matches forwarded traffic using the specified outbound network device."
+msgstr ""
+"Meaitseálann sé trácht ar aghaidh ag baint úsáide as an ngléas líonra amach "
+"sonraithe."
+
+msgid "Matches traffic carrying the specified DSCP marking."
+msgstr "Meaitseálann sé trácht a iompraíonn an marcáil sonraithe DSCP."
+
+msgid "Max Entries"
+msgstr "Iontrálacha Uasta"
+
+msgid "Max Length"
+msgstr "Fad Uasta"
+
+msgid ""
+"Maximum initial number of packets to match: this number gets recharged by "
+"one every time the limit specified above is not reached, up to this number."
+msgstr ""
+"Uaslíon tosaigh na bpacáit atá le meaitseáil: athmhuirearaítear an uimhir "
+"seo gach uair nach sroichtear an teorainn a shonraítear thuas, suas go dtí "
+"an uimhir seo."
+
+msgid "Monday"
+msgstr "Dé Luain"
+
+msgid "Month Days"
+msgstr "Laethanta Míosa"
+
+msgid "NAT Rules"
+msgstr "Rialacha NAT"
+
+msgid ""
+"NAT rules allow fine grained control over the source IP to use for outbound "
+"or forwarded traffic."
+msgstr ""
+"Ligeann rialacha NAT rialú mín ghráinneach ar an IP foinse a úsáid le "
+"haghaidh trácht amach nó ar aghaidh."
+
+msgid "Name"
+msgstr "Ainm"
+
+msgid "Netmask"
+msgstr "Masc líonra"
+
+msgid "None"
+msgstr "Dada"
+
+msgid "Not fully compatible with QoS/SQM."
+msgstr "Ní hiomlán comhoiriúnach le QOS/méadar cearnach."
+
+msgid "Only match incoming traffic directed at the given IP address."
+msgstr ""
+"Ní mheaitseáil ach trácht isteach atá dírithe ar an seoladh IP ar leith."
+
+msgid "Only match incoming traffic from these MACs."
+msgstr "Ní mheaitseáil ach trácht atá ag teacht isteach ó na MACanna seo."
+
+msgid "Only match incoming traffic from this IP or range."
+msgstr "Ní mheaitseáil ach trácht atá ag teacht isteach ón IP nó an raon seo."
+
+msgid ""
+"Only match incoming traffic originating from the given source port or port "
+"range on the client host"
+msgstr ""
+"Ní mheaitseáil ach trácht atá ag teacht isteach ón gcalafort foinse nó raon "
+"calafoirt ar an óstach cliant"
+
+msgid "Outbound device"
+msgstr "Gléas amach"
+
+msgid "Outbound zone"
+msgstr "Crios amach"
+
+msgctxt "firewall output"
+msgid "Output"
+msgstr "Aschur"
+
+msgid "Packet Field Match"
+msgstr "Cluiche Réimse Pacáiste"
+
+msgid ""
+"Packet fields to match upon.<br />Syntax: <em>direction_datatype</em>. e.g.: "
+"<code>src_port, dest_net</code>.<br />Directions: <code>src, dst</code>. "
+"Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
+"optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
+msgstr ""
+"Réimsí paicéad le meaitseáil leo.<br />Comhréir: <em>direction_datatype</"
+"em>. m.sh.: <code>src_port, dest_net</code>.<br />Treoracha: <code>src, dst</"
+"code>. Cineálacha sonraí: <code>ip, port, mac, glan, tacar</code>.<br />Tá "
+"réimíreanna treorach roghnach.<br />*Tabhair faoi deara: ní thacaítear le "
+"cineál data <code>set</code> i fw4."
+
+msgid "Passes additional arguments to iptables. Use with care!"
+msgstr "Cuireann argóintí breise chuig iptables. Úsáid go cúramach!"
+
+msgid ""
+"Passing raw iptables arguments to source and destination traffic "
+"classification rules allows to match packets based on other criteria than "
+"interfaces or subnets. These options should be used with extreme care as "
+"invalid values could render the firewall ruleset broken, completely exposing "
+"all services."
+msgstr ""
+"Trí argóintí amh iptables a chur ar aghaidh chuig rialacha aicmithe tráchta "
+"foinse agus cinn scríbe is féidir paicéid a mheaitseáil bunaithe ar chritéir "
+"eile seachas comhéadain nó folíonta. Ba cheart na roghanna seo a úsáid go "
+"han-chúramach toisc go bhféadfadh luachanna neamhbhailí an tacar rialacha "
+"balla dóiteáin a bhriseadh, rud a nochtfadh na seirbhísí go léir go hiomlán."
+
+msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
+msgstr "Conair chuig comhad CIDRanna, folíonta, IPanna óstaigh, etc.<br />"
+
+msgid "Port Forwards"
+msgstr "Port ar aghaidh"
+
+msgid ""
+"Port forwarding allows remote computers on the Internet to connect to a "
+"specific computer or service within the private LAN."
+msgstr ""
+"Ligeann cur ar aghaidh calafoirt do ríomhairí cianda ar an Idirlíon ceangal "
+"le ríomhaire nó seirbhís ar leith laistigh den LAN príobháideach."
+
+msgid "Port range"
+msgstr "Raon calafoirt"
+
+msgid "Protocol"
+msgstr "Prótacal"
+
+msgid ""
+"Redirect matched incoming traffic to the given port on the internal host"
+msgstr ""
+"Trácht atá ag teacht isteach a atreorú chuig an gcalafort ar leith ar an "
+"óstach"
+
+msgid "Redirect matched incoming traffic to the specified internal host"
+msgstr "Trácht atá ag teacht isteach a atreorú chuig an óstach inmheán"
+
+msgid "Refer To External Set"
+msgstr "Féach do Sraith Seachtrach"
+
+msgid "Reflection zones"
+msgstr "Criosanna machnaimh"
+
+msgid "Requires hardware NAT support."
+msgstr "Teastaíonn tacaíocht NAT crua-earraí."
+
+msgid "Restrict Masquerading to given destination subnets"
+msgstr "Masquerading a theorannú go fo-líontaí ceann scríbe ar leith"
+
+msgid "Restrict Masquerading to given source subnets"
+msgstr "Masquerading a theorannú le fo-líontaí foinse ar leith"
+
+msgid "Restrict to address family"
+msgstr "Cuir srian le dul i ngleic le"
+
+msgid "Rewrite IP address"
+msgstr "Seoladh IP a athscríobh"
+
+msgid "Rewrite matched traffic to the specified source IP address."
+msgstr "Athscríobh trácht comhoiriúnach chuig an seoladh IP foinse sonraithe."
+
+msgid "Rewrite matched traffic to the specified source port or port range."
+msgstr ""
+"Athscríobh trácht comhoiriúnach chuig an gcalafort nó an raon calafort "
+"sonraithe."
+
+msgid "Rewrite port"
+msgstr "Port a athscríobh"
+
+msgid "Routing/NAT Offloading"
+msgstr "Rótar/Díluchtú NAT"
+
+msgid "SNAT - Rewrite to specific source IP or port"
+msgstr "SNAT - Athscríobh chuig IP nó calafort foinse ar leith"
+
+msgid "Saturday"
+msgstr "Dé Sathairn"
+
+msgid "Set mark"
+msgstr "Socraigh marc"
+
+msgid ""
+"Set the given mark value on established connections. Format is value[/mask]. "
+"If a mask is specified then only those bits set in the mask are modified."
+msgstr ""
+"Socraigh an luach marc a thugtar ar naisc bhunaithe. Is é an fhormáid luach "
+"[/mask]. Má shonraítear masc ansin ní dhéantar ach na giotáin sin atá "
+"leagtha amach sa masc a mhodhnú."
+
+msgid "Software based offloading for routing/NAT."
+msgstr "Díluchtú bogearraí-bhunaithe le haghaidh ródú/NAT."
+
+msgid "Software flow offloading"
+msgstr "Díluchtú sreafa bogearraí"
+
+msgid "Source IP address"
+msgstr "Seoladh IP foinse"
+
+msgid "Source MAC address"
+msgstr "Seoladh MAC foinse"
+
+msgid "Source MAC address (range)"
+msgstr "Seoladh MAC foinse (raon)"
+
+msgid "Source address"
+msgstr "Seoladh foinse"
+
+msgid "Source port"
+msgstr "Port foinse"
+
+msgid "Source zone"
+msgstr "Crios foinse"
+
+msgid ""
+"Specifies whether to tie this traffic rule to a specific inbound or outbound "
+"network device."
+msgstr ""
+"Sonraíonn sé an riail tráchta seo a cheangal le feiste ar leith líonra "
+"isteach nó amach."
+
+msgid ""
+"Specifies whether to use the external or the internal IP address for "
+"reflected traffic."
+msgstr ""
+"Sonraíonn sé an seoladh IP seachtrach nó an seoladh IP inmheánach a úsáid le "
+"haghaidh tráchta léirithe."
+
+msgid "Start Date (yyyy-mm-dd)"
+msgstr "Dáta Tosaigh (yyyy-mm-dd)"
+
+msgid "Start Time (hh:mm:ss)"
+msgstr "Am Tosaigh (hh:mm: ss)"
+
+msgid "Stop Date (yyyy-mm-dd)"
+msgstr "Dáta Stopa (yyyy-mm-dd)"
+
+msgid "Stop Time (hh:mm:ss)"
+msgstr "Am Stop (hh:mm: ss)"
+
+msgid "Storage Method"
+msgstr "Modh Stórála"
+
+msgid "Sunday"
+msgstr "Dé Domhnaigh"
+
+msgid ""
+"The existing firewall configuration needs to be changed for LuCI to function "
+"properly."
+msgstr ""
+"Ní mór an chumraíocht balla dóiteáin atá ann cheana a athrú chun LuCi a "
+"fheidhmiú i gceart."
+
+msgid ""
+"The firewall creates zones over your network interfaces to control network "
+"traffic flow."
+msgstr ""
+"Cruthaíonn an balla dóiteáin criosanna thar do chomhéadain líonra chun "
+"sreabhadh tráchta líonra a rialú."
+
+msgid ""
+"The options below control the forwarding policies between this zone (%s) and "
+"other zones. <em>Destination zones</em> cover forwarded traffic "
+"<strong>originating from %q</strong>. <em>Source zones</em> match forwarded "
+"traffic from other zones <strong>targeted at %q</strong>. The forwarding "
+"rule is <em>unidirectional</em>, e.g. a forward from lan to wan does "
+"<em>not</em> imply a permission to forward from wan to lan as well."
+msgstr ""
+"Rialaíonn na roghanna thíos na beartais atreoraithe idir an crios seo (%s) "
+"agus criosanna eile. Clúdaíonn <em>criosanna ceann scríbe</em> trácht "
+"atreoraithe <strong>a thionscnaítear ó %q</strong>. Meaitseálann "
+"<em>criosanna foinse</em> trácht atreoraithe ó chriosanna eile <strong>atá "
+"dírithe ar %q</strong>. Is <em>riail aontreoch</em> í an riail atreoraithe; "
+"mar shampla, ní chiallaíonn atreorú ó lan go wan cead atreoraithe ó wan go "
+"lan chomh maith."
+
+msgid "The zone name is already used by another zone"
+msgstr ""
+
+msgid ""
+"This section defines common properties of %q. The <em>input</em> and "
+"<em>output</em> options set the default policies for traffic entering and "
+"leaving this zone while the <em>forward</em> option describes the policy for "
+"forwarded traffic between different networks within the zone. <em>Covered "
+"networks</em> specifies which available networks are members of this zone."
+msgstr ""
+"Sainmhíníonn an roinn seo airíonna coitianta % q. Socraíonn na roghanna "
+"<em>ionchuir</em> agus <em>aschur</em> na beartais réamhshocraithe don "
+"trácht atá ag teacht isteach agus ag imeacht ón gcrios seo agus déanann an "
+"rogha <em>ar aghaidh</em> cur síos ar an bpolasaí do thrácht ar aghaidh idir "
+"líonraí éagsúla laistigh den chrios. Sonraíonn <em>Líonraí clúdaithe</em> cé "
+"na líonraí atá ar fáil atá ina mbaill den chrios seo."
+
+msgid "Thursday"
+msgstr "Déardaoin"
+
+msgid "Time Restrictions"
+msgstr "Srianta Ama"
+
+msgid "Time in UTC"
+msgstr "Am i UTC"
+
+msgid "Time restrictions are enabled for this rule"
+msgstr "Tá srianta ama cumasaithe don riail seo"
+
+msgid "Timeout"
+msgstr "Am críochnaithe"
+
+msgid ""
+"To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
+"%{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Chuig %{dest}%{dest_device?, comhéadan <var>%{dest_device}</var>} %"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Meaitseáil "
+"seoltaí IP seachas %{item.val}.\"}> %{item.ival}</var> }} %{dest_port?, port "
+"%{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Meaitseáil poirt "
+"seachas %{item.val}.\"}> %{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"Chuig %{dest}%{dest_device?, trí chomhéadan <var>%{dest_device}</var>} %"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Meaitseáil "
+"seoltaí IP seachas %{item.val}.\"}> %{item.ival}</var> }} %{dest_port?, port "
+"%{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Meaitseáil poirt "
+"seachas %{item.val}.\"}> %{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"Chuig %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var %{item.inv? data-"
+"tooltip=\"Meaitseáil seoltaí IP seachas %{item.val}.\"}> %{item.ival}</"
+"var> }} %{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Meaitseáil poirt seachas %{item.val}.\"}> %{item.ival}</var>}}"
+
+msgid "Tracking helper"
+msgstr "Cúntóir rianaithe"
+
+msgid "Traffic Rules"
+msgstr "Rialacha Tráchta"
+
+msgid ""
+"Traffic rules define policies for packets travelling between different "
+"zones, for example to reject traffic between certain hosts or to open WAN "
+"ports on the router."
+msgstr ""
+"Sainmhíníonn rialacha tráchta beartais maidir le paicéid a thaistealaíonn "
+"idir criosanna éagsúla, mar shampla chun trácht a dhiúltú idir óstaigh "
+"áirithe nó chun calafoirt WAN a oscailt ar an ródaire."
+
+msgid "Tuesday"
+msgstr "Dé Máirt"
+
+msgid "Unable to save contents: %s"
+msgstr "Ní féidir an t-ábhar a shábháil: %s"
+
+msgid ""
+"Unit: seconds. Default <code>0</code> means the entry is added permanently "
+"to the set.<br />Max: 2147483 seconds."
+msgstr ""
+"Aonad: soicind. Ciallaíonn réamhshocrú <code>0</code> go gcuirtear an "
+"iontráil go buan leis an tacar.<br />Uasmhéid: 2147483 soicind."
+
+msgid "Unknown or not installed conntrack helper \"%s\""
+msgstr "Cúntóir conntrack anaithnid nó nach bhfuil suiteáilte “%s”"
+
+msgid "Unnamed NAT"
+msgstr "NAT gan ainm"
+
+msgid "Unnamed forward"
+msgstr "Ar aghaidh gan ainmniú"
+
+msgid "Unnamed rule"
+msgstr "Riail gan ainmniú"
+
+msgid "Unnamed set"
+msgstr "Sraith gan ainmniú"
+
+msgid "Unnamed zone"
+msgstr "Crios gan ainm"
+
+msgid "Unrecognized protocol"
+msgstr "Prótacal neamh-aitheanta"
+
+msgid ""
+"Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
+"be converted to \"nat\" sections and the firewall will be restarted to apply "
+"the updated configuration."
+msgstr ""
+"Nuair a bhrú “Lean ar aghaidh”, déanfar rannáin “atreorú” le sprioc “SNAT” a "
+"thiontú go rannáin “nat” agus athosófar an balla dóiteáin chun an "
+"chumraíocht nuashonraithe a chur i bhfeidhm."
+
+msgid "Use external IP address"
+msgstr "Úsáid seoladh IP seachtrach"
+
+msgid "Use internal IP address"
+msgstr "Úsáid seoladh IP inmheánach"
+
+msgid "Use ipset"
+msgstr "Úsáid ipset"
+
+msgid ""
+"Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
+"network devices."
+msgstr ""
+"Úsáid an rogha seo chun trácht crios a rangú de réir gairis líonra amha, "
+"nach bhfuil á mbainistiú ag <em>uci</em>."
+
+msgid ""
+"Use this option to classify zone traffic by source or destination subnet "
+"instead of networks or devices."
+msgstr ""
+"Úsáid an rogha seo chun trácht crios a rangú de réir foinse nó foghlíon "
+"ceann scríbe in ionad líonraí nó feistí."
+
+msgid "Valid firewall mark required"
+msgstr "Teastaíonn marc balla dóiteáin bail"
+
+msgid "Wednesday"
+msgstr "Dé Céadaoin"
+
+msgid "Week Days"
+msgstr "Laethanta Seachta"
+
+msgid "XOR firewall mark"
+msgstr "Marca balla dóiteáin XOR"
+
+msgid "XOR mark"
+msgstr "Marca XOR"
+
+msgid "Your device does not run firewall4."
+msgstr "Ní ritheann do ghléas firewall4."
+
+msgid "Your device runs firewall4."
+msgstr "Ritheann do ghléas firewall4."
+
+msgid "Zone ⇒ Forwards"
+msgstr "Crios ⇒ Seoladh"
+
+msgid "Zones"
+msgstr "Criosanna"
+
+msgid ""
+"Zones from which reflection rules shall be created. If unset, only the "
+"destination zone is used."
+msgstr ""
+"Criosanna as a gcruthófar rialacha machnaimh. Mura bhfuil sé socraithe, ní "
+"úsáidtear ach an crios ceann scríbe."
+
+msgid "accept"
+msgstr "glacadh le"
+
+msgid "any"
+msgstr "aon"
+
+msgid "any zone"
+msgstr "aon chrios"
+
+msgid "any/all"
+msgstr "aon éig/go léir"
+
+msgid "apply firewall mark"
+msgstr "cuir marc balla dóiteáin"
+
+msgid "assign conntrack helper"
+msgstr "cúntóir conntrack a shannadh"
+
+msgid "automatic"
+msgstr "uathoibrithe"
+
+msgid "bitmap"
+msgstr "bitmap"
+
+msgid "bitmap is ipv4 only"
+msgstr "Níl bitmap ipv4 amháin"
+
+msgid "day"
+msgstr "lá"
+
+msgid "dest_ip: Destination IP"
+msgstr "dest_ip: IP ceann scríbe"
+
+msgid "dest_mac: Destination MAC addr"
+msgstr "dest_mac: Ceann scríbe MAC addr"
+
+msgid "dest_net: Destination (sub)net"
+msgstr "dest_net: Ceann scríbe (fo-) glan"
+
+msgid "dest_port: Destination Port"
+msgstr "dest_port: Port Scríbe"
+
+msgid "dest_set: Destination ipset*"
+msgstr "dest_set: Ceann scríbe ipset*"
+
+msgid "do not rewrite"
+msgstr "ná athscríobh"
+
+msgid "don't track"
+msgstr "ná rianú"
+
+msgid "drop"
+msgstr "titim"
+
+msgid ""
+"firewall4 supports referencing and creating IP sets to simplify matching of "
+"large address lists without the need to create one rule per item to match. "
+"Port ranges in ipsets are unsupported by firewall4.<br />"
+msgstr ""
+"tacaíonn firewall4 le tagairt a dhéanamh agus le tacair IP a chruthú chun "
+"meaitseáil liostaí seoltaí móra a shimpliú gan aon ghá le riail amháin a "
+"chruthú in aghaidh na míre le meaitseáil. Ní thacaíonn balla dóiteáin4 le "
+"raonta poirt in ipsets.<br />"
+
+msgid "fromport-toport"
+msgstr "fromport-toport"
+
+msgid "hash"
+msgstr "hash"
+
+msgid "hour"
+msgstr "uair an chloig"
+
+msgid "ip: IP addr"
+msgstr "ip: IP Addr"
+
+msgid "ip[/cidr]<br />"
+msgstr "ip[/cidr]<br />"
+
+msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
+msgstr ""
+"ip[/cidr]<br />Le húsáid le cineálacha sonraí Match: <code>*_ip</code>."
+
+msgid "list"
+msgstr "liosta"
+
+msgid "mac: MAC addr"
+msgstr "Mac: Mac Addr"
+
+msgid "macaddr|ip[/cidr]<br />"
+msgstr "macaddr|ip[/cidr]<br />"
+
+msgid "minute"
+msgstr "nóiméad"
+
+msgid "net: (sub)net"
+msgstr "glan: (fo-) glan"
+
+msgid "port: Port"
+msgstr "calafort: Port"
+
+msgid "reject"
+msgstr "diúltú"
+
+msgid "second"
+msgstr "an dara"
+
+msgid "set: ipset*"
+msgstr "tacar: ipset*"
+
+msgid "src_Set: Source ipset*"
+msgstr "src_Set: Foinse ipset*"
+
+msgid "src_ip: Source IP"
+msgstr "src_ip: Foinse IP"
+
+msgid "src_mac: Source MAC addr"
+msgstr "src_mac: Foinse MAC addr"
+
+msgid "src_net: Source (sub)net"
+msgstr "src_net: Foinse (fo-) glan"
+
+msgid "src_port: Source Port"
+msgstr "src_port: Port Foinse"
+
+msgid "this device"
+msgstr "an gléas seo"
+
+msgid "this new zone"
+msgstr "an crios nua seo"
+
+msgid "unlimited"
+msgstr "gan teorainn"
+
+msgid "unspecified"
+msgstr "neamhshonraithe"
+
+msgid "up to 65536 entries."
+msgstr "suas go dtí 65536 iontráil."
+
+msgid "valid firewall mark"
+msgstr "marc balla dóiteáin bailí"
+
+#~ msgid ""
+#~ "Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"
+#~ "var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+#~ msgstr ""
+#~ "Teorainn a mheaitseáil le <var>%{limit.num}</var> paicéad in aghaidh an "
+#~ "<var>%{limit.unit}</var> %{limit.burst? pléasctha <var>%{limit.burst}</"
+#~ "var>}"
+
+#~ msgid "Limits traffic matching to the specified rate."
+#~ msgstr "Teoraíonn sé meaitseáil tráchta leis an ráta sonraithe."
+
+#~ msgid "Forward"
+#~ msgstr "Ar aghaidh"
+
+#~ msgid "Input"
+#~ msgstr "Ionchur"
+
+#~ msgid "Output"
+#~ msgstr "Aschur"

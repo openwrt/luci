@@ -1,0 +1,1236 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"PO-Revision-Date: 2026-05-14 10:34+0000\n"
+"Last-Translator: Pavel Borecki <pavel.borecki@gmail.com>\n"
+"Language-Team: Czech <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsfirewall/cs/>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
+"X-Generator: Weblate 2026.5.dev0\n"
+
+msgid ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+msgstr ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP s typy %{item.types#%{next?, }<var>%{item}</var>}"
+"</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-"
+"tooltip=\"Porovnat fwmarks kromě %{mark.num}%{mark.mask? s maskou %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Maskovat fwmark pomocí %"
+"{mark.mask} před porovnáním.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Porovnat klasifikaci DSCP kromě %{dscp.num?:%{dscp.name}}"
+"\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %{helper.inv?"
+"<var data-tooltip=\"Porovnat helpery kromě &quot;%{helper.name}&quot;\">%"
+"{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+
+msgid "-- add IP --"
+msgstr "-- přidat IP --"
+
+msgid "-- add MAC --"
+msgstr "-- přidat MAC --"
+
+msgid "-- add MAC or MAC range --"
+msgstr ""
+
+msgid "0"
+msgstr "0"
+
+msgid "1024"
+msgstr "1024"
+
+msgid ""
+"<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"ACCEPT\">Přijmout</var> %{src?%{dest?"
+"forward:input}:output}"
+
+msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
+msgstr "<var data-tooltip=\"ACCEPT\">Zabránit přepsání zdroje</var>"
+
+msgid ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"DNAT\">Přeposlat</var> na %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+
+msgid ""
+"<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"DROP\">Zahodit</var> %{src?%{dest?forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
+"</var>"
+msgstr ""
+"<var data-tooltip=\"DSCP\">Přiřadit DSCP</var> klasifikaci <var>%{set_dscp}</"
+"var>"
+
+msgid ""
+"<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+msgstr ""
+"<var data-tooltip=\"HELPER\">Přiřadit conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+
+msgid ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+msgstr ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> označení z brány "
+"firewall <var>%{set_mark?:%{set_xmark}}</var>"
+
+msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+msgstr ""
+"<var data-tooltip=\"MASQUERADE\">Automaticky přepsat</var> zdrojovou IP "
+"adresu"
+
+msgid ""
+"<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"NOTRACK\">Nesledovat</var> %{src?%{dest?"
+"forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"REJECT\">Odmítnout</var> %{src?%{dest?"
+"forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"SNAT\">Staticky přepsat</var> na zdroj %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+
+msgid "A rewrite IP must be specified!"
+msgstr "Je třeba, aby byla zadána IP adresa pro přepsání!"
+
+msgid "ACCEPT - Disable address rewriting"
+msgstr "ACCEPT – Zakázat přepisování adres"
+
+msgid "Action"
+msgstr "Akce"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone destination "
+"traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
+"traffic."
+msgstr ""
+"Další holé argumenty <em>iptables</em> ke klasifikaci provozu do cílové "
+"zóny, např. <code>-p tcp --dport 443</code> pro pouze odchozí provoz HTTPS."
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone source traffic, "
+"e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
+msgstr ""
+"Další holé argumenty <em>iptables</em> ke klasifikaci provozu ze zdrojové "
+"zóny, např. <code>-p tcp --sport 443</code> pro pouze příchozí provoz HTTPS."
+
+msgid "Address family, Internal IP address must match"
+msgstr "je třeba, aby se shodovala generace adres a interní IP adresa"
+
+msgid ""
+"Address family, source address, destination address, rewrite IP address must "
+"match"
+msgstr ""
+"Je třeba, aby se generace adresy, zdrojová adresa, cílová adresa a "
+"přepisovací IP adresa shodovaly"
+
+msgid "Advanced Settings"
+msgstr "Pokročilá nastavení"
+
+msgid "Allow \"invalid\" traffic"
+msgstr "Povolit „neplatný“ provoz"
+
+msgid "Allow forward from <em>source zones</em>:"
+msgstr "Povolit přesměrování ze <em>zdrojových oblastí</em>:"
+
+msgid "Allow forward to <em>destination zones</em>:"
+msgstr "Povolit přesměrování do <em>zdrojových oblastí</em>:"
+
+msgid "Any"
+msgstr "Libovolné"
+
+msgid "Any day"
+msgstr "Kterýkoli den"
+
+msgid ""
+"Apply a bitwise XOR of the given value and the existing mark value on "
+"established connections. Format is value[/mask]. If a mask is specified then "
+"those bits set in the mask are zeroed out."
+msgstr ""
+"Uplatňovat bitové XOR dané hodnoty a existující hodnotu značky u navázaných "
+"spojení. Formát je hodnota[/maska]. Pokud je zadána maska, pak tyto bity "
+"nastavené v masce jsou vynulovány."
+
+msgid "Apply the given DSCP class or value to established connections."
+msgstr "Uplatňovat danou DSCP třídu nebo hodnotu na navázaná spojení."
+
+msgid "Assign the specified connection tracking helper to matched traffic."
+msgstr "Přidělit odpovídajícímu provozu určené pomocné pro sledování provozu."
+
+msgid "Automatic helper assignment"
+msgstr "Přiřazení automatického pomocného"
+
+msgid ""
+"Automatically assign conntrack helpers based on traffic protocol and port"
+msgstr ""
+"Automaticky přidělit conntrack pomocné na základě protokolu provozu a sítě"
+
+msgid "Comment"
+msgstr "Komentář"
+
+msgid "Conntrack Settings"
+msgstr "Nastavení pro Conntrack"
+
+msgid "Conntrack helpers"
+msgstr "Pomocné sledování spojení"
+
+msgid "Contents have been saved."
+msgstr "Obsah byl uložen."
+
+msgid "Continue"
+msgstr "Pokračovat"
+
+msgid "Counters"
+msgstr "Čítače"
+
+msgid "Covered devices"
+msgstr "Pokrytá zařízení"
+
+msgid "Covered networks"
+msgstr "Pokryté sítě"
+
+msgid "Covered subnets"
+msgstr "Pokryté podsítě"
+
+msgid "Custom Rules"
+msgstr "Vlastní pravidla"
+
+msgid ""
+"Custom rules allow you to execute arbitrary iptables commands which are not "
+"otherwise covered by the firewall framework. The commands are executed after "
+"each firewall restart, right after the default ruleset has been loaded."
+msgstr ""
+"Vlastní pravidla vám umožňují spustit libovolné iptables příkazy, které "
+"nejsou jinak pokryté frameworkem brány firewall. Příkazy jsou spuštěny po "
+"každém restartu firewallu, právě po načtení výchozí sady pravidel."
+
+msgid "DSCP classification"
+msgstr "Klasifikace DSCP"
+
+msgid "DSCP mark"
+msgstr "Značka DSCP"
+
+msgid "DSCP mark required"
+msgstr "DSCP označení vyžadováno"
+
+msgid "Destination address"
+msgstr "Cílová adresa"
+
+msgid "Destination port"
+msgstr "Cílový port"
+
+msgid "Destination zone"
+msgstr "Cílová zóna"
+
+msgid "Device name"
+msgstr "Název zařízení"
+
+msgid ""
+"Do not install extra rules to reject forwarded traffic with conntrack state "
+"<em>invalid</em>. This may be required for complex asymmetric route setups."
+msgstr ""
+"Neinstalovat dodatečná pravidla pro odmítání přeposílaného provozu s "
+"conntrack stavem <em>neplatné</em>. Toto může být zapotřebí v případě "
+"komplexních uspořádání s asymetrickým směrováním."
+
+msgid "Drop invalid packets"
+msgstr "Zahazovat neplatné pakety"
+
+msgid "Enable"
+msgstr "Povolit"
+
+msgid "Enable NAT Loopback"
+msgstr "Povolit NAT Loopback"
+
+msgid "Enable SYN-flood protection"
+msgstr "Povolit ochranu proti SYN-flood"
+
+msgid "Enable logging"
+msgstr "Zaznamenávat události"
+
+msgid ""
+"Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
+"outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
+"zone."
+msgstr ""
+"Zapnout pro odchozí provoz na této zóně IPv4 překlad síťové adresy a portu "
+"(NAT4 nebo NAPT4). Toto bývá typicky zapnuté na zóně <em>wan</em>."
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr ""
+"Zapnout překlad síťové adresy a portu IPv6 (NAT6 nebo NAPT6) pro odchozí "
+"provoz na tuto zónu."
+
+msgid "Enabled"
+msgstr "Povoleno"
+
+msgid "Enables packet and byte count tracking for the set."
+msgstr "Zapnout pro sadu sledování počtu paketů a bajtů."
+
+msgid "Enter a MAC address or a range"
+msgstr ""
+
+msgid "Expecting: %s"
+msgstr "Očekáváno: %s"
+
+msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
+msgstr "Výslovně zvolí umožněné pomocné sledování spojení pro zónový provoz"
+
+msgid "External IP address"
+msgstr "Vnější IP adresa"
+
+msgid "External port"
+msgstr "Vnější port"
+
+msgid "Extra arguments"
+msgstr "Další argumenty"
+
+msgid "Extra destination arguments"
+msgstr "Další argumenty pro cíl"
+
+msgid "Extra iptables arguments"
+msgstr "Další argumenty pro iptables"
+
+msgid "Extra source arguments"
+msgstr "Další argumenty pro zdroj"
+
+msgid "Family"
+msgstr "Generace"
+
+msgid "Firewall"
+msgstr "Brána firewall"
+
+msgid "Firewall - Custom Rules"
+msgstr "Brána firewall – uživatelsky určená pravidla"
+
+msgid "Firewall - IP sets"
+msgstr "Brána firewall – sady IP"
+
+msgid "Firewall - NAT Rules"
+msgstr "Brána firewall – pravidla NAT"
+
+msgid "Firewall - Port Forwards"
+msgstr "Brána firewall – přesměrování portů"
+
+msgid "Firewall - Traffic Rules"
+msgstr "Brána firewall – pravidla síťového provozu"
+
+msgid "Firewall - Zone Settings"
+msgstr "Brána firewall – nastavení zón"
+
+msgid "Firewall configuration migration"
+msgstr "Migrace nastavení brány firewall"
+
+msgid "Flow offloading type"
+msgstr "Typ offloadingu toku"
+
+msgctxt "firewall forward"
+msgid "Forward"
+msgstr "Přeposlat"
+
+msgid ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+msgstr ""
+"Přeposlané %{ipv6?%{ipv4?<var>IPv4</var> a <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Hledat shodu s fwmarks "
+"vyjma %{mark.num}%{mark.mask? s maskou %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Hodnota masky fwmark s %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+
+msgid "Friday"
+msgstr "pátek"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Od %{src}%{src_device?, rozhraní <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Hledat shodu v IP adresách "
+"vyjma %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Hledat shodu s porty vyjma %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Od %{src}%{src_device?, rozhraní <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Hledat shodu v IP adrese "
+"vyjma %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Hledat shodu v portech vyjma %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%"
+"{item.inv? data-tooltip=\"Hledat shodu v MAC adresách vyjma %{item.val}%"
+"{item.hint.name? neboli %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+msgstr ""
+"Od %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Hledat shodu s IP kromě %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Hledat "
+"shodu s porty kromě %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %"
+"{src_mac#%{next?, }<var%{item.inv? data-tooltip=\"Hledat shodu s MAC "
+"adresami kromě %{item.val}%{item.hint.name? neboli %{item.hint.name}}.\":%"
+"{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid "General Settings"
+msgstr "Obecná nastavení"
+
+msgid "Grant access to firewall configuration"
+msgstr "Udělit přístup k nastavování brány firewall"
+
+msgid "Hardware based offloading for routing with/without NAT."
+msgstr "Hardwarové offloadování pro směrování s/bez NAT."
+
+msgid "Hardware flow offloading"
+msgstr "Hardwarové offloadování toku"
+
+msgid "IP (range)"
+msgstr "IP (rozsah)"
+
+msgid "IP Sets"
+msgstr "IP sady"
+
+msgid "IPs/Networks"
+msgstr "IP adresy / sítě"
+
+msgid "IPs/Networks/MACs"
+msgstr "IP adresy / sítě / MAC adresy"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv4 Masquerading"
+msgstr "IPv4 maškárádování"
+
+msgid "IPv4 and IPv6"
+msgstr "IPv4 a IPv6"
+
+msgid "IPv4 only"
+msgstr "Pouze IPv4"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Masquerading"
+msgstr "IPv6 maškarádování"
+
+msgid "IPv6 only"
+msgstr "Pouze IPv6"
+
+msgid "Inbound device"
+msgstr "Příchozí zařízení"
+
+msgid "Include File"
+msgstr "Zahrnout soubor"
+
+msgid ""
+"Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+msgstr ""
+"Příchozí %{ipv6?%{ipv4?<var>IPv4</var> a <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protokol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"s typy %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Hledat "
+"shodu s fwmarks kromě %{mark.num}%{mark.mask? s maskou %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Před porovnáním maskovat hodnotu fwmark pomocí %"
+"{mark.mask}.\"}}>%{mark.val}</var>}%{helper?, pomocné %{helper.inv?<var data-"
+"tooltip=\"Hledat shodu v jakémkoli pomocném s výjimkou &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+
+msgid "Initial Hash Size"
+msgstr "Počáteční velikost otisku"
+
+msgctxt "firewall input"
+msgid "Input"
+msgstr "Vstup"
+
+msgid "Internal IP address"
+msgstr "Vnitřní IP adresa"
+
+msgid "Internal port"
+msgstr "Vnitřní port"
+
+msgid "Internal zone"
+msgstr "Vnitřní zóna"
+
+msgid "Intra zone forward"
+msgstr "Přeposlání vnitřní zóny"
+
+msgid "Invalid DSCP mark"
+msgstr "Neplatná značka DSCP"
+
+msgid "Invalid limit value"
+msgstr "Neplatná hodnota limitu"
+
+msgid "Invalid set name"
+msgstr "Neplatný název sady"
+
+msgid "Limit burst"
+msgstr "Limitovat dávku"
+
+msgid "Limit log messages"
+msgstr "Omezit zprávy záznamu událostí"
+
+msgid "Limit matching"
+msgstr "Omezit hledání shody"
+
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+
+msgid "Limited masquerading enabled"
+msgstr "Omezené maškarádování zapnuto"
+
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+
+msgid "Log matched packets on the selected tables to syslog."
+msgstr "Zaznamenávat pakety, odpovídající vybraným tabulkám, do syslog."
+
+msgid "Log matched packets to syslog."
+msgstr "Zaznamenávat pakety, u kterých nalezena shoda, do syslog."
+
+msgid "Loopback source IP"
+msgstr "Zdrojová IP adresa zpětnovazebního rozhraní"
+
+msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
+msgstr "MASQUERADE – automaticky přepsat na IP adresu odchozího rozhraní"
+
+msgid "MSS clamping"
+msgstr "MSS clamping"
+
+msgid "Match"
+msgstr "Shoda"
+
+msgid "Match DSCP"
+msgstr "Hledat shodu v DSCP"
+
+msgid "Match ICMP type"
+msgstr "Odpovídá ICMP typu"
+
+msgid "Match device"
+msgstr "Hledat shodu v zařízení"
+
+msgid "Match forwarded traffic directed at the given IP address."
+msgstr "Hledat shodu v přeposlaném provozu směrovaném na danou IP adresu."
+
+msgid ""
+"Match forwarded traffic directed at the given destination port or port range."
+msgstr ""
+"Hledat shodu v přeposílaném provozu směrovaném na daný cílový port nebo "
+"jejich rozsah."
+
+msgid "Match forwarded traffic from this IP or range."
+msgstr "Hledat shodu v přeposlaném provozu z této IP nebo rozsahu."
+
+msgid ""
+"Match forwarded traffic originating from the given source port or port range."
+msgstr ""
+"Hledat shodu v přeposílaném provozu pocházejícím z daného zdrojového portu "
+"nebo jejich rozsahu."
+
+msgid "Match helper"
+msgstr "Hledat shodu v pomocném"
+
+msgid ""
+"Match incoming traffic directed at the given destination port or port range "
+"on this host"
+msgstr ""
+"Vybrat příchozí provoz, směrovaný na zadaný cílový port nebo rozsah portů "
+"tohoto hostitele"
+
+msgid "Match mark"
+msgstr "Hledat shodu se značkou"
+
+msgid "Match traffic using the specified connection tracking helper."
+msgstr "Hledat shodu v provozu pomocí určeného pomocného sledování provozu."
+
+msgid "Matches a specific firewall mark or a range of different marks."
+msgstr ""
+"Hledá shodu s konkrétním označkováním z brány firewall nebo rozsahu různých "
+"označkování."
+
+msgid "Matches forwarded traffic using the specified outbound network device."
+msgstr ""
+"Hledá shodu v přeposílaném provozu pomocí zadaného odchozího síťového "
+"rozhraní."
+
+msgid "Matches traffic carrying the specified DSCP marking."
+msgstr "Hledá shodu s provozem nesoucím zadané DSCP označení."
+
+msgid "Max Entries"
+msgstr "Nejvýše položek"
+
+msgid "Max Length"
+msgstr "Nejvyšší délka"
+
+msgid ""
+"Maximum initial number of packets to match: this number gets recharged by "
+"one every time the limit specified above is not reached, up to this number."
+msgstr ""
+"Nejvyšší počáteční počet paketů, u kterých hledat shodu: tento počet je "
+"zvýšen o jednu pokaždé, když výše uvedený limit není dosažen, až po toto "
+"číslo."
+
+msgid "Monday"
+msgstr "pondělí"
+
+msgid "Month Days"
+msgstr "Dny v měsíci"
+
+msgid "NAT Rules"
+msgstr "Pravidla NAT"
+
+msgid ""
+"NAT rules allow fine grained control over the source IP to use for outbound "
+"or forwarded traffic."
+msgstr ""
+"Pravidla NAT umožňují jemně odstupňovanou kontrolu nad zdrojovou IP adresou "
+"pro odchozí nebo předávaný provoz."
+
+msgid "Name"
+msgstr "Název"
+
+msgid "Netmask"
+msgstr "Maska sítě"
+
+msgid "None"
+msgstr "Žádné"
+
+msgid "Not fully compatible with QoS/SQM."
+msgstr "Není plně kompatibilní s QoS/SQM."
+
+msgid "Only match incoming traffic directed at the given IP address."
+msgstr "Vybrat pouze příchozí provoz, směrovaný na danou IP adresu."
+
+msgid "Only match incoming traffic from these MACs."
+msgstr "Vybrat pouze příchozí provoz z těchto MAC adres."
+
+msgid "Only match incoming traffic from this IP or range."
+msgstr "Vybrat pouze příchozí provoz z této IP nebo rozsahu IP adres."
+
+msgid ""
+"Only match incoming traffic originating from the given source port or port "
+"range on the client host"
+msgstr ""
+"Vybrat pouze příchozí provoz, pocházející ze zadaného portu nebo rozsahu "
+"portů klienta"
+
+msgid "Outbound device"
+msgstr "Odchozí zařízení"
+
+msgid "Outbound zone"
+msgstr "Odchozí zóna"
+
+msgctxt "firewall output"
+msgid "Output"
+msgstr "Výstup"
+
+msgid "Packet Field Match"
+msgstr "Shoda v kolonce paketu"
+
+msgid ""
+"Packet fields to match upon.<br />Syntax: <em>direction_datatype</em>. e.g.: "
+"<code>src_port, dest_net</code>.<br />Directions: <code>src, dst</code>. "
+"Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
+"optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
+msgstr ""
+"Kolonky paketu, ve kterých hledat shodu.<br />Syntaxe: "
+"<em>direction_datatype</em>. např.: <code>src_port, dest_net</code>.<br /"
+">Směry: <code>src, dst</code>. Datové typy: <code>ip, port, mac, net, sada</"
+"code>.<br />Směrovací předpony jsou volitelné.<br />*Pozn.: datatový typ "
+"<code>set</code> (sada) není ve fw4 podporovaný."
+
+msgid "Passes additional arguments to iptables. Use with care!"
+msgstr "Předává další argumenty iptables. Používat opatrně!"
+
+msgid ""
+"Passing raw iptables arguments to source and destination traffic "
+"classification rules allows to match packets based on other criteria than "
+"interfaces or subnets. These options should be used with extreme care as "
+"invalid values could render the firewall ruleset broken, completely exposing "
+"all services."
+msgstr ""
+"Předávání holých argumentů pro iptables pravidlům klasifikace zdrojového a "
+"cílového provozu umožňují hledat shodu v paketech v závislosti na jiných "
+"kritériích, než rozhraní nebo podsítě. Tyto předvolby by měly být používány "
+"s extrémní opatrností, protože neplatné hodnoty by mohly vést k rozbití sady "
+"pravidel brány firewall a tím vystavení veškerých služeb!"
+
+msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
+msgstr ""
+"Popis umístění souboru s CIDR záznamy, podsítěmi, IP adresami hostitelů, atd."
+"<br />"
+
+msgid "Port Forwards"
+msgstr "Přesměrování portů"
+
+msgid ""
+"Port forwarding allows remote computers on the Internet to connect to a "
+"specific computer or service within the private LAN."
+msgstr ""
+"Přesměrování portů (port forwarding) umožňuje vzdáleným počítačům z "
+"Internetu připojení k vybraným počítačům nebo službám uvnitř privátní sítě "
+"LAN."
+
+msgid "Port range"
+msgstr "Rozsah portů"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid ""
+"Redirect matched incoming traffic to the given port on the internal host"
+msgstr ""
+"Přesměrovat vybraný příchozí provoz na uvedený port vnitřního hostitele"
+
+msgid "Redirect matched incoming traffic to the specified internal host"
+msgstr "Přesměrovat vybraný příchozí provoz na uvedeného vnitřního hostitele"
+
+msgid "Refer To External Set"
+msgstr "Odkázat na externí sadu"
+
+msgid "Reflection zones"
+msgstr "Zóny odrazu"
+
+msgid "Requires hardware NAT support."
+msgstr "Vyžaduje hardwarovou podporu NAT."
+
+msgid "Restrict Masquerading to given destination subnets"
+msgstr "Omezit maškarádování na uvedené cílové podsítě"
+
+msgid "Restrict Masquerading to given source subnets"
+msgstr "Omezit maškarádování na uvedené zdrojové podsítě"
+
+msgid "Restrict to address family"
+msgstr "Omezit na generaci adres"
+
+msgid "Rewrite IP address"
+msgstr "Přepsat IP adresu"
+
+msgid "Rewrite matched traffic to the specified source IP address."
+msgstr "Přepsat odpovídající provoz na zadanou zdrojovou IP adresu."
+
+msgid "Rewrite matched traffic to the specified source port or port range."
+msgstr ""
+"Přepisovat odpovídající provoz na zadaný zdrojový port nebo jejich rozsah."
+
+msgid "Rewrite port"
+msgstr "Přepsat port"
+
+msgid "Routing/NAT Offloading"
+msgstr "Offloading směrování/NAT"
+
+msgid "SNAT - Rewrite to specific source IP or port"
+msgstr "SNAT - Přepsat na konkrétní zdrojovou IP adresu nebo port"
+
+msgid "Saturday"
+msgstr "sobota"
+
+msgid "Set mark"
+msgstr "Nastavit značku"
+
+msgid ""
+"Set the given mark value on established connections. Format is value[/mask]. "
+"If a mask is specified then only those bits set in the mask are modified."
+msgstr ""
+"Nastavit danou hodnotu značky na navázaná spojení. Formát je hodnota[/"
+"maska]. Pokud je maska zadána, pak jsou změněny pouze ty bity, nastavené v "
+"masce."
+
+msgid "Software based offloading for routing/NAT."
+msgstr "Softwarový offloading pro směrování/NAT."
+
+msgid "Software flow offloading"
+msgstr "Softwarový offloading toku"
+
+msgid "Source IP address"
+msgstr "Zdrojová IP adresa"
+
+msgid "Source MAC address"
+msgstr "Zdrojová MAC adresa"
+
+msgid "Source MAC address (range)"
+msgstr ""
+
+msgid "Source address"
+msgstr "Zdrojová adresa"
+
+msgid "Source port"
+msgstr "Zdrojový port"
+
+msgid "Source zone"
+msgstr "Zdrojová zóna"
+
+msgid ""
+"Specifies whether to tie this traffic rule to a specific inbound or outbound "
+"network device."
+msgstr ""
+"Určuje zda svázat toto pravidlo pro provoz k určitému příchozímu nebo "
+"odchozímu síťovému zařízení."
+
+msgid ""
+"Specifies whether to use the external or the internal IP address for "
+"reflected traffic."
+msgstr "Určuje zda pro odražený provoz použít externí nebo interní IP adresy."
+
+msgid "Start Date (yyyy-mm-dd)"
+msgstr "Datum zahájení (rrrr-mm-dd)"
+
+msgid "Start Time (hh:mm:ss)"
+msgstr "Čas zahájení (hh:mm:ss)"
+
+msgid "Stop Date (yyyy-mm-dd)"
+msgstr "Datum ukončení (rrrr-mm-dd)"
+
+msgid "Stop Time (hh:mm:ss)"
+msgstr "Čas ukončení (hh:mm:ss)"
+
+msgid "Storage Method"
+msgstr "Metoda ukládání"
+
+msgid "Sunday"
+msgstr "neděle"
+
+msgid ""
+"The existing firewall configuration needs to be changed for LuCI to function "
+"properly."
+msgstr ""
+"Aby LuCI fungovalo správně, je zapotřebí změnit stávající nastavení brány "
+"firewall."
+
+msgid ""
+"The firewall creates zones over your network interfaces to control network "
+"traffic flow."
+msgstr ""
+"Brána firewall vytváří zóny přes vaše síťová rozhraní za účelem řízení "
+"síťového provozu."
+
+msgid ""
+"The options below control the forwarding policies between this zone (%s) and "
+"other zones. <em>Destination zones</em> cover forwarded traffic "
+"<strong>originating from %q</strong>. <em>Source zones</em> match forwarded "
+"traffic from other zones <strong>targeted at %q</strong>. The forwarding "
+"rule is <em>unidirectional</em>, e.g. a forward from lan to wan does "
+"<em>not</em> imply a permission to forward from wan to lan as well."
+msgstr ""
+"Níže uvedené možnosti řídí přesměrovací politiky mezi touto zónou (%s) a "
+"ostatními zónami. <em>Cílové zóny</em> pokrývají přesměrovávaný provoz, "
+"<strong>pocházející z %q</strong>. <em>Zdrojové zóny</em> porovnávají "
+"přesměrovávaný provoz z ostatních zón, <strong>zaměřený na %q</strong>. "
+"Přesměrovávací pravidlo je <em>jednosměrné</em>, například přesměrování z "
+"lan do wan <em>nepovoluje</em> přesměrování z wan do lan (a naopak)."
+
+msgid "The zone name is already used by another zone"
+msgstr ""
+
+msgid ""
+"This section defines common properties of %q. The <em>input</em> and "
+"<em>output</em> options set the default policies for traffic entering and "
+"leaving this zone while the <em>forward</em> option describes the policy for "
+"forwarded traffic between different networks within the zone. <em>Covered "
+"networks</em> specifies which available networks are members of this zone."
+msgstr ""
+"Tato sekce definuje běžné možnosti %q. <em>Vstupní</em> a <em>výstupní</em> "
+"možnosti nastavují výchozí politiky pro provoz, vstupující do této zóny a "
+"vystupující z ní, zatímco <em>přesměrovací</em> možnosti popisují politiku "
+"pro přesměrování provozu mezi rozdílnými sítěmi uvnitř jedné zóny. "
+"<em>Pokryté sítě</em> určuje, které z dostupných sítí jsou členy této zóny."
+
+msgid "Thursday"
+msgstr "čtvrtek"
+
+msgid "Time Restrictions"
+msgstr "Časová omezení"
+
+msgid "Time in UTC"
+msgstr "Čas v UTC"
+
+msgid "Time restrictions are enabled for this rule"
+msgstr "Pro toto pravidlo jsou zapnuta časová omezení"
+
+msgid "Timeout"
+msgstr "Časový limit"
+
+msgid ""
+"To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
+"%{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Na %{dest}%{dest_device?, rozhraní <var>%{dest_device}</var>}%{dest_ip?, IP %"
+"{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Hledat shodu v IP adresách "
+"vyjma %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Hledat shodu v portech %{item.val}."
+"\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"Na %{dest}%{dest_device?, přes rozhraní <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Hledat "
+"shodu s IP adresou s výjimkou %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Hledat shodu s porty kromě %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"Na %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Hledat shodu v IP adresách kromě %{item.val}.\"}>%{item.ival}</"
+"var>}}%{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Hledat shodu v portech kromě %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid "Tracking helper"
+msgstr "Pomocné sledování"
+
+msgid "Traffic Rules"
+msgstr "Pravidla síťového provozu"
+
+msgid ""
+"Traffic rules define policies for packets travelling between different "
+"zones, for example to reject traffic between certain hosts or to open WAN "
+"ports on the router."
+msgstr ""
+"Pravidla síťového provozu definují politiky pro cestování paketů mezi "
+"různými zónami, například pro odmítnutí provozu mezi jistými hostiteli nebo "
+"pro otevření WAN portů na směrovači."
+
+msgid "Tuesday"
+msgstr "úterý"
+
+msgid "Unable to save contents: %s"
+msgstr "Nepodařilo se uložit obsah: %s"
+
+msgid ""
+"Unit: seconds. Default <code>0</code> means the entry is added permanently "
+"to the set.<br />Max: 2147483 seconds."
+msgstr ""
+"Jednotka: sekundy. Výchozí <code>0</code> (nula) znamená že položka je "
+"přidána do sady natrvalo.<br />Maximum: 2147483 sekund."
+
+msgid "Unknown or not installed conntrack helper \"%s\""
+msgstr "Neznámé nebo nenainstalované pomocné pro conntrack „%s“"
+
+msgid "Unnamed NAT"
+msgstr "Nejmenovaný NAT"
+
+msgid "Unnamed forward"
+msgstr "Nepojmenované předávání"
+
+msgid "Unnamed rule"
+msgstr "Nepojmenované pravidlo"
+
+msgid "Unnamed set"
+msgstr "Nenazvaná sada"
+
+msgid "Unnamed zone"
+msgstr "Nepojmenovaná zóna"
+
+msgid "Unrecognized protocol"
+msgstr "Nerozpoznaný protokol"
+
+msgid ""
+"Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
+"be converted to \"nat\" sections and the firewall will be restarted to apply "
+"the updated configuration."
+msgstr ""
+"Po kliknutí na „Pokračovat“, sekce „redirect“ s cílem „SNAT“ budou převedena "
+"na „nat“ sekce a aby se zaktualizované nastavení projevilo, brána firewall "
+"bude zrestartována."
+
+msgid "Use external IP address"
+msgstr "Použít vnější IP adresu"
+
+msgid "Use internal IP address"
+msgstr "Použít vnitřní IP adresu"
+
+msgid "Use ipset"
+msgstr "Použít ipset"
+
+msgid ""
+"Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
+"network devices."
+msgstr ""
+"Tuto předvolbu použijte pro klasifikaci zónového provozu holými, v -<em>uci</"
+"em> nespravovanými sítovými zařízeními."
+
+msgid ""
+"Use this option to classify zone traffic by source or destination subnet "
+"instead of networks or devices."
+msgstr ""
+"Tuto předvolbu použijte pro klasifikaci provozu zóny podle zdrojové nebo "
+"cílové podsítě namísto sítí či zařízení."
+
+msgid "Valid firewall mark required"
+msgstr "Je zapotřebí platného označkování branou firewall"
+
+msgid "Wednesday"
+msgstr "středa"
+
+msgid "Week Days"
+msgstr "Dny v týdnu"
+
+msgid "XOR firewall mark"
+msgstr "Provádět na označení z brány firewall operaci XOR"
+
+msgid "XOR mark"
+msgstr "XOR označkování"
+
+msgid "Your device does not run firewall4."
+msgstr "Vaše zařízení neprovozuje firewall4."
+
+msgid "Your device runs firewall4."
+msgstr "Vaše zařízení provozuje firewall4."
+
+msgid "Zone ⇒ Forwards"
+msgstr "Zóna ⇒ Přesměrování"
+
+msgid "Zones"
+msgstr "Zóny"
+
+msgid ""
+"Zones from which reflection rules shall be created. If unset, only the "
+"destination zone is used."
+msgstr ""
+"Zóny ze kterých mají být odrážecí pravidla vytvářena. Pokud nenastaveno, je "
+"použita pouze cílová zóna."
+
+msgid "accept"
+msgstr "přijmout"
+
+msgid "any"
+msgstr "libovolné"
+
+msgid "any zone"
+msgstr "libovolná zóna"
+
+msgid "any/all"
+msgstr "libovolné/vše"
+
+msgid "apply firewall mark"
+msgstr "uplatnit označkování branou firewall"
+
+msgid "assign conntrack helper"
+msgstr "přidělit pomocné sledování spojení"
+
+msgid "automatic"
+msgstr "automatické"
+
+msgid "bitmap"
+msgstr "bitová mapa"
+
+msgid "bitmap is ipv4 only"
+msgstr "bitmapa je pouze IPv4"
+
+msgid "day"
+msgstr "den"
+
+msgid "dest_ip: Destination IP"
+msgstr "dest_ip: cílová IP"
+
+msgid "dest_mac: Destination MAC addr"
+msgstr "dest_mac: cílová MAC adresa"
+
+msgid "dest_net: Destination (sub)net"
+msgstr "dest_net: cílová (pod)síť"
+
+msgid "dest_port: Destination Port"
+msgstr "dest_port: cílový port"
+
+msgid "dest_set: Destination ipset*"
+msgstr "dest_set: cílový ipset*"
+
+msgid "do not rewrite"
+msgstr "nepřepisovat"
+
+msgid "don't track"
+msgstr "nesledovat"
+
+msgid "drop"
+msgstr "zahodit"
+
+msgid ""
+"firewall4 supports referencing and creating IP sets to simplify matching of "
+"large address lists without the need to create one rule per item to match. "
+"Port ranges in ipsets are unsupported by firewall4.<br />"
+msgstr ""
+"firewall4 podporuje odkazování na a vytváření sad IP adres pro zjednodušení "
+"hledání shody v dlouhých seznamech adres aniž by bylo třeba vytvářet jedno "
+"pravidlo na každou položku pro hledání shody. Rozsahy portů v sadách IP "
+"adres nejsou ve firewall4 podporovány.<br />"
+
+msgid "fromport-toport"
+msgstr "zportu-naport"
+
+msgid "hash"
+msgstr "otisk"
+
+msgid "hour"
+msgstr "hodina"
+
+msgid "ip: IP addr"
+msgstr "ip: IP adresa"
+
+msgid "ip[/cidr]<br />"
+msgstr "ip[/cidr]<br />"
+
+msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
+msgstr "ip[/cidr]<br />Pro použití s datovými typy Match: <code>*_ip</code>."
+
+msgid "list"
+msgstr "seznam"
+
+msgid "mac: MAC addr"
+msgstr "mac: MAC adresa"
+
+msgid "macaddr|ip[/cidr]<br />"
+msgstr "macaddr|ip[/cidr]<br />"
+
+msgid "minute"
+msgstr "minuta"
+
+msgid "net: (sub)net"
+msgstr "síť: (pod)síť"
+
+msgid "port: Port"
+msgstr "port: Port"
+
+msgid "reject"
+msgstr "odmítnout"
+
+msgid "second"
+msgstr "sekunda"
+
+msgid "set: ipset*"
+msgstr "sada: ipset*"
+
+msgid "src_Set: Source ipset*"
+msgstr "src_Set: zdrojový ipset*"
+
+msgid "src_ip: Source IP"
+msgstr "src_ip: zdrojová IP"
+
+msgid "src_mac: Source MAC addr"
+msgstr "src_mac: zdrojová MAC adresa"
+
+msgid "src_net: Source (sub)net"
+msgstr "src_net: zdrojová (pod)síť"
+
+msgid "src_port: Source Port"
+msgstr "src_port: zdrojový port"
+
+msgid "this device"
+msgstr "toto zařízení"
+
+msgid "this new zone"
+msgstr "tato nové zóna"
+
+msgid "unlimited"
+msgstr "neomezeno"
+
+msgid "unspecified"
+msgstr "neurčeno"
+
+msgid "up to 65536 entries."
+msgstr "až 65536 položek."
+
+msgid "valid firewall mark"
+msgstr "platné označkování na bráně firewall"
+
+#~ msgid ""
+#~ "Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"
+#~ "var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+#~ msgstr ""
+#~ "Omezit hledání shody na <var>%{limit.num}</var> paketů v <var>%"
+#~ "{limit.unit}</var>%{limit.burst? dávce <var>%{limit.burst}</var>}"
+
+#~ msgid "Limits traffic matching to the specified rate."
+#~ msgstr "Omezuje odpovídající provoz na danou rychlost."
+
+#~ msgid "Forward"
+#~ msgstr "Přesměrovat"
+
+#~ msgid "Input"
+#~ msgstr "Vstup"
+
+#~ msgid "Output"
+#~ msgstr "Výstup"

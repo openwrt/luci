@@ -1,0 +1,1180 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2010-03-30 17:00+0200\n"
+"PO-Revision-Date: 2026-12-28 09:35+0000\n"
+"Last-Translator: Josef Schlehofer <pepes@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Arabic <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsfirewall/ar/>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+msgstr ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+
+msgid "-- add IP --"
+msgstr "- إضافة IP -"
+
+msgid "-- add MAC --"
+msgstr "- اضافة MAC -"
+
+msgid "-- add MAC or MAC range --"
+msgstr ""
+
+msgid "0"
+msgstr "0"
+
+msgid "1024"
+msgstr "1024"
+
+msgid ""
+"<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"‍‎<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+
+msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
+msgstr "<var data-tooltip=\"ACCEPT\">منع إعادة كتابة المصدر</var>"
+
+msgid ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+msgstr ""
+"‎<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+
+msgid ""
+"<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"‎<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
+"</var>"
+msgstr ""
+"<var data-tooltip=\"DSCP\">تعيين تصنيف DSCP</var> <var>%{set_dscp}</var>"
+
+msgid ""
+"<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+msgstr ""
+"<var data-tooltip=\"HELPER\">تعيين مساعد</var> التعقب <var%{helper_name? "
+"data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+
+msgid ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+msgstr ""
+"علامة جدار الحماية <var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> "
+"<var>%{set_mark?:%{set_xmark}}</var>"
+
+msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+msgstr "‎<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+
+msgid ""
+"<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+msgstr ""
+"‎<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"‎<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+msgstr ""
+"‎<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+
+msgid "A rewrite IP must be specified!"
+msgstr "يجب تحديد إعادة كتابة IP!"
+
+msgid "ACCEPT - Disable address rewriting"
+msgstr "قبول - تعطيل إعادة كتابة العنوان"
+
+msgid "Action"
+msgstr "إجراء"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone destination "
+"traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
+"traffic."
+msgstr ""
+"وسيطات <em> iptables </em> خام إضافية لتصنيف حركة مرور وجهة المنطقة ، على "
+"سبيل المثال <code> -p tcp --dport 443 </code> لمطابقة حركة مرور HTTPS "
+"الصادرة فقط."
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone source traffic, "
+"e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
+msgstr ""
+"وسيطات <em> iptables </em> خام إضافية لتصنيف حركة مرور مصدر المنطقة ، على "
+"سبيل المثال <code> -p tcp --sport 443 </code> لمطابقة حركة مرور HTTPS "
+"الواردة فقط."
+
+msgid "Address family, Internal IP address must match"
+msgstr "عائلة العنوان، يجب أن تتطابق عنوان IP الداخلي"
+
+msgid ""
+"Address family, source address, destination address, rewrite IP address must "
+"match"
+msgstr ""
+"يجب أن تتطابق عائلة العنوان وعنوان المصدر وعنوان الوجهة وإعادة كتابة عنوان IP"
+
+msgid "Advanced Settings"
+msgstr "الإعدادات المتقدمة"
+
+msgid "Allow \"invalid\" traffic"
+msgstr "السماح بحركة المرور \"الغير الصالحة\""
+
+msgid "Allow forward from <em>source zones</em>:"
+msgstr "السماح بإعادة التوجيه من <em> مناطق المصدر </em>:"
+
+msgid "Allow forward to <em>destination zones</em>:"
+msgstr "السماح بإعادة التوجيه إلى <em> مناطق الوجهة </em>:"
+
+msgid "Any"
+msgstr "أي"
+
+msgid "Any day"
+msgstr "اي يوم"
+
+msgid ""
+"Apply a bitwise XOR of the given value and the existing mark value on "
+"established connections. Format is value[/mask]. If a mask is specified then "
+"those bits set in the mask are zeroed out."
+msgstr ""
+"قم بتطبيق XOR على مستوى بت للقيمة المحددة وقيمة العلامة الحالية على "
+"الاتصالات القائمة. التنسيق هو القيمة [/ القناع]. إذا تم تحديد قناع ، فسيتم "
+"التخلص من البتات المحددة في القناع."
+
+msgid "Apply the given DSCP class or value to established connections."
+msgstr "قم بتطبيق فئة أو قيمة DSCP المحددة على الاتصالات القائمة."
+
+msgid "Assign the specified connection tracking helper to matched traffic."
+msgstr "قم بتعيين مساعد تتبع الاتصال المحدد لحركة المرور المتطابقة."
+
+msgid "Automatic helper assignment"
+msgstr "تعيين المساعد التلقائي"
+
+msgid ""
+"Automatically assign conntrack helpers based on traffic protocol and port"
+msgstr "قم بتعيين مساعدي conntrack تلقائيًا بناءً على بروتوكول المرور والبوابة"
+
+msgid "Comment"
+msgstr "تعليق"
+
+msgid "Conntrack Settings"
+msgstr "إعدادات Conntrack"
+
+msgid "Conntrack helpers"
+msgstr "مساعدين كونتراك"
+
+msgid "Contents have been saved."
+msgstr "تم حفظ المحتويات."
+
+msgid "Continue"
+msgstr "يكمل"
+
+msgid "Counters"
+msgstr ""
+
+msgid "Covered devices"
+msgstr "الأجهزة المغطاة"
+
+msgid "Covered networks"
+msgstr "الشبكات المغطاة"
+
+msgid "Covered subnets"
+msgstr "الشبكات الفرعية المغطاة"
+
+msgid "Custom Rules"
+msgstr "القواعد المخصصة"
+
+msgid ""
+"Custom rules allow you to execute arbitrary iptables commands which are not "
+"otherwise covered by the firewall framework. The commands are executed after "
+"each firewall restart, right after the default ruleset has been loaded."
+msgstr ""
+"تسمح لك القواعد المخصصة بتنفيذ أوامر iptables التعسفية التي لا يغطيها إطار "
+"عمل جدار الحماية. يتم تنفيذ الأوامر بعد كل إعادة تشغيل لجدار الحماية ، "
+"مباشرة بعد تحميل مجموعة القواعد الافتراضية."
+
+msgid "DSCP classification"
+msgstr "تصنيف DSCP"
+
+msgid "DSCP mark"
+msgstr "علامة DSCP"
+
+msgid "DSCP mark required"
+msgstr "علامة DSCP مطلوبة"
+
+msgid "Destination address"
+msgstr "عنوان الوجهة"
+
+msgid "Destination port"
+msgstr "بوابة الوجهة"
+
+msgid "Destination zone"
+msgstr "منطقة الوجهة"
+
+msgid "Device name"
+msgstr "اسم الجهاز"
+
+msgid ""
+"Do not install extra rules to reject forwarded traffic with conntrack state "
+"<em>invalid</em>. This may be required for complex asymmetric route setups."
+msgstr ""
+"لا تقم بتثبيت قواعد إضافية لرفض حركة المرور المعاد توجيهها مع حالة conntrack "
+"<em> غير صالحة </em>. قد يكون هذا مطلوبًا لإعدادات المسار غير المتماثلة "
+"المعقدة."
+
+msgid "Drop invalid packets"
+msgstr "قم بإسقاط الحزم غير الصالحة"
+
+msgid "Enable"
+msgstr "شغل"
+
+msgid "Enable NAT Loopback"
+msgstr "تفعيل NAT Loopback"
+
+msgid "Enable SYN-flood protection"
+msgstr "تفعيل الحماية من الفيضانات SYN"
+
+msgid "Enable logging"
+msgstr ""
+
+msgid ""
+"Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
+"outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
+"zone."
+msgstr ""
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr ""
+
+msgid "Enabled"
+msgstr "مفعَّل"
+
+msgid "Enables packet and byte count tracking for the set."
+msgstr ""
+
+msgid "Enter a MAC address or a range"
+msgstr ""
+
+msgid "Expecting: %s"
+msgstr "توقع: %s"
+
+msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
+msgstr "يختار صراحة مساعدي تتبع الاتصال المسموح به لحركة مرور المنطقة"
+
+msgid "External IP address"
+msgstr "عنوان IP خارجي"
+
+msgid "External port"
+msgstr "منفذ خارجي"
+
+msgid "Extra arguments"
+msgstr "حجج اضافية"
+
+msgid "Extra destination arguments"
+msgstr "وسيطات الوجهة الإضافية"
+
+msgid "Extra iptables arguments"
+msgstr "حجج iptables الإضافية"
+
+msgid "Extra source arguments"
+msgstr "حجج مصدر إضافي"
+
+msgid "Family"
+msgstr ""
+
+msgid "Firewall"
+msgstr "جدار الحماية"
+
+msgid "Firewall - Custom Rules"
+msgstr "جدار الحماية - القواعد المخصصة"
+
+msgid "Firewall - IP sets"
+msgstr ""
+
+msgid "Firewall - NAT Rules"
+msgstr "جدار الحماية - قواعد NAT"
+
+msgid "Firewall - Port Forwards"
+msgstr "جدار الحماية - منفذ إلى الأمام"
+
+msgid "Firewall - Traffic Rules"
+msgstr "جدار الحماية - قواعد المرور"
+
+msgid "Firewall - Zone Settings"
+msgstr "جدار الحماية - إعدادات المنطقة"
+
+msgid "Firewall configuration migration"
+msgstr "ترحيل تكوين جدار الحماية"
+
+msgid "Flow offloading type"
+msgstr ""
+
+msgctxt "firewall forward"
+msgid "Forward"
+msgstr ""
+
+msgid ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+msgstr ""
+
+msgid "Friday"
+msgstr "الجمعة"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"ابتداءً من %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?، "
+"IP %{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses "
+"except %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"من %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+msgstr ""
+"من %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid "General Settings"
+msgstr "الاعدادات العامة"
+
+msgid "Grant access to firewall configuration"
+msgstr "منح الوصول إلى تكوين جدار الحماية"
+
+msgid "Hardware based offloading for routing with/without NAT."
+msgstr ""
+
+msgid "Hardware flow offloading"
+msgstr "تفريغ تدفق الأجهزة"
+
+msgid "IP (range)"
+msgstr ""
+
+msgid "IP Sets"
+msgstr "مجموعات IP"
+
+msgid "IPs/Networks"
+msgstr ""
+
+msgid "IPs/Networks/MACs"
+msgstr ""
+
+msgid "IPv4"
+msgstr "بروتوكول الإنترنت الإصدار الرابع (IPv4)"
+
+msgid "IPv4 Masquerading"
+msgstr "تنكر"
+
+msgid "IPv4 and IPv6"
+msgstr "IPv4 و IPv6"
+
+msgid "IPv4 only"
+msgstr "IPv4 فقط"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Masquerading"
+msgstr ""
+
+msgid "IPv6 only"
+msgstr "IPv6 فقط"
+
+msgid "Inbound device"
+msgstr "جهاز وارد"
+
+msgid "Include File"
+msgstr ""
+
+msgid ""
+"Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+msgstr ""
+
+msgid "Initial Hash Size"
+msgstr ""
+
+msgctxt "firewall input"
+msgid "Input"
+msgstr ""
+
+msgid "Internal IP address"
+msgstr "عنوان IP الداخلي"
+
+msgid "Internal port"
+msgstr "منفذ داخلي"
+
+msgid "Internal zone"
+msgstr "المنطقة الداخلية"
+
+msgid "Intra zone forward"
+msgstr ""
+
+msgid "Invalid DSCP mark"
+msgstr "علامة DSCP غير صالحة"
+
+msgid "Invalid limit value"
+msgstr "قيمة حد غير صالحة"
+
+msgid "Invalid set name"
+msgstr ""
+
+msgid "Limit burst"
+msgstr "حد الطلقات"
+
+msgid "Limit log messages"
+msgstr "تقييد رسائل السجل"
+
+msgid "Limit matching"
+msgstr "حد المطابقة"
+
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+
+msgid "Limited masquerading enabled"
+msgstr "تمكين التنكر المحدود"
+
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+
+msgid "Log matched packets on the selected tables to syslog."
+msgstr ""
+
+msgid "Log matched packets to syslog."
+msgstr ""
+
+msgid "Loopback source IP"
+msgstr "IP مصدر الاسترجاع"
+
+msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
+msgstr "MASQUERADE - إعادة الكتابة تلقائيًا إلى عنوان IP للواجهة الصادرة"
+
+msgid "MSS clamping"
+msgstr "لقط MSS"
+
+msgid "Match"
+msgstr "تطابق"
+
+msgid "Match DSCP"
+msgstr "تطابق DSCP"
+
+msgid "Match ICMP type"
+msgstr "تطابق نوع ICMP"
+
+msgid "Match device"
+msgstr "تطابق الأجهزة"
+
+msgid "Match forwarded traffic directed at the given IP address."
+msgstr "تطابق حركة المرور المعاد توجيهها إلى عنوان IP المحدد."
+
+msgid ""
+"Match forwarded traffic directed at the given destination port or port range."
+msgstr ""
+"تطابق حركة المرور المعاد توجيهها إلى منفذ الوجهة المحدد أو نطاق المنفذ."
+
+msgid "Match forwarded traffic from this IP or range."
+msgstr "تطابق حركة المرور المعاد توجيهها من هذا IP أو النطاق."
+
+msgid ""
+"Match forwarded traffic originating from the given source port or port range."
+msgstr ""
+"تطابق حركة المرور المعاد توجيهها الناشئة من منفذ المصدر المحدد أو نطاق "
+"المنفذ."
+
+msgid "Match helper"
+msgstr "مساعد المطابقة"
+
+msgid ""
+"Match incoming traffic directed at the given destination port or port range "
+"on this host"
+msgstr ""
+"تطابق حركة المرور الواردة الموجهة إلى منفذ الوجهة المحدد أو نطاق المنفذ على "
+"هذا المضيف"
+
+msgid "Match mark"
+msgstr "علامة المطابقة"
+
+msgid "Match traffic using the specified connection tracking helper."
+msgstr "تطابق حركة المرور باستخدام مساعد تتبع الاتصال المحدد."
+
+msgid "Matches a specific firewall mark or a range of different marks."
+msgstr "يتطابق مع علامة جدار حماية معينة أو نطاق من العلامات المختلفة."
+
+msgid "Matches forwarded traffic using the specified outbound network device."
+msgstr "يطابق حركة المرور المعاد توجيهها باستخدام جهاز الشبكة الصادرة المحدد."
+
+msgid "Matches traffic carrying the specified DSCP marking."
+msgstr "يطابق حركة المرور التي تحمل علامة DSCP المحددة."
+
+msgid "Max Entries"
+msgstr ""
+
+msgid "Max Length"
+msgstr ""
+
+msgid ""
+"Maximum initial number of packets to match: this number gets recharged by "
+"one every time the limit specified above is not reached, up to this number."
+msgstr ""
+"الحد الأقصى لعدد الحزم التي يجب مطابقتها: يتم إعادة شحن هذا الرقم بواحدة في "
+"كل مرة لا يتم فيها الوصول إلى الحد المحدد أعلاه ، حتى هذا الرقم."
+
+msgid "Monday"
+msgstr "الإثنين"
+
+msgid "Month Days"
+msgstr "أيام الشهر"
+
+msgid "NAT Rules"
+msgstr "قواعد NAT"
+
+msgid ""
+"NAT rules allow fine grained control over the source IP to use for outbound "
+"or forwarded traffic."
+msgstr ""
+"تسمح قواعد NAT بالتحكم الدقيق في عنوان IP المصدر لاستخدامه في حركة المرور "
+"الصادرة أو المُعاد توجيهها."
+
+msgid "Name"
+msgstr "اسم"
+
+msgid "Netmask"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Not fully compatible with QoS/SQM."
+msgstr "غير متوافق تمامًا مع QoS / SQM."
+
+msgid "Only match incoming traffic directed at the given IP address."
+msgstr "تطابق حركة المرور الواردة الموجهة إلى عنوان IP المحدد فقط."
+
+msgid "Only match incoming traffic from these MACs."
+msgstr "تطابق فقط حركة المرور الواردة من أجهزة MAC هذه."
+
+msgid "Only match incoming traffic from this IP or range."
+msgstr "تطابق فقط حركة المرور الواردة من هذا IP أو النطاق."
+
+msgid ""
+"Only match incoming traffic originating from the given source port or port "
+"range on the client host"
+msgstr ""
+"تطابق فقط حركة المرور الواردة الصادرة من منفذ المصدر المحدد أو نطاق المنفذ "
+"على مضيف العميل"
+
+msgid "Outbound device"
+msgstr "جهاز الصادر"
+
+msgid "Outbound zone"
+msgstr "المنطقة الصادرة"
+
+msgctxt "firewall output"
+msgid "Output"
+msgstr ""
+
+msgid "Packet Field Match"
+msgstr ""
+
+msgid ""
+"Packet fields to match upon.<br />Syntax: <em>direction_datatype</em>. e.g.: "
+"<code>src_port, dest_net</code>.<br />Directions: <code>src, dst</code>. "
+"Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
+"optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
+msgstr ""
+
+msgid "Passes additional arguments to iptables. Use with care!"
+msgstr "يمرر الحجج الإضافية إلى iptables. استخدم بعناية!"
+
+msgid ""
+"Passing raw iptables arguments to source and destination traffic "
+"classification rules allows to match packets based on other criteria than "
+"interfaces or subnets. These options should be used with extreme care as "
+"invalid values could render the firewall ruleset broken, completely exposing "
+"all services."
+msgstr ""
+"يسمح تمرير وسيطات iptables الأولية إلى قواعد تصنيف حركة المرور إلى المصدر "
+"والوجهة بمطابقة الحزم بناءً على معايير أخرى غير الواجهات أو الشبكات الفرعية. "
+"يجب استخدام هذه الخيارات بحذر شديد نظرًا لأن القيم غير الصالحة قد تؤدي إلى "
+"كسر مجموعة قواعد جدار الحماية ، مما يؤدي إلى تعريض جميع الخدمات تمامًا."
+
+msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
+msgstr ""
+
+msgid "Port Forwards"
+msgstr "بوابة التوجيه"
+
+msgid ""
+"Port forwarding allows remote computers on the Internet to connect to a "
+"specific computer or service within the private LAN."
+msgstr ""
+"يسمح إعادة توجيه المنفذ لأجهزة الكمبيوتر البعيدة على الإنترنت بالاتصال "
+"بكمبيوتر أو خدمة معينة داخل شبكة LAN الخاصة."
+
+msgid "Port range"
+msgstr ""
+
+msgid "Protocol"
+msgstr "البروتوكول"
+
+msgid ""
+"Redirect matched incoming traffic to the given port on the internal host"
+msgstr ""
+"إعادة توجيه حركة المرور الواردة المتطابقة إلى المنفذ المحدد على المضيف "
+"الداخلي"
+
+msgid "Redirect matched incoming traffic to the specified internal host"
+msgstr "إعادة توجيه حركة المرور الواردة المتطابقة إلى المضيف الداخلي المحدد"
+
+msgid "Refer To External Set"
+msgstr ""
+
+msgid "Reflection zones"
+msgstr ""
+
+msgid "Requires hardware NAT support."
+msgstr "يتطلب دعم NAT للأجهزة."
+
+msgid "Restrict Masquerading to given destination subnets"
+msgstr "قصر التنكر على الشبكات الفرعية للوجهة المحددة"
+
+msgid "Restrict Masquerading to given source subnets"
+msgstr "قصر التنكر على الشبكات الفرعية للمصدر المحدد"
+
+msgid "Restrict to address family"
+msgstr "تقييد لمعالجة الأسرة"
+
+msgid "Rewrite IP address"
+msgstr "أعد كتابة عنوان IP"
+
+msgid "Rewrite matched traffic to the specified source IP address."
+msgstr "أعد كتابة حركة المرور المتطابقة إلى عنوان IP المصدر المحدد."
+
+msgid "Rewrite matched traffic to the specified source port or port range."
+msgstr "أعد كتابة حركة المرور المتطابقة إلى منفذ المصدر المحدد أو نطاق المنفذ."
+
+msgid "Rewrite port"
+msgstr "أعد كتابة المنفذ"
+
+msgid "Routing/NAT Offloading"
+msgstr "التوجيه / تفريغ NAT"
+
+msgid "SNAT - Rewrite to specific source IP or port"
+msgstr "SNAT - إعادة الكتابة إلى عنوان IP أو منفذ معين"
+
+msgid "Saturday"
+msgstr "السبت"
+
+msgid "Set mark"
+msgstr "وضع علامة"
+
+msgid ""
+"Set the given mark value on established connections. Format is value[/mask]. "
+"If a mask is specified then only those bits set in the mask are modified."
+msgstr ""
+"قم بتعيين قيمة العلامة المحددة على الاتصالات القائمة. التنسيق هو القيمة [/ "
+"القناع]. إذا تم تحديد قناع ، فسيتم تعديل وحدات البت المحددة في القناع فقط."
+
+msgid "Software based offloading for routing/NAT."
+msgstr ""
+
+msgid "Software flow offloading"
+msgstr "تفريغ تدفق البرنامج"
+
+msgid "Source IP address"
+msgstr "عنوان IP المصدر"
+
+msgid "Source MAC address"
+msgstr "عنوان MAC المصدر"
+
+msgid "Source MAC address (range)"
+msgstr ""
+
+msgid "Source address"
+msgstr "عنوان المصدر"
+
+msgid "Source port"
+msgstr "منفذ المصدر"
+
+msgid "Source zone"
+msgstr "منطقة المصدر"
+
+msgid ""
+"Specifies whether to tie this traffic rule to a specific inbound or outbound "
+"network device."
+msgstr ""
+"يحدد ما إذا كان سيتم ربط قاعدة حركة المرور هذه بجهاز شبكة محدد وارد أو صادر."
+
+msgid ""
+"Specifies whether to use the external or the internal IP address for "
+"reflected traffic."
+msgstr ""
+"يحدد ما إذا كان سيتم استخدام عنوان IP الخارجي أو الداخلي لحركة المرور "
+"المنعكسة."
+
+msgid "Start Date (yyyy-mm-dd)"
+msgstr "تاريخ البدء (yyyy-mm-dd)"
+
+msgid "Start Time (hh:mm:ss)"
+msgstr "وقت البدء (hh:mm:ss)"
+
+msgid "Stop Date (yyyy-mm-dd)"
+msgstr "تاريخ التوقف (yyyy-mm-dd)"
+
+msgid "Stop Time (hh:mm:ss)"
+msgstr "وقت التوقف (hh:mm:ss)"
+
+msgid "Storage Method"
+msgstr ""
+
+msgid "Sunday"
+msgstr "الأحد"
+
+msgid ""
+"The existing firewall configuration needs to be changed for LuCI to function "
+"properly."
+msgstr "يجب تغيير تكوين جدار الحماية الحالي لكي يعمل LuCI بشكل صحيح."
+
+msgid ""
+"The firewall creates zones over your network interfaces to control network "
+"traffic flow."
+msgstr ""
+"يقوم جدار الحماية بإنشاء مناطق عبر واجهات الشبكة للتحكم في تدفق حركة مرور "
+"الشبكة."
+
+msgid ""
+"The options below control the forwarding policies between this zone (%s) and "
+"other zones. <em>Destination zones</em> cover forwarded traffic "
+"<strong>originating from %q</strong>. <em>Source zones</em> match forwarded "
+"traffic from other zones <strong>targeted at %q</strong>. The forwarding "
+"rule is <em>unidirectional</em>, e.g. a forward from lan to wan does "
+"<em>not</em> imply a permission to forward from wan to lan as well."
+msgstr ""
+"تتحكم الخيارات أدناه في سياسات إعادة التوجيه بين هذه المنطقة (%s) والمناطق "
+"الأخرى. تغطي <em>مناطق الوجهة</em> حركة المرور المعاد توجيهها "
+"<strong>الناشئة عن %q</strong>. تتطابق <em>مناطق المصدر</em> مع حركة المرور "
+"المعاد توجيهها من المناطق الأخرى <strong>المستهدفة بنسبة %q</strong>. قاعدة "
+"إعادة التوجيه <em>أحادية الاتجاه</em>، على سبيل المثال، <em>لا</em> يعني "
+"التقدم من الشبكة المحلية إلى الشبكة المحلية إذنًا بإعادة التوجيه من الشبكة "
+"المحلية إلى الشبكة المحلية أيضًا."
+
+msgid "The zone name is already used by another zone"
+msgstr ""
+
+msgid ""
+"This section defines common properties of %q. The <em>input</em> and "
+"<em>output</em> options set the default policies for traffic entering and "
+"leaving this zone while the <em>forward</em> option describes the policy for "
+"forwarded traffic between different networks within the zone. <em>Covered "
+"networks</em> specifies which available networks are members of this zone."
+msgstr ""
+"يحدد هذا القسم الخصائص العامة ل %q. يعين خياري <em> الإدخال </em> و <em> "
+"الإخراج </em> السياسات الافتراضية لحركة المرور التي تدخل وتغادر هذه المنطقة "
+"بينما يصف خيار <em> إعادة التوجيه </em> سياسة حركة المرور المعاد توجيهها بين "
+"الشبكات المختلفة داخل المنطقة. تحدد <em> الشبكات المغطاة </em> الشبكات "
+"المتاحة الأعضاء في هذه المنطقة."
+
+msgid "Thursday"
+msgstr "الخميس"
+
+msgid "Time Restrictions"
+msgstr "قيود الوقت"
+
+msgid "Time in UTC"
+msgstr "الوقت بالتوقيت العالمي المنسق"
+
+msgid "Time restrictions are enabled for this rule"
+msgstr "تم تمكين قيود الوقت لهذه القاعدة"
+
+msgid "Timeout"
+msgstr "انتهاء المهلة"
+
+msgid ""
+"To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
+"%{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"إلى %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?، "
+"IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses "
+"except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+
+msgid ""
+"To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+
+msgid "Tracking helper"
+msgstr "مساعد التتبع"
+
+msgid "Traffic Rules"
+msgstr "قواعد المرور"
+
+msgid ""
+"Traffic rules define policies for packets travelling between different "
+"zones, for example to reject traffic between certain hosts or to open WAN "
+"ports on the router."
+msgstr ""
+"تحدد قواعد المرور سياسات الحزم التي تنتقل بين مناطق مختلفة ، على سبيل المثال "
+"لرفض حركة المرور بين مضيفين معينين أو لفتح منافذ WAN على جهاز التوجيه."
+
+msgid "Tuesday"
+msgstr "الثلاثاء"
+
+msgid "Unable to save contents: %s"
+msgstr "تعذر حفظ المحتويات: %s"
+
+msgid ""
+"Unit: seconds. Default <code>0</code> means the entry is added permanently "
+"to the set.<br />Max: 2147483 seconds."
+msgstr ""
+
+msgid "Unknown or not installed conntrack helper \"%s\""
+msgstr "مساعد conntrack غير معروف أو غير مثبت \" %s\""
+
+msgid "Unnamed NAT"
+msgstr "NAT بدون اسم"
+
+msgid "Unnamed forward"
+msgstr "تقدم بدون إسم"
+
+msgid "Unnamed rule"
+msgstr "قاعدة بدون اسم"
+
+msgid "Unnamed set"
+msgstr ""
+
+msgid "Unnamed zone"
+msgstr "منطقة بدون اسم"
+
+msgid "Unrecognized protocol"
+msgstr "بروتوكول غير معروف"
+
+msgid ""
+"Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
+"be converted to \"nat\" sections and the firewall will be restarted to apply "
+"the updated configuration."
+msgstr ""
+"عند الضغط على \"متابعة\" ، سيتم تحويل أقسام \"إعادة التوجيه\" ذات الهدف "
+"\"SNAT\" إلى أقسام \"nat\" وسيتم إعادة تشغيل جدار الحماية لتطبيق التكوين "
+"المحدث."
+
+msgid "Use external IP address"
+msgstr "استخدم عنوان IP خارجي"
+
+msgid "Use internal IP address"
+msgstr "استخدم عنوان IP الداخلي"
+
+msgid "Use ipset"
+msgstr ""
+
+msgid ""
+"Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
+"network devices."
+msgstr ""
+"استخدم هذا الخيار لتصنيف حركة مرور المنطقة عن طريق أجهزة الشبكة الأولية غير "
+"<em> uci </em>."
+
+msgid ""
+"Use this option to classify zone traffic by source or destination subnet "
+"instead of networks or devices."
+msgstr ""
+"استخدم هذا الخيار لتصنيف حركة مرور المنطقة حسب المصدر أو الشبكة الفرعية "
+"الوجهة بدلاً من الشبكات أو الأجهزة."
+
+msgid "Valid firewall mark required"
+msgstr "مطلوب علامة صالحة لجدار الحماية"
+
+msgid "Wednesday"
+msgstr "الأربعاء"
+
+msgid "Week Days"
+msgstr "أيام الأسبوع"
+
+msgid "XOR firewall mark"
+msgstr "علامة جدار الحماية XOR"
+
+msgid "XOR mark"
+msgstr "علامة XOR"
+
+msgid "Your device does not run firewall4."
+msgstr ""
+
+msgid "Your device runs firewall4."
+msgstr ""
+
+msgid "Zone ⇒ Forwards"
+msgstr "المنطقة=> تَوجِيه"
+
+msgid "Zones"
+msgstr "المناطق"
+
+msgid ""
+"Zones from which reflection rules shall be created. If unset, only the "
+"destination zone is used."
+msgstr ""
+
+msgid "accept"
+msgstr "قبول"
+
+msgid "any"
+msgstr "أي"
+
+msgid "any zone"
+msgstr "أي منطقة"
+
+msgid "any/all"
+msgstr ""
+
+msgid "apply firewall mark"
+msgstr "تطبيق علامة جدار الحماية"
+
+msgid "assign conntrack helper"
+msgstr "تعيين مساعد conntrack"
+
+msgid "automatic"
+msgstr ""
+
+msgid "bitmap"
+msgstr ""
+
+msgid "bitmap is ipv4 only"
+msgstr ""
+
+msgid "day"
+msgstr "يوم"
+
+msgid "dest_ip: Destination IP"
+msgstr ""
+
+msgid "dest_mac: Destination MAC addr"
+msgstr ""
+
+msgid "dest_net: Destination (sub)net"
+msgstr ""
+
+msgid "dest_port: Destination Port"
+msgstr ""
+
+msgid "dest_set: Destination ipset*"
+msgstr ""
+
+msgid "do not rewrite"
+msgstr "لا تعيد الكتابة"
+
+msgid "don't track"
+msgstr "لا تتبع"
+
+msgid "drop"
+msgstr "إبعاد"
+
+msgid ""
+"firewall4 supports referencing and creating IP sets to simplify matching of "
+"large address lists without the need to create one rule per item to match. "
+"Port ranges in ipsets are unsupported by firewall4.<br />"
+msgstr ""
+
+msgid "fromport-toport"
+msgstr ""
+
+msgid "hash"
+msgstr ""
+
+msgid "hour"
+msgstr "ساعة"
+
+msgid "ip: IP addr"
+msgstr ""
+
+msgid "ip[/cidr]<br />"
+msgstr ""
+
+msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
+msgstr ""
+
+msgid "list"
+msgstr ""
+
+msgid "mac: MAC addr"
+msgstr ""
+
+msgid "macaddr|ip[/cidr]<br />"
+msgstr ""
+
+msgid "minute"
+msgstr "دقيقة"
+
+msgid "net: (sub)net"
+msgstr ""
+
+msgid "port: Port"
+msgstr ""
+
+msgid "reject"
+msgstr "رفض"
+
+msgid "second"
+msgstr "ثانية"
+
+msgid "set: ipset*"
+msgstr ""
+
+msgid "src_Set: Source ipset*"
+msgstr ""
+
+msgid "src_ip: Source IP"
+msgstr ""
+
+msgid "src_mac: Source MAC addr"
+msgstr ""
+
+msgid "src_net: Source (sub)net"
+msgstr ""
+
+msgid "src_port: Source Port"
+msgstr ""
+
+msgid "this device"
+msgstr "هذا الجهاز"
+
+msgid "this new zone"
+msgstr "هذه المنطقة الجديدة"
+
+msgid "unlimited"
+msgstr "غير محدود"
+
+msgid "unspecified"
+msgstr "غير محدد"
+
+msgid "up to 65536 entries."
+msgstr ""
+
+msgid "valid firewall mark"
+msgstr "علامة جدار حماية صالحة"
+
+#~ msgid ""
+#~ "Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"
+#~ "var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+#~ msgstr ""
+#~ "مطابقة محدودة ل <var>٪ {limit.num} </var> حزم لكل <var>٪ {limit.unit} </"
+#~ "var>٪ {limit.burst؟ انفجار <var>٪ {limit.burst} </var>}"
+
+#~ msgid "Limits traffic matching to the specified rate."
+#~ msgstr "يحد من مطابقة حركة المرور إلى المعدل المحدد."
+
+#~ msgid "Forward"
+#~ msgstr "إلى الأمام"
+
+#~ msgid "Input"
+#~ msgstr "إدخال"
+
+#~ msgid "Output"
+#~ msgstr "انتاج"

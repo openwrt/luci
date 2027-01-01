@@ -1,0 +1,905 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hans\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Last-Translator: Hosted Weblate user 54392 "
+"<hamburger2048@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
+"projects/openwrt/luciapplicationsshunt/zh_Hans/>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"PO-Revision-Date: 2026-12-08 14:22+0000\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
+
+msgid "%d entries"
+msgstr ""
+
+msgid "%d hits"
+msgstr ""
+
+msgid "%d learned"
+msgstr ""
+
+msgid "%d name(s) every %ds"
+msgstr "每 %d 秒 %d 个名称"
+
+msgid ""
+"%d of %d observed responses were not used. That is normal: the observer sees "
+"every answer on the network, and only the ones for a domain you routed are "
+"of any interest."
+msgstr ""
+"未使用 %d 个观测到的响应，共 %d 个观测到的响应。这是正常的：观测程序看到网络"
+"上的每个回应，但只对你路由的域的回应感兴趣。"
+
+msgid "%d of %d shown"
+msgstr "已显示 %d 个，共 %d 个"
+
+msgid "%dh %dm"
+msgstr "%d 小时 %d 分钟"
+
+msgid "%dm %ds"
+msgstr "%d 分钟 %d 秒"
+
+msgid "%ds"
+msgstr "%d 秒"
+
+msgid "%s exceeds the limit of LuCI (64 KB) and has not been imported."
+msgstr ""
+
+msgid ""
+"%s exceeds the limit of LuCI (64 KB), modifications are only possible on the "
+"command line."
+msgstr ""
+
+msgid ""
+"%s has been changed in the meantime. Please reload the page and redo your "
+"modifications."
+msgstr ""
+
+msgid "%s has been imported with %d entries, review and save it."
+msgstr ""
+
+msgid ""
+"%s has been imported with %d entries, review and save it. %d line(s) shunt "
+"can't use are commented out."
+msgstr ""
+
+msgid "%s has been saved."
+msgstr ""
+
+msgid ""
+"%s has been saved. The policies have unapplied changes, use Save & Restart "
+"there to load the file."
+msgstr ""
+
+msgid "%s has not been imported, it contains no address or prefix."
+msgstr ""
+
+msgid "%s has not been imported, it contains no usable entry."
+msgstr ""
+
+msgid ""
+"%s is used as a domain list and as an address list. Use a file of its own "
+"for each to import."
+msgstr ""
+
+msgid ""
+"A list from v2fly/domain-list-community has a syntax of its own, where a "
+"name includes its subdomains. Converting adds a *. entry for each of them."
+msgstr ""
+
+msgid "A wildcard is only allowed as a leading *. label"
+msgstr ""
+
+msgid "Action"
+msgstr "操作"
+
+msgid "Action failed: %s"
+msgstr "操作失败：%s"
+
+msgid "Active from all list files: %d domain entries, %d address entries."
+msgstr ""
+
+msgid "Add policy"
+msgstr "添加策略"
+
+msgid "Address"
+msgstr "地址"
+
+msgid "Address or its beginning …"
+msgstr ""
+
+msgid "Addresses"
+msgstr ""
+
+msgid ""
+"Addresses that answer ICMP echo, reachable through every policy interface - "
+"public resolvers are the usual choice. Every interface a route policy uses "
+"is probed through itself every 5 seconds; one that answers no target for "
+"three rounds is treated as down and its policies fall back until it answers "
+"again. Empty means no tracking, see the README."
+msgstr ""
+"可通过每个策略接口抵达的响应 ICMP echo 消息的地址——公共解析器是通常的选择。一"
+"条路由策略使用的每个接口每 5 秒钟通过其自身被探测；一个接口如果三轮探测均未响"
+"应则被视为 down，其策略将后撤，直到该接口再次回应。空白表示无追踪，详见 "
+"README。"
+
+msgid "Answer carried no usable address"
+msgstr "应答没有携带可用地址"
+
+msgid "Answers used for a policy"
+msgstr "用于策略的应答"
+
+msgid "Apply failed: %s"
+msgstr "应用失败：%s"
+
+msgid "Block the traffic (killswitch)"
+msgstr "拦截流量（Killswitch）"
+
+msgid "Bypass - leave the traffic alone"
+msgstr "旁路——不改动流量"
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Cannot read the Sets: %s"
+msgstr ""
+
+msgid ""
+"Ceiling in seconds for a learned address in its Set. An address learned from "
+"a DNS answer expires with the TTL of that answer, clamped to the range 300 "
+"to this value, and a later answer only ever extends it; a polled address "
+"uses this value. Keep it well above the poll interval."
+msgstr ""
+
+msgid "Client MACs this policy applies to, ORed with the addresses above."
+msgstr "这条策略应用到的客户端 MAC，和上方的地址之间关系为 OR。"
+
+msgid ""
+"Client addresses or prefixes this policy applies to. Leave empty to apply to "
+"every client."
+msgstr "此策略应用到哪些客户端地址或前缀。留空应用到每个客户端。"
+
+msgid "Clients"
+msgstr ""
+
+msgid "Compression pointer in the question"
+msgstr "涉及到的指针压缩"
+
+msgid "Connections"
+msgstr ""
+
+msgid ""
+"Connections that come in on this policy's interfaces - a port forward, a "
+"service on the router - answer back through the same interface, also when "
+"the default route is elsewhere. Needs no selector of its own."
+msgstr ""
+
+msgid "Convert v2fly list"
+msgstr ""
+
+msgid "DNS Observer Settings"
+msgstr "DNS 观测程序设置"
+
+msgid "DNS responses observed on %s since the service started"
+msgstr "服务器启动以来在 %s 上观察到的 DNS 响应"
+
+msgid "Debug Logging"
+msgstr "调试记录"
+
+msgid "Destination Address Files"
+msgstr "目标地址文件"
+
+msgid "Destination Addresses"
+msgstr "目标地址"
+
+msgid "Destination Ports"
+msgstr "目标端口"
+
+msgid "Destination addresses or prefixes to route into this policy."
+msgstr "要路由进该策略的目标地址或前缀。"
+
+msgid "Destinations"
+msgstr ""
+
+msgid "Discard the unsaved modifications of %s?"
+msgstr ""
+
+msgid "Domain Files"
+msgstr "域名文件"
+
+msgid "Domain is in no policy"
+msgstr "域名不在策略中"
+
+msgid "Domains"
+msgstr "域名"
+
+msgid "Enable the shunt service."
+msgstr "启用 shunt 服务。"
+
+msgid "Enabled"
+msgstr "已启用"
+
+msgid "Error reply, e.g. NXDOMAIN"
+msgstr "错误回复，如 NXDOMAIN"
+
+msgid ""
+"Evaluated top to bottom - the first policy a packet matches wins. Within one "
+"policy the selectors are ANDed: source plus domain means only that client, "
+"and only to those domains."
+msgstr ""
+"从上到下评估——数据包匹配的第一条策略胜出。一条策略中选择器之间的关系为 AND："
+"源加域只表示那个客户端，并且只针对那些域。"
+
+msgid ""
+"Everything arriving on these devices, ORed with the client selectors above - "
+"a whole guest network or VLAN, in IPv4 and IPv6 alike, whatever prefix it "
+"gets. Not the router's own traffic. For domains, add the device to the "
+"observed devices as well."
+msgstr ""
+"到达这些设备上的一切，和上方客户端选择器之间关系为 OR——整个访客网络或 VLAN，"
+"IPv4 和 IPv6 都一样，不论获取的前缀是什么。不是路由器自己的流量。对于域名，也"
+"把设备添加到观测到的设备中。"
+
+msgid "Expecting a bare file name or an absolute path, without whitespace"
+msgstr "期待裸文件名或绝对路径，没有空白"
+
+msgid "Expecting a domain like example.com or *.example.com"
+msgstr ""
+
+msgid "Expecting a logical interface or a valid device name"
+msgstr ""
+
+msgid "Expires"
+msgstr "过期"
+
+msgid "Expiring within a minute"
+msgstr ""
+
+msgid "Extension header chain too long"
+msgstr "扩展头链太长"
+
+msgid "Fall through to the normal uplink"
+msgstr "退回正常上行链路"
+
+msgid "Fallback"
+msgstr "备选"
+
+msgid "Fallback Behavior"
+msgstr "备选行为"
+
+msgid ""
+"Files with one address or prefix per line, IPv4 and IPv6 mixed, for large "
+"published ranges. A bare name lives under /tmp/shunt, an absolute path is "
+"used as given, and files directly in /etc/shunt can be edited in LuCI. After "
+"the file changed, refresh below."
+msgstr ""
+
+msgid ""
+"Files with one domain pattern per line, for large or community-maintained "
+"lists. A bare name lives under /tmp/shunt, an absolute path is used as "
+"given, and files directly in /etc/shunt can be edited in LuCI. Entries from "
+"a file are learned by the DNS observer only, never polled; after the file "
+"changed, refresh below."
+msgstr ""
+
+msgid "Frame ends mid-structure"
+msgstr "帧在结构尚未完成时结束"
+
+msgid "General Settings"
+msgstr "常规设置"
+
+msgid "Grant access to LuCI app shunt"
+msgstr "将权限授予 LuCI 应用 shunt"
+
+msgid "Health Tracking"
+msgstr "健康度追踪"
+
+msgid "Hits"
+msgstr ""
+
+msgid "IP fragment"
+msgstr "IP 段"
+
+msgid "IPv4"
+msgstr ""
+
+msgid "IPv4 Gateway Override"
+msgstr "IPv4 网关覆盖"
+
+msgid "IPv6"
+msgstr ""
+
+msgid "IPv6 Gateway Override"
+msgstr "IPv6 网关覆盖"
+
+msgid "Import List File"
+msgstr ""
+
+msgid "Import plain list"
+msgstr ""
+
+msgid "Import..."
+msgstr ""
+
+msgid "Inbound Connections"
+msgstr ""
+
+msgid "Inconsistent IP header length"
+msgstr "IP 头长度不一致"
+
+msgid "Inconsistent UDP length"
+msgstr "UDP 长度不一致"
+
+msgid "Interface"
+msgstr "接口"
+
+msgid "Keep Local Traffic"
+msgstr "保持本地流量"
+
+msgid "Learned Address Limit"
+msgstr "学到的地址的限制"
+
+msgid "Learned addresses"
+msgstr "学到的地址"
+
+msgid "List File Editor"
+msgstr ""
+
+msgid ""
+"Log every observed DNS answer and every set write. Useful for a bug report, "
+"noisy in normal operation - on a router running adblock roughly half of all "
+"answers are error replies, and each one gets a line."
+msgstr ""
+"记录每个观测到的 DNS 应答和每个集合写入。对 bug 报告有用，但在常规运行下显得"
+"多余——在运行 adblock 的路由器上，所有应答中的大约一半是错误回应，而每个这样的"
+"回应都会占一行。"
+
+msgid "Manage rp_filter"
+msgstr "管理 rp_filter"
+
+msgid "Mark"
+msgstr "标记"
+
+msgid "Maximum Entry Lifetime"
+msgstr "条目最长生存时间"
+
+msgid "Message ends mid-structure"
+msgstr "消息在结构尚未完成时结束"
+
+msgid "Message too long"
+msgstr "消息太长"
+
+msgid ""
+"Most addresses one learned Set holds, per policy and address family. An "
+"address beyond it is not learned until older ones expire and takes the "
+"normal uplink meanwhile. It bounds what a host on an observed segment can do "
+"with forged DNS answers; raise it only if a policy with a very large list "
+"reaches it."
+msgstr ""
+"每个策略和地址族中，每个已学习集合最多保存指定数量的地址。超过此上限的地址不"
+"会被学习，必须等到较早学习的地址过期后才能加入；在此期间，这些地址的流量将使"
+"用常规上行链路。此限制用于约束已被监测网段上的主机利用伪造的 DNS 响应所能造成"
+"的影响。只有当某个策略包含非常庞大的地址列表，并且确实达到此上限时，才应提高"
+"该值。"
+
+msgid "Name has a byte outside a-z 0-9 - _"
+msgstr "名称有一个字节不在 a-z 0-9 - _ 中"
+
+msgid "Name too long"
+msgstr "名称太长"
+
+msgid "Neither IPv4 nor IPv6"
+msgstr "非 IPv4 和 IPv6"
+
+msgid "No %s related logs yet!"
+msgstr "还没有 %s 相关的日志！"
+
+msgid "No policy is active."
+msgstr "无策略活跃。"
+
+msgid ""
+"No policy uses a file in %s yet. Enter a path like %s under Domain Files or "
+"Destination Address Files in a policy, the file is created with the first "
+"save here."
+msgstr ""
+
+msgid "No sets found - is the service running?"
+msgstr ""
+
+msgid "No shunt config found!"
+msgstr "未找到 shunt 配置！"
+
+msgid "Not UDP"
+msgstr "非 UDP"
+
+msgid "Not a response"
+msgstr "非响应"
+
+msgid "Not an address query"
+msgstr "非地址查询"
+
+msgid "Not exactly one question"
+msgstr "根本不是个问题"
+
+msgid ""
+"Nothing learned yet. The service fills these from its poll cycle and from "
+"observed DNS answers."
+msgstr "还没学到东西。服务从其轮询周期和观测到的 DNS 应答来填充这些。"
+
+msgid "Observed Devices"
+msgstr "观测到的设备"
+
+msgid ""
+"Only needed when the gateway discovered from netifd is wrong, and only for a "
+"policy with a single interface. Point to point interfaces need no gateway at "
+"all."
+msgstr ""
+"仅在从 netifd 发现的网关不正确时才需要，仅对于有单一接口的策略。点到点接口根"
+"本无需网关。"
+
+msgid ""
+"Open connections carrying this mark, from the conntrack table - running "
+"flows included, refreshed every 10 seconds."
+msgstr ""
+
+msgid "Overview"
+msgstr "概览"
+
+msgid ""
+"Packets that opened a connection to this address - not the volume "
+"transferred over it."
+msgstr ""
+
+msgid "Passive DNS Observer"
+msgstr "被动 DNS 观测程序"
+
+msgid "Policies"
+msgstr "策略"
+
+msgid "Policy"
+msgstr "策略"
+
+msgid "Policy %s, %s: %s"
+msgstr ""
+
+msgid ""
+"Policy based routing by mac, source, destination and domain. For further "
+"information please check the %s."
+msgstr "根据 mac、来源、目的地和域名的基于策略的路由。进一步信息请查看 %s。"
+
+msgid "Poll"
+msgstr "轮询"
+
+msgid "Poll Interval"
+msgstr "轮询间隔"
+
+msgid "Probe Targets"
+msgstr "探测目标"
+
+msgid "Processing Log"
+msgstr "正在处理日志"
+
+msgid "Protocols"
+msgstr "协议"
+
+msgid "Proxy Port"
+msgstr "代理端口"
+
+msgid ""
+"Read DNS answers as they pass the LAN device, whichever resolver produced "
+"them. Required for wildcard domains, which cannot be resolved ahead of time."
+msgstr ""
+"在 DNS 应答通过 LAN 设备时读取它们，不管这些应答由哪个解析器所产生。对于通配"
+"符域名是必需的，这类域名无法提前解析。"
+
+msgid "Record length does not fit the type"
+msgstr "记录长度和类型不符"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Refresh List Files"
+msgstr "刷新列表文件"
+
+msgid "Refresh failed: %s"
+msgstr "刷新失败：%s"
+
+msgid "Rejected settings"
+msgstr "被拒绝的设置"
+
+msgid "Reserved label type"
+msgstr "保留的标签类型"
+
+msgid "Restrict to tcp, udp or both. A port without a protocol covers both."
+msgstr "仅限 tcp、udp 或两者。没有协议的端口覆盖 tcp 和 udp。"
+
+msgid "Reverse path filtering is strict"
+msgstr "反向路径筛选为 strict"
+
+msgid "Route into a policy interface"
+msgstr "路由进策略接口"
+
+msgid ""
+"Route the selected traffic into the interface below, bypass it - a bypass "
+"policy marks nothing and exempts the traffic from every policy after it - or "
+"hand it to a transparent proxy on the router."
+msgstr ""
+"将所选的流量路由到下方接口中，绕过它——旁路策略什么也不标记并让流量豁免每一条"
+"在它后面的策略——或者将它交给该路由器上的一个透明代理。"
+
+msgid "Routes"
+msgstr "路由"
+
+msgid "Rules"
+msgstr "规则"
+
+msgid "Save & Restart"
+msgstr "保存并重启"
+
+msgid "Seconds between poll cycles."
+msgstr "轮询周期间隔（秒）。"
+
+msgid "Sent into the router, not an answer to a client"
+msgstr "发送进路由器，不是对客户端的应答"
+
+msgid "Service"
+msgstr "服务"
+
+msgid "Set Reporting"
+msgstr "集合报告"
+
+msgid ""
+"Set rp_filter to 2 on shunt's own policy interfaces, at start and when one "
+"comes up."
+msgstr ""
+"在启动时和 shunt 自己的策略接口即将出现时将该接口上的 rp_filter 设为 2。"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid ""
+"Should be at least twice the poll interval (%d), otherwise entries expire "
+"between cycles."
+msgstr "应至少是轮询间隔（%d）的两倍，不然条目在两个周期间过期。"
+
+msgid "Show all"
+msgstr ""
+
+msgid ""
+"Single ports or ranges like 8000-8080, ANDed with the addresses below. Ports "
+"alone select that traffic from every client."
+msgstr ""
+"单一端口或像 8000-8080 这样的区间，与下方的地址是 AND 关系。如果只有端口则选"
+"中来自每个客户端的流量。"
+
+msgid ""
+"Single ports or ranges, the port a connection is opened from. Not the "
+"replies of a server - see Inbound Connections for those."
+msgstr ""
+
+msgid "Source Addresses"
+msgstr "源地址"
+
+msgid "Source Devices"
+msgstr "源设备"
+
+msgid "Source MAC Addresses"
+msgstr "源 MAC 地址"
+
+msgid "Source Ports"
+msgstr ""
+
+msgid "Stop"
+msgstr "停止"
+
+msgid ""
+"Strict rp_filter will drop shunt's marked traffic on %s. Set rp_filter to 2 "
+"on the policy interface, enable rp_filter_manage to have shunt do it, or "
+"loosen it box-wide; see the README."
+msgstr ""
+"严格的 rp_filter 会丢弃 shunt 在 %s 上的标记流量。在策略接口上设置 rp_filter "
+"为 2，启用 rp_filter_manage 让 shunt 执行它，或者将它放宽到 box-wide；详见 "
+"README。"
+
+msgid "Table"
+msgstr "路由表"
+
+msgid ""
+"The LAN device the DNS answers cross on their way to the clients, normally "
+"br-lan. One entry per network segment, see the README."
+msgstr ""
+"DNS 应答的 LAN 设备，通常为 br-lan，在它们前往客户端的路上交叉。每个网络段一"
+"个条目，见 README。"
+
+msgid ""
+"The device or logical interface this policy routes into. A netifd name is "
+"resolved to its device; any other device name is used as entered. Several "
+"interfaces are used in order: new connections go to the first one that works "
+"and move to the next one when it goes down or, with probe targets set, stops "
+"answering; running connections stay where they started."
+msgstr ""
+"这个策略路由进的设备或逻辑接口。netifd 名称解析到其设备；任何其他设备名按输入"
+"的使用。按顺序使用几个接口：新连接前往第一个正常工作的接口，在其出现故障时移"
+"到下个接口或者在设置了探测目标情况下停止响应；运行中的连接留在它们启动的地"
+"方。"
+
+msgid ""
+"The domain and address files in %s that the policies use. One entry per "
+"line, # starts a comment, also behind an entry. The file is saved as typed, "
+"comments and blank lines included."
+msgstr ""
+
+msgid ""
+"The port the transparent proxy listens on, for tcp and udp. It must listen "
+"on loopback or on the wildcard address. Needs kmod-nft-tproxy."
+msgstr ""
+"对于 tcp 和 udp 协议，透明代理监听的端口。它必须监听回环或通配符地址。需要 "
+"kmod-nft-tproxy。"
+
+msgid ""
+"The same for IPv6: only when the discovered gateway is wrong, and only for a "
+"policy with a single interface."
+msgstr ""
+
+msgid "The syslog output, pre-filtered for messages related to: %s"
+msgstr "syslog 输出，已预过滤获取和下列内容相关的消息：%s"
+
+msgid ""
+"These entries are not used, everything else was applied. A policy that "
+"cannot work without them follows its fallback: with block its traffic is "
+"stopped."
+msgstr ""
+
+msgid "Too many answers"
+msgstr "回应太多"
+
+msgid "Too many stacked VLAN tags"
+msgstr "过多的堆叠 VLAN 标签"
+
+msgid ""
+"Traffic to networks the routing table already has a route for - your other "
+"subnets, your static routes - stays on the normal path instead of entering "
+"the policy interface. Turn this off only for a hermetic killswitch."
+msgstr ""
+"前往路由表已经有路由的网络的流量——你的其他子网，你的静态路由——待在正常路径上"
+"而不是进入策略接口。仅为密闭的 killswitch 关闭此选项。"
+
+msgid "Transparent proxy on the router"
+msgstr "路由器上的透明代理"
+
+msgid "Truncated response"
+msgstr "截断的响应"
+
+msgid "Unable to import %s: %s"
+msgstr ""
+
+msgid "Unable to read %s: %s"
+msgstr ""
+
+msgid "Unable to read the system log, neither logd nor logread is available."
+msgstr ""
+
+msgid "Unable to save %s: %s"
+msgstr ""
+
+msgid "Version"
+msgstr "版本"
+
+msgid ""
+"What new traffic does when the interface is down or, for a transparent "
+"proxy, when nothing listens on its port. Settings the service cannot use "
+"count as down."
+msgstr ""
+
+msgid ""
+"What the nftables Sets hold now. Hits count the packets that opened a "
+"connection, not the data sent over it, and restart with every refresh of an "
+"entry; a large Set shows the entries with the most hits first."
+msgstr ""
+
+msgid "across all policies"
+msgstr "所有策略"
+
+msgid "all policies"
+msgstr "所有策略"
+
+msgid "answers the health probes"
+msgstr "回应健康度探测"
+
+msgid "blocked"
+msgstr ""
+
+msgid "every client"
+msgstr ""
+
+msgid ""
+"example.com matches that name only, *.example.com matches its subdomains but "
+"not the apex - list both to cover both. A CDN name the domain points to by "
+"CNAME matches as well."
+msgstr ""
+
+msgid "exit code %d"
+msgstr ""
+
+msgid "in use"
+msgstr "使用中"
+
+msgid "inbound"
+msgstr ""
+
+msgid "interface"
+msgstr "接口"
+
+msgid "limit reached: %s"
+msgstr "达到了限制：%s"
+
+msgid "n/a"
+msgstr "n/a"
+
+msgid "no answer from the backend"
+msgstr "后端无回应"
+
+msgid "no answer to the health probes since %s"
+msgstr "自 %s 起没有回应健康度探测"
+
+msgid "no hits yet"
+msgstr ""
+
+msgid "not a regular file"
+msgstr ""
+
+msgid "not a text file"
+msgstr ""
+
+msgid "online documentation"
+msgstr "在线文档"
+
+msgid "policy interfaces answering the probes"
+msgstr "回应探测的策略接口"
+
+msgid "ruleset re-applied %d time(s)"
+msgstr "重新应用了 %d 次规则集"
+
+msgid "running, policy applied"
+msgstr "运行中，已应用策略"
+
+msgid "running, ruleset missing"
+msgstr ""
+
+msgid "shunt"
+msgstr "shunt"
+
+msgid "shunt is not running, the list files are read at its next start."
+msgstr ""
+
+msgid "stopped"
+msgstr "已停止"
+
+msgid "stopped, ruleset present"
+msgstr ""
+
+msgid "the directory %s does not exist"
+msgstr ""
+
+msgid "unavailable - ucode-mod-resolv missing"
+msgstr "不可用——没有 ucode-mod-resolv"
+
+msgid "wildcards are covered by the observer only"
+msgstr "通配符仅适用于观测程序"
+
+#~ msgid "%d pkt matched"
+#~ msgstr "匹配了 %d 个数据包"
+
+#~ msgid "(limit)"
+#~ msgstr "(限制)"
+
+#~ msgid "Address begins with …"
+#~ msgstr "地址开头为…"
+
+#~ msgid "Bytes routed"
+#~ msgstr "已路由的字节数"
+
+#~ msgid ""
+#~ "Ceiling in seconds for a learned address in its Set. An address learned "
+#~ "from a DNS answer expires with the TTL of that answer, clamped to the "
+#~ "range 60 to this value; a polled address uses this value. Keep it well "
+#~ "above the poll interval."
+#~ msgstr ""
+#~ "其集合中学到的地址的最长秒数。从 DNS 应答学到的地址随该应答的 TTL 而过期，"
+#~ "固定到这个值的 60 区间；轮询地址使用这个值。保持该值远高于轮询间隔。"
+
+#~ msgid "Client Selectors"
+#~ msgstr "客户端选择器"
+
+#~ msgid ""
+#~ "Files with one address or prefix per line, IPv4 and IPv6 mixed, for large "
+#~ "published ranges. A bare name lives under /tmp/shunt, an absolute path is "
+#~ "used as given. After the file changed, refresh below."
+#~ msgstr ""
+#~ "每行一个地址或前缀（IPv4 和 IPv6 混搭）的文件，用于大量已发布地址段。裸名"
+#~ "称位于 /tmp/shunt 目录下，绝对路径按给定的使用。文件更改后，在下方刷新。"
+
+#~ msgid ""
+#~ "Files with one domain pattern per line, for large or community-maintained "
+#~ "lists. A bare name lives under /tmp/shunt, an absolute path is used as "
+#~ "given. Entries from a file are learned by the DNS observer only, never "
+#~ "polled; after the file changed, refresh below."
+#~ msgstr ""
+#~ "每行一个域名模式的文件，用于大型列表或社区维护的列表。裸名称位于 /tmp/"
+#~ "shunt 目录下，绝对路径按给定的使用。来自文件的条目只被 DNS 观测程序学习，"
+#~ "永远不会被轮询；文件更改后，在下方刷新。"
+
+#~ msgid "Learned addresses (%d of %d shown)"
+#~ msgstr "学到的地址数（显示了 %d 个，共 %d 个）"
+
+#~ msgid "Learned addresses (%d)"
+#~ msgstr "学到的地址(%d)"
+
+#~ msgid "No client is selected, so every client is covered."
+#~ msgstr "未选中客户端，因此覆盖每一个客户端。"
+
+#~ msgid "No output"
+#~ msgstr "无输出"
+
+#~ msgid "Packets routed"
+#~ msgstr "已路由的数据包"
+
+#~ msgid "Static Destinations"
+#~ msgstr "静态目的地"
+
+#~ msgid ""
+#~ "These entries were skipped. Everything else was applied - a rejected "
+#~ "entry never takes the service down."
+#~ msgstr ""
+#~ "这些条目被跳过。应用了所有其他条目——被拒绝的条目永远不会让服务下线。"
+
+#~ msgid ""
+#~ "What new traffic does when the interface is down or, for a transparent "
+#~ "proxy, when nothing listens on its port."
+#~ msgstr "接口故障时或透明代理没有端口监听时，新流量做什么。"
+
+#~ msgid ""
+#~ "What the nftables Sets currently hold. Counters are reset whenever an "
+#~ "entry is refreshed, so they show recent activity, not a lifetime total. A "
+#~ "large Set is shown in part, the entries with the most traffic first - to "
+#~ "find one address in it, enter how it begins."
+#~ msgstr ""
+#~ "nftables 集合当前有的东西。刷新一个条目计数器就会重置，因此它们显示近期活"
+#~ "动，而不是生存时间内的总数。大的集合不会全部显示，优先显示流量最多的条目——"
+#~ "要在其中找到一个地址，请输入它如何开始。"
+
+#~ msgid ""
+#~ "example.com matches that name only, *.example.com matches its subdomains "
+#~ "but not the apex - list both to cover both."
+#~ msgstr ""
+#~ "example.com 只匹配 example.com。*.example.com 匹配其子域名但不匹配 "
+#~ "example.com，要涵盖子域名和 example.com 需要两个都列出。"
+
+#~ msgid "ruleset present, service not running"
+#~ msgstr "存在规则集，但服务没在运行"
+
+#~ msgid "running, but no ruleset in the kernel"
+#~ msgstr "运行中，但内核中没有规则集"
+
+#~ msgid ""
+#~ "Only needed when the gateway discovered from netifd is wrong. Point to "
+#~ "point interfaces need no gateway at all."
+#~ msgstr "仅在从 netifd 发现的网关错误时才需要。点到点接口根本不需要网关。"
+
+#~ msgid ""
+#~ "The device or logical interface this policy routes into. A netifd name is "
+#~ "resolved to its device; any other device name is used as entered."
+#~ msgstr ""
+#~ "这条策略路由进的设备或逻辑接口。netifd 名称解析到其设备；任何其他设备名用"
+#~ "作 entered。"
+
+#~ msgid ""
+#~ "What the nftables Sets currently hold. Counters are reset whenever an "
+#~ "entry is refreshed, so they show recent activity, not a lifetime total."
+#~ msgstr ""
+#~ "nftables 集合目前有什么。每当一个条目刷新时，计数器将重置，这样显示的是近"
+#~ "期活动，不是生存时间总数目。"
+
+#~ msgid "no answer to the health probes since %s - the fallback applies"
+#~ msgstr "自 %s 起没有对健康度探测的回应——应用了备选"

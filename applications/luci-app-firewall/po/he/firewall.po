@@ -1,0 +1,1168 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"PO-Revision-Date: 2026-12-04 17:21+0000\n"
+"Last-Translator: X-F1REBALL-X <x-f1reball-x@users.noreply.hosted.weblate.org>"
+"\n"
+"Language-Team: Hebrew <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsfirewall/he/>\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
+
+msgid ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+msgstr ""
+"%{src?%{dest?מועבר:נכנס}:יוצא} %{ipv6?%{ipv4?<var>IPv4</var> ו-<var>IPv6</"
+"var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, פרוטוקול %{proto#%{next?, }%"
+"{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP מסוגים %{item.types#%{next?, }<var>%{item}</var>}"
+"</span></var>:<var>%{item.name}</var>}}}%{mark?, סימון <var%{mark.inv? data-"
+"tooltip=\"התאם סימוני fwmark חוץ מ-%{mark.num}%{mark.mask? עם מסכה %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"החל מסכה %{mark.mask} על ערך "
+"fwmark לפני השוואה.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?<var data-"
+"tooltip=\"התאם סיווגי DSCP חוץ מ-%{dscp.num?:%{dscp.name}}\">%{dscp.val}</"
+"var>:<var>%{dscp.val}</var>}}%{helper?, עוזר %{helper.inv?<var data-"
+"tooltip=\"התאם כל עוזר חוץ מ-&quot;%{helper.name}&quot;\">%{helper.val}</"
+"var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+
+msgid "-- add IP --"
+msgstr "-- הוסף IP --"
+
+msgid "-- add MAC --"
+msgstr "-- הוסף MAC --"
+
+msgid "-- add MAC or MAC range --"
+msgstr ""
+
+msgid "0"
+msgstr "0"
+
+msgid "1024"
+msgstr "1024"
+
+msgid ""
+"<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"ACCEPT\">אשר</var> %{src?%{dest?העברה:כניסה}:יציאה}"
+
+msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
+msgstr "<var data-tooltip=\"ACCEPT\">מנע שכתוב מקור</var>"
+
+msgid ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"DNAT\">העבר</var> אל %{dest}%{dest_ip? IP <var>%{dest_ip}"
+"</var>}%{dest_port? פורט <var>%{dest_port}</var>}"
+
+msgid ""
+"<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+msgstr "<var data-tooltip=\"DROP\">השמט</var> %{src?%{dest?העברה:כניסה}:יציאה}"
+
+msgid ""
+"<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
+"</var>"
+msgstr ""
+"<var data-tooltip=\"DSCP\">הקצה סיווג</var> DSCP <var>%{set_dscp}</var>"
+
+msgid ""
+"<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+msgstr ""
+"<var data-tooltip=\"HELPER\">הקצה עוזר</var> conntrack <var%{helper_name? "
+"data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+
+msgid ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+msgstr ""
+"<var data-tooltip=\"MARK\">%{set_mark?הקצה:XOR}</var> סימון חומת אש <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+
+msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+msgstr "<var data-tooltip=\"MASQUERADE\">שכתב אוטומטית</var> את IP המקור"
+
+msgid ""
+"<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"NOTRACK\">אל תעקוב</var> %{src?%{dest?העברה:כניסה}:יציאה}"
+
+msgid ""
+"<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"REJECT\">דחה</var> %{src?%{dest?העברה:כניסה}:יציאה}"
+
+msgid ""
+"<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"SNAT\">שכתב קבוע</var> למקור %{snat_ip?IP <var>%{snat_ip}"
+"</var>} %{snat_port?פורט <var>%{snat_port}</var>}"
+
+msgid "A rewrite IP must be specified!"
+msgstr "יש לציין כתובת IP לשכתוב!"
+
+msgid "ACCEPT - Disable address rewriting"
+msgstr "ACCEPT - בטל שכתוב כתובות"
+
+msgid "Action"
+msgstr "פעולה"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone destination "
+"traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
+"traffic."
+msgstr ""
+"ארגומנטים גולמיים נוספים של <em>iptables</em> לסיווג תעבורת יעד של האזור, "
+"למשל <code>-p tcp --dport 443</code> כדי להתאים רק תעבורת HTTPS יוצאת."
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone source traffic, "
+"e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
+msgstr ""
+"ארגומנטים גולמיים נוספים של <em>iptables</em> לסיווג תעבורת מקור של האזור, "
+"למשל <code>-p tcp --sport 443</code> כדי להתאים רק תעבורת HTTPS נכנסת."
+
+msgid "Address family, Internal IP address must match"
+msgstr "אגד הכתובות והכתובת הפנימיות חייבות להתאים"
+
+msgid ""
+"Address family, source address, destination address, rewrite IP address must "
+"match"
+msgstr "משפחת הכתובות, כתובת המקור, כתובת היעד וכתובת השכתוב חייבות להתאים"
+
+msgid "Advanced Settings"
+msgstr "הגדרות מתקדמות"
+
+msgid "Allow \"invalid\" traffic"
+msgstr "אפשר תעבורה \"לא תקינה\""
+
+msgid "Allow forward from <em>source zones</em>:"
+msgstr "אפשר העברה מ<em>אזורי מקור</em>:"
+
+msgid "Allow forward to <em>destination zones</em>:"
+msgstr "אפשר העברה ל<em>אזורי יעד</em>:"
+
+msgid "Any"
+msgstr "כל"
+
+msgid "Any day"
+msgstr "כל יום"
+
+msgid ""
+"Apply a bitwise XOR of the given value and the existing mark value on "
+"established connections. Format is value[/mask]. If a mask is specified then "
+"those bits set in the mask are zeroed out."
+msgstr ""
+"החל XOR בין הערך שניתן לבין ערך הסימון הקיים על חיבורים פעילים. הפורמט הוא "
+"value[/mask]. אם צוינה מסכה, הביטים שמסומנים בה מאופסים."
+
+msgid "Apply the given DSCP class or value to established connections."
+msgstr "החל את מחלקת או ערך ה-DSCP שניתן על חיבורים פעילים."
+
+msgid "Assign the specified connection tracking helper to matched traffic."
+msgstr "הקצה את עוזר מעקב החיבורים שצוין לתעבורה שהותאמה."
+
+msgid "Automatic helper assignment"
+msgstr "הקצאת עוזר אוטומטית"
+
+msgid ""
+"Automatically assign conntrack helpers based on traffic protocol and port"
+msgstr "הקצה עוזרי conntrack אוטומטית לפי פרוטוקול ופורט"
+
+msgid "Comment"
+msgstr "תגובה"
+
+msgid "Conntrack Settings"
+msgstr "הגדרות Conntrack"
+
+msgid "Conntrack helpers"
+msgstr "עוזרי Conntrack"
+
+msgid "Contents have been saved."
+msgstr "התוכן נשמר."
+
+msgid "Continue"
+msgstr "המשך"
+
+msgid "Counters"
+msgstr "מונים"
+
+msgid "Covered devices"
+msgstr "התקנים כלולים"
+
+msgid "Covered networks"
+msgstr "רשתות כלולות"
+
+msgid "Covered subnets"
+msgstr "תתי רשתות כלולות"
+
+msgid "Custom Rules"
+msgstr "כללים מותאמים"
+
+msgid ""
+"Custom rules allow you to execute arbitrary iptables commands which are not "
+"otherwise covered by the firewall framework. The commands are executed after "
+"each firewall restart, right after the default ruleset has been loaded."
+msgstr ""
+"כללים מותאמים מאפשרים להריץ פקודות iptables חופשיות שלא נתמכות במסגרת חומת "
+"האש. הפקודות רצות אחרי כל הפעלה מחדש של חומת האש, מיד אחרי טעינת כללי ברירת "
+"המחדל."
+
+msgid "DSCP classification"
+msgstr "סיווג DSCP"
+
+msgid "DSCP mark"
+msgstr "סימון DSCP"
+
+msgid "DSCP mark required"
+msgstr "נדרש סימון DSCP"
+
+msgid "Destination address"
+msgstr "כתובת יעד"
+
+msgid "Destination port"
+msgstr "פתחת היעד"
+
+msgid "Destination zone"
+msgstr "אזור היעד"
+
+msgid "Device name"
+msgstr "שם המכשיר"
+
+msgid ""
+"Do not install extra rules to reject forwarded traffic with conntrack state "
+"<em>invalid</em>. This may be required for complex asymmetric route setups."
+msgstr ""
+"אל תתקין כללים נוספים לדחיית תעבורה מועברת במצב conntrack <em>invalid</em>. "
+"ייתכן שזה נדרש בהגדרות ניתוב אסימטריות מורכבות."
+
+msgid "Drop invalid packets"
+msgstr "השמט חבילות לא תקינות"
+
+msgid "Enable"
+msgstr "הפעלה"
+
+msgid "Enable NAT Loopback"
+msgstr "הפעל NAT Loopback"
+
+msgid "Enable SYN-flood protection"
+msgstr "הפעל הגנה מפני SYN-flood"
+
+msgid "Enable logging"
+msgstr "הפעל רישום"
+
+msgid ""
+"Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
+"outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
+"zone."
+msgstr ""
+"הפעל תרגום כתובות ופורטים IPv4 (NAT4 או NAPT4) לתעבורה יוצאת באזור הזה. בדרך "
+"כלל זה מופעל באזור <em>wan</em>."
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr ""
+"הפעל תרגום כתובות ופורטים IPv6 (NAT6 או NAPT6) לתעבורה יוצאת באזור הזה."
+
+msgid "Enabled"
+msgstr "פעילה"
+
+msgid "Enables packet and byte count tracking for the set."
+msgstr "מפעיל ספירת חבילות ובתים לקבוצה."
+
+msgid "Enter a MAC address or a range"
+msgstr ""
+
+msgid "Expecting: %s"
+msgstr "נדרש: %s"
+
+msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
+msgstr "בחירה מפורשת של עוזרי מעקב חיבורים מותרים לתעבורת האזור"
+
+msgid "External IP address"
+msgstr "כתובת IP חיצונית"
+
+msgid "External port"
+msgstr "פורט חיצוני"
+
+msgid "Extra arguments"
+msgstr "ארגומנטים נוספים"
+
+msgid "Extra destination arguments"
+msgstr "ארגומנטים נוספים ליעד"
+
+msgid "Extra iptables arguments"
+msgstr "ארגומנטים נוספים ל-iptables"
+
+msgid "Extra source arguments"
+msgstr "ארגומנטים נוספים למקור"
+
+msgid "Family"
+msgstr "משפחה"
+
+msgid "Firewall"
+msgstr "חומת אש"
+
+msgid "Firewall - Custom Rules"
+msgstr "חומת אש - כללים מותאמים"
+
+msgid "Firewall - IP sets"
+msgstr "חומת אש - קבוצות IP"
+
+msgid "Firewall - NAT Rules"
+msgstr "חומת אש - כללי NAT"
+
+msgid "Firewall - Port Forwards"
+msgstr "חומת אש - העברת פורטים"
+
+msgid "Firewall - Traffic Rules"
+msgstr "חומת אש - כללי תעבורה"
+
+msgid "Firewall - Zone Settings"
+msgstr "חומת אש - הגדרות אזורים"
+
+msgid "Firewall configuration migration"
+msgstr "העברת הגדרות חומת האש"
+
+msgid "Flow offloading type"
+msgstr "סוג האצת זרימה"
+
+msgctxt "firewall forward"
+msgid "Forward"
+msgstr "העברה"
+
+msgid ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+msgstr ""
+"מועבר %{ipv6?%{ipv4?<var>IPv4</var> ו-<var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, פרוטוקול %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, סימון <var%{mark.inv? data-tooltip=\"התאם סימוני fwmark חוץ "
+"מ-%{mark.num}%{mark.mask? עם מסכה %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"החל מסכה %{mark.mask} על ערך fwmark לפני השוואה.\"}}>%{mark.val}</"
+"var>}"
+
+msgid "Friday"
+msgstr "שישי"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"מ-%{src}%{src_device?, ממשק <var>%{src_device}</var>}%{src_ip?, IP %{src_ip#%"
+"{next?, }<var%{item.inv? data-tooltip=\"התאם כתובות IP חוץ מ-%{item.val}.\"}"
+">%{item.ival}</var>}}%{src_port?, פורט %{src_port#%{next?, }<var%{item.inv? "
+"data-tooltip=\"התאם פורטים חוץ מ-%{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"מ-%{src}%{src_device?, ממשק <var>%{src_device}</var>}%{src_ip?, IP %{src_ip#%"
+"{next?, }<var%{item.inv? data-tooltip=\"התאם כתובות IP חוץ מ-%{item.val}.\"}"
+">%{item.ival}</var>}}%{src_port?, פורט %{src_port#%{next?, }<var%{item.inv? "
+"data-tooltip=\"התאם פורטים חוץ מ-%{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-tooltip=\"התאם "
+"כתובות MAC חוץ מ-%{item.val}%{item.hint.name? שנקרא גם %{item.hint.name}}.\":"
+"%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+msgstr ""
+"מ-%{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"התאם "
+"כתובות IP חוץ מ-%{item.val}.\"}>%{item.ival}</var>}}%{src_port?, פורט %"
+"{src_port#%{next?, }<var%{item.inv? data-tooltip=\"התאם פורטים חוץ מ-%"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%"
+"{item.inv? data-tooltip=\"התאם כתובות MAC חוץ מ-%{item.val}%{item.hint.name? "
+"שנקרא גם %{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%"
+"{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid "General Settings"
+msgstr "הגדרות כלליות"
+
+msgid "Grant access to firewall configuration"
+msgstr "הענק גישה להגדרות חומת האש"
+
+msgid "Hardware based offloading for routing with/without NAT."
+msgstr "האצה בחומרה לניתוב עם או בלי NAT."
+
+msgid "Hardware flow offloading"
+msgstr "האצת זרימה בחומרה"
+
+msgid "IP (range)"
+msgstr "IP (טווח)"
+
+msgid "IP Sets"
+msgstr "IP Sets"
+
+msgid "IPs/Networks"
+msgstr "כתובות IP ורשתות"
+
+msgid "IPs/Networks/MACs"
+msgstr "כתובות IP, רשתות ו-MAC"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv4 Masquerading"
+msgstr "מיסוך IPv4"
+
+msgid "IPv4 and IPv6"
+msgstr "IPv4 ו-IPv6"
+
+msgid "IPv4 only"
+msgstr "IPv4 בלבד"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Masquerading"
+msgstr "מיסוך IPv6"
+
+msgid "IPv6 only"
+msgstr "IPv6 בלבד"
+
+msgid "Inbound device"
+msgstr "התקן נכנס"
+
+msgid "Include File"
+msgstr "קובץ הכללה"
+
+msgid ""
+"Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+msgstr ""
+"נכנס %{ipv6?%{ipv4?<var>IPv4</var> ו-<var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, פרוטוקול %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"מסוגים %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, סימון <var%{mark.inv? data-tooltip=\"התאם "
+"סימוני fwmark חוץ מ-%{mark.num}%{mark.mask? עם מסכה %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"החל מסכה %{mark.mask} על ערך fwmark לפני השוואה."
+"\"}}>%{mark.val}</var>}%{helper?, עוזר %{helper.inv?<var data-tooltip=\"התאם "
+"כל עוזר חוץ מ-&quot;%{helper.name}&quot;\">%{helper.val}</var>:<var data-"
+"tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+
+msgid "Initial Hash Size"
+msgstr "גודל Hash התחלתי"
+
+msgctxt "firewall input"
+msgid "Input"
+msgstr "כניסה"
+
+msgid "Internal IP address"
+msgstr "כתובת IP פנימית"
+
+msgid "Internal port"
+msgstr "פורט פנימי"
+
+msgid "Internal zone"
+msgstr "אזור פנימי"
+
+msgid "Intra zone forward"
+msgstr "העברה בתוך האזור"
+
+msgid "Invalid DSCP mark"
+msgstr "סימון DSCP לא תקין"
+
+msgid "Invalid limit value"
+msgstr "ערך הגבלה לא תקין"
+
+msgid "Invalid set name"
+msgstr "שם קבוצה לא תקין"
+
+msgid "Limit burst"
+msgstr "הגבלת פרץ"
+
+msgid "Limit log messages"
+msgstr "הגבל הודעות רישום"
+
+msgid "Limit matching"
+msgstr "הגבל התאמה"
+
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+
+msgid "Limited masquerading enabled"
+msgstr "מיסוך מוגבל מופעל"
+
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+
+msgid "Log matched packets on the selected tables to syslog."
+msgstr "רשום ב-syslog חבילות שהותאמו בטבלאות שנבחרו."
+
+msgid "Log matched packets to syslog."
+msgstr "רשום ב-syslog חבילות שהותאמו."
+
+msgid "Loopback source IP"
+msgstr "IP מקור ל-Loopback"
+
+msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
+msgstr "MASQUERADE - שכתב אוטומטית ל-IP של הממשק היוצא"
+
+msgid "MSS clamping"
+msgstr "הגבלת MSS"
+
+msgid "Match"
+msgstr "התאמה"
+
+msgid "Match DSCP"
+msgstr "התאם DSCP"
+
+msgid "Match ICMP type"
+msgstr "התאם סוג ICMP"
+
+msgid "Match device"
+msgstr "התאם התקן"
+
+msgid "Match forwarded traffic directed at the given IP address."
+msgstr "התאם תעבורה מועברת שמיועדת לכתובת ה-IP שניתנה."
+
+msgid ""
+"Match forwarded traffic directed at the given destination port or port range."
+msgstr "התאם תעבורה מועברת שמיועדת לפורט היעד או לטווח הפורטים שניתן."
+
+msgid "Match forwarded traffic from this IP or range."
+msgstr "התאם תעבורה מועברת מה-IP או מהטווח הזה."
+
+msgid ""
+"Match forwarded traffic originating from the given source port or port range."
+msgstr "התאם תעבורה מועברת שמגיעה מפורט המקור או מטווח הפורטים שניתן."
+
+msgid "Match helper"
+msgstr "התאם עוזר"
+
+msgid ""
+"Match incoming traffic directed at the given destination port or port range "
+"on this host"
+msgstr "התאם תעבורה נכנסת שמיועדת לפורט היעד או לטווח הפורטים שניתן במכשיר הזה"
+
+msgid "Match mark"
+msgstr "התאם סימון"
+
+msgid "Match traffic using the specified connection tracking helper."
+msgstr "התאם תעבורה לפי עוזר מעקב החיבורים שצוין."
+
+msgid "Matches a specific firewall mark or a range of different marks."
+msgstr "מתאים סימון חומת אש מסוים או טווח של סימונים."
+
+msgid "Matches forwarded traffic using the specified outbound network device."
+msgstr "מתאים תעבורה מועברת שיוצאת דרך התקן הרשת שצוין."
+
+msgid "Matches traffic carrying the specified DSCP marking."
+msgstr "מתאים תעבורה שנושאת את סימון ה-DSCP שצוין."
+
+msgid "Max Entries"
+msgstr "מקסימום רשומות"
+
+msgid "Max Length"
+msgstr "אורך מקסימלי"
+
+msgid ""
+"Maximum initial number of packets to match: this number gets recharged by "
+"one every time the limit specified above is not reached, up to this number."
+msgstr ""
+"מספר החבילות ההתחלתי המקסימלי להתאמה. המספר גדל באחד בכל פעם שלא מגיעים "
+"להגבלה שלמעלה, עד למספר הזה."
+
+msgid "Monday"
+msgstr "שני"
+
+msgid "Month Days"
+msgstr "ימים בחודש"
+
+msgid "NAT Rules"
+msgstr "כללי NAT"
+
+msgid ""
+"NAT rules allow fine grained control over the source IP to use for outbound "
+"or forwarded traffic."
+msgstr "כללי NAT מאפשרים שליטה מדויקת ב-IP המקור לתעבורה יוצאת או מועברת."
+
+msgid "Name"
+msgstr "שם"
+
+msgid "Netmask"
+msgstr "מסכת רשת"
+
+msgid "None"
+msgstr "אין"
+
+msgid "Not fully compatible with QoS/SQM."
+msgstr "לא תואם לגמרי ל-QoS ו-SQM."
+
+msgid "Only match incoming traffic directed at the given IP address."
+msgstr "התאם רק תעבורה נכנסת שמיועדת לכתובת ה-IP שניתנה."
+
+msgid "Only match incoming traffic from these MACs."
+msgstr "התאם רק תעבורה נכנסת מכתובות ה-MAC האלה."
+
+msgid "Only match incoming traffic from this IP or range."
+msgstr "התאם רק תעבורה נכנסת מה-IP או מהטווח הזה."
+
+msgid ""
+"Only match incoming traffic originating from the given source port or port "
+"range on the client host"
+msgstr ""
+"התאם רק תעבורה נכנסת שמגיעה מפורט המקור או מטווח הפורטים שניתן במכשיר הלקוח"
+
+msgid "Outbound device"
+msgstr "התקן יוצא"
+
+msgid "Outbound zone"
+msgstr "אזור יוצא"
+
+msgctxt "firewall output"
+msgid "Output"
+msgstr "יציאה"
+
+msgid "Packet Field Match"
+msgstr "התאמת שדות חבילה"
+
+msgid ""
+"Packet fields to match upon.<br />Syntax: <em>direction_datatype</em>. e.g.: "
+"<code>src_port, dest_net</code>.<br />Directions: <code>src, dst</code>. "
+"Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
+"optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
+msgstr ""
+"שדות החבילה להתאמה.<br />תחביר: <em>direction_datatype</em>. למשל: "
+"<code>src_port, dest_net</code>.<br />כיוונים: <code>src, dst</code>. סוגי "
+"נתונים: <code>ip, port, mac, net, set</code>.<br />קידומת הכיוון היא "
+"אופציונלית.<br />*הערה: סוג הנתונים <code>set</code> לא נתמך ב-fw4."
+
+msgid "Passes additional arguments to iptables. Use with care!"
+msgstr "מעביר ארגומנטים נוספים ל-iptables. להשתמש בזהירות!"
+
+msgid ""
+"Passing raw iptables arguments to source and destination traffic "
+"classification rules allows to match packets based on other criteria than "
+"interfaces or subnets. These options should be used with extreme care as "
+"invalid values could render the firewall ruleset broken, completely exposing "
+"all services."
+msgstr ""
+"העברת ארגומנטים גולמיים של iptables לכללי סיווג מקור ויעד מאפשרת להתאים "
+"חבילות לפי קריטריונים אחרים מלבד ממשקים או תתי רשתות. יש להשתמש באפשרויות "
+"האלה בזהירות רבה, כי ערכים לא תקינים יכולים לשבור את כללי חומת האש ולחשוף "
+"לגמרי את כל השירותים."
+
+msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
+msgstr "נתיב לקובץ של CIDR, תתי רשתות, כתובות IP וכו'.<br />"
+
+msgid "Port Forwards"
+msgstr "העברת פורטים"
+
+msgid ""
+"Port forwarding allows remote computers on the Internet to connect to a "
+"specific computer or service within the private LAN."
+msgstr ""
+"העברת פורטים מאפשרת למחשבים באינטרנט להתחבר למחשב או לשירות מסוים ברשת "
+"הפנימית."
+
+msgid "Port range"
+msgstr "טווח פורטים"
+
+msgid "Protocol"
+msgstr "פרוטוקול"
+
+msgid ""
+"Redirect matched incoming traffic to the given port on the internal host"
+msgstr "הפנה תעבורה נכנסת שהותאמה לפורט שניתן במכשיר הפנימי"
+
+msgid "Redirect matched incoming traffic to the specified internal host"
+msgstr "הפנה תעבורה נכנסת שהותאמה למכשיר הפנימי שצוין"
+
+msgid "Refer To External Set"
+msgstr "הפניה לקבוצה חיצונית"
+
+msgid "Reflection zones"
+msgstr "אזורי השתקפות"
+
+msgid "Requires hardware NAT support."
+msgstr "דורש תמיכה ב-NAT בחומרה."
+
+msgid "Restrict Masquerading to given destination subnets"
+msgstr "הגבל מיסוך לתתי רשתות היעד שניתנו"
+
+msgid "Restrict Masquerading to given source subnets"
+msgstr "הגבל מיסוך לתתי רשתות המקור שניתנו"
+
+msgid "Restrict to address family"
+msgstr "הגבל למשפחת כתובות"
+
+msgid "Rewrite IP address"
+msgstr "כתובת IP לשכתוב"
+
+msgid "Rewrite matched traffic to the specified source IP address."
+msgstr "שכתב תעבורה שהותאמה לכתובת IP המקור שצוינה."
+
+msgid "Rewrite matched traffic to the specified source port or port range."
+msgstr "שכתב תעבורה שהותאמה לפורט המקור או לטווח הפורטים שצוין."
+
+msgid "Rewrite port"
+msgstr "פורט לשכתוב"
+
+msgid "Routing/NAT Offloading"
+msgstr "האצת ניתוב ו-NAT"
+
+msgid "SNAT - Rewrite to specific source IP or port"
+msgstr "SNAT - שכתב ל-IP או פורט מקור מסוים"
+
+msgid "Saturday"
+msgstr "שבת"
+
+msgid "Set mark"
+msgstr "קבע סימון"
+
+msgid ""
+"Set the given mark value on established connections. Format is value[/mask]. "
+"If a mask is specified then only those bits set in the mask are modified."
+msgstr ""
+"קבע את ערך הסימון שניתן על חיבורים פעילים. הפורמט הוא value[/mask]. אם צוינה "
+"מסכה, רק הביטים שמסומנים בה משתנים."
+
+msgid "Software based offloading for routing/NAT."
+msgstr "האצה בתוכנה לניתוב ו-NAT."
+
+msgid "Software flow offloading"
+msgstr "האצת זרימה בתוכנה"
+
+msgid "Source IP address"
+msgstr "כתובת IP מקור"
+
+msgid "Source MAC address"
+msgstr "כתובת MAC מקור"
+
+msgid "Source MAC address (range)"
+msgstr ""
+
+msgid "Source address"
+msgstr "כתובת מקור"
+
+msgid "Source port"
+msgstr "פורט מקור"
+
+msgid "Source zone"
+msgstr "אזור מקור"
+
+msgid ""
+"Specifies whether to tie this traffic rule to a specific inbound or outbound "
+"network device."
+msgstr "קובע אם לקשר את כלל התעבורה הזה להתקן רשת נכנס או יוצא מסוים."
+
+msgid ""
+"Specifies whether to use the external or the internal IP address for "
+"reflected traffic."
+msgstr "קובע אם להשתמש בכתובת ה-IP החיצונית או הפנימית לתעבורה משתקפת."
+
+msgid "Start Date (yyyy-mm-dd)"
+msgstr "תאריך התחלה (yyyy-mm-dd)"
+
+msgid "Start Time (hh:mm:ss)"
+msgstr "שעת התחלה (hh:mm:ss)"
+
+msgid "Stop Date (yyyy-mm-dd)"
+msgstr "תאריך סיום (yyyy-mm-dd)"
+
+msgid "Stop Time (hh:mm:ss)"
+msgstr "שעת סיום (hh:mm:ss)"
+
+msgid "Storage Method"
+msgstr "שיטת אחסון"
+
+msgid "Sunday"
+msgstr "ראשון"
+
+msgid ""
+"The existing firewall configuration needs to be changed for LuCI to function "
+"properly."
+msgstr "צריך לשנות את הגדרות חומת האש הקיימות כדי ש-LuCI יעבוד כמו שצריך."
+
+msgid ""
+"The firewall creates zones over your network interfaces to control network "
+"traffic flow."
+msgstr "חומת האש יוצרת אזורים מעל ממשקי הרשת כדי לשלוט בזרימת התעבורה."
+
+msgid ""
+"The options below control the forwarding policies between this zone (%s) and "
+"other zones. <em>Destination zones</em> cover forwarded traffic "
+"<strong>originating from %q</strong>. <em>Source zones</em> match forwarded "
+"traffic from other zones <strong>targeted at %q</strong>. The forwarding "
+"rule is <em>unidirectional</em>, e.g. a forward from lan to wan does "
+"<em>not</em> imply a permission to forward from wan to lan as well."
+msgstr ""
+"האפשרויות למטה קובעות את מדיניות ההעברה בין האזור הזה (%s) לאזורים אחרים. "
+"<em>אזורי יעד</em> כוללים תעבורה מועברת <strong>שמגיעה מ-%q</strong>. "
+"<em>אזורי מקור</em> מתאימים תעבורה מועברת מאזורים אחרים <strong>שמיועדת "
+"ל-%q</strong>. כלל ההעברה הוא <em>חד כיווני</em>, למשל העברה מ-lan ל-wan "
+"<em>לא</em> מתירה גם העברה מ-wan ל-lan."
+
+msgid "The zone name is already used by another zone"
+msgstr ""
+
+msgid ""
+"This section defines common properties of %q. The <em>input</em> and "
+"<em>output</em> options set the default policies for traffic entering and "
+"leaving this zone while the <em>forward</em> option describes the policy for "
+"forwarded traffic between different networks within the zone. <em>Covered "
+"networks</em> specifies which available networks are members of this zone."
+msgstr ""
+"החלק הזה מגדיר מאפיינים כלליים של %q. האפשרויות <em>כניסה</em> ו<em>יציאה</"
+"em> קובעות את מדיניות ברירת המחדל לתעבורה שנכנסת לאזור ויוצאת ממנו, והאפשרות "
+"<em>העברה</em> קובעת את המדיניות לתעבורה מועברת בין רשתות שונות בתוך האזור. "
+"<em>רשתות כלולות</em> קובע אילו רשתות שייכות לאזור הזה."
+
+msgid "Thursday"
+msgstr "חמישי"
+
+msgid "Time Restrictions"
+msgstr "הגבלות זמן"
+
+msgid "Time in UTC"
+msgstr "זמן ב-UTC"
+
+msgid "Time restrictions are enabled for this rule"
+msgstr "הגבלות זמן מופעלות לכלל הזה"
+
+msgid "Timeout"
+msgstr "זמן קצוב"
+
+msgid ""
+"To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
+"%{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"אל %{dest}%{dest_device?, ממשק <var>%{dest_device}</var>}%{dest_ip?, IP %"
+"{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"התאם כתובות IP חוץ מ-%"
+"{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, פורט %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"התאם פורטים חוץ מ-%{item.val}.\"}>%{item.ival}"
+"</var>}}"
+
+msgid ""
+"To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"אל %{dest}%{dest_device?, דרך ממשק <var>%{dest_device}</var>}%{dest_ip?, IP %"
+"{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"התאם כתובות IP חוץ מ-%"
+"{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, פורט %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"התאם פורטים חוץ מ-%{item.val}.\"}>%{item.ival}"
+"</var>}}"
+
+msgid ""
+"To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"אל %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"התאם כתובות IP חוץ מ-%{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, פורט %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"התאם "
+"פורטים חוץ מ-%{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid "Tracking helper"
+msgstr "עוזר מעקב"
+
+msgid "Traffic Rules"
+msgstr "כללי תעבורה"
+
+msgid ""
+"Traffic rules define policies for packets travelling between different "
+"zones, for example to reject traffic between certain hosts or to open WAN "
+"ports on the router."
+msgstr ""
+"כללי תעבורה מגדירים מדיניות לחבילות שעוברות בין אזורים, למשל כדי לחסום "
+"תעבורה בין מכשירים מסוימים או לפתוח פורטים ב-WAN של הראוטר."
+
+msgid "Tuesday"
+msgstr "שלישי"
+
+msgid "Unable to save contents: %s"
+msgstr "לא ניתן לשמור את התוכן: %s"
+
+msgid ""
+"Unit: seconds. Default <code>0</code> means the entry is added permanently "
+"to the set.<br />Max: 2147483 seconds."
+msgstr ""
+"יחידה: שניות. ברירת המחדל <code>0</code> אומרת שהרשומה נוספת לקבוצה לצמיתות."
+"<br />מקסימום: 2147483 שניות."
+
+msgid "Unknown or not installed conntrack helper \"%s\""
+msgstr "עוזר conntrack לא מוכר או לא מותקן \"%s\""
+
+msgid "Unnamed NAT"
+msgstr "NAT ללא שם"
+
+msgid "Unnamed forward"
+msgstr "העברה ללא שם"
+
+msgid "Unnamed rule"
+msgstr "כלל ללא שם"
+
+msgid "Unnamed set"
+msgstr "קבוצה ללא שם"
+
+msgid "Unnamed zone"
+msgstr "אזור ללא שם"
+
+msgid "Unrecognized protocol"
+msgstr "פרוטוקול לא מוכר"
+
+msgid ""
+"Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
+"be converted to \"nat\" sections and the firewall will be restarted to apply "
+"the updated configuration."
+msgstr ""
+"בלחיצה על \"המשך\", חלקי \"redirect\" עם יעד \"SNAT\" יומרו לחלקי \"nat\", "
+"וחומת האש תופעל מחדש כדי להחיל את ההגדרות המעודכנות."
+
+msgid "Use external IP address"
+msgstr "השתמש בכתובת IP חיצונית"
+
+msgid "Use internal IP address"
+msgstr "השתמש בכתובת IP פנימית"
+
+msgid "Use ipset"
+msgstr "השתמש ב-ipset"
+
+msgid ""
+"Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
+"network devices."
+msgstr ""
+"השתמש באפשרות הזו כדי לסווג את תעבורת האזור לפי התקני רשת גולמיים שלא "
+"מנוהלים ב-<em>uci</em>."
+
+msgid ""
+"Use this option to classify zone traffic by source or destination subnet "
+"instead of networks or devices."
+msgstr ""
+"השתמש באפשרות הזו כדי לסווג את תעבורת האזור לפי תת רשת מקור או יעד במקום לפי "
+"רשתות או התקנים."
+
+msgid "Valid firewall mark required"
+msgstr "נדרש סימון חומת אש תקין"
+
+msgid "Wednesday"
+msgstr "רביעי"
+
+msgid "Week Days"
+msgstr "ימים בשבוע"
+
+msgid "XOR firewall mark"
+msgstr "XOR לסימון חומת אש"
+
+msgid "XOR mark"
+msgstr "סימון XOR"
+
+msgid "Your device does not run firewall4."
+msgstr "המכשיר שלך לא מריץ firewall4."
+
+msgid "Your device runs firewall4."
+msgstr "המכשיר שלך מריץ firewall4."
+
+msgid "Zone ⇒ Forwards"
+msgstr "אזור ⇒ העברות"
+
+msgid "Zones"
+msgstr "אזורים"
+
+msgid ""
+"Zones from which reflection rules shall be created. If unset, only the "
+"destination zone is used."
+msgstr ""
+"אזורים שמהם ייווצרו כללי השתקפות. אם לא מוגדר, נעשה שימוש רק באזור היעד."
+
+msgid "accept"
+msgstr "אשר"
+
+msgid "any"
+msgstr "כל"
+
+msgid "any zone"
+msgstr "כל אזור"
+
+msgid "any/all"
+msgstr "כל/הכל"
+
+msgid "apply firewall mark"
+msgstr "החל סימון חומת אש"
+
+msgid "assign conntrack helper"
+msgstr "הקצה עוזר conntrack"
+
+msgid "automatic"
+msgstr "אוטומטי"
+
+msgid "bitmap"
+msgstr "bitmap"
+
+msgid "bitmap is ipv4 only"
+msgstr "bitmap הוא IPv4 בלבד"
+
+msgid "day"
+msgstr "יום"
+
+msgid "dest_ip: Destination IP"
+msgstr "dest_ip: IP יעד"
+
+msgid "dest_mac: Destination MAC addr"
+msgstr "dest_mac: כתובת MAC יעד"
+
+msgid "dest_net: Destination (sub)net"
+msgstr "dest_net: (תת) רשת יעד"
+
+msgid "dest_port: Destination Port"
+msgstr "dest_port: פורט יעד"
+
+msgid "dest_set: Destination ipset*"
+msgstr "dest_set: ipset יעד*"
+
+msgid "do not rewrite"
+msgstr "אל תשכתב"
+
+msgid "don't track"
+msgstr "אל תעקוב"
+
+msgid "drop"
+msgstr "השמט"
+
+msgid ""
+"firewall4 supports referencing and creating IP sets to simplify matching of "
+"large address lists without the need to create one rule per item to match. "
+"Port ranges in ipsets are unsupported by firewall4.<br />"
+msgstr ""
+"firewall4 תומך ביצירה ובהפניה לקבוצות IP כדי לפשט התאמה של רשימות כתובות "
+"גדולות בלי ליצור כלל לכל פריט. טווחי פורטים ב-ipset לא נתמכים ב-firewall4."
+"<br />"
+
+msgid "fromport-toport"
+msgstr "fromport-toport"
+
+msgid "hash"
+msgstr "hash"
+
+msgid "hour"
+msgstr "שעה"
+
+msgid "ip: IP addr"
+msgstr "ip: כתובת IP"
+
+msgid "ip[/cidr]<br />"
+msgstr "ip[/cidr]<br />"
+
+msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
+msgstr "ip[/cidr]<br />לשימוש עם סוגי ההתאמה: <code>*_ip</code>."
+
+msgid "list"
+msgstr "list"
+
+msgid "mac: MAC addr"
+msgstr "mac: כתובת MAC"
+
+msgid "macaddr|ip[/cidr]<br />"
+msgstr "macaddr|ip[/cidr]<br />"
+
+msgid "minute"
+msgstr "דקה"
+
+msgid "net: (sub)net"
+msgstr "net: (תת) רשת"
+
+msgid "port: Port"
+msgstr "port: פורט"
+
+msgid "reject"
+msgstr "דחה"
+
+msgid "second"
+msgstr "שנייה"
+
+msgid "set: ipset*"
+msgstr "set: ipset*"
+
+msgid "src_Set: Source ipset*"
+msgstr "src_Set: ipset מקור*"
+
+msgid "src_ip: Source IP"
+msgstr "src_ip: IP מקור"
+
+msgid "src_mac: Source MAC addr"
+msgstr "src_mac: כתובת MAC מקור"
+
+msgid "src_net: Source (sub)net"
+msgstr "src_net: (תת) רשת מקור"
+
+msgid "src_port: Source Port"
+msgstr "src_port: פורט מקור"
+
+msgid "this device"
+msgstr "המכשיר הזה"
+
+msgid "this new zone"
+msgstr "האזור החדש הזה"
+
+msgid "unlimited"
+msgstr "ללא הגבלה"
+
+msgid "unspecified"
+msgstr "לא צוין"
+
+msgid "up to 65536 entries."
+msgstr "עד 65536 רשומות."
+
+msgid "valid firewall mark"
+msgstr "סימון חומת אש תקין"

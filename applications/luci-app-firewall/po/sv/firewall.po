@@ -1,0 +1,1249 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"PO-Revision-Date: 2026-11-16 06:43+0000\n"
+"Last-Translator: Kristoffer Grundström "
+"<umeaboy@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsfirewall/sv/>\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.12.dev0\n"
+
+msgid ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+msgstr ""
+"%{src?%{dest?Vidarebefordrad:Inkommande}:Utgående} %{ipv6?%{ipv4?<var>IPv4</"
+"var> och <var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, "
+"protokoll %{proto#%{next?, }%{item.types?<var class=\"cbi-tooltip-"
+"container\">%{item.name}<span class=\"cbi-tooltip\">ICMP med typer %"
+"{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%{item.name}</"
+"var>}}}%{mark?, markering <var%{mark.inv? data-tooltip=\"Matcha "
+"brandväggsmarkeringar utom %{mark.num}%{mark.mask? med mask %{mark.mask}}.\":"
+"%{mark.mask? data-tooltip=\"Maskera brandväggsmarkeringen med %{mark.mask} "
+"före jämförelse.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?<var data-"
+"tooltip=\"Matcha DSCP-klassificeringar utom %{dscp.num?:%{dscp.name}}\">%"
+"{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, hjälpare %{helper.inv?"
+"<var data-tooltip=\"Matcha alla hjälpare utom &quot;%{helper.name}&quot;\">%"
+"{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+
+msgid "-- add IP --"
+msgstr "-- lägg till IP-adress --"
+
+msgid "-- add MAC --"
+msgstr "-- lägg till MAC --"
+
+msgid "-- add MAC or MAC range --"
+msgstr ""
+
+msgid "0"
+msgstr "0"
+
+msgid "1024"
+msgstr "1024"
+
+msgid ""
+"<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"ACCEPT\">Acceptera</var> %{src?%{dest?"
+"forward:input}:output}"
+
+msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
+msgstr "<var data-tooltip=\"ACCEPT\">Förhindra omskrivning av källan</var>"
+
+msgid ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"DNAT\">Vidarebefordra</var> till %{dest}%{dest_ip? IP-"
+"adress <var>%{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+
+msgid ""
+"<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"DROP\">Släpp</var> %{src?%{dest?forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
+"</var>"
+msgstr ""
+"<var data-tooltip=\"DSCP\">Tilldela DSCP</var>-klassificering <var>%"
+"{set_dscp}</var>"
+
+msgid ""
+"<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+msgstr ""
+"<var data-tooltip=\"HELPER\">Tilldela conntrack</var>-hjälpare <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+
+msgid ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+msgstr ""
+"<var data-tooltip=\"MARK\">%{set_mark?Tilldela:XOR}</var> "
+"brandväggsmarkering <var>%{set_mark?:%{set_xmark}}</var>"
+
+msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+msgstr ""
+"<var data-tooltip=\"MASQUERADE\">Skriv om källans</var> IP-adress automatiskt"
+
+msgid ""
+"<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"NOTRACK\">Spåra inte</var> %{src?%{dest?"
+"forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"REJECT\">Neka</var> %{src?%{dest?forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"SNAT\">Skriv statiskt om</var> till källa %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+
+msgid "A rewrite IP must be specified!"
+msgstr "En IP-adress för omskrivning måste anges!"
+
+msgid "ACCEPT - Disable address rewriting"
+msgstr "ACCEPT - Inaktivera adressomskrivning"
+
+msgid "Action"
+msgstr "Åtgärd"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone destination "
+"traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
+"traffic."
+msgstr ""
+"Ytterligare råa <em>iptables</em>-argument för att klassificera zonens "
+"destinationstrafik, t.ex. <code>-p tcp --dport 443</code> för att endast "
+"matcha utgående HTTPS-trafik."
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone source traffic, "
+"e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
+msgstr ""
+"Ytterligare råa <em>iptables</em>-argument för att klassificera zonens "
+"källtrafik, t.ex. <code>-p tcp --sport 443</code> för att endast matcha "
+"inkommande HTTPS-trafik."
+
+msgid "Address family, Internal IP address must match"
+msgstr "Adressfamilj, intern IP-adress måste överensstämma"
+
+msgid ""
+"Address family, source address, destination address, rewrite IP address must "
+"match"
+msgstr ""
+"Adressfamilj, källadress, destinationsadress och IP-adress för omskrivning "
+"måste överensstämma"
+
+msgid "Advanced Settings"
+msgstr "Avancerade inställningar"
+
+msgid "Allow \"invalid\" traffic"
+msgstr "Tillåt \"ogiltig\" trafik"
+
+msgid "Allow forward from <em>source zones</em>:"
+msgstr "Tillåt vidarebefordran från <em>källzoner</em>:"
+
+msgid "Allow forward to <em>destination zones</em>:"
+msgstr "Tillåt vidarebefordran till <em>destinationszoner</em>:"
+
+msgid "Any"
+msgstr "Valfri"
+
+msgid "Any day"
+msgstr "Vilken dag som helst"
+
+msgid ""
+"Apply a bitwise XOR of the given value and the existing mark value on "
+"established connections. Format is value[/mask]. If a mask is specified then "
+"those bits set in the mask are zeroed out."
+msgstr ""
+"Tillämpa bitvis XOR mellan det angivna värdet och det befintliga "
+"markeringsvärdet på etablerade anslutningar. Formatet är värde[/mask]. Om en "
+"mask anges nollställs de bitar som är satta i masken."
+
+msgid "Apply the given DSCP class or value to established connections."
+msgstr ""
+"Tillämpa den angivna DSCP-klassen eller det angivna värdet på etablerade "
+"anslutningar."
+
+msgid "Assign the specified connection tracking helper to matched traffic."
+msgstr ""
+"Tilldela den angivna anslutningsspårningshjälparen till matchande trafik."
+
+msgid "Automatic helper assignment"
+msgstr "Automatisk tilldelning av hjälpare"
+
+msgid ""
+"Automatically assign conntrack helpers based on traffic protocol and port"
+msgstr ""
+"Tilldela conntrack-hjälpare automatiskt utifrån trafikprotokoll och port"
+
+msgid "Comment"
+msgstr "Kommentar"
+
+msgid "Conntrack Settings"
+msgstr "Inställningar för Conntrack"
+
+msgid "Conntrack helpers"
+msgstr "Conntrack-hjälpare"
+
+msgid "Contents have been saved."
+msgstr "Innehållet har sparats."
+
+msgid "Continue"
+msgstr "Fortsätt"
+
+msgid "Counters"
+msgstr "Räknare"
+
+msgid "Covered devices"
+msgstr "Täckta enheter"
+
+msgid "Covered networks"
+msgstr "Nätverk som omfattas"
+
+msgid "Covered subnets"
+msgstr "Subnät som omfattas"
+
+msgid "Custom Rules"
+msgstr "Anpassade regler"
+
+msgid ""
+"Custom rules allow you to execute arbitrary iptables commands which are not "
+"otherwise covered by the firewall framework. The commands are executed after "
+"each firewall restart, right after the default ruleset has been loaded."
+msgstr ""
+"Anpassade regler gör att du kan köra valfria iptables-kommandon som inte "
+"annars omfattas av brandväggsramverket. Kommandona körs efter varje omstart "
+"av brandväggen, direkt efter att standardregeluppsättningen har lästs in."
+
+msgid "DSCP classification"
+msgstr "DSCP-klassificering"
+
+msgid "DSCP mark"
+msgstr "DSCP-märkning"
+
+msgid "DSCP mark required"
+msgstr "DSCP-märkning obligatorisk"
+
+msgid "Destination address"
+msgstr "Destinationens adress"
+
+msgid "Destination port"
+msgstr "Destinationsport"
+
+msgid "Destination zone"
+msgstr "Destinationens zon"
+
+msgid "Device name"
+msgstr "Enhetsnamn"
+
+msgid ""
+"Do not install extra rules to reject forwarded traffic with conntrack state "
+"<em>invalid</em>. This may be required for complex asymmetric route setups."
+msgstr ""
+"Installera inte extra regler för att avvisa vidarebefordrad trafik med "
+"conntrack-tillståndet <em>invalid</em>. Detta kan krävas för komplexa "
+"asymmetriska routningskonfigurationer."
+
+msgid "Drop invalid packets"
+msgstr "Släpp ogiltiga paket"
+
+msgid "Enable"
+msgstr "Aktivera"
+
+msgid "Enable NAT Loopback"
+msgstr "Aktivera NAT Loopback"
+
+msgid "Enable SYN-flood protection"
+msgstr "Aktivera skydd mot SYN-flood"
+
+msgid "Enable logging"
+msgstr "Aktivera loggning"
+
+msgid ""
+"Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
+"outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
+"zone."
+msgstr ""
+"Aktivera IPv4-nätverksadress- och portöversättning (NAT4 eller NAPT4) för "
+"utgående trafik i den här zonen. Detta är vanligtvis aktiverat i <em>wan</"
+"em>-zonen."
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr ""
+"Aktivera IPv6-nätverksadress- och portöversättning (NAT6 eller NAPT6) för "
+"utgående trafik i den här zonen."
+
+msgid "Enabled"
+msgstr "Aktiverad"
+
+msgid "Enables packet and byte count tracking for the set."
+msgstr "Aktiverar spårning av antalet paket och byte för uppsättningen."
+
+msgid "Enter a MAC address or a range"
+msgstr ""
+
+msgid "Expecting: %s"
+msgstr "Förväntat: %s"
+
+msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
+msgstr ""
+"Väljer uttryckligen tillåtna anslutningsspårningshjälpare för zontrafik"
+
+msgid "External IP address"
+msgstr "Extern IP-adress"
+
+msgid "External port"
+msgstr "Extern port"
+
+msgid "Extra arguments"
+msgstr "Extra argument"
+
+msgid "Extra destination arguments"
+msgstr "Extra destinationsargument"
+
+msgid "Extra iptables arguments"
+msgstr "Extra iptables-argument"
+
+msgid "Extra source arguments"
+msgstr "Extra källargument"
+
+msgid "Family"
+msgstr "Familj"
+
+msgid "Firewall"
+msgstr "Brandvägg"
+
+msgid "Firewall - Custom Rules"
+msgstr "Brandvägg - Anpassade regler"
+
+msgid "Firewall - IP sets"
+msgstr "Brandvägg – IP-uppsättningar"
+
+msgid "Firewall - NAT Rules"
+msgstr "Brandvägg - NAT-regler"
+
+msgid "Firewall - Port Forwards"
+msgstr "Brandvägg – portvidarebefordringar"
+
+msgid "Firewall - Traffic Rules"
+msgstr "Brandvägg - Trafikregler"
+
+msgid "Firewall - Zone Settings"
+msgstr "Brandvägg - Zoninställningar"
+
+msgid "Firewall configuration migration"
+msgstr "Migrering av brandväggskonfiguration"
+
+msgid "Flow offloading type"
+msgstr "Typ av flödesavlastning"
+
+msgctxt "firewall forward"
+msgid "Forward"
+msgstr "Vidarebefordra"
+
+msgid ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+msgstr ""
+"Vidarebefordrad %{ipv6?%{ipv4?<var>IPv4</var> och <var>IPv6</var>:<var>IPv6</"
+"var>}:<var>IPv4</var>}%{proto?, protokoll %{proto#%{next?, }<var>%{item.name}"
+"</var>}}%{mark?, markering <var%{mark.inv? data-tooltip=\"Matcha "
+"brandväggsmarkeringar utom %{mark.num}%{mark.mask? med mask %{mark.mask}}.\":"
+"%{mark.mask? data-tooltip=\"Maskera brandväggsmarkeringen med %{mark.mask} "
+"före jämförelse.\"}}>%{mark.val}</var>}"
+
+msgid "Friday"
+msgstr "Fredag"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Från %{src}%{src_device?, gränssnitt <var>%{src_device}</var>}%{src_ip?, IP-"
+"adress %{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Matcha IP-adresser "
+"förutom %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Matcha portar förutom %{item.val}.\"}"
+">%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Från %{src}%{src_device?, gränssnitt <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Matcha IP-adresser utom %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Matcha portar utom %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Matcha MAC-adresser utom %{item.val}%{item.hint.name? även kallad %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+msgstr ""
+"Från %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Matcha IP-adresser utom %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Matcha "
+"portar utom %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Matcha MAC-adresser utom %{item.val}%"
+"{item.hint.name? även kallad %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid "General Settings"
+msgstr "Generella inställningar"
+
+msgid "Grant access to firewall configuration"
+msgstr "Tillåt åtkomst till brandväggskonfigurationen"
+
+msgid "Hardware based offloading for routing with/without NAT."
+msgstr "Maskinvarubaserad avlastning för routning med eller utan NAT."
+
+msgid "Hardware flow offloading"
+msgstr "Maskinvaruavlastning av flöden"
+
+msgid "IP (range)"
+msgstr "IP (intervall)"
+
+msgid "IP Sets"
+msgstr "IP-uppsättningar"
+
+msgid "IPs/Networks"
+msgstr "IP-adresser/nätverk"
+
+msgid "IPs/Networks/MACs"
+msgstr "IP-adresser/Nätverk/MAC-adresser"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv4 Masquerading"
+msgstr "IPv4-maskering"
+
+msgid "IPv4 and IPv6"
+msgstr "IPv4 och IPv6"
+
+msgid "IPv4 only"
+msgstr "Endast IPv4"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Masquerading"
+msgstr "IPv6-maskering"
+
+msgid "IPv6 only"
+msgstr "Endast IPv6"
+
+msgid "Inbound device"
+msgstr "Inkommande enhet"
+
+msgid "Include File"
+msgstr "Inkludera fil"
+
+msgid ""
+"Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+msgstr ""
+"Inkommande %{ipv6?%{ipv4?<var>IPv4</var> och <var>IPv6</var>:<var>IPv6</"
+"var>}:<var>IPv4</var>}%{proto?, protokoll %{proto#%{next?, }%{item.types?"
+"<var class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-"
+"tooltip\">ICMP med typer %{item.types#%{next?, }<var>%{item}</var>}</span></"
+"var>:<var>%{item.name}</var>}}}%{mark?, markering <var%{mark.inv? data-"
+"tooltip=\"Matcha brandväggsmarkeringar utom %{mark.num}%{mark.mask? med mask "
+"%{mark.mask}}.\":%{mark.mask? data-tooltip=\"Maskera brandväggsmarkeringen "
+"med %{mark.mask} före jämförelse.\"}}>%{mark.val}</var>}%{helper?, hjälpare %"
+"{helper.inv?<var data-tooltip=\"Matcha alla hjälpare utom &quot;%"
+"{helper.name}&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}"
+"\">%{helper.val}</var>}}"
+
+msgid "Initial Hash Size"
+msgstr "Ursprunglig hashstorlek"
+
+msgctxt "firewall input"
+msgid "Input"
+msgstr "Indata"
+
+msgid "Internal IP address"
+msgstr "Intern IP-adress"
+
+msgid "Internal port"
+msgstr "Intern port"
+
+msgid "Internal zone"
+msgstr "Intern zon"
+
+msgid "Intra zone forward"
+msgstr "Vidarebefordran inom zon"
+
+msgid "Invalid DSCP mark"
+msgstr "Ogiltig DSCP-markering"
+
+msgid "Invalid limit value"
+msgstr "Ogiltigt gränsvärde"
+
+msgid "Invalid set name"
+msgstr "Ogiltigt uppsättningsnamn"
+
+msgid "Limit burst"
+msgstr "Begränsa burst"
+
+msgid "Limit log messages"
+msgstr "Begränsa loggmeddelanden"
+
+msgid "Limit matching"
+msgstr "Begränsa matchning"
+
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+
+msgid "Limited masquerading enabled"
+msgstr "Begränsad maskering är aktiverad"
+
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+
+msgid "Log matched packets on the selected tables to syslog."
+msgstr "Logga matchande paket i de valda tabellerna till syslog."
+
+msgid "Log matched packets to syslog."
+msgstr "Logga matchande paket till syslog."
+
+msgid "Loopback source IP"
+msgstr "Käll-IP för loopback"
+
+msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
+msgstr ""
+"MASQUERADE – skriv automatiskt om till det utgående gränssnittets IP-adress"
+
+msgid "MSS clamping"
+msgstr "MSS-begränsning"
+
+msgid "Match"
+msgstr "Matcha"
+
+msgid "Match DSCP"
+msgstr "Matcha DSCP"
+
+msgid "Match ICMP type"
+msgstr "Matcha ICMP-typ"
+
+msgid "Match device"
+msgstr "Matcha enhet"
+
+msgid "Match forwarded traffic directed at the given IP address."
+msgstr ""
+"Matcha vidarebefordrad trafik som är riktad till den angivna IP-adressen."
+
+msgid ""
+"Match forwarded traffic directed at the given destination port or port range."
+msgstr ""
+"Matcha vidarebefordrad trafik som är riktad till den angivna "
+"destinationsporten eller portintervallet."
+
+msgid "Match forwarded traffic from this IP or range."
+msgstr ""
+"Matcha vidarebefordrad trafik från denna IP-adress eller detta intervall."
+
+msgid ""
+"Match forwarded traffic originating from the given source port or port range."
+msgstr ""
+"Matcha vidarebefordrad trafik som kommer från den angivna källporten eller "
+"källportintervallet."
+
+msgid "Match helper"
+msgstr "Matcha hjälpare"
+
+msgid ""
+"Match incoming traffic directed at the given destination port or port range "
+"on this host"
+msgstr ""
+"Matcha inkommande trafik som är riktad till den angivna destinationsporten "
+"eller portintervallet på den här värden"
+
+msgid "Match mark"
+msgstr "Matcha markering"
+
+msgid "Match traffic using the specified connection tracking helper."
+msgstr "Matcha trafik som använder den angivna anslutningsspårningshjälparen."
+
+msgid "Matches a specific firewall mark or a range of different marks."
+msgstr ""
+"Matchar en specifik brandväggsmarkering eller ett intervall av olika "
+"markeringar."
+
+msgid "Matches forwarded traffic using the specified outbound network device."
+msgstr ""
+"Matchar vidarebefordrad trafik som använder den angivna utgående "
+"nätverksenheten."
+
+msgid "Matches traffic carrying the specified DSCP marking."
+msgstr "Matchar trafik med den angivna DSCP-markeringen."
+
+msgid "Max Entries"
+msgstr "Högsta antal poster"
+
+msgid "Max Length"
+msgstr "Största längd"
+
+msgid ""
+"Maximum initial number of packets to match: this number gets recharged by "
+"one every time the limit specified above is not reached, up to this number."
+msgstr ""
+"Högsta initiala antal paket som ska matchas: värdet ökas med ett varje gång "
+"gränsen ovan inte nås, upp till detta antal."
+
+msgid "Monday"
+msgstr "Måndag"
+
+msgid "Month Days"
+msgstr "Dagar i månaden"
+
+msgid "NAT Rules"
+msgstr "NAT-regler"
+
+msgid ""
+"NAT rules allow fine grained control over the source IP to use for outbound "
+"or forwarded traffic."
+msgstr ""
+"NAT-regler ger detaljerad kontroll över vilken käll-IP-adress som ska "
+"användas för utgående eller vidarebefordrad trafik."
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Netmask"
+msgstr "Nätmask"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Not fully compatible with QoS/SQM."
+msgstr "Inte fullt kompatibel med QoS/SQM."
+
+msgid "Only match incoming traffic directed at the given IP address."
+msgstr ""
+"Matcha endast inkommande trafik som är riktad till den angivna IP-adressen."
+
+msgid "Only match incoming traffic from these MACs."
+msgstr "Matcha endast inkommande trafik från de här MAC-adresserna."
+
+msgid "Only match incoming traffic from this IP or range."
+msgstr ""
+"Matcha endast inkommande trafik från den här IP-adressen eller det här "
+"intervallet."
+
+msgid ""
+"Only match incoming traffic originating from the given source port or port "
+"range on the client host"
+msgstr ""
+"Matcha endast inkommande trafik som kommer från den angivna källporten eller "
+"källportintervallet på klientvärden"
+
+msgid "Outbound device"
+msgstr "Utgående enhet"
+
+msgid "Outbound zone"
+msgstr "Utgående zon"
+
+msgctxt "firewall output"
+msgid "Output"
+msgstr "Utdata"
+
+msgid "Packet Field Match"
+msgstr "Matchning av paketfält"
+
+msgid ""
+"Packet fields to match upon.<br />Syntax: <em>direction_datatype</em>. e.g.: "
+"<code>src_port, dest_net</code>.<br />Directions: <code>src, dst</code>. "
+"Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
+"optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
+msgstr ""
+"Paketfält att matcha mot.<br />Syntax: <em>riktning_datatyp</em>. t.ex.: "
+"<code>src_port, dest_net</code>.<br />Riktningar: <code>src, dst</code>. "
+"Datatyper: <code>ip, port, mac, net, set</code>.<br />Riktningsprefix är "
+"valfria.<br />*Obs! Datatypen <code>set</code> stöds inte i fw4."
+
+msgid "Passes additional arguments to iptables. Use with care!"
+msgstr "Skickar ytterligare argument till iptables. Använd med försiktighet!"
+
+msgid ""
+"Passing raw iptables arguments to source and destination traffic "
+"classification rules allows to match packets based on other criteria than "
+"interfaces or subnets. These options should be used with extreme care as "
+"invalid values could render the firewall ruleset broken, completely exposing "
+"all services."
+msgstr ""
+"Genom att skicka råa iptables-argument till klassificeringsregler för käll- "
+"och destinationstrafik kan paket matchas utifrån andra kriterier än "
+"gränssnitt eller undernät. Dessa alternativ bör användas med yttersta "
+"försiktighet eftersom ogiltiga värden kan göra brandväggsregeluppsättningen "
+"obrukbar och helt exponera alla tjänster."
+
+msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
+msgstr "Sökväg till fil med CIDR, undernät, värd-IP-adresser osv.<br />"
+
+msgid "Port Forwards"
+msgstr "Portvidarebefordringar"
+
+msgid ""
+"Port forwarding allows remote computers on the Internet to connect to a "
+"specific computer or service within the private LAN."
+msgstr ""
+"Portvidarebefordran gör det möjligt för fjärrdatorer på internet att ansluta "
+"till en viss dator eller tjänst i det privata LAN-nätverket."
+
+msgid "Port range"
+msgstr "Portintervall"
+
+msgid "Protocol"
+msgstr "Protokoll"
+
+msgid ""
+"Redirect matched incoming traffic to the given port on the internal host"
+msgstr ""
+"Omdirigera matchande inkommande trafik till den angivna porten på den "
+"interna värden"
+
+msgid "Redirect matched incoming traffic to the specified internal host"
+msgstr "Omdirigera matchande inkommande trafik till den angivna interna värden"
+
+msgid "Refer To External Set"
+msgstr "Referera till extern uppsättning"
+
+msgid "Reflection zones"
+msgstr "Reflektionszoner"
+
+msgid "Requires hardware NAT support."
+msgstr "Kräver hårdvarustöd för NAT."
+
+msgid "Restrict Masquerading to given destination subnets"
+msgstr "Begränsa maskering till angivna destinationsundernät"
+
+msgid "Restrict Masquerading to given source subnets"
+msgstr "Begränsa maskering till angivna källundernät"
+
+msgid "Restrict to address family"
+msgstr "Begränsa till adressfamilj"
+
+msgid "Rewrite IP address"
+msgstr "IP-adress för omskrivning"
+
+msgid "Rewrite matched traffic to the specified source IP address."
+msgstr "Skriv om matchande trafik till den angivna käll-IP-adressen."
+
+msgid "Rewrite matched traffic to the specified source port or port range."
+msgstr ""
+"Skriv om matchande trafik till den angivna källporten eller "
+"källportintervallet."
+
+msgid "Rewrite port"
+msgstr "Skriv om port"
+
+msgid "Routing/NAT Offloading"
+msgstr "Routnings-/NAT-avlastning"
+
+msgid "SNAT - Rewrite to specific source IP or port"
+msgstr "SNAT – skriv om till en specifik käll-IP-adress eller port"
+
+msgid "Saturday"
+msgstr "Lördag"
+
+msgid "Set mark"
+msgstr "Ange markering"
+
+msgid ""
+"Set the given mark value on established connections. Format is value[/mask]. "
+"If a mask is specified then only those bits set in the mask are modified."
+msgstr ""
+"Ange det angivna markeringsvärdet på etablerade anslutningar. Formatet är "
+"värde[/mask]. Om en mask anges ändras endast de bitar som är satta i masken."
+
+msgid "Software based offloading for routing/NAT."
+msgstr "Programvarubaserad avlastning för routning/NAT."
+
+msgid "Software flow offloading"
+msgstr "Programvaruavlastning av flöden"
+
+msgid "Source IP address"
+msgstr "Käll-IP-adress"
+
+msgid "Source MAC address"
+msgstr "Käll-MAC-adress"
+
+msgid "Source MAC address (range)"
+msgstr ""
+
+msgid "Source address"
+msgstr "Källadress"
+
+msgid "Source port"
+msgstr "Källport"
+
+msgid "Source zone"
+msgstr "Källzon"
+
+msgid ""
+"Specifies whether to tie this traffic rule to a specific inbound or outbound "
+"network device."
+msgstr ""
+"Anger om trafikregeln ska knytas till en viss inkommande eller utgående "
+"nätverksenhet."
+
+msgid ""
+"Specifies whether to use the external or the internal IP address for "
+"reflected traffic."
+msgstr ""
+"Anger om den externa eller interna IP-adressen ska användas för reflekterad "
+"trafik."
+
+msgid "Start Date (yyyy-mm-dd)"
+msgstr "Startdatum (åååå-mm-dd)"
+
+msgid "Start Time (hh:mm:ss)"
+msgstr "Starttid (tt:mm:ss)"
+
+msgid "Stop Date (yyyy-mm-dd)"
+msgstr "Slutdatum (åååå-mm-dd)"
+
+msgid "Stop Time (hh:mm:ss)"
+msgstr "Sluttid (tt:mm:ss)"
+
+msgid "Storage Method"
+msgstr "Lagringsmetod"
+
+msgid "Sunday"
+msgstr "Söndag"
+
+msgid ""
+"The existing firewall configuration needs to be changed for LuCI to function "
+"properly."
+msgstr ""
+"Den befintliga brandväggskonfigurationen måste ändras för att LuCI ska "
+"fungera korrekt."
+
+msgid ""
+"The firewall creates zones over your network interfaces to control network "
+"traffic flow."
+msgstr ""
+"Brandväggen skapar zoner över dina nätverksgränssnitt för att styra "
+"nätverkstrafikens flöde."
+
+msgid ""
+"The options below control the forwarding policies between this zone (%s) and "
+"other zones. <em>Destination zones</em> cover forwarded traffic "
+"<strong>originating from %q</strong>. <em>Source zones</em> match forwarded "
+"traffic from other zones <strong>targeted at %q</strong>. The forwarding "
+"rule is <em>unidirectional</em>, e.g. a forward from lan to wan does "
+"<em>not</em> imply a permission to forward from wan to lan as well."
+msgstr ""
+"Alternativen nedan styr vidarebefordringspolicyerna mellan den här zonen "
+"(%s) och andra zoner. <em>Destinationszoner</em> omfattar vidarebefordrad "
+"trafik <strong>som kommer från %q</strong>. <em>Källzoner</em> matchar "
+"vidarebefordrad trafik från andra zoner <strong>som är riktad till %q</"
+"strong>. Vidarebefordringsregeln är <em>enkelriktad</em>; en vidarebefordran "
+"från lan till wan innebär exempelvis <em>inte</em> att vidarebefordran från "
+"wan till lan också är tillåten."
+
+msgid "The zone name is already used by another zone"
+msgstr ""
+
+msgid ""
+"This section defines common properties of %q. The <em>input</em> and "
+"<em>output</em> options set the default policies for traffic entering and "
+"leaving this zone while the <em>forward</em> option describes the policy for "
+"forwarded traffic between different networks within the zone. <em>Covered "
+"networks</em> specifies which available networks are members of this zone."
+msgstr ""
+"Det här avsnittet definierar gemensamma egenskaper för %q. Alternativen "
+"<em>input</em> och <em>output</em> anger standardpolicyerna för trafik som "
+"går in i respektive ut ur zonen, medan alternativet <em>forward</em> "
+"beskriver policyn för vidarebefordrad trafik mellan olika nätverk inom "
+"zonen. <em>Omfattade nätverk</em> anger vilka tillgängliga nätverk som ingår "
+"i zonen."
+
+msgid "Thursday"
+msgstr "Torsdag"
+
+msgid "Time Restrictions"
+msgstr "Tidsbegränsningar"
+
+msgid "Time in UTC"
+msgstr "Tid enligt UTC"
+
+msgid "Time restrictions are enabled for this rule"
+msgstr "Tidsbegränsningar är aktiverade för den här regeln"
+
+msgid "Timeout"
+msgstr "tidsgräns"
+
+msgid ""
+"To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
+"%{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Till %{dest}%{dest_device?, gränssnitt <var>%{dest_device}</var>}%{dest_ip?, "
+"IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Matcha IP-adresser "
+"utom %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Matcha portar utom %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"Till %{dest}%{dest_device?, via gränssnitt <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Matcha IP-"
+"adresser utom %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Matcha portar utom %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"Till %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Matcha IP-adresser utom %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Matcha portar utom %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid "Tracking helper"
+msgstr "Spårningshjälpare"
+
+msgid "Traffic Rules"
+msgstr "Trafikregler"
+
+msgid ""
+"Traffic rules define policies for packets travelling between different "
+"zones, for example to reject traffic between certain hosts or to open WAN "
+"ports on the router."
+msgstr ""
+"Trafikregler definierar policyer för paket som färdas mellan olika zoner, "
+"exempelvis för att avvisa trafik mellan vissa värdar eller öppna WAN-portar "
+"på routern."
+
+msgid "Tuesday"
+msgstr "Tisdag"
+
+msgid "Unable to save contents: %s"
+msgstr "Det går inte att spara innehållet: %s"
+
+msgid ""
+"Unit: seconds. Default <code>0</code> means the entry is added permanently "
+"to the set.<br />Max: 2147483 seconds."
+msgstr ""
+"Enhet: sekunder. Standardvärdet <code>0</code> innebär att posten läggs till "
+"permanent i uppsättningen.<br />Max: 2147483 sekunder."
+
+msgid "Unknown or not installed conntrack helper \"%s\""
+msgstr "Okänd eller inte installerad conntrack-hjälpare ”%s”"
+
+msgid "Unnamed NAT"
+msgstr "NAT utan namn"
+
+msgid "Unnamed forward"
+msgstr "Namnlös vidarebefordran"
+
+msgid "Unnamed rule"
+msgstr "Regel utan namn"
+
+msgid "Unnamed set"
+msgstr "Namnlös uppsättning"
+
+msgid "Unnamed zone"
+msgstr "Zon utan namn"
+
+msgid "Unrecognized protocol"
+msgstr "Okänt protokoll"
+
+msgid ""
+"Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
+"be converted to \"nat\" sections and the firewall will be restarted to apply "
+"the updated configuration."
+msgstr ""
+"När du trycker på ”Fortsätt” konverteras ”redirect”-sektioner med målet "
+"”SNAT” till ”nat”-sektioner och brandväggen startas om för att tillämpa den "
+"uppdaterade konfigurationen."
+
+msgid "Use external IP address"
+msgstr "Använd extern IP-adress"
+
+msgid "Use internal IP address"
+msgstr "Använd intern IP-adress"
+
+msgid "Use ipset"
+msgstr "Använd ipset"
+
+msgid ""
+"Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
+"network devices."
+msgstr ""
+"Använd det här alternativet för att klassificera zontrafik efter råa "
+"nätverksenheter som inte hanteras av <em>uci</em>."
+
+msgid ""
+"Use this option to classify zone traffic by source or destination subnet "
+"instead of networks or devices."
+msgstr ""
+"Använd det här alternativet för att klassificera zontrafik efter käll- eller "
+"destinationsundernät i stället för nätverk eller enheter."
+
+msgid "Valid firewall mark required"
+msgstr "En giltig brandväggsmarkering krävs"
+
+msgid "Wednesday"
+msgstr "Onsdag"
+
+msgid "Week Days"
+msgstr "Veckodagar"
+
+msgid "XOR firewall mark"
+msgstr "XOR-brandväggsmarkering"
+
+msgid "XOR mark"
+msgstr "XOR-markering"
+
+msgid "Your device does not run firewall4."
+msgstr "Din enhet kör inte firewall4."
+
+msgid "Your device runs firewall4."
+msgstr "Din enhet kör firewall4."
+
+msgid "Zone ⇒ Forwards"
+msgstr "Zon ⇒ Vidarebefordringar"
+
+msgid "Zones"
+msgstr "Zoner"
+
+msgid ""
+"Zones from which reflection rules shall be created. If unset, only the "
+"destination zone is used."
+msgstr ""
+"Zoner som reflektionsregler ska skapas från. Om inget anges används endast "
+"destinationszonen."
+
+msgid "accept"
+msgstr "acceptera"
+
+msgid "any"
+msgstr "valfri"
+
+msgid "any zone"
+msgstr "valfri zon"
+
+msgid "any/all"
+msgstr "valfri/alla"
+
+msgid "apply firewall mark"
+msgstr "tillämpa brandväggsmarkering"
+
+msgid "assign conntrack helper"
+msgstr "tilldela conntrack-hjälpare"
+
+msgid "automatic"
+msgstr "automatiskt"
+
+msgid "bitmap"
+msgstr "bitkarta"
+
+msgid "bitmap is ipv4 only"
+msgstr "bitkarta stöder endast IPv4"
+
+msgid "day"
+msgstr "dag"
+
+msgid "dest_ip: Destination IP"
+msgstr "dest_ip: Destinations-IP"
+
+msgid "dest_mac: Destination MAC addr"
+msgstr "dest_mac: Destinations-MAC-adress"
+
+msgid "dest_net: Destination (sub)net"
+msgstr "dest_net: Destinations-(under)nät"
+
+msgid "dest_port: Destination Port"
+msgstr "dest_port: Destinationsport"
+
+msgid "dest_set: Destination ipset*"
+msgstr "dest_set: Destinations-ipset*"
+
+msgid "do not rewrite"
+msgstr "skriv inte om"
+
+msgid "don't track"
+msgstr "spåra inte"
+
+msgid "drop"
+msgstr "släpp"
+
+msgid ""
+"firewall4 supports referencing and creating IP sets to simplify matching of "
+"large address lists without the need to create one rule per item to match. "
+"Port ranges in ipsets are unsupported by firewall4.<br />"
+msgstr ""
+"firewall4 stöder referenser till och skapande av IP-uppsättningar för att "
+"förenkla matchning av stora adresslistor utan att en regel behöver skapas "
+"för varje post. Portintervall i ipset stöds inte av firewall4.<br />"
+
+msgid "fromport-toport"
+msgstr "frånport-tillport"
+
+msgid "hash"
+msgstr "hash"
+
+msgid "hour"
+msgstr "timme"
+
+msgid "ip: IP addr"
+msgstr "ip: IP-adress"
+
+msgid "ip[/cidr]<br />"
+msgstr "ip[/cidr]<br />"
+
+msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
+msgstr ""
+"ip[/cidr]<br />För användning med matchningsdatatyper: <code>*_ip</code>."
+
+msgid "list"
+msgstr "lista"
+
+msgid "mac: MAC addr"
+msgstr "mac: MAC-adress"
+
+msgid "macaddr|ip[/cidr]<br />"
+msgstr "macaddr|ip[/cidr]<br />"
+
+msgid "minute"
+msgstr "minut"
+
+msgid "net: (sub)net"
+msgstr "net: (under)nät"
+
+msgid "port: Port"
+msgstr "port: Port"
+
+msgid "reject"
+msgstr "avvisa"
+
+msgid "second"
+msgstr "sekund"
+
+msgid "set: ipset*"
+msgstr "set: ipset*"
+
+msgid "src_Set: Source ipset*"
+msgstr "src_Set: Käll-ipset*"
+
+msgid "src_ip: Source IP"
+msgstr "src_ip: Käll-IP"
+
+msgid "src_mac: Source MAC addr"
+msgstr "src_mac: Käll-MAC-adress"
+
+msgid "src_net: Source (sub)net"
+msgstr "src_net: Käll-(under)nät"
+
+msgid "src_port: Source Port"
+msgstr "src_port: Källport"
+
+msgid "this device"
+msgstr "den här enheten"
+
+msgid "this new zone"
+msgstr "den här nya zonen"
+
+msgid "unlimited"
+msgstr "obegränsad"
+
+msgid "unspecified"
+msgstr "ospecificerad"
+
+msgid "up to 65536 entries."
+msgstr "upp till 65536 poster."
+
+msgid "valid firewall mark"
+msgstr "giltig brandväggsmarkering"
+
+#~ msgid ""
+#~ "Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"
+#~ "var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+#~ msgstr ""
+#~ "Begränsa matchning till <var>%{limit.num}</var> paket per <var>%"
+#~ "{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+
+#~ msgid "Limits traffic matching to the specified rate."
+#~ msgstr "Begränsar matchande trafik till den angivna hastigheten."
+
+#~ msgid "Forward"
+#~ msgstr "Vidarebefordra"
+
+#~ msgid "Input"
+#~ msgstr "Inmatning"
+
+#~ msgid "Output"
+#~ msgstr "Utmatning"

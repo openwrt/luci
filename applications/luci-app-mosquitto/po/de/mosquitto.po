@@ -1,0 +1,342 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"PO-Revision-Date: 2026-03-23 18:10+0000\n"
+"Last-Translator: HerbJul <19JulianHerbst95@web.de>\n"
+"Language-Team: German <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsmosquitto/de/>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.17-dev\n"
+
+msgid "Allow anonymous connections"
+msgstr "Anonyme Verbindungen zulassen"
+
+msgid "Allow to connect without providing a username and password"
+msgstr "Verbinden ohne Angabe eines Benutzernamens und Passworts erlauben"
+
+msgid ""
+"Attempt to notify the local and remote broker of connection status, defaults "
+"to $SYS/broker/connections/&lt;clientid&gt;/state"
+msgstr ""
+"Versuchen, den lokalen und Remote-Broker über den Verbindungsstatus zu "
+"benachrichtigen, die Voreinstellung ist $SYS/broker/connections/"
+"&lt;clientidgt;/state"
+
+msgid "Automatic, but no restarts"
+msgstr "Automatisch, aber keine Neustarts"
+
+msgid "Automatic, but stopped when not used"
+msgstr "Automatisch, aber gestoppt, wenn nicht verwendet"
+
+msgid "Automatic, includes restarts"
+msgstr "Automatisch, enthält Neustarts"
+
+msgid "Autosave interval"
+msgstr "Intervall für automatisches Speichern"
+
+msgid "Autosave interval applies to change counts instead of time"
+msgstr ""
+"Intervall für automatisches Speichern gilt für Änderungsmenge statt Zeit"
+
+msgid "Autosave on changes"
+msgstr "Intervall für automatisches Speichern bei Änderungen"
+
+msgid "Bind Address"
+msgstr "angebundene Adresse"
+
+msgid "Bridge PSK"
+msgstr "Brücken-PSK"
+
+msgid "Bridge connection states should only be published locally"
+msgstr ""
+"Die Zustände der Brückenverbindungen sollten nur lokal veröffentlicht werden"
+
+msgid "Bridges"
+msgstr "Bridges"
+
+msgid "CA file path"
+msgstr "CA-Dateipfad"
+
+msgid "CA path to search"
+msgstr "CA Pfad zum Suchen"
+
+msgid "CRL to use if require_certificate is enabled"
+msgstr "Zu verwendende CRL, wenn need_certificate aktiviert ist"
+
+msgid "Ciphers control. Should match 'openssl ciphers' format"
+msgstr ""
+"Schlüsselkontrolle. Sollte mit dem Format von 'openssl ciphers' "
+"übereinstimmen"
+
+msgctxt "MQTT option: Clean Session"
+msgid "Clean session"
+msgstr ""
+
+msgid "Client expiration"
+msgstr "Client-Ablauf"
+
+msgid "Client id to use locally. Important when bridging to yourself"
+msgstr "Client ID zur lokalen Verwendung. Wichtig beim Bridging zu sich selbst"
+
+msgid "Client id to use on remote end of this bridge connection"
+msgstr "Client ID zur Verwendung am entfernten Ende dieser Bridge-Verbindung"
+
+msgid "Connection name"
+msgstr "Verbindungsname"
+
+msgid "Default"
+msgstr "Voreinstellung"
+
+msgid "Depends on your openssl version, empty to support all"
+msgstr "Abhängig von Ihrer Opensl-Version; leer, um alle zu unterstützen"
+
+msgid "Directory to search for CA files"
+msgstr "Verzeichnis zur Suche nach CA-Dateien"
+
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+msgid "Disallow remote access to this broker"
+msgstr "Fernzugriff auf diesen Broker deaktivieren"
+
+msgid "Enabled"
+msgstr "Aktiviert"
+
+msgid "Grant UCI access for luci-app-mosquitto"
+msgstr "UCI-Zugang für luci-app-mosquitto gewähren"
+
+msgid "How long to wait before disconnecting"
+msgstr "Wie lange warten, bevor getrennt wird"
+
+msgid "How long to wait before reconnecting"
+msgstr "Wie lange warten, bevor neu verbunden wird"
+
+msgid "How many messages to queue before restarting lazy bridge"
+msgstr ""
+"Wie viele Nachrichten gelöscht werden, bevor lazy bridge neu gestartet wird"
+
+msgid "How should this bridge be started"
+msgstr "Wie diese Bridge gestartet werden sollte"
+
+msgid "Identity for TLS-PSK"
+msgstr "Identität für TLS-PSK"
+
+msgid ""
+"If checked, mosquitto runs with a config generated from this page. If "
+"unchecked, mosquitto runs with the config in %s (and this page is ignored)."
+msgstr ""
+"Falls aktiviert, läuft mosquitto mit einer Konfiguration, die von dieser "
+"Seite erstellt wurde. (Alternativ direkt von UCI) Wenn nicht aktiviert, "
+"mosquitto läuft mit der Konfiguration in /etc/mosquitto/mosquitto.conf (und "
+"diese Seite wird ignoriert)."
+
+msgid "Keep-alive interval for this bridge"
+msgstr "Keep-alive-Intervall für diese Bridge"
+
+msgid "Key for TLS-PSK"
+msgstr "Schlüssel für TLS-PSK"
+
+msgid "Keyfile (PEM encoded)"
+msgstr "Schlüsseldatei (PEM-kodiert)"
+
+msgid "Limit for message allowed inflight"
+msgstr "Einschränkung der \"inflight\" erlaubten Nachrichten"
+
+msgid "Limit for message queue when offline"
+msgstr "Limit für Nachrichtenwarteschlange wenn offline"
+
+msgid "Limit for message queue when offline, zero to disable"
+msgstr "Limit für Nachrichtenwarteschlange wenn offline; Null zum deaktivieren"
+
+msgid "Listeners"
+msgstr "Lauscher"
+
+msgid "Log destination"
+msgstr "Logziel"
+
+msgid "MQTT"
+msgstr "MQTT"
+
+msgid "Max Inflight Messages"
+msgstr "Max. 'Inflight'-Nachrichten"
+
+msgid "Max Queued Bytes"
+msgstr "Max Bytes in Warteschlange"
+
+msgid "Max Queued Messages"
+msgstr "Max Nachrichten in Warteschlange"
+
+msgid "Mosquitto"
+msgstr "Mosquitto"
+
+msgid "Mosquitto MQTT Broker"
+msgstr "Mosquitto MQTT‐Broker"
+
+msgid ""
+"Note, only some of the available configuration files are supported at this "
+"stage. Use the checkbox below to use config generated by this page, or the "
+"stock mosquitto configuration file in %s."
+msgstr ""
+"Bitte beachten, es werden nur einige der verfügbaren Konfigurationsdateien "
+"in dieser Phase unterstützt. Verwenden Sie das Kontrollkästchen unten, um "
+"die Konfig, die von dieser Seite erzeugt wird, oder die Standard-mosquitto-"
+"Konfigurationsdatei in %s zu verwenden."
+
+msgid "Notifications local only"
+msgstr "Nur lokale Mitteilungen"
+
+msgid ""
+"Outbound bridges will still work, but this will make the primary listener "
+"only available from localhost"
+msgstr ""
+"Outbound-Brücken werden noch funktionieren, aber dies wird den primären "
+"Lauscher nur von localhost zur Verfügung stellen"
+
+msgid "PSK Bridge Identity"
+msgstr "PSK Bridge-Identät"
+
+msgid "PSK Hint to provide to connecting clients"
+msgstr "PSK Hinweis an sich verbindende Clients"
+
+msgid "Path to CA file"
+msgstr "Pfad zur CA-Datei"
+
+msgid "Path to PEM encoded keyfile"
+msgstr "Pfad zur PEM-kodierten Schlüsseldatei"
+
+msgid "Path to PEM encoded server certificate file"
+msgstr "Pfad zur PEM-kodierten Serverzertifikatsdatei"
+
+msgid "Path to persistent file"
+msgstr "Pfad zur persistenten Datei"
+
+msgid "Persistence"
+msgstr "Persistenz"
+
+msgid "Persistence enabled"
+msgstr "Persistenz aktiviert"
+
+msgid "Persistent file name"
+msgstr "Persistenter Dateiname"
+
+msgid "Persistent file path (with trailing/)"
+msgstr "Persistenter Dateipfad (mit angehängtem /)"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Protocol to use when listening"
+msgstr "Protokoll zum Lauschen"
+
+msgid "Remote password"
+msgstr "Entferntes Passwort"
+
+msgid "Remote username"
+msgstr "Entfernter Benutzername"
+
+msgid ""
+"Remove persistent clients if they haven't reconnected in this period, eg 6h, "
+"3d, 2w"
+msgstr ""
+"Entfernen von persistenten Clients, wenn sie in dieser Zeit nicht wieder "
+"verbunden sind, z.B. 6h, 3d, 2w"
+
+msgid "Require clients to present a certificate"
+msgstr "Von Clients verlangen, ein Zertifikat vorzulegen"
+
+msgid "Save persistence file after this many seconds or changes"
+msgstr ""
+"Speichern Sie die Persistenzdatei nach so vielen Sekunden oder nach "
+"Änderungen"
+
+msgid "Server certificate file (PEM encoded)"
+msgstr "Serverzertifikatsdatei (PEM-kodiert)"
+
+msgid "Set to zero to disable"
+msgstr "Auf Null setzen, um zu deaktivieren"
+
+msgid "Should persistence to disk be enabled at all"
+msgstr "Sollte die Persistenz aufs Laufwerk überhaupt aktiviert werden"
+
+msgid "TLS Version"
+msgstr "TLS-Version"
+
+msgid ""
+"The remote broker must support the same version of TLS for the connection to "
+"succeed."
+msgstr ""
+"Der Remote Broker muss die gleiche Version von TLS für die Verbindung "
+"unterstützen, um erfolgreich zu sein."
+
+msgid "Time in seconds between updates of the $SYS tree"
+msgstr "Zeit in Sekunden zwischen Updates des $SYS Baumes"
+
+msgid "Topic to use for local+remote remote for notifications."
+msgstr "Thema zu verwenden für local+remote remote für Benachrichtigungen."
+
+msgid "Use this LuCI configuration page"
+msgstr "Verwenden Sie diese LuCI-Konfigurationsseite"
+
+msgid "WebSockets"
+msgstr "WebSockets"
+
+msgid "You can configure additional listeners here"
+msgstr "Hier können Sie weitere Zuhörer konfigurieren"
+
+msgid "You can configure multiple bridge connections here"
+msgstr "Sie können hier mehrere Brückenverbindungen konfigurieren"
+
+msgid "You can have multiple, but 'none' will override all others"
+msgstr "Sie können mehrere haben, aber 'none' wird alle anderen überschreiben"
+
+msgid "address"
+msgstr "Adresse"
+
+msgid "address[:port] of remote broker"
+msgstr "Adresse[:Port] des Remote Brokers"
+
+msgid ""
+"attempt to notify the remote broker that this is a bridge, not all brokers "
+"support this."
+msgstr ""
+"versuchen, den Remote Broker zu benachrichtigen, dass dies eine Brücke ist, "
+"nicht alle Broker unterstützen dies."
+
+msgid "full topic string for mosquitto.conf, eg: 'power/# out 2'"
+msgstr ""
+"vollständige Themenzeichenkette für mosquitto.conf, z.b.: 'power/# out 2 '"
+
+msgid "http_dir to serve on websockets listeners"
+msgstr "http_dir auf Websockets-hörern"
+
+msgid "mosquitto - the %s MQTT messaging broker."
+msgstr "mosquitto - der %s MQTT-Messaging-Broker."
+
+msgid "notifications"
+msgstr "Mitteilungen"
+
+msgid "topic"
+msgstr "Topic"
+
+msgid "unique name for this bridge configuration"
+msgstr "einzigartiger Name für diese Brückenkonfiguration"
+
+#~ msgid "Clean session"
+#~ msgstr "Saubere Sitzung"
+
+#~ msgid ""
+#~ "mosquitto - the <a href='http://www.mosquitto.org'>blood thirsty</a> MQTT "
+#~ "messaging broker. Note, only some of the available configuration files "
+#~ "are supported at this stage. Use the checkbox below to use config "
+#~ "generated by this page, or the stock mosquitto configuration file in %s."
+#~ msgstr ""
+#~ "mosquitto - der <a href='http://www.mosquitto.org'>blutrünstige</a> MQTT-"
+#~ "Nachrichtenbroker. Beachten Sie, dass nur einige der verfügbaren "
+#~ "Konfigurationsdateien in dieser Phase unterstützt werden. Verwenden Sie "
+#~ "das Kontrollkästchen unten, um die Konfiguration, die von dieser Seite "
+#~ "erzeugt wird, oder die Standard mosquitto Konfigurationsdatei in %s zu "
+#~ "verwenden."

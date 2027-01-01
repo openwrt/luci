@@ -1,0 +1,120 @@
+'use strict';
+'require view';
+'require fs';
+'require ui';
+
+const localFile = '/etc/banip/banip.allowlist';
+let notMsg = false;
+
+/*
+	uhttpd limits ubus requests to 64 KB, file.write sends the data JSON-encoded
+	plus some RPC overhead - larger lists can't be saved and are not read at all
+*/
+const maxSize = 65536 - 1024;
+const jsonSize = (data) => new TextEncoder().encode(JSON.stringify(data)).length;
+let readOnly = false;
+
+/*
+	file state at load time, banIP may update the uplink entries in the background,
+	so the file is only written if it is still unchanged since then
+*/
+let loadStat = null;
+let loadErr = null;
+
+const resetScroll = () => {
+	document.body.scrollTop = document.documentElement.scrollTop = 0;
+};
+
+const sameStat = (a, b) => a && b && a.size === b.size && a.mtime === b.mtime;
+
+return view.extend({
+	load: function () {
+		loadStat = null;
+		loadErr = null;
+		return L.resolveDefault(fs.stat(localFile), null)
+			.then(function (stat) {
+				if (!stat) {
+					return fs.write(localFile, '').then(function () {
+						return fs.stat(localFile);
+					}).then(function (stat) {
+						loadStat = stat;
+						return '';
+					});
+				}
+				if (stat.size > maxSize) {
+					loadStat = stat;
+					return null;
+				}
+				return fs.read(localFile).then(function (content) {
+					loadStat = stat;
+					return content;
+				});
+			}).catch(function (e) {
+				loadErr = e;
+				return null;
+			});
+	},
+
+	render: function (content) {
+		readOnly = true;
+		if (loadErr) {
+			resetScroll();
+			ui.addNotification(null, E('p', _('Unable to read the allowlist: %s').format(loadErr.message)), 'error');
+		} else if ((loadStat && loadStat.size > maxSize) || jsonSize(content || '') > maxSize) {
+			resetScroll();
+			ui.addNotification(null, E('p', _('The allowlist exceeds the limit of LuCI (64 KB), modifications are only possible on the command line.')), 'error');
+		} else {
+			readOnly = false;
+		}
+		return E('div', { 'class': 'cbi-section cbi-section-descr' }, [
+			E('p', _('This is the local banIP allowlist that will permit certain MAC-, IP-addresses or domain names.<br /> \
+				<em><b>Please note:</b></em> add only exactly one MAC/IPv4/IPv6 address or domain name per line. Ranges in CIDR notation and MAC/IP-bindings are allowed.')),
+			E('textarea', {
+				'style': 'width: 100% !important; padding: 5px; font-family: monospace; margin-top: .4em',
+				'spellcheck': 'false',
+				'wrap': 'off',
+				'rows': 25,
+				'readonly': readOnly ? 'readonly' : null,
+				'input': function () { notMsg = false; }
+			}, [content || ''])
+		]);
+	},
+
+	handleSave: function (_ev) {
+		if (readOnly) {
+			return Promise.resolve();
+		}
+		const value = ((document.querySelector('textarea').value || '').trim().toLowerCase().replace(/\r\n?/g, '\n'));
+		if (jsonSize(value + "\n") > maxSize) {
+			resetScroll();
+			ui.addNotification(null, E('p', _('The allowlist exceeds the limit of LuCI (64 KB), modifications are only possible on the command line.')), 'error');
+			return Promise.resolve();
+		}
+		return L.resolveDefault(fs.stat(localFile), null)
+			.then(function (stat) {
+				if (!sameStat(stat, loadStat)) {
+					resetScroll();
+					ui.addNotification(null, E('p', _('The allowlist has been changed in the meantime, e.g. by the banIP uplink auto allowlist. Please reload the page and redo your modifications.')), 'error');
+					return;
+				}
+				return fs.write(localFile, value + "\n")
+					.then(function () {
+						return L.resolveDefault(fs.stat(localFile), null);
+					}).then(function (stat) {
+						loadStat = stat;
+						document.querySelector('textarea').value = value + "\n";
+						resetScroll();
+						if (!notMsg) {
+							notMsg = true;
+							ui.addNotification(null, E('p', _('Allowlist modifications have been saved, reload banIP that changes take effect.')), 'info');
+						}
+					});
+			}).catch(function (e) {
+				resetScroll();
+				ui.addNotification(null, E('p', _('Unable to save modifications: %s').format(e.message)), 'error');
+			});
+	},
+
+	handleSaveApply: null,
+	handleReset: null
+});

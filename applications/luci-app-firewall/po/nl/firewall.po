@@ -1,0 +1,1256 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2010-03-30 17:00+0200\n"
+"PO-Revision-Date: 2026-12-28 09:35+0000\n"
+"Last-Translator: Josef Schlehofer <pepes@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Dutch <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsfirewall/nl/>\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+msgstr ""
+"%{src?%{dest?Forwarded:Inkomend}:Uitgaand} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP met types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Overeenkomst fwmarks, behalve %{mark.num}%{mark.mask? met "
+"masker %{mark.mask}}.\":%{mark.mask? data-tooltip=\"Masker fwmark-waarde met "
+"%{mark.mask} voordat u het vergelijkt\"}}>%{mark.val}</var>}%{dscp?, DSCP %"
+"{dscp.inv?<var data-tooltip=\"Overeenkomst DSCP-classificaties behalve %"
+"{dscp.num?:%{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%"
+"{helper?, helper %{helper.inv?<var data-tooltip=\"Overeenkomst van elke "
+"helper, behalve&quot;%{helper.name}&quot;\">%{helper.val}</var>:<var data-"
+"tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+
+msgid "-- add IP --"
+msgstr "-- IP toevoegen --"
+
+msgid "-- add MAC --"
+msgstr "-- MAC toevoegen --"
+
+msgid "-- add MAC or MAC range --"
+msgstr ""
+
+msgid "0"
+msgstr "0"
+
+msgid "1024"
+msgstr "1024"
+
+msgid ""
+"<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"ACCEPT\">Accepteer</var> %{src?%{dest?"
+"forward:input}:output}"
+
+msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
+msgstr "<var data-tooltip=\"ACCEPT\">Voorkom overschrijven van bron</var>"
+
+msgid ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+
+msgid ""
+"<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"DROP\">Uitgang</var> %{src?%{dest?forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
+"</var>"
+msgstr ""
+"<var data-tooltip=\"DSCP\">Toewijzen DSCP</var> classificatie <var>%"
+"{set_dscp}</var>"
+
+msgid ""
+"<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+msgstr ""
+"<var data-tooltip=\"HELPER\">Geassocieerde tracking</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+
+msgid ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+msgstr ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> Firewall markering "
+"<var>%{set_mark?:%{set_xmark}}</var>"
+
+msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+msgstr ""
+"<var data-tooltip=\"MASQUERADE\">Automatisch herschrijven</var> bron IP"
+
+msgid ""
+"<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"NOTRACK\">Niet traceren</var> %{src?%{dest?"
+"forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"REJECT\">Afwijzen</var> %{src?%{dest?"
+"forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"SNAT\">Statisch herschrijven</var> naar bron %{snat_ip?"
+"IP <var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+
+msgid "A rewrite IP must be specified!"
+msgstr "Een herschrijf IP moet gespecificeerd worden!"
+
+msgid "ACCEPT - Disable address rewriting"
+msgstr "ACCEPTEREN - Herschrijven van adres uitschakelen"
+
+msgid "Action"
+msgstr "Actie"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone destination "
+"traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
+"traffic."
+msgstr ""
+"Extra ruwe <em>iptables</em> argumenten om zonebestemmingsverkeer te "
+"classificeren, bv. <code>-p tcp --dport 443</code> om alleen overeen te "
+"komen met uitgaand HTTPS-verkeer."
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone source traffic, "
+"e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
+msgstr ""
+"Extra ruwe <em>iptables</em> argumenten om zonebronverkeer te classificeren, "
+"bv. <code>-p tcp --sport 443</code> om alleen inkomend HTTPS-verkeer te "
+"matchen."
+
+msgid "Address family, Internal IP address must match"
+msgstr "Adres familie, het interne IP-adres moet overeenkomen met"
+
+msgid ""
+"Address family, source address, destination address, rewrite IP address must "
+"match"
+msgstr ""
+"Adres familie, bronadres, bestemmingsadres, herschreven IP-adres moeten "
+"overeenkomen"
+
+msgid "Advanced Settings"
+msgstr "Geavanceerde instellingen"
+
+msgid "Allow \"invalid\" traffic"
+msgstr "Laat \"ongeldig\" verkeer toe"
+
+msgid "Allow forward from <em>source zones</em>:"
+msgstr "Doorsturen vanuit <em>bronzones</em> toestaan:"
+
+msgid "Allow forward to <em>destination zones</em>:"
+msgstr "Doorsturen naar <em>bestemmingszones</em> toestaan:"
+
+msgid "Any"
+msgstr "Elke"
+
+msgid "Any day"
+msgstr "Elke dag"
+
+msgid ""
+"Apply a bitwise XOR of the given value and the existing mark value on "
+"established connections. Format is value[/mask]. If a mask is specified then "
+"those bits set in the mask are zeroed out."
+msgstr ""
+"Past een bitwise XOR toe van de gegeven waarde en de bestaande markeerwaarde "
+"op gevestigde verbindingen. Formaat is waarde[/masker]. Als een masker is "
+"opgegeven, worden de bits in het masker op nul gezet."
+
+msgid "Apply the given DSCP class or value to established connections."
+msgstr ""
+"Past de opgegeven DSCP-klasse of -waarde toe op tot stand gebrachte "
+"verbindingen."
+
+msgid "Assign the specified connection tracking helper to matched traffic."
+msgstr ""
+"Wijst de gespecificeerde helper voor het volgen van verbindingen toe aan "
+"gematcht verkeer."
+
+msgid "Automatic helper assignment"
+msgstr "Automatische helper opdracht"
+
+msgid ""
+"Automatically assign conntrack helpers based on traffic protocol and port"
+msgstr ""
+"Automatisch conntrack helpers toewijzen op basis van verkeersprotocol en "
+"poort"
+
+msgid "Comment"
+msgstr "Opmerking"
+
+msgid "Conntrack Settings"
+msgstr "Conntrack Instellingen"
+
+msgid "Conntrack helpers"
+msgstr "Conntrack helpers"
+
+msgid "Contents have been saved."
+msgstr "De inhoud is opgeslagen."
+
+msgid "Continue"
+msgstr "Doorgaan"
+
+msgid "Counters"
+msgstr "Tellers"
+
+msgid "Covered devices"
+msgstr "Gedekte apparaten"
+
+msgid "Covered networks"
+msgstr "Gedekte netwerken"
+
+msgid "Covered subnets"
+msgstr "Gedekte subnetten"
+
+msgid "Custom Rules"
+msgstr "Aangepaste regels"
+
+msgid ""
+"Custom rules allow you to execute arbitrary iptables commands which are not "
+"otherwise covered by the firewall framework. The commands are executed after "
+"each firewall restart, right after the default ruleset has been loaded."
+msgstr ""
+"Aangepaste regels laten u toe om willekeurige iptables-commando's uit te "
+"voeren die anders niet onder het firewall raamwerk vallen. De commando's "
+"worden uitgevoerd na elke herstart van de firewall, direct nadat de "
+"standaardregelset is geladen."
+
+msgid "DSCP classification"
+msgstr "DSCP classificatie"
+
+msgid "DSCP mark"
+msgstr "DSCP markering"
+
+msgid "DSCP mark required"
+msgstr "DSCP markering vereist"
+
+msgid "Destination address"
+msgstr "Bestemmings adres"
+
+msgid "Destination port"
+msgstr "Bestemmingspoort"
+
+msgid "Destination zone"
+msgstr "Bestemmingszone"
+
+msgid "Device name"
+msgstr "Naam apparaat"
+
+msgid ""
+"Do not install extra rules to reject forwarded traffic with conntrack state "
+"<em>invalid</em>. This may be required for complex asymmetric route setups."
+msgstr ""
+"Installeer geen extra regels om doorgestuurd verkeer met conntrackstatus "
+"<em>ongeldig</em> te weigeren. Dit kan nodig zijn voor complexe "
+"asymmetrische route-instellingen."
+
+msgid "Drop invalid packets"
+msgstr "Verwijder ongeldige pakketten"
+
+msgid "Enable"
+msgstr "Inschakelen"
+
+msgid "Enable NAT Loopback"
+msgstr "NAT Loopback inschakelen"
+
+msgid "Enable SYN-flood protection"
+msgstr "SYN-flood bescherming inschakelen"
+
+msgid "Enable logging"
+msgstr ""
+
+msgid ""
+"Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
+"outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
+"zone."
+msgstr ""
+"Netwerkadres- en poortvertaling IPv4 (NAT4 of NAPT4) inschakelen voor "
+"uitgaand verkeer in deze zone. Dit is meestal ingeschakeld in de zone "
+"<em>wan</em>."
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr ""
+"Netwerkadres- en poortvertaling IPv6 (NAT6 of NAPT6) inschakelen voor "
+"uitgaand verkeer op deze zone."
+
+msgid "Enabled"
+msgstr "Ingeschakeld"
+
+msgid "Enables packet and byte count tracking for the set."
+msgstr "Schakelt het telling bijhouden van pakketten en bytes voor de set in."
+
+msgid "Enter a MAC address or a range"
+msgstr ""
+
+msgid "Expecting: %s"
+msgstr "Verwacht: %s"
+
+msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
+msgstr "Kiest expliciet toegestane connectie tracking helpers voor zoneverkeer"
+
+msgid "External IP address"
+msgstr "Extern IP-adres"
+
+msgid "External port"
+msgstr "Externe poort"
+
+msgid "Extra arguments"
+msgstr "Extra argumenten"
+
+msgid "Extra destination arguments"
+msgstr "Extra bestemmingsargumenten"
+
+msgid "Extra iptables arguments"
+msgstr "Extra iptables argumenten"
+
+msgid "Extra source arguments"
+msgstr "Extra bron argumenten"
+
+msgid "Family"
+msgstr "Familie"
+
+msgid "Firewall"
+msgstr "Firewall"
+
+msgid "Firewall - Custom Rules"
+msgstr "Firewall - Aangepaste regels"
+
+msgid "Firewall - IP sets"
+msgstr "Firewall - IP sets"
+
+msgid "Firewall - NAT Rules"
+msgstr "Firewall - NAT-regels"
+
+msgid "Firewall - Port Forwards"
+msgstr "Firewall - Poort doorsturen"
+
+msgid "Firewall - Traffic Rules"
+msgstr "Firewall - Verkeersregels"
+
+msgid "Firewall - Zone Settings"
+msgstr "Firewall - Zone-instellingen"
+
+msgid "Firewall configuration migration"
+msgstr "Migratie van firewallconfiguratie"
+
+msgid "Flow offloading type"
+msgstr ""
+
+msgctxt "firewall forward"
+msgid "Forward"
+msgstr ""
+
+msgid ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+msgstr ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> en <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Overeenkomst fwmarks, "
+"behalve %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Masker fwmark-waarde met %{mark.mask} voordat u het vergelijkt.\"}}"
+">%{mark.val}</var>}"
+
+msgid "Friday"
+msgstr "Vrijdag"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Van %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Overeenkomst IP-adressen "
+"behalve %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, poort %{src_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Overeenkomst poorten behalve %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Van %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Overeenkomst ip adres "
+"behalve %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, poort %{src_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Overeenkomst poorten behalve %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%"
+"{item.inv? data-tooltip=\"Overeenkomst MACs behalve %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+msgstr ""
+"Van %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Overeenkomst IP adressen, behalve %{item.val}.\"}>%{item.ival}</"
+"var>}}%{src_port?, poort %{src_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Overeenkomst poorten, behalve %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Overeenkomst MACs, behalve %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+
+msgid "General Settings"
+msgstr "Algemene instellingen"
+
+msgid "Grant access to firewall configuration"
+msgstr "Toegang verlenen tot firewallconfiguratie"
+
+msgid "Hardware based offloading for routing with/without NAT."
+msgstr ""
+
+msgid "Hardware flow offloading"
+msgstr "Hardware stroom ontlasten"
+
+msgid "IP (range)"
+msgstr "IP (bereik)"
+
+msgid "IP Sets"
+msgstr "IP-sets"
+
+msgid "IPs/Networks"
+msgstr "IP's/netwerken"
+
+msgid "IPs/Networks/MACs"
+msgstr "IP's/Netwerken/MAC's"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv4 Masquerading"
+msgstr "Gemaskerd"
+
+msgid "IPv4 and IPv6"
+msgstr "IPv4 en IPv6"
+
+msgid "IPv4 only"
+msgstr "Alleen IPv4"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Masquerading"
+msgstr "IPv6-maskering"
+
+msgid "IPv6 only"
+msgstr "Alleen IPv6"
+
+msgid "Inbound device"
+msgstr "Inkomend apparaat"
+
+msgid "Include File"
+msgstr "Inclusief bestand"
+
+msgid ""
+"Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+msgstr ""
+"Inkomend %{ipv6?%{ipv4?<var>IPv4</var> en <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"met types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-"
+"tooltip=\"Overeenkomst fwmarks, behalve %{mark.num}%{mark.mask? met masker %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Masker fwmark-waarde met %"
+"{mark.mask} voordat u het vergelijkt.\"}}>%{mark.val}</var>}%{helper?, "
+"helper %{helper.inv?<var data-tooltip=\"Overeenkomst van elke helper, "
+"behalve &quot;%{helper.name}&quot;\">%{helper.val}</var>:<var data-"
+"tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+
+msgid "Initial Hash Size"
+msgstr "Initiële hashgrootte"
+
+msgctxt "firewall input"
+msgid "Input"
+msgstr ""
+
+msgid "Internal IP address"
+msgstr "Intern IP-adres"
+
+msgid "Internal port"
+msgstr "Interne poort"
+
+msgid "Internal zone"
+msgstr "Interne zone"
+
+msgid "Intra zone forward"
+msgstr ""
+
+msgid "Invalid DSCP mark"
+msgstr "Ongeldige DSCP-markering"
+
+msgid "Invalid limit value"
+msgstr "Ongeldige grenswaarde"
+
+msgid "Invalid set name"
+msgstr ""
+
+msgid "Limit burst"
+msgstr "Beperk burst"
+
+msgid "Limit log messages"
+msgstr "Logboekberichten beperken"
+
+msgid "Limit matching"
+msgstr "Beperk het matchen"
+
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+
+msgid "Limited masquerading enabled"
+msgstr "Beperkte maskering ingeschakeld"
+
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+
+msgid "Log matched packets on the selected tables to syslog."
+msgstr ""
+
+msgid "Log matched packets to syslog."
+msgstr ""
+
+msgid "Loopback source IP"
+msgstr "Loopback-bron-IP"
+
+msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
+msgstr "MASQUERADE - Automatisch herschrijven naar uitgaande interface IP"
+
+msgid "MSS clamping"
+msgstr "MSS klemmen"
+
+msgid "Match"
+msgstr "Overeenkomst"
+
+msgid "Match DSCP"
+msgstr "DSCP overeenkomst"
+
+msgid "Match ICMP type"
+msgstr "ICMP-type overeenkomst"
+
+msgid "Match device"
+msgstr "Apparaat overeenkomst"
+
+msgid "Match forwarded traffic directed at the given IP address."
+msgstr "Match doorgestuurd verkeer gericht op het opgegeven IP-adres."
+
+msgid ""
+"Match forwarded traffic directed at the given destination port or port range."
+msgstr ""
+"Match doorgestuurd verkeer dat is gericht op de opgegeven bestemmingspoort "
+"of poortbereik."
+
+msgid "Match forwarded traffic from this IP or range."
+msgstr "Match doorgestuurd verkeer van dit IP-adres of bereik."
+
+msgid ""
+"Match forwarded traffic originating from the given source port or port range."
+msgstr ""
+"Match doorgestuurd verkeer afkomstig van de opgegeven bronpoort of "
+"poortbereik."
+
+msgid "Match helper"
+msgstr "Match helper"
+
+msgid ""
+"Match incoming traffic directed at the given destination port or port range "
+"on this host"
+msgstr ""
+"Binnenkomend verkeer afstemmen dat is gericht op de opgegeven "
+"bestemmingspoort of het opgegeven poortbereik op deze host"
+
+msgid "Match mark"
+msgstr "Markering overeenkomst"
+
+msgid "Match traffic using the specified connection tracking helper."
+msgstr ""
+"Match verkeer met behulp van de opgegeven helper voor het bijhouden van "
+"verbindingen."
+
+msgid "Matches a specific firewall mark or a range of different marks."
+msgstr ""
+"Komt overeen met een specifieke firewallmarkering of een reeks verschillende "
+"markeringen."
+
+msgid "Matches forwarded traffic using the specified outbound network device."
+msgstr ""
+"Komt overeen met doorgestuurd verkeer met behulp van het opgegeven uitgaande "
+"netwerkapparaat."
+
+msgid "Matches traffic carrying the specified DSCP marking."
+msgstr "Komt overeen met verkeer met de opgegeven DSCP-markering."
+
+msgid "Max Entries"
+msgstr "Max inzendingen"
+
+msgid "Max Length"
+msgstr "Max lengte"
+
+msgid ""
+"Maximum initial number of packets to match: this number gets recharged by "
+"one every time the limit specified above is not reached, up to this number."
+msgstr ""
+"Maximum aanvankelijk aantal te matchen pakketten: dit aantal wordt elke keer "
+"dat de hierboven gespecificeerde limiet niet wordt bereikt met één "
+"aangevuld, tot dit aantal."
+
+msgid "Monday"
+msgstr "Maandag"
+
+msgid "Month Days"
+msgstr "Maand Dagen"
+
+msgid "NAT Rules"
+msgstr "NAT-regels"
+
+msgid ""
+"NAT rules allow fine grained control over the source IP to use for outbound "
+"or forwarded traffic."
+msgstr ""
+"NAT-regels bieden een gedetailleerde controle over het bron-IP-adres dat "
+"moet worden gebruikt voor uitgaand of doorgestuurd verkeer."
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Netmask"
+msgstr "Netmasker"
+
+msgid "None"
+msgstr ""
+
+msgid "Not fully compatible with QoS/SQM."
+msgstr "Niet volledig compatibel met QoS/SQM."
+
+msgid "Only match incoming traffic directed at the given IP address."
+msgstr ""
+"Pas alleen binnenkomend verkeer toe dat naar het opgegeven IP-adres wordt "
+"geleid."
+
+msgid "Only match incoming traffic from these MACs."
+msgstr "Alleen binnenkomend verkeer van deze MAC's matchen."
+
+msgid "Only match incoming traffic from this IP or range."
+msgstr "Match alleen binnenkomend verkeer van dit IP of bereik."
+
+msgid ""
+"Only match incoming traffic originating from the given source port or port "
+"range on the client host"
+msgstr ""
+"Pas alleen binnenkomend verkeer toe dat afkomstig is van de opgegeven "
+"bronpoort of poortbereik op de clienthost"
+
+msgid "Outbound device"
+msgstr "Uitgaand apparaat"
+
+msgid "Outbound zone"
+msgstr "Uitgaande zone"
+
+msgctxt "firewall output"
+msgid "Output"
+msgstr ""
+
+msgid "Packet Field Match"
+msgstr "Pakket veld matchen"
+
+msgid ""
+"Packet fields to match upon.<br />Syntax: <em>direction_datatype</em>. e.g.: "
+"<code>src_port, dest_net</code>.<br />Directions: <code>src, dst</code>. "
+"Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
+"optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
+msgstr ""
+"Pakketvelden waarop moet worden afgestemd.<br />Syntax: "
+"<em>direction_datatype</em>. bijv.: <code>src_port, dest_net</code>.<br /"
+">Richtingen: <code>src, dst</code>. Datatypes: <code>ip, poort, mac, net, "
+"set</code>.<br />Richtingvoorvoegsels zijn optioneel.<br />*Noot: datatype "
+"<code>set</code> wordt niet ondersteund in fw4."
+
+msgid "Passes additional arguments to iptables. Use with care!"
+msgstr "Geeft aanvullende argumenten door aan iptables. Zorgvuldig gebruiken!"
+
+msgid ""
+"Passing raw iptables arguments to source and destination traffic "
+"classification rules allows to match packets based on other criteria than "
+"interfaces or subnets. These options should be used with extreme care as "
+"invalid values could render the firewall ruleset broken, completely exposing "
+"all services."
+msgstr ""
+"Door onbewerkte iptables-argumenten door te geven aan classificatieregels "
+"voor bron- en bestemmingsverkeer, kunnen pakketten worden vergeleken op "
+"basis van andere criteria dan interfaces of subnetten. Deze opties moeten "
+"uiterst voorzichtig worden gebruikt, omdat ongeldige waarden de regelset van "
+"de firewall kunnen overtreden, waardoor alle services volledig worden "
+"blootgesteld."
+
+msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
+msgstr "Pad naar bestand van CIDR's, subnetten, host-IP's, enz.<br />"
+
+msgid "Port Forwards"
+msgstr "Poort forwards"
+
+msgid ""
+"Port forwarding allows remote computers on the Internet to connect to a "
+"specific computer or service within the private LAN."
+msgstr ""
+"Met poort forwarding kunnen externe computers op internet verbinding maken "
+"met een specifieke computer of service binnen het privé-LAN."
+
+msgid "Port range"
+msgstr "Poort bereik"
+
+msgid "Protocol"
+msgstr "Protocol"
+
+msgid ""
+"Redirect matched incoming traffic to the given port on the internal host"
+msgstr ""
+"Leid overeenkomend binnenkomend verkeer om naar de opgegeven poort op de "
+"interne host"
+
+msgid "Redirect matched incoming traffic to the specified internal host"
+msgstr ""
+"Leid overeenkomend binnenkomend verkeer om naar de opgegeven interne host"
+
+msgid "Refer To External Set"
+msgstr "Raadpleeg Externe set"
+
+msgid "Reflection zones"
+msgstr ""
+
+msgid "Requires hardware NAT support."
+msgstr "Vereist hardware NAT-ondersteuning."
+
+msgid "Restrict Masquerading to given destination subnets"
+msgstr "Beperk Masquerading tot bepaalde bestemmingssubnetten"
+
+msgid "Restrict Masquerading to given source subnets"
+msgstr "Beperk Masquerading tot bepaalde bronsubnetten"
+
+msgid "Restrict to address family"
+msgstr "Beperken tot adres familie"
+
+msgid "Rewrite IP address"
+msgstr "Herschrijf het IP-adres"
+
+msgid "Rewrite matched traffic to the specified source IP address."
+msgstr "Herschrijf overeenkomend verkeer naar het opgegeven bron-IP-adres."
+
+msgid "Rewrite matched traffic to the specified source port or port range."
+msgstr ""
+"Herschrijf overeenkomend verkeer naar de opgegeven bronpoort of poortbereik."
+
+msgid "Rewrite port"
+msgstr "Herschrijf poort"
+
+msgid "Routing/NAT Offloading"
+msgstr "Routering/NAT-offloading"
+
+msgid "SNAT - Rewrite to specific source IP or port"
+msgstr "SNAT - herschrijven naar specifieke bron-IP of poort"
+
+msgid "Saturday"
+msgstr "Zaterdag"
+
+msgid "Set mark"
+msgstr "Markering instellen"
+
+msgid ""
+"Set the given mark value on established connections. Format is value[/mask]. "
+"If a mask is specified then only those bits set in the mask are modified."
+msgstr ""
+"Stel de gegeven markeringswaarde in op bestaande verbindingen. Formaat is "
+"waarde[/mask]. Als een masker is opgegeven, worden alleen de bits die in het "
+"masker zijn ingesteld, gewijzigd."
+
+msgid "Software based offloading for routing/NAT."
+msgstr ""
+
+msgid "Software flow offloading"
+msgstr "Software flow offloading"
+
+msgid "Source IP address"
+msgstr "Bron IP adres"
+
+msgid "Source MAC address"
+msgstr "Bron MAC-adres"
+
+msgid "Source MAC address (range)"
+msgstr ""
+
+msgid "Source address"
+msgstr "Bron adres"
+
+msgid "Source port"
+msgstr "Bronpoort"
+
+msgid "Source zone"
+msgstr "Bronzone"
+
+msgid ""
+"Specifies whether to tie this traffic rule to a specific inbound or outbound "
+"network device."
+msgstr ""
+"Geeft aan of deze verkeersregel moet worden gekoppeld aan een specifiek "
+"inkomend of uitgaand netwerkapparaat."
+
+msgid ""
+"Specifies whether to use the external or the internal IP address for "
+"reflected traffic."
+msgstr ""
+"Specificeert of het externe of het interne IP-adres moet worden gebruikt "
+"voor gereflecteerd verkeer."
+
+msgid "Start Date (yyyy-mm-dd)"
+msgstr "Startdatum (jjjj-mm-dd)"
+
+msgid "Start Time (hh:mm:ss)"
+msgstr "Starttijd (hh:mm:ss)"
+
+msgid "Stop Date (yyyy-mm-dd)"
+msgstr "Stopdatum (jjjj-mm-dd)"
+
+msgid "Stop Time (hh:mm:ss)"
+msgstr "Stoptijd (hh:mm:ss)"
+
+msgid "Storage Method"
+msgstr "Opslagmethode"
+
+msgid "Sunday"
+msgstr "Zondag"
+
+msgid ""
+"The existing firewall configuration needs to be changed for LuCI to function "
+"properly."
+msgstr ""
+"De bestaande firewallconfiguratie moet worden gewijzigd om LuCI goed te "
+"laten functioneren."
+
+msgid ""
+"The firewall creates zones over your network interfaces to control network "
+"traffic flow."
+msgstr ""
+"De firewall creëert zones over uw netwerkinterfaces om de "
+"netwerkverkeersstroom te regelen."
+
+msgid ""
+"The options below control the forwarding policies between this zone (%s) and "
+"other zones. <em>Destination zones</em> cover forwarded traffic "
+"<strong>originating from %q</strong>. <em>Source zones</em> match forwarded "
+"traffic from other zones <strong>targeted at %q</strong>. The forwarding "
+"rule is <em>unidirectional</em>, e.g. a forward from lan to wan does "
+"<em>not</em> imply a permission to forward from wan to lan as well."
+msgstr ""
+"De onderstaande opties regelen het doorstuurbeleid tussen deze zone (%s) en "
+"andere zones. <em>Bestemmingszones</em> dekken doorgestuurd verkeer "
+"<strong>afkomstig van %q</strong>. <em>Bronzones</em> komen overeen met "
+"doorgestuurd verkeer van andere zones <strong>gericht op %q</strong>. De "
+"doorstuurregel is <em>unidirectioneel</em>, b.v. een forward van lan naar "
+"wan impliceert <em>niet</em> een toestemming om ook van wan naar lan door te "
+"sturen."
+
+msgid "The zone name is already used by another zone"
+msgstr ""
+
+msgid ""
+"This section defines common properties of %q. The <em>input</em> and "
+"<em>output</em> options set the default policies for traffic entering and "
+"leaving this zone while the <em>forward</em> option describes the policy for "
+"forwarded traffic between different networks within the zone. <em>Covered "
+"networks</em> specifies which available networks are members of this zone."
+msgstr ""
+"Deze sectie definieert gemeenschappelijke eigenschappen van %q. De opties "
+"<em>invoer</em> en <em>uitvoer</em> stellen het standaardbeleid in voor "
+"verkeer dat deze zone binnenkomt en verlaat, terwijl de optie <em>forward</"
+"em> het beleid beschrijft voor doorgestuurd verkeer tussen verschillende "
+"netwerken binnen de zone . <em>Overdekte netwerken</em> specificeert welke "
+"beschikbare netwerken lid zijn van deze zone."
+
+msgid "Thursday"
+msgstr "Donderdag"
+
+msgid "Time Restrictions"
+msgstr "Tijdsbeperkingen"
+
+msgid "Time in UTC"
+msgstr "Tijd in UTC"
+
+msgid "Time restrictions are enabled for this rule"
+msgstr "Tijdsbeperkingen zijn ingeschakeld voor deze regel"
+
+msgid "Timeout"
+msgstr "Time-out"
+
+msgid ""
+"To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
+"%{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Naar %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, "
+"IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Overeenkomen IP-"
+"adressen, behalve %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, poort %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Overeenkomen met "
+"poorten, behalve %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"Naar %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Overeenkomen IP-adressen, behalve %{item.val}.\"}>%{item.ival}</"
+"var>}}%{dest_port?, poort %{dest_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Overeenkomen met poorten, behalve %{item.val}.\"}>%{item.ival}</"
+"var>}}"
+
+msgid ""
+"To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"Naar %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Overeenkomen IP-adressen, behalve %{item.val}.\"}>%{item.ival}</"
+"var>}}%{dest_port?, poort %{dest_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Overeenkomen met poorten behalve %{item.val}.\"}>%{item.ival}</"
+"var>}}"
+
+msgid "Tracking helper"
+msgstr "Tracking helper"
+
+msgid "Traffic Rules"
+msgstr "Verkeersregels"
+
+msgid ""
+"Traffic rules define policies for packets travelling between different "
+"zones, for example to reject traffic between certain hosts or to open WAN "
+"ports on the router."
+msgstr ""
+"Verkeersregels definiëren beleid voor pakketten die tussen verschillende "
+"zones reizen, bijvoorbeeld om verkeer tussen bepaalde hosts te weigeren of "
+"om WAN-poorten op de router te openen."
+
+msgid "Tuesday"
+msgstr "Dinsdag"
+
+msgid "Unable to save contents: %s"
+msgstr "Kan inhoud niet opslaan: %s"
+
+msgid ""
+"Unit: seconds. Default <code>0</code> means the entry is added permanently "
+"to the set.<br />Max: 2147483 seconds."
+msgstr ""
+"Eenheid: seconden. Standaard <code>0</code> betekent dat het item permanent "
+"aan de set wordt toegevoegd. <br />Max: 2147483 seconden."
+
+msgid "Unknown or not installed conntrack helper \"%s\""
+msgstr "Onbekende of niet geïnstalleerde conntrack helper \"%s\""
+
+msgid "Unnamed NAT"
+msgstr "Naamloze NAT"
+
+msgid "Unnamed forward"
+msgstr "Naamloze forward"
+
+msgid "Unnamed rule"
+msgstr "Naamloze regel"
+
+msgid "Unnamed set"
+msgstr "Naamloze set"
+
+msgid "Unnamed zone"
+msgstr "Naamloze zone"
+
+msgid "Unrecognized protocol"
+msgstr "Niet herkend protocol"
+
+msgid ""
+"Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
+"be converted to \"nat\" sections and the firewall will be restarted to apply "
+"the updated configuration."
+msgstr ""
+"Als u op \"Doorgaan\" klikt, worden \"omleidings\"-secties met als doel "
+"\"SNAT\" geconverteerd naar \"nat\"-secties en wordt de firewall opnieuw "
+"gestart om de bijgewerkte configuratie toe te passen."
+
+msgid "Use external IP address"
+msgstr "Extern IP-adres gebruiken"
+
+msgid "Use internal IP address"
+msgstr "Intern IP-adres gebruiken"
+
+msgid "Use ipset"
+msgstr "Gebruik ipset"
+
+msgid ""
+"Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
+"network devices."
+msgstr ""
+"Gebruik deze optie om zoneverkeer te classificeren op basis van onbewerkte, "
+"niet door <em>uci</em> beheerde netwerkapparaten."
+
+msgid ""
+"Use this option to classify zone traffic by source or destination subnet "
+"instead of networks or devices."
+msgstr ""
+"Gebruik deze optie om zoneverkeer te classificeren op bron- of "
+"bestemmingssubnet in plaats van op netwerken of apparaten."
+
+msgid "Valid firewall mark required"
+msgstr "Geldige firewallmarkering vereist"
+
+msgid "Wednesday"
+msgstr "Woensdag"
+
+msgid "Week Days"
+msgstr "Weekdagen"
+
+msgid "XOR firewall mark"
+msgstr "XOR firewall markering"
+
+msgid "XOR mark"
+msgstr "XOR-markering"
+
+msgid "Your device does not run firewall4."
+msgstr "Uw apparaat heeft geen firewall4."
+
+msgid "Your device runs firewall4."
+msgstr "Uw apparaat gebruikt een firewall4."
+
+msgid "Zone ⇒ Forwards"
+msgstr "Zone ⇒ Forwards"
+
+msgid "Zones"
+msgstr "Zones"
+
+msgid ""
+"Zones from which reflection rules shall be created. If unset, only the "
+"destination zone is used."
+msgstr ""
+
+msgid "accept"
+msgstr "accepteer"
+
+msgid "any"
+msgstr "elke"
+
+msgid "any zone"
+msgstr "elke zone"
+
+msgid "any/all"
+msgstr "elke/alle"
+
+msgid "apply firewall mark"
+msgstr "firewallmarkering toepassen"
+
+msgid "assign conntrack helper"
+msgstr "conntrack helper toewijzen"
+
+msgid "automatic"
+msgstr "automatisch"
+
+msgid "bitmap"
+msgstr "bitmap"
+
+msgid "bitmap is ipv4 only"
+msgstr "bitmap is alleen ipv4"
+
+msgid "day"
+msgstr "dag"
+
+msgid "dest_ip: Destination IP"
+msgstr "dest_ip: Bestemmings IP"
+
+msgid "dest_mac: Destination MAC addr"
+msgstr "dest_mac: Bestemming MAC addr"
+
+msgid "dest_net: Destination (sub)net"
+msgstr "dest_net: Bestemming (sub)net"
+
+msgid "dest_port: Destination Port"
+msgstr "dest_port: Bestemmingspoort"
+
+msgid "dest_set: Destination ipset*"
+msgstr "dest_set: Bestemming ipset*"
+
+msgid "do not rewrite"
+msgstr "niet herschrijven"
+
+msgid "don't track"
+msgstr "niet volgen"
+
+msgid "drop"
+msgstr "laat vallen"
+
+msgid ""
+"firewall4 supports referencing and creating IP sets to simplify matching of "
+"large address lists without the need to create one rule per item to match. "
+"Port ranges in ipsets are unsupported by firewall4.<br />"
+msgstr ""
+"firewall4 ondersteunt verwijzingen en het maken van IP-sets om het matchen "
+"van grote adreslijsten te vereenvoudigen zonder de noodzaak om één regel per "
+"item te maken om te matchen. Poortbereiken in ipsets worden niet ondersteund "
+"door firewall4.<br />"
+
+msgid "fromport-toport"
+msgstr "vanpoort-naarpoort"
+
+msgid "hash"
+msgstr "hash"
+
+msgid "hour"
+msgstr "uur"
+
+msgid "ip: IP addr"
+msgstr "ip: IP adres"
+
+msgid "ip[/cidr]<br />"
+msgstr "ip[/cidr]<br />"
+
+msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
+msgstr "ip[/cidr]<br />Voor gebruik met Match datatypes: <code>*_ip</code>."
+
+msgid "list"
+msgstr "lijst"
+
+msgid "mac: MAC addr"
+msgstr "mac: MAC adres"
+
+msgid "macaddr|ip[/cidr]<br />"
+msgstr "macaddr|ip[/cidr]<br />"
+
+msgid "minute"
+msgstr "minuut"
+
+msgid "net: (sub)net"
+msgstr "net: (sub)net"
+
+msgid "port: Port"
+msgstr "poort: Poort"
+
+msgid "reject"
+msgstr "afwijzen"
+
+msgid "second"
+msgstr "seconde"
+
+msgid "set: ipset*"
+msgstr "set: ipset*"
+
+msgid "src_Set: Source ipset*"
+msgstr "src_Set: Bron ipset*"
+
+msgid "src_ip: Source IP"
+msgstr "src_ip: Bron IP"
+
+msgid "src_mac: Source MAC addr"
+msgstr "src_mac: Bron MAC adres"
+
+msgid "src_net: Source (sub)net"
+msgstr "src_net: Bron (sub)net"
+
+msgid "src_port: Source Port"
+msgstr "src_port: Bronpoort"
+
+msgid "this device"
+msgstr "dit apparaat"
+
+msgid "this new zone"
+msgstr "deze nieuwe zone"
+
+msgid "unlimited"
+msgstr "oneindig"
+
+msgid "unspecified"
+msgstr "niet gespecificeerd"
+
+msgid "up to 65536 entries."
+msgstr "tot 65536 vermeldingen."
+
+msgid "valid firewall mark"
+msgstr "geldige firewallmarkering"
+
+#~ msgid ""
+#~ "Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"
+#~ "var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+#~ msgstr ""
+#~ "Beperk matching tot <var>%{limit.num}</var> pakketten per <var>%"
+#~ "{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+
+#~ msgid "Limits traffic matching to the specified rate."
+#~ msgstr "Beperkt verkeer dat overeenkomt met de opgegeven snelheid."
+
+#~ msgid "Forward"
+#~ msgstr "Forward"
+
+#~ msgid "Input"
+#~ msgstr "Invoer"
+
+#~ msgid "Output"
+#~ msgstr "Uitvoer"

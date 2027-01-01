@@ -1,0 +1,3 @@
+#!/bin/sh
+# Only the interface can be chosen, because read-only accounts may run this
+exec /usr/bin/arp-scan -l -I "$1"

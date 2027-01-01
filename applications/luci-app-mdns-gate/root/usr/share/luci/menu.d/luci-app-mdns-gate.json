@@ -1,0 +1,22 @@
+{
+	"admin/services/mdns-gate": {
+		"title": "mDNS Gate",
+		"order": "65",
+		"action": {
+			"type": "view",
+			"path": "mdns-gate/overview"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-mdns-gate"
+			],
+			"fs": {
+				"/usr/sbin/mdns-gate": "executable",
+				"/etc/init.d/mdns-gate": "executable"
+			},
+			"uci": {
+				"mdns-gate": true
+			}
+		}
+	}
+}

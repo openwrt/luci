@@ -1,0 +1,21 @@
+{
+	"luci-proto-amneziawg": {
+		"description": "Grant access to LuCI AmneziaWG procedures",
+		"read": {
+			"ubus": {
+				"luci": [ "getUnixtime" ],
+				"luci.amneziawg": [ "getAwgInstances" ]
+			},
+			"uci": [ "ddns", "system" ]
+		},
+		"write": {
+			"ubus": {
+				"luci.amneziawg": [
+					"generateKeyPair",
+					"getPublicAndPrivateKeyFromPrivate",
+					"generatePsk"
+				]
+			}
+		}
+	}
+}

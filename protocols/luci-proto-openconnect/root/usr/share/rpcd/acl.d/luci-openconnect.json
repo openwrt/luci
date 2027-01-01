@@ -1,0 +1,14 @@
+{
+	"luci-proto-openconnect": {
+		"description": "Grant access to LuCI OpenConnect procedures",
+		"read": {
+			"uci": [ "network" ]
+		},
+		"write": {
+			"ubus": {
+				"luci.openconnect": [ "getCertificates", "setCertificates" ]
+			},
+			"uci": [ "network" ]
+		}
+	}
+}

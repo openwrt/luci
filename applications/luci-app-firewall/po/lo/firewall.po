@@ -1,0 +1,1173 @@
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-07-25 16:02+0000\n"
+"Last-Translator: BoneNI <bounkirdni@gmail.com>\n"
+"Language-Team: Lao <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsfirewall/lo/>\n"
+"Language: lo\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.8.dev0\n"
+
+msgid ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+msgstr ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+
+msgid "-- add IP --"
+msgstr "-- ເພີ່ມ IP --"
+
+msgid "-- add MAC --"
+msgstr "-- ເພີ່ມ MAC --"
+
+msgid "-- add MAC or MAC range --"
+msgstr ""
+
+msgid "0"
+msgstr "0"
+
+msgid "1024"
+msgstr "1024"
+
+msgid ""
+"<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"ACCEPT\">ຍອມຮັບ</var> %{src?%{dest?ສົ່ງຕໍ່:ຂາເຂົ້າ}:ຂາອອກ}"
+
+msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
+msgstr "<var data-tooltip=\"ACCEPT\">ປ້ອງກັນການຂຽນທັບຕົ້ນທາງ</var>"
+
+msgid ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"DNAT\">ສົ່ງຕໍ່</var> ຫາ %{dest}%{dest_ip? IP <var>%{dest_ip}"
+"</var>}%{dest_port? ພອດ <var>%{dest_port}</var>}"
+
+msgid ""
+"<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+msgstr "<var data-tooltip=\"DROP\">ຖິ້ມ</var> %{src?%{dest?ສົ່ງຕໍ່:ຂາເຂົ້າ}:ຂາອອກ}"
+
+msgid ""
+"<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
+"</var>"
+msgstr ""
+"<var data-tooltip=\"DSCP\">ກຳນົດ DSCP</var> ການຈັດໝວດໝູ່ <var>%{set_dscp}</var>"
+
+msgid ""
+"<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+msgstr ""
+"<var data-tooltip=\"HELPER\">ກຳນົດ conntrack</var> ຕົວຊ່ວຍ <var%{helper_name? "
+"data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+
+msgid ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+msgstr ""
+"<var data-tooltip=\"MARK\">%{set_mark?ກຳນົດ:XOR}</var> ເຄື່ອງໝາຍໄຟວໍ <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+
+msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+msgstr "<var data-tooltip=\"MASQUERADE\">ຂຽນທັບອັດຕະໂນມັດ</var> IP ຕົ້ນທາງ"
+
+msgid ""
+"<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"NOTRACK\">ບໍ່ຕ້ອງຕິດຕາມ</var> %{src?%{dest?ສົ່ງຕໍ່:ຂາເຂົ້າ}:ຂາອອກ}"
+
+msgid ""
+"<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"REJECT\">ປະຕິເສດ</var> %{src?%{dest?ສົ່ງຕໍ່:ຂາເຂົ້າ}:ຂາອອກ}"
+
+msgid ""
+"<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"SNAT\">ຂຽນທັບແບບຄົງທີ່</var> ເປັນຕົ້ນທາງ %{snat_ip?IP <var>%"
+"{snat_ip}</var>} %{snat_port?ພອດ <var>%{snat_port}</var>}"
+
+msgid "A rewrite IP must be specified!"
+msgstr "ຕ້ອງລະບຸ IP ສຳລັບການຂຽນທັບ!"
+
+msgid "ACCEPT - Disable address rewriting"
+msgstr "ຍອມຮັບ - ປິດການຂຽນທັບທີ່ຢູ່"
+
+msgid "Action"
+msgstr "ການກະທຳ"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone destination "
+"traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
+"traffic."
+msgstr ""
+"ອາກິວເມັນ <em>iptables</em> ດິບເພີ່ມເຕີມເພື່ອຈັດໝວດໝູ່ການຈະລາຈອນປາຍທາງຂອງໂຊນ, ເຊັ່ນ: "
+"<code>-p tcp --dport 443</code> ເພື່ອຈັບຄູ່ສະເພາະການຈະລາຈອນ HTTPS ຂາອອກ."
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone source traffic, "
+"e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
+msgstr ""
+"ອາກິວເມັນ <em>iptables</em> ດິບເພີ່ມເຕີມເພື່ອຈັດໝວດໝູ່ການຈະລາຈອນຕົ້ນທາງຂອງໂຊນ, ເຊັ່ນ: "
+"<code>-p tcp --sport 443</code> ເພື່ອຈັບຄູ່ສະເພາະການຈະລາຈອນ HTTPS ຂາເຂົ້າ."
+
+msgid "Address family, Internal IP address must match"
+msgstr "ຕະກູນທີ່ຢູ່, IP ພາຍໃນຕ້ອງກົງກັນ"
+
+msgid ""
+"Address family, source address, destination address, rewrite IP address must "
+"match"
+msgstr "ຕະກູນທີ່ຢູ່, ທີ່ຢູ່ຕົ້ນທາງ, ທີ່ຢູ່ປາຍທາງ, IP ທີ່ຂຽນທັບຕ້ອງກົງກັນ"
+
+msgid "Advanced Settings"
+msgstr "ການຕັ້ງຄ່າຂັ້ນສູງ"
+
+msgid "Allow \"invalid\" traffic"
+msgstr "ອະນຸຍາດໃຫ້ການຈະລາຈອນ \"ບໍ່ຖືກຕ້ອງ\""
+
+msgid "Allow forward from <em>source zones</em>:"
+msgstr "ອະນຸຍາດໃຫ້ສົ່ງຕໍ່ຈາກ <em>ໂຊນຕົ້ນທາງ</em>:"
+
+msgid "Allow forward to <em>destination zones</em>:"
+msgstr "ອະນຸຍາດໃຫ້ສົ່ງຕໍ່ຫາ <em>ໂຊນປາຍທາງ</em>:"
+
+msgid "Any"
+msgstr "ໃດກໍໄດ້"
+
+msgid "Any day"
+msgstr "ມື້ໃດກໍໄດ້"
+
+msgid ""
+"Apply a bitwise XOR of the given value and the existing mark value on "
+"established connections. Format is value[/mask]. If a mask is specified then "
+"those bits set in the mask are zeroed out."
+msgstr ""
+"ນຳໃຊ້ bitwise XOR ຂອງຄ່າທີ່ໃຫ້ກັບຄ່າເຄື່ອງໝາຍທີ່ມີຢູ່ແລ້ວໃນການເຊື່ອມຕໍ່ທີ່ສ້າງຂຶ້ນ. ຮູບແບບຄື value[/"
+"mask]. ຖ້າລະບຸ mask, ບິດທີ່ຕັ້ງໃນ mask ນັ້ນຈະຖືກຕັ້ງເປັນສູນ."
+
+msgid "Apply the given DSCP class or value to established connections."
+msgstr "ນຳໃຊ້ຄລາສ ຫຼື ຄ່າ DSCP ທີ່ໃຫ້ກັບການເຊື່ອມຕໍ່ທີ່ສ້າງຂຶ້ນ."
+
+msgid "Assign the specified connection tracking helper to matched traffic."
+msgstr "ກຳນົດຕົວຊ່ວຍການຕິດຕາມການເຊື່ອມຕໍ່ທີ່ລະບຸໃຫ້ການຈະລາຈອນທີ່ກົງກັນ."
+
+msgid "Automatic helper assignment"
+msgstr "ການກຳນົດຕົວຊ່ວຍອັດຕະໂນມັດ"
+
+msgid ""
+"Automatically assign conntrack helpers based on traffic protocol and port"
+msgstr "ກຳນົດຕົວຊ່ວຍ conntrack ໂດຍອັດຕະໂນມັດໂດຍອີງໃສ່ໂປຣໂຕຄອນ ແລະ ພອດຂອງການຈະລາຈອນ"
+
+msgid "Comment"
+msgstr "ຄຳອະທິບາຍ"
+
+msgid "Conntrack Settings"
+msgstr "ການຕັ້ງຄ່າ Conntrack"
+
+msgid "Conntrack helpers"
+msgstr "ຕົວຊ່ວຍ Conntrack"
+
+msgid "Contents have been saved."
+msgstr "ເນື້ອຫາໄດ້ຖືກບັນທຶກແລ້ວ."
+
+msgid "Continue"
+msgstr "ສືບຕໍ່"
+
+msgid "Counters"
+msgstr "ຕົວນັບ"
+
+msgid "Covered devices"
+msgstr "ອຸປະກອນທີ່ກ່ຽວຂ້ອງ"
+
+msgid "Covered networks"
+msgstr "ເຄືອຂ່າຍທີ່ກ່ຽວຂ້ອງ"
+
+msgid "Covered subnets"
+msgstr "ຊັບເນັດທີ່ກ່ຽວຂ້ອງ"
+
+msgid "Custom Rules"
+msgstr "ກົດລະບຽບທີ່ກຳນົດເອງ"
+
+msgid ""
+"Custom rules allow you to execute arbitrary iptables commands which are not "
+"otherwise covered by the firewall framework. The commands are executed after "
+"each firewall restart, right after the default ruleset has been loaded."
+msgstr ""
+"ກົດລະບຽບທີ່ກຳນົດເອງອະນຸຍາດໃຫ້ທ່ານປະຕິບັດຄຳສັ່ງ iptables ໃດໆທີ່ບໍ່ໄດ້ກວມເອົາໂດຍໂຄງຮ່າງໄຟວໍ. "
+"ຄຳສັ່ງເຫຼົ່ານີ້ຈະຖືກປະຕິບັດຫຼັງຈາກການຣີສະຕາດໄຟວໍແຕ່ລະຄັ້ງ, ທັນທີຫຼັງຈາກຊຸດກົດລະບຽບເລີ່ມຕົ້ນຖືກໂຫຼດ."
+
+msgid "DSCP classification"
+msgstr "ການຈັດໝວດໝູ່ DSCP"
+
+msgid "DSCP mark"
+msgstr "ເຄື່ອງໝາຍ DSCP"
+
+msgid "DSCP mark required"
+msgstr "ຕ້ອງການເຄື່ອງໝາຍ DSCP"
+
+msgid "Destination address"
+msgstr "ທີ່ຢູ່ປາຍທາງ"
+
+msgid "Destination port"
+msgstr "ພອດປາຍທາງ"
+
+msgid "Destination zone"
+msgstr "ໂຊນປາຍທາງ"
+
+msgid "Device name"
+msgstr "ຊື່ອຸປະກອນ"
+
+msgid ""
+"Do not install extra rules to reject forwarded traffic with conntrack state "
+"<em>invalid</em>. This may be required for complex asymmetric route setups."
+msgstr ""
+"ຢ່າຕິດຕັ້ງກົດລະບຽບເພີ່ມເຕີມເພື່ອປະຕິເສດການຈະລາຈອນທີ່ສົ່ງຕໍ່ທີ່ມີສະຖານະ conntrack <em>ບໍ່ຖືກຕ້ອງ</"
+"em>. ນີ້ອາດຈະຈຳເປັນສຳລັບການຕັ້ງຄ່າເສັ້ນທາງ asymmetric ທີ່ຊັບຊ້ອນ."
+
+msgid "Drop invalid packets"
+msgstr "ຖິ້ມແພັກເກັດທີ່ບໍ່ຖືກຕ້ອງ"
+
+msgid "Enable"
+msgstr "ເປີດໃຊ້ງານ"
+
+msgid "Enable NAT Loopback"
+msgstr "ເປີດໃຊ້ງານ NAT Loopback"
+
+msgid "Enable SYN-flood protection"
+msgstr "ເປີດໃຊ້ງານການປ້ອງກັນ SYN-flood"
+
+msgid "Enable logging"
+msgstr "ເປີດໃຊ້ງານການບັນທຶກ"
+
+msgid ""
+"Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
+"outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
+"zone."
+msgstr ""
+"ເປີດໃຊ້ງານການແປທີ່ຢູ່ເຄືອຂ່າຍ ແລະ ພອດ IPv4 (NAT4 ຫຼື NAPT4) ສຳລັບການຈະລາຈອນຂາອອກໃນໂຊນນີ້. "
+"ໂດຍປົກກະຕິຈະເປີດໃຊ້ໃນໂຊນ <em>wan</em>."
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr ""
+"ເປີດໃຊ້ງານການແປທີ່ຢູ່ເຄືອຂ່າຍ ແລະ ພອດ IPv6 (NAT6 ຫຼື NAPT6) ສຳລັບການຈະລາຈອນຂາອອກໃນໂຊນນີ້."
+
+msgid "Enabled"
+msgstr "ເປີດໃຊ້ງານ"
+
+msgid "Enables packet and byte count tracking for the set."
+msgstr "ເປີດໃຊ້ການຕິດຕາມການນັບແພັກເກັດ ແລະ ໄບຕ໌ສຳລັບຊຸດນີ້."
+
+msgid "Enter a MAC address or a range"
+msgstr ""
+
+msgid "Expecting: %s"
+msgstr "ຄາດຫວັງ: %s"
+
+msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
+msgstr "ເລືອກຕົວຊ່ວຍການຕິດຕາມການເຊື່ອມຕໍ່ທີ່ອະນຸຍາດໃຫ້ສຳລັບການຈະລາຈອນໃນໂຊນຢ່າງຈະແຈ້ງ"
+
+msgid "External IP address"
+msgstr "IP ພາຍນອກ"
+
+msgid "External port"
+msgstr "ພອດພາຍນອກ"
+
+msgid "Extra arguments"
+msgstr "ອາກິວເມັນເພີ່ມເຕີມ"
+
+msgid "Extra destination arguments"
+msgstr "ອາກິວເມັນປາຍທາງເພີ່ມເຕີມ"
+
+msgid "Extra iptables arguments"
+msgstr "ອາກິວເມັນ iptables ເພີ່ມເຕີມ"
+
+msgid "Extra source arguments"
+msgstr "ອາກິວເມັນຕົ້ນທາງເພີ່ມເຕີມ"
+
+msgid "Family"
+msgstr "ຕະກູນ"
+
+msgid "Firewall"
+msgstr "ໄຟວໍ"
+
+msgid "Firewall - Custom Rules"
+msgstr "ໄຟວໍ - ກົດລະບຽບທີ່ກຳນົດເອງ"
+
+msgid "Firewall - IP sets"
+msgstr "ໄຟວໍ - ຊຸດ IP"
+
+msgid "Firewall - NAT Rules"
+msgstr "ໄຟວໍ - ກົດລະບຽບ NAT"
+
+msgid "Firewall - Port Forwards"
+msgstr "ໄຟວໍ - ການສົ່ງຕໍ່ພອດ"
+
+msgid "Firewall - Traffic Rules"
+msgstr "ໄຟວໍ - ກົດລະບຽບການຈະລາຈອນ"
+
+msgid "Firewall - Zone Settings"
+msgstr "ໄຟວໍ - ການຕັ້ງຄ່າໂຊນ"
+
+msgid "Firewall configuration migration"
+msgstr "ການຍ້າຍການຕັ້ງຄ່າໄຟວໍ"
+
+msgid "Flow offloading type"
+msgstr "ປະເພດການ Flow offloading"
+
+msgctxt "firewall forward"
+msgid "Forward"
+msgstr "ສົ່ງຕໍ່"
+
+msgid ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+msgstr ""
+"ສົ່ງຕໍ່ແລ້ວ %{ipv6?%{ipv4?<var>IPv4</var> ແລະ <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, ໂປຣໂຕຄອນ %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, ເຄື່ອງໝາຍ <var%{mark.inv? data-tooltip=\"ຈັບຄູ່ເຄື່ອງໝາຍໄຟວໍຍົກເວັ້ນ %"
+"{mark.num}%{mark.mask? ດ້ວຍ mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask ຄ່າເຄື່ອງໝາຍໄຟວໍດ້ວຍ %{mark.mask} ກ່ອນປຽບທຽບ.\"}}>%{mark.val}</var>}"
+
+msgid "Friday"
+msgstr "ວັນສຸກ"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"ຈາກ %{src}%{src_device?, ອິນເຕີເຟດ <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"ຈັບຄູ່ທີ່ຢູ່ IP ຍົກເວັ້ນ %{item.val}."
+"\"}>%{item.ival}</var>}}%{src_port?, ພອດ %{src_port#%{next?, }<var%"
+"{item.inv? data-tooltip=\"ຈັບຄູ່ພອດຍົກເວັ້ນ %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"ຈາກ %{src}%{src_device?, ອິນເຕີເຟດ <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"ຈັບຄູ່ທີ່ຢູ່ IP ຍົກເວັ້ນ %{item.val}."
+"\"}>%{item.ival}</var>}}%{src_port?, ພອດ %{src_port#%{next?, }<var%"
+"{item.inv? data-tooltip=\"ຈັບຄູ່ພອດຍົກເວັ້ນ %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-tooltip=\"ຈັບຄູ່ MAC "
+"ຍົກເວັ້ນ %{item.val}%{item.hint.name? ຫຼື %{item.hint.name}}.\":%{item.hint.name? "
+"data-tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+msgstr ""
+"ຈາກ %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"ຈັບຄູ່ທີ່ຢູ່ IP ຍົກເວັ້ນ %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, "
+"ພອດ %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"ຈັບຄູ່ພອດຍົກເວັ້ນ %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%"
+"{item.inv? data-tooltip=\"ຈັບຄູ່ MAC ຍົກເວັ້ນ %{item.val}%{item.hint.name? ຫຼື %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+
+msgid "General Settings"
+msgstr "ການຕັ້ງຄ່າທົ່ວໄປ"
+
+msgid "Grant access to firewall configuration"
+msgstr "ໃຫ້ສິດເຂົ້າເຖິງການຕັ້ງຄ່າໄຟວໍ"
+
+msgid "Hardware based offloading for routing with/without NAT."
+msgstr "ການ offloading ໂດຍຮາດແວສຳລັບການຈັດເສັ້ນທາງທີ່ມີ/ບໍ່ມີ NAT."
+
+msgid "Hardware flow offloading"
+msgstr "ການ flow offloading ໂດຍຮາດແວ"
+
+msgid "IP (range)"
+msgstr "IP (ຊ່ວງ)"
+
+msgid "IP Sets"
+msgstr "ຊຸດ IP"
+
+msgid "IPs/Networks"
+msgstr "IPs/ເຄືອຂ່າຍ"
+
+msgid "IPs/Networks/MACs"
+msgstr "IPs/ເຄືອຂ່າຍ/MACs"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv4 Masquerading"
+msgstr "IPv4 Masquerading"
+
+msgid "IPv4 and IPv6"
+msgstr "IPv4 ແລະ IPv6"
+
+msgid "IPv4 only"
+msgstr "IPv4 ເທົ່ານັ້ນ"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Masquerading"
+msgstr "IPv6 Masquerading"
+
+msgid "IPv6 only"
+msgstr "IPv6 ເທົ່ານັ້ນ"
+
+msgid "Inbound device"
+msgstr "ອຸປະກອນຂາເຂົ້າ"
+
+msgid "Include File"
+msgstr "ລວມໄຟລ໌"
+
+msgid ""
+"Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+msgstr ""
+"ຂາເຂົ້າ %{ipv6?%{ipv4?<var>IPv4</var> ແລະ <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, ໂປຣໂຕຄອນ %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"ທີ່ມີປະເພດ %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, ເຄື່ອງໝາຍ <var%{mark.inv? data-"
+"tooltip=\"ຈັບຄູ່ເຄື່ອງໝາຍໄຟວໍຍົກເວັ້ນ %{mark.num}%{mark.mask? ດ້ວຍ mask %{mark.mask}}."
+"\":%{mark.mask? data-tooltip=\"Mask ຄ່າເຄື່ອງໝາຍໄຟວໍດ້ວຍ %{mark.mask} ກ່ອນປຽບທຽບ."
+"\"}}>%{mark.val}</var>}%{helper?, ຕົວຊ່ວຍ %{helper.inv?<var data-"
+"tooltip=\"ຈັບຄູ່ຕົວຊ່ວຍໃດໆຍົກເວັ້ນ &quot;%{helper.name}&quot;\">%{helper.val}</var>:"
+"<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+
+msgid "Initial Hash Size"
+msgstr "ຂະໜາດ Hash ເລີ່ມຕົ້ນ"
+
+msgctxt "firewall input"
+msgid "Input"
+msgstr "ຂາເຂົ້າ"
+
+msgid "Internal IP address"
+msgstr "IP ພາຍໃນ"
+
+msgid "Internal port"
+msgstr "ພອດພາຍໃນ"
+
+msgid "Internal zone"
+msgstr "ໂຊນພາຍໃນ"
+
+msgid "Intra zone forward"
+msgstr "ການສົ່ງຕໍ່ພາຍໃນໂຊນ"
+
+msgid "Invalid DSCP mark"
+msgstr "ເຄື່ອງໝາຍ DSCP ບໍ່ຖືກຕ້ອງ"
+
+msgid "Invalid limit value"
+msgstr "ຄ່າຂີດຈຳກັດບໍ່ຖືກຕ້ອງ"
+
+msgid "Invalid set name"
+msgstr ""
+
+msgid "Limit burst"
+msgstr "ຂີດຈຳກັດ Burst"
+
+msgid "Limit log messages"
+msgstr "ຈຳກັດຂໍ້ຄວາມບັນທຶກ"
+
+msgid "Limit matching"
+msgstr "ຈຳກັດການຈັບຄູ່"
+
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+
+msgid "Limited masquerading enabled"
+msgstr "ເປີດໃຊ້ງານ masquerading ແບບຈຳກັດ"
+
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+
+msgid "Log matched packets on the selected tables to syslog."
+msgstr "ບັນທຶກແພັກເກັດທີ່ກົງກັນໃນຕາຕະລາງທີ່ເລືອກໄວ້ລົງໃນ syslog."
+
+msgid "Log matched packets to syslog."
+msgstr "ບັນທຶກແພັກເກັດທີ່ກົງກັນລົງໃນ syslog."
+
+msgid "Loopback source IP"
+msgstr "IP ຕົ້ນທາງ Loopback"
+
+msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
+msgstr "MASQUERADE - ຂຽນທັບອັດຕະໂນມັດເປັນ IP ຂອງອິນເຕີເຟດຂາອອກ"
+
+msgid "MSS clamping"
+msgstr "MSS clamping"
+
+msgid "Match"
+msgstr "ຈັບຄູ່"
+
+msgid "Match DSCP"
+msgstr "ຈັບຄູ່ DSCP"
+
+msgid "Match ICMP type"
+msgstr "ຈັບຄູ່ປະເພດ ICMP"
+
+msgid "Match device"
+msgstr "ຈັບຄູ່ອຸປະກອນ"
+
+msgid "Match forwarded traffic directed at the given IP address."
+msgstr "ຈັບຄູ່ການຈະລາຈອນທີ່ສົ່ງຕໍ່ທີ່ມຸ່ງໜ້າໄປຫາທີ່ຢູ່ IP ທີ່ກຳນົດ."
+
+msgid ""
+"Match forwarded traffic directed at the given destination port or port range."
+msgstr "ຈັບຄູ່ການຈະລາຈອນທີ່ສົ່ງຕໍ່ທີ່ມຸ່ງໜ້າໄປຫາພອດປາຍທາງ ຫຼື ຊ່ວງພອດທີ່ກຳນົດ."
+
+msgid "Match forwarded traffic from this IP or range."
+msgstr "ຈັບຄູ່ການຈະລາຈອນທີ່ສົ່ງຕໍ່ຈາກ IP ຫຼື ຊ່ວງ IP ນີ້."
+
+msgid ""
+"Match forwarded traffic originating from the given source port or port range."
+msgstr "ຈັບຄູ່ການຈະລາຈອນທີ່ສົ່ງຕໍ່ທີ່ມີຕົ້ນທາງຈາກພອດຕົ້ນທາງ ຫຼື ຊ່ວງພອດທີ່ກຳນົດ."
+
+msgid "Match helper"
+msgstr "ຈັບຄູ່ຕົວຊ່ວຍ"
+
+msgid ""
+"Match incoming traffic directed at the given destination port or port range "
+"on this host"
+msgstr "ຈັບຄູ່ການຈະລາຈອນຂາເຂົ້າທີ່ມຸ່ງໜ້າໄປຫາພອດປາຍທາງ ຫຼື ຊ່ວງພອດທີ່ກຳນົດໃນໂຮສນີ້"
+
+msgid "Match mark"
+msgstr "ຈັບຄູ່ເຄື່ອງໝາຍ"
+
+msgid "Match traffic using the specified connection tracking helper."
+msgstr "ຈັບຄູ່ການຈະລາຈອນໂດຍໃຊ້ຕົວຊ່ວຍການຕິດຕາມການເຊື່ອມຕໍ່ທີ່ລະບຸ."
+
+msgid "Matches a specific firewall mark or a range of different marks."
+msgstr "ຈັບຄູ່ເຄື່ອງໝາຍໄຟວໍສະເພາະ ຫຼື ຊ່ວງຂອງເຄື່ອງໝາຍທີ່ແຕກຕ່າງກັນ."
+
+msgid "Matches forwarded traffic using the specified outbound network device."
+msgstr "ຈັບຄູ່ການຈະລາຈອນທີ່ສົ່ງຕໍ່ໂດຍໃຊ້ອຸປະກອນເຄືອຂ່າຍຂາອອກທີ່ລະບຸ."
+
+msgid "Matches traffic carrying the specified DSCP marking."
+msgstr "ຈັບຄູ່ການຈະລາຈອນທີ່ມີເຄື່ອງໝາຍ DSCP ທີ່ລະບຸ."
+
+msgid "Max Entries"
+msgstr "ຈຳນວນລາຍການສູງສຸດ"
+
+msgid "Max Length"
+msgstr "ຄວາມຍາວສູງສຸດ"
+
+msgid ""
+"Maximum initial number of packets to match: this number gets recharged by "
+"one every time the limit specified above is not reached, up to this number."
+msgstr ""
+"ຈຳນວນແພັກເກັດເລີ່ມຕົ້ນສູງສຸດທີ່ຈະຈັບຄູ່: "
+"ຈຳນວນນີ້ຈະຖືກເຕີມຄືນເທື່ອລະໜຶ່ງທຸກຄັ້ງທີ່ບໍ່ເຖິງຂີດຈຳກັດທີ່ລະບຸໄວ້ຂ້າງເທິງ, ສູງສຸດເຖິງຈຳນວນນີ້."
+
+msgid "Monday"
+msgstr "ວັນຈັນ"
+
+msgid "Month Days"
+msgstr "ວັນໃນເດືອນ"
+
+msgid "NAT Rules"
+msgstr "ກົດລະບຽບ NAT"
+
+msgid ""
+"NAT rules allow fine grained control over the source IP to use for outbound "
+"or forwarded traffic."
+msgstr ""
+"ກົດລະບຽບ NAT ອະນຸຍາດໃຫ້ຄວບຄຸມ IP ຕົ້ນທາງທີ່ຈະໃຊ້ສຳລັບການຈະລາຈອນຂາອອກ ຫຼື "
+"ການຈະລາຈອນທີ່ສົ່ງຕໍ່ໄດ້ຢ່າງລະອຽດ."
+
+msgid "Name"
+msgstr "ຊື່"
+
+msgid "Netmask"
+msgstr "Netmask"
+
+msgid "None"
+msgstr "ບໍ່ມີ"
+
+msgid "Not fully compatible with QoS/SQM."
+msgstr "ບໍ່ເຂົ້າກັນຢ່າງເຕັມທີ່ກັບ QoS/SQM."
+
+msgid "Only match incoming traffic directed at the given IP address."
+msgstr "ຈັບຄູ່ສະເພາະການຈະລາຈອນຂາເຂົ້າທີ່ມຸ່ງໜ້າໄປຫາທີ່ຢູ່ IP ທີ່ກຳນົດ."
+
+msgid "Only match incoming traffic from these MACs."
+msgstr "ຈັບຄູ່ສະເພາະການຈະລາຈອນຂາເຂົ້າຈາກ MAC ເຫຼົ່ານີ້."
+
+msgid "Only match incoming traffic from this IP or range."
+msgstr "ຈັບຄູ່ສະເພາະການຈະລາຈອນຂາເຂົ້າຈາກ IP ຫຼື ຊ່ວງ IP ນີ້."
+
+msgid ""
+"Only match incoming traffic originating from the given source port or port "
+"range on the client host"
+msgstr "ຈັບຄູ່ສະເພາະການຈະລາຈອນຂາເຂົ້າທີ່ມີຕົ້ນທາງຈາກພອດຕົ້ນທາງ ຫຼື ຊ່ວງພອດທີ່ກຳນົດໃນໂຮສລູກຄ້າ"
+
+msgid "Outbound device"
+msgstr "ອຸປະກອນຂາອອກ"
+
+msgid "Outbound zone"
+msgstr "ໂຊນຂາອອກ"
+
+msgctxt "firewall output"
+msgid "Output"
+msgstr "ຂາອອກ"
+
+msgid "Packet Field Match"
+msgstr "ຈັບຄູ່ຊ່ອງຂໍ້ມູນແພັກເກັດ"
+
+msgid ""
+"Packet fields to match upon.<br />Syntax: <em>direction_datatype</em>. e.g.: "
+"<code>src_port, dest_net</code>.<br />Directions: <code>src, dst</code>. "
+"Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
+"optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
+msgstr ""
+"ຊ່ອງຂໍ້ມູນແພັກເກັດທີ່ຈະຈັບຄູ່.<br />ຮູບແບບ: <em>direction_datatype</em>. ເຊັ່ນ: "
+"<code>src_port, dest_net</code>.<br />ທິດທາງ: <code>src, dst</code>. "
+"ປະເພດຂໍ້ມູນ: <code>ip, port, mac, net, set</code>.<br /"
+">ຄຳນຳໜ້າທິດທາງແມ່ນເປັນທາງເລືອກ.<br />*ໝາຍເຫດ: ປະເພດຂໍ້ມູນ <code>set</code> ບໍ່ຮອງຮັບໃນ "
+"fw4."
+
+msgid "Passes additional arguments to iptables. Use with care!"
+msgstr "ສົ່ງອາກິວເມັນເພີ່ມເຕີມໄປຍັງ iptables. ໃຊ້ດ້ວຍຄວາມລະມັດລະວັງ!"
+
+msgid ""
+"Passing raw iptables arguments to source and destination traffic "
+"classification rules allows to match packets based on other criteria than "
+"interfaces or subnets. These options should be used with extreme care as "
+"invalid values could render the firewall ruleset broken, completely exposing "
+"all services."
+msgstr ""
+"ການສົ່ງອາກິວເມັນ iptables ດິບໄປຍັງກົດລະບຽບການຈັດໝວດໝູ່ການຈະລາຈອນຕົ້ນທາງ ແລະ "
+"ປາຍທາງຊ່ວຍໃຫ້ສາມາດຈັບຄູ່ແພັກເກັດໂດຍອີງໃສ່ເງື່ອນໄຂອື່ນນອກເໜືອຈາກອິນເຕີເຟດ ຫຼື ຊັບເນັດ. "
+"ຕົວເລືອກເຫຼົ່ານີ້ຄວນໃຊ້ດ້ວຍຄວາມລະມັດລະວັງຢ່າງຍິ່ງ ເພາະຄ່າທີ່ບໍ່ຖືກຕ້ອງອາດເຮັດໃຫ້ຊຸດກົດລະບຽບໄຟວໍເສຍຫາຍ, "
+"ເຮັດໃຫ້ບໍລິການທັງໝົດເປີດເຜີຍໂດຍສິ້ນເຊີງ."
+
+msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
+msgstr "ເສັ້ນທາງໄປຍັງໄຟລ໌ຂອງ CIDRs, ຊັບເນັດ, IP ຂອງໂຮສ, ແລະ ອື່ນໆ.<br />"
+
+msgid "Port Forwards"
+msgstr "ການສົ່ງຕໍ່ພອດ"
+
+msgid ""
+"Port forwarding allows remote computers on the Internet to connect to a "
+"specific computer or service within the private LAN."
+msgstr ""
+"ການສົ່ງຕໍ່ພອດອະນຸຍາດໃຫ້ຄອມພິວເຕີທາງໄກໃນອິນເຕີເນັດເຊື່ອມຕໍ່ຫາຄອມພິວເຕີ ຫຼື ບໍລິການສະເພາະພາຍໃນ LAN "
+"ສ່ວນຕົວ."
+
+msgid "Port range"
+msgstr "ຊ່ວງພອດ"
+
+msgid "Protocol"
+msgstr "ໂປຣໂຕຄອນ"
+
+msgid ""
+"Redirect matched incoming traffic to the given port on the internal host"
+msgstr "ປ່ຽນທິດທາງການຈະລາຈອນຂາເຂົ້າທີ່ກົງກັນໄປຍັງພອດທີ່ກຳນົດໃນໂຮສພາຍໃນ"
+
+msgid "Redirect matched incoming traffic to the specified internal host"
+msgstr "ປ່ຽນທິດທາງການຈະລາຈອນຂາເຂົ້າທີ່ກົງກັນໄປຍັງໂຮສພາຍໃນທີ່ລະບຸ"
+
+msgid "Refer To External Set"
+msgstr "ອ້າງອີງເຖິງຊຸດພາຍນອກ"
+
+msgid "Reflection zones"
+msgstr "ໂຊນສະທ້ອນ"
+
+msgid "Requires hardware NAT support."
+msgstr "ຕ້ອງການການຮອງຮັບຮາດແວ NAT."
+
+msgid "Restrict Masquerading to given destination subnets"
+msgstr "ຈຳກັດ Masquerading ໃຫ້ສະເພາະຊັບເນັດປາຍທາງທີ່ກຳນົດ"
+
+msgid "Restrict Masquerading to given source subnets"
+msgstr "ຈຳກັດ Masquerading ໃຫ້ສະເພາະຊັບເນັດຕົ້ນທາງທີ່ກຳນົດ"
+
+msgid "Restrict to address family"
+msgstr "ຈຳກັດຕະກູນທີ່ຢູ່"
+
+msgid "Rewrite IP address"
+msgstr "ຂຽນທັບທີ່ຢູ່ IP"
+
+msgid "Rewrite matched traffic to the specified source IP address."
+msgstr "ຂຽນທັບການຈະລາຈອນທີ່ກົງກັນເປັນທີ່ຢູ່ IP ຕົ້ນທາງທີ່ລະບຸ."
+
+msgid "Rewrite matched traffic to the specified source port or port range."
+msgstr "ຂຽນທັບການຈະລາຈອນທີ່ກົງກັນເປັນພອດຕົ້ນທາງ ຫຼື ຊ່ວງພອດທີ່ລະບຸ."
+
+msgid "Rewrite port"
+msgstr "ຂຽນທັບພອດ"
+
+msgid "Routing/NAT Offloading"
+msgstr "ການ Offloading ຈັດເສັ້ນທາງ/NAT"
+
+msgid "SNAT - Rewrite to specific source IP or port"
+msgstr "SNAT - ຂຽນທັບເປັນ IP ຕົ້ນທາງ ຫຼື ພອດສະເພາະ"
+
+msgid "Saturday"
+msgstr "ວັນເສົາ"
+
+msgid "Set mark"
+msgstr "ຕັ້ງເຄື່ອງໝາຍ"
+
+msgid ""
+"Set the given mark value on established connections. Format is value[/mask]. "
+"If a mask is specified then only those bits set in the mask are modified."
+msgstr ""
+"ຕັ້ງຄ່າເຄື່ອງໝາຍທີ່ໃຫ້ໃນການເຊື່ອມຕໍ່ທີ່ສ້າງຂຶ້ນ. ຮູບແບບຄື value[/mask]. ຖ້າລະບຸ mask, "
+"ພຽງແຕ່ບິດເຫຼົ່ານັ້ນທີ່ຕັ້ງໃນ mask ຈະຖືກດັດແກ້."
+
+msgid "Software based offloading for routing/NAT."
+msgstr "ການ offloading ໂດຍຊອບແວສຳລັບການຈັດເສັ້ນທາງ/NAT."
+
+msgid "Software flow offloading"
+msgstr "ການ flow offloading ໂດຍຊອບແວ"
+
+msgid "Source IP address"
+msgstr "IP ຕົ້ນທາງ"
+
+msgid "Source MAC address"
+msgstr "MAC ຕົ້ນທາງ"
+
+msgid "Source MAC address (range)"
+msgstr ""
+
+msgid "Source address"
+msgstr "ທີ່ຢູ່ຕົ້ນທາງ"
+
+msgid "Source port"
+msgstr "ພອດຕົ້ນທາງ"
+
+msgid "Source zone"
+msgstr "ໂຊນຕົ້ນທາງ"
+
+msgid ""
+"Specifies whether to tie this traffic rule to a specific inbound or outbound "
+"network device."
+msgstr "ລະບຸວ່າຈະຜູກກົດລະບຽບການຈະລາຈອນນີ້ກັບອຸປະກອນເຄືອຂ່າຍຂາເຂົ້າ ຫຼື ຂາອອກສະເພາະ."
+
+msgid ""
+"Specifies whether to use the external or the internal IP address for "
+"reflected traffic."
+msgstr "ລະບຸວ່າຈະໃຊ້ທີ່ຢູ່ IP ພາຍນອກ ຫຼື ພາຍໃນສຳລັບການຈະລາຈອນທີ່ສະທ້ອນ."
+
+msgid "Start Date (yyyy-mm-dd)"
+msgstr "ວັນທີເລີ່ມຕົ້ນ (yyyy-mm-dd)"
+
+msgid "Start Time (hh:mm:ss)"
+msgstr "ເວລາເລີ່ມຕົ້ນ (hh:mm:ss)"
+
+msgid "Stop Date (yyyy-mm-dd)"
+msgstr "ວັນທີສິ້ນສຸດ (yyyy-mm-dd)"
+
+msgid "Stop Time (hh:mm:ss)"
+msgstr "ເວລາສິ້ນສຸດ (hh:mm:ss)"
+
+msgid "Storage Method"
+msgstr "ວິທີການຈັດເກັບ"
+
+msgid "Sunday"
+msgstr "ວັນອາທິດ"
+
+msgid ""
+"The existing firewall configuration needs to be changed for LuCI to function "
+"properly."
+msgstr "ການຕັ້ງຄ່າໄຟວໍທີ່ມີຢູ່ຕ້ອງຖືກປ່ຽນແປງເພື່ອໃຫ້ LuCI ເຮັດວຽກໄດ້ຢ່າງຖືກຕ້ອງ."
+
+msgid ""
+"The firewall creates zones over your network interfaces to control network "
+"traffic flow."
+msgstr "ໄຟວໍສ້າງໂຊນຂຶ້ນເທື່ອອິນເຕີເຟດເຄືອຂ່າຍຂອງທ່ານເພື່ອຄວບຄຸມການໄຫຼຂອງການຈະລາຈອນໃນເຄືອຂ່າຍ."
+
+msgid ""
+"The options below control the forwarding policies between this zone (%s) and "
+"other zones. <em>Destination zones</em> cover forwarded traffic "
+"<strong>originating from %q</strong>. <em>Source zones</em> match forwarded "
+"traffic from other zones <strong>targeted at %q</strong>. The forwarding "
+"rule is <em>unidirectional</em>, e.g. a forward from lan to wan does "
+"<em>not</em> imply a permission to forward from wan to lan as well."
+msgstr ""
+"ຕົວເລືອກຂ້າງລຸ່ມນີ້ຄວບຄຸມນະໂຍບາຍການສົ່ງຕໍ່ລະຫວ່າງໂຊນນີ້ (%s) ແລະ ໂຊນອື່ນໆ. <em>ໂຊນປາຍທາງ</em> "
+"ກວມເອົາການຈະລາຈອນທີ່ສົ່ງຕໍ່ <strong>ທີ່ມີຕົ້ນທາງມາຈາກ %q</strong>. <em>ໂຊນຕົ້ນທາງ</em> "
+"ຈັບຄູ່ການຈະລາຈອນທີ່ສົ່ງຕໍ່ຈາກໂຊນອື່ນໆ <strong>ທີ່ມຸ່ງໜ້າໄປຫາ %q</strong>. "
+"ກົດລະບຽບການສົ່ງຕໍ່ເປັນແບບ <em>ທິດທາງດຽວ</em>, ເຊັ່ນ: ການສົ່ງຕໍ່ຈາກ lan ໄປຫາ wan <em>ບໍ່ໄດ້</"
+"em> ໝາຍຄວາມວ່າອະນຸຍາດໃຫ້ສົ່ງຕໍ່ຈາກ wan ໄປຫາ lan ເຊັ່ນກັນ."
+
+msgid "The zone name is already used by another zone"
+msgstr ""
+
+msgid ""
+"This section defines common properties of %q. The <em>input</em> and "
+"<em>output</em> options set the default policies for traffic entering and "
+"leaving this zone while the <em>forward</em> option describes the policy for "
+"forwarded traffic between different networks within the zone. <em>Covered "
+"networks</em> specifies which available networks are members of this zone."
+msgstr ""
+"ພາກສ່ວນນີ້ກຳນົດຄຸນສົມບັດທົ່ວໄປຂອງ %q. ຕົວເລືອກ <em>input</em> ແລະ <em>output</em> "
+"ຕັ້ງນະໂຍບາຍເລີ່ມຕົ້ນສຳລັບການຈະລາຈອນທີ່ເຂົ້າ ແລະ ອອກຈາກໂຊນນີ້ ໃນຂະນະທີ່ຕົວເລືອກ <em>forward</"
+"em> ອະທິບາຍນະໂຍບາຍສຳລັບການຈະລາຈອນທີ່ສົ່ງຕໍ່ລະຫວ່າງເຄືອຂ່າຍຕ່າງໆພາຍໃນໂຊນ. "
+"<em>ເຄືອຂ່າຍທີ່ກ່ຽວຂ້ອງ</em> ລະບຸວ່າເຄືອຂ່າຍທີ່ມີຢູ່ໃດເປັນສະມາຊິກຂອງໂຊນນີ້."
+
+msgid "Thursday"
+msgstr "ວັນພະຫັດ"
+
+msgid "Time Restrictions"
+msgstr "ການຈຳກັດເວລາ"
+
+msgid "Time in UTC"
+msgstr "ເວລາໃນ UTC"
+
+msgid "Time restrictions are enabled for this rule"
+msgstr "ການຈຳກັດເວລາຖືກເປີດໃຊ້ສຳລັບກົດລະບຽບນີ້"
+
+msgid "Timeout"
+msgstr "ໝົດເວລາ (Timeout)"
+
+msgid ""
+"To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
+"%{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"ຫາ %{dest}%{dest_device?, ອິນເຕີເຟດ <var>%{dest_device}</var>}%{dest_ip?, IP %"
+"{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"ຈັບຄູ່ທີ່ຢູ່ IP ຍົກເວັ້ນ %{item.val}."
+"\"}>%{item.ival}</var>}}%{dest_port?, ພອດ %{dest_port#%{next?, }<var%"
+"{item.inv? data-tooltip=\"ຈັບຄູ່ພອດຍົກເວັ້ນ %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"ຫາ %{dest}%{dest_device?, ຜ່ານອິນເຕີເຟດ <var>%{dest_device}</var>}%{dest_ip?, "
+"IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"ຈັບຄູ່ທີ່ຢູ່ IP ຍົກເວັ້ນ %"
+"{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, ພອດ %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"ຈັບຄູ່ພອດຍົກເວັ້ນ %{item.val}.\"}>%{item.ival}</"
+"var>}}"
+
+msgid ""
+"To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"ຫາ %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"ຈັບຄູ່ທີ່ຢູ່ IP ຍົກເວັ້ນ %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, "
+"ພອດ %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"ຈັບຄູ່ພອດຍົກເວັ້ນ %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid "Tracking helper"
+msgstr "ຕົວຊ່ວຍຕິດຕາມ"
+
+msgid "Traffic Rules"
+msgstr "ກົດລະບຽບການຈະລາຈອນ"
+
+msgid ""
+"Traffic rules define policies for packets travelling between different "
+"zones, for example to reject traffic between certain hosts or to open WAN "
+"ports on the router."
+msgstr ""
+"ກົດລະບຽບການຈະລາຈອນກຳນົດນະໂຍບາຍສຳລັບແພັກເກັດທີ່ເດີນທາງລະຫວ່າງໂຊນຕ່າງໆ, ເຊັ່ນ: "
+"ເພື່ອປະຕິເສດການຈະລາຈອນລະຫວ່າງໂຮສສະເພາະ ຫຼື ເພື່ອເປີດພອດ WAN ບົນເຣົາເຕີ."
+
+msgid "Tuesday"
+msgstr "ວັນອັງຄານ"
+
+msgid "Unable to save contents: %s"
+msgstr "ບໍ່ສາມາດບັນທຶກເນື້ອຫາໄດ້: %s"
+
+msgid ""
+"Unit: seconds. Default <code>0</code> means the entry is added permanently "
+"to the set.<br />Max: 2147483 seconds."
+msgstr ""
+"ໜ່ວຍ: ວິນາທີ. ຄ່າເລີ່ມຕົ້ນ <code>0</code> ໝາຍຄວາມວ່າລາຍການຖືກເພີ່ມເຂົ້າໃນຊຸດຢ່າງຖາວອນ.<br /"
+">ສູງສຸດ: 2147483 ວິນາທີ."
+
+msgid "Unknown or not installed conntrack helper \"%s\""
+msgstr "ຕົວຊ່ວຍ conntrack \"%s\" ບໍ່ຮູ້ຈັກ ຫຼື ບໍ່ໄດ້ຕິດຕັ້ງ"
+
+msgid "Unnamed NAT"
+msgstr "NAT ທີ່ບໍ່ມີຊື່"
+
+msgid "Unnamed forward"
+msgstr "ການສົ່ງຕໍ່ທີ່ບໍ່ມີຊື່"
+
+msgid "Unnamed rule"
+msgstr "ກົດລະບຽບທີ່ບໍ່ມີຊື່"
+
+msgid "Unnamed set"
+msgstr ""
+
+msgid "Unnamed zone"
+msgstr "ໂຊນທີ່ບໍ່ມີຊື່"
+
+msgid "Unrecognized protocol"
+msgstr "ໂປຣໂຕຄອນທີ່ບໍ່ຮູ້ຈັກ"
+
+msgid ""
+"Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
+"be converted to \"nat\" sections and the firewall will be restarted to apply "
+"the updated configuration."
+msgstr ""
+"ເມື່ອກົດ \"ສືບຕໍ່\", ພາກສ່ວນ \"redirect\" ທີ່ມີເປົ້າໝາຍ \"SNAT\" ຈະຖືກປ່ຽນເປັນພາກສ່ວນ "
+"\"nat\" ແລະ ໄຟວໍຈະຖືກຣີສະຕາດເພື່ອໃຊ້ການຕັ້ງຄ່າທີ່ອັບເດດແລ້ວ."
+
+msgid "Use external IP address"
+msgstr "ໃຊ້ທີ່ຢູ່ IP ພາຍນອກ"
+
+msgid "Use internal IP address"
+msgstr "ໃຊ້ທີ່ຢູ່ IP ພາຍໃນ"
+
+msgid "Use ipset"
+msgstr "ໃຊ້ ipset"
+
+msgid ""
+"Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
+"network devices."
+msgstr ""
+"ໃຊ້ຕົວເລືອກນີ້ເພື່ອຈັດໝວດໝູ່ການຈະລາຈອນຂອງໂຊນໂດຍອຸປະກອນເຄືອຂ່າຍດິບທີ່ບໍ່ໄດ້ຈັດການໂດຍ <em>uci</em>."
+
+msgid ""
+"Use this option to classify zone traffic by source or destination subnet "
+"instead of networks or devices."
+msgstr ""
+"ໃຊ້ຕົວເລືອກນີ້ເພື່ອຈັດໝວດໝູ່ການຈະລາຈອນຂອງໂຊນໂດຍຊັບເນັດຕົ້ນທາງ ຫຼື ປາຍທາງແທນທີ່ຈະເປັນເຄືອຂ່າຍ ຫຼື "
+"ອຸປະກອນ."
+
+msgid "Valid firewall mark required"
+msgstr "ຕ້ອງການເຄື່ອງໝາຍໄຟວໍທີ່ຖືກຕ້ອງ"
+
+msgid "Wednesday"
+msgstr "ວັນພຸດ"
+
+msgid "Week Days"
+msgstr "ວັນໃນອາທິດ"
+
+msgid "XOR firewall mark"
+msgstr "XOR ເຄື່ອງໝາຍໄຟວໍ"
+
+msgid "XOR mark"
+msgstr "ເຄື່ອງໝາຍ XOR"
+
+msgid "Your device does not run firewall4."
+msgstr "ອຸປະກອນຂອງທ່ານບໍ່ໄດ້ໃຊ້ firewall4."
+
+msgid "Your device runs firewall4."
+msgstr "ອຸປະກອນຂອງທ່ານໃຊ້ firewall4."
+
+msgid "Zone ⇒ Forwards"
+msgstr "ໂຊນ ⇒ ການສົ່ງຕໍ່"
+
+msgid "Zones"
+msgstr "ໂຊນ"
+
+msgid ""
+"Zones from which reflection rules shall be created. If unset, only the "
+"destination zone is used."
+msgstr "ໂຊນທີ່ຈະສ້າງກົດລະບຽບການສະທ້ອນ. ຖ້າບໍ່ໄດ້ຕັ້ງ, ຈະໃຊ້ພຽງໂຊນປາຍທາງເທົ່ານັ້ນ."
+
+msgid "accept"
+msgstr "ຍອມຮັບ"
+
+msgid "any"
+msgstr "ໃດກໍໄດ້"
+
+msgid "any zone"
+msgstr "ໂຊນໃດກໍໄດ້"
+
+msgid "any/all"
+msgstr "ໃດກໍໄດ້/ທັງໝົດ"
+
+msgid "apply firewall mark"
+msgstr "ນຳໃຊ້ເຄື່ອງໝາຍໄຟວໍ"
+
+msgid "assign conntrack helper"
+msgstr "ກຳນົດຕົວຊ່ວຍ conntrack"
+
+msgid "automatic"
+msgstr "ອັດຕະໂນມັດ"
+
+msgid "bitmap"
+msgstr "bitmap"
+
+msgid "bitmap is ipv4 only"
+msgstr "bitmap ໃຊ້ໄດ້ສະເພາະກັບ IPv4 ເທົ່ານັ້ນ"
+
+msgid "day"
+msgstr "ມື້"
+
+msgid "dest_ip: Destination IP"
+msgstr "dest_ip: IP ປາຍທາງ"
+
+msgid "dest_mac: Destination MAC addr"
+msgstr "dest_mac: ທີ່ຢູ່ MAC ປາຍທາງ"
+
+msgid "dest_net: Destination (sub)net"
+msgstr "dest_net: (ຊັບ)ເນັດປາຍທາງ"
+
+msgid "dest_port: Destination Port"
+msgstr "dest_port: ພອດປາຍທາງ"
+
+msgid "dest_set: Destination ipset*"
+msgstr "dest_set: ipset ປາຍທາງ*"
+
+msgid "do not rewrite"
+msgstr "ບໍ່ຕ້ອງຂຽນທັບ"
+
+msgid "don't track"
+msgstr "ບໍ່ຕ້ອງຕິດຕາມ"
+
+msgid "drop"
+msgstr "ຖິ້ມ (Drop)"
+
+msgid ""
+"firewall4 supports referencing and creating IP sets to simplify matching of "
+"large address lists without the need to create one rule per item to match. "
+"Port ranges in ipsets are unsupported by firewall4.<br />"
+msgstr ""
+"firewall4 ຮອງຮັບການອ້າງອີງ ແລະ ສ້າງຊຸດ IP "
+"ເພື່ອເຮັດໃຫ້ການຈັບຄູ່ລາຍຊື່ທີ່ຢູ່ຂະໜາດໃຫຍ່ງ່າຍຂຶ້ນໂດຍບໍ່ຈຳເປັນຕ້ອງສ້າງກົດລະບຽບຕໍ່ລາຍການ. ຊ່ວງພອດໃນ "
+"ipsets ບໍ່ຖືກຮອງຮັບໂດຍ firewall4.<br />"
+
+msgid "fromport-toport"
+msgstr "ຈາກພອດ-ເຖິງພອດ"
+
+msgid "hash"
+msgstr "hash"
+
+msgid "hour"
+msgstr "ຊົ່ວໂມງ"
+
+msgid "ip: IP addr"
+msgstr "ip: ທີ່ຢູ່ IP"
+
+msgid "ip[/cidr]<br />"
+msgstr "ip[/cidr]<br />"
+
+msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
+msgstr "ip[/cidr]<br />ສຳລັບໃຊ້ກັບປະເພດຂໍ້ມູນຈັບຄູ່: <code>*_ip</code>."
+
+msgid "list"
+msgstr "ລາຍການ"
+
+msgid "mac: MAC addr"
+msgstr "mac: ທີ່ຢູ່ MAC"
+
+msgid "macaddr|ip[/cidr]<br />"
+msgstr "macaddr|ip[/cidr]<br />"
+
+msgid "minute"
+msgstr "ນາທີ"
+
+msgid "net: (sub)net"
+msgstr "net: (ຊັບ)ເນັດ"
+
+msgid "port: Port"
+msgstr "port: ພອດ"
+
+msgid "reject"
+msgstr "ປະຕິເສດ (Reject)"
+
+msgid "second"
+msgstr "ວິນາທີ"
+
+msgid "set: ipset*"
+msgstr "set: ipset*"
+
+msgid "src_Set: Source ipset*"
+msgstr "src_Set: ipset ຕົ້ນທາງ*"
+
+msgid "src_ip: Source IP"
+msgstr "src_ip: IP ຕົ້ນທາງ"
+
+msgid "src_mac: Source MAC addr"
+msgstr "src_mac: ທີ່ຢູ່ MAC ຕົ້ນທາງ"
+
+msgid "src_net: Source (sub)net"
+msgstr "src_net: (ຊັບ)ເນັດຕົ້ນທາງ"
+
+msgid "src_port: Source Port"
+msgstr "src_port: ພອດຕົ້ນທາງ"
+
+msgid "this device"
+msgstr "ອຸປະກອນນີ້"
+
+msgid "this new zone"
+msgstr "ໂຊນໃໝ່ນີ້"
+
+msgid "unlimited"
+msgstr "ບໍ່ຈຳກັດ"
+
+msgid "unspecified"
+msgstr "ບໍ່ໄດ້ລະບຸ"
+
+msgid "up to 65536 entries."
+msgstr "ສູງສຸດ 65536 ລາຍການ."
+
+msgid "valid firewall mark"
+msgstr "ເຄື່ອງໝາຍໄຟວໍທີ່ຖືກຕ້ອງ"
+
+#~ msgid ""
+#~ "Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"
+#~ "var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+#~ msgstr ""
+#~ "ຈຳກັດການຈັບຄູ່ຢູ່ທີ່ <var>%{limit.num}</var> ແພັກເກັດຕໍ່ <var>%{limit.unit}</var>%"
+#~ "{limit.burst? burst <var>%{limit.burst}</var>}"
+
+#~ msgid "Limits traffic matching to the specified rate."
+#~ msgstr "ຈຳກັດການຈັບຄູ່ການຈະລາຈອນຕາມອັດຕາທີ່ລະບຸ."

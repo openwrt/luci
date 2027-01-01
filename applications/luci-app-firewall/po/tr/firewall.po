@@ -1,0 +1,1244 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"PO-Revision-Date: 2026-12-28 09:34+0000\n"
+"Last-Translator: Josef Schlehofer <pepes@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Turkish <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsfirewall/tr/>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+msgstr ""
+"%{src?%{dest?Yönlendirilen:Gelen}:Giden} %{ipv6?%{ipv4?<var>IPv4</var> ve "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protokol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">Türlerle ICMP %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Şunlar dışında fwmark'ları eşleştir %{mark.num}%{mark.mask? "
+"with mask %{mark.mask}}.\":%{mark.mask? data-tooltip=\"Fwmark değerini "
+"şununla maskele %{mark.mask} karşılaştırmadan önce.\"}}>%{mark.val}</var>}%"
+"{dscp?, DSCP %{dscp.inv?<var data-tooltip=\"Şunlar dışında DSCP "
+"sınıflandırmalarını eşleştir %{dscp.num?:%{dscp.name}}\">%{dscp.val}</var>:"
+"<var>%{dscp.val}</var>}}%{helper?, yardımcı %{helper.inv?<var data-"
+"tooltip=\"Bunun harici herhangi bir yardımcı ile eşleş &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+
+msgid "-- add IP --"
+msgstr "IP ekle"
+
+msgid "-- add MAC --"
+msgstr "MAC ekle"
+
+msgid "-- add MAC or MAC range --"
+msgstr ""
+
+msgid "0"
+msgstr "0"
+
+msgid "1024"
+msgstr "1024"
+
+msgid ""
+"<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"ACCEPT\">Kabul et</var> %{src?%{dest?"
+"forward:input}:output}"
+
+msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
+msgstr ""
+"<var data-tooltip=\"ACCEPT\">Kaynağın yeniden yazılmasını engelle</var>"
+
+msgid ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"DNAT\">Yönlendir</var>: %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+
+msgid ""
+"<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"DROP\">Düşür</var> %{src?%{dest?forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
+"</var>"
+msgstr ""
+"<var data-tooltip=\"DSCP\">DSCP sınıflandırması ata</var>: <var>%{set_dscp}</"
+"var>"
+
+msgid ""
+"<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+msgstr ""
+"<var data-tooltip=\"HELPER\">Conntrack yardımcısı ata</var>: <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+
+msgid ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+msgstr ""
+"<var data-tooltip=\"MARK\">%{set_mark?Ata:XOR}</var> güvenlik duvarı işareti "
+"<var>%{set_mark?:%{set_xmark}}</var>"
+
+msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+msgstr ""
+"Kaynak IP'sini <var data-tooltip=\"MASQUERADE\">otomatik olarak yeniden yaz</"
+"var>"
+
+msgid ""
+"<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"NOTRACK\">Takip etme</var> %{src?%{dest?"
+"forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"REJECT\">Reddet</var> %{src?%{dest?forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"SNAT\">Statik olarak yeniden yaz</var> kaynağa %{snat_ip?"
+"IP <var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+
+msgid "A rewrite IP must be specified!"
+msgstr "Yeniden yazmak için bir IP belirtilmek zorunda!"
+
+msgid "ACCEPT - Disable address rewriting"
+msgstr "KABUL ET - Adres yeniden yazmayı devre dışı bırak"
+
+msgid "Action"
+msgstr "Eylem"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone destination "
+"traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
+"traffic."
+msgstr ""
+"Bölge hedef trafiğini sınıflandırmak için ek ham <em>iptables</em> bağımsız "
+"değişkenleri, ör. Yalnızca giden HTTPS trafiğini eşleştirmek için <code>-p "
+"tcp --dport 443</code>."
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone source traffic, "
+"e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
+msgstr ""
+"Bölge kaynak trafiğini sınıflandırmak için ek ham <em>iptables</em> bağımsız "
+"değişkenleri, ör. Yalnızca gelen HTTPS trafiğini eşleştirmek için <code>-p "
+"tcp --sport 443</code>."
+
+msgid "Address family, Internal IP address must match"
+msgstr "Adres ailesi, Dahili IP adresi eşleşmelidir"
+
+msgid ""
+"Address family, source address, destination address, rewrite IP address must "
+"match"
+msgstr ""
+"Adres ailesi, kaynak adresi, hedef adresi, yeniden yazılan IP adresi "
+"eşleşmelidir"
+
+msgid "Advanced Settings"
+msgstr "Gelişmiş Ayarlar"
+
+msgid "Allow \"invalid\" traffic"
+msgstr "\"Geçersiz\" trafiğe izin ver"
+
+msgid "Allow forward from <em>source zones</em>:"
+msgstr "<em>Kaynak bölgelerden</em> gelen yönlendirmeye izin ver:"
+
+msgid "Allow forward to <em>destination zones</em>:"
+msgstr "<em>Hedef bölgelerden</em> gelen yönlendirmeye izin ver:"
+
+msgid "Any"
+msgstr "Herhangi"
+
+msgid "Any day"
+msgstr "Herhangi bir gün"
+
+msgid ""
+"Apply a bitwise XOR of the given value and the existing mark value on "
+"established connections. Format is value[/mask]. If a mask is specified then "
+"those bits set in the mask are zeroed out."
+msgstr ""
+"Verilen değerin bitsel XOR değerini ve kurulan bağlantılarda mevcut işaret "
+"değerini uygulayın. Biçim değerdir [/mask]. Bir maske belirtilirse, maskede "
+"ayarlanan bu bitler sıfırlanır."
+
+msgid "Apply the given DSCP class or value to established connections."
+msgstr "Verilen DSCP sınıfını veya değerini kurulan bağlantılara uygulayın."
+
+msgid "Assign the specified connection tracking helper to matched traffic."
+msgstr "Belirtilen bağlantı izleme yardımcısını eşleşen trafiğe atayın."
+
+msgid "Automatic helper assignment"
+msgstr "Otomatik yardımcı atama"
+
+msgid ""
+"Automatically assign conntrack helpers based on traffic protocol and port"
+msgstr ""
+"Trafik protokolü ve bağlantı noktasına göre bağlantı yardımcılarını otomatik "
+"olarak atayın"
+
+msgid "Comment"
+msgstr "Yorum"
+
+msgid "Conntrack Settings"
+msgstr "Conntrack Ayarları"
+
+msgid "Conntrack helpers"
+msgstr "Conntrack yardımcıları"
+
+msgid "Contents have been saved."
+msgstr "İçerik kaydedildi."
+
+msgid "Continue"
+msgstr "Devam et"
+
+msgid "Counters"
+msgstr "Sayaçlar"
+
+msgid "Covered devices"
+msgstr "Kapsanan aygıtlar"
+
+msgid "Covered networks"
+msgstr "Kapsanan ağlar"
+
+msgid "Covered subnets"
+msgstr "Kapsanan alt ağlar"
+
+msgid "Custom Rules"
+msgstr "Özel Ayarlar"
+
+msgid ""
+"Custom rules allow you to execute arbitrary iptables commands which are not "
+"otherwise covered by the firewall framework. The commands are executed after "
+"each firewall restart, right after the default ruleset has been loaded."
+msgstr ""
+"Özel kurallar, güvenlik duvarı çerçevesi tarafından başka şekilde "
+"kapsanmayan keyfi iptables komutlarını yürütmenize olanak tanır. Komutlar, "
+"her güvenlik duvarı yeniden başlatıldıktan sonra, varsayılan kural seti "
+"yüklendikten hemen sonra yürütülür."
+
+msgid "DSCP classification"
+msgstr "DSCP sınıflandırması"
+
+msgid "DSCP mark"
+msgstr "DSCP işareti"
+
+msgid "DSCP mark required"
+msgstr "DSCP işareti gerekli"
+
+msgid "Destination address"
+msgstr "Hedef adres"
+
+msgid "Destination port"
+msgstr "Hedef bağlantı noktası"
+
+msgid "Destination zone"
+msgstr "Hedef bölge"
+
+msgid "Device name"
+msgstr "Aygıt adı"
+
+msgid ""
+"Do not install extra rules to reject forwarded traffic with conntrack state "
+"<em>invalid</em>. This may be required for complex asymmetric route setups."
+msgstr ""
+"Bağlantı durumu <em>invalid</em> olan iletilen trafiği reddetmek için "
+"fazladan kurallar yüklemeyin. Bu, karmaşık asimetrik yol kurulumları için "
+"gerekli olabilir."
+
+msgid "Drop invalid packets"
+msgstr "Geçersiz paketleri düşür"
+
+msgid "Enable"
+msgstr "Etkinleştir"
+
+msgid "Enable NAT Loopback"
+msgstr "NAT Döngü sınamasını etkinleştir"
+
+msgid "Enable SYN-flood protection"
+msgstr "SYN-flood korumasını etkinleştir"
+
+msgid "Enable logging"
+msgstr "Günlük kaydını etkinleştir"
+
+msgid ""
+"Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
+"outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
+"zone."
+msgstr ""
+"Bu bölgedeki giden trafik için ağ adresini ve bağlantı noktası çevirisi "
+"IPv4'ü (NAT4 veya NAPT4) etkinleştirin. Bu genellikle <em>wan</em> "
+"bölgesinde etkinleştirilir."
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr ""
+"Bu bölgedeki giden trafik için ağ adresini ve bağlantı noktası çevirisi "
+"IPv6'yı (NAT6 veya NAPT6) etkinleştir."
+
+msgid "Enabled"
+msgstr "Etkin"
+
+msgid "Enables packet and byte count tracking for the set."
+msgstr "Küme için paket ve bayt sayısı takibini etkinleştirir."
+
+msgid "Enter a MAC address or a range"
+msgstr ""
+
+msgid "Expecting: %s"
+msgstr "Beklenen: %s"
+
+msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
+msgstr ""
+"Bölge trafiği için izin verilen bağlantı izleme yardımcılarını açıkça seçer"
+
+msgid "External IP address"
+msgstr "Harici IP adresi"
+
+msgid "External port"
+msgstr "Harici port"
+
+msgid "Extra arguments"
+msgstr "Ekstra argümanlar"
+
+msgid "Extra destination arguments"
+msgstr "Ekstra hedef argümanlar"
+
+msgid "Extra iptables arguments"
+msgstr "Ekstra iptables argümanları"
+
+msgid "Extra source arguments"
+msgstr "Ekstra kaynak argümanlar"
+
+msgid "Family"
+msgstr "Aile"
+
+msgid "Firewall"
+msgstr "Güvenlik Duvarı"
+
+msgid "Firewall - Custom Rules"
+msgstr "Güvenlik duvarı - Özel Kurallar"
+
+msgid "Firewall - IP sets"
+msgstr "Güvenlik Duvarı - IP setleri"
+
+msgid "Firewall - NAT Rules"
+msgstr "Güvenlik duvarı - NAT Kuralları"
+
+msgid "Firewall - Port Forwards"
+msgstr "Güvelik duvarı - Port Yönlendirme"
+
+msgid "Firewall - Traffic Rules"
+msgstr "Güvenlik duvarı - Trafik Kuralları"
+
+msgid "Firewall - Zone Settings"
+msgstr "Güvenlik duvarı - Bölge Ayarları"
+
+msgid "Firewall configuration migration"
+msgstr "Güvenlik duvarı yapılandırma geçişi"
+
+msgid "Flow offloading type"
+msgstr "Akış boşaltma türü"
+
+msgctxt "firewall forward"
+msgid "Forward"
+msgstr "Yönlendirme"
+
+msgid ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+msgstr ""
+"İletilen %{ipv6?%{ipv4?<var>IPv4</var> ve <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protokol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"%{mark.num}%{mark.mask? (%"
+"{mark.mask} maskesiyle)} dışındaki fwmark'larla eşleş.\":%{mark.mask? data-"
+"tooltip=\"Karşılaştırmadan önce fwmark değerini %{mark.mask} ile maskele.\"}}"
+">%{mark.val}</var>}"
+
+msgid "Friday"
+msgstr "Cuma"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Nereden %{src}%{src_device?, arayüz <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Şu hariç IP adreslerini "
+"eşleştir %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Dışındaki bağlantı noktalarını "
+"eşleştir %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Nereden %{src}%{src_device?, arayüz <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Şu hariç IP adreslerini "
+"eşleştir %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Dışındaki bağlantı noktalarını "
+"eşleştir %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Dışındaki MAC'leri eşleştir %"
+"{item.val}%{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? "
+"data-tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+msgstr ""
+"Nereden %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Şu hariç IP adreslerini eşleştir %{item.val}.\"}>%{item.ival}</"
+"var>}}%{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Dışındaki bağlantı noktalarını eşleştir %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Dışındaki MAC'leri eşleştir %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+
+msgid "General Settings"
+msgstr "Genel Ayarlar"
+
+msgid "Grant access to firewall configuration"
+msgstr "Güvenlik duvarı yapılandırmasına erişim ver"
+
+msgid "Hardware based offloading for routing with/without NAT."
+msgstr "NAT'lı veya NAT'sız yönlendirme için donanım tabanlı yük boşaltma."
+
+msgid "Hardware flow offloading"
+msgstr "Donanım akış boşaltma"
+
+msgid "IP (range)"
+msgstr "IP (aralık)"
+
+msgid "IP Sets"
+msgstr "IP Setleri"
+
+msgid "IPs/Networks"
+msgstr "IP'ler/Ağlar"
+
+msgid "IPs/Networks/MACs"
+msgstr "IP'ler/Ağlar/MAC'ler"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv4 Masquerading"
+msgstr "Maskeleme"
+
+msgid "IPv4 and IPv6"
+msgstr "IPv4 ve IPv6"
+
+msgid "IPv4 only"
+msgstr "Yalnızca IPv4"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Masquerading"
+msgstr "IPv6 Maskeleme"
+
+msgid "IPv6 only"
+msgstr "Yalnızca IPv6"
+
+msgid "Inbound device"
+msgstr "Gelen aygıt"
+
+msgid "Include File"
+msgstr "Dosyayı İçer"
+
+msgid ""
+"Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+msgstr ""
+"Gelen %{ipv6?%{ipv4?<var>IPv4</var> ve <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protokol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">Şu "
+"türlerde ICMP\\: %{item.types#%{next?, }<var>%{item}</var>}</span></var>:"
+"<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"%"
+"{mark.num}%{mark.mask? (%{mark.mask} maskesiyle)} dışındaki fwmark'larla "
+"eşleş.\":%{mark.mask? data-tooltip=\"Karşılaştırmadan önce fwmark değerini %"
+"{mark.mask} ile maskele.\"}}>%{mark.val}</var>}%{helper?, yardımcı %"
+"{helper.inv?<var data-tooltip=\"&quot;%{helper.name}&quot; dışındaki "
+"herhangi bir yardımcıyla eşleş\">%{helper.val}</var>:<var data-tooltip=\"%"
+"{helper.name}\">%{helper.val}</var>}}"
+
+msgid "Initial Hash Size"
+msgstr "İlk Hash Boyutu"
+
+msgctxt "firewall input"
+msgid "Input"
+msgstr "Giriş"
+
+msgid "Internal IP address"
+msgstr "Dahili IP adresi"
+
+msgid "Internal port"
+msgstr "İç bağlantı noktası"
+
+msgid "Internal zone"
+msgstr "İç bölge"
+
+msgid "Intra zone forward"
+msgstr "Bölge içi ileri"
+
+msgid "Invalid DSCP mark"
+msgstr "Geçersiz DSCP işareti"
+
+msgid "Invalid limit value"
+msgstr "Geçersiz sınır değeri"
+
+msgid "Invalid set name"
+msgstr "Geçersiz küme adı"
+
+msgid "Limit burst"
+msgstr "Sınır patlaması"
+
+msgid "Limit log messages"
+msgstr "Günlük mesajlarını sınırla"
+
+msgid "Limit matching"
+msgstr "Eşlemeyi sınırla"
+
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+
+msgid "Limited masquerading enabled"
+msgstr "Sınırlı maskeleme etkin"
+
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+
+msgid "Log matched packets on the selected tables to syslog."
+msgstr "Seçilen tablolardaki eşleşen paketleri syslog'a kaydedin."
+
+msgid "Log matched packets to syslog."
+msgstr "Eşleşen paketleri syslog'a kaydedin."
+
+msgid "Loopback source IP"
+msgstr "Geri döngü kaynak IP'si"
+
+msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
+msgstr "MASQUERADE - Giden arayüz IP'sine otomatik olarak yeniden yaz"
+
+msgid "MSS clamping"
+msgstr "MSS bağlama"
+
+msgid "Match"
+msgstr "Eşleştir"
+
+msgid "Match DSCP"
+msgstr "DSCP ile eşleştir"
+
+msgid "Match ICMP type"
+msgstr "ICMP tipiyle eşleş"
+
+msgid "Match device"
+msgstr "Aygıtı eşleştir"
+
+msgid "Match forwarded traffic directed at the given IP address."
+msgstr "Verilen IP adresine yönlendirilen trafiği eşleştirin."
+
+msgid ""
+"Match forwarded traffic directed at the given destination port or port range."
+msgstr ""
+"Verilen hedef, bağlantı noktası veya bağlantı noktası aralığına "
+"yönlendirilen iletilen trafiği eşleştirin."
+
+msgid "Match forwarded traffic from this IP or range."
+msgstr "Bu IP veya aralıktan yönlendirilen trafiği eşleştirin."
+
+msgid ""
+"Match forwarded traffic originating from the given source port or port range."
+msgstr ""
+"Verilen kaynak bağlantı noktasından veya bağlantı noktası aralığından gelen "
+"iletilen trafiği eşleştirin."
+
+msgid "Match helper"
+msgstr "Yardımcıyı eşleştir"
+
+msgid ""
+"Match incoming traffic directed at the given destination port or port range "
+"on this host"
+msgstr ""
+"Bu ana bilgisayardaki belirli hedef bağlantı noktasına veya bağlantı noktası "
+"aralığına yönlendirilen gelen trafiği eşleştirin"
+
+msgid "Match mark"
+msgstr "İşaretleri eşleştir"
+
+msgid "Match traffic using the specified connection tracking helper."
+msgstr "Belirtilen bağlantı izleme yardımcısını kullanarak trafiği eşleştirin."
+
+msgid "Matches a specific firewall mark or a range of different marks."
+msgstr ""
+"Belirli bir güvenlik duvarı işaretiyle veya bir dizi farklı işaretle eşleşir."
+
+msgid "Matches forwarded traffic using the specified outbound network device."
+msgstr "Belirtilen giden ağ aygıtını kullanarak iletilen trafiği eşleştirir."
+
+msgid "Matches traffic carrying the specified DSCP marking."
+msgstr "Belirtilen DSCP işaretini taşıyan trafikle eşleşir."
+
+msgid "Max Entries"
+msgstr "Maks Girişler"
+
+msgid "Max Length"
+msgstr "Maksimum Uzunluk"
+
+msgid ""
+"Maximum initial number of packets to match: this number gets recharged by "
+"one every time the limit specified above is not reached, up to this number."
+msgstr ""
+"Eşleşecek maksimum ilk paket sayısı: Bu sayı, bu sayıya kadar yukarıda "
+"belirtilen sınıra her ulaşılmadığında bir kez yeniden doldurulur."
+
+msgid "Monday"
+msgstr "Pazartesi"
+
+msgid "Month Days"
+msgstr "Ayın Günleri"
+
+msgid "NAT Rules"
+msgstr "NAT Kuralları"
+
+msgid ""
+"NAT rules allow fine grained control over the source IP to use for outbound "
+"or forwarded traffic."
+msgstr ""
+"NAT kuralları, giden veya iletilen trafik için kullanmak üzere kaynak IP "
+"üzerinde ayrıntılı denetime izin verir."
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Netmask"
+msgstr "Ağ maskesi"
+
+msgid "None"
+msgstr "Hiçbiri"
+
+msgid "Not fully compatible with QoS/SQM."
+msgstr "QoS/SQM ile tam uyumlu değildir."
+
+msgid "Only match incoming traffic directed at the given IP address."
+msgstr "Yalnızca verilen IP adresine yönlendirilen gelen trafiği eşleştirin."
+
+msgid "Only match incoming traffic from these MACs."
+msgstr "Yalnızca bu MAC'lardan gelen trafiği eşleştirin."
+
+msgid "Only match incoming traffic from this IP or range."
+msgstr "Yalnızca bu IP veya aralıktan gelen trafiği eşleştirin."
+
+msgid ""
+"Only match incoming traffic originating from the given source port or port "
+"range on the client host"
+msgstr ""
+"Yalnızca istemci ana bilgisayardaki belirli kaynak bağlantı noktasından veya "
+"bağlantı noktası aralığından gelen trafiği eşleştirin"
+
+msgid "Outbound device"
+msgstr "Giden aygıt"
+
+msgid "Outbound zone"
+msgstr "Giden bölge"
+
+msgctxt "firewall output"
+msgid "Output"
+msgstr "Çıktı"
+
+msgid "Packet Field Match"
+msgstr "Paket Alan Eşleşmesi"
+
+msgid ""
+"Packet fields to match upon.<br />Syntax: <em>direction_datatype</em>. e.g.: "
+"<code>src_port, dest_net</code>.<br />Directions: <code>src, dst</code>. "
+"Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
+"optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
+msgstr ""
+"Eşleşecek paket alanları.<br />Sözdizimi: <em>direction_datatype</em>. "
+"örneğin: <code>src_port, dest_net</code>.<br />Yol tarifleri: <code>src, "
+"dst</code>. Veri türleri: <code>ip, port, mac, net, set</code>.<br />Yön "
+"önekleri isteğe bağlıdır.<br />*Not: <code>set</code> veri türü fw4'te "
+"desteklenmez."
+
+msgid "Passes additional arguments to iptables. Use with care!"
+msgstr "İptables'a ek argümanlar iletir. Dikkatli kullanın!"
+
+msgid ""
+"Passing raw iptables arguments to source and destination traffic "
+"classification rules allows to match packets based on other criteria than "
+"interfaces or subnets. These options should be used with extreme care as "
+"invalid values could render the firewall ruleset broken, completely exposing "
+"all services."
+msgstr ""
+"Ham iptables argümanlarını kaynak ve hedef trafik sınıflandırma kurallarına "
+"geçirmek, paketleri arayüzler veya alt ağlar dışında başka kriterlere göre "
+"eşleştirmeye izin verir. Geçersiz değerler güvenlik duvarı kural setini "
+"bozabileceğinden ve tüm hizmetleri tamamen açığa çıkarabileceğinden, bu "
+"seçenekler son derece dikkatli kullanılmalıdır."
+
+msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
+msgstr ""
+"CIDR'lerin, alt ağların, ana bilgisayar IP'lerinin vb. dosyasının yolu.<br />"
+
+msgid "Port Forwards"
+msgstr "Port Yönlendirmeleri"
+
+msgid ""
+"Port forwarding allows remote computers on the Internet to connect to a "
+"specific computer or service within the private LAN."
+msgstr ""
+"Bağlantı noktası yönlendirme, İnternet üzerindeki uzak bilgisayarların özel "
+"LAN içindeki belirli bir bilgisayara veya hizmete bağlanmasına izin verir."
+
+msgid "Port range"
+msgstr "Bağlantı noktası aralığı"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid ""
+"Redirect matched incoming traffic to the given port on the internal host"
+msgstr ""
+"Gelen trafiği dahili ana bilgisayardaki belirli bağlantı noktasına "
+"yönlendirin"
+
+msgid "Redirect matched incoming traffic to the specified internal host"
+msgstr "Gelen trafiği belirtilen dahili ana bilgisayara yönlendirin"
+
+msgid "Refer To External Set"
+msgstr "Harici Sete Bakın"
+
+msgid "Reflection zones"
+msgstr "Yansıma bölgeleri"
+
+msgid "Requires hardware NAT support."
+msgstr "Donanımsal NAT desteği gerektirir."
+
+msgid "Restrict Masquerading to given destination subnets"
+msgstr "Maskelendirmeyi verilen hedef alt ağlarla sınırla"
+
+msgid "Restrict Masquerading to given source subnets"
+msgstr "Maskelemeyi verilen kaynak alt ağlarla kısıtla"
+
+msgid "Restrict to address family"
+msgstr "Adres ailesiyle sınırla"
+
+msgid "Rewrite IP address"
+msgstr "IP adresini yeniden yaz"
+
+msgid "Rewrite matched traffic to the specified source IP address."
+msgstr "Eşleşen trafiği belirtilen kaynak IP adresine yeniden yazın."
+
+msgid "Rewrite matched traffic to the specified source port or port range."
+msgstr ""
+"Eşleşen trafiği belirtilen kaynak bağlantı noktasına veya bağlantı noktası "
+"aralığına yeniden yazın."
+
+msgid "Rewrite port"
+msgstr "Bağlantı noktasını yeniden yaz"
+
+msgid "Routing/NAT Offloading"
+msgstr "Yönlendirme / NAT Aktarımı"
+
+msgid "SNAT - Rewrite to specific source IP or port"
+msgstr "SNAT - Belirli bir kaynak IP'sine veya bağlantı noktasına yeniden yaz"
+
+msgid "Saturday"
+msgstr "Cumartesi"
+
+msgid "Set mark"
+msgstr "İşaret ayarla"
+
+msgid ""
+"Set the given mark value on established connections. Format is value[/mask]. "
+"If a mask is specified then only those bits set in the mask are modified."
+msgstr ""
+"Kurulan bağlantılarda verilen işaret değerini ayarlayın. Biçim değerdir [/"
+"mask]. Bir maske belirtilirse, sadece maskede ayarlanan bitler değiştirilir."
+
+msgid "Software based offloading for routing/NAT."
+msgstr "Yönlendirme/NAT için yazılım tabanlı yük boşaltma."
+
+msgid "Software flow offloading"
+msgstr "Yazılım tabanlı akış boşaltma"
+
+msgid "Source IP address"
+msgstr "Kaynak IP Adresi"
+
+msgid "Source MAC address"
+msgstr "Kaynak MAC adresi"
+
+msgid "Source MAC address (range)"
+msgstr ""
+
+msgid "Source address"
+msgstr "Kaynak adresi"
+
+msgid "Source port"
+msgstr "Kaynak bağlantı noktası"
+
+msgid "Source zone"
+msgstr "Kaynak bölgesi"
+
+msgid ""
+"Specifies whether to tie this traffic rule to a specific inbound or outbound "
+"network device."
+msgstr ""
+"Bu trafik kuralının belirli bir gelen veya giden ağ aygıtına bağlanıp "
+"bağlanmayacağını belirtir."
+
+msgid ""
+"Specifies whether to use the external or the internal IP address for "
+"reflected traffic."
+msgstr ""
+"Yansıtılan trafik için harici veya dahili IP adresinin kullanılıp "
+"kullanılmayacağını belirtir."
+
+msgid "Start Date (yyyy-mm-dd)"
+msgstr "Başlangıç Tarihi (yyyy-aa-gg)"
+
+msgid "Start Time (hh:mm:ss)"
+msgstr "Başlangıç Zamanı (sa.dd.sn)"
+
+msgid "Stop Date (yyyy-mm-dd)"
+msgstr "Bitiş Tarihi (yyyy-aa-gg)"
+
+msgid "Stop Time (hh:mm:ss)"
+msgstr "Durdurma Zamanı (sa.dd.sn)"
+
+msgid "Storage Method"
+msgstr "Depolama Yöntemi"
+
+msgid "Sunday"
+msgstr "Pazar"
+
+msgid ""
+"The existing firewall configuration needs to be changed for LuCI to function "
+"properly."
+msgstr ""
+"LuCI'nin düzgün çalışması için mevcut güvenlik duvarı yapılandırmasının "
+"değiştirilmesi gerekir."
+
+msgid ""
+"The firewall creates zones over your network interfaces to control network "
+"traffic flow."
+msgstr ""
+"Güvenlik duvarı, ağ trafiği akışını kontrol etmek için ağ arayüzleriniz "
+"üzerinde bölgeler oluşturur."
+
+msgid ""
+"The options below control the forwarding policies between this zone (%s) and "
+"other zones. <em>Destination zones</em> cover forwarded traffic "
+"<strong>originating from %q</strong>. <em>Source zones</em> match forwarded "
+"traffic from other zones <strong>targeted at %q</strong>. The forwarding "
+"rule is <em>unidirectional</em>, e.g. a forward from lan to wan does "
+"<em>not</em> imply a permission to forward from wan to lan as well."
+msgstr ""
+"Aşağıdaki seçenekler, bu bölge (%s) ile diğer bölgeler arasındaki "
+"yönlendirme politikalarını kontrol eder. <em>Hedef bölgeler</em> "
+"yönlendirilen trafiği eşleştirin <strong>hedeflenen %q</strong>. <em>Kaynak "
+"bölgeler</em> diğer bölgelerden gelen trafiği eşleştirin <strong>hedeflenen "
+"%q</strong>. İletim kuralı <em>tek yönlüdür</em>,Örneğin. lan'dan wan'a "
+"yönlendirme, wan'dan lan'a yönlendirme izni <em>anlamına gelmez</em>."
+
+msgid "The zone name is already used by another zone"
+msgstr ""
+
+msgid ""
+"This section defines common properties of %q. The <em>input</em> and "
+"<em>output</em> options set the default policies for traffic entering and "
+"leaving this zone while the <em>forward</em> option describes the policy for "
+"forwarded traffic between different networks within the zone. <em>Covered "
+"networks</em> specifies which available networks are members of this zone."
+msgstr ""
+"Bu bölüm,%q öğesinin ortak özelliklerini tanımlar. <em>giriş</em> ve "
+"<em>çıkış</em> seçenekleri, bu bölgeye giren ve çıkan trafik için varsayılan "
+"politikaları ayarlarken, <em>yönlendir</em> seçeneği farklı ağlar arasında "
+"yönlendirilen trafik için politikayı açıklar bölge içinde. <em>Kapsanan "
+"ağla</em>, hangi kullanılabilir ağların bu bölgenin üyesi olduğunu belirtir."
+
+msgid "Thursday"
+msgstr "Perşembe"
+
+msgid "Time Restrictions"
+msgstr "Zaman Kısıtlamaları"
+
+msgid "Time in UTC"
+msgstr "UTC Zamanı"
+
+msgid "Time restrictions are enabled for this rule"
+msgstr "Bu kural için zaman kısıtlamaları etkinleştirildi"
+
+msgid "Timeout"
+msgstr "Zaman aşımı"
+
+msgid ""
+"To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
+"%{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Buraya %{dest}%{dest_device?, arayüz <var>%{dest_device}</var>}%{dest_ip?, "
+"IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Şu hariç IP "
+"adreslerini eşleştir %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Dışındaki bağlantı "
+"noktalarını eşleştir %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"Buraya %{dest}%{dest_device?, arayüz aracılığıyla <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Şu hariç IP "
+"adreslerini eşleştir %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Dışındaki bağlantı "
+"noktalarını eşleştir %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"Buraya %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Şu hariç IP adreslerini eşleştir %{item.val}.\"}>%{item.ival}</"
+"var>}}%{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Dışındaki bağlantı noktalarını eşleştir %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+
+msgid "Tracking helper"
+msgstr "İzleme yardımcısı"
+
+msgid "Traffic Rules"
+msgstr "Trafik kuralları"
+
+msgid ""
+"Traffic rules define policies for packets travelling between different "
+"zones, for example to reject traffic between certain hosts or to open WAN "
+"ports on the router."
+msgstr ""
+"Trafik kuralları, örneğin belirli ana bilgisayarlar arasındaki trafiği "
+"reddetmek veya yönlendiricide WAN bağlantı noktalarını açmak gibi farklı "
+"bölgeler arasında seyahat eden paketler için politikalar tanımlar."
+
+msgid "Tuesday"
+msgstr "Salı"
+
+msgid "Unable to save contents: %s"
+msgstr "İçerik kaydedilemiyor: %s"
+
+msgid ""
+"Unit: seconds. Default <code>0</code> means the entry is added permanently "
+"to the set.<br />Max: 2147483 seconds."
+msgstr ""
+"Birim: saniye. Varsayılan <code>0</code>, girişin sete kalıcı olarak "
+"eklendiği anlamına gelir.<br />Maks: 2147483 saniye."
+
+msgid "Unknown or not installed conntrack helper \"%s\""
+msgstr "Bilinmeyen veya yüklenmemiş bağlantı yolu yardımcısı \"%s\""
+
+msgid "Unnamed NAT"
+msgstr "İsimsiz NAT"
+
+msgid "Unnamed forward"
+msgstr "İsimsiz yönlendirme"
+
+msgid "Unnamed rule"
+msgstr "İsimsiz kural"
+
+msgid "Unnamed set"
+msgstr "Adsız küme"
+
+msgid "Unnamed zone"
+msgstr "İsimsiz bölge"
+
+msgid "Unrecognized protocol"
+msgstr "Bilinmeyen protokol"
+
+msgid ""
+"Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
+"be converted to \"nat\" sections and the firewall will be restarted to apply "
+"the updated configuration."
+msgstr ""
+"\"Devam\" düğmesine basıldığında, \"SNAT\" hedefli \"yeniden yönlendirme\" "
+"bölümleri \"nat\" bölümlerine dönüştürülecek ve güncellenmiş yapılandırmayı "
+"uygulamak için güvenlik duvarı yeniden başlatılacaktır."
+
+msgid "Use external IP address"
+msgstr "Harici bir IP adresi kullan"
+
+msgid "Use internal IP address"
+msgstr "Dahili bir IP adresi kullan"
+
+msgid "Use ipset"
+msgstr "ipset'i kullan"
+
+msgid ""
+"Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
+"network devices."
+msgstr ""
+"Bölge trafiğini ham, <em>uci</em> yönetilmeyen ağ aygıtlarına göre "
+"sınıflandırmak için bu seçeneği kullanın."
+
+msgid ""
+"Use this option to classify zone traffic by source or destination subnet "
+"instead of networks or devices."
+msgstr ""
+"Bölge trafiğini ağlar veya aygıtlar yerine kaynak veya hedef alt ağa göre "
+"sınıflandırmak için bu seçeneği kullanın."
+
+msgid "Valid firewall mark required"
+msgstr "Geçerli güvenlik duvarı işareti gerekli"
+
+msgid "Wednesday"
+msgstr "Çarşamba"
+
+msgid "Week Days"
+msgstr "Hafta içi"
+
+msgid "XOR firewall mark"
+msgstr "XOR güvenlik duvarı işareti"
+
+msgid "XOR mark"
+msgstr "XOR işareti"
+
+msgid "Your device does not run firewall4."
+msgstr "Aygıtınız firewall4'ü çalıştırmıyor."
+
+msgid "Your device runs firewall4."
+msgstr "Aygıtınız firewall4'ü çalıştırıyor."
+
+msgid "Zone ⇒ Forwards"
+msgstr "Bölge ⇒ Yönlendirmeler"
+
+msgid "Zones"
+msgstr "Bölgeler"
+
+msgid ""
+"Zones from which reflection rules shall be created. If unset, only the "
+"destination zone is used."
+msgstr ""
+"Yansıma kurallarının oluşturulacağı bölgeler. Ayarlanmadığı takdirde "
+"yalnızca hedef bölge kullanılır."
+
+msgid "accept"
+msgstr "kabul et"
+
+msgid "any"
+msgstr "herhangi"
+
+msgid "any zone"
+msgstr "herhangi bir bölge"
+
+msgid "any/all"
+msgstr "herhangi biri/hepsi"
+
+msgid "apply firewall mark"
+msgstr "güvenlik duvarı işaretini uygula"
+
+msgid "assign conntrack helper"
+msgstr "bağlantı yardımcısı atama"
+
+msgid "automatic"
+msgstr "otomatik"
+
+msgid "bitmap"
+msgstr "bitmap"
+
+msgid "bitmap is ipv4 only"
+msgstr "bitmap yalnızca ipv4'tür"
+
+msgid "day"
+msgstr "gün"
+
+msgid "dest_ip: Destination IP"
+msgstr "dest_ip: Hedef IP'si"
+
+msgid "dest_mac: Destination MAC addr"
+msgstr "dest_mac: Hedef MAC adresi"
+
+msgid "dest_net: Destination (sub)net"
+msgstr "dest_net: Hedef (alt)net"
+
+msgid "dest_port: Destination Port"
+msgstr "dest_port: Hedef Bağlantı Noktası"
+
+msgid "dest_set: Destination ipset*"
+msgstr "dest_set: Hedef ipset*"
+
+msgid "do not rewrite"
+msgstr "yeniden yazma"
+
+msgid "don't track"
+msgstr "izleme"
+
+msgid "drop"
+msgstr "düşür"
+
+msgid ""
+"firewall4 supports referencing and creating IP sets to simplify matching of "
+"large address lists without the need to create one rule per item to match. "
+"Port ranges in ipsets are unsupported by firewall4.<br />"
+msgstr ""
+"Firewall4, eşleşecek öğe başına bir kural oluşturmaya gerek kalmadan büyük "
+"adres listelerinin eşleştirilmesini kolaylaştırmak için IP kümelerine "
+"referans vermeyi ve oluşturmayı destekler. ipset'lerdeki bağlantı noktası "
+"aralıkları güvenlik duvarı4 tarafından desteklenmez.<br />"
+
+msgid "fromport-toport"
+msgstr "fromport-toport"
+
+msgid "hash"
+msgstr "hash"
+
+msgid "hour"
+msgstr "saat"
+
+msgid "ip: IP addr"
+msgstr "ip: IP adresi"
+
+msgid "ip[/cidr]<br />"
+msgstr "ip[/cidr]<br />"
+
+msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
+msgstr ""
+"ip[/cidr]<br />Eşleştirme veri türleriyle kullanım için: <code>*_ip</code>."
+
+msgid "list"
+msgstr "liste"
+
+msgid "mac: MAC addr"
+msgstr "mac: MAC adresi"
+
+msgid "macaddr|ip[/cidr]<br />"
+msgstr "macaddr|ip[/cidr]<br />"
+
+msgid "minute"
+msgstr "dakika"
+
+msgid "net: (sub)net"
+msgstr "net: (alt)net"
+
+msgid "port: Port"
+msgstr "port: Port"
+
+msgid "reject"
+msgstr "reddet"
+
+msgid "second"
+msgstr "ikinci"
+
+msgid "set: ipset*"
+msgstr "set: ipset*"
+
+msgid "src_Set: Source ipset*"
+msgstr "src_Set: Kaynak ipset*"
+
+msgid "src_ip: Source IP"
+msgstr "src_ip: Kaynak IP'si"
+
+msgid "src_mac: Source MAC addr"
+msgstr "src_mac: Kaynak MAC adresi"
+
+msgid "src_net: Source (sub)net"
+msgstr "src_net: Kaynak (alt)net"
+
+msgid "src_port: Source Port"
+msgstr "src_port: Kaynak Bağlantı Noktası"
+
+msgid "this device"
+msgstr "bu aygıt"
+
+msgid "this new zone"
+msgstr "bu yeni bölge"
+
+msgid "unlimited"
+msgstr "sınırsız"
+
+msgid "unspecified"
+msgstr "belirtilmemiş"
+
+msgid "up to 65536 entries."
+msgstr "65536 girişe kadar."
+
+msgid "valid firewall mark"
+msgstr "geçerli güvenlik duvarı işareti"
+
+#~ msgid ""
+#~ "Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"
+#~ "var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+#~ msgstr ""
+#~ "Eşleşmeyi bununla sınırla <var>%{limit.num}</var> packets per <var>%"
+#~ "{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+
+#~ msgid "Limits traffic matching to the specified rate."
+#~ msgstr "Belirtilen oranla eşleşen trafiği sınırlar."
+
+#~ msgid "Forward"
+#~ msgstr "Yönlendir"
+
+#~ msgid "Input"
+#~ msgstr "Giriş"
+
+#~ msgid "Output"
+#~ msgstr "Çıkış"

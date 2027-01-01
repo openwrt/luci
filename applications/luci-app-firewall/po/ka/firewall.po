@@ -1,0 +1,1086 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2010-03-30 17:00+0200\n"
+"PO-Revision-Date: 2025-10-16 03:09+0000\n"
+"Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
+"Language-Team: Georgian <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsfirewall/ka/>\n"
+"Language: ka\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.14-dev\n"
+
+msgid ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+msgstr ""
+
+msgid "-- add IP --"
+msgstr "-- დაემატოს IP --"
+
+msgid "-- add MAC --"
+msgstr "-- დაემატოს MAC --"
+
+msgid "-- add MAC or MAC range --"
+msgstr ""
+
+msgid "0"
+msgstr "0"
+
+msgid "1024"
+msgstr "1024"
+
+msgid ""
+"<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"ACCEPT\">მიღება</var> %{src?%{dest?"
+"გადაგზავნილი:შემავალი}:გამომავალი}"
+
+msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
+msgstr "<var data-tooltip=\"ACCEPT\">წყაროს ჩანაცვლების არიდება</var>"
+
+msgid ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"DNAT\">გადამისამართება</var> %{dest}%{dest_ip? IP-"
+"მისამართზე <var>%{dest_ip}</var>}%{dest_port? პორტი <var>%{dest_port}</var>}"
+
+msgid ""
+"<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"DROP\">აცილება</var> %{src?%{dest?"
+"გადაგზავნილი:შემავალი}:გამომავალი}"
+
+msgid ""
+"<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
+"</var>"
+msgstr ""
+
+msgid ""
+"<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+msgstr ""
+
+msgid ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+msgstr ""
+"<var data-tooltip=\"MARK\">%{set_mark?ენიჭება:XOR}</var> ქსელის ფარით "
+"მონიშვნა <var>%{set_mark?:%{set_xmark}}</var>"
+
+msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+msgstr ""
+"საწყისი IP-მისამართის <var data-tooltip=\"MASQUERADE\">თავისთავად "
+"ჩანაცვლება</var>"
+
+msgid ""
+"<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+msgstr ""
+
+msgid ""
+"<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+
+msgid ""
+"<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+msgstr ""
+
+msgid "A rewrite IP must be specified!"
+msgstr "შესანაცვლებელი IP აუცილებლად უნდა მიეთითოს!"
+
+msgid "ACCEPT - Disable address rewriting"
+msgstr "ACCEPT - გათიშავს მისამართის შენაცვლებას"
+
+msgid "Action"
+msgstr "ქმედება"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone destination "
+"traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
+"traffic."
+msgstr ""
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone source traffic, "
+"e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
+msgstr ""
+
+msgid "Address family, Internal IP address must match"
+msgstr "მისამართების ჯგუფი, შიდა IP-მისამართი უნდა დაემთხვეს"
+
+msgid ""
+"Address family, source address, destination address, rewrite IP address must "
+"match"
+msgstr ""
+"მისამართების ჯგუფი, საწყისი მისამართი, საბოლოო მისამართი, ჩანაცვლების IP-"
+"მისამართი შესაფერისი უნდა იყოს"
+
+msgid "Advanced Settings"
+msgstr "გაფართოებული პარამეტრები"
+
+msgid "Allow \"invalid\" traffic"
+msgstr "„უმართებულო“ მიმოცვლის ნებართვა"
+
+msgid "Allow forward from <em>source zones</em>:"
+msgstr "გადამისამართების ნებართვა <em>საწყისი არედან</em>:"
+
+msgid "Allow forward to <em>destination zones</em>:"
+msgstr "გადაგზავნის ნებართვა <em>საბოლოო არეებში</em>:"
+
+msgid "Any"
+msgstr "ნებისმიერი"
+
+msgid "Any day"
+msgstr "ნებისმიერი დღე"
+
+msgid ""
+"Apply a bitwise XOR of the given value and the existing mark value on "
+"established connections. Format is value[/mask]. If a mask is specified then "
+"those bits set in the mask are zeroed out."
+msgstr ""
+
+msgid "Apply the given DSCP class or value to established connections."
+msgstr ""
+
+msgid "Assign the specified connection tracking helper to matched traffic."
+msgstr ""
+
+msgid "Automatic helper assignment"
+msgstr ""
+
+msgid ""
+"Automatically assign conntrack helpers based on traffic protocol and port"
+msgstr ""
+
+msgid "Comment"
+msgstr "შენიშვნა"
+
+msgid "Conntrack Settings"
+msgstr "Conntrack-პარამეტრები"
+
+msgid "Conntrack helpers"
+msgstr "Conntrack-დამხმარე"
+
+msgid "Contents have been saved."
+msgstr "შემცველობა შენახულია."
+
+msgid "Continue"
+msgstr "გაგრძელება"
+
+msgid "Counters"
+msgstr "მთვლელები"
+
+msgid "Covered devices"
+msgstr "მოიცავს მოწყობილობებს"
+
+msgid "Covered networks"
+msgstr "მოიცავს ქსელებს"
+
+msgid "Covered subnets"
+msgstr "მოიცავს ქვექსელებს"
+
+msgid "Custom Rules"
+msgstr "მითითებული წესები"
+
+msgid ""
+"Custom rules allow you to execute arbitrary iptables commands which are not "
+"otherwise covered by the firewall framework. The commands are executed after "
+"each firewall restart, right after the default ruleset has been loaded."
+msgstr ""
+
+msgid "DSCP classification"
+msgstr "DSCP-დახარისხება"
+
+msgid "DSCP mark"
+msgstr "DSCP-მონიშვნა"
+
+msgid "DSCP mark required"
+msgstr "DSCP-მონიშვნა აუცილებელია"
+
+msgid "Destination address"
+msgstr "საბოლოო მისამართი"
+
+msgid "Destination port"
+msgstr "საბოლოო პორტი"
+
+msgid "Destination zone"
+msgstr "საბოლოო არე"
+
+msgid "Device name"
+msgstr "მოწყობილობის სახელი"
+
+msgid ""
+"Do not install extra rules to reject forwarded traffic with conntrack state "
+"<em>invalid</em>. This may be required for complex asymmetric route setups."
+msgstr ""
+
+msgid "Drop invalid packets"
+msgstr "გაუმართავი კრებულების აცილება"
+
+msgid "Enable"
+msgstr "ჩართვა"
+
+msgid "Enable NAT Loopback"
+msgstr "ამოქმედდეს NAT-უკუკავშირი"
+
+msgid "Enable SYN-flood protection"
+msgstr "SYN-flood-დაცვის ჩართვა"
+
+msgid "Enable logging"
+msgstr "აღრიცხვის ჩართვა"
+
+msgid ""
+"Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
+"outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
+"zone."
+msgstr ""
+"ამოქმედდეს ქსელისა და პორტის გარდაქმნა IPv4 (NAT4 ან NAPT4) გამავალი "
+"ნაკადისთვის ამ არეში. ჩვეულებრივ მოქმედია ხოლმე <em>wan</em> არეში."
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr ""
+"ამოქმედდეს ქსელისა და პორტის გარდაქმნა IPv6 (NAT6 ან NAPT6) გამავალი "
+"ნაკადისთვის ამ არეში."
+
+msgid "Enabled"
+msgstr "მოქმედია"
+
+msgid "Enables packet and byte count tracking for the set."
+msgstr ""
+
+msgid "Enter a MAC address or a range"
+msgstr ""
+
+msgid "Expecting: %s"
+msgstr "მოსალოდნელი: %s"
+
+msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
+msgstr ""
+
+msgid "External IP address"
+msgstr "გარე IP-მისამართი"
+
+msgid "External port"
+msgstr "გარე პორტი"
+
+msgid "Extra arguments"
+msgstr "დამატებითი არგუმენტები"
+
+msgid "Extra destination arguments"
+msgstr "დამატებით არგუმენტები საბოლოო წერტილისთვის"
+
+msgid "Extra iptables arguments"
+msgstr "დამატებითი iptables-არგუმენტები"
+
+msgid "Extra source arguments"
+msgstr "დამატებითი არგუმენტები საწყისი წერტილისთვის"
+
+msgid "Family"
+msgstr "ჯგუფი"
+
+msgid "Firewall"
+msgstr "ქსელის ფარი"
+
+msgid "Firewall - Custom Rules"
+msgstr "ქსელის ფარი - მითითებული წესები"
+
+msgid "Firewall - IP sets"
+msgstr "ქსელის ფარი - IP-ნაკრები"
+
+msgid "Firewall - NAT Rules"
+msgstr "ქსელის ფარი - NAT-წესები"
+
+msgid "Firewall - Port Forwards"
+msgstr "ქსელის ფარი - პორტის გადამისამართება"
+
+msgid "Firewall - Traffic Rules"
+msgstr "ქსელის ფარი - მიმოცვლის წესები"
+
+msgid "Firewall - Zone Settings"
+msgstr "ქსელის ფარი - არეების გამართვა"
+
+msgid "Firewall configuration migration"
+msgstr "ქსელის ფარის გამართვის გადატანა"
+
+msgid "Flow offloading type"
+msgstr "ნაკადის განტვირთვის სახეობა"
+
+msgctxt "firewall forward"
+msgid "Forward"
+msgstr ""
+
+msgid ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+msgstr ""
+
+msgid "Friday"
+msgstr "პარასკევი"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+msgstr ""
+
+msgid ""
+"From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+msgstr ""
+
+msgid "General Settings"
+msgstr "ზოგადი პარამეტრები"
+
+msgid "Grant access to firewall configuration"
+msgstr "ქსელის ფარის გამართვასთან წვდომის ნებართვა"
+
+msgid "Hardware based offloading for routing with/without NAT."
+msgstr "ნაკადის აპარატურული განტვირთვა დამისამართებისას NAT-ით ან მის გარეშე."
+
+msgid "Hardware flow offloading"
+msgstr "ნაკადის აპარატურული განტვირთვა"
+
+msgid "IP (range)"
+msgstr "IP (შუალედი)"
+
+msgid "IP Sets"
+msgstr "IP-კრებულები"
+
+msgid "IPs/Networks"
+msgstr "IP-ები/ქსელები"
+
+msgid "IPs/Networks/MACs"
+msgstr "IP-ები/ქსელები/MAC-ები"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv4 Masquerading"
+msgstr ""
+
+msgid "IPv4 and IPv6"
+msgstr "IPv4 და IPv6"
+
+msgid "IPv4 only"
+msgstr "IPv4 მხოლოდ"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Masquerading"
+msgstr "IPv6 შენიღბვა"
+
+msgid "IPv6 only"
+msgstr "IPv6 მხოლოდ"
+
+msgid "Inbound device"
+msgstr "მიმღები მოწყობილობა"
+
+msgid "Include File"
+msgstr "ფაილის დართვა"
+
+msgid ""
+"Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+msgstr ""
+
+msgid "Initial Hash Size"
+msgstr "ჰეშის საწყისი ზომა"
+
+msgctxt "firewall input"
+msgid "Input"
+msgstr ""
+
+msgid "Internal IP address"
+msgstr "შიდა IP-მისამართი"
+
+msgid "Internal port"
+msgstr "შიდა პორტი"
+
+msgid "Internal zone"
+msgstr "შიდა არე"
+
+msgid "Intra zone forward"
+msgstr ""
+
+msgid "Invalid DSCP mark"
+msgstr "უმართებულო DSCP-ნიშანი"
+
+msgid "Invalid limit value"
+msgstr "ზღვრის უმართებულო მნიშვნელობა"
+
+msgid "Invalid set name"
+msgstr ""
+
+msgid "Limit burst"
+msgstr ""
+
+msgid "Limit log messages"
+msgstr "აღრიცხვის ჩანაწერების ზღვარი"
+
+msgid "Limit matching"
+msgstr ""
+
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+
+msgid "Limited masquerading enabled"
+msgstr ""
+
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+
+msgid "Log matched packets on the selected tables to syslog."
+msgstr ""
+
+msgid "Log matched packets to syslog."
+msgstr ""
+
+msgid "Loopback source IP"
+msgstr "უკუკავშირის წყაროს IP"
+
+msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
+msgstr "MASQUERADE - თავისთავად გადაიწერება და ჩაანაცვლებს გამავალი IP"
+
+msgid "MSS clamping"
+msgstr ""
+
+msgid "Match"
+msgstr ""
+
+msgid "Match DSCP"
+msgstr ""
+
+msgid "Match ICMP type"
+msgstr ""
+
+msgid "Match device"
+msgstr ""
+
+msgid "Match forwarded traffic directed at the given IP address."
+msgstr ""
+
+msgid ""
+"Match forwarded traffic directed at the given destination port or port range."
+msgstr ""
+
+msgid "Match forwarded traffic from this IP or range."
+msgstr ""
+
+msgid ""
+"Match forwarded traffic originating from the given source port or port range."
+msgstr ""
+
+msgid "Match helper"
+msgstr ""
+
+msgid ""
+"Match incoming traffic directed at the given destination port or port range "
+"on this host"
+msgstr ""
+
+msgid "Match mark"
+msgstr ""
+
+msgid "Match traffic using the specified connection tracking helper."
+msgstr ""
+
+msgid "Matches a specific firewall mark or a range of different marks."
+msgstr ""
+
+msgid "Matches forwarded traffic using the specified outbound network device."
+msgstr ""
+
+msgid "Matches traffic carrying the specified DSCP marking."
+msgstr ""
+
+msgid "Max Entries"
+msgstr "მაქს. ჩანაწერები"
+
+msgid "Max Length"
+msgstr "უმაღლესი სიგრძე"
+
+msgid ""
+"Maximum initial number of packets to match: this number gets recharged by "
+"one every time the limit specified above is not reached, up to this number."
+msgstr ""
+
+msgid "Monday"
+msgstr "ორშაბათი"
+
+msgid "Month Days"
+msgstr "თვის დღეები"
+
+msgid "NAT Rules"
+msgstr "NAT-წესები"
+
+msgid ""
+"NAT rules allow fine grained control over the source IP to use for outbound "
+"or forwarded traffic."
+msgstr ""
+"NAT-წესების მეშვეობით უკეთ შეიძლება იმართოს საწყისი IP გამავალი ან "
+"გადამისამართებული ნაკადისთვის."
+
+msgid "Name"
+msgstr "სახელი"
+
+msgid "Netmask"
+msgstr "ქსელის ნიღაბი"
+
+msgid "None"
+msgstr "არცერთი"
+
+msgid "Not fully compatible with QoS/SQM."
+msgstr "სრულად თავსებადი არ იქნება QoS/SQM."
+
+msgid "Only match incoming traffic directed at the given IP address."
+msgstr ""
+
+msgid "Only match incoming traffic from these MACs."
+msgstr ""
+
+msgid "Only match incoming traffic from this IP or range."
+msgstr ""
+
+msgid ""
+"Only match incoming traffic originating from the given source port or port "
+"range on the client host"
+msgstr ""
+
+msgid "Outbound device"
+msgstr "გამავალი მოწყობილობა"
+
+msgid "Outbound zone"
+msgstr "გამავალი ზონა"
+
+msgctxt "firewall output"
+msgid "Output"
+msgstr ""
+
+msgid "Packet Field Match"
+msgstr ""
+
+msgid ""
+"Packet fields to match upon.<br />Syntax: <em>direction_datatype</em>. e.g.: "
+"<code>src_port, dest_net</code>.<br />Directions: <code>src, dst</code>. "
+"Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
+"optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
+msgstr ""
+
+msgid "Passes additional arguments to iptables. Use with care!"
+msgstr "დამატებით არგუმენტებს მიიღებს iptables. გამოიყენეთ სიფრთხილით!"
+
+msgid ""
+"Passing raw iptables arguments to source and destination traffic "
+"classification rules allows to match packets based on other criteria than "
+"interfaces or subnets. These options should be used with extreme care as "
+"invalid values could render the firewall ruleset broken, completely exposing "
+"all services."
+msgstr ""
+
+msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
+msgstr ""
+
+msgid "Port Forwards"
+msgstr "პორტის გადამისამართება"
+
+msgid ""
+"Port forwarding allows remote computers on the Internet to connect to a "
+"specific computer or service within the private LAN."
+msgstr ""
+"პორტის გადამისამართებით მოშორებულ კომპიუტერებს ინტერნეტით შეეძლება "
+"ადგილობრივი ქსელის რომელიმე კომპიუტერთან ან მომსახურებასთან წვდომა."
+
+msgid "Port range"
+msgstr "პორტების შუალედი"
+
+msgid "Protocol"
+msgstr "ოქმი"
+
+msgid ""
+"Redirect matched incoming traffic to the given port on the internal host"
+msgstr ""
+
+msgid "Redirect matched incoming traffic to the specified internal host"
+msgstr ""
+
+msgid "Refer To External Set"
+msgstr ""
+
+msgid "Reflection zones"
+msgstr ""
+
+msgid "Requires hardware NAT support."
+msgstr "ესაჭიროება აპარატურული NAT-მხარდაჭერა."
+
+msgid "Restrict Masquerading to given destination subnets"
+msgstr "შენიღბვის აკრძალვა მოცემული საბოლოო ქვექსელებისკენ"
+
+msgid "Restrict Masquerading to given source subnets"
+msgstr ""
+
+msgid "Restrict to address family"
+msgstr "მისამართის ჯგუფის შეზღუდვა"
+
+msgid "Rewrite IP address"
+msgstr "IP-მისამართის შენაცვლება"
+
+msgid "Rewrite matched traffic to the specified source IP address."
+msgstr ""
+
+msgid "Rewrite matched traffic to the specified source port or port range."
+msgstr ""
+
+msgid "Rewrite port"
+msgstr "პორტის შენაცვლება"
+
+msgid "Routing/NAT Offloading"
+msgstr "დამისამართება/NAT-განტვირთვა"
+
+msgid "SNAT - Rewrite to specific source IP or port"
+msgstr "SNAT - ჩანაცვლება ზოგიერთი საწყისი IP-ისა თუ პორტისა"
+
+msgid "Saturday"
+msgstr "შაბათი"
+
+msgid "Set mark"
+msgstr "ნიშნის დადება"
+
+msgid ""
+"Set the given mark value on established connections. Format is value[/mask]. "
+"If a mask is specified then only those bits set in the mask are modified."
+msgstr ""
+
+msgid "Software based offloading for routing/NAT."
+msgstr "ნაკადის პროგრამული განტვირთვა დამისამართებისას/NAT."
+
+msgid "Software flow offloading"
+msgstr "ნაკადის პროგრამული განტვირთვა"
+
+msgid "Source IP address"
+msgstr "საწყისი IP-მისამართი"
+
+msgid "Source MAC address"
+msgstr "საწყისი MAC-მისამართი"
+
+msgid "Source MAC address (range)"
+msgstr ""
+
+msgid "Source address"
+msgstr "საწყისი მისამართი"
+
+msgid "Source port"
+msgstr "საწყისი პორტი"
+
+msgid "Source zone"
+msgstr "საწყისი არე"
+
+msgid ""
+"Specifies whether to tie this traffic rule to a specific inbound or outbound "
+"network device."
+msgstr ""
+"განსაზღვრავს, მიებას თუ არა მიმოცვლის ეს წესი ქსელის შემავალ ან გამავალ "
+"ცალკეულ მოწყობილობას."
+
+msgid ""
+"Specifies whether to use the external or the internal IP address for "
+"reflected traffic."
+msgstr ""
+
+msgid "Start Date (yyyy-mm-dd)"
+msgstr "დაწყების თარიღი (yyyy-mm-dd)"
+
+msgid "Start Time (hh:mm:ss)"
+msgstr "დაწყების დრო (hh:mm:ss)"
+
+msgid "Stop Date (yyyy-mm-dd)"
+msgstr "შეწყვეტის თარიღი (yyyy-mm-dd)"
+
+msgid "Stop Time (hh:mm:ss)"
+msgstr "შეწყვეტის დრო (hh:mm:ss)"
+
+msgid "Storage Method"
+msgstr "შენახვის ხერხი"
+
+msgid "Sunday"
+msgstr "კვირა"
+
+msgid ""
+"The existing firewall configuration needs to be changed for LuCI to function "
+"properly."
+msgstr ""
+"ქსელის ფარის არსებული გამართვა უნდა შეიცვალოს, რომ LuCI სათანადოდ მუშაობდეს."
+
+msgid ""
+"The firewall creates zones over your network interfaces to control network "
+"traffic flow."
+msgstr ""
+"ქსელის ფარი ქმნის არეებს ქსელის მაკავშირებლებს შორის მიმოცვლილი მონაცემების "
+"სამართავად."
+
+msgid ""
+"The options below control the forwarding policies between this zone (%s) and "
+"other zones. <em>Destination zones</em> cover forwarded traffic "
+"<strong>originating from %q</strong>. <em>Source zones</em> match forwarded "
+"traffic from other zones <strong>targeted at %q</strong>. The forwarding "
+"rule is <em>unidirectional</em>, e.g. a forward from lan to wan does "
+"<em>not</em> imply a permission to forward from wan to lan as well."
+msgstr ""
+
+msgid "The zone name is already used by another zone"
+msgstr ""
+
+msgid ""
+"This section defines common properties of %q. The <em>input</em> and "
+"<em>output</em> options set the default policies for traffic entering and "
+"leaving this zone while the <em>forward</em> option describes the policy for "
+"forwarded traffic between different networks within the zone. <em>Covered "
+"networks</em> specifies which available networks are members of this zone."
+msgstr ""
+
+msgid "Thursday"
+msgstr "ოთხშაბათი"
+
+msgid "Time Restrictions"
+msgstr "დროის შეზღუდვები"
+
+msgid "Time in UTC"
+msgstr "სასაათე სარტყელი UTC"
+
+msgid "Time restrictions are enabled for this rule"
+msgstr "დროის შეზღუდვები ამოქმედებულია ამ წესისთვის"
+
+msgid "Timeout"
+msgstr "მოლოდინის ვადა"
+
+msgid ""
+"To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
+"%{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+
+msgid ""
+"To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+
+msgid ""
+"To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+
+msgid "Tracking helper"
+msgstr ""
+
+msgid "Traffic Rules"
+msgstr "მიმოცვლის წესები"
+
+msgid ""
+"Traffic rules define policies for packets travelling between different "
+"zones, for example to reject traffic between certain hosts or to open WAN "
+"ports on the router."
+msgstr ""
+"მიმოცვლის წესებით განისაზღვრება დებულებები კრებულთა მიმოცვლისთვის არეებს "
+"შორის, მაგალითად, ცალკეული წყაროდან მომავალი მონაცემების ასაკრძალად ან გარე "
+"პორტების გასახსნელად როუტერზე."
+
+msgid "Tuesday"
+msgstr "სამშაბათი"
+
+msgid "Unable to save contents: %s"
+msgstr "შემცველობის შენახვა შეუძლებელია: %s"
+
+msgid ""
+"Unit: seconds. Default <code>0</code> means the entry is added permanently "
+"to the set.<br />Max: 2147483 seconds."
+msgstr ""
+"ერთეული: წამი. ნაგულიხსმევი <code>0</code> ნიშნავს, რომ ჩანაწერი მუდმივი "
+"დროით ემატება კრებულს.<br />არაუმეტეს: 2147483 წამისა."
+
+msgid "Unknown or not installed conntrack helper \"%s\""
+msgstr ""
+
+msgid "Unnamed NAT"
+msgstr "უსახელო NAT"
+
+msgid "Unnamed forward"
+msgstr "უსახელო გადამისამართება"
+
+msgid "Unnamed rule"
+msgstr "უსახელო წესი"
+
+msgid "Unnamed set"
+msgstr "უსახელო ნაკრები"
+
+msgid "Unnamed zone"
+msgstr "უსახელო არე"
+
+msgid "Unrecognized protocol"
+msgstr "დაუდგენელი ოქმი"
+
+msgid ""
+"Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
+"be converted to \"nat\" sections and the firewall will be restarted to apply "
+"the updated configuration."
+msgstr ""
+
+msgid "Use external IP address"
+msgstr "გარე IP-მისამართის გამოყენება"
+
+msgid "Use internal IP address"
+msgstr "შიდა IP-მისამართის გამოყენება"
+
+msgid "Use ipset"
+msgstr "ip-კრებულის გამოყენება"
+
+msgid ""
+"Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
+"network devices."
+msgstr ""
+
+msgid ""
+"Use this option to classify zone traffic by source or destination subnet "
+"instead of networks or devices."
+msgstr ""
+"ამ პარამეტრის გამოყენება არეებში მიმოცვლის დასახარისხებლად საწყისი ან "
+"საბოლოო ქვექსელით, ნაცვლად ქსელებით ან მოწყობილობებით."
+
+msgid "Valid firewall mark required"
+msgstr "ქსელის ფარის მართებული ნიშანია საჭირო"
+
+msgid "Wednesday"
+msgstr "ოთხშაბათი"
+
+msgid "Week Days"
+msgstr "კვირის დღეები"
+
+msgid "XOR firewall mark"
+msgstr "ქსელის ფარის XOR-ნიშანი"
+
+msgid "XOR mark"
+msgstr "XOR-ნიშანი"
+
+msgid "Your device does not run firewall4."
+msgstr "თქვენს მოწყობილობაზე არაა გაშვებული firewall4."
+
+msgid "Your device runs firewall4."
+msgstr "თქვენს მოწყობილობაზე გაშვებულია firewall4."
+
+msgid "Zone ⇒ Forwards"
+msgstr "არე ⇒ გადამისამართება"
+
+msgid "Zones"
+msgstr "არეები"
+
+msgid ""
+"Zones from which reflection rules shall be created. If unset, only the "
+"destination zone is used."
+msgstr ""
+
+msgid "accept"
+msgstr "მიღება"
+
+msgid "any"
+msgstr "ნებისმიერი"
+
+msgid "any zone"
+msgstr "ნებისმიერი არე"
+
+msgid "any/all"
+msgstr "ნებისმიერი/ყველა"
+
+msgid "apply firewall mark"
+msgstr ""
+
+msgid "assign conntrack helper"
+msgstr ""
+
+msgid "automatic"
+msgstr "ავტომატური"
+
+msgid "bitmap"
+msgstr ""
+
+msgid "bitmap is ipv4 only"
+msgstr ""
+
+msgid "day"
+msgstr "დღე"
+
+msgid "dest_ip: Destination IP"
+msgstr "dest_ip: საბოლოო IP"
+
+msgid "dest_mac: Destination MAC addr"
+msgstr "dest_mac: საბოლოო MAC-მის"
+
+msgid "dest_net: Destination (sub)net"
+msgstr "dest_net: საბოლოო (ქვე)ქსელი"
+
+msgid "dest_port: Destination Port"
+msgstr "dest_port: საბოლოო პორტი"
+
+msgid "dest_set: Destination ipset*"
+msgstr ""
+
+msgid "do not rewrite"
+msgstr "ჩანაცვლების გარეშე"
+
+msgid "don't track"
+msgstr "მიდევნების გარეშე"
+
+msgid "drop"
+msgstr "აცილება"
+
+msgid ""
+"firewall4 supports referencing and creating IP sets to simplify matching of "
+"large address lists without the need to create one rule per item to match. "
+"Port ranges in ipsets are unsupported by firewall4.<br />"
+msgstr ""
+
+msgid "fromport-toport"
+msgstr ""
+
+msgid "hash"
+msgstr "ჰეში"
+
+msgid "hour"
+msgstr "საათი"
+
+msgid "ip: IP addr"
+msgstr "ip: IP-მის"
+
+msgid "ip[/cidr]<br />"
+msgstr "ip[/cidr]<br />"
+
+msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
+msgstr ""
+
+msgid "list"
+msgstr "სია"
+
+msgid "mac: MAC addr"
+msgstr "mac: MAC-მის"
+
+msgid "macaddr|ip[/cidr]<br />"
+msgstr ""
+
+msgid "minute"
+msgstr "წუთი"
+
+msgid "net: (sub)net"
+msgstr ""
+
+msgid "port: Port"
+msgstr ""
+
+msgid "reject"
+msgstr "უარყოფა"
+
+msgid "second"
+msgstr "წამი"
+
+msgid "set: ipset*"
+msgstr ""
+
+msgid "src_Set: Source ipset*"
+msgstr ""
+
+msgid "src_ip: Source IP"
+msgstr "src_ip: საწყისი IP"
+
+msgid "src_mac: Source MAC addr"
+msgstr "src_mac: საწყისი MAC-მის"
+
+msgid "src_net: Source (sub)net"
+msgstr "src_net: საწყისი (ქვე)ქსელი"
+
+msgid "src_port: Source Port"
+msgstr "src_port: საწყისი პორტი"
+
+msgid "this device"
+msgstr "ეს მოწყობილობა"
+
+msgid "this new zone"
+msgstr "ახალი არე"
+
+msgid "unlimited"
+msgstr "შეუზღუდავი"
+
+msgid "unspecified"
+msgstr "არ მითითებულა"
+
+msgid "up to 65536 entries."
+msgstr "65536 ჩანაწერამდე."
+
+msgid "valid firewall mark"
+msgstr "ქსელის ფარის მართებული მონიშვნა"
+
+#~ msgid "Forward"
+#~ msgstr "გადაგზავნა"
+
+#~ msgid "Input"
+#~ msgstr "შემავალი"
+
+#~ msgid "Output"
+#~ msgstr "გამომავალი"

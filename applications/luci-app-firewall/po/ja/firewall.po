@@ -1,0 +1,1236 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2010-03-30 17:00+0200\n"
+"PO-Revision-Date: 2026-12-28 09:34+0000\n"
+"Last-Translator: Josef Schlehofer <pepes@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Japanese <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsfirewall/ja/>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+msgstr ""
+"%{ipv6?%{ipv4?<var>IPv4</var> と <var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</"
+"var>} の %{src?%{dest?転送:受信}:送信}%{proto?, プロトコル %{proto#%{next?, }"
+"%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">含まれる ICMP タイプ - %{item.types#%{next?, }<var>%"
+"{item}</var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, マーク <var%"
+"{mark.inv? data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with "
+"mask %{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, ヘルパー "
+"%{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+
+msgid "-- add IP --"
+msgstr "-- IP を追加 --"
+
+msgid "-- add MAC --"
+msgstr "-- MAC を追加 --"
+
+msgid "-- add MAC or MAC range --"
+msgstr ""
+
+msgid "0"
+msgstr "0"
+
+msgid "1024"
+msgstr "1024"
+
+msgid ""
+"<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"%{src?%{dest?転送:受信}:送信} を <var data-tooltip=\"ACCEPT\">許可</var>"
+
+msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
+msgstr "<var data-tooltip=\"ACCEPT\">アクセス元の書き換えを防止</var>"
+
+msgid ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+msgstr ""
+"%{dest}%{dest_ip? IP <var>%{dest_ip}</var>}%{dest_port? port <var>%"
+"{dest_port}</var>} へ<var data-tooltip=\"DNAT\">転送</var>"
+
+msgid ""
+"<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+msgstr "%{src?%{dest?転送:受信}:送信} を <var data-tooltip=\"DROP\">破棄</var>"
+
+msgid ""
+"<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
+"</var>"
+msgstr ""
+"<var data-tooltip=\"DSCP\">DSCP 区分</var>の割り当て - <var>%{set_dscp}</var>"
+
+msgid ""
+"<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+msgstr ""
+"<var data-tooltip=\"HELPER\">conntrack ヘルパー</var>の割り当て - <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+
+msgid ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+msgstr ""
+"ファイアウォール マークの<var data-tooltip=\"MARK\">%{set_mark?割り当て:XOR}"
+"</var> - <var>%{set_mark?:%{set_xmark}}</var>"
+
+msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+msgstr ""
+"アクセス元 IP を <var data-tooltip=\"MASQUERADE\">自動的に書き換え</var>"
+
+msgid ""
+"<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+msgstr ""
+"%{src?%{dest?転送:受信}:送信} を<var data-tooltip=\"NOTRACK\">追跡しない</"
+"var>"
+
+msgid ""
+"<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"%{src?%{dest?転送:受信}:送信} を<var data-tooltip=\"REJECT\">拒否</var>"
+
+msgid ""
+"<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+msgstr ""
+"アクセス元 %{snat_ip?IP <var>%{snat_ip}</var>} %{snat_port?ポート <var>%"
+"{snat_port}</var>} への<var data-tooltip=\"SNAT\">静的書き換え</var>"
+
+msgid "A rewrite IP must be specified!"
+msgstr "書き換え先 IP の指定が必要です!"
+
+msgid "ACCEPT - Disable address rewriting"
+msgstr "ACCEPT - アドレス書き換えを無効化"
+
+msgid "Action"
+msgstr "アクション"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone destination "
+"traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
+"traffic."
+msgstr ""
+"ゾーンの送信先へのトラフィックを区分するために付加する、生の <em>iptables</"
+"em> 引数です。（例: HTTPS 送信トラフィックのみにマッチさせる <code>-p tcp --"
+"dport 443</code>）"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone source traffic, "
+"e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
+msgstr ""
+"ゾーンを送信元とするトラフィックを区分するために付加する、生の <em>iptables</"
+"em> 引数です。（例: HTTPS 受信トラフィックのみにマッチさせる <code>-p tcp --"
+"sport 443</code>）"
+
+msgid "Address family, Internal IP address must match"
+msgstr "アドレスのファミリーと内部 IP アドレスが一致している必要があります"
+
+msgid ""
+"Address family, source address, destination address, rewrite IP address must "
+"match"
+msgstr ""
+"アドレスファミリー、アドレス元、アドレス先、IPアドレス書き換えは一致する必要"
+"があります"
+
+msgid "Advanced Settings"
+msgstr "詳細設定"
+
+msgid "Allow \"invalid\" traffic"
+msgstr "\"invalid\" トラフィックの許可"
+
+msgid "Allow forward from <em>source zones</em>:"
+msgstr "<em>送信元ゾーン</em>からの転送を許可する:"
+
+msgid "Allow forward to <em>destination zones</em>:"
+msgstr "<em>宛先ゾーン</em>への転送を許可する:"
+
+msgid "Any"
+msgstr "すべて"
+
+msgid "Any day"
+msgstr "全日"
+
+msgid ""
+"Apply a bitwise XOR of the given value and the existing mark value on "
+"established connections. Format is value[/mask]. If a mask is specified then "
+"those bits set in the mask are zeroed out."
+msgstr ""
+"確立された接続に、指定された値と既存のマーク値のビット単位のXORを適用します。"
+"形式は値 [/mask]です。マスクが指定されている場合、マスクに設定されているビッ"
+"トはゼロになります。"
+
+msgid "Apply the given DSCP class or value to established connections."
+msgstr "指定された DSCP クラスまたは値を確立された接続に適用します。"
+
+msgid "Assign the specified connection tracking helper to matched traffic."
+msgstr "指定された接続追跡ヘルパーを対象のトラフィックに割り当てます。"
+
+msgid "Automatic helper assignment"
+msgstr "自動ヘルパー割り当て"
+
+msgid ""
+"Automatically assign conntrack helpers based on traffic protocol and port"
+msgstr ""
+"トラフィックのプロトコルとポートに基づいて、 conntrack ヘルパーを自動的に割り"
+"当てます。"
+
+msgid "Comment"
+msgstr "コメント"
+
+msgid "Conntrack Settings"
+msgstr "Conntrack 設定"
+
+msgid "Conntrack helpers"
+msgstr "Conntrack ヘルパー"
+
+msgid "Contents have been saved."
+msgstr "内容が保存されました。"
+
+msgid "Continue"
+msgstr "続行"
+
+msgid "Counters"
+msgstr "カウンター"
+
+msgid "Covered devices"
+msgstr "カバーされるデバイス"
+
+msgid "Covered networks"
+msgstr "対象ネットワーク"
+
+msgid "Covered subnets"
+msgstr "カバーされるサブネット"
+
+msgid "Custom Rules"
+msgstr "手動設定ルール"
+
+msgid ""
+"Custom rules allow you to execute arbitrary iptables commands which are not "
+"otherwise covered by the firewall framework. The commands are executed after "
+"each firewall restart, right after the default ruleset has been loaded."
+msgstr ""
+"手動設定ルールの設定では、ファイアウォールの設定画面ではサポートされていない"
+"ような、任意のiptablesコマンドを実行することが可能です。これらの任意のコマン"
+"ドは、ファイアウォール機能の起動ごとに、標準のルールが読み込まれた後に実行さ"
+"れます。"
+
+msgid "DSCP classification"
+msgstr "DSCP 区分"
+
+msgid "DSCP mark"
+msgstr "DSCP マーク"
+
+msgid "DSCP mark required"
+msgstr "DSCP マークが必要です"
+
+msgid "Destination address"
+msgstr "宛先アドレス"
+
+msgid "Destination port"
+msgstr "宛先ポート"
+
+msgid "Destination zone"
+msgstr "宛先ゾーン"
+
+msgid "Device name"
+msgstr "デバイス名"
+
+msgid ""
+"Do not install extra rules to reject forwarded traffic with conntrack state "
+"<em>invalid</em>. This may be required for complex asymmetric route setups."
+msgstr ""
+"conntrack ステートが <em>invalid</em> である転送されたトラフィックを拒否する"
+"追加ルールをインストールしない。これは、複雑で非対称なルートのセットアップに"
+"必要となることがあります。"
+
+msgid "Drop invalid packets"
+msgstr "無効なパケットを遮断する"
+
+msgid "Enable"
+msgstr "有効化"
+
+msgid "Enable NAT Loopback"
+msgstr "NATループバックを有効にする"
+
+msgid "Enable SYN-flood protection"
+msgstr "SYN-Flood 保護を有効にする"
+
+msgid "Enable logging"
+msgstr "ログを有効にする"
+
+msgid ""
+"Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
+"outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
+"zone."
+msgstr ""
+"このゾーンのアウトバウンドトラフィックに対して、NAT4 または NAPT4 を有効にし"
+"ます。これは通常、<em>wan</em> ゾーンで有効にされます。"
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr ""
+"このゾーンから外部に出ていくトラフィックについて、NAT6 または NAPT6 を有効に"
+"します。"
+
+msgid "Enabled"
+msgstr "有効"
+
+msgid "Enables packet and byte count tracking for the set."
+msgstr "セットのパケット数とバイト数のカウントを有効にします。"
+
+msgid "Enter a MAC address or a range"
+msgstr ""
+
+msgid "Expecting: %s"
+msgstr "%s である必要があります"
+
+msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
+msgstr "ゾーン トラフィックの接続追跡ヘルパーを明示的に選択します。"
+
+msgid "External IP address"
+msgstr "外部IPアドレス"
+
+msgid "External port"
+msgstr "外部ポート"
+
+msgid "Extra arguments"
+msgstr "追加の引数"
+
+msgid "Extra destination arguments"
+msgstr "追加の送信先引数"
+
+msgid "Extra iptables arguments"
+msgstr "追加の iptables 引数"
+
+msgid "Extra source arguments"
+msgstr "追加の送信元引数"
+
+msgid "Family"
+msgstr "ファミリー"
+
+msgid "Firewall"
+msgstr "ファイアウォール"
+
+msgid "Firewall - Custom Rules"
+msgstr "ファイアウォール - 手動設定ルール"
+
+msgid "Firewall - IP sets"
+msgstr "ファイアウォール - IPセット"
+
+msgid "Firewall - NAT Rules"
+msgstr "ファイアウォール - NAT ルール"
+
+msgid "Firewall - Port Forwards"
+msgstr "ファイアウォール - ポート転送"
+
+msgid "Firewall - Traffic Rules"
+msgstr "ファイアウォール - トラフィック・ルール"
+
+msgid "Firewall - Zone Settings"
+msgstr "ファイアウォール - ゾーン設定"
+
+msgid "Firewall configuration migration"
+msgstr "ファイアウォール設定の移行"
+
+msgid "Flow offloading type"
+msgstr "フローオフロードの種類"
+
+msgctxt "firewall forward"
+msgid "Forward"
+msgstr "転送"
+
+msgid ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+msgstr ""
+"%{ipv6?%{ipv4?<var>IPv4</var> と <var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</"
+"var>} の転送%{proto?, プロトコル %{proto#%{next?, }<var>%{item.name}</var>}}%"
+"{mark?, マーク <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+
+msgid "Friday"
+msgstr "金曜日"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"送信元: %{src}%{src_device?, インターフェース <var>%{src_device}</var>}%"
+"{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, ポート %"
+"{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"送信元: %{src}%{src_device?, インターフェース <var>%{src_device}</var>}%"
+"{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, ポート %"
+"{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%"
+"{item.inv? data-tooltip=\"Match MACs except %{item.val}%{item.hint.name? "
+"a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%"
+"{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+msgstr ""
+"送信元: %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, ポート %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid "General Settings"
+msgstr "一般設定"
+
+msgid "Grant access to firewall configuration"
+msgstr "ファイアウォール構成へのアクセスを許可"
+
+msgid "Hardware based offloading for routing with/without NAT."
+msgstr "NAT の有無にかかわらず、ルーティングをハードウェアでオフロードします。"
+
+msgid "Hardware flow offloading"
+msgstr "ハードウェア フローオフロード"
+
+msgid "IP (range)"
+msgstr "IP アドレスの範囲"
+
+msgid "IP Sets"
+msgstr "IP セット"
+
+msgid "IPs/Networks"
+msgstr "IP/ネットワーク"
+
+msgid "IPs/Networks/MACs"
+msgstr "IP/ネットワーク/MAC"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv4 Masquerading"
+msgstr "マスカレード"
+
+msgid "IPv4 and IPv6"
+msgstr "IPv4及びIPv6"
+
+msgid "IPv4 only"
+msgstr "IPv4 のみ"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Masquerading"
+msgstr "IPv6 マスカレード"
+
+msgid "IPv6 only"
+msgstr "IPv6 のみ"
+
+msgid "Inbound device"
+msgstr "受信側デバイス"
+
+msgid "Include File"
+msgstr "ファイルを含める"
+
+msgid ""
+"Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+msgstr ""
+"%{ipv6?%{ipv4?<var>IPv4</var> と <var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</"
+"var>} の受信%{proto?, プロトコル %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">含ま"
+"れる ICMP タイプ - %{item.types#%{next?, }<var>%{item}</var>}</span></var>:"
+"<var>%{item.name}</var>}}}%{mark?, マーク <var%{mark.inv? data-"
+"tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{helper?, ヘルパー %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+
+msgid "Initial Hash Size"
+msgstr "初期ハッシュサイズ"
+
+msgctxt "firewall input"
+msgid "Input"
+msgstr "受信"
+
+msgid "Internal IP address"
+msgstr "内部IPアドレス"
+
+msgid "Internal port"
+msgstr "内部ポート"
+
+msgid "Internal zone"
+msgstr "内部ゾーン"
+
+msgid "Intra zone forward"
+msgstr "イントラゾーン転送"
+
+msgid "Invalid DSCP mark"
+msgstr "無効な DSCP マーク"
+
+msgid "Invalid limit value"
+msgstr "無効な制限値"
+
+msgid "Invalid set name"
+msgstr ""
+
+msgid "Limit burst"
+msgstr "バースト制限"
+
+msgid "Limit log messages"
+msgstr "ログメッセージを制限"
+
+msgid "Limit matching"
+msgstr "一致の制限"
+
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+
+msgid "Limited masquerading enabled"
+msgstr "限定的なマスカレードが有効"
+
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+
+msgid "Log matched packets on the selected tables to syslog."
+msgstr "選択したテーブルで一致したパケットを syslog に記録します。"
+
+msgid "Log matched packets to syslog."
+msgstr "一致したパケットを syslog に記録します。"
+
+msgid "Loopback source IP"
+msgstr "ループバック元 IP"
+
+msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
+msgstr "MASQUERADE - 自動的に送信側インターフェース IP へ書き換え"
+
+msgid "MSS clamping"
+msgstr "MSSクランプ"
+
+msgid "Match"
+msgstr "対象"
+
+msgid "Match DSCP"
+msgstr "DSCP の一致"
+
+msgid "Match ICMP type"
+msgstr "ICMPタイプの一致"
+
+msgid "Match device"
+msgstr "デバイスの一致"
+
+msgid "Match forwarded traffic directed at the given IP address."
+msgstr "指定された IP アドレスに転送されるトラフィックが対象になります。"
+
+msgid ""
+"Match forwarded traffic directed at the given destination port or port range."
+msgstr ""
+"指定されたポートまたはポート範囲に転送されるトラフィックが対象になります。"
+
+msgid "Match forwarded traffic from this IP or range."
+msgstr "この IP または範囲からのトラフィックが対象になります。"
+
+msgid ""
+"Match forwarded traffic originating from the given source port or port range."
+msgstr ""
+"指定された送信元ポートまたはポート範囲から発信されたトラフィックが対象になり"
+"ます。"
+
+msgid "Match helper"
+msgstr "ヘルパーの一致"
+
+msgid ""
+"Match incoming traffic directed at the given destination port or port range "
+"on this host"
+msgstr ""
+"設定された宛先ポート(またはポート範囲)に一致した受信トラフィックが対象になり"
+"ます"
+
+msgid "Match mark"
+msgstr "マークの一致"
+
+msgid "Match traffic using the specified connection tracking helper."
+msgstr "指定された接続追跡ヘルパーを使用するトラフィックが対象になります。"
+
+msgid "Matches a specific firewall mark or a range of different marks."
+msgstr ""
+"特定のファイアウォール マークまたは異なる複数のマークの範囲が対象になります。"
+
+msgid "Matches forwarded traffic using the specified outbound network device."
+msgstr ""
+"指定された送信側ネットワーク デバイスを使用して転送されるトラフィックが対象に"
+"なります。"
+
+msgid "Matches traffic carrying the specified DSCP marking."
+msgstr "指定された DSCP マークを持っているトラフィックが対象になります。"
+
+msgid "Max Entries"
+msgstr "最大エントリー数"
+
+msgid "Max Length"
+msgstr "最大の長さ"
+
+msgid ""
+"Maximum initial number of packets to match: this number gets recharged by "
+"one every time the limit specified above is not reached, up to this number."
+msgstr ""
+"対象となるパケットの最初の最大数です。この数は、上のレート制限で上限に到達し"
+"なかった場合に、その時間毎にここで指定された数まで1ずつ回復します。"
+
+msgid "Monday"
+msgstr "月曜日"
+
+msgid "Month Days"
+msgstr "月間"
+
+msgid "NAT Rules"
+msgstr "NAT ルール"
+
+msgid ""
+"NAT rules allow fine grained control over the source IP to use for outbound "
+"or forwarded traffic."
+msgstr ""
+"NAT ルールは、送信または転送トラフィックのために使用するアクセス元 IP に対し"
+"て、とても細かな制御を可能にします。"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Netmask"
+msgstr "ネットマスク"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Not fully compatible with QoS/SQM."
+msgstr "QoS/SQM との完全な互換性はありません。"
+
+msgid "Only match incoming traffic directed at the given IP address."
+msgstr "設定された宛先IPアドレスと一致した受信トラフィックが対象になります。"
+
+msgid "Only match incoming traffic from these MACs."
+msgstr "設定されたMACアドレスと一致した受信したトラフィックが対象になります。"
+
+msgid "Only match incoming traffic from this IP or range."
+msgstr ""
+"設定されたIPアドレス (または範囲) と一致した受信したトラフィックが対象になり"
+"ます。"
+
+msgid ""
+"Only match incoming traffic originating from the given source port or port "
+"range on the client host"
+msgstr ""
+"設定されたクライアントホストの送信元ポート(またはポート範囲)からの受信トラ"
+"フィックと一致したトラフィックのみを対象にします。"
+
+msgid "Outbound device"
+msgstr "送信側デバイス"
+
+msgid "Outbound zone"
+msgstr "送信側ゾーン"
+
+msgctxt "firewall output"
+msgid "Output"
+msgstr "送信"
+
+msgid "Packet Field Match"
+msgstr "パケットフィールドの一致"
+
+msgid ""
+"Packet fields to match upon.<br />Syntax: <em>direction_datatype</em>. e.g.: "
+"<code>src_port, dest_net</code>.<br />Directions: <code>src, dst</code>. "
+"Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
+"optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
+msgstr ""
+"一致の対象とするパケットフィールドです。<br />構文: <em>方向_データ型</em>。"
+"例: <code>src_port, dest_net</code>。<br />方向: <code>src, dst</code>。デー"
+"タ型: <code>ip, port, mac, net, set</code>。<br />方向の接頭辞は省略可能で"
+"す。<br />*注: データ型 <code>set</code> は fw4 ではサポートされていません。"
+
+msgid "Passes additional arguments to iptables. Use with care!"
+msgstr ""
+"iptablesにパススルーする追加の引数を設定してください。注意して設定してくださ"
+"い！"
+
+msgid ""
+"Passing raw iptables arguments to source and destination traffic "
+"classification rules allows to match packets based on other criteria than "
+"interfaces or subnets. These options should be used with extreme care as "
+"invalid values could render the firewall ruleset broken, completely exposing "
+"all services."
+msgstr ""
+"送信元と送信先のトラフィックの区分ルールを、インターフェースやサブネット以外"
+"の基準に基づいてマッチすることができるように、生の iptables 引数を渡します。"
+"これらのオプションは、無効な値がファイアウォール ルールセットの破壊を引き起こ"
+"し、全サービスを外部に晒す恐れがあることに、特段の注意を払い使用されなければ"
+"なりません。"
+
+msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
+msgstr "CIDR、サブネット、ホスト IP などを記載したファイルへのパス。<br />"
+
+msgid "Port Forwards"
+msgstr "ポート転送"
+
+msgid ""
+"Port forwarding allows remote computers on the Internet to connect to a "
+"specific computer or service within the private LAN."
+msgstr ""
+"ポート転送は、インターネット上のリモートコンピュータから、プライベートなネッ"
+"トワーク上の、特定のコンピュータやサービスへのアクセスを可能にします。"
+
+msgid "Port range"
+msgstr "ポート範囲"
+
+msgid "Protocol"
+msgstr "プロトコル"
+
+msgid ""
+"Redirect matched incoming traffic to the given port on the internal host"
+msgstr ""
+"ルールに一致した受信トラフィックを、内部ホストの設定されたポートへ転送します"
+
+msgid "Redirect matched incoming traffic to the specified internal host"
+msgstr "ルールに一致した受信トラフィックを、設定された内部ホストへ転送します"
+
+msgid "Refer To External Set"
+msgstr "外部セットを参照"
+
+msgid "Reflection zones"
+msgstr "リフレクションゾーン"
+
+msgid "Requires hardware NAT support."
+msgstr "ハードウェア NAT サポートが必要です。"
+
+msgid "Restrict Masquerading to given destination subnets"
+msgstr "設定された宛先サブネットへのマスカレードを制限する"
+
+msgid "Restrict Masquerading to given source subnets"
+msgstr "設定された送信元サブネットへのマスカレードを制限する"
+
+msgid "Restrict to address family"
+msgstr "アドレスファミリの制限"
+
+msgid "Rewrite IP address"
+msgstr "IP アドレスの書き換え"
+
+msgid "Rewrite matched traffic to the specified source IP address."
+msgstr "対象のトラフィックを指定されたアクセス元 IP アドレスに書き換えます。"
+
+msgid "Rewrite matched traffic to the specified source port or port range."
+msgstr ""
+"対象のトラフィックを指定されたアクセス元ポートまたはポート範囲に書き換えま"
+"す。"
+
+msgid "Rewrite port"
+msgstr "ポートの書き換え"
+
+msgid "Routing/NAT Offloading"
+msgstr "ルーティング/NAT オフロード"
+
+msgid "SNAT - Rewrite to specific source IP or port"
+msgstr "SNAT - 特定のアクセス元 IP またはポートへの書き換え"
+
+msgid "Saturday"
+msgstr "土曜日"
+
+msgid "Set mark"
+msgstr "マークの設定"
+
+msgid ""
+"Set the given mark value on established connections. Format is value[/mask]. "
+"If a mask is specified then only those bits set in the mask are modified."
+msgstr ""
+"確立された接続にマーク値を設定します。フォーマットは value[/mask] です。もし"
+"マスクが指定されている場合、マスクによって有効なビットのみ設定されます。"
+
+msgid "Software based offloading for routing/NAT."
+msgstr "ルーティング/NAT をソフトウェアでオフロードします。"
+
+msgid "Software flow offloading"
+msgstr "ソフトウェア フローオフロード"
+
+msgid "Source IP address"
+msgstr "送信元IPアドレス"
+
+msgid "Source MAC address"
+msgstr "送信元MACアドレス"
+
+msgid "Source MAC address (range)"
+msgstr ""
+
+msgid "Source address"
+msgstr "送信元アドレス"
+
+msgid "Source port"
+msgstr "ソース ポート"
+
+msgid "Source zone"
+msgstr "送信元ゾーン"
+
+msgid ""
+"Specifies whether to tie this traffic rule to a specific inbound or outbound "
+"network device."
+msgstr ""
+"このトラフィック ルールを関連付ける、特定の受信側または送信側ネットワークデバ"
+"イスを指定します。"
+
+msgid ""
+"Specifies whether to use the external or the internal IP address for "
+"reflected traffic."
+msgstr ""
+"反映されるトラフィックに対し、外部または内部 IP アドレスのどちらを使用するか"
+"を指定します。"
+
+msgid "Start Date (yyyy-mm-dd)"
+msgstr "開始日 (yyyy-mm-dd)"
+
+msgid "Start Time (hh:mm:ss)"
+msgstr "開始時刻 (hh:mm:ss)"
+
+msgid "Stop Date (yyyy-mm-dd)"
+msgstr "停止日 (yyyy-mm-dd)"
+
+msgid "Stop Time (hh:mm:ss)"
+msgstr "停止時刻 (hh:mm:ss)"
+
+msgid "Storage Method"
+msgstr "保存方式"
+
+msgid "Sunday"
+msgstr "日曜日"
+
+msgid ""
+"The existing firewall configuration needs to be changed for LuCI to function "
+"properly."
+msgstr ""
+"既存のファイアウォール設定は、 LuCI が正常に機能するように変更する必要があり"
+"ます。"
+
+msgid ""
+"The firewall creates zones over your network interfaces to control network "
+"traffic flow."
+msgstr ""
+"ファイアウォール機能は、各ネットワークインターフェース上にゾーンを作成してト"
+"ラフィックの制御を行います。"
+
+msgid ""
+"The options below control the forwarding policies between this zone (%s) and "
+"other zones. <em>Destination zones</em> cover forwarded traffic "
+"<strong>originating from %q</strong>. <em>Source zones</em> match forwarded "
+"traffic from other zones <strong>targeted at %q</strong>. The forwarding "
+"rule is <em>unidirectional</em>, e.g. a forward from lan to wan does "
+"<em>not</em> imply a permission to forward from wan to lan as well."
+msgstr ""
+"下記の設定は、このゾーン (%s)とその他のゾーン間の転送ポリシーを制御します。"
+"<em>宛先ゾーンへの転送</em> は、<strong>%q から</strong>転送されたトラフィッ"
+"クに対して転送を許可します。 <em>送信元ゾーンからの転送</em> は、別のゾーンか"
+"ら<strong>%qへ</strong> の転送を許可します。トラフィック転送設定は、<em>一方"
+"向</em>であり、例えばlanからwanへの転送設定は、wanからlanへの転送を<em>許可し"
+"ません。</em>"
+
+msgid "The zone name is already used by another zone"
+msgstr ""
+
+msgid ""
+"This section defines common properties of %q. The <em>input</em> and "
+"<em>output</em> options set the default policies for traffic entering and "
+"leaving this zone while the <em>forward</em> option describes the policy for "
+"forwarded traffic between different networks within the zone. <em>Covered "
+"networks</em> specifies which available networks are members of this zone."
+msgstr ""
+"このセクションでは、%qの標準的な動作を設定します。<em>受信</em>及び<em>送信</"
+"em>オプションは、このゾーンに対して入出力するトラフィックに対する標準のポリ"
+"シーを設定し、<em>転送</em>オプションは、ゾーン間の転送トラフィックに対する標"
+"準のポリシーになります。<em>対象ネットワーク</em>は、どのネットワーク設定がこ"
+"のゾーンに属するかを設定します。"
+
+msgid "Thursday"
+msgstr "木曜日"
+
+msgid "Time Restrictions"
+msgstr "時間制限"
+
+msgid "Time in UTC"
+msgstr "UTC 時刻を使用"
+
+msgid "Time restrictions are enabled for this rule"
+msgstr "このルールでは時間制限が有効です"
+
+msgid "Timeout"
+msgstr "タイムアウト"
+
+msgid ""
+"To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
+"%{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"送信先: %{dest}%{dest_device?, インターフェース <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, ポート %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"送信先: %{dest}%{dest_device?, 経由インターフェース <var>%{dest_device}</"
+"var>}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, ポート "
+"%{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"送信先: %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, ポート %{dest_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match ports except %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid "Tracking helper"
+msgstr "追跡ヘルパー"
+
+msgid "Traffic Rules"
+msgstr "トラフィック・ルール"
+
+msgid ""
+"Traffic rules define policies for packets travelling between different "
+"zones, for example to reject traffic between certain hosts or to open WAN "
+"ports on the router."
+msgstr ""
+"トラフィック・ルールの設定では、ゾーン間を行き来するパケットのポリシーを設定"
+"します。例えば、特定のホスト間や、ルーターのWANポートへのトラフィックの拒否を"
+"設定することができます。"
+
+msgid "Tuesday"
+msgstr "火曜日"
+
+msgid "Unable to save contents: %s"
+msgstr "内容を保存できません: %s"
+
+msgid ""
+"Unit: seconds. Default <code>0</code> means the entry is added permanently "
+"to the set.<br />Max: 2147483 seconds."
+msgstr ""
+"単位: 秒。デフォルトの <code>0</code> は、エントリーがセットに永続的に追加さ"
+"れることを意味します。<br />最大: 2147483 秒。"
+
+msgid "Unknown or not installed conntrack helper \"%s\""
+msgstr "不明またはインストールされていない conntrack ヘルパー \"%s\""
+
+msgid "Unnamed NAT"
+msgstr "名称未設定の NAT"
+
+msgid "Unnamed forward"
+msgstr "名称未設定の転送"
+
+msgid "Unnamed rule"
+msgstr "名称未設定のルール"
+
+msgid "Unnamed set"
+msgstr ""
+
+msgid "Unnamed zone"
+msgstr "名称未設定のゾーン"
+
+msgid "Unrecognized protocol"
+msgstr "認識されていないプロトコル"
+
+msgid ""
+"Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
+"be converted to \"nat\" sections and the firewall will be restarted to apply "
+"the updated configuration."
+msgstr ""
+"\"続行\" を押下すると、 \"SNAT\" ターゲットを持つ \"redirect\" セクションは "
+"\"nat\" セクションに変換されたうえで、ファイアウォールは更新された設定を適用"
+"するために再起動されます。"
+
+msgid "Use external IP address"
+msgstr "外部 IP アドレスを使用"
+
+msgid "Use internal IP address"
+msgstr "内部 IP アドレスを使用"
+
+msgid "Use ipset"
+msgstr "ipset を使用"
+
+msgid ""
+"Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
+"network devices."
+msgstr ""
+"生の、または非 <em>uci</em> 管理下にあるデバイスによるゾーン トラフィックの区"
+"分にこのオプションを使用します。"
+
+msgid ""
+"Use this option to classify zone traffic by source or destination subnet "
+"instead of networks or devices."
+msgstr ""
+"ネットワークまたはデバイスに代わり、アクセス元またはアクセス先サブネットによ"
+"るゾーン トラフィックの区分にこのオプションを使用します。"
+
+msgid "Valid firewall mark required"
+msgstr "有効なファイアウォール マークが必要です"
+
+msgid "Wednesday"
+msgstr "水曜日"
+
+msgid "Week Days"
+msgstr "曜日"
+
+msgid "XOR firewall mark"
+msgstr "ファイアウォール マークの XOR"
+
+msgid "XOR mark"
+msgstr "マークの XOR"
+
+msgid "Your device does not run firewall4."
+msgstr "firewall4 が動作していません。"
+
+msgid "Your device runs firewall4."
+msgstr "firewall4 が動作しています。"
+
+msgid "Zone ⇒ Forwards"
+msgstr "ゾーン ⇒ 転送"
+
+msgid "Zones"
+msgstr "ゾーン"
+
+msgid ""
+"Zones from which reflection rules shall be created. If unset, only the "
+"destination zone is used."
+msgstr ""
+"リフレクションルールを作成する元のゾーンです。未設定の場合は宛先ゾーンのみが"
+"使用されます。"
+
+msgid "accept"
+msgstr "許可"
+
+msgid "any"
+msgstr "すべて"
+
+msgid "any zone"
+msgstr "すべてのゾーン"
+
+msgid "any/all"
+msgstr "すべて"
+
+msgid "apply firewall mark"
+msgstr "ファイアウォール マークの適用"
+
+msgid "assign conntrack helper"
+msgstr "conntrack ヘルパーの割り当て"
+
+msgid "automatic"
+msgstr "自動"
+
+msgid "bitmap"
+msgstr "ビットマップ"
+
+msgid "bitmap is ipv4 only"
+msgstr "bitmap は IPv4 専用です"
+
+msgid "day"
+msgstr "日"
+
+msgid "dest_ip: Destination IP"
+msgstr "dest_ip: 宛先 IP"
+
+msgid "dest_mac: Destination MAC addr"
+msgstr "dest_mac: 宛先 MAC アドレス"
+
+msgid "dest_net: Destination (sub)net"
+msgstr "dest_net: 宛先 (サブ)ネット"
+
+msgid "dest_port: Destination Port"
+msgstr "dest_port: 宛先ポート"
+
+msgid "dest_set: Destination ipset*"
+msgstr "dest_set: 宛先 ipset*"
+
+msgid "do not rewrite"
+msgstr "書き換えない"
+
+msgid "don't track"
+msgstr "コネクション追跡を行わない"
+
+msgid "drop"
+msgstr "破棄"
+
+msgid ""
+"firewall4 supports referencing and creating IP sets to simplify matching of "
+"large address lists without the need to create one rule per item to match. "
+"Port ranges in ipsets are unsupported by firewall4.<br />"
+msgstr ""
+"firewall4 は IP セットの参照と作成に対応しており、項目ごとにルールを作成する"
+"ことなく、大量のアドレスリストとの照合を簡素化できます。firewall4 では ipset "
+"内のポート範囲はサポートされていません。<br />"
+
+msgid "fromport-toport"
+msgstr "開始ポート-終了ポート"
+
+msgid "hash"
+msgstr "ハッシュ"
+
+msgid "hour"
+msgstr "時間"
+
+msgid "ip: IP addr"
+msgstr "ip: IP アドレス"
+
+msgid "ip[/cidr]<br />"
+msgstr "ip[/cidr]<br />"
+
+msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
+msgstr "ip[/cidr]<br />一致データ型 <code>*_ip</code> で使用します。"
+
+msgid "list"
+msgstr "リスト"
+
+msgid "mac: MAC addr"
+msgstr "mac: MAC アドレス"
+
+msgid "macaddr|ip[/cidr]<br />"
+msgstr "macaddr|ip[/cidr]<br />"
+
+msgid "minute"
+msgstr "分"
+
+msgid "net: (sub)net"
+msgstr "net: (サブ)ネット"
+
+msgid "port: Port"
+msgstr "port: ポート"
+
+msgid "reject"
+msgstr "拒否"
+
+msgid "second"
+msgstr "秒"
+
+msgid "set: ipset*"
+msgstr "set: ipset*"
+
+msgid "src_Set: Source ipset*"
+msgstr "src_Set: 送信元 ipset*"
+
+msgid "src_ip: Source IP"
+msgstr "src_ip: 送信元 IP"
+
+msgid "src_mac: Source MAC addr"
+msgstr "src_mac: 送信元 MAC アドレス"
+
+msgid "src_net: Source (sub)net"
+msgstr "src_net: 送信元 (サブ)ネット"
+
+msgid "src_port: Source Port"
+msgstr "src_port: 送信元ポート"
+
+msgid "this device"
+msgstr "このデバイス"
+
+msgid "this new zone"
+msgstr "この新しいゾーン"
+
+msgid "unlimited"
+msgstr "無制限"
+
+msgid "unspecified"
+msgstr "未設定"
+
+msgid "up to 65536 entries."
+msgstr "最大 65536 エントリー。"
+
+msgid "valid firewall mark"
+msgstr "有効なファイアウォール マーク"
+
+#~ msgid ""
+#~ "Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"
+#~ "var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+#~ msgstr ""
+#~ "一致するパケット数を <var>%{limit.unit}</var> あたり <var>%{limit.num}</"
+#~ "var> に制限%{limit.burst?（バースト <var>%{limit.burst}</var>）}"
+
+#~ msgid "Limits traffic matching to the specified rate."
+#~ msgstr "トラフィックを指定されたレートに制限します。"
+
+#~ msgid "Forward"
+#~ msgstr "転送"
+
+#~ msgid "Input"
+#~ msgstr "受信"
+
+#~ msgid "Output"
+#~ msgstr "送信"

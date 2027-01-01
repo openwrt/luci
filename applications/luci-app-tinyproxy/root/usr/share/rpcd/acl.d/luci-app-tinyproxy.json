@@ -1,0 +1,22 @@
+{
+	"luci-app-tinyproxy": {
+		"description": "Grant UCI access for luci-app-tinyproxy",
+		"read": {
+			"cgi-io": [ "exec" ],
+			"uci": [ "tinyproxy" ],
+			"file": {
+				"/usr/libexec/tinyproxy-status": [ "exec" ]
+			}
+		},
+		"write": {
+			"uci": [ "tinyproxy" ],
+			"file": {
+				"/etc/init.d/tinyproxy reload": ["exec"],
+				"/etc/init.d/tinyproxy restart": ["exec"]
+			},
+			"ubus": {
+				"file": [ "exec" ]
+			}
+		}
+	}
+}

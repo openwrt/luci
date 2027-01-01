@@ -1,0 +1,1249 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2010-03-30 17:00+0200\n"
+"PO-Revision-Date: 2026-12-12 18:14+0000\n"
+"Last-Translator: Xean <xean@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Catalan <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsfirewall/ca/>\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+msgstr ""
+"%{src?%{dest?Reenviat:Entrant}:Sortint} %{ipv6?%{ipv4?<var>IPv4</var> i "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP amb tipus %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, marca <var%{mark.inv? "
+"data-tooltip=\"Coincideix amb fwmarks excepte %{mark.num}%{mark.mask? amb "
+"màscara %{mark.mask}}.\":%{mark.mask? data-tooltip=\"Aplica la màscara al "
+"valor de fwmark amb %{mark.mask} abans de comparar.\"}}>%{mark.val}</var>}%"
+"{dscp?, DSCP %{dscp.inv?<var data-tooltip=\"Coincideix amb classificacions "
+"DSCP excepte %{dscp.num?:%{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</"
+"var>}}%{helper?, ajudant %{helper.inv?<var data-tooltip=\"Coincideix amb "
+"qualsevol ajudant excepte &quot;%{helper.name}&quot;\">%{helper.val}</var>:"
+"<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+
+msgid "-- add IP --"
+msgstr "-- afegeix una IP --"
+
+msgid "-- add MAC --"
+msgstr "-- afegeix una MAC --"
+
+msgid "-- add MAC or MAC range --"
+msgstr "-- afegeix una MAC o un rang de MAC --"
+
+msgid "0"
+msgstr "0"
+
+msgid "1024"
+msgstr "1024"
+
+msgid ""
+"<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"ACCEPT\">Accepta</var> el %{src?%{dest?"
+"forward:input}:output}"
+
+msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
+msgstr "<var data-tooltip=\"ACCEPT\">Evita la reescriptura de l'origen</var>"
+
+msgid ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"DNAT\">Reenvia</var> a %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+
+msgid ""
+"<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"DROP\">Descarta</var> el %{src?%{dest?"
+"forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
+"</var>"
+msgstr ""
+"<var data-tooltip=\"DSCP\">Assigna</var> la classificació DSCP <var>%"
+"{set_dscp}</var>"
+
+msgid ""
+"<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+msgstr ""
+"<var data-tooltip=\"HELPER\">Assigna l'ajudant</var> de conntrack <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+
+msgid ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+msgstr ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assigna:Aplica XOR a}</var> la marca "
+"de tallafocs <var>%{set_mark?:%{set_xmark}}</var>"
+
+msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+msgstr ""
+"<var data-tooltip=\"MASQUERADE\">Reescriu automàticament</var> la IP d'origen"
+
+msgid ""
+"<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"NOTRACK\">No facis el seguiment</var> del %{src?%{dest?"
+"forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"REJECT\">Rebutja</var> el %{src?%{dest?"
+"forward:input}:output}"
+
+msgid ""
+"<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"SNAT\">Reescriu estàticament</var> a l'origen %{snat_ip?"
+"IP <var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+
+msgid "A rewrite IP must be specified!"
+msgstr "Cal especificar una IP de reescriptura!"
+
+msgid "ACCEPT - Disable address rewriting"
+msgstr "ACCEPT - Desactiva la reescriptura d'adreces"
+
+msgid "Action"
+msgstr "Acció"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone destination "
+"traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
+"traffic."
+msgstr ""
+"Arguments addicionals en brut d'<em>iptables</em> per classificar el trànsit "
+"de destinació de la zona, p. ex. <code>-p tcp --dport 443</code> perquè "
+"només coincideixi amb el trànsit HTTPS de sortida."
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone source traffic, "
+"e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
+msgstr ""
+"Arguments addicionals en brut d'<em>iptables</em> per classificar el trànsit "
+"d'origen de la zona, p. ex. <code>-p tcp --sport 443</code> perquè només "
+"coincideixi amb el trànsit HTTPS d'entrada."
+
+msgid "Address family, Internal IP address must match"
+msgstr "La família d'adreces i l'adreça IP interna han de coincidir"
+
+msgid ""
+"Address family, source address, destination address, rewrite IP address must "
+"match"
+msgstr ""
+"La família d'adreces, l'adreça d'origen, l'adreça de destinació i l'adreça "
+"IP de reescriptura han de coincidir"
+
+msgid "Advanced Settings"
+msgstr "Configuració Avançada"
+
+msgid "Allow \"invalid\" traffic"
+msgstr "Permet el trànsit «invalid»"
+
+msgid "Allow forward from <em>source zones</em>:"
+msgstr "Permet el reenviament des dels <em>zones d'origen</em>:"
+
+msgid "Allow forward to <em>destination zones</em>:"
+msgstr "Permet el reenviament als <em>zones de destí</em>:"
+
+msgid "Any"
+msgstr "Qualsevol"
+
+msgid "Any day"
+msgstr "Qualsevol dia"
+
+msgid ""
+"Apply a bitwise XOR of the given value and the existing mark value on "
+"established connections. Format is value[/mask]. If a mask is specified then "
+"those bits set in the mask are zeroed out."
+msgstr ""
+"Aplica un XOR bit a bit del valor indicat i el valor de marca existent a les "
+"connexions establertes. El format és valor[/màscara]. Si s'especifica una "
+"màscara, es posen a zero els bits establerts a la màscara."
+
+msgid "Apply the given DSCP class or value to established connections."
+msgstr "Aplica la classe o el valor DSCP indicat a les connexions establertes."
+
+msgid "Assign the specified connection tracking helper to matched traffic."
+msgstr ""
+"Assigna l'ajudant de seguiment de connexions especificat al trànsit "
+"coincident."
+
+msgid "Automatic helper assignment"
+msgstr "Assignació automàtica d'auxiliars"
+
+msgid ""
+"Automatically assign conntrack helpers based on traffic protocol and port"
+msgstr ""
+"Assigna automàticament els auxiliars de conntrack segons el protocol i el "
+"port del trànsit"
+
+msgid "Comment"
+msgstr "Comentari"
+
+msgid "Conntrack Settings"
+msgstr "Paràmetres de conntrack"
+
+msgid "Conntrack helpers"
+msgstr "Auxiliars de conntrack"
+
+msgid "Contents have been saved."
+msgstr "S'han desat els continguts."
+
+msgid "Continue"
+msgstr "Continua"
+
+msgid "Counters"
+msgstr "Comptadors"
+
+msgid "Covered devices"
+msgstr "Dispositius coberts"
+
+msgid "Covered networks"
+msgstr "Xarxes cobertes"
+
+msgid "Covered subnets"
+msgstr "Subxarxes cobertes"
+
+msgid "Custom Rules"
+msgstr "Regles personalitzades"
+
+msgid ""
+"Custom rules allow you to execute arbitrary iptables commands which are not "
+"otherwise covered by the firewall framework. The commands are executed after "
+"each firewall restart, right after the default ruleset has been loaded."
+msgstr ""
+"Les regles personalitzades us permet executar ordres del iptables arbitraris "
+"que la infraestructura de tallafocs no cobreix d'altra manera. Aquests "
+"ordres s'executen després de cada reinici de tallafocs, just després el "
+"conjunt de regles per defecte s'ha carregat."
+
+msgid "DSCP classification"
+msgstr "Classificació DSCP"
+
+msgid "DSCP mark"
+msgstr "Marca DSCP"
+
+msgid "DSCP mark required"
+msgstr "Cal una marca DSCP"
+
+msgid "Destination address"
+msgstr "Adreça de destí"
+
+msgid "Destination port"
+msgstr "Port de destí"
+
+msgid "Destination zone"
+msgstr "Zona de destí"
+
+msgid "Device name"
+msgstr "Nom del dispositiu"
+
+msgid ""
+"Do not install extra rules to reject forwarded traffic with conntrack state "
+"<em>invalid</em>. This may be required for complex asymmetric route setups."
+msgstr ""
+"No instal·lis regles addicionals per rebutjar el trànsit reenviat amb "
+"l'estat de conntrack <em>invalid</em>. Això pot ser necessari per a "
+"configuracions de rutes asimètriques complexes."
+
+msgid "Drop invalid packets"
+msgstr "Descarta els paquets invàlids"
+
+msgid "Enable"
+msgstr "Activa"
+
+msgid "Enable NAT Loopback"
+msgstr "Activa el bucle de retorn NAT"
+
+msgid "Enable SYN-flood protection"
+msgstr "Habilita protecció contra la inundació SYN"
+
+msgid "Enable logging"
+msgstr "Activa el registre"
+
+msgid ""
+"Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
+"outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
+"zone."
+msgstr ""
+"Activa la traducció d'adreces de xarxa i de ports IPv4 (NAT4 o NAPT4) per al "
+"trànsit sortint d'aquesta zona. Normalment s'activa a la zona <em>wan</em>."
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr ""
+"Activa la traducció d'adreces de xarxa i de ports IPv6 (NAT6 o NAPT6) per al "
+"trànsit sortint d'aquesta zona."
+
+msgid "Enabled"
+msgstr "Activat"
+
+msgid "Enables packet and byte count tracking for the set."
+msgstr "Activa el recompte de paquets i bytes del conjunt."
+
+msgid "Enter a MAC address or a range"
+msgstr "Introduïu una adreça MAC o un rang"
+
+msgid "Expecting: %s"
+msgstr "S'espera: %s"
+
+msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
+msgstr ""
+"Tria explícitament els auxiliars de seguiment de connexions permesos per al "
+"trànsit de la zona"
+
+msgid "External IP address"
+msgstr "Adreça IP extern"
+
+msgid "External port"
+msgstr "Port extern"
+
+msgid "Extra arguments"
+msgstr "Paràmetres extres"
+
+msgid "Extra destination arguments"
+msgstr "Arguments de destinació addicionals"
+
+msgid "Extra iptables arguments"
+msgstr "Arguments addicionals d'iptables"
+
+msgid "Extra source arguments"
+msgstr "Arguments d'origen addicionals"
+
+msgid "Family"
+msgstr "Família"
+
+msgid "Firewall"
+msgstr "Tallafocs"
+
+msgid "Firewall - Custom Rules"
+msgstr "Tallafocs - Regles personalitzades"
+
+msgid "Firewall - IP sets"
+msgstr "Tallafocs - Conjunts d'IP"
+
+msgid "Firewall - NAT Rules"
+msgstr "Tallafocs - Regles de NAT"
+
+msgid "Firewall - Port Forwards"
+msgstr "Tallafocs - Reenviaments de port"
+
+msgid "Firewall - Traffic Rules"
+msgstr "Tallafocs - Regles de tràfic"
+
+msgid "Firewall - Zone Settings"
+msgstr "Tallafocs - Ajusts de zona"
+
+msgid "Firewall configuration migration"
+msgstr "Migració de la configuració del tallafocs"
+
+msgid "Flow offloading type"
+msgstr "Tipus de descàrrega de flux"
+
+msgctxt "firewall forward"
+msgid "Forward"
+msgstr "Reenviament"
+
+msgid ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+msgstr ""
+"Reenviat %{ipv6?%{ipv4?<var>IPv4</var> i <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, marca <var%{mark.inv? data-tooltip=\"Coincideix amb fwmarks "
+"excepte %{mark.num}%{mark.mask? amb màscara %{mark.mask}}.\":%{mark.mask? "
+"data-tooltip=\"Aplica la màscara al valor de fwmark amb %{mark.mask} abans "
+"de comparar.\"}}>%{mark.val}</var>}"
+
+msgid "Friday"
+msgstr "Divendres"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Des de %{src}%{src_device?, interfície <var>%{src_device}</var>}%{src_ip?, "
+"IP %{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Coincideix amb les "
+"adreces IP excepte %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %"
+"{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Coincideix amb els ports "
+"excepte %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Des de %{src}%{src_device?, interfície <var>%{src_device}</var>}%{src_ip?, "
+"IP %{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Coincideix amb les "
+"adreces IP excepte %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %"
+"{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Coincideix amb els ports "
+"excepte %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Coincideix amb les MAC excepte %"
+"{item.val}%{item.hint.name? també coneguda com a %{item.hint.name}}.\":%"
+"{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+msgstr ""
+"Des de %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Coincideix amb les adreces IP excepte %{item.val}.\"}>%{item.ival}"
+"</var>}}%{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Coincideix amb els ports excepte %{item.val}.\"}>%{item.ival}</"
+"var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Coincideix amb les MAC excepte %{item.val}%{item.hint.name? també "
+"coneguda com a %{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%"
+"{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid "General Settings"
+msgstr "Paràmetres generals"
+
+msgid "Grant access to firewall configuration"
+msgstr "Concedeix accés a la configuració del tallafocs"
+
+msgid "Hardware based offloading for routing with/without NAT."
+msgstr "Descàrrega per maquinari per a l'encaminament amb NAT o sense."
+
+msgid "Hardware flow offloading"
+msgstr "Descàrrega de flux per maquinari"
+
+msgid "IP (range)"
+msgstr "IP (rang)"
+
+msgid "IP Sets"
+msgstr "Conjunts d'IP"
+
+msgid "IPs/Networks"
+msgstr "IP/xarxes"
+
+msgid "IPs/Networks/MACs"
+msgstr "IP/xarxes/MAC"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv4 Masquerading"
+msgstr "Mascarada"
+
+msgid "IPv4 and IPv6"
+msgstr "IPv4 i IPv6"
+
+msgid "IPv4 only"
+msgstr "Només IPv4"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Masquerading"
+msgstr "Emmascarament IPv6"
+
+msgid "IPv6 only"
+msgstr "Només IPv6"
+
+msgid "Inbound device"
+msgstr "Dispositiu d'entrada"
+
+msgid "Include File"
+msgstr "Fitxer d'inclusió"
+
+msgid ""
+"Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+msgstr ""
+"Entrant %{ipv6?%{ipv4?<var>IPv4</var> i <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"amb tipus %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, marca <var%{mark.inv? data-tooltip=\"Coincideix "
+"amb fwmarks excepte %{mark.num}%{mark.mask? amb màscara %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Aplica la màscara al valor de fwmark amb %"
+"{mark.mask} abans de comparar.\"}}>%{mark.val}</var>}%{helper?, ajudant %"
+"{helper.inv?<var data-tooltip=\"Coincideix amb qualsevol ajudant excepte "
+"&quot;%{helper.name}&quot;\">%{helper.val}</var>:<var data-tooltip=\"%"
+"{helper.name}\">%{helper.val}</var>}}"
+
+msgid "Initial Hash Size"
+msgstr "Mida inicial del hash"
+
+msgctxt "firewall input"
+msgid "Input"
+msgstr "Entrada"
+
+msgid "Internal IP address"
+msgstr "Adreça IP interna"
+
+msgid "Internal port"
+msgstr "Port intern"
+
+msgid "Internal zone"
+msgstr "Zona interna"
+
+msgid "Intra zone forward"
+msgstr "Reenviament dins de la zona"
+
+msgid "Invalid DSCP mark"
+msgstr "Marca DSCP no vàlida"
+
+msgid "Invalid limit value"
+msgstr "Valor de límit no vàlid"
+
+msgid "Invalid set name"
+msgstr "El nom del conjunt no és vàlid"
+
+msgid "Limit burst"
+msgstr "Ràfega del límit"
+
+msgid "Limit log messages"
+msgstr "Limita els missatges de registre"
+
+msgid "Limit matching"
+msgstr "Límit de coincidències"
+
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+"Limita la coincidència a %{limit.inv?%{gt}}<var>%{limit.num}</var> paquets "
+"per <var>%{limit.unit}</var>%{limit.burst? amb una ràfega de <var>%"
+"{limit.burst}</var>}"
+
+msgid "Limited masquerading enabled"
+msgstr "Emmascarament limitat activat"
+
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+"Limita la coincidència del trànsit a la taxa especificada. Afegiu-hi el "
+"prefix ! per fer coincidir els paquets que superin la taxa."
+
+msgid "Log matched packets on the selected tables to syslog."
+msgstr ""
+"Envia al registre del sistema els paquets coincidents de les taules "
+"seleccionades."
+
+msgid "Log matched packets to syslog."
+msgstr "Envia al registre del sistema els paquets coincidents."
+
+msgid "Loopback source IP"
+msgstr "IP d'origen del bucle local"
+
+msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
+msgstr ""
+"MASQUERADE - Reescriu automàticament a la IP de la interfície de sortida"
+
+msgid "MSS clamping"
+msgstr "Fixació MSS"
+
+msgid "Match"
+msgstr "Coincideix"
+
+msgid "Match DSCP"
+msgstr "Coincidència de DSCP"
+
+msgid "Match ICMP type"
+msgstr "Coincideix amb el tipus ICMP"
+
+msgid "Match device"
+msgstr "Coincidència de dispositiu"
+
+msgid "Match forwarded traffic directed at the given IP address."
+msgstr "Coincideix amb el trànsit reenviat dirigit a l'adreça IP indicada."
+
+msgid ""
+"Match forwarded traffic directed at the given destination port or port range."
+msgstr ""
+"Coincideix amb el trànsit reenviat dirigit al port o rang de ports de "
+"destinació indicat."
+
+msgid "Match forwarded traffic from this IP or range."
+msgstr "Coincideix amb el trànsit reenviat procedent d'aquesta IP o rang."
+
+msgid ""
+"Match forwarded traffic originating from the given source port or port range."
+msgstr ""
+"Coincideix amb el trànsit reenviat originat al port o rang de ports d'origen "
+"indicat."
+
+msgid "Match helper"
+msgstr "Coincidència d'ajudant"
+
+msgid ""
+"Match incoming traffic directed at the given destination port or port range "
+"on this host"
+msgstr ""
+"Coincideix amb trànsit entrant dirigit al port o rang de ports de destí en "
+"aquest host donat"
+
+msgid "Match mark"
+msgstr "Coincidència de marca"
+
+msgid "Match traffic using the specified connection tracking helper."
+msgstr ""
+"Coincideix amb el trànsit que fa servir l'ajudant de seguiment de connexions "
+"especificat."
+
+msgid "Matches a specific firewall mark or a range of different marks."
+msgstr ""
+"Coincideix amb una marca de tallafocs concreta o un rang de marques "
+"diferents."
+
+msgid "Matches forwarded traffic using the specified outbound network device."
+msgstr ""
+"Coincideix amb el trànsit reenviat que fa servir el dispositiu de xarxa de "
+"sortida especificat."
+
+msgid "Matches traffic carrying the specified DSCP marking."
+msgstr "Coincideix amb el trànsit que porta el marcatge DSCP especificat."
+
+msgid "Max Entries"
+msgstr "Màxim d'entrades"
+
+msgid "Max Length"
+msgstr "Longitud màxima"
+
+msgid ""
+"Maximum initial number of packets to match: this number gets recharged by "
+"one every time the limit specified above is not reached, up to this number."
+msgstr ""
+"Nombre màxim inicial de paquets que poden coincidir: aquest nombre es "
+"recarrega en una unitat cada vegada que no s'arriba al límit especificat a "
+"dalt, fins a aquest nombre."
+
+msgid "Monday"
+msgstr "Dilluns"
+
+msgid "Month Days"
+msgstr "Dies del mes"
+
+msgid "NAT Rules"
+msgstr "Regles de NAT"
+
+msgid ""
+"NAT rules allow fine grained control over the source IP to use for outbound "
+"or forwarded traffic."
+msgstr ""
+"Les regles de NAT permeten un control detallat de la IP d'origen que s'ha de "
+"fer servir per al trànsit de sortida o reenviat."
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Netmask"
+msgstr "Màscara de xarxa"
+
+msgid "None"
+msgstr "Cap"
+
+msgid "Not fully compatible with QoS/SQM."
+msgstr "No és totalment compatible amb QoS/SQM."
+
+msgid "Only match incoming traffic directed at the given IP address."
+msgstr "Només coincideix amb trànsit entrant dirigit a la adreça IP donada."
+
+msgid "Only match incoming traffic from these MACs."
+msgstr "Només coincideix amb trànsit entrant des d'aquests MAC."
+
+msgid "Only match incoming traffic from this IP or range."
+msgstr "Només coincideix amb trànsit entrant des d'aquest IP o rang."
+
+msgid ""
+"Only match incoming traffic originating from the given source port or port "
+"range on the client host"
+msgstr ""
+"Només coincideix amb trànsit originant en el host client des del port o del "
+"rang de ports d'origen donat"
+
+msgid "Outbound device"
+msgstr "Dispositiu de sortida"
+
+msgid "Outbound zone"
+msgstr "Zona de sortida"
+
+msgctxt "firewall output"
+msgid "Output"
+msgstr "Sortida"
+
+msgid "Packet Field Match"
+msgstr "Coincidència de camps del paquet"
+
+msgid ""
+"Packet fields to match upon.<br />Syntax: <em>direction_datatype</em>. e.g.: "
+"<code>src_port, dest_net</code>.<br />Directions: <code>src, dst</code>. "
+"Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
+"optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
+msgstr ""
+"Camps del paquet amb què s'ha de fer la coincidència.<br />Sintaxi: "
+"<em>direction_datatype</em>. P. ex.: <code>src_port, dest_net</code>.<br /"
+">Direccions: <code>src, dst</code>. Tipus de dades: <code>ip, port, mac, "
+"net, set</code>.<br />Els prefixos de direcció són opcionals.<br />*Nota: "
+"fw4 no admet el tipus de dades <code>set</code>."
+
+msgid "Passes additional arguments to iptables. Use with care!"
+msgstr "Passa paràmetres addicionals al iptables. Utilitzeu-ho amb cura!"
+
+msgid ""
+"Passing raw iptables arguments to source and destination traffic "
+"classification rules allows to match packets based on other criteria than "
+"interfaces or subnets. These options should be used with extreme care as "
+"invalid values could render the firewall ruleset broken, completely exposing "
+"all services."
+msgstr ""
+"Passar arguments d'iptables en brut a les regles de classificació del "
+"trànsit d'origen i de destinació permet fer coincidir paquets amb criteris "
+"diferents de les interfícies o les subxarxes. Aquestes opcions s'han de fer "
+"servir amb molta cura, ja que uns valors no vàlids podrien fer malbé el "
+"conjunt de regles del tallafocs i deixar exposats tots els serveis."
+
+msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
+msgstr "Camí al fitxer de CIDR, subxarxes, IP d'amfitrions, etc.<br />"
+
+msgid "Port Forwards"
+msgstr "Reenviaments de port"
+
+msgid ""
+"Port forwarding allows remote computers on the Internet to connect to a "
+"specific computer or service within the private LAN."
+msgstr ""
+"El reenviament de ports permet que els ordinadors remots en el Internet "
+"connectin a un ordinador o servei específic dins del LAN privat."
+
+msgid "Port range"
+msgstr "Rang de ports"
+
+msgid "Protocol"
+msgstr "Protocol"
+
+msgid ""
+"Redirect matched incoming traffic to the given port on the internal host"
+msgstr "Redirigeix trànsit entrant coincidit al port donat en el host intern"
+
+msgid "Redirect matched incoming traffic to the specified internal host"
+msgstr "Redirigeix trànsit entrant coincidit al host intern especificat"
+
+msgid "Refer To External Set"
+msgstr "Referència a un conjunt extern"
+
+msgid "Reflection zones"
+msgstr "Zones de reflexió"
+
+msgid "Requires hardware NAT support."
+msgstr "Cal compatibilitat amb NAT per maquinari."
+
+msgid "Restrict Masquerading to given destination subnets"
+msgstr "Restringeix la mascarada a les subxarxes de destí donades"
+
+msgid "Restrict Masquerading to given source subnets"
+msgstr "Restringeix la mascarada a les subxarxes d'origen donades"
+
+msgid "Restrict to address family"
+msgstr "Restringeix a la família d'adreces"
+
+msgid "Rewrite IP address"
+msgstr "Adreça IP de reescriptura"
+
+msgid "Rewrite matched traffic to the specified source IP address."
+msgstr "Reescriu el trànsit coincident a l'adreça IP d'origen especificada."
+
+msgid "Rewrite matched traffic to the specified source port or port range."
+msgstr ""
+"Reescriu el trànsit coincident al port o rang de ports d'origen especificat."
+
+msgid "Rewrite port"
+msgstr "Port de reescriptura"
+
+msgid "Routing/NAT Offloading"
+msgstr "Descàrrega d'Encaminament/NAT"
+
+msgid "SNAT - Rewrite to specific source IP or port"
+msgstr "SNAT - Reescriu a una IP o port d'origen concret"
+
+msgid "Saturday"
+msgstr "Dissabte"
+
+msgid "Set mark"
+msgstr "Estableix la marca"
+
+msgid ""
+"Set the given mark value on established connections. Format is value[/mask]. "
+"If a mask is specified then only those bits set in the mask are modified."
+msgstr ""
+"Estableix el valor de marca indicat a les connexions establertes. El format "
+"és valor[/màscara]. Si s'especifica una màscara, només es modifiquen els "
+"bits establerts a la màscara."
+
+msgid "Software based offloading for routing/NAT."
+msgstr "Descàrrega d'encaminament/NAT basada en programari."
+
+msgid "Software flow offloading"
+msgstr "Descàrrega de flux per programari"
+
+msgid "Source IP address"
+msgstr "Adreça IP d'origen"
+
+msgid "Source MAC address"
+msgstr "Adreça MAC d'origen"
+
+msgid "Source MAC address (range)"
+msgstr "Adreça MAC d'origen (rang)"
+
+msgid "Source address"
+msgstr "Adreça d'origen"
+
+msgid "Source port"
+msgstr "Port d'origen"
+
+msgid "Source zone"
+msgstr "Zona d'origen"
+
+msgid ""
+"Specifies whether to tie this traffic rule to a specific inbound or outbound "
+"network device."
+msgstr ""
+"Especifica si cal vincular aquesta regla de trànsit a un dispositiu de xarxa "
+"d'entrada o de sortida concret."
+
+msgid ""
+"Specifies whether to use the external or the internal IP address for "
+"reflected traffic."
+msgstr ""
+"Especifica si cal fer servir l'adreça IP externa o la interna per al trànsit "
+"reflectit."
+
+msgid "Start Date (yyyy-mm-dd)"
+msgstr "Data d'inici (aaaa-mm-dd)"
+
+msgid "Start Time (hh:mm:ss)"
+msgstr "Hora d'inici (hh:mm:ss)"
+
+msgid "Stop Date (yyyy-mm-dd)"
+msgstr "Data de fi (aaaa-mm-dd)"
+
+msgid "Stop Time (hh:mm:ss)"
+msgstr "Hora de fi (hh:mm:ss)"
+
+msgid "Storage Method"
+msgstr "Mètode d'emmagatzematge"
+
+msgid "Sunday"
+msgstr "Diumenge"
+
+msgid ""
+"The existing firewall configuration needs to be changed for LuCI to function "
+"properly."
+msgstr ""
+"Cal canviar la configuració existent del tallafocs perquè LuCI funcioni "
+"correctament."
+
+msgid ""
+"The firewall creates zones over your network interfaces to control network "
+"traffic flow."
+msgstr ""
+"El tallafoc crea zones sobre les interfícies de xarxa per controlar el flux "
+"del trànsit."
+
+msgid ""
+"The options below control the forwarding policies between this zone (%s) and "
+"other zones. <em>Destination zones</em> cover forwarded traffic "
+"<strong>originating from %q</strong>. <em>Source zones</em> match forwarded "
+"traffic from other zones <strong>targeted at %q</strong>. The forwarding "
+"rule is <em>unidirectional</em>, e.g. a forward from lan to wan does "
+"<em>not</em> imply a permission to forward from wan to lan as well."
+msgstr ""
+"Les opcions a sota controlen les polítiques de reenviament entre aquesta "
+"zona (%s) i altres zones. <em>Zones de destí</em> cobreixen trànsit reenviat "
+"<strong>originant des de %q</strong>. <em>Zones d'origen</em> coincideixen "
+"amb trànsit reenviat des de altres zones <strong>apuntat a %q</strong>. La "
+"regla de reenviament es <em>unidirectional</em>, per exemple un reenviament "
+"de lan a wan <em>no</em> implica permís per reenviar de wan a lan també."
+
+msgid "The zone name is already used by another zone"
+msgstr ""
+
+msgid ""
+"This section defines common properties of %q. The <em>input</em> and "
+"<em>output</em> options set the default policies for traffic entering and "
+"leaving this zone while the <em>forward</em> option describes the policy for "
+"forwarded traffic between different networks within the zone. <em>Covered "
+"networks</em> specifies which available networks are members of this zone."
+msgstr ""
+"Aquesta secció defineix les propietats comunes de %q. Les opcions "
+"d'<em>entrada</em> i <em>sortida</em> estableixen les polítiques per defecte "
+"per al trànsit que entra i surt d'aquesta zona, mentre que l'opció de "
+"<em>reenviament</em> descriu la política per al trànsit reenviat entre "
+"diferents xarxes dins de la zona. Les <em>xarxes cobertes</em> especifiquen "
+"quines xarxes disponibles són membres d'aquesta zona."
+
+msgid "Thursday"
+msgstr "Dijous"
+
+msgid "Time Restrictions"
+msgstr "Restriccions horàries"
+
+msgid "Time in UTC"
+msgstr "Hora en UTC"
+
+msgid "Time restrictions are enabled for this rule"
+msgstr "Aquesta regla té restriccions horàries activades"
+
+msgid "Timeout"
+msgstr "Temps d'espera"
+
+msgid ""
+"To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
+"%{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"A %{dest}%{dest_device?, interfície <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Coincideix amb les "
+"adreces IP excepte %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Coincideix amb els ports "
+"excepte %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"A %{dest}%{dest_device?, per la interfície <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Coincideix "
+"amb les adreces IP excepte %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, "
+"port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Coincideix amb els "
+"ports excepte %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"A %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Coincideix amb les adreces IP excepte %{item.val}.\"}>%{item.ival}"
+"</var>}}%{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Coincideix amb els ports excepte %{item.val}.\"}>%{item.ival}</"
+"var>}}"
+
+msgid "Tracking helper"
+msgstr "Ajudant de seguiment"
+
+msgid "Traffic Rules"
+msgstr "Regles de trànsit"
+
+msgid ""
+"Traffic rules define policies for packets travelling between different "
+"zones, for example to reject traffic between certain hosts or to open WAN "
+"ports on the router."
+msgstr ""
+"Les regles de trànsit defineixen polítiques per als paquets viatjant entre "
+"zones distintes, per exemple per a rebutjar trànsit entre certs hosts o "
+"obrir ports WAN en el encaminador."
+
+msgid "Tuesday"
+msgstr "Dimarts"
+
+msgid "Unable to save contents: %s"
+msgstr "No s'ha pogut desar el contingut: %s"
+
+msgid ""
+"Unit: seconds. Default <code>0</code> means the entry is added permanently "
+"to the set.<br />Max: 2147483 seconds."
+msgstr ""
+"Unitat: segons. El valor per defecte <code>0</code> vol dir que l'entrada "
+"s'afegeix permanentment al conjunt.<br />Màxim: 2147483 segons."
+
+msgid "Unknown or not installed conntrack helper \"%s\""
+msgstr "Ajudant de conntrack «%s» desconegut o no instal·lat"
+
+msgid "Unnamed NAT"
+msgstr "NAT sense nom"
+
+msgid "Unnamed forward"
+msgstr "Reenviament sense nom"
+
+msgid "Unnamed rule"
+msgstr "Regla sense nom"
+
+msgid "Unnamed set"
+msgstr "Conjunt sense nom"
+
+msgid "Unnamed zone"
+msgstr "Zona sense nom"
+
+msgid "Unrecognized protocol"
+msgstr "Protocol no reconegut"
+
+msgid ""
+"Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
+"be converted to \"nat\" sections and the firewall will be restarted to apply "
+"the updated configuration."
+msgstr ""
+"En prémer «Continua», les seccions «redirect» amb destinació «SNAT» es "
+"convertiran en seccions «nat» i es reiniciarà el tallafocs per aplicar la "
+"configuració actualitzada."
+
+msgid "Use external IP address"
+msgstr "Fes servir l'adreça IP externa"
+
+msgid "Use internal IP address"
+msgstr "Fes servir l'adreça IP interna"
+
+msgid "Use ipset"
+msgstr "Utilitza ipset"
+
+msgid ""
+"Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
+"network devices."
+msgstr ""
+"Feu servir aquesta opció per classificar el trànsit de la zona per "
+"dispositius de xarxa en brut, no gestionats per <em>uci</em>."
+
+msgid ""
+"Use this option to classify zone traffic by source or destination subnet "
+"instead of networks or devices."
+msgstr ""
+"Feu servir aquesta opció per classificar el trànsit de la zona per subxarxa "
+"d'origen o de destinació en lloc de per xarxes o dispositius."
+
+msgid "Valid firewall mark required"
+msgstr "Cal una marca de tallafocs vàlida"
+
+msgid "Wednesday"
+msgstr "Dimecres"
+
+msgid "Week Days"
+msgstr "Dies de la setmana"
+
+msgid "XOR firewall mark"
+msgstr "Marca de tallafocs XOR"
+
+msgid "XOR mark"
+msgstr "Marca XOR"
+
+msgid "Your device does not run firewall4."
+msgstr "El dispositiu no executa firewall4."
+
+msgid "Your device runs firewall4."
+msgstr "El dispositiu executa firewall4."
+
+msgid "Zone ⇒ Forwards"
+msgstr "Zona ⇒ Reenviaments"
+
+msgid "Zones"
+msgstr "Zones"
+
+msgid ""
+"Zones from which reflection rules shall be created. If unset, only the "
+"destination zone is used."
+msgstr ""
+"Zones a partir de les quals es creen les regles de reflexió. Si no "
+"s'estableix, només s'utilitza la zona de destinació."
+
+msgid "accept"
+msgstr "accepta"
+
+msgid "any"
+msgstr "qualsevol"
+
+msgid "any zone"
+msgstr "qualsevol zona"
+
+msgid "any/all"
+msgstr "qualsevol/tots"
+
+msgid "apply firewall mark"
+msgstr "aplica la marca de tallafocs"
+
+msgid "assign conntrack helper"
+msgstr "assigna l'ajudant de conntrack"
+
+msgid "automatic"
+msgstr "automàtic"
+
+msgid "bitmap"
+msgstr "bitmap"
+
+msgid "bitmap is ipv4 only"
+msgstr "bitmap només és per a IPv4"
+
+msgid "day"
+msgstr "dia"
+
+msgid "dest_ip: Destination IP"
+msgstr "dest_ip: IP de destí"
+
+msgid "dest_mac: Destination MAC addr"
+msgstr "dest_mac: Adreça MAC de destí"
+
+msgid "dest_net: Destination (sub)net"
+msgstr "dest_net: (Sub)xarxa de destí"
+
+msgid "dest_port: Destination Port"
+msgstr "dest_port: Port de destí"
+
+msgid "dest_set: Destination ipset*"
+msgstr "dest_set: ipset* de destí"
+
+msgid "do not rewrite"
+msgstr "sense reescriptura"
+
+msgid "don't track"
+msgstr "no rastregis"
+
+msgid "drop"
+msgstr "descarta"
+
+msgid ""
+"firewall4 supports referencing and creating IP sets to simplify matching of "
+"large address lists without the need to create one rule per item to match. "
+"Port ranges in ipsets are unsupported by firewall4.<br />"
+msgstr ""
+"firewall4 permet fer referència a conjunts d'IP i crear-ne per simplificar "
+"la coincidència amb llistes d'adreces grans sense haver de crear una regla "
+"per a cada element. firewall4 no admet rangs de ports als ipsets.<br />"
+
+msgid "fromport-toport"
+msgstr "portinicial-portfinal"
+
+msgid "hash"
+msgstr "hash"
+
+msgid "hour"
+msgstr "hora"
+
+msgid "ip: IP addr"
+msgstr "ip: Adreça IP"
+
+msgid "ip[/cidr]<br />"
+msgstr "ip[/cidr]<br />"
+
+msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
+msgstr ""
+"ip[/cidr]<br />Per fer servir amb els tipus de dades de coincidència: "
+"<code>*_ip</code>."
+
+msgid "list"
+msgstr "list"
+
+msgid "mac: MAC addr"
+msgstr "mac: Adreça MAC"
+
+msgid "macaddr|ip[/cidr]<br />"
+msgstr "macaddr|ip[/cidr]<br />"
+
+msgid "minute"
+msgstr "minut"
+
+msgid "net: (sub)net"
+msgstr "net: (Sub)xarxa"
+
+msgid "port: Port"
+msgstr "port: Port"
+
+msgid "reject"
+msgstr "rebutja"
+
+msgid "second"
+msgstr "segon"
+
+msgid "set: ipset*"
+msgstr "set: ipset*"
+
+msgid "src_Set: Source ipset*"
+msgstr "src_Set: ipset* d'origen"
+
+msgid "src_ip: Source IP"
+msgstr "src_ip: IP d'origen"
+
+msgid "src_mac: Source MAC addr"
+msgstr "src_mac: Adreça MAC d'origen"
+
+msgid "src_net: Source (sub)net"
+msgstr "src_net: (Sub)xarxa d'origen"
+
+msgid "src_port: Source Port"
+msgstr "src_port: Port d'origen"
+
+msgid "this device"
+msgstr "aquest dispositiu"
+
+msgid "this new zone"
+msgstr "aquesta zona nova"
+
+msgid "unlimited"
+msgstr "il·limitat"
+
+msgid "unspecified"
+msgstr "sense especificar"
+
+msgid "up to 65536 entries."
+msgstr "fins a 65536 entrades."
+
+msgid "valid firewall mark"
+msgstr "marca de tallafocs vàlida"
+
+#~ msgid "Forward"
+#~ msgstr "Reenvia"
+
+#~ msgid "Input"
+#~ msgstr "Entrada"
+
+#~ msgid "Output"
+#~ msgstr "Sortida"

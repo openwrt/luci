@@ -1,0 +1,22 @@
+{
+	"luci-app-aria2": {
+		"description": "Grant UCI access for luci-app-aria2",
+		"read": {
+			"cgi-io": [ "exec" ],
+			"ubus": {
+				"file": [ "read", "stat" ],
+				"service": [ "list" ]
+			},
+			"file": {
+				"/etc/passwd": [ "read" ],
+				"/sbin/logread -e aria2": [ "exec" ],
+				"/usr/bin/aria2c -v": [ "exec" ],
+				"/usr/libexec/aria2-call": [ "exec" ]
+			},
+			"uci": [ "aria2" ]
+		},
+		"write": {
+			"uci": [ "aria2" ]
+		}
+	}
+}

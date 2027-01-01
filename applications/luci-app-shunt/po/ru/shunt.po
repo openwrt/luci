@@ -1,0 +1,951 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Last-Translator: SnIPeRSnIPeR <snipersniper@users.noreply.hosted.weblate.org>"
+"\n"
+"Language-Team: Russian <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsshunt/ru/>\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"PO-Revision-Date: 2026-12-08 22:08+0000\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
+
+msgid "%d entries"
+msgstr ""
+
+msgid "%d hits"
+msgstr ""
+
+msgid "%d learned"
+msgstr ""
+
+msgid "%d name(s) every %ds"
+msgstr "%d имён каждые %d с"
+
+msgid ""
+"%d of %d observed responses were not used. That is normal: the observer sees "
+"every answer on the network, and only the ones for a domain you routed are "
+"of any interest."
+msgstr ""
+"%d из %d наблюдаемых ответов не использованы. Это нормально: наблюдатель "
+"видит каждый ответ в сети, а интерес представляют только ответы для домена, "
+"который вы маршрутизировали."
+
+msgid "%d of %d shown"
+msgstr "Показано %d из %d"
+
+msgid "%dh %dm"
+msgstr "%d ч %d мин"
+
+msgid "%dm %ds"
+msgstr "%d мин %d с"
+
+msgid "%ds"
+msgstr "%d с"
+
+msgid "%s exceeds the limit of LuCI (64 KB) and has not been imported."
+msgstr ""
+
+msgid ""
+"%s exceeds the limit of LuCI (64 KB), modifications are only possible on the "
+"command line."
+msgstr ""
+
+msgid ""
+"%s has been changed in the meantime. Please reload the page and redo your "
+"modifications."
+msgstr ""
+
+msgid "%s has been imported with %d entries, review and save it."
+msgstr ""
+
+msgid ""
+"%s has been imported with %d entries, review and save it. %d line(s) shunt "
+"can't use are commented out."
+msgstr ""
+
+msgid "%s has been saved."
+msgstr ""
+
+msgid ""
+"%s has been saved. The policies have unapplied changes, use Save & Restart "
+"there to load the file."
+msgstr ""
+
+msgid "%s has not been imported, it contains no address or prefix."
+msgstr ""
+
+msgid "%s has not been imported, it contains no usable entry."
+msgstr ""
+
+msgid ""
+"%s is used as a domain list and as an address list. Use a file of its own "
+"for each to import."
+msgstr ""
+
+msgid ""
+"A list from v2fly/domain-list-community has a syntax of its own, where a "
+"name includes its subdomains. Converting adds a *. entry for each of them."
+msgstr ""
+
+msgid "A wildcard is only allowed as a leading *. label"
+msgstr ""
+
+msgid "Action"
+msgstr "Действие"
+
+msgid "Action failed: %s"
+msgstr "Действие не выполнено: %s"
+
+msgid "Active from all list files: %d domain entries, %d address entries."
+msgstr ""
+
+msgid "Add policy"
+msgstr "Добавить политику"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Address or its beginning …"
+msgstr ""
+
+msgid "Addresses"
+msgstr ""
+
+msgid ""
+"Addresses that answer ICMP echo, reachable through every policy interface - "
+"public resolvers are the usual choice. Every interface a route policy uses "
+"is probed through itself every 5 seconds; one that answers no target for "
+"three rounds is treated as down and its policies fall back until it answers "
+"again. Empty means no tracking, see the README."
+msgstr ""
+"Адреса, отвечающие на ICMP echo и доступные через каждый интерфейс политики "
+"— обычно выбирают публичные резолверы. Каждый интерфейс, используемый "
+"политикой маршрутизации, проверяется через самого себя каждые 5 секунд; "
+"интерфейс, не ответивший ни одной цели три раунда подряд, считается "
+"недоступным, и его политики переходят на резервный вариант, пока он снова не "
+"начнёт отвечать. Пустое значение означает отсутствие отслеживания, см. "
+"README."
+
+msgid "Answer carried no usable address"
+msgstr "Ответ не содержал пригодного адреса"
+
+msgid "Answers used for a policy"
+msgstr "Ответы, использованные для политики"
+
+msgid "Apply failed: %s"
+msgstr "Не удалось применить: %s"
+
+msgid "Block the traffic (killswitch)"
+msgstr "Блокировать трафик (killswitch)"
+
+msgid "Bypass - leave the traffic alone"
+msgstr "Обход — оставить трафик без изменений"
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Cannot read the Sets: %s"
+msgstr ""
+
+msgid ""
+"Ceiling in seconds for a learned address in its Set. An address learned from "
+"a DNS answer expires with the TTL of that answer, clamped to the range 300 "
+"to this value, and a later answer only ever extends it; a polled address "
+"uses this value. Keep it well above the poll interval."
+msgstr ""
+
+msgid "Client MACs this policy applies to, ORed with the addresses above."
+msgstr ""
+"MAC-адреса клиентов, к которым применяется эта политика; объединяются по ИЛИ "
+"с адресами выше."
+
+msgid ""
+"Client addresses or prefixes this policy applies to. Leave empty to apply to "
+"every client."
+msgstr ""
+"Адреса или префиксы клиентов, к которым применяется эта политика. Оставьте "
+"пустым, чтобы применять ко всем клиентам."
+
+msgid "Clients"
+msgstr ""
+
+msgid "Compression pointer in the question"
+msgstr "Указатель сжатия в вопросе"
+
+msgid "Connections"
+msgstr ""
+
+msgid ""
+"Connections that come in on this policy's interfaces - a port forward, a "
+"service on the router - answer back through the same interface, also when "
+"the default route is elsewhere. Needs no selector of its own."
+msgstr ""
+
+msgid "Convert v2fly list"
+msgstr ""
+
+msgid "DNS Observer Settings"
+msgstr "Настройки наблюдателя DNS"
+
+msgid "DNS responses observed on %s since the service started"
+msgstr "Ответы DNS, наблюдаемые на %s с момента запуска службы"
+
+msgid "Debug Logging"
+msgstr "Отладочное журналирование"
+
+msgid "Destination Address Files"
+msgstr "Файлы адресов назначения"
+
+msgid "Destination Addresses"
+msgstr "Адреса назначения"
+
+msgid "Destination Ports"
+msgstr "Порты назначения"
+
+msgid "Destination addresses or prefixes to route into this policy."
+msgstr "Адреса или префиксы назначения для маршрутизации в эту политику."
+
+msgid "Destinations"
+msgstr ""
+
+msgid "Discard the unsaved modifications of %s?"
+msgstr ""
+
+msgid "Domain Files"
+msgstr "Файлы доменов"
+
+msgid "Domain is in no policy"
+msgstr "Домен не входит ни в одну политику"
+
+msgid "Domains"
+msgstr "Домены"
+
+msgid "Enable the shunt service."
+msgstr "Включить службу shunt."
+
+msgid "Enabled"
+msgstr "Включено"
+
+msgid "Error reply, e.g. NXDOMAIN"
+msgstr "Ответ с ошибкой, например NXDOMAIN"
+
+msgid ""
+"Evaluated top to bottom - the first policy a packet matches wins. Within one "
+"policy the selectors are ANDed: source plus domain means only that client, "
+"and only to those domains."
+msgstr ""
+"Оцениваются сверху вниз — срабатывает первая политика, которой соответствует "
+"пакет. В рамках одной политики селекторы объединяются (AND): источник плюс "
+"домен означает только этого клиента и только для этих доменов."
+
+msgid ""
+"Everything arriving on these devices, ORed with the client selectors above - "
+"a whole guest network or VLAN, in IPv4 and IPv6 alike, whatever prefix it "
+"gets. Not the router's own traffic. For domains, add the device to the "
+"observed devices as well."
+msgstr ""
+"Весь трафик, поступающий на эти устройства, объединяется (OR) с указанными "
+"выше селекторами клиентов — целая гостевая сеть или VLAN, как в IPv4, так и "
+"в IPv6, независимо от получаемого префикса. Не касается собственного трафика "
+"роутера. Для доменов также добавьте это устройство в список наблюдаемых "
+"устройств."
+
+msgid "Expecting a bare file name or an absolute path, without whitespace"
+msgstr "Ожидается простое имя файла или абсолютный путь без пробелов"
+
+msgid "Expecting a domain like example.com or *.example.com"
+msgstr ""
+
+msgid "Expecting a logical interface or a valid device name"
+msgstr ""
+
+msgid "Expires"
+msgstr "Истекает"
+
+msgid "Expiring within a minute"
+msgstr ""
+
+msgid "Extension header chain too long"
+msgstr "Цепочка заголовков расширения слишком длинна"
+
+msgid "Fall through to the normal uplink"
+msgstr "Передавать в обычный вышестоящий канал"
+
+msgid "Fallback"
+msgstr "Резервный вариант"
+
+msgid "Fallback Behavior"
+msgstr "Поведение при сбое"
+
+msgid ""
+"Files with one address or prefix per line, IPv4 and IPv6 mixed, for large "
+"published ranges. A bare name lives under /tmp/shunt, an absolute path is "
+"used as given, and files directly in /etc/shunt can be edited in LuCI. After "
+"the file changed, refresh below."
+msgstr ""
+
+msgid ""
+"Files with one domain pattern per line, for large or community-maintained "
+"lists. A bare name lives under /tmp/shunt, an absolute path is used as "
+"given, and files directly in /etc/shunt can be edited in LuCI. Entries from "
+"a file are learned by the DNS observer only, never polled; after the file "
+"changed, refresh below."
+msgstr ""
+
+msgid "Frame ends mid-structure"
+msgstr "Кадр заканчивается посреди структуры"
+
+msgid "General Settings"
+msgstr "Основные настройки"
+
+msgid "Grant access to LuCI app shunt"
+msgstr "Предоставить доступ к LuCI-приложению Shunt"
+
+msgid "Health Tracking"
+msgstr "Отслеживание состояния"
+
+msgid "Hits"
+msgstr ""
+
+msgid "IP fragment"
+msgstr "IP-фрагмент"
+
+msgid "IPv4"
+msgstr ""
+
+msgid "IPv4 Gateway Override"
+msgstr "Переопределение шлюза IPv4"
+
+msgid "IPv6"
+msgstr ""
+
+msgid "IPv6 Gateway Override"
+msgstr "Переопределение шлюза IPv6"
+
+msgid "Import List File"
+msgstr ""
+
+msgid "Import plain list"
+msgstr ""
+
+msgid "Import..."
+msgstr ""
+
+msgid "Inbound Connections"
+msgstr ""
+
+msgid "Inconsistent IP header length"
+msgstr "Несогласованная длина заголовка IP"
+
+msgid "Inconsistent UDP length"
+msgstr "Несогласованная длина UDP"
+
+msgid "Interface"
+msgstr "Интерфейс"
+
+msgid "Keep Local Traffic"
+msgstr "Сохранять локальный трафик"
+
+msgid "Learned Address Limit"
+msgstr "Лимит изученных адресов"
+
+msgid "Learned addresses"
+msgstr "Изученные адреса"
+
+msgid "List File Editor"
+msgstr ""
+
+msgid ""
+"Log every observed DNS answer and every set write. Useful for a bug report, "
+"noisy in normal operation - on a router running adblock roughly half of all "
+"answers are error replies, and each one gets a line."
+msgstr ""
+"Записывать в журнал каждый наблюдаемый ответ DNS и каждую запись в набор. "
+"Полезно для отчёта об ошибке, но создаёт много шума при обычной работе — на "
+"роутере с Adblock примерно половина всех ответов являются ответами с "
+"ошибкой, и каждый из них попадает в журнал."
+
+msgid "Manage rp_filter"
+msgstr "Управлять rp_filter"
+
+msgid "Mark"
+msgstr "Метка"
+
+msgid "Maximum Entry Lifetime"
+msgstr "Максимальное время жизни записи"
+
+msgid "Message ends mid-structure"
+msgstr "Сообщение заканчивается посреди структуры"
+
+msgid "Message too long"
+msgstr "Сообщение слишком длинное"
+
+msgid ""
+"Most addresses one learned Set holds, per policy and address family. An "
+"address beyond it is not learned until older ones expire and takes the "
+"normal uplink meanwhile. It bounds what a host on an observed segment can do "
+"with forged DNS answers; raise it only if a policy with a very large list "
+"reaches it."
+msgstr ""
+"Максимальное число адресов, которое хранит один изученный набор, для каждой "
+"политики и семейства адресов. Адрес сверх этого лимита не изучается, пока не "
+"истекут сроки жизни более старых записей, а тем временем используется "
+"обычное вышестоящее соединение. Это ограничивает возможности хоста в "
+"наблюдаемом сегменте при использовании поддельных DNS-ответов; увеличивайте "
+"лимит, только если политика с очень большим списком достигает его."
+
+msgid "Name has a byte outside a-z 0-9 - _"
+msgstr "Имя содержит байт вне a-z 0-9 - _"
+
+msgid "Name too long"
+msgstr "Имя слишком длинное"
+
+msgid "Neither IPv4 nor IPv6"
+msgstr "Ни IPv4, ни IPv6"
+
+msgid "No %s related logs yet!"
+msgstr "Пока нет журналов, связанных с %s!"
+
+msgid "No policy is active."
+msgstr "Нет активной политики."
+
+msgid ""
+"No policy uses a file in %s yet. Enter a path like %s under Domain Files or "
+"Destination Address Files in a policy, the file is created with the first "
+"save here."
+msgstr ""
+
+msgid "No sets found - is the service running?"
+msgstr ""
+
+msgid "No shunt config found!"
+msgstr "Конфигурация Shunt не найдена!"
+
+msgid "Not UDP"
+msgstr "Не UDP"
+
+msgid "Not a response"
+msgstr "Не является ответом"
+
+msgid "Not an address query"
+msgstr "Не является запросом адреса"
+
+msgid "Not exactly one question"
+msgstr "Не ровно один вопрос"
+
+msgid ""
+"Nothing learned yet. The service fills these from its poll cycle and from "
+"observed DNS answers."
+msgstr ""
+"Пока ничего не изучено. Служба заполняет их в цикле опроса и из наблюдаемых "
+"ответов DNS."
+
+msgid "Observed Devices"
+msgstr "Наблюдаемые устройства"
+
+msgid ""
+"Only needed when the gateway discovered from netifd is wrong, and only for a "
+"policy with a single interface. Point to point interfaces need no gateway at "
+"all."
+msgstr ""
+"Требуется только когда шлюз, обнаруженный через netifd, неверен, и только "
+"для политики с одним интерфейсом. Для интерфейсов точка-точка шлюз вообще не "
+"нужен."
+
+msgid ""
+"Open connections carrying this mark, from the conntrack table - running "
+"flows included, refreshed every 10 seconds."
+msgstr ""
+
+msgid "Overview"
+msgstr "Обзор"
+
+msgid ""
+"Packets that opened a connection to this address - not the volume "
+"transferred over it."
+msgstr ""
+
+msgid "Passive DNS Observer"
+msgstr "Пассивный наблюдатель DNS"
+
+msgid "Policies"
+msgstr "Политики"
+
+msgid "Policy"
+msgstr "Политика"
+
+msgid "Policy %s, %s: %s"
+msgstr ""
+
+msgid ""
+"Policy based routing by mac, source, destination and domain. For further "
+"information please check the %s."
+msgstr ""
+"Маршрутизация на основе политик по MAC, источнику, назначению и домену. "
+"Подробнее: %s."
+
+msgid "Poll"
+msgstr "Опрос"
+
+msgid "Poll Interval"
+msgstr "Интервал опроса"
+
+msgid "Probe Targets"
+msgstr "Цели проверки"
+
+msgid "Processing Log"
+msgstr "Журнал обработки"
+
+msgid "Protocols"
+msgstr "Протоколы"
+
+msgid "Proxy Port"
+msgstr "Порт прокси-сервера"
+
+msgid ""
+"Read DNS answers as they pass the LAN device, whichever resolver produced "
+"them. Required for wildcard domains, which cannot be resolved ahead of time."
+msgstr ""
+"Считывать DNS-ответы при их прохождении через устройство LAN, независимо от "
+"того, какой резолвер их создал. Требуется для доменов с подстановочными "
+"знаками (wildcard), которые невозможно разрешить заранее."
+
+msgid "Record length does not fit the type"
+msgstr "Длина записи не соответствует типу"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Refresh List Files"
+msgstr "Обновить файлы списков"
+
+msgid "Refresh failed: %s"
+msgstr "Не удалось обновить: %s"
+
+msgid "Rejected settings"
+msgstr "Отклонённые настройки"
+
+msgid "Reserved label type"
+msgstr "Зарезервированный тип метки"
+
+msgid "Restrict to tcp, udp or both. A port without a protocol covers both."
+msgstr "Ограничить до TCP, UDP или обоих. Порт без протокола охватывает оба."
+
+msgid "Reverse path filtering is strict"
+msgstr "Строгая фильтрация обратного пути"
+
+msgid "Route into a policy interface"
+msgstr "Маршрутизировать в интерфейс политики"
+
+msgid ""
+"Route the selected traffic into the interface below, bypass it - a bypass "
+"policy marks nothing and exempts the traffic from every policy after it - or "
+"hand it to a transparent proxy on the router."
+msgstr ""
+"Направлять выбранный трафик в указанный ниже интерфейс, обходить его — "
+"политика обхода ничего не помечает и освобождает трафик от всех последующих "
+"политик — или передавать его прозрачному прокси-серверу на роутере."
+
+msgid "Routes"
+msgstr "Маршруты"
+
+msgid "Rules"
+msgstr "Правила"
+
+msgid "Save & Restart"
+msgstr "Сохранить и перезапустить"
+
+msgid "Seconds between poll cycles."
+msgstr "Секунды между циклами опроса."
+
+msgid "Sent into the router, not an answer to a client"
+msgstr "Отправлено в маршрутизатор, а не является ответом клиенту"
+
+msgid "Service"
+msgstr "Служба"
+
+msgid "Set Reporting"
+msgstr "Отчёт по наборам"
+
+msgid ""
+"Set rp_filter to 2 on shunt's own policy interfaces, at start and when one "
+"comes up."
+msgstr ""
+"Устанавливать rp_filter в 2 на собственных интерфейсах политик Shunt при "
+"запуске и при поднятии интерфейса."
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid ""
+"Should be at least twice the poll interval (%d), otherwise entries expire "
+"between cycles."
+msgstr ""
+"Должно быть не меньше удвоенного интервала опроса (%d), иначе записи "
+"истекают между циклами."
+
+msgid "Show all"
+msgstr ""
+
+msgid ""
+"Single ports or ranges like 8000-8080, ANDed with the addresses below. Ports "
+"alone select that traffic from every client."
+msgstr ""
+"Отдельные порты или диапазоны, например 8000-8080, объединяются по И с "
+"адресами ниже. Одни только порты выбирают этот трафик от всех клиентов."
+
+msgid ""
+"Single ports or ranges, the port a connection is opened from. Not the "
+"replies of a server - see Inbound Connections for those."
+msgstr ""
+
+msgid "Source Addresses"
+msgstr "Адреса источника"
+
+msgid "Source Devices"
+msgstr "Устройства источника"
+
+msgid "Source MAC Addresses"
+msgstr "MAC-адреса источника"
+
+msgid "Source Ports"
+msgstr ""
+
+msgid "Stop"
+msgstr "Остановить"
+
+msgid ""
+"Strict rp_filter will drop shunt's marked traffic on %s. Set rp_filter to 2 "
+"on the policy interface, enable rp_filter_manage to have shunt do it, or "
+"loosen it box-wide; see the README."
+msgstr ""
+"Строгий rp_filter будет отбрасывать помеченный трафик Shunt на %s. "
+"Установите rp_filter в 2 на интерфейсе политики, включите rp_filter_manage, "
+"чтобы Shunt сделал это сам, или ослабьте его для всей системы; см. README."
+
+msgid "Table"
+msgstr "Таблица"
+
+msgid ""
+"The LAN device the DNS answers cross on their way to the clients, normally "
+"br-lan. One entry per network segment, see the README."
+msgstr ""
+"Устройство LAN, через которое проходят DNS-ответы на пути к клиентам, обычно "
+"br-lan. По одной записи на сетевой сегмент, см. README."
+
+msgid ""
+"The device or logical interface this policy routes into. A netifd name is "
+"resolved to its device; any other device name is used as entered. Several "
+"interfaces are used in order: new connections go to the first one that works "
+"and move to the next one when it goes down or, with probe targets set, stops "
+"answering; running connections stay where they started."
+msgstr ""
+"Устройство или логический интерфейс, в который направляет трафик эта "
+"политика. Имя netifd разрешается в соответствующее устройство; любое другое "
+"имя устройства используется как введено. Несколько интерфейсов используются "
+"по порядку: новые подключения идут через первый работающий и переходят на "
+"следующий, когда он отключается или, если заданы цели проверки, перестаёт "
+"отвечать; активные подключения остаются там, где начались."
+
+msgid ""
+"The domain and address files in %s that the policies use. One entry per "
+"line, # starts a comment, also behind an entry. The file is saved as typed, "
+"comments and blank lines included."
+msgstr ""
+
+msgid ""
+"The port the transparent proxy listens on, for tcp and udp. It must listen "
+"on loopback or on the wildcard address. Needs kmod-nft-tproxy."
+msgstr ""
+"Порт, который прослушивает прозрачный прокси, для TCP и UDP. Он должен "
+"прослушивать loopback или wildcard-адрес. Требуется kmod-nft-tproxy."
+
+msgid ""
+"The same for IPv6: only when the discovered gateway is wrong, and only for a "
+"policy with a single interface."
+msgstr ""
+
+msgid "The syslog output, pre-filtered for messages related to: %s"
+msgstr ""
+"Вывод syslog, предварительно отфильтрованный по сообщениям, связанным с: %s"
+
+msgid ""
+"These entries are not used, everything else was applied. A policy that "
+"cannot work without them follows its fallback: with block its traffic is "
+"stopped."
+msgstr ""
+
+msgid "Too many answers"
+msgstr "Слишком много ответов"
+
+msgid "Too many stacked VLAN tags"
+msgstr "Слишком много вложенных VLAN-тегов"
+
+msgid ""
+"Traffic to networks the routing table already has a route for - your other "
+"subnets, your static routes - stays on the normal path instead of entering "
+"the policy interface. Turn this off only for a hermetic killswitch."
+msgstr ""
+"Трафик в сети, для которых в таблице маршрутизации уже есть маршрут — ваши "
+"другие подсети, статические маршруты — остаётся на обычном пути, не попадая "
+"в интерфейс политики. Отключайте это только для полностью изолирующей "
+"аварийной блокировки (killswitch)."
+
+msgid "Transparent proxy on the router"
+msgstr "Прозрачный прокси-сервер на роутере"
+
+msgid "Truncated response"
+msgstr "Усечённый ответ"
+
+msgid "Unable to import %s: %s"
+msgstr ""
+
+msgid "Unable to read %s: %s"
+msgstr ""
+
+msgid "Unable to read the system log, neither logd nor logread is available."
+msgstr ""
+
+msgid "Unable to save %s: %s"
+msgstr ""
+
+msgid "Version"
+msgstr "Версия"
+
+msgid ""
+"What new traffic does when the interface is down or, for a transparent "
+"proxy, when nothing listens on its port. Settings the service cannot use "
+"count as down."
+msgstr ""
+
+msgid ""
+"What the nftables Sets hold now. Hits count the packets that opened a "
+"connection, not the data sent over it, and restart with every refresh of an "
+"entry; a large Set shows the entries with the most hits first."
+msgstr ""
+
+msgid "across all policies"
+msgstr "по всем политикам"
+
+msgid "all policies"
+msgstr "все политики"
+
+msgid "answers the health probes"
+msgstr "отвечает на проверки состояния"
+
+msgid "blocked"
+msgstr ""
+
+msgid "every client"
+msgstr ""
+
+msgid ""
+"example.com matches that name only, *.example.com matches its subdomains but "
+"not the apex - list both to cover both. A CDN name the domain points to by "
+"CNAME matches as well."
+msgstr ""
+
+msgid "exit code %d"
+msgstr ""
+
+msgid "in use"
+msgstr "используется"
+
+msgid "inbound"
+msgstr ""
+
+msgid "interface"
+msgstr "интерфейс"
+
+msgid "limit reached: %s"
+msgstr "достигнут лимит: %s"
+
+msgid "n/a"
+msgstr "н/д"
+
+msgid "no answer from the backend"
+msgstr "нет ответа от внутренней службы"
+
+msgid "no answer to the health probes since %s"
+msgstr "нет ответа на проверки работоспособности с %s"
+
+msgid "no hits yet"
+msgstr ""
+
+msgid "not a regular file"
+msgstr ""
+
+msgid "not a text file"
+msgstr ""
+
+msgid "online documentation"
+msgstr "документация"
+
+msgid "policy interfaces answering the probes"
+msgstr "интерфейсы политик, отвечающие на проверки"
+
+msgid "ruleset re-applied %d time(s)"
+msgstr "набор правил повторно применён %d раз(а)"
+
+msgid "running, policy applied"
+msgstr "работает, политика применена"
+
+msgid "running, ruleset missing"
+msgstr ""
+
+msgid "shunt"
+msgstr "Shunt"
+
+msgid "shunt is not running, the list files are read at its next start."
+msgstr ""
+
+msgid "stopped"
+msgstr "остановлен"
+
+msgid "stopped, ruleset present"
+msgstr ""
+
+msgid "the directory %s does not exist"
+msgstr ""
+
+msgid "unavailable - ucode-mod-resolv missing"
+msgstr "недоступно — отсутствует ucode-mod-resolv"
+
+msgid "wildcards are covered by the observer only"
+msgstr "wildard-адреса обрабатываются только наблюдателем"
+
+#~ msgid "%d pkt matched"
+#~ msgstr "Совпало пакетов: %d"
+
+#~ msgid "(limit)"
+#~ msgstr "(лимит)"
+
+#~ msgid "Address begins with …"
+#~ msgstr "Адрес начинается с …"
+
+#~ msgid "Bytes routed"
+#~ msgstr "Маршрутизировано байт"
+
+#~ msgid ""
+#~ "Ceiling in seconds for a learned address in its Set. An address learned "
+#~ "from a DNS answer expires with the TTL of that answer, clamped to the "
+#~ "range 60 to this value; a polled address uses this value. Keep it well "
+#~ "above the poll interval."
+#~ msgstr ""
+#~ "Максимальное время жизни (в секундах) для изученного адреса в его наборе. "
+#~ "Адрес, полученный из DNS-ответа, истекает по TTL этого ответа, "
+#~ "ограниченному диапазоном от 60 до этого значения; опрашиваемый адрес "
+#~ "использует его. Держите значительно больше интервала опроса."
+
+#~ msgid "Client Selectors"
+#~ msgstr "Селекторы клиентов"
+
+#~ msgid ""
+#~ "Files with one address or prefix per line, IPv4 and IPv6 mixed, for large "
+#~ "published ranges. A bare name lives under /tmp/shunt, an absolute path is "
+#~ "used as given. After the file changed, refresh below."
+#~ msgstr ""
+#~ "Файлы с одним адресом или префиксом на строку, IPv4 и IPv6 вместе, для "
+#~ "больших опубликованных диапазонов. Простое имя размещается в /tmp/shunt, "
+#~ "абсолютный путь используется как указан. После изменения файла обновите "
+#~ "список ниже."
+
+#~ msgid ""
+#~ "Files with one domain pattern per line, for large or community-maintained "
+#~ "lists. A bare name lives under /tmp/shunt, an absolute path is used as "
+#~ "given. Entries from a file are learned by the DNS observer only, never "
+#~ "polled; after the file changed, refresh below."
+#~ msgstr ""
+#~ "Файлы с одним шаблоном домена на строку, для больших списков или списков, "
+#~ "поддерживаемых сообществом. Простое имя размещается в /tmp/shunt, "
+#~ "абсолютный путь используется как указан. Записи из файла изучаются только "
+#~ "наблюдателем DNS и никогда не опрашиваются; после изменения файла "
+#~ "обновите список ниже."
+
+#~ msgid "Learned addresses (%d of %d shown)"
+#~ msgstr "Изученные адреса (показано %d из %d)"
+
+#~ msgid "Learned addresses (%d)"
+#~ msgstr "Изученные адреса (%d)"
+
+#~ msgid "No client is selected, so every client is covered."
+#~ msgstr "Клиент не выбран, поэтому охватываются все клиенты."
+
+#~ msgid "No output"
+#~ msgstr "Нет вывода"
+
+#~ msgid "Packets routed"
+#~ msgstr "Маршрутизировано пакетов"
+
+#~ msgid "Static Destinations"
+#~ msgstr "Статические назначения"
+
+#~ msgid ""
+#~ "These entries were skipped. Everything else was applied - a rejected "
+#~ "entry never takes the service down."
+#~ msgstr ""
+#~ "Эти записи были пропущены. Всё остальное применено — отклонённая запись "
+#~ "никогда не останавливает службу."
+
+#~ msgid ""
+#~ "What new traffic does when the interface is down or, for a transparent "
+#~ "proxy, when nothing listens on its port."
+#~ msgstr ""
+#~ "Что происходит с новым трафиком, когда интерфейс недоступен или, для "
+#~ "прозрачного прокси, когда на его порту ничего не прослушивается."
+
+#~ msgid ""
+#~ "What the nftables Sets currently hold. Counters are reset whenever an "
+#~ "entry is refreshed, so they show recent activity, not a lifetime total. A "
+#~ "large Set is shown in part, the entries with the most traffic first - to "
+#~ "find one address in it, enter how it begins."
+#~ msgstr ""
+#~ "Что сейчас содержат наборы nftables. Счётчики сбрасываются при каждом "
+#~ "обновлении записи, поэтому они показывают недавнюю активность, а не "
+#~ "суммарное значение за всё время. Большой набор показывается частично, "
+#~ "сначала записи с наибольшим трафиком; чтобы найти в нём один адрес, "
+#~ "введите его начало."
+
+#~ msgid ""
+#~ "example.com matches that name only, *.example.com matches its subdomains "
+#~ "but not the apex - list both to cover both."
+#~ msgstr ""
+#~ "example.com соответствует только этому имени, *.example.com соответствует "
+#~ "его поддоменам, но не самому домену (apex) — укажите оба, чтобы охватить "
+#~ "и то, и другое."
+
+#~ msgid "ruleset present, service not running"
+#~ msgstr "набор правил присутствует, служба не работает"
+
+#~ msgid "running, but no ruleset in the kernel"
+#~ msgstr "работает, но в ядре нет набора правил"
+
+#~ msgid ""
+#~ "Only needed when the gateway discovered from netifd is wrong. Point to "
+#~ "point interfaces need no gateway at all."
+#~ msgstr ""
+#~ "Нужно только когда шлюз, обнаруженный через netifd, неверен. Интерфейсам "
+#~ "точка-точка шлюз не нужен."
+
+#~ msgid ""
+#~ "The device or logical interface this policy routes into. A netifd name is "
+#~ "resolved to its device; any other device name is used as entered."
+#~ msgstr ""
+#~ "Устройство или логический интерфейс, в который маршрутизирует эта "
+#~ "политика. Имя netifd преобразуется в его устройство; любое другое имя "
+#~ "устройства используется как введено."
+
+#~ msgid ""
+#~ "What the nftables Sets currently hold. Counters are reset whenever an "
+#~ "entry is refreshed, so they show recent activity, not a lifetime total."
+#~ msgstr ""
+#~ "Что в настоящее время содержат наборы nftables. Счётчики сбрасываются при "
+#~ "каждом обновлении записи, поэтому они показывают недавнюю активность, а "
+#~ "не общее количество за всё время."
+
+#~ msgid "no answer to the health probes since %s - the fallback applies"
+#~ msgstr ""
+#~ "нет ответа на проверки состояния с %s — применяется резервный вариант"

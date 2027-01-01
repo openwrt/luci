@@ -1,0 +1,1270 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2010-03-30 17:00+0200\n"
+"PO-Revision-Date: 2026-12-11 21:51+0000\n"
+"Last-Translator: Franco Castillo "
+"<castillofrancodamian@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Spanish <https://hosted.weblate.org/projects/openwrt/"
+"luciapplicationsfirewall/es/>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+msgstr ""
+"%{src?%{dest?Reenvío:Entrada}:Salida} %{ipv6?%{ipv4?<var>IPv4</var> y "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocolo %"
+"{proto#%{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%"
+"{item.name}<span class=\"cbi-tooltip\">ICMP con tipos %{item.types#%{next?, }"
+"<var>%{item}</var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, marca "
+"<var%{mark.inv? data-tooltip=\"Hacer coincidir fwmarks excepto %{mark.num}%"
+"{mark.mask? con máscara %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Enmascarar el valor de fwmark con %{mark.mask} antes de comparar."
+"\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?<var data-tooltip=\"Igualar "
+"las clasificaciones DSCP excepto %{dscp.num?:%{dscp.name}}\">%{dscp.val}</"
+"var>:<var>%{dscp.val}</var>}}%{helper?, ayudante %{helper.inv?<var data-"
+"tooltip=\"Iguala a cualquier ayudante excepto &quot;%{helper.name}&quot;\">%"
+"{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+
+msgid "-- add IP --"
+msgstr "-- añadir IP --"
+
+msgid "-- add MAC --"
+msgstr "-- añadir MAC --"
+
+msgid "-- add MAC or MAC range --"
+msgstr "-- añadir MAC o rango de MAC --"
+
+msgid "0"
+msgstr "0"
+
+msgid "1024"
+msgstr "1024"
+
+msgid ""
+"<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"ACCEPT\">Aceptar</var> %{src?%{dest?"
+"reenvío:entrada}:salida}"
+
+msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
+msgstr ""
+"<var data-tooltip=\"ACCEPT\">Prevenir la reescritura de la fuente</var>"
+
+msgid ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"DNAT\">Reenviar</var> a %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? puerto <var>%{dest_port}</var>}"
+
+msgid ""
+"<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"DROP\">Descartar</var> %{src?%{dest?"
+"reenvío:entrada}:salida}"
+
+msgid ""
+"<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
+"</var>"
+msgstr ""
+"<var data-tooltip=\"DSCP\">Asignar DSCP</var> clasificación <var>%{set_dscp}"
+"</var>"
+
+msgid ""
+"<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+msgstr ""
+"<var data-tooltip=\"HELPER\">Asignar conntrack</var> ayudante <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+
+msgid ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+msgstr ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> marca de cortafuegos "
+"<var>%{set_mark?:%{set_xmark}}</var>"
+
+msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+msgstr ""
+"<var data-tooltip=\"MASQUERADE\">Reescribir automáticamente</var> la IP de "
+"origen"
+
+msgid ""
+"<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"NOTRACK\">No seguir</var> %{src?%{dest?"
+"reenvío:entrada}:salida}"
+
+msgid ""
+"<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"REJECT\">Rechazar</var> %{src?%{dest?"
+"reenvío:entrada}:salida}"
+
+msgid ""
+"<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"SNAT\">Reescribir estáticamente</var> a origen %{snat_ip?"
+"IP <var>%{snat_ip}</var>} %{snat_port?puerto <var>%{snat_port}</var>}"
+
+msgid "A rewrite IP must be specified!"
+msgstr "¡Se debe especificar una IP de reescritura!"
+
+msgid "ACCEPT - Disable address rewriting"
+msgstr "ACEPTAR - Desactivar reescritura de direcciones"
+
+msgid "Action"
+msgstr "Acción"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone destination "
+"traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
+"traffic."
+msgstr ""
+"Argumentos sin procesar adicionales de <em>iptables</em> para clasificar el "
+"tráfico de destino de la zona, p.e. <code>-p tcp --dport 443</code> para que "
+"solo coincida con el tráfico HTTPS saliente."
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone source traffic, "
+"e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
+msgstr ""
+"Argumentos sin procesar adicionales de <em>iptables</em> para clasificar el "
+"tráfico de origen de zona, p.e. <code>-p tcp --sport 443</code> para que "
+"solo coincida con el tráfico HTTPS entrante."
+
+msgid "Address family, Internal IP address must match"
+msgstr "Familia de direcciones, la dirección IP interna debe coincidir"
+
+msgid ""
+"Address family, source address, destination address, rewrite IP address must "
+"match"
+msgstr ""
+"La familia de direcciones, la dirección de origen, la dirección de destino, "
+"la dirección IP de reescritura debe coincidir"
+
+msgid "Advanced Settings"
+msgstr "Configuración avanzada"
+
+msgid "Allow \"invalid\" traffic"
+msgstr "Permitir tráfico «no válido»"
+
+msgid "Allow forward from <em>source zones</em>:"
+msgstr "Permitir reenvío desde <em>zonas de origen</em>:"
+
+msgid "Allow forward to <em>destination zones</em>:"
+msgstr "Permitir reenvío a <em>zonas de destino</em>:"
+
+msgid "Any"
+msgstr "Cualquiera"
+
+msgid "Any day"
+msgstr "Cualquier día"
+
+msgid ""
+"Apply a bitwise XOR of the given value and the existing mark value on "
+"established connections. Format is value[/mask]. If a mask is specified then "
+"those bits set in the mask are zeroed out."
+msgstr ""
+"Aplique un XOR bit a bit del valor dado y el valor de marca existente en las "
+"conexiones establecidas. El formato es el valor [/ máscara]. Si se "
+"especifica una máscara, esos bits establecidos en la máscara se ponen a cero."
+
+msgid "Apply the given DSCP class or value to established connections."
+msgstr "Aplique la clase o valor DSCP dado a las conexiones establecidas."
+
+msgid "Assign the specified connection tracking helper to matched traffic."
+msgstr ""
+"Asigne el asistente de seguimiento de conexión especificado al tráfico "
+"coincidente."
+
+msgid "Automatic helper assignment"
+msgstr "Asignación automática de ayuda"
+
+msgid ""
+"Automatically assign conntrack helpers based on traffic protocol and port"
+msgstr ""
+"Asigna automáticamente ayudantes de conntrack según el protocolo de tráfico "
+"y el puerto"
+
+msgid "Comment"
+msgstr "Comentario"
+
+msgid "Conntrack Settings"
+msgstr "Configuraciones de Conntrack"
+
+msgid "Conntrack helpers"
+msgstr "Ayudantes de Conntrack"
+
+msgid "Contents have been saved."
+msgstr "El contenido ha sido guardado."
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Counters"
+msgstr "Contadores"
+
+msgid "Covered devices"
+msgstr "Interfaces cubiertas"
+
+msgid "Covered networks"
+msgstr "Redes cubiertas"
+
+msgid "Covered subnets"
+msgstr "Subredes cubiertas"
+
+msgid "Custom Rules"
+msgstr "Reglas personalizadas"
+
+msgid ""
+"Custom rules allow you to execute arbitrary iptables commands which are not "
+"otherwise covered by the firewall framework. The commands are executed after "
+"each firewall restart, right after the default ruleset has been loaded."
+msgstr ""
+"Las reglas personalizadas le permiten ejecutar comandos de iptables que no "
+"están disponibles en el marco del Cortafuegos. Los comandos se ejecutarán "
+"tras cualquier reinicio del Cortafuegos, justo tras haber cargado el "
+"conjunto de reglas predeterminadas."
+
+msgid "DSCP classification"
+msgstr "Clasificación DSCP"
+
+msgid "DSCP mark"
+msgstr "Marca DSCP"
+
+msgid "DSCP mark required"
+msgstr "Marca DSCP requerida"
+
+msgid "Destination address"
+msgstr "Dirección de destino"
+
+msgid "Destination port"
+msgstr "Puerto de destino"
+
+msgid "Destination zone"
+msgstr "Zona de destino"
+
+msgid "Device name"
+msgstr "Nombre del dispositivo"
+
+msgid ""
+"Do not install extra rules to reject forwarded traffic with conntrack state "
+"<em>invalid</em>. This may be required for complex asymmetric route setups."
+msgstr ""
+"No instale reglas adicionales para rechazar el tráfico reenviado con el "
+"estado conntrack <em>no válido</em>. Esto puede ser necesario para "
+"configuraciones complejas de rutas asimétricas."
+
+msgid "Drop invalid packets"
+msgstr "Descartar paquetes no válidos"
+
+msgid "Enable"
+msgstr "Activar"
+
+msgid "Enable NAT Loopback"
+msgstr "Activar bucle de retorno de NAT"
+
+msgid "Enable SYN-flood protection"
+msgstr "Activar protección contra inundaciones SYN"
+
+msgid "Enable logging"
+msgstr "Activar el registro"
+
+msgid ""
+"Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
+"outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
+"zone."
+msgstr ""
+"Activa la dirección de red y la traducción de puertos IPv4 (NAT4 o NAPT4) "
+"para el tráfico saliente en esta zona. Esto normalmente está activo en la "
+"zona <em>wan</em>."
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr ""
+"Activa la dirección de red y la traducción de puertos IPv6 (NAT6 o NAPT6) "
+"para el tráfico saliente en esta zona."
+
+msgid "Enabled"
+msgstr "Activado"
+
+msgid "Enables packet and byte count tracking for the set."
+msgstr "Activa el seguimiento del conteo de paquetes y bytes para el conjunto."
+
+msgid "Enter a MAC address or a range"
+msgstr "Ingrese una dirección MAC o un rango"
+
+msgid "Expecting: %s"
+msgstr "Se espera: %s"
+
+msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
+msgstr ""
+"Elige explícitamente los ayudantes de seguimiento de conexión permitidos "
+"para el tráfico de zona"
+
+msgid "External IP address"
+msgstr "Dirección IP externa"
+
+msgid "External port"
+msgstr "Puerto externo"
+
+msgid "Extra arguments"
+msgstr "Argumentos extra"
+
+msgid "Extra destination arguments"
+msgstr "Argumentos de destino adicionales"
+
+msgid "Extra iptables arguments"
+msgstr "Argumentos adicionales de iptables"
+
+msgid "Extra source arguments"
+msgstr "Argumentos fuente adicionales"
+
+msgid "Family"
+msgstr "Familia"
+
+msgid "Firewall"
+msgstr "Cortafuegos"
+
+msgid "Firewall - Custom Rules"
+msgstr "Cortafuegos - Reglas personalizadas"
+
+msgid "Firewall - IP sets"
+msgstr "Cortafuegos: Conjuntos de IP"
+
+msgid "Firewall - NAT Rules"
+msgstr "Cortafuegos - Reglas de NAT"
+
+msgid "Firewall - Port Forwards"
+msgstr "Cortafuegos - Reenvío de puertos"
+
+msgid "Firewall - Traffic Rules"
+msgstr "Cortafuegos - Reglas de tráfico"
+
+msgid "Firewall - Zone Settings"
+msgstr "Cortafuegos - Configuración de zonas"
+
+msgid "Firewall configuration migration"
+msgstr "Migración de configuración del Cortafuegos"
+
+msgid "Flow offloading type"
+msgstr "Tipo de descarga de flujo"
+
+msgctxt "firewall forward"
+msgid "Forward"
+msgstr "Reenviar"
+
+msgid ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+msgstr ""
+"Reenviado %{ipv6?%{ipv4?<var>IPv4</var> e <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocolo %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, marca <var%{mark.inv? data-tooltip=\"Hacer coincidir fwmarks "
+"excepto %{mark.num}%{mark.mask? con máscara %{mark.mask}}.\":%{mark.mask? "
+"data-tooltip=\"Enmascarar el valor de fwmark con %{mark.mask} antes de "
+"comparar.\"}}>%{mark.val}</var>}"
+
+msgid "Friday"
+msgstr "Viernes"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Desde %{src}%{src_device?, interfaz <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Hacer coincidir las "
+"direcciones IP excepto %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, "
+"puerto %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Igualar puertos "
+"excepto %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"Desde %{src}%{src_device?, interfaz <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Hacer coincidir las "
+"direcciones IP excepto %{item.val}.\"}>%{item.ival}</var>}}%{src_port?, "
+"puerto %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Igualar puertos "
+"excepto %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Hacer coincidir MAC excepto %"
+"{item.val}%{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? "
+"data-tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+msgstr ""
+"Desde %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Hacer coincidir las direcciones IP excepto %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_port?, puerto %{src_port#%{next?, }<var%{item.inv? "
+"data-tooltip=\"Igualar puertos excepto %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-tooltip=\"Hacer "
+"coincidir MACs excepto %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+
+msgid "General Settings"
+msgstr "Configuración general"
+
+msgid "Grant access to firewall configuration"
+msgstr "Conceder acceso a la configuración del cortafuegos"
+
+msgid "Hardware based offloading for routing with/without NAT."
+msgstr "Descarga basada en hardware para el enrutamiento con/sin NAT."
+
+msgid "Hardware flow offloading"
+msgstr "Descarga de flujo por hardware"
+
+msgid "IP (range)"
+msgstr "IP (rango)"
+
+msgid "IP Sets"
+msgstr "Conjuntos de IP"
+
+msgid "IPs/Networks"
+msgstr "IPs/Redes"
+
+msgid "IPs/Networks/MACs"
+msgstr "IPs/Redes/MACs"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv4 Masquerading"
+msgstr "Enmascaramiento IPv4"
+
+msgid "IPv4 and IPv6"
+msgstr "IPv4 e IPv6"
+
+msgid "IPv4 only"
+msgstr "Solo IPv4"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Masquerading"
+msgstr "Enmascarar la IPv6"
+
+msgid "IPv6 only"
+msgstr "Solo IPv6"
+
+msgid "Inbound device"
+msgstr "Dispositivo de entrada"
+
+msgid "Include File"
+msgstr "Incluir archivo"
+
+msgid ""
+"Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+msgstr ""
+"Entrada %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+
+msgid "Initial Hash Size"
+msgstr "Tamaño de hash inicial"
+
+msgctxt "firewall input"
+msgid "Input"
+msgstr "Entrada"
+
+msgid "Internal IP address"
+msgstr "Dirección IP interna"
+
+msgid "Internal port"
+msgstr "Puerto interno"
+
+msgid "Internal zone"
+msgstr "Zona interna"
+
+msgid "Intra zone forward"
+msgstr "Reenvío dentro de la zona"
+
+msgid "Invalid DSCP mark"
+msgstr "Marca DSCP no válida"
+
+msgid "Invalid limit value"
+msgstr "Valor límite no válido"
+
+msgid "Invalid set name"
+msgstr "Nombre del conjunto no válido"
+
+msgid "Limit burst"
+msgstr "Límite de ráfaga"
+
+msgid "Limit log messages"
+msgstr "Limitar registro de mensajes"
+
+msgid "Limit matching"
+msgstr "Limitar coincidencia"
+
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+"Limitar la coincidencia a %{limit.inv?%{gt}}<var>%{limit.num}</var> paquetes "
+"por <var>%{limit.unit}</var>%{limit.burst?, ráfaga de <var>%{limit.burst}</"
+"var>}"
+
+msgid "Limited masquerading enabled"
+msgstr "Enmascaramiento limitado activado"
+
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+"Limita la coincidencia de tráfico a la tasa especificada. Añada el prefijo "
+"«!» para hacer coincidir los paquetes que superen dicha tasa."
+
+msgid "Log matched packets on the selected tables to syslog."
+msgstr ""
+"Examinar en el registro del sistema los paquetes coincidentes en las tablas "
+"seleccionadas."
+
+msgid "Log matched packets to syslog."
+msgstr "Registra los paquetes coincidentes en syslog."
+
+msgid "Loopback source IP"
+msgstr "IP de origen de bucle de retorno"
+
+msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
+msgstr ""
+"MASQUERADE - Reescribir automáticamente a la IP de la interfaz de salida"
+
+msgid "MSS clamping"
+msgstr "Sujeción MSS"
+
+msgid "Match"
+msgstr "Coincidir"
+
+msgid "Match DSCP"
+msgstr "Coincidir DSCP"
+
+msgid "Match ICMP type"
+msgstr "Coincidir con tipo ICMP"
+
+msgid "Match device"
+msgstr "Dispositivo de coincidencia"
+
+msgid "Match forwarded traffic directed at the given IP address."
+msgstr "Haga coincidir el tráfico reenviado dirigido a la dirección IP dada."
+
+msgid ""
+"Match forwarded traffic directed at the given destination port or port range."
+msgstr ""
+"Haga coincidir el tráfico reenviado dirigido al puerto de destino o rango de "
+"puertos dados."
+
+msgid "Match forwarded traffic from this IP or range."
+msgstr "Haga coincidir el tráfico reenviado desde esta IP o rango."
+
+msgid ""
+"Match forwarded traffic originating from the given source port or port range."
+msgstr ""
+"Haga coincidir el tráfico reenviado que se origina en el puerto fuente o "
+"rango de puertos dados."
+
+msgid "Match helper"
+msgstr "Ayudante de partido"
+
+msgid ""
+"Match incoming traffic directed at the given destination port or port range "
+"on this host"
+msgstr ""
+"Coincidir con tráfico de entrada dirigido al puerto o rango de puertos "
+"destino en este host"
+
+msgid "Match mark"
+msgstr "Marca de partido"
+
+msgid "Match traffic using the specified connection tracking helper."
+msgstr ""
+"Haga coincidir el tráfico con el ayudante de seguimiento de conexión "
+"especificado."
+
+msgid "Matches a specific firewall mark or a range of different marks."
+msgstr ""
+"Coincide con una marca de Cortafuegos específica o un rango de marcas "
+"diferentes."
+
+msgid "Matches forwarded traffic using the specified outbound network device."
+msgstr ""
+"Coincide con el tráfico reenviado utilizando el dispositivo de red saliente "
+"especificado."
+
+msgid "Matches traffic carrying the specified DSCP marking."
+msgstr "Coincide con el tráfico que lleva la marca DSCP especificada."
+
+msgid "Max Entries"
+msgstr "Entradas máximas"
+
+msgid "Max Length"
+msgstr "Longitud máxima"
+
+msgid ""
+"Maximum initial number of packets to match: this number gets recharged by "
+"one every time the limit specified above is not reached, up to this number."
+msgstr ""
+"Número inicial máximo de paquetes que deben coincidir: este número se "
+"recarga en uno cada vez que no se alcanza el límite especificado "
+"anteriormente, hasta este número."
+
+msgid "Monday"
+msgstr "Lunes"
+
+msgid "Month Days"
+msgstr "Días del mes"
+
+msgid "NAT Rules"
+msgstr "Reglas de NAT"
+
+msgid ""
+"NAT rules allow fine grained control over the source IP to use for outbound "
+"or forwarded traffic."
+msgstr ""
+"Las reglas NAT permiten un control detallado sobre la IP de origen que se "
+"utilizará para el tráfico saliente o reenviado."
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Netmask"
+msgstr "Máscara de red"
+
+msgid "None"
+msgstr "Ninguno"
+
+msgid "Not fully compatible with QoS/SQM."
+msgstr "No es totalmente compatible con QoS/SQM."
+
+msgid "Only match incoming traffic directed at the given IP address."
+msgstr "Coincidir solo con tráfico de entrada a esta dirección IP."
+
+msgid "Only match incoming traffic from these MACs."
+msgstr "Coincidir solo con tráfico de entrada desde estas MACs."
+
+msgid "Only match incoming traffic from this IP or range."
+msgstr "Coincidir solo con tráfico de entrada desde esta IP o rango."
+
+msgid ""
+"Only match incoming traffic originating from the given source port or port "
+"range on the client host"
+msgstr ""
+"Solo coincida con el tráfico entrante que se origina desde el puerto de "
+"origen o el rango de puertos en el host del cliente"
+
+msgid "Outbound device"
+msgstr "Dispositivo de salida"
+
+msgid "Outbound zone"
+msgstr "Zona de salida"
+
+msgctxt "firewall output"
+msgid "Output"
+msgstr "Salida"
+
+msgid "Packet Field Match"
+msgstr "Emparejar los paquetes"
+
+msgid ""
+"Packet fields to match upon.<br />Syntax: <em>direction_datatype</em>. e.g.: "
+"<code>src_port, dest_net</code>.<br />Directions: <code>src, dst</code>. "
+"Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
+"optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
+msgstr ""
+"Campos de paquetes para hacer coincidir.<br />Sintaxis: "
+"<em>direction_datatype</em>. p.e.: <code>src_port, dest_net</code>.<br /"
+">Direcciones: <code>src, dst</code>. Tipos de datos: <code>ip, port, mac, "
+"net, set</code>.<br />Los prefijos de dirección son opcionales.<br />*Nota: "
+"el tipo de dato <code>set</code> no es compatible con fw4."
+
+msgid "Passes additional arguments to iptables. Use with care!"
+msgstr "Ingrese argumentos adicionales a iptables. ¡Utilícelo con cuidado!"
+
+msgid ""
+"Passing raw iptables arguments to source and destination traffic "
+"classification rules allows to match packets based on other criteria than "
+"interfaces or subnets. These options should be used with extreme care as "
+"invalid values could render the firewall ruleset broken, completely exposing "
+"all services."
+msgstr ""
+"Pasar argumentos de iptables sin procesar a las reglas de clasificación de "
+"tráfico de origen y destino permite hacer coincidir paquetes basados en "
+"otros criterios que no sean interfaces o subredes. Estas opciones se deben "
+"usar con extremo cuidado, ya que los valores no válidos pueden hacer que el "
+"conjunto de reglas del cortafuegos se rompa, exponiendo completamente todos "
+"los servicios."
+
+msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
+msgstr "Ruta al archivo de CIDR, subredes, IP de host, etc.<br />"
+
+msgid "Port Forwards"
+msgstr "Reenvío de puertos"
+
+msgid ""
+"Port forwarding allows remote computers on the Internet to connect to a "
+"specific computer or service within the private LAN."
+msgstr ""
+"El reenvío de puertos permite que los ordenadores remotos conectados a "
+"Internet se conecten a un ordenador o servicio específico dentro de la red "
+"LAN privada."
+
+msgid "Port range"
+msgstr "Rango de puertos"
+
+msgid "Protocol"
+msgstr "Protocolo"
+
+msgid ""
+"Redirect matched incoming traffic to the given port on the internal host"
+msgstr ""
+"Redirigir el tráfico de entrada que coincida al puerto dado en el host "
+"interno"
+
+msgid "Redirect matched incoming traffic to the specified internal host"
+msgstr ""
+"Redirigir el tráfico de entrada que coincida al host interno especificado"
+
+msgid "Refer To External Set"
+msgstr "Consulta el Conjunto externo"
+
+msgid "Reflection zones"
+msgstr "Zonas de reflexión"
+
+msgid "Requires hardware NAT support."
+msgstr "Requiere soporte de NAT por hardware."
+
+msgid "Restrict Masquerading to given destination subnets"
+msgstr "Restringir enmascaramiento a las subredes destino"
+
+msgid "Restrict Masquerading to given source subnets"
+msgstr "Restringir enmascaramiento a las subredes origen"
+
+msgid "Restrict to address family"
+msgstr "Restringir para dirigirse a la familia"
+
+msgid "Rewrite IP address"
+msgstr "Reescribir dirección IP"
+
+msgid "Rewrite matched traffic to the specified source IP address."
+msgstr ""
+"Reescribe el tráfico coincidente a la dirección IP de origen especificada."
+
+msgid "Rewrite matched traffic to the specified source port or port range."
+msgstr ""
+"Reescribe el tráfico coincidente al puerto de origen o rango de puertos "
+"especificados."
+
+msgid "Rewrite port"
+msgstr "Reescribir puerto"
+
+msgid "Routing/NAT Offloading"
+msgstr "Enrutamiento/Descarga NAT"
+
+msgid "SNAT - Rewrite to specific source IP or port"
+msgstr "SNAT - Reescribe a una fuente específica IP o puerto"
+
+msgid "Saturday"
+msgstr "Sábado"
+
+msgid "Set mark"
+msgstr "Establecer marca"
+
+msgid ""
+"Set the given mark value on established connections. Format is value[/mask]. "
+"If a mask is specified then only those bits set in the mask are modified."
+msgstr ""
+"Establezca el valor de marca dado en las conexiones establecidas. El formato "
+"es el valor [/máscara]. Si se especifica una máscara, solo se modifican los "
+"bits establecidos en la máscara."
+
+msgid "Software based offloading for routing/NAT."
+msgstr "Descarga basada en software para el enrutamiento/NAT."
+
+msgid "Software flow offloading"
+msgstr "Descarga de flujo por software"
+
+msgid "Source IP address"
+msgstr "Dirección IP de origen"
+
+msgid "Source MAC address"
+msgstr "Dirección MAC de origen"
+
+msgid "Source MAC address (range)"
+msgstr "Dirección MAC de origen (rango)"
+
+msgid "Source address"
+msgstr "Dirección de origen"
+
+msgid "Source port"
+msgstr "Puerto de origen"
+
+msgid "Source zone"
+msgstr "Zona de origen"
+
+msgid ""
+"Specifies whether to tie this traffic rule to a specific inbound or outbound "
+"network device."
+msgstr ""
+"Especifica si se debe vincular esta regla de tráfico a un dispositivo de red "
+"entrante o saliente específico."
+
+msgid ""
+"Specifies whether to use the external or the internal IP address for "
+"reflected traffic."
+msgstr ""
+"Especifica si se debe usar la dirección IP externa o interna para el tráfico "
+"reflejado."
+
+msgid "Start Date (yyyy-mm-dd)"
+msgstr "Fecha de inicio (aaaa-mm-dd)"
+
+msgid "Start Time (hh:mm:ss)"
+msgstr "Hora de inicio (hh:mm:ss)"
+
+msgid "Stop Date (yyyy-mm-dd)"
+msgstr "Fecha de finalización (aaaa-mm-dd)"
+
+msgid "Stop Time (hh:mm:ss)"
+msgstr "Hora de finalización (hh:mm:ss)"
+
+msgid "Storage Method"
+msgstr "Método de almacenamiento"
+
+msgid "Sunday"
+msgstr "Domingo"
+
+msgid ""
+"The existing firewall configuration needs to be changed for LuCI to function "
+"properly."
+msgstr ""
+"La configuración del cortafuegos existente debe cambiarse para que LuCI "
+"funcione correctamente."
+
+msgid ""
+"The firewall creates zones over your network interfaces to control network "
+"traffic flow."
+msgstr ""
+"El cortafuegos crea zonas sobre sus interfaces de red para controlar el "
+"flujo de tráfico de la red."
+
+msgid ""
+"The options below control the forwarding policies between this zone (%s) and "
+"other zones. <em>Destination zones</em> cover forwarded traffic "
+"<strong>originating from %q</strong>. <em>Source zones</em> match forwarded "
+"traffic from other zones <strong>targeted at %q</strong>. The forwarding "
+"rule is <em>unidirectional</em>, e.g. a forward from lan to wan does "
+"<em>not</em> imply a permission to forward from wan to lan as well."
+msgstr ""
+"Las opciones que se muestran a continuación controlan las políticas de "
+"reenvío entre esta zona (%s) y otras zonas. Las <em>zonas de destino</em> "
+"cubren el tráfico reenviado <strong>que se origina en %q</strong>. Las "
+"<em>zonas de origen</em> corresponden al tráfico reenviado desde otras zonas "
+"<strong>dirigido a %q</strong>. La regla de reenvío es <em>unidireccional</"
+"em>; p. ej., un reenvío de LAN a WAN <em>no</em> implica permiso para "
+"reenviar también de WAN a LAN."
+
+msgid "The zone name is already used by another zone"
+msgstr ""
+
+msgid ""
+"This section defines common properties of %q. The <em>input</em> and "
+"<em>output</em> options set the default policies for traffic entering and "
+"leaving this zone while the <em>forward</em> option describes the policy for "
+"forwarded traffic between different networks within the zone. <em>Covered "
+"networks</em> specifies which available networks are members of this zone."
+msgstr ""
+"Esta sección define propiedades comunes de %q. Las opciones de <em>entrada</"
+"em> y <em>salida</em> marcan las políticas por defecto para el tráfico que "
+"entra y sale de esta zona mientras que la opción <em>reenviar</em> describe "
+"la política para tráfico reenviado entre diferentes redes dentro de la zona. "
+"<em>Redes cubiertas</em> especifica qué redes disponibles son miembros de "
+"esta zona."
+
+msgid "Thursday"
+msgstr "Jueves"
+
+msgid "Time Restrictions"
+msgstr "Restricciones de tiempo"
+
+msgid "Time in UTC"
+msgstr "Tiempo en UTC"
+
+msgid "Time restrictions are enabled for this rule"
+msgstr "Las restricciones de tiempo están activadas para esta regla"
+
+msgid "Timeout"
+msgstr "Tiempo de espera"
+
+msgid ""
+"To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
+"%{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"A %{dest}%{dest_device?, interfaz <var>%{dest_device}</var>}%{dest_ip?, IP %"
+"{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Hacer coincidir las "
+"direcciones IP excepto %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, "
+"puerto %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Igualar puertos "
+"excepto %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"A %{dest}%{dest_device?, via interfaz <var>%{dest_device}</var>}%{dest_ip?, "
+"IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Hacer coincidir las "
+"direcciones IP excepto %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, "
+"puerto %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Igualar puertos "
+"excepto %{item.val}.\"}>%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"A %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Hacer coincidir las direcciones IP excepto %{item.val}.\"}>%"
+"{item.ival}</var>}}%{dest_port?, puerto %{dest_port#%{next?, }<var%"
+"{item.inv? data-tooltip=\"Igualar puertos excepto %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+
+msgid "Tracking helper"
+msgstr "Ayudante de seguimiento"
+
+msgid "Traffic Rules"
+msgstr "Reglas de tráfico"
+
+msgid ""
+"Traffic rules define policies for packets travelling between different "
+"zones, for example to reject traffic between certain hosts or to open WAN "
+"ports on the router."
+msgstr ""
+"Las reglas de tráfico definen políticas para paquetes que viajan entre "
+"diferentes zonas, por ejemplo, para rechazar el tráfico entre ciertos hosts "
+"o para abrir puertos WAN en el enrutador."
+
+msgid "Tuesday"
+msgstr "Martes"
+
+msgid "Unable to save contents: %s"
+msgstr "No se puede guardar el contenido: %s"
+
+msgid ""
+"Unit: seconds. Default <code>0</code> means the entry is added permanently "
+"to the set.<br />Max: 2147483 seconds."
+msgstr ""
+"Unidad: segundos. El <code>0</code> predeterminado significa que la entrada "
+"se agrega permanentemente al conjunto.<br />Máx.: 2147483 segundos."
+
+msgid "Unknown or not installed conntrack helper \"%s\""
+msgstr "Ayudante de Conntrack desconocido o no instalado «%s»"
+
+msgid "Unnamed NAT"
+msgstr "NAT sin nombre"
+
+msgid "Unnamed forward"
+msgstr "Reenvío sin nombre"
+
+msgid "Unnamed rule"
+msgstr "Regla sin nombre"
+
+msgid "Unnamed set"
+msgstr "Conjunto sin nombre"
+
+msgid "Unnamed zone"
+msgstr "Zona sin nombre"
+
+msgid "Unrecognized protocol"
+msgstr "Protocolo no reconocido"
+
+msgid ""
+"Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
+"be converted to \"nat\" sections and the firewall will be restarted to apply "
+"the updated configuration."
+msgstr ""
+"Al presionar «Continuar», las secciones de «redireccionamiento» con «SNAT» "
+"de destino se convertirán en secciones «nat» y el cortafuegos se reiniciará "
+"para aplicar la configuración actualizada."
+
+msgid "Use external IP address"
+msgstr "Usar dirección IP externa"
+
+msgid "Use internal IP address"
+msgstr "Usar dirección IP interna"
+
+msgid "Use ipset"
+msgstr "Usar ipset"
+
+msgid ""
+"Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
+"network devices."
+msgstr ""
+"Use esta opción para clasificar el tráfico de zona por raw, dispositivos de "
+"red no administrados <em>uci</em>."
+
+msgid ""
+"Use this option to classify zone traffic by source or destination subnet "
+"instead of networks or devices."
+msgstr ""
+"Use esta opción para clasificar el tráfico de zona por subred de origen o "
+"destino en lugar de redes o dispositivos."
+
+msgid "Valid firewall mark required"
+msgstr "Se requiere una marca de cortafuegos válida"
+
+msgid "Wednesday"
+msgstr "Miércoles"
+
+msgid "Week Days"
+msgstr "Días de la semana"
+
+msgid "XOR firewall mark"
+msgstr "Marca de cortafuegos XOR"
+
+msgid "XOR mark"
+msgstr "Marca XOR"
+
+msgid "Your device does not run firewall4."
+msgstr "Su dispositivo no ejecuta firewall4."
+
+msgid "Your device runs firewall4."
+msgstr "Tu dispositivo ejecuta firewall4."
+
+msgid "Zone ⇒ Forwards"
+msgstr "Zona ⇒ Reenvíos"
+
+msgid "Zones"
+msgstr "Zonas"
+
+msgid ""
+"Zones from which reflection rules shall be created. If unset, only the "
+"destination zone is used."
+msgstr ""
+"Zonas a partir de las cuales se crearán las reglas de reflexión. Si no está "
+"configurado, solo se utiliza la zona de destino."
+
+msgid "accept"
+msgstr "aceptar"
+
+msgid "any"
+msgstr "cualquiera"
+
+msgid "any zone"
+msgstr "cualquier zona"
+
+msgid "any/all"
+msgstr "cualquiera/todos"
+
+msgid "apply firewall mark"
+msgstr "aplicar marca de cortafuegos"
+
+msgid "assign conntrack helper"
+msgstr "asignar ayudante de Conntrack"
+
+msgid "automatic"
+msgstr "automático"
+
+msgid "bitmap"
+msgstr "bitmap"
+
+msgid "bitmap is ipv4 only"
+msgstr "bitmap es solo ipv4"
+
+msgid "day"
+msgstr "día"
+
+msgid "dest_ip: Destination IP"
+msgstr "dest_ip: IP de destino"
+
+msgid "dest_mac: Destination MAC addr"
+msgstr "dest_mac: Dirección MAC de destino"
+
+msgid "dest_net: Destination (sub)net"
+msgstr "dest_net: (Sub)red de destino"
+
+msgid "dest_port: Destination Port"
+msgstr "dest_port: Puerto de destino"
+
+msgid "dest_set: Destination ipset*"
+msgstr "dest_set: conjunto de ips de destino*"
+
+msgid "do not rewrite"
+msgstr "no reescribir"
+
+msgid "don't track"
+msgstr "no seguir"
+
+msgid "drop"
+msgstr "descartar"
+
+msgid ""
+"firewall4 supports referencing and creating IP sets to simplify matching of "
+"large address lists without the need to create one rule per item to match. "
+"Port ranges in ipsets are unsupported by firewall4.<br />"
+msgstr ""
+"firewall4 admite la referencia y la creación de conjuntos de IP para "
+"simplificar la coincidencia de listas de direcciones grandes sin la "
+"necesidad de crear una regla por elemento a coincidir. Los rangos de puertos "
+"en ipsets no son compatibles con firewall4.<br />"
+
+msgid "fromport-toport"
+msgstr "de puerto-a puerto"
+
+msgid "hash"
+msgstr "hash"
+
+msgid "hour"
+msgstr "hora"
+
+msgid "ip: IP addr"
+msgstr "ip: Dirección IP"
+
+msgid "ip[/cidr]<br />"
+msgstr "ip[/cidr]<br />"
+
+msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
+msgstr ""
+"ip[/cidr]<br />Para usar con los tipos de datos de iguales:<code>*_ip</code>."
+
+msgid "list"
+msgstr "lista"
+
+msgid "mac: MAC addr"
+msgstr "mac: Dirección MAC"
+
+msgid "macaddr|ip[/cidr]<br />"
+msgstr "macaddr|ip[/cidr]<br />"
+
+msgid "minute"
+msgstr "minuto"
+
+msgid "net: (sub)net"
+msgstr "net: (Sub)red"
+
+msgid "port: Port"
+msgstr "port: Puerto"
+
+msgid "reject"
+msgstr "rechazar"
+
+msgid "second"
+msgstr "segundo"
+
+msgid "set: ipset*"
+msgstr "set: ipset*"
+
+msgid "src_Set: Source ipset*"
+msgstr "src_Set: ipset de origen*"
+
+msgid "src_ip: Source IP"
+msgstr "src_ip: IP de origen"
+
+msgid "src_mac: Source MAC addr"
+msgstr "src_mac: Dirección MAC de origen"
+
+msgid "src_net: Source (sub)net"
+msgstr "src_net: (Sub)red de origen"
+
+msgid "src_port: Source Port"
+msgstr "src_port: Puerto de origen"
+
+msgid "this device"
+msgstr "este dispositivo"
+
+msgid "this new zone"
+msgstr "esta nueva zona"
+
+msgid "unlimited"
+msgstr "ilimitado"
+
+msgid "unspecified"
+msgstr "sin especificar"
+
+msgid "up to 65536 entries."
+msgstr "hasta 65536 entradas."
+
+msgid "valid firewall mark"
+msgstr "marca de cortafuegos válida"
+
+#~ msgid ""
+#~ "Limit matching to <var>%{limit.num}</var> packets per <var>%{limit.unit}</"
+#~ "var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+#~ msgstr ""
+#~ "Limitar coincidencia a <var>%{limit.num}</var> paquetes por <var>%"
+#~ "{limit.unit}</var>%{limit.burst? interrumpir <var>%{limit.burst}</var>}"
+
+#~ msgid "Limits traffic matching to the specified rate."
+#~ msgstr "Limita el tráfico que coincide con la velocidad especificada."
+
+#~ msgid "Forward"
+#~ msgstr "Reenviar"
+
+#~ msgid "Input"
+#~ msgstr "Entrada"
+
+#~ msgid "Output"
+#~ msgstr "Salida"

@@ -1,0 +1,117 @@
+#!/bin/sh
+. /usr/share/libubox/jshn.sh
+. /lib/functions.sh
+
+HOSTSFILE="-1"
+
+find_hosts_config() {
+	local cfg="$1"
+
+	config_get library "$cfg" library
+	if [ "$library" != "olsrd_nameservice" ]; then
+		return 1
+	fi
+	config_get hosts_file "$cfg" hosts_file
+	HOSTSFILE=$hosts_file
+}
+
+load_hosts() {
+	config_load olsrd
+	config_foreach find_hosts_config LoadPlugin
+	local hosts4=$(cat $HOSTSFILE)
+	HOSTSFILE=""
+	config_load olsrd6
+	config_foreach find_hosts_config LoadPlugin
+	if [ -f "$HOSTSFILE" ]; then
+		local hosts6=$(cat "$HOSTSFILE")
+	else
+		local hosts6=""
+	fi
+	local hosts="$hosts4$hosts6"
+	json_init
+	json_add_string hosts "$hosts"
+	json_dump
+}
+
+find_jsoninfo_port() {
+	local cfg="$1" ignore library
+
+	config_get_bool ignore "$cfg" ignore 0
+	[ "$ignore" -eq 0 ] || return 0
+
+	config_get library "$cfg" library
+	case "$library" in
+	olsrd_jsoninfo*) config_get JSONINFO_PORT "$cfg" port 9090 ;;
+	esac
+}
+
+# Visitors may ask for the data without a login, so the port comes from the
+# configuration and not from the caller.
+get_jsoninfo_port() {
+	JSONINFO_PORT=9090
+	config_load "$1"
+	config_foreach find_jsoninfo_port LoadPlugin
+	echo "$JSONINFO_PORT"
+}
+
+json_stringescape() {
+	awk '
+		NR>1 { r = r "\\n" }
+		{
+			gsub(/["\\]/, "\\\\&");
+			gsub(/\t/, "\\t");
+			gsub(/\r/, "\\r");
+			r = r $0
+		}
+		END  { print r }
+	' | tr -d '\n'
+}
+
+case "$1" in
+list)
+	json_init
+	json_add_object "getjsondata"
+	json_add_string 'otable' 'String'
+	json_close_object
+	json_add_object "hasipip"
+	json_close_object
+	json_add_object "hosts"
+	json_close_object
+	json_dump
+	;;
+call)
+	case "$2" in
+	getjsondata)
+		json_init
+		json_load "$(cat)"
+		json_get_var otable otable
+
+		# Only what the status pages show, not the configuration of olsrd
+		case "$otable" in
+		gateways|hna|interfaces|links|mid|routes|topology) ;;
+		*) exit 1 ;;
+		esac
+
+		v4_port="$(get_jsoninfo_port olsrd)"
+		v6_port="$(get_jsoninfo_port olsrd6)"
+
+		{
+			printf '{"jsonreq4":"'
+			echo "/${otable}" | nc 127.0.0.1 "${v4_port}" | sed -n '/^[}{ ]/p' | json_stringescape
+			printf '","jsonreq6":"'
+			echo "/${otable}" | nc ::1 "${v6_port}" | sed -n '/^[}{ ]/p' | json_stringescape
+			printf '"}\n'
+		} 2>/dev/null
+		;;
+	hasipip)
+		result=$(ls /etc/modules.d/ | grep -E "[0-9]*-ipip")
+		json_init
+		json_add_string "result" "$result"
+		json_dump
+		;;
+	hosts)
+		load_hosts
+		;;
+	esac
+	;;
+esac

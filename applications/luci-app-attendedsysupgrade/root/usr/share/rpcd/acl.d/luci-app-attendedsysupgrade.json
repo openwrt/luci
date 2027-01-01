@@ -1,0 +1,44 @@
+{
+	"luci-app-attendedsysupgrade": {
+		"description": "Grant UCI access to LuCI app attendedsysupgrade",
+		"read": {
+			"ubus": {
+				"file": [
+					"stat"
+				],
+				"rpc-sys": [
+					"packagelist"
+				],
+				"system": [
+					"board",
+					"info"
+				],
+				"uci": [
+					"get"
+				]
+			},
+			"file": {
+				"/sys/firmware/efi": [ "list" ]
+			},
+			"uci": [
+				"attendedsysupgrade"
+			]
+		},
+		"write": {
+			"cgi-io": [
+				"upload"
+			],
+			"ubus": {
+				"rpc-sys": [
+					"upgrade_start"
+				],
+				"uci": [
+					"set", "commit"
+				]
+			},
+			"uci": [
+				"attendedsysupgrade"
+			]
+		}
+	}
+}
