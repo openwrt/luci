@@ -465,7 +465,15 @@ const Class = {
 
 	header: function(key, value) {
 		this.headers ??= {};
-		this.headers[lc(key)] = value;
+		key = lc(key);
+
+		if (key != 'set-cookie') {
+			this.headers[key] = value;
+			return;
+		}
+
+		this.headers[key] ??= [];
+		push(this.headers[key], value);
 	},
 
 	prepare_content: function(mime) {
@@ -548,10 +556,12 @@ const Class = {
 		this.output('\r\n');
 
 		for (let k, v in this.headers) {
-			this.output(k);
-			this.output(': ');
-			this.output(v);
-			this.output('\r\n');
+			for (let line in (type(v) == 'array' ? v : [ v ])) {
+				this.output(k);
+				this.output(': ');
+				this.output(line);
+				this.output('\r\n');
+			}
 		}
 
 		this.output('\r\n');
