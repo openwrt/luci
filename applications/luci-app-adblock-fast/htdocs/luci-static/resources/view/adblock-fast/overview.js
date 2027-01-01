@@ -7,6 +7,8 @@
 "require form";
 "require view";
 "require ui";
+"require poll";
+"require uci";
 "require adblock-fast.status as adb";
 /* globals adb */
 
@@ -140,9 +142,9 @@ return view.extend({
 		return Promise.all([
 			L.resolveDefault(adb.getInitStatus(pkg.Name), {}),
 			L.resolveDefault(adb.getCronStatus(pkg.Name), {}),
-			L.resolveDefault(L.uci.load(pkg.Name), {}),
-			L.resolveDefault(L.uci.load("dhcp"), {}),
-			L.resolveDefault(L.uci.load("smartdns"), {}),
+			L.resolveDefault(uci.load(pkg.Name), {}),
+			L.resolveDefault(uci.load("dhcp"), {}),
+			L.resolveDefault(uci.load("smartdns"), {}),
 			L.resolveDefault(adb.getQueryLogStatus(pkg.Name), {}),
 		]);
 	},
@@ -175,6 +177,8 @@ return view.extend({
 
 		// Parse cron entry into virtual config values
 		var cronConfig = this.parseCronEntry(reply.cronEntry);
+		this._cronConfig = cronConfig;
+		this._appliedCron = Object.assign({}, cronConfig);
 
 		var queryLogData =
 			(data[5] && data[5][pkg.Name]) || {};
@@ -364,7 +368,7 @@ return view.extend({
 			};
 			o.write = function (section_id, formvalue) {
 				if (formvalue !== "+") {
-					L.uci.set(pkg.Name, section_id, "dnsmasq_instance", [formvalue]);
+					uci.set(pkg.Name, section_id, "dnsmasq_instance", [formvalue]);
 				}
 			};
 
@@ -374,11 +378,11 @@ return view.extend({
 				"dnsmasq_instance",
 				_("Pick the dnsmasq instance(s) for ad-blocking"),
 			);
-			Object.values(L.uci.sections("dhcp", "dnsmasq")).forEach(
+			Object.values(uci.sections("dhcp", "dnsmasq")).forEach(
 				function (element) {
 					var description;
 					var key;
-					if (element[".name"] === L.uci.resolveSID("dhcp", element[".name"])) {
+					if (element[".name"] === uci.resolveSID("dhcp", element[".name"])) {
 						key = element[".index"];
 						description = "dnsmasq[" + element[".index"] + "]";
 					} else {
@@ -429,7 +433,7 @@ return view.extend({
 			};
 			o.write = function (section_id, formvalue) {
 				if (formvalue !== "+") {
-					L.uci.set(pkg.Name, section_id, "smartdns_instance", [formvalue]);
+					uci.set(pkg.Name, section_id, "smartdns_instance", [formvalue]);
 				}
 			};
 
@@ -439,12 +443,12 @@ return view.extend({
 				"smartdns_instance",
 				_("Pick the SmartDNS instance(s) for ad-blocking"),
 			);
-			Object.values(L.uci.sections("smartdns", "smartdns")).forEach(
+			Object.values(uci.sections("smartdns", "smartdns")).forEach(
 				function (element) {
 					var description;
 					var key;
 					if (
-						element[".name"] === L.uci.resolveSID("smartdns", element[".name"])
+						element[".name"] === uci.resolveSID("smartdns", element[".name"])
 					) {
 						key = element[".index"];
 						description = "smartdns[" + element[".index"] + "]";
@@ -862,11 +866,11 @@ return view.extend({
 		o.default = "";
 		o.rmempty = true;
 		o.write = function (section_id, formvalue) {
-			var currentValue = L.uci.get(pkg.Name, section_id, "rpcd_token");
+			var currentValue = uci.get(pkg.Name, section_id, "rpcd_token");
 			if (formvalue && formvalue !== currentValue) {
 				adb.setRpcdToken(pkg.Name, formvalue);
 			}
-			return L.uci.set(pkg.Name, section_id, "rpcd_token", formvalue);
+			return uci.set(pkg.Name, section_id, "rpcd_token", formvalue);
 		};
 
 		o = s1.taboption("tab_log", form.DummyValue, "_log_viewer");
@@ -1010,7 +1014,7 @@ return view.extend({
 		o = s3.option(form.DummyValue, "_size", _("Size"));
 		o.modalonly = false;
 		o.cfgvalue = function (section_id) {
-			let url = L.uci.get(pkg.Name, section_id, "url");
+			let url = uci.get(pkg.Name, section_id, "url");
 			let ret = _("Unknown");
 			reply.sizes.forEach((element) => {
 				if (element.url === url) {
@@ -1036,8 +1040,8 @@ return view.extend({
 		o = s3.option(form.DummyValue, "_name", _("Name/URL"));
 		o.modalonly = false;
 		o.cfgvalue = function (section_id) {
-			let name = L.uci.get(pkg.Name, section_id, "name");
-			let url = L.uci.get(pkg.Name, section_id, "url");
+			let name = uci.get(pkg.Name, section_id, "name");
+			let url = uci.get(pkg.Name, section_id, "url");
 			let ret = _("Unknown");
 			return name ? name : url;
 		};
@@ -1076,8 +1080,8 @@ return view.extend({
 						el.scrollTop = el.scrollHeight;
 					});
 				};
-				L.Poll.add(fetchLog, 5);
-				L.Poll.start();
+				poll.add(fetchLog, 5);
+				poll.start();
 
 				// Make the log viewer full-width
 				var style = document.createElement("style");
@@ -1144,23 +1148,38 @@ return view.extend({
 		return schedule;
 	},
 
-	handleSaveApply: function (ev, mode) {
-		var self = this, map = this._map;
-		return this.handleSave(ev)
-			.then(function () {
-				return ui.changes.apply(mode == "0");
-			})
-			.then(function () {
-				return L.resolveDefault(
-					adb.syncCron(pkg.Name, null, self.collectSchedule(map)),
-					false,
-				).then(function (result) {
-					if (result === false)
-						ui.addNotification(
-							null,
-							E("p", {}, _("Failed to update cron schedule.")),
-						);
-				});
-			});
+	handleSave: async function (ev) {
+		// Save redraws these virtual fields from cronConfig, not UCI.
+		var schedule = this.collectSchedule(this._map);
+		var previous = Object.assign({}, this._cronConfig);
+		Object.assign(this._cronConfig, schedule);
+
+		try {
+			await this.super("handleSave", [ev]);
+		} catch (err) {
+			Object.assign(this._cronConfig, previous);
+			throw err;
+		}
+
+		return schedule;
+	},
+
+	handleReset: function (ev) {
+		Object.assign(this._cronConfig, this._appliedCron);
+		return this.super("handleReset", [ev]);
+	},
+
+	handleSaveApply: async function (ev, mode) {
+		var schedule = await this.handleSave(ev);
+		await ui.changes.apply(mode == "0");
+
+		var result = await L.resolveDefault(
+			adb.syncCron(pkg.Name, undefined, schedule),
+			false,
+		);
+		if (result === false)
+			ui.addNotification(null, E("p", {}, _("Failed to update cron schedule.")));
+		else
+			Object.assign(this._appliedCron, schedule);
 	},
 });
