@@ -198,14 +198,18 @@ return view.extend({
 				fields.push(
 					_('Profile'),
 					response.id,
-					_('Target'),
+					_('Target Platform'),
 					response.target,
 					_('Build Date'),
 					response.build_at,
 					_('Filename'),
 					image.name,
 					_('Filesystem'),
-					image.filesystem
+					image.filesystem,
+					_('Image Type'),
+					image.type,
+					_('Unsigned SHA256'),
+					image.sha256_unsigned
 				);
 			}
 
