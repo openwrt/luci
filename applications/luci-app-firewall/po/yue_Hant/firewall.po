@@ -1,0 +1,1158 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: yue_Hant\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Last-Translator: CW <green-leek@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Cantonese (Traditional Han script) <https://"
+"hosted.weblate.org/projects/openwrt/luciapplicationsfirewall/yue_Hant/>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"PO-Revision-Date: 2026-12-30 05:45+0000\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid ""
+"%{src?%{dest?Forwarded:Incoming}:Outgoing} %{ipv6?%{ipv4?<var>IPv4</var> and "
+"<var>IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?, protocol %{proto#%"
+"{next?, }%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">ICMP with types %{item.types#%{next?, }<var>%{item}</"
+"var>}</span></var>:<var>%{item.name}</var>}}}%{mark?, mark <var%{mark.inv? "
+"data-tooltip=\"Match fwmarks except %{mark.num}%{mark.mask? with mask %"
+"{mark.mask}}.\":%{mark.mask? data-tooltip=\"Mask fwmark value with %"
+"{mark.mask} before compare.\"}}>%{mark.val}</var>}%{dscp?, DSCP %{dscp.inv?"
+"<var data-tooltip=\"Match DSCP classifications except %{dscp.num?:%"
+"{dscp.name}}\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?, helper %"
+"{helper.inv?<var data-tooltip=\"Match any helper except &quot;%{helper.name}"
+"&quot;\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+msgstr ""
+"%{src?%{dest?轉發的:傳入的}:傳出的} %{ipv6?%{ipv4?<var>IPv4</var> 與 <var>"
+"IPv6</var>:<var>IPv6</var>}:<var>IPv4</var>}%{proto?，通訊協定 %{proto#%"
+"{next?、}%{item.types?<var class=\"cbi-tooltip-container\">%{item.name}<span "
+"class=\"cbi-tooltip\">類型為 %{item.types#%{next?、}<var>%{item}</var>} 的 "
+"ICMP</span></var>:<var>%{item.name}</var>}}}%{mark?，標記 <var%{mark.inv? "
+"data-tooltip=\"符合除 %{mark.num}%{mark.mask?（遮罩為 %{mark.mask}）} 以外的"
+"防火牆標記（fwmark）。\":%{mark.mask? data-tooltip=\"比對前先以 %{mark.mask} "
+"遮罩防火牆標記值（fwmark）。\"}}>%{mark.val}</var>}%{dscp?，DSCP %"
+"{dscp.inv?<var data-tooltip=\"符合除 %{dscp.num?:%{dscp.name}} 以外的 DSCP 分"
+"類\">%{dscp.val}</var>:<var>%{dscp.val}</var>}}%{helper?，連線追蹤輔助模組（"
+"helper）%{helper.inv?<var data-tooltip=\"配對除 &quot;%{helper.name}&quot; 以"
+"外的任何輔助模組\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+
+msgid "-- add IP --"
+msgstr "-- 新增 IP --"
+
+msgid "-- add MAC --"
+msgstr "-- 新增 MAC --"
+
+msgid "-- add MAC or MAC range --"
+msgstr "-- 新增 MAC 位址或 MAC 範圍 --"
+
+msgid "0"
+msgstr "0"
+
+msgid "1024"
+msgstr "1024"
+
+msgid ""
+"<var data-tooltip=\"ACCEPT\">Accept</var> %{src?%{dest?forward:input}:output}"
+msgstr ""
+"<var data-tooltip=\"ACCEPT\">接受</var> %{src?%{dest?forward:input}:output}"
+
+msgid "<var data-tooltip=\"ACCEPT\">Prevent source rewrite</var>"
+msgstr "<var data-tooltip=\"ACCEPT\">防止來源被改寫</var>"
+
+msgid ""
+"<var data-tooltip=\"DNAT\">Forward</var> to %{dest}%{dest_ip? IP <var>%"
+"{dest_ip}</var>}%{dest_port? port <var>%{dest_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"DNAT\">轉發</var> 至 %{dest}%{dest_ip? IP <var>%{dest_ip}"
+"</var>}%{dest_port? 連接埠 <var>%{dest_port}</var>}"
+
+msgid ""
+"<var data-tooltip=\"DROP\">Drop</var> %{src?%{dest?forward:input}:output}"
+msgstr "<var data-tooltip=\"DROP\">捨棄</var>%{src?%{dest?轉發:輸入}:輸出}流量"
+
+msgid ""
+"<var data-tooltip=\"DSCP\">Assign DSCP</var> classification <var>%{set_dscp}"
+"</var>"
+msgstr "<var data-tooltip=\"DSCP\">指派 DSCP</var> 分類 <var>%{set_dscp}</var>"
+
+msgid ""
+"<var data-tooltip=\"HELPER\">Assign conntrack</var> helper <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+msgstr ""
+"<var data-tooltip=\"HELPER\">指派 conntrack</var> 輔助程式 <var%"
+"{helper_name? data-tooltip=\"%{helper_name}\"}>%{set_helper}</var>"
+
+msgid ""
+"<var data-tooltip=\"MARK\">%{set_mark?Assign:XOR}</var> firewall mark <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+msgstr ""
+"<var data-tooltip=\"MARK\">%{set_mark?指派:XOR 運算}</var> 防火牆標記 <var>%"
+"{set_mark?:%{set_xmark}}</var>"
+
+msgid "<var data-tooltip=\"MASQUERADE\">Automatically rewrite</var> source IP"
+msgstr "<var data-tooltip=\"MASQUERADE\">自動重寫</var> 來源 IP 位址"
+
+msgid ""
+"<var data-tooltip=\"NOTRACK\">Do not track</var> %{src?%{dest?"
+"forward:input}:output}"
+msgstr "<var data-tooltip=\"NOTRACK\">不追蹤</var>%{src?%{dest?轉發:輸入}:輸出}流量"
+
+msgid ""
+"<var data-tooltip=\"REJECT\">Reject</var> %{src?%{dest?forward:input}:output}"
+msgstr "<var data-tooltip=\"REJECT\">拒絕</var>%{src?%{dest?轉發:輸入}:輸出}流量"
+
+msgid ""
+"<var data-tooltip=\"SNAT\">Statically rewrite</var> to source %{snat_ip?IP "
+"<var>%{snat_ip}</var>} %{snat_port?port <var>%{snat_port}</var>}"
+msgstr ""
+"<var data-tooltip=\"SNAT\">靜態重寫</var> 為來源 %{snat_ip?IP <var>%{snat_ip}"
+"</var>} %{snat_port?連接埠 <var>%{snat_port}</var>}"
+
+msgid "A rewrite IP must be specified!"
+msgstr "必須指定重寫 IP 位址！"
+
+msgid "ACCEPT - Disable address rewriting"
+msgstr "ACCEPT - 停用位址重寫"
+
+msgid "Action"
+msgstr "操作"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone destination "
+"traffic, e.g. <code>-p tcp --dport 443</code> to only match outbound HTTPS "
+"traffic."
+msgstr ""
+"新增用於分類區域目的地流量的原始 <em>iptables</em> 參數，例如 <code>-p tcp --"
+"dport 443</code>，僅配對傳出的 HTTPS 流量。"
+
+msgid ""
+"Additional raw <em>iptables</em> arguments to classify zone source traffic, "
+"e.g. <code>-p tcp --sport 443</code> to only match inbound HTTPS traffic."
+msgstr ""
+"新增的 <em>iptables</em> 原始參數，用於分類區域來源流量，例如 <code>-p tcp --"
+"sport 443</code>，僅配對傳入 HTTPS 流量。"
+
+msgid "Address family, Internal IP address must match"
+msgstr "位址系列、內部 IP 位址必須相符"
+
+msgid ""
+"Address family, source address, destination address, rewrite IP address must "
+"match"
+msgstr "位址系列、來源位址、目的地位址及重寫 IP 位址必須相符"
+
+msgid "Advanced Settings"
+msgstr "進階設定"
+
+msgid "Allow \"invalid\" traffic"
+msgstr "允許「無效」的流量"
+
+msgid "Allow forward from <em>source zones</em>:"
+msgstr "允許從 <em>來源區域</em> 轉發："
+
+msgid "Allow forward to <em>destination zones</em>:"
+msgstr "允許轉發至 <em>目標區域</em>："
+
+msgid "Any"
+msgstr "任何"
+
+msgid "Any day"
+msgstr "任何一天"
+
+msgid ""
+"Apply a bitwise XOR of the given value and the existing mark value on "
+"established connections. Format is value[/mask]. If a mask is specified then "
+"those bits set in the mask are zeroed out."
+msgstr ""
+"對已建立的連線，將指定值與現有標記值進行位元異或 (XOR) 運算。格式為 value[/"
+"mask]。若指定了遮罩，則遮罩中設定的位元將被清零。"
+
+msgid "Apply the given DSCP class or value to established connections."
+msgstr "將指定的 DSCP 類別或值套用至已建立的連線。"
+
+msgid "Assign the specified connection tracking helper to matched traffic."
+msgstr "將指定的連線追蹤輔助程式指派給符合條件的流量。"
+
+msgid "Automatic helper assignment"
+msgstr "自動輔助程式指派"
+
+msgid ""
+"Automatically assign conntrack helpers based on traffic protocol and port"
+msgstr "根據流量協定和連接埠自動指派 conntrack 輔助程式"
+
+msgid "Comment"
+msgstr "備註"
+
+msgid "Conntrack Settings"
+msgstr "Conntrack 設定"
+
+msgid "Conntrack helpers"
+msgstr "Conntrack 輔助程式"
+
+msgid "Contents have been saved."
+msgstr "內容已儲存。"
+
+msgid "Continue"
+msgstr "繼續"
+
+msgid "Counters"
+msgstr "計數器"
+
+msgid "Covered devices"
+msgstr "適用裝置"
+
+msgid "Covered networks"
+msgstr "涵蓋的網路類型"
+
+msgid "Covered subnets"
+msgstr "涵蓋的子網"
+
+msgid "Custom Rules"
+msgstr "自訂規則"
+
+msgid ""
+"Custom rules allow you to execute arbitrary iptables commands which are not "
+"otherwise covered by the firewall framework. The commands are executed after "
+"each firewall restart, right after the default ruleset has been loaded."
+msgstr ""
+"自訂規則可讓您執行防火牆框架未涵蓋的任意 iptables 指令。這些指令會在每次防火"
+"牆重新啟動後，於預設規則集載入完成後即時執行。"
+
+msgid "DSCP classification"
+msgstr "DSCP 分類"
+
+msgid "DSCP mark"
+msgstr "DSCP 標記"
+
+msgid "DSCP mark required"
+msgstr "必須標示 DSCP 標記"
+
+msgid "Destination address"
+msgstr "目的地位址"
+
+msgid "Destination port"
+msgstr "目的地連接埠"
+
+msgid "Destination zone"
+msgstr "目的地區域"
+
+msgid "Device name"
+msgstr "裝置名稱"
+
+msgid ""
+"Do not install extra rules to reject forwarded traffic with conntrack state "
+"<em>invalid</em>. This may be required for complex asymmetric route setups."
+msgstr ""
+"不建立額外規則來拒絕 conntrack 狀態為 <em>invalid</em> 的轉發流量。這在複雜的"
+"非對稱路由設定中可能需要用到。"
+
+msgid "Drop invalid packets"
+msgstr "捨棄無效封包"
+
+msgid "Enable"
+msgstr "啟用"
+
+msgid "Enable NAT Loopback"
+msgstr "啟用 NAT 迴路"
+
+msgid "Enable SYN-flood protection"
+msgstr "啟用 SYN 洪水攻擊防護"
+
+msgid "Enable logging"
+msgstr "啟用記錄日誌"
+
+msgid ""
+"Enable network address and port translation IPv4 (NAT4 or NAPT4) for "
+"outbound traffic on this zone. This is typically enabled on the <em>wan</em> "
+"zone."
+msgstr ""
+"為此區域的傳出流量啟用 IPv4 網路位址與連接埠轉換（NAT4 或 NAPT4）。此功能通常"
+"啟用於 <em>wan</em> 區域。"
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr "為此區域的傳出流量啟用 IPv6 網路位址與連接埠轉換（NAT6 或 NAPT6）。"
+
+msgid "Enabled"
+msgstr "已啟用"
+
+msgid "Enables packet and byte count tracking for the set."
+msgstr "啟用該設定集的封包與位元組計數追蹤功能。"
+
+msgid "Enter a MAC address or a range"
+msgstr "請輸入 MAC 位址或範圍"
+
+msgid "Expecting: %s"
+msgstr "須提供: %s"
+
+msgid "Explicitly choses allowed connection tracking helpers for zone traffic"
+msgstr "明確選擇允許的區域流量連線追蹤輔助程式"
+
+msgid "External IP address"
+msgstr "外部 IP 位址"
+
+msgid "External port"
+msgstr "外部連接埠"
+
+msgid "Extra arguments"
+msgstr "額外參數"
+
+msgid "Extra destination arguments"
+msgstr "額外的目的地參數"
+
+msgid "Extra iptables arguments"
+msgstr "額外的 iptables 參數"
+
+msgid "Extra source arguments"
+msgstr "額外的來源參數"
+
+msgid "Family"
+msgstr "位址系列"
+
+msgid "Firewall"
+msgstr "防火牆"
+
+msgid "Firewall - Custom Rules"
+msgstr "防火牆 - 自訂規則"
+
+msgid "Firewall - IP sets"
+msgstr "防火牆 - IP 集合"
+
+msgid "Firewall - NAT Rules"
+msgstr "防火牆 - NAT 規則"
+
+msgid "Firewall - Port Forwards"
+msgstr "防火牆 - 通訊埠轉發"
+
+msgid "Firewall - Traffic Rules"
+msgstr "防火牆 - 流量規則"
+
+msgid "Firewall - Zone Settings"
+msgstr "防火牆 - 區域設定"
+
+msgid "Firewall configuration migration"
+msgstr "防火牆設定遷移"
+
+msgid "Flow offloading type"
+msgstr "流量卸載類型"
+
+msgctxt "firewall forward"
+msgid "Forward"
+msgstr "轉寄"
+
+msgid ""
+"Forwarded %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }<var>%{item.name}</"
+"var>}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match fwmarks except %"
+"{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%{mark.mask? data-"
+"tooltip=\"Mask fwmark value with %{mark.mask} before compare.\"}}>%{mark.val}"
+"</var>}"
+msgstr ""
+"轉發的 %{ipv6?%{ipv4?<var>IPv4</var> 與 <var>IPv6</var>:<var>IPv6</var>}"
+":<var>IPv4</var>}%{proto?，通訊協定 %{proto#%{next?、}<var>%{item.name}</"
+"var>}}%{mark?，標記 <var%{mark.inv? data-tooltip=\"符合除 %{mark.num}%"
+"{mark.mask?（遮罩為 %{mark.mask}）}以外的防火牆標記（fwmark）。\":%"
+"{mark.mask? data-tooltip=\"比對前先以 %{mark.mask} 遮罩防火牆標記值（fwmark）"
+"。\"}}>%{mark.val}</var>}"
+
+msgid "Friday"
+msgstr "星期五"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"來自 %{src}%{src_device?，介面 <var>%{src_device}</var>}%{src_ip?，IP %"
+"{src_ip#%{next?、}<var%{item.inv? data-tooltip=\"符合除 %{item.val} 以外的 "
+"IP 位址。\"}>%{item.ival}</var>}}%{src_port?，連接埠 %{src_port#%{next?、}"
+"<var%{item.inv? data-tooltip=\"符合除 %{item.val} 以外的連接埠。\"}>%"
+"{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_device?, interface <var>%{src_device}</var>}%{src_ip?, IP %"
+"{src_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except %"
+"{item.val}.\"}>%{item.ival}</var>}}%{src_port?, port %{src_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match MACs except %{item.val}%{item.hint.name? a.k.a. %"
+"{item.hint.name}}.\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"來自 %{src}%{src_device?，介面 <var>%{src_device}</var>}%{src_ip?，IP %"
+"{src_ip#%{next?、}<var%{item.inv? data-tooltip=\"符合除 %{item.val} 以外的 "
+"IP 位址。\"}>%{item.ival}</var>}}%{src_port?，連接埠 %{src_port#%{next?、}"
+"<var%{item.inv? data-tooltip=\"符合除 %{item.val} 以外的連接埠。\"}>%"
+"{item.ival}</var>}}%{src_mac?，MAC %{src_mac#%{next?、}<var%{item.inv? data-"
+"tooltip=\"符合除 %{item.val}%{item.hint.name?（又稱之為 %{item.hint.name}）}"
+"以外的 MAC 位址。\":%{item.hint.name? data-tooltip=\"%{item.hint.name}\"}}>%"
+"{item.ival}</var>}}"
+
+msgid ""
+"From %{src}%{src_ip?, IP %{src_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{src_port?, port %{src_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}%{src_mac?, MAC %{src_mac#%"
+"{next?, }<var%{item.inv? data-tooltip=\"Match MACs except %{item.val}%"
+"{item.hint.name? a.k.a. %{item.hint.name}}.\":%{item.hint.name? data-"
+"tooltip=\"%{item.hint.name}\"}}>%{item.ival}</var>}}"
+msgstr ""
+"來自 %{src}%{src_ip?，IP %{src_ip#%{next?、}<var%{item.inv? data-tooltip=\"符"
+"合除 %{item.val} 以外的 IP 位址。\"}>%{item.ival}</var>}}%{src_port?，連接埠 "
+"%{src_port#%{next?、}<var%{item.inv? data-tooltip=\"符合除 %{item.val} 以外的"
+"連接埠。\"}>%{item.ival}</var>}}%{src_mac?，MAC %{src_mac#%{next?、}<var%"
+"{item.inv? data-tooltip=\"配對除 %{item.val}%{item.hint.name?（又稱之為 %"
+"{item.hint.name}）}以外的 MAC 位址。\":%{item.hint.name? data-tooltip=\"%"
+"{item.hint.name}\"}}>%{item.ival}</var>}}"
+
+msgid "General Settings"
+msgstr "一般設定"
+
+msgid "Grant access to firewall configuration"
+msgstr "授予存取防火牆設定的權限"
+
+msgid "Hardware based offloading for routing with/without NAT."
+msgstr "帶有或不帶有 NAT 的路由硬件卸載。"
+
+msgid "Hardware flow offloading"
+msgstr "硬件流量卸載"
+
+msgid "IP (range)"
+msgstr "IP（範圍）"
+
+msgid "IP Sets"
+msgstr "IP 集合"
+
+msgid "IPs/Networks"
+msgstr "IP 位址／網路"
+
+msgid "IPs/Networks/MACs"
+msgstr "IP 位址／網路／MAC 位址"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv4 Masquerading"
+msgstr "IPv4 偽裝"
+
+msgid "IPv4 and IPv6"
+msgstr "IPv4 與 IPv6"
+
+msgid "IPv4 only"
+msgstr "僅限 IPv4"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Masquerading"
+msgstr "IPv6 偽裝"
+
+msgid "IPv6 only"
+msgstr "僅限 IPv6"
+
+msgid "Inbound device"
+msgstr "傳入裝置"
+
+msgid "Include File"
+msgstr "包含檔案"
+
+msgid ""
+"Incoming %{ipv6?%{ipv4?<var>IPv4</var> and <var>IPv6</var>:<var>IPv6</var>}:"
+"<var>IPv4</var>}%{proto?, protocol %{proto#%{next?, }%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">ICMP "
+"with types %{item.types#%{next?, }<var>%{item}</var>}</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?, mark <var%{mark.inv? data-tooltip=\"Match "
+"fwmarks except %{mark.num}%{mark.mask? with mask %{mark.mask}}.\":%"
+"{mark.mask? data-tooltip=\"Mask fwmark value with %{mark.mask} before "
+"compare.\"}}>%{mark.val}</var>}%{helper?, helper %{helper.inv?<var data-"
+"tooltip=\"Match any helper except &quot;%{helper.name}&quot;\">%{helper.val}"
+"</var>:<var data-tooltip=\"%{helper.name}\">%{helper.val}</var>}}"
+msgstr ""
+"傳入的 %{ipv6?%{ipv4?<var>IPv4</var> 與 <var>IPv6</var>:<var>IPv6</var>}"
+":<var>IPv4</var>}%{proto?，通訊協定 %{proto#%{next?、}%{item.types?<var "
+"class=\"cbi-tooltip-container\">%{item.name}<span class=\"cbi-tooltip\">類型"
+"為 %{item.types#%{next?、}<var>%{item}</var>} 的 ICMP</span></var>:<var>%"
+"{item.name}</var>}}}%{mark?，標記 <var%{mark.inv? data-tooltip=\"符合除 %"
+"{mark.num}%{mark.mask?（遮罩為 %{mark.mask}）}以外的防火牆標記（fwmark）"
+"。\":%{mark.mask? data-tooltip=\"配對前先以 %{mark.mask} 遮罩防火牆標記值（"
+"fwmark）。\"}}>%{mark.val}</var>}%{helper?，連線追蹤輔助程式%"
+"{helper.inv?<var data-tooltip=\"配對除 &quot;%{helper.name}&quot; 以外的任何"
+"輔助程式\">%{helper.val}</var>:<var data-tooltip=\"%{helper.name}\">%"
+"{helper.val}</var>}}"
+
+msgid "Initial Hash Size"
+msgstr "初始雜湊大小"
+
+msgctxt "firewall input"
+msgid "Input"
+msgstr "傳入"
+
+msgid "Internal IP address"
+msgstr "內部 IP 位址"
+
+msgid "Internal port"
+msgstr "內部連接埠"
+
+msgid "Internal zone"
+msgstr "內部區域"
+
+msgid "Intra zone forward"
+msgstr "區域內轉發"
+
+msgid "Invalid DSCP mark"
+msgstr "無效的 DSCP 標記"
+
+msgid "Invalid limit value"
+msgstr "無效的限制值"
+
+msgid "Invalid set name"
+msgstr "無效的集合名稱"
+
+msgid "Limit burst"
+msgstr "限制突發流量"
+
+msgid "Limit log messages"
+msgstr "限制日誌訊息"
+
+msgid "Limit matching"
+msgstr "限制配對範圍"
+
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+"將配對限制為每 <var>%{limit.unit}</var> %{limit.inv?%{gt}}<var>%{limit.num}</"
+"var> 個封包%{limit.burst?，突發上限 <var>%{limit.burst}</var>}"
+
+msgid "Limited masquerading enabled"
+msgstr "已啟用有限偽裝"
+
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+"將流量配對限制在指定的速率內。若要在前加上 ! 符號，可改為配對超過該速率的封包"
+"。"
+
+msgid "Log matched packets on the selected tables to syslog."
+msgstr "將選定資料表中符合條件的封包記錄至 syslog。"
+
+msgid "Log matched packets to syslog."
+msgstr "將配對的封包記錄至 syslog。"
+
+msgid "Loopback source IP"
+msgstr "迴路來源 IP 位址"
+
+msgid "MASQUERADE - Automatically rewrite to outbound interface IP"
+msgstr "MASQUERADE - 自動重寫為傳出介面 IP"
+
+msgid "MSS clamping"
+msgstr "MSS 鉗制"
+
+msgid "Match"
+msgstr "配對"
+
+msgid "Match DSCP"
+msgstr "配對 DSCP"
+
+msgid "Match ICMP type"
+msgstr "配對 ICMP 類型"
+
+msgid "Match device"
+msgstr "配對裝置"
+
+msgid "Match forwarded traffic directed at the given IP address."
+msgstr "配對轉發至指定 IP 位址的流量。"
+
+msgid ""
+"Match forwarded traffic directed at the given destination port or port range."
+msgstr "配對轉發至指定目的連接埠或連接埠範圍的流量。"
+
+msgid "Match forwarded traffic from this IP or range."
+msgstr "配對來自此 IP 或 IP 範圍的轉發流量。"
+
+msgid ""
+"Match forwarded traffic originating from the given source port or port range."
+msgstr "配對源自指定來源埠或連接埠範圍間的轉發流量。"
+
+msgid "Match helper"
+msgstr "配對輔助函式"
+
+msgid ""
+"Match incoming traffic directed at the given destination port or port range "
+"on this host"
+msgstr "配對指向此主機上指定目的連接埠或連接埠範圍的傳入流量"
+
+msgid "Match mark"
+msgstr "標記配對"
+
+msgid "Match traffic using the specified connection tracking helper."
+msgstr "使用指定的連線追蹤輔助程式來配對流量。"
+
+msgid "Matches a specific firewall mark or a range of different marks."
+msgstr "配對特定的防火牆標記或一組不同的標記範圍。"
+
+msgid "Matches forwarded traffic using the specified outbound network device."
+msgstr "根據指定的傳出網路裝置，配對轉發的流量。"
+
+msgid "Matches traffic carrying the specified DSCP marking."
+msgstr "配對攜帶指定 DSCP 標記的流量。"
+
+msgid "Max Entries"
+msgstr "項目上限"
+
+msgid "Max Length"
+msgstr "長度上限"
+
+msgid ""
+"Maximum initial number of packets to match: this number gets recharged by "
+"one every time the limit specified above is not reached, up to this number."
+msgstr ""
+"最大初始配對封包數：每當未達到上述指定限制時，此數值會遞增直至達到此數值為止"
+"。"
+
+msgid "Monday"
+msgstr "星期一"
+
+msgid "Month Days"
+msgstr "月份 日期"
+
+msgid "NAT Rules"
+msgstr "NAT 規則"
+
+msgid ""
+"NAT rules allow fine grained control over the source IP to use for outbound "
+"or forwarded traffic."
+msgstr "NAT 規則可對傳出或轉發流量所使用的來源 IP 精細控制。"
+
+msgid "Name"
+msgstr "名稱"
+
+msgid "Netmask"
+msgstr "子網掩碼"
+
+msgid "None"
+msgstr "無"
+
+msgid "Not fully compatible with QoS/SQM."
+msgstr "與 QoS/SQM 並非完全相容。"
+
+msgid "Only match incoming traffic directed at the given IP address."
+msgstr "僅配對指向指定 IP 位址的傳入流量。"
+
+msgid "Only match incoming traffic from these MACs."
+msgstr "僅配對來自這些 MAC 位址的傳入流量。"
+
+msgid "Only match incoming traffic from this IP or range."
+msgstr "僅配對來自此 IP 或 IP 範圍的傳入流量。"
+
+msgid ""
+"Only match incoming traffic originating from the given source port or port "
+"range on the client host"
+msgstr "僅配對源自客戶端主機上指定來源埠或埠區間的傳入流量"
+
+msgid "Outbound device"
+msgstr "傳出裝置"
+
+msgid "Outbound zone"
+msgstr "傳出區域"
+
+msgctxt "firewall output"
+msgid "Output"
+msgstr "輸出"
+
+msgid "Packet Field Match"
+msgstr "封包欄位配對"
+
+msgid ""
+"Packet fields to match upon.<br />Syntax: <em>direction_datatype</em>. e.g.: "
+"<code>src_port, dest_net</code>.<br />Directions: <code>src, dst</code>. "
+"Datatypes: <code>ip, port, mac, net, set</code>.<br />Direction prefixes are "
+"optional.<br />*Note: datatype <code>set</code> is unsupported in fw4."
+msgstr ""
+"要進行配對的封包欄位。<br />語法： <em>direction_datatype</em>，例如： <code>"
+"src_port, dest_net</code>。<br />方向： <code>src, dst</code>。資料類型： "
+"<code>ip, port, mac, net, set</code>.<br />方向前綴為選填。<br />*註： fw4 不"
+"支援資料類型 <code>set</code> 。"
+
+msgid "Passes additional arguments to iptables. Use with care!"
+msgstr "會將額外參數傳遞給 iptables。請謹慎使用！"
+
+msgid ""
+"Passing raw iptables arguments to source and destination traffic "
+"classification rules allows to match packets based on other criteria than "
+"interfaces or subnets. These options should be used with extreme care as "
+"invalid values could render the firewall ruleset broken, completely exposing "
+"all services."
+msgstr ""
+"將原始 iptables 參數傳遞給來源與目的地流量分類規則，可讓系統依據介面或子網以"
+"外的其他條件來配對封包。使用這些選項時須極為謹慎，因為不正確的值可能會導致防"
+"火牆規則集失效，進而使所有服務完全暴露。"
+
+msgid "Path to file of CIDRs, subnets, host IPs, etc.<br />"
+msgstr "CIDRs、子網、主機 IP 等檔案的路徑。<br />"
+
+msgid "Port Forwards"
+msgstr "連接埠轉發"
+
+msgid ""
+"Port forwarding allows remote computers on the Internet to connect to a "
+"specific computer or service within the private LAN."
+msgstr ""
+"連接埠轉發可讓網際網路上的遠端電腦連接到私有區域網路（LAN）內的特定電腦或服務"
+"。"
+
+msgid "Port range"
+msgstr "連接埠範圍"
+
+msgid "Protocol"
+msgstr "通訊協定"
+
+msgid ""
+"Redirect matched incoming traffic to the given port on the internal host"
+msgstr "將配對的傳入流量重定向至內部主機上的指定埠"
+
+msgid "Redirect matched incoming traffic to the specified internal host"
+msgstr "將配對的傳入流量重定向至指定的內部主機"
+
+msgid "Refer To External Set"
+msgstr "參考外部集合"
+
+msgid "Reflection zones"
+msgstr "反射區域"
+
+msgid "Requires hardware NAT support."
+msgstr "需硬件支援 NAT 功能。"
+
+msgid "Restrict Masquerading to given destination subnets"
+msgstr "將偽裝功能限制於指定的目標子網"
+
+msgid "Restrict Masquerading to given source subnets"
+msgstr "將偽裝功能限制於指定的來源子網"
+
+msgid "Restrict to address family"
+msgstr "僅限於位址系列"
+
+msgid "Rewrite IP address"
+msgstr "重寫 IP 位址"
+
+msgid "Rewrite matched traffic to the specified source IP address."
+msgstr "將配對的流量重寫至指定的來源 IP 位址。"
+
+msgid "Rewrite matched traffic to the specified source port or port range."
+msgstr "將配對的流量重寫至指定的來源連接埠或連接埠範圍。"
+
+msgid "Rewrite port"
+msgstr "重寫連接埠"
+
+msgid "Routing/NAT Offloading"
+msgstr "路由/NAT 卸載"
+
+msgid "SNAT - Rewrite to specific source IP or port"
+msgstr "SNAT - 改寫為特定的來源 IP 或連接埠"
+
+msgid "Saturday"
+msgstr "星期六"
+
+msgid "Set mark"
+msgstr "設定標記"
+
+msgid ""
+"Set the given mark value on established connections. Format is value[/mask]. "
+"If a mask is specified then only those bits set in the mask are modified."
+msgstr ""
+"將指定的標記值設定於已建立的連線。格式為「數值[/遮罩]」。若指定了遮罩，僅會修"
+"改遮罩中設為 1 的位元。"
+
+msgid "Software based offloading for routing/NAT."
+msgstr "基於軟件的路由／NAT 卸載。"
+
+msgid "Software flow offloading"
+msgstr "軟件流量卸載"
+
+msgid "Source IP address"
+msgstr "來源 IP 位址"
+
+msgid "Source MAC address"
+msgstr "來源 MAC 位址"
+
+msgid "Source MAC address (range)"
+msgstr "來源 MAC 位址（範圍）"
+
+msgid "Source address"
+msgstr "來源位址"
+
+msgid "Source port"
+msgstr "來源連接埠"
+
+msgid "Source zone"
+msgstr "來源區域"
+
+msgid ""
+"Specifies whether to tie this traffic rule to a specific inbound or outbound "
+"network device."
+msgstr "指定是否將此流量規則綁定至特定的傳入或傳出網路裝置。"
+
+msgid ""
+"Specifies whether to use the external or the internal IP address for "
+"reflected traffic."
+msgstr "指定反射流量應使用外部 IP 位址抑或內部 IP 位址。"
+
+msgid "Start Date (yyyy-mm-dd)"
+msgstr "開始日期 (yyyy-mm-dd)"
+
+msgid "Start Time (hh:mm:ss)"
+msgstr "開始時間 (hh:mm:ss)"
+
+msgid "Stop Date (yyyy-mm-dd)"
+msgstr "停止日期 (yyyy-mm-dd)"
+
+msgid "Stop Time (hh:mm:ss)"
+msgstr "停止時間 (hh:mm:ss)"
+
+msgid "Storage Method"
+msgstr "儲存方式"
+
+msgid "Sunday"
+msgstr "星期日"
+
+msgid ""
+"The existing firewall configuration needs to be changed for LuCI to function "
+"properly."
+msgstr "為使 LuCI 能正常運作，必須修改現有的防火牆設定。"
+
+msgid ""
+"The firewall creates zones over your network interfaces to control network "
+"traffic flow."
+msgstr "防火牆會在您的網路介面上建立區域，以控制網路流量。"
+
+msgid ""
+"The options below control the forwarding policies between this zone (%s) and "
+"other zones. <em>Destination zones</em> cover forwarded traffic "
+"<strong>originating from %q</strong>. <em>Source zones</em> match forwarded "
+"traffic from other zones <strong>targeted at %q</strong>. The forwarding "
+"rule is <em>unidirectional</em>, e.g. a forward from lan to wan does "
+"<em>not</em> imply a permission to forward from wan to lan as well."
+msgstr ""
+"以下選項控制此區域（%s）與其他區域之間的轉發政策。 <em>目標區域</em> 涵蓋源"
+"自 <strong>%q</strong> 的轉發流量。<em>來源區域</em> 配對來自其他區域、 "
+"<strong>目標為 %q</strong>的轉發流量。此轉發規則為 <em>單向</em>，例如：從 "
+"LAN 轉發至 WAN 並不 <em>表示</em> 同時允許從 WAN 轉發至 LAN。"
+
+msgid "The zone name is already used by another zone"
+msgstr "該區域名稱已被另一個區域使用"
+
+msgid ""
+"This section defines common properties of %q. The <em>input</em> and "
+"<em>output</em> options set the default policies for traffic entering and "
+"leaving this zone while the <em>forward</em> option describes the policy for "
+"forwarded traffic between different networks within the zone. <em>Covered "
+"networks</em> specifies which available networks are members of this zone."
+msgstr ""
+"本節定義 %q 的常見屬性。<em>input</em> 與 <em>output</em> 選項分別設定進入及"
+"離開此區域的流量預設政策，而 <em>forward</em> 選項則描述區域內不同網路之間轉"
+"發流量的政策。 <em>涵蓋的網路</em> 指定哪些可用網路屬於此區域的成員。"
+
+msgid "Thursday"
+msgstr "星期四"
+
+msgid "Time Restrictions"
+msgstr "時間限制"
+
+msgid "Time in UTC"
+msgstr "時間以 UTC 為準"
+
+msgid "Time restrictions are enabled for this rule"
+msgstr "此規則已啟用時間限制"
+
+msgid "Timeout"
+msgstr "逾時"
+
+msgid ""
+"To %{dest}%{dest_device?, interface <var>%{dest_device}</var>}%{dest_ip?, IP "
+"%{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP addresses except "
+"%{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %{dest_port#%{next?, }"
+"<var%{item.inv? data-tooltip=\"Match ports except %{item.val}.\"}>%"
+"{item.ival}</var>}}"
+msgstr ""
+"前往 %{dest}%{dest_device?，介面 <var>%{dest_device}</var>}%{dest_ip?，IP %"
+"{dest_ip#%{next?、}<var%{item.inv? data-tooltip=\"配對除 %{item.val} 以外的 "
+"IP 位址。\"}>%{item.ival}</var>}}%{dest_port?，連接埠 %{dest_port#%{next?、}"
+"<var%{item.inv? data-tooltip=\"配對除 %{item.val} 以外的連接埠。\"}>%"
+"{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_device?, via interface <var>%{dest_device}</var>}%"
+"{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-tooltip=\"Match IP "
+"addresses except %{item.val}.\"}>%{item.ival}</var>}}%{dest_port?, port %"
+"{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match ports except %"
+"{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"前往 %{dest}%{dest_device?，經由介面 <var>%{dest_device}</var>}%{dest_ip?，"
+"IP %{dest_ip#%{next?、}<var%{item.inv? data-tooltip=\"配對除 %{item.val} 以外"
+"的 IP 位址。\"}>%{item.ival}</var>}}%{dest_port?，連接埠 %{dest_port#%"
+"{next?、}<var%{item.inv? data-tooltip=\"配對除 %{item.val} 以外的連接埠。\"}>"
+"%{item.ival}</var>}}"
+
+msgid ""
+"To %{dest}%{dest_ip?, IP %{dest_ip#%{next?, }<var%{item.inv? data-"
+"tooltip=\"Match IP addresses except %{item.val}.\"}>%{item.ival}</var>}}%"
+"{dest_port?, port %{dest_port#%{next?, }<var%{item.inv? data-tooltip=\"Match "
+"ports except %{item.val}.\"}>%{item.ival}</var>}}"
+msgstr ""
+"前往 %{dest}%{dest_ip?，IP %{dest_ip#%{next?、}<var%{item.inv? data-"
+"tooltip=\"配對除 %{item.val} 以外的 IP 位址。\"}>%{item.ival}</var>}}%"
+"{dest_port?，連接埠 %{dest_port#%{next?、}<var%{item.inv? data-tooltip=\"配對"
+"除 %{item.val} 以外的連接埠。\"}>%{item.ival}</var>}}"
+
+msgid "Tracking helper"
+msgstr "追蹤輔助工具"
+
+msgid "Traffic Rules"
+msgstr "流量規則"
+
+msgid ""
+"Traffic rules define policies for packets travelling between different "
+"zones, for example to reject traffic between certain hosts or to open WAN "
+"ports on the router."
+msgstr ""
+"流量規則定義了在不同區域之間傳輸的封包之政策，例如拒絕特定主機之間的流量，或"
+"在路由器上開啟 WAN 埠。"
+
+msgid "Tuesday"
+msgstr "星期二"
+
+msgid "Unable to save contents: %s"
+msgstr "無法儲存內容：%s"
+
+msgid ""
+"Unit: seconds. Default <code>0</code> means the entry is added permanently "
+"to the set.<br />Max: 2147483 seconds."
+msgstr ""
+"單位：秒。預設值 <code>0</code> 表示該條目將永久新增至集合中。<br />最大值："
+"2147483 秒。"
+
+msgid "Unknown or not installed conntrack helper \"%s\""
+msgstr "未知或未安裝的 conntrack 輔助程式「%s」"
+
+msgid "Unnamed NAT"
+msgstr "未命名 NAT"
+
+msgid "Unnamed forward"
+msgstr "未命名轉發"
+
+msgid "Unnamed rule"
+msgstr "未命名規則"
+
+msgid "Unnamed set"
+msgstr "未命名集合"
+
+msgid "Unnamed zone"
+msgstr "未命名區域"
+
+msgid "Unrecognized protocol"
+msgstr "無法識別的通訊協定"
+
+msgid ""
+"Upon pressing \"Continue\", \"redirect\" sections with target \"SNAT\" will "
+"be converted to \"nat\" sections and the firewall will be restarted to apply "
+"the updated configuration."
+msgstr ""
+"按下「繼續」後，目標為「SNAT」的「redirect」區段將轉換為「nat」區段，並重新啟"
+"動防火牆以套用更新後的設定。"
+
+msgid "Use external IP address"
+msgstr "使用外部 IP 位址"
+
+msgid "Use internal IP address"
+msgstr "使用內部 IP 位址"
+
+msgid "Use ipset"
+msgstr "使用 ipset"
+
+msgid ""
+"Use this option to classify zone traffic by raw, non-<em>uci</em> managed "
+"network devices."
+msgstr "使用此選項，可依據原始、非 <em>uci</em> 管理的網路裝置，對區域流量指定分類。"
+
+msgid ""
+"Use this option to classify zone traffic by source or destination subnet "
+"instead of networks or devices."
+msgstr "使用此選項可依據來源或目的地子網而非網路或裝置來分類區域流量。"
+
+msgid "Valid firewall mark required"
+msgstr "必須包含有效的防火牆標記"
+
+msgid "Wednesday"
+msgstr "星期三"
+
+msgid "Week Days"
+msgstr "星期"
+
+msgid "XOR firewall mark"
+msgstr "XOR 防火牆標記"
+
+msgid "XOR mark"
+msgstr "XOR 標記"
+
+msgid "Your device does not run firewall4."
+msgstr "您的裝置未執行 firewall4。"
+
+msgid "Your device runs firewall4."
+msgstr "您的裝置執行的是 firewall4。"
+
+msgid "Zone ⇒ Forwards"
+msgstr "區域 ⇒ 轉發目標"
+
+msgid "Zones"
+msgstr "區域"
+
+msgid ""
+"Zones from which reflection rules shall be created. If unset, only the "
+"destination zone is used."
+msgstr "應據以建立反射規則的區域。若未設定，則僅使用目標區域。"
+
+msgid "accept"
+msgstr "accept"
+
+msgid "any"
+msgstr "任何"
+
+msgid "any zone"
+msgstr "任何區域"
+
+msgid "any/all"
+msgstr "任何／所有"
+
+msgid "apply firewall mark"
+msgstr "套用防火牆標記"
+
+msgid "assign conntrack helper"
+msgstr "指派 conntrack 輔助程式"
+
+msgid "automatic"
+msgstr "自動"
+
+msgid "bitmap"
+msgstr "bitmap"
+
+msgid "bitmap is ipv4 only"
+msgstr "bitmap 僅適用於 IPv4"
+
+msgid "day"
+msgstr "日"
+
+msgid "dest_ip: Destination IP"
+msgstr "dest_ip：目的地 IP"
+
+msgid "dest_mac: Destination MAC addr"
+msgstr "dest_mac：目的地 MAC 位址"
+
+msgid "dest_net: Destination (sub)net"
+msgstr "dest_net：目的地（子）網"
+
+msgid "dest_port: Destination Port"
+msgstr "dest_port：目的地埠"
+
+msgid "dest_set: Destination ipset*"
+msgstr "dest_set：目的地 ipset*"
+
+msgid "do not rewrite"
+msgstr "不重寫"
+
+msgid "don't track"
+msgstr "不追蹤"
+
+msgid "drop"
+msgstr "drop"
+
+msgid ""
+"firewall4 supports referencing and creating IP sets to simplify matching of "
+"large address lists without the need to create one rule per item to match. "
+"Port ranges in ipsets are unsupported by firewall4.<br />"
+msgstr ""
+"firewall4 支援引用及建立 IP 集合，以簡化大型位址清單的配對過程，無需針對每個"
+"項目建立單一規則進行比對。firewall4 不支援 IP 集合中的連接埠範圍。<br />"
+
+msgid "fromport-toport"
+msgstr "fromport-toport"
+
+msgid "hash"
+msgstr "雜湊"
+
+msgid "hour"
+msgstr "小時"
+
+msgid "ip: IP addr"
+msgstr "ip：IP 位址"
+
+msgid "ip[/cidr]<br />"
+msgstr "ip[/cidr]<br />"
+
+msgid "ip[/cidr]<br />For use with Match datatypes: <code>*_ip</code>."
+msgstr "ip[/cidr]<br />適用於配對資料類型：<code>*_ip</code>。"
+
+msgid "list"
+msgstr "清單"
+
+msgid "mac: MAC addr"
+msgstr "mac：MAC 位址"
+
+msgid "macaddr|ip[/cidr]<br />"
+msgstr "macaddr|ip[/cidr]<br />"
+
+msgid "minute"
+msgstr "分鐘"
+
+msgid "net: (sub)net"
+msgstr "net：（子）網"
+
+msgid "port: Port"
+msgstr "port：連接埠"
+
+msgid "reject"
+msgstr "reject"
+
+msgid "second"
+msgstr "秒"
+
+msgid "set: ipset*"
+msgstr "set: ipset*"
+
+msgid "src_Set: Source ipset*"
+msgstr "src_Set：來源 ipset*"
+
+msgid "src_ip: Source IP"
+msgstr "src_ip：來源 IP"
+
+msgid "src_mac: Source MAC addr"
+msgstr "src_mac：來源 MAC 位址"
+
+msgid "src_net: Source (sub)net"
+msgstr "src_net：來源（子）網"
+
+msgid "src_port: Source Port"
+msgstr "src_port：來源埠"
+
+msgid "this device"
+msgstr "此裝置"
+
+msgid "this new zone"
+msgstr "此新區域"
+
+msgid "unlimited"
+msgstr "無限制"
+
+msgid "unspecified"
+msgstr "未指定"
+
+msgid "up to 65536 entries."
+msgstr "最多 65536 筆項目。"
+
+msgid "valid firewall mark"
+msgstr "有效的防火牆標記"

@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2009-06-10 03:41+0200\n"
-"PO-Revision-Date: 2026-12-29 14:08+0000\n"
+"PO-Revision-Date: 2026-12-31 01:51+0000\n"
 "Last-Translator: Marcus Gama <marcus.gama@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "openwrt/luci/pt_BR/>\n"
@@ -29,8 +29,8 @@ msgstr "%d Bit"
 
 msgid "%d device"
 msgid_plural "%d devices"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d dispositivo"
+msgstr[1] "%d dispositivos"
 
 msgid "%d invalid field(s)"
 msgstr "%d campo(s) inválido(s)"
@@ -65,7 +65,7 @@ msgstr ""
 "IPv6, respectivamente."
 
 msgid "%s down / %s up"
-msgstr ""
+msgstr "%s de download / %s de upload"
 
 msgid ""
 "%s is an independent project that aims to reduce latency of a connection "
@@ -77,7 +77,7 @@ msgstr ""
 "contornar nós intermediários."
 
 msgid "%s is not available on 6 GHz and has been replaced by %s."
-msgstr ""
+msgstr "%s não está disponível em 6 GHz e foi substituído por %s."
 
 msgid "%s is untagged in multiple VLANs!"
 msgstr "%s está sem etiqueta em múltiplas VLANs!"
@@ -86,7 +86,7 @@ msgid "%s means \"the address of the system running dnsmasq\"."
 msgstr "%s significa \"o endereço do sistema executando o dnsmasq\"."
 
 msgid "%s modem"
-msgstr ""
+msgstr "modem %s"
 
 msgid ""
 "%s services running on this device in the default VRF context (ie., not "
@@ -126,8 +126,8 @@ msgstr "(nenhuma interface conectada)"
 
 msgid "+ %d more"
 msgid_plural "+ %d more"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "+ %d mais"
+msgstr[1] "+ %d mais"
 
 msgctxt "Label indicating further amount of allowed ips"
 msgid "+ %d more"
@@ -863,7 +863,7 @@ msgid "Add device configuration…"
 msgstr "Adicione a configuração de um dispositivo…"
 
 msgid "Add execute permission to directories"
-msgstr ""
+msgstr "Adicionar permissão de execução a diretórios"
 
 msgid "Add instance"
 msgstr "Adicionar instância"
@@ -980,6 +980,11 @@ msgid ""
 "unauthenticated and can read and replace the Thread dataset, including the "
 "network key: firewall any other address to trusted hosts."
 msgstr ""
+"Endereço no qual a API REST fica em escuta; se não for definido, utiliza-se "
+"127.0.0.1. A API não exige autenticação e permite ler e substituir o "
+"conjunto de dados do Thread, incluindo a chave de rede; portanto, utilize um "
+"firewall para restringir o acesso a partir de qualquer outro endereço, "
+"permitindo apenas hosts confiáveis."
 
 msgid "Address to access local relay bridge"
 msgstr "Endereço para acessar a ponte por retransmissão local"
@@ -1069,7 +1074,7 @@ msgstr ""
 "Todos os alvos ARP devem estar acessíveis para considerar o link válido"
 
 msgid "All instances"
-msgstr ""
+msgstr "Todas as instâncias"
 
 msgid "All ports active"
 msgstr "Todas as portas ativas"
@@ -1117,7 +1122,7 @@ msgid "Allow all except listed"
 msgstr "Permitir todos, exceto listados"
 
 msgid "Allow browsing directories"
-msgstr ""
+msgstr "Permitir a navegação em diretórios"
 
 msgid "Allow client-to-client traffic"
 msgstr "Permitir tráfego entre os clientes"
@@ -1169,7 +1174,7 @@ msgid "Allowed maximum of connected clients"
 msgstr "Máximo permitido de clientes conectados"
 
 msgid "Allowed maximum of internal routes per client"
-msgstr ""
+msgstr "Máximo permitido de rotas internas por cliente"
 
 msgid "Allowed maximum of new connections"
 msgstr "Máximo permitido de novas conexões"
@@ -1327,6 +1332,8 @@ msgid ""
 "Ask the device to renew its lease now; the lease is forgotten if the device "
 "does not respond"
 msgstr ""
+"Solicite ao dispositivo que renove sua concessão agora; a concessão é "
+"descartada caso o dispositivo não responda"
 
 msgid "Assign VLAN %d as tagged on selected ports"
 msgstr "Atribuir VLAN %d como marcado nas portas selecionadas"
@@ -1402,7 +1409,7 @@ msgid "Auto"
 msgstr "Automático"
 
 msgid "Auto negotiation"
-msgstr "Autonegociação"
+msgstr "Negociação automática"
 
 msgctxt "footstrap"
 msgid "Auto-collapse"
@@ -1500,10 +1507,10 @@ msgid "Back to settings"
 msgstr "Voltar para configurações"
 
 msgid "Backbone network"
-msgstr ""
+msgstr "Rede de apoio"
 
 msgid "Backbone network is not configured"
-msgstr ""
+msgstr "A rede apoio não está configurada"
 
 msgctxt "footstrap"
 msgid "Background"
@@ -1674,7 +1681,7 @@ msgid "Bridge VLAN filtering dialog"
 msgstr "Diálogo de filtragem de VLAN da bridge"
 
 msgid "Bridge device"
-msgstr "Dispositivo ponte"
+msgstr "Dispositivo de ponte"
 
 msgid "Bridge port specific options"
 msgstr "Opções específicas da porta da ponte"
@@ -1689,16 +1696,16 @@ msgid "Bridge unit number"
 msgstr "Número da unidade da ponte"
 
 msgid "Brightness"
-msgstr ""
+msgstr "Brilho"
 
 msgid "Bring up empty bridge"
-msgstr "Suba uma ponte vazia"
+msgstr "Subir ponte vazia"
 
 msgid "Bring up on boot"
 msgstr "Iniciar na inicialização"
 
 msgid "Bring up the bridge interface even if no ports are attached"
-msgstr "Suba a interface da ponte ainda que não haja portas anexadas"
+msgstr "Sobe a interface da ponte ainda que não haja portas anexadas"
 
 msgid "Broadcast"
 msgstr "Broadcast"
@@ -1894,11 +1901,11 @@ msgid ""
 "Changes have been staged. Use \"Save & Apply\" or the \"Unsaved Changes\" "
 "indicator to apply them."
 msgstr ""
-"As alterações foram preparadas. Use \"Salvar e Aplicar\" ou o indicador de "
+"As alterações foram preparadas. Use \"Salvar & Aplicar\" ou o indicador de "
 "\"Alterações Não Salvas\" para aplicá-las."
 
 msgid "Changes the administrator password for accessing the device"
-msgstr ""
+msgstr "Altera a senha de administrador para acessar o dispositivo"
 
 msgid "Channel"
 msgstr "Canal"
@@ -1920,6 +1927,8 @@ msgid ""
 "Check that the DSL cable is plugged into this device and into the wall "
 "socket."
 msgstr ""
+"Verifique se o cabo DSL está conectado a este dispositivo e à tomada na "
+"parede."
 
 msgid "Check this option to delete the existing networks from this radio."
 msgstr "Marque esta opção para excluir as redes existentes deste rádio."
@@ -2181,13 +2190,13 @@ msgid "Connected"
 msgstr "Conectado"
 
 msgid "Connected for"
-msgstr ""
+msgstr "Conectado para"
 
 msgid "Connected on Hardware Interface"
 msgstr "Conectado na interface de hardware"
 
 msgid "Connecting"
-msgstr ""
+msgstr "Conectando"
 
 msgid "Connection attempt failed"
 msgstr "A tentativa de conexão falhou"
@@ -2259,10 +2268,10 @@ msgstr ""
 "mensagens <abbr title=\"Router Advertisement\">RA</abbr>."
 
 msgid "Controls the receive (RX) flow control"
-msgstr "Gerencia o controle de fluxo de recepção (RX)"
+msgstr "Gerenciar o controle de fluxo de recepção (RX)"
 
 msgid "Controls the transmission (TX) flow control"
-msgstr "Gerencia o controle de fluxo de transmissão (TX)"
+msgstr "Gerenciar o controle de fluxo de transmissão (TX)"
 
 msgctxt "footstrap"
 msgid "Could not process the image."
@@ -2360,7 +2369,7 @@ msgstr ""
 "Personalizado: usa opções diferentes (essas opções possuem o prefixo %s)."
 
 msgid "Customize permissions"
-msgstr ""
+msgstr "Personalizar permissões"
 
 msgid ""
 "Customizes the behaviour of the device <abbr title=\"Light Emitting "
@@ -2487,7 +2496,7 @@ msgid "DSL line mode"
 msgstr "Modo de linha DSL"
 
 msgid "DSLAM (%s)"
-msgstr ""
+msgstr "DSLAM (%s)"
 
 msgid "DTIM Interval"
 msgstr "Intervalo DTIM"
@@ -2522,7 +2531,7 @@ msgid "Default"
 msgstr "Padrão"
 
 msgid "Default DUID"
-msgstr "DUID Predefinido"
+msgstr "DUID predefinido"
 
 msgid "Default gateway"
 msgstr "Roteador Padrão"
@@ -2720,7 +2729,7 @@ msgid "Dir"
 msgstr "Dir"
 
 msgid "Directories"
-msgstr ""
+msgstr "Diretórios"
 
 msgid "Directory"
 msgstr "Diretório"
@@ -2836,7 +2845,7 @@ msgid "Disconnect"
 msgstr "Desconectar"
 
 msgid "Disconnected"
-msgstr ""
+msgstr "Desconectado"
 
 msgid "Disconnection attempt failed"
 msgstr "A tentativa de desconexão falhou"
@@ -2874,6 +2883,8 @@ msgid ""
 "Dnsmasq instance to which this DHCP server is bound. If unspecified, the "
 "section is valid for all dnsmasq instances."
 msgstr ""
+"Instância do dnsmasq à qual este servidor DHCP está vinculado. Se não for "
+"especificada, a seção aplica-se a todas as instâncias do dnsmasq."
 
 msgid ""
 "Dnsmasq instance to which this boot section is bound. If unspecified, the "
@@ -2997,7 +3008,7 @@ msgid "Download peer configuration file"
 msgstr "Baixar arquivo de configuração do par"
 
 msgid "Download speed in use"
-msgstr ""
+msgstr "Velocidade de download em uso"
 
 msgid "Downstream SNR offset"
 msgstr "Compensação SNR do downstream"
@@ -3176,7 +3187,7 @@ msgstr ""
 "clique em \"Salvar\" para recarregar a página."
 
 msgid "Edit the static lease of this device"
-msgstr ""
+msgstr "Edite a concessão estática deste dispositivo"
 
 msgid "Edit this network"
 msgstr "Editar esta rede"
@@ -3244,7 +3255,7 @@ msgid "Enable <abbr title=\"Spanning Tree Protocol\">STP</abbr>"
 msgstr "Ativar <abbr title=\"Spanning Tree Protocol\">STP</abbr>"
 
 msgid "Enable <abbr title=\"Stateless Address Auto Config\">SLAAC</abbr>"
-msgstr "Ative o <abbr title=\"Stateless Address Auto Config\">SLAAC</abbr>"
+msgstr "Ativar o <abbr title=\"Stateless Address Auto Config\">SLAAC</abbr>"
 
 msgid ""
 "Enable AP Isolation to isolate wireless clients connected to this Batman "
@@ -3254,7 +3265,7 @@ msgid ""
 "sure to enable additional wireless client isolation options ('isolate' and "
 "'bridge_isolate') for all associated wireless interfaces on all APs."
 msgstr ""
-"Ative o Isolamento de AP para isolar os clientes sem fio conectados a esta "
+"Ativa o Isolamento de AP para isolar os clientes sem fio conectados a esta "
 "VLAN Batman neste AP dos clientes sem fio conectados a esta mesma VLAN "
 "Batman em outros APs. Para isolar entre si todos os clientes sem fio "
 "conectados a esta VLAN Batman em todos os APs, certifique-se de ativar esta "
@@ -3272,13 +3283,13 @@ msgid "Enable HE.net dynamic endpoint update"
 msgstr "Ativar a atualização de ponto final dinâmico HE.net"
 
 msgid "Enable IPv6"
-msgstr "Ative o IPv6"
+msgstr "Ativar IPv6"
 
 msgid "Enable IPv6 negotiation"
-msgstr "Ative a negociação IPv6"
+msgstr "Ativar negociação IPv6"
 
 msgid "Enable IPv6 negotiation on the PPP link"
-msgstr "Ative a negociação IPv6 no enlace PPP"
+msgstr "Ativar negociação IPv6 no enlace PPP"
 
 msgid "Enable IPv6 segment routing"
 msgstr "Ativa o roteamento do segmento IPv6"
@@ -3287,10 +3298,10 @@ msgid "Enable Instance"
 msgstr "Ativar instância"
 
 msgid "Enable Jumbo Frame passthrough"
-msgstr "Ative o encaminhamento de quadros jumbos (Jumbo Frames)"
+msgstr "Ativar o encaminhamento de quadros jumbos (Jumbo Frames)"
 
 msgid "Enable MAC address learning"
-msgstr "Ative a aprendizagem de endereço MAC"
+msgstr "Ativar a aprendizagem de endereço MAC"
 
 msgid "Enable NTP client"
 msgstr "Ativar cliente NTP"
@@ -3305,13 +3316,13 @@ msgid "Enable Private PSK (PPSK)"
 msgstr "Habilitar PSK Privado (PPSK)"
 
 msgid "Enable Single DES"
-msgstr "Ative o DES Simples"
+msgstr "Ativar o DES Simples"
 
 msgid "Enable Static Key encryption mode (non-TLS)"
 msgstr "Ativar modo de encriptação por chave estática (não-TLS)"
 
 msgid "Enable TFTP server"
-msgstr "Ative o servidor TFTP"
+msgstr "Ativar o servidor TFTP"
 
 msgid "Enable TLS and assume client role"
 msgstr "Ativar TLS e assumir papel de cliente"
@@ -3320,13 +3331,13 @@ msgid "Enable TLS and assume server role"
 msgstr "Ativar TLS e assumir papel de servidor"
 
 msgid "Enable VLAN filtering"
-msgstr "Ative a filtragem VLAN"
+msgstr "Ativar a filtragem VLAN"
 
 msgid "Enable VLAN functionality"
-msgstr "Ative a funcionalidade VLAN"
+msgstr "Ativar a funcionalidade VLAN"
 
 msgid "Enable WPS pushbutton, requires WPA(2)-PSK/WPA3-SAE"
-msgstr "Ative o botão WPS. requer WPA(2)-PSK/WPA3-SAE"
+msgstr "Ativa o botão WPS. requer WPA(2)-PSK/WPA3-SAE"
 
 msgid "Enable Yggdrasil Jumper"
 msgstr "Habilitar Yggdrasil Jumper"
@@ -3352,25 +3363,25 @@ msgid "Enable key reinstallation (KRACK) countermeasures"
 msgstr "Ativar contramedidas contra reinstalação de chave (KRACK)"
 
 msgid "Enable learning and aging"
-msgstr "Ative o aprendizado e a obsolescência"
+msgstr "Ativar o aprendizado e a obsolescência"
 
 msgid "Enable management interface on <em>IP</em> <em>port</em>"
 msgstr "Ativar o interface de gestão em <em>IP</em> <em>porta</em>"
 
 msgid "Enable mirroring of incoming packets"
-msgstr "Ative o espelhamento dos pacotes da entrada"
+msgstr "Ativar o espelhamento dos pacotes da entrada"
 
 msgid "Enable mirroring of outgoing packets"
-msgstr "Ative o espelhamento dos pacotes da saída"
+msgstr "Ativar o espelhamento dos pacotes da saída"
 
 msgid "Enable multicast fast leave"
-msgstr "Ative a saída rápida do multicast"
+msgstr "Ativar a saída rápida do multicast"
 
 msgid "Enable multicast querier"
-msgstr "Ative o consultor multicast"
+msgstr "Ativar o consultor multicast"
 
 msgid "Enable multicast support"
-msgstr "Ative o suporte ao multicast"
+msgstr "Ativar o suporte ao multicast"
 
 msgid ""
 "Enable node info privacy so that only items specified in \"Node info\" are "
@@ -3383,7 +3394,7 @@ msgstr ""
 "incluídos."
 
 msgid "Enable or disable DHCPv4 services on this interface."
-msgstr "Ative ou desative os serviços DHCPv4 nesta interface."
+msgstr "Ativa ou desativa os serviços DHCPv4 nesta interface."
 
 msgid "Enable packet steering across CPUs. May help or hinder network speed."
 msgstr ""
@@ -3391,19 +3402,19 @@ msgstr ""
 "velocidade da rede."
 
 msgid "Enable promiscuous mode"
-msgstr "Ative o modo promíscuo"
+msgstr "Ativar modo promíscuo"
 
 msgid "Enable rx checksum"
-msgstr "Ative o checksum no rx"
+msgstr "Ativar o checksum no rx"
 
 msgid "Enable support for multicast traffic (optional)."
-msgstr "Ative o suporte para o tráfego multicast (opcional)."
+msgstr "Ativa o suporte para o tráfego multicast (opcional)."
 
 msgid "Enable the DF (Don't Fragment) flag of the encapsulating packets."
-msgstr "Ative o campo DF (Não Fragmentar) dos pacotes encapsulados."
+msgstr "Ativa o campo DF (Não Fragmentar) dos pacotes encapsulados."
 
 msgid "Enable the built-in single-instance TFTP server."
-msgstr "Ative o servidor TFTP integrado com única instância."
+msgstr "Ativa o servidor TFTP integrado com única instância."
 
 msgid "Enable this network"
 msgstr "Ative esta rede"
@@ -3414,10 +3425,10 @@ msgstr ""
 "reinicialização"
 
 msgid "Enable tx checksum"
-msgstr "Ative o checksum no tx"
+msgstr "Ativar o checksum no tx"
 
 msgid "Enable unicast flooding"
-msgstr "Ative a inundação unicast"
+msgstr "Ativar a inundação unicast"
 
 msgid "Enabled"
 msgstr "Ativado"
@@ -3537,10 +3548,10 @@ msgid "Ethernet Switch"
 msgstr "Switch Ethernet"
 
 msgid "Everyone"
-msgstr ""
+msgstr "Todos"
 
 msgid "Everyone: read/write"
-msgstr ""
+msgstr "Todos: leitura/escrita"
 
 msgid ""
 "Example: <code>100 dns.example.com 2001:db8::53,192.168.1.53 alpn=doq "
@@ -3556,7 +3567,7 @@ msgid "Exclude interfaces"
 msgstr "Excluir interfaces"
 
 msgid "Execute"
-msgstr ""
+msgstr "Executar"
 
 msgid "Execute shell cmd after routes are added"
 msgstr "Executar o comando shell após as rotas serem adicionadas"
@@ -3626,9 +3637,13 @@ msgstr "Esperando uma sugestão hexadecimal da atribuição"
 
 msgid "Expecting a preset or \"file/directory\" octal pair (e.g. 0640/0750)"
 msgstr ""
+"Espera-se um par de valores octais para \"arquivo/diretório\" (por exemplo, "
+"0640/0750)"
 
 msgid "Expecting a preset or octal permission mask (e.g. 0640)"
 msgstr ""
+"Espera-se uma máscara de permissão predefinida ou em formato octal (por "
+"exemplo, 0640)"
 
 msgid "Expecting a valid MAC address, optionally including wildcards"
 msgstr "Esperando um endereço MAC válido, incluindo opcionais coringas"
@@ -3724,7 +3739,7 @@ msgid "FT protocol"
 msgstr "Protocolo FT"
 
 msgid "FT roam"
-msgstr ""
+msgstr "Roaming FT"
 
 msgid "FTP"
 msgstr "FTP"
@@ -3759,7 +3774,7 @@ msgid "Failed to fetch key"
 msgstr "Falha ao obter a chave"
 
 msgid "Failed to generate the mount configuration"
-msgstr ""
+msgstr "Falha ao gerar a configuração de montagem"
 
 msgid "Failed to get modem information"
 msgstr "Houve uma falha ao obter as informações do modem"
@@ -4008,15 +4023,17 @@ msgid "Force use of NAT-T"
 msgstr "Impor o uso de NAT-T"
 
 msgid "Forget addresses"
-msgstr ""
+msgstr "Esquecer endereços"
 
 msgid "Forget lease"
-msgstr ""
+msgstr "Esquecer concessão"
 
 msgid ""
 "Forget the addresses the device has registered; it registers them again if "
 "it still uses them"
 msgstr ""
+"Esqueça os endereços que o dispositivo registrou; ele os registra novamente "
+"se ainda os utiliza"
 
 msgid "Form token mismatch"
 msgstr "Chave eletrônica do formulário não casa"
@@ -4350,7 +4367,7 @@ msgid "Green"
 msgstr "Verde"
 
 msgid "Group"
-msgstr ""
+msgstr "Grupo"
 
 msgid "Group Based Policy (VXLAN-GBP) extension"
 msgstr "Extensão de Política Baseada em Grupo (VXLAN-GBP)"
@@ -4359,7 +4376,7 @@ msgid "Group Password"
 msgstr "Senha do Grupo"
 
 msgid "Group only"
-msgstr ""
+msgstr "Apenas o grupo"
 
 msgid "Guest"
 msgstr "Convidado"
@@ -4432,6 +4449,9 @@ msgid ""
 "empty: the network is formed or joined from the OpenThread application "
 "instead."
 msgstr ""
+"Conjunto de dados operacionais ativos, codificado em hexadecimal, "
+"consolidado na inicialização. Geralmente deixado vazio: a rede é formada ou "
+"acessada a partir do próprio aplicativo OpenThread."
 
 msgid "Hexdata is automatically en/decoded on save and load"
 msgstr ""
@@ -4516,7 +4536,7 @@ msgid "How long (in milliseconds) the LED should be on"
 msgstr "Quanto tempo (em milissegundos) o LED deve ficar aceso"
 
 msgid "How otbr-agent reaches the 802.15.4 radio."
-msgstr ""
+msgstr "Como o otbr-agent acessa o rádio 802.15.4."
 
 msgid "Human-readable counters"
 msgstr "Contadores legíveis"
@@ -4898,6 +4918,10 @@ msgid ""
 "is absent or is an IP, the watchdog will not check this peer regardless of "
 "whether this flag is checked."
 msgstr ""
+"Se não estiver marcado, o mecanismo de monitoramento ignora a verificação "
+"deste par. Quando o campo \"Endpoint Host\" estiver ausente ou contiver um "
+"endereço IP, o mecanismo de monitoramento não verificará este par, "
+"independentemente de esta opção estar marcada ou não."
 
 msgid ""
 "If your physical memory is insufficient unused data can be temporarily "
@@ -5518,7 +5542,7 @@ msgid "Leave empty to use the current WAN address"
 msgstr "Deixe vazio para usar o endereço WAN atual"
 
 msgid "Leave empty to use the maximum brightness supported by the LED."
-msgstr ""
+msgstr "Deixe em branco para usar o brilho máximo suportado pelo LED."
 
 msgid "Leave unchanged (stored on modem)"
 msgstr "Manter inalterado (armazenado no modem)"
@@ -6331,7 +6355,7 @@ msgid "Multi To Unicast"
 msgstr "Multi para Unicast"
 
 msgid "Multi-Path TCP"
-msgstr "TCP de Múltiplos Caminhos"
+msgstr "TCP de múltiplos caminhos"
 
 msgid "Multicast"
 msgstr "Multicast"
@@ -6415,6 +6439,7 @@ msgstr ""
 
 msgid "Name of the network device otbr-agent creates for the Thread interface."
 msgstr ""
+"Nome do dispositivo de rede que o otbr-agent cria para a interface Thread."
 
 msgid "Name of the new network"
 msgstr "Nome da nova rede"
@@ -6587,7 +6612,7 @@ msgid "No WireGuard interfaces configured."
 msgstr "Nenhuma interface WireGuard foi configurada."
 
 msgid "No access"
-msgstr ""
+msgstr "Sem acesso"
 
 msgid "No active leases found"
 msgstr "Nenhuma concessão ativa encontrada"
@@ -6727,7 +6752,7 @@ msgid "Noise"
 msgstr "Ruído"
 
 msgid "Noise margin"
-msgstr ""
+msgstr "Margem de ruído"
 
 msgid "Noise:"
 msgstr "Ruído:"
@@ -6922,7 +6947,7 @@ msgid "On-link"
 msgstr "Rota em enlace"
 
 msgid "On-mesh prefixes"
-msgstr ""
+msgstr "Prefixos na malha"
 
 msgid "On: use instance specific hosts file only"
 msgstr "Ativado: usar apenas o arquivo de hosts específico da instância"
@@ -6965,6 +6990,7 @@ msgstr ""
 
 msgid "Only forget leases of devices which are gone."
 msgstr ""
+"Remova apenas as concessões de dispositivos que não estão mais presentes."
 
 msgid "Only interfaces using this table (via override) will use this route."
 msgstr ""
@@ -7011,8 +7037,8 @@ msgid ""
 "configured and active, otherwise disable <abbr title=\"Neighbour Discovery "
 "Protocol\">NDP</abbr> proxying."
 msgstr ""
-"Opere no modo de <em>distribuição</em> caso uma interface master esteja "
-"configurada e ativa, caso contrário desative o proxy <abbr title=\"Neighbour "
+"Opera no modo de <em>distribuição</em> caso uma interface master esteja "
+"configurada e ativa, caso contrário desativa o proxy <abbr title=\"Neighbour "
 "Discovery Protocol\">NDP</abbr>."
 
 msgid ""
@@ -7026,8 +7052,8 @@ msgid ""
 "Operate in <em>relay mode</em> if an upstream IPv6 prefix is present, "
 "otherwise disable service."
 msgstr ""
-"Opere no modo <em>distribuição</em>, caso um prefixo \"IPv6 upstream\" "
-"esteja presente, caso contrário, desative o serviço."
+"Opera no modo <em>distribuição</em>, caso um prefixo \"IPv6 upstream\" "
+"esteja presente, caso contrário, desativa o serviço."
 
 msgid "Operating Channel Validation"
 msgstr "Validação de canal operacional"
@@ -7036,7 +7062,7 @@ msgid "Operating frequency"
 msgstr "Frequência de operação"
 
 msgid "Operational dataset"
-msgstr ""
+msgstr "Conjunto de dados operacionais"
 
 msgid "Operator"
 msgstr "Operador"
@@ -7155,6 +7181,9 @@ msgid ""
 "Optional. Periodically checks peer domain names and automatically updates "
 "their endpoints when the resolved IP addresses change."
 msgstr ""
+"Opcional. Verifica periodicamente os nomes de domínio de pares e atualiza "
+"automaticamente seus endpoints quando os endereços IP resolvidos são "
+"alterados."
 
 msgid "Optional. Port of peer."
 msgstr "Opcional. Porta do parceiro."
@@ -7187,6 +7216,8 @@ msgstr ""
 msgid ""
 "Optional. The interval between watchdog checks in seconds. Defaults to 60."
 msgstr ""
+"Opcional. O intervalo entre as verificações do watchdog, em segundos. O "
+"valor padrão é 60."
 
 msgid "Optional. UDP port used for outgoing and incoming packets."
 msgstr "Opcional. Porta UDP usada para pacotes saintes ou entrantes."
@@ -7222,10 +7253,10 @@ msgid "Other:"
 msgstr "Outros:"
 
 msgid "Others"
-msgstr ""
+msgstr "Outros"
 
 msgid "Others only"
-msgstr ""
+msgstr "Apenas outros"
 
 msgid "Out"
 msgstr "Saída"
@@ -7306,22 +7337,22 @@ msgid "Owner"
 msgstr "Proprietário"
 
 msgid "Owner & group"
-msgstr ""
+msgstr "Proprietário e grupo"
 
 msgid "Owner & group: read/write"
-msgstr ""
+msgstr "Proprietário e grupo: leitura/escrita"
 
 msgid "Owner & group: read/write, others: read-only"
-msgstr ""
+msgstr "Proprietário e grupo: leitura/escrita; outros: apenas leitura"
 
 msgid "Owner only"
-msgstr ""
+msgstr "Somente o proprietário"
 
 msgid "Owner only: read/write"
-msgstr ""
+msgstr "Somente o proprietário: leitura/escrita"
 
 msgid "Owner: read/write, others: read-only"
-msgstr ""
+msgstr "Proprietário: leitura/escrita, outros: somente leitura"
 
 msgid "P2P Client"
 msgstr "Cliente P2P"
@@ -7467,7 +7498,7 @@ msgid "Password2"
 msgstr "Senha2"
 
 msgid "Passwords do not match."
-msgstr ""
+msgstr "As senhas não coincidem."
 
 msgid ""
 "Paste content of a file, or a URL to a key file, or drag and drop here to "
@@ -7777,7 +7808,7 @@ msgid "Prefix suppressor"
 msgstr "Supressor de prefixos"
 
 msgid "Prefixes announced to the Thread network."
-msgstr ""
+msgstr "Prefixos anunciados para a rede Thread."
 
 msgctxt "prepend a tag with ! to invert their meaning"
 msgid ""
@@ -7910,7 +7941,7 @@ msgstr ""
 "para todas as interfaces"
 
 msgid "Provider"
-msgstr ""
+msgstr "Provedor"
 
 msgid "Proxy"
 msgstr "Proxy"
@@ -8061,10 +8092,10 @@ msgid "RADIUS VLAN Tagged Interface"
 msgstr "Interface com tags VLAN RADIUS"
 
 msgid "REST API address"
-msgstr ""
+msgstr "Endereço da API REST"
 
 msgid "REST API port"
-msgstr ""
+msgstr "Porta da API REST"
 
 msgid "RFC3947 NAT-T mode"
 msgstr "Modo NAT-T (RFC3947)"
@@ -8095,10 +8126,10 @@ msgstr ""
 "todos os clientes são compatíveis."
 
 msgid "Radio URL"
-msgstr ""
+msgstr "URL da rádio"
 
 msgid "Radio URL is not configured"
-msgstr ""
+msgstr "A URL da rádio não está configurada"
 
 msgctxt "nft nat flag random"
 msgid "Randomize source port mapping"
@@ -8119,7 +8150,7 @@ msgstr ""
 "provedor requeira isso"
 
 msgid "Read"
-msgstr ""
+msgstr "Leitura"
 
 msgid "Read %s to configure the DHCP server."
 msgstr "Leia %s para configurar o servidor DHCP."
@@ -8384,7 +8415,7 @@ msgid "Renegotiate data chan. key after seconds"
 msgstr "Renegociar chave do canal de dados após n segundos"
 
 msgid "Renew lease"
-msgstr ""
+msgstr "Renovar concessão"
 
 msgid "Replace wireless configuration"
 msgstr "Substituir configuração Wi-Fi"
@@ -8680,7 +8711,7 @@ msgid ""
 "<em>TFTP server root</em> turn on the TFTP server and serve files from "
 "<em>TFTP server root</em>."
 msgstr ""
-"Diretório raiz para os arquivos atendidos através do TFTP. <em>Ative o "
+"Diretório raiz para os arquivos atendidos através do TFTP. <em>Ativar o "
 "servidor TFTP</em> e <em>A raiz do servidor TFTP</em> ativa o servidor TFTP "
 "e serve os arquivos a partir da <em>raiz do servidor TFTP</em>."
 
@@ -9629,7 +9660,7 @@ msgid "State"
 msgstr "Estado"
 
 msgid "Static"
-msgstr ""
+msgstr "Estático"
 
 msgid "Static (kernel: none)"
 msgstr "Estático (kernel: none)"
@@ -9809,7 +9840,7 @@ msgid "System log buffer size"
 msgstr "Tamanho do buffer de registro do sistema"
 
 msgid "System log size"
-msgstr ""
+msgstr "Tamanho do log do sistema"
 
 msgid "System running in recovery (initramfs) mode."
 msgstr "Sistema funcionando em modo de recuperação (initramfs)."
@@ -9893,11 +9924,11 @@ msgstr "Alvo"
 
 msgctxt "Route target"
 msgid "Target"
-msgstr ""
+msgstr "Alvo"
 
 msgctxt "iptables jump"
 msgid "Target"
-msgstr ""
+msgstr "Alvo"
 
 msgid "Target Platform"
 msgstr "Plataforma alvo"
@@ -10181,6 +10212,8 @@ msgstr ""
 
 msgid "The device does not support being asked to renew; forget the lease"
 msgstr ""
+"O dispositivo não oferece suporte a solicitações de renovação; descarte a "
+"concessão"
 
 msgid ""
 "The device file of the memory or partition (<abbr title=\"for example\">e.g."
@@ -10193,6 +10226,8 @@ msgid ""
 "The device has been asked to renew its lease; forget the lease without "
 "waiting for it"
 msgstr ""
+"Foi solicitado ao dispositivo que renovasse sua concessão; desconsidere a "
+"concessão sem aguardar por ela"
 
 msgid "The device name \"%s\" is already taken"
 msgstr "O nome do dispositivo \"%s\" já está em uso"
@@ -10311,6 +10346,10 @@ msgid ""
 "using the address until it renews its lease, which can cause address "
 "conflicts."
 msgstr ""
+"A concessão é imediatamente descartada, e o endereço pode ser atribuído a "
+"outro dispositivo. O dispositivo em questão não é notificado: caso ainda "
+"esteja conectado, ele continuará utilizando o endereço até o momento de "
+"renovar sua concessão, o que pode causar conflitos de endereçamento."
 
 msgid ""
 "The length of the IPv4 prefix in bits, the remainder is used in the IPv6 "
@@ -10364,7 +10403,7 @@ msgstr ""
 "title=\"Anúncio do roteador\">RA</abbr>. O máximo são 255 saltos."
 
 msgid "The modem is negotiating with the provider side."
-msgstr ""
+msgstr "O modem está negociando com o lado do provedor."
 
 msgid "The netfilter components below are only regarded when running fw4."
 msgstr ""
@@ -10394,6 +10433,8 @@ msgid ""
 "The network whose interface carries mDNS, TREL and border routing for the "
 "Thread mesh; usually the LAN."
 msgstr ""
+"A rede cuja interface transporta mDNS, TREL e roteamento de borda para a "
+"rede mesh Thread; geralmente a LAN."
 
 msgid "The peer key fingerprint"
 msgstr "A impressão digital da chave do par"
@@ -10474,6 +10515,9 @@ msgid ""
 "The shortest prefix length (largest prefix) that is delegated to a client. A "
 "client which requests a shorter prefix length gets a prefix of this length."
 msgstr ""
+"O menor comprimento de prefixo (o maior prefixo) que é delegado a um "
+"cliente. Um cliente que solicita um comprimento de prefixo menor recebe um "
+"prefixo com esse comprimento."
 
 msgid "The submitted security token is invalid or already expired!"
 msgstr "A chave eletrônica enviada é inválida ou já expirou!"
@@ -10622,13 +10666,13 @@ msgstr ""
 "navegadores."
 
 msgid "This device"
-msgstr ""
+msgstr "Este dispositivo"
 
 msgid "This does not look like a valid PEM file"
 msgstr "Isso não se parece com um arquivo PEM válido"
 
 msgid "This encryption mode is not allowed on 6 GHz."
-msgstr ""
+msgstr "Este modo de criptografia não é permitido na faixa de 6 GHz."
 
 msgid ""
 "This identifier is randomly generated the first time the device is booted."
@@ -10732,7 +10776,7 @@ msgid "This key is protected and cannot be deleted."
 msgstr "Esta chave está protegida e não pode ser excluída."
 
 msgid "This lease is static, but its configuration was not found"
-msgstr ""
+msgstr "Esta concessão é estática, mas sua configuração não foi encontrada"
 
 msgid ""
 "This list gives an overview over currently running system processes and "
@@ -10796,16 +10840,16 @@ msgid "This theme is not translated on this router yet."
 msgstr "Este tema ainda não foi traduzido neste roteador."
 
 msgid "Thread"
-msgstr ""
+msgstr "Thread"
 
 msgid "Thread Radio"
-msgstr ""
+msgstr "Rádio Thread"
 
 msgid "Thread network device"
-msgstr ""
+msgstr "Dispositivo de rede Thread"
 
 msgid "Thread network device is not configured"
-msgstr ""
+msgstr "O dispositivo de rede Thread não está configurado"
 
 msgid "Throughput Override"
 msgstr "Substituição de taxa de transferência"
@@ -11076,7 +11120,7 @@ msgid "Unable to determine external IP address"
 msgstr "Não foi possível determinar o endereço IP externo"
 
 msgid "Unable to determine the backbone network device"
-msgstr ""
+msgstr "Não foi possível determinar o dispositivo da rede de backbone"
 
 msgid "Unable to determine upstream interface"
 msgstr "Não foi possível determinar a interface com a rede externa"
@@ -11094,10 +11138,10 @@ msgid "Unable to obtain mount information"
 msgstr "Não é possível obter informações sobre a montagem"
 
 msgid "Unable to reach the otbr ubus object"
-msgstr ""
+msgstr "Não foi possível acessar o objeto ubus do OTBR"
 
 msgid "Unable to remove the lease: %s"
-msgstr ""
+msgstr "Não foi possível remover a concessão: %s"
 
 msgid "Unable to reset ip6tables counters: %s"
 msgstr "Não foi possível zerar os contadores ip6tables: %s"
@@ -11250,7 +11294,7 @@ msgid "Upload request failed: %s"
 msgstr "A Solicitação de envio falhou: %s"
 
 msgid "Upload speed in use"
-msgstr ""
+msgstr "Velocidade de upload em uso"
 
 msgid "Uploading file…"
 msgstr "Enviando arquivo…"
@@ -11357,6 +11401,8 @@ msgstr "Usar gateway padrão"
 
 msgid "Use digits only. With a leading zero, use octal digits (0-7)."
 msgstr ""
+"Use apenas dígitos. Se houver um zero à esquerda, utilize dígitos octais (0-"
+"7)."
 
 msgid "Use gateway metric"
 msgstr "Usar métrica do gateway"
@@ -11580,7 +11626,7 @@ msgid "Vendor Class to send when requesting DHCP"
 msgstr "Classe do fabricante para enviar quando requisitar o DHCP"
 
 msgid "Verbose logging"
-msgstr ""
+msgstr "Registro detalhado"
 
 msgid "Verdict map: <var>%h</var> is"
 msgstr "Mapa de veredito: <var>%h</var> é"
@@ -11676,10 +11722,10 @@ msgstr ""
 "reinicialização!"
 
 msgid "Watchdog"
-msgstr ""
+msgstr "Watchdog"
 
 msgid "Watchdog Interval"
-msgstr ""
+msgstr "Intervalo do watchdog"
 
 msgid "Weak"
 msgstr "Fraco"
@@ -11861,7 +11907,7 @@ msgstr ""
 "de acesso."
 
 msgid "Write"
-msgstr ""
+msgstr "Escrita"
 
 msgid "Write log to file"
 msgstr "Escrever registo no arquivo"
@@ -12021,7 +12067,7 @@ msgid "day"
 msgstr "dia"
 
 msgid "directories not browsable"
-msgstr ""
+msgstr "diretórios não navegáveis"
 
 msgid "disable"
 msgstr "desativar"
@@ -12070,7 +12116,7 @@ msgid "every %ds"
 msgstr "a cada %ds"
 
 msgid "execute-only"
-msgstr ""
+msgstr "apenas execução"
 
 msgid "expired"
 msgstr "expirado"
@@ -12098,7 +12144,7 @@ msgid "goto"
 msgstr "ir para"
 
 msgid "group"
-msgstr ""
+msgstr "grupo"
 
 msgid "half-duplex"
 msgstr "half-duplex"
@@ -12145,11 +12191,17 @@ msgid ""
 "kiB: Sets maximum log buffer size independently of maximum log file size; "
 "default is the same maximum as for the log file size"
 msgstr ""
+"kiB: Define o tamanho máximo do buffer de log, independentemente do tamanho "
+"máximo do arquivo de log; o padrão é o mesmo valor máximo definido para o "
+"tamanho do arquivo de log"
 
 msgid ""
 "kiB: Sets maximum log file and maximum log buffer size, unless maximum log "
 "buffer size is specified separately"
 msgstr ""
+"kiB: Define o tamanho máximo do arquivo de log e o tamanho máximo do buffer "
+"de log, a menos que o tamanho máximo do buffer de log seja especificado "
+"separadamente"
 
 msgid "known"
 msgstr "Conhecido"
@@ -12244,7 +12296,7 @@ msgid "other config (O)"
 msgstr "outra configuração (O)"
 
 msgid "others"
-msgstr ""
+msgstr "outros"
 
 msgid "output"
 msgstr "saída"
@@ -12279,16 +12331,16 @@ msgid "randomly generated"
 msgstr "gerado aleatoriamente"
 
 msgid "read-only"
-msgstr ""
+msgstr "somente leitura"
 
 msgid "read/execute"
-msgstr ""
+msgstr "leitura/execução"
 
 msgid "read/write"
-msgstr ""
+msgstr "leitura/escrita"
 
 msgid "read/write/execute"
-msgstr ""
+msgstr "leitura/escrita/execução"
 
 msgid ""
 "reduces overhead by collecting and aggregating originator messages in a "
@@ -12422,7 +12474,7 @@ msgid "valid IPv4 address"
 msgstr "endereço IPv4 válido"
 
 msgid "valid IPv4 address or address with prefix length"
-msgstr ""
+msgstr "endereço IPv4 válido ou endereço com comprimento de prefixo"
 
 msgid "valid IPv4 address or network"
 msgstr "endereço ou rede IPv4 válido"
@@ -12434,7 +12486,7 @@ msgid "valid IPv4 address:port"
 msgstr "endereço IPv4 válido: porta"
 
 msgid "valid IPv4 netmask"
-msgstr ""
+msgstr "máscara de rede IPv4 válida"
 
 msgid "valid IPv4 network"
 msgstr "rede IPv4 válida"
@@ -12587,10 +12639,10 @@ msgid "whitespace"
 msgstr "espaço em branco"
 
 msgid "write-only"
-msgstr ""
+msgstr "somente escrita"
 
 msgid "write/execute"
-msgstr ""
+msgstr "escrita/execução"
 
 msgid "yes"
 msgstr "sim"
