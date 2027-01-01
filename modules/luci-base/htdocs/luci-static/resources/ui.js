@@ -714,7 +714,21 @@ const UICheckbox = UIElement.extend(/** @lends LuCI.ui.Checkbox.prototype */ {
 		this.node = frameEl;
 
 		const input = frameEl.querySelector('input[type="checkbox"]');
+		const validate = this.options.validate;
+		const checkbox = this;
+
+		/* The validator reads the value of the input, which is the enabled
+		   value in either state, so pass the actual value to the validation
+		   functions instead. Only use the wrapped ones for setting up the
+		   validator and keep the options unchanged. */
+		const wrap = (fn) => (typeof(fn) == 'function')
+			? function(value, ...args) { return fn.call(this, checkbox.getValue(), ...args); }
+			: fn;
+
+		this.options.validate = Array.isArray(validate) ? validate.map(wrap) : wrap(validate);
 		this.setUpdateEvents(input, 'click', 'blur');
+		this.options.validate = validate;
+
 		this.setChangeEvents(input, 'change');
 
 		dom.bindClassInstance(frameEl, this);
