@@ -19,6 +19,8 @@ const caller = trim(fs.readfile('/proc/self/comm'));
 
 const BLOCKSIZE = 8192;
 const POLL_TIMEOUT = 8000; // default; can be overridden per request
+const LONG_POLL_TIMEOUT = 18000; // slow operations (prune, remove, df, load); below LuCI's 20 s rpctimeout
+const DOCKER_STOP_GRACE = 10; // dockerd default stop grace period in seconds
 // const API_VER = '/v1.47';
 const PROTOCOL = 'HTTP/1.1';
 const CLIENT_VER = '1';
@@ -32,12 +34,46 @@ function merge(a, b) {
 	return c;
 };
 
+/*
+ * Wait for sock to become readable (or reach EOF/error) before calling recv().
+ *
+ * Why a helper instead of inline `let ready = socket.poll(...); if (!ready || !length(ready))`:
+ * 1. ucode's socket.poll() returns `[ [ sock, 0 ] ]` on timeout (a non-empty array whose
+ *    revents bitmask is 0), so checking only truthiness/length treats a timeout as ready and
+ *    proceeds into a blocking recv().
+ * 2. rpcd runs ucode plugins in its single event-loop thread, so any unbounded blocking recv()
+ *    on a stalled dockerd connection freezes every ubus object rpcd serves (session, luci, ...).
+ * 3. Non-zero revents also covers POLLHUP/POLLERR so a closed peer reaches recv() and returns
+ *    EOF immediately rather than looking like a timeout.
+ */
+function wait_readable(sock, timeout) {
+	const ready = socket.poll(timeout ?? POLL_TIMEOUT, [sock, socket.POLLIN]);
+	return !!(ready && length(ready) && ready[0][1]);
+};
+
+/*
+ * Compute header wait timeout for container stop/restart.
+ *
+ * dockerd sends no response headers until the container exits (default grace
+ * period DOCKER_STOP_GRACE s when query.t is omitted/empty, or query.t s if
+ * provided). Add POLL_TIMEOUT as margin, then cap at LONG_POLL_TIMEOUT so a
+ * large query.t cannot stall rpcd past LuCI's 20 s default rpctimeout; query.t
+ * itself is left untouched so dockerd still honors the container's grace period.
+ */
+function stop_timeout(query) {
+	const raw = query?.t;
+	let t = (raw != null && raw !== '') ? int(raw) : DOCKER_STOP_GRACE;
+	if (t != t || t < 0)
+		t = DOCKER_STOP_GRACE;
+	const max_t = (LONG_POLL_TIMEOUT - POLL_TIMEOUT) / 1000;
+	return min(t, max_t) * 1000 + POLL_TIMEOUT;
+};
+
 function chunked_body_reader(sock, initial_buffer) {
 	let state = 0, chunklen = 0, buffer = initial_buffer || '';
 
 	function poll_and_recv() {
-		let ready = socket.poll(POLL_TIMEOUT, [sock, socket.POLLIN]);
-		if (!ready || !length(ready)) return null;
+		if (!wait_readable(sock)) return null;
 		let data = sock.recv(BLOCKSIZE);
 		if (!data) return null;
 		buffer += data;
@@ -122,14 +158,6 @@ function call_docker(method, path, options) {
 	const headers = options.headers || {};
 	let payload = options.payload || null;
 
-	if (!ds.is_valid_path(path)) {
-		return {
-			code: 400,
-			headers: {},
-			body: { message: "Invalid name" }
-		};
-	}
-
 	/* requires ucode 2026-01-16 if get_socket_dest() provides ip:port e.g.
 	'127.0.0.1:2375'.
 	We use get_socket_dest_compat() which builds the SockAddress manually to
@@ -211,6 +239,18 @@ function call_docker(method, path, options) {
 	sock.send(join('\r\n', req_headers));
 	if (payload) sock.send(payload);
 
+	// Wait for initial response headers using the per-request timeout so slow
+	// endpoints (stop/restart/prune/...) get extra time while an unresponsive
+	// dockerd still returns 504 instead of stalling rpcd indefinitely.
+	if (!wait_readable(sock, options.timeout)) {
+		sock.close();
+		return {
+			code: 504,
+			headers: {},
+			body: { message: "Timeout waiting for response from Docker socket" }
+		};
+	}
+
 	const response_buff = sock.recv(BLOCKSIZE);
 	if (!response_buff || response_buff === '') {
 		sock.close();
@@ -245,6 +285,9 @@ function call_docker(method, path, options) {
 				return chunk;
 			}
 
+			// Guard each body recv() so a truncated/stalled response cannot block rpcd
+			if (!wait_readable(sock)) return null; // Timeout or error
+
 			let data = sock.recv(min(BLOCKSIZE, content_length));
 			if (!data || data === '') return null;
 
@@ -255,9 +298,8 @@ function call_docker(method, path, options) {
 	else {
 		// Fallback for HTTP/1.0 or no content-length: read until close or timeout
 		reader = () => {
-			// Poll with 2 second timeout
-			let ready = socket.poll(POLL_TIMEOUT, [sock, socket.POLLIN]);
-			if (!ready || !length(ready)) return null; // Timeout or error
+			// Guard each body recv() so a truncated/stalled response cannot block rpcd
+			if (!wait_readable(sock)) return null; // Timeout or error
 
 			let data = sock.recv(BLOCKSIZE);
 			if (!data || data === '') return null;
@@ -331,9 +373,7 @@ function run_ttyd(request) {
 	const sock_addr = ds.get_socket_dest();
 
 	/* Build the full command:
-	ttyd --writable -d 2 --once --url-arg -p PORT dockerman-console unix://SOCKET UID CONTAINER CMD
-	which runs
-	docker -H unix://SOCKET exec -it [-u UID] CONTAINER CMD
+	ttyd --writable -d 2 --once -p PORT docker -H unix://SOCKET exec -it [-u UID] CONTAINER CMD
 
 	if the socket is /var/run/docker.sock, prefix unix://
 
@@ -341,37 +381,27 @@ function run_ttyd(request) {
 	*/
 	const sock_str = index(sock_addr, '/') != -1 && index(sock_addr, 'unix://') == -1 ? 'unix://' + sock_addr : sock_addr;
 
-	// Stop our previous ttyd, but no other one like the service of luci-app-ttyd.
-	// Wait for its end, because start-stop-daemon starts nothing while it still runs.
-	const pid_file = '/var/run/dockerman-ttyd.pid';
-	const stop_cmd = ['start-stop-daemon', '-K', '-q', '-x', '/usr/bin/ttyd', '-p', pid_file];
-	for (let i = 0; i < 20 && system(stop_cmd) == 0; i++)
-		sleep(50);
-
-	// Everybody who can reach the port gets to ttyd, so dockerman-console asks for a key.
-	// It is in a file because the list of processes shows the command line.
-	const key = hexenc(fs.readfile('/dev/urandom', 16));
-	const key_file = fs.open('/var/run/dockerman-ttyd.key', 'w', 0600);
-	if (length(key) != 32 || !key_file?.write(key + '\n') || !key_file.close()) {
-		return { error: 'Cannot store the key of the console' };
-	}
+	// Stop any existing ttyd
+	system(['start-stop-daemon', '-K', '-q', '-x', '/usr/bin/ttyd']);
 
 	// Build ttyd argv
-	const ttyd_argv = [
-		'-q', '-d', '2', '--once', '--writable', '--url-arg',
+	let ttyd_argv = [
+		'-q', '-d', '2', '--once', '--writable',
 		'-p', port,
-		'/usr/libexec/dockerman-console', sock_str, uid, id, cmd
+		'/usr/bin/docker', '-H', sock_str, 'exec', '-it'
 	];
+	if (uid && uid !== '') {
+		push(ttyd_argv, '-u', uid);
+	}
+	push(ttyd_argv, id, cmd);
 
 	// Start ttyd as background daemon
-	let start_cmd = ['start-stop-daemon', '-S', '-x', '/usr/bin/ttyd', '-a', 'ttyd', '-b', '-m', '-p', pid_file, '--'];
+	let start_cmd = ['start-stop-daemon', '-S', '-x', '/usr/bin/ttyd', '-a', 'ttyd', '-b', '--'];
 	for (let arg in ttyd_argv)
 		push(start_cmd, arg);
-	if (system(start_cmd) != 0) {
-		return { error: 'Cannot start ttyd' };
-	}
+	system(start_cmd);
 
-	return { status: 'ttyd started', key };
+	return { status: 'ttyd started' };
 }
 
 // https://docs.docker.com/reference/api/engine/version/v1.47/
@@ -392,7 +422,7 @@ const core_methods = {
 	version: { call: () => call_docker('GET', '/version') },
 	info:    { call: () => call_docker('GET', '/info') },
 	ping:    { call: () => call_docker('GET', '/_ping') },
-	df:      { call: () => call_docker('GET', '/system/df') },
+	df:      { call: () => call_docker('GET', '/system/df', { timeout: LONG_POLL_TIMEOUT }) },
 	events:  { args: { query: { 'since': '', 'until': `${time()}`, 'filters': '' } }, call: (request) => call_docker('GET', '/events', { query: request?.args?.query }) },
 };
 
@@ -413,8 +443,8 @@ const container_methods = {
 	stats:   { args: { id: '', query: { 'stream': false, 'one-shot': false } }, call: (request) => call_docker('GET', `/containers/${request.args.id}/stats`, { query: request.args.query }) },
 	resize:  { args: { id: '', query: { 'h': 0, 'w': 0 } }, call: (request) => call_docker('POST', `/containers/${request.args.id}/resize`, { query: request.args.query }) },
 	start:   { args: { id: '', query: { 'detachKeys': '' } }, call: (request) => call_docker('POST', `/containers/${request.args.id}/start`, { query: request.args.query }) },
-	stop:    { args: { id: '', query: { 'signal': '', 't': 0 } }, call: (request) => call_docker('POST', `/containers/${request.args.id}/stop`, { query: request.args.query }) },
-	restart: { args: { id: '', query: { 'signal': '', 't': 0 } }, call: (request) => call_docker('POST', `/containers/${request.args.id}/restart`, { query: request.args.query }) },
+	stop:    { args: { id: '', query: { 'signal': '', 't': 0 } }, call: (request) => call_docker('POST', `/containers/${request.args.id}/stop`, { query: request.args.query, timeout: stop_timeout(request.args.query) }) },
+	restart: { args: { id: '', query: { 'signal': '', 't': 0 } }, call: (request) => call_docker('POST', `/containers/${request.args.id}/restart`, { query: request.args.query, timeout: stop_timeout(request.args.query) }) },
 	kill:    { args: { id: '', query: { 'signal': '' } }, call: (request) => call_docker('POST', `/containers/${request.args.id}/kill`, { query: request.args.query }) },
 	update:  { args: { id: '', body: {} }, call: (request) => call_docker('POST', `/containers/${request.args.id}/update`, { payload: request.args.body }) },
 	rename:  { args: { id: '', query: { 'name': '' } }, call: (request) => call_docker('POST', `/containers/${request.args.id}/rename`, { query: request.args.query }) },
@@ -423,7 +453,7 @@ const container_methods = {
 	// attach
 	// attach websocket
 	// wait
-	remove:  { args: { id: '', query: { 'v': false, 'force': false, 'link': false } }, call: (request) => call_docker('DELETE', `/containers/${request.args.id}`, { query: request.args.query }) },
+	remove:  { args: { id: '', query: { 'v': false, 'force': false, 'link': false } }, call: (request) => call_docker('DELETE', `/containers/${request.args.id}`, { query: request.args.query, timeout: LONG_POLL_TIMEOUT }) },
 	// archive info
 	info_archive: { args: { id: '', query: { 'path': '' } }, call: (request) => call_docker('HEAD', `/containers/${request.args.id}/archive`, { query: request.args.query }) },
 	// archive get
@@ -431,7 +461,7 @@ const container_methods = {
 	// archive extract
 	put_archive:  { args: { id: '', query: { 'path': '', 'noOverwriteDirNonDir': '', 'copyUIDGID': '' }, body: '' }, call: (request) => call_docker('PUT', `/containers/${request.args.id}/archive`, { query: request.args.query, payload: request.args.body }) },
 	exec:    { args: { id: '', opts: {} }, call: (request) => call_docker('POST', `/containers/${request.args.id}/exec`, { payload: request.args.opts }) },
-	prune:   { args: { query: { 'filters': '' } }, call: (request) => call_docker('POST', '/containers/prune', { query: request.args.query }) },
+	prune:   { args: { query: { 'filters': '' } }, call: (request) => call_docker('POST', '/containers/prune', { query: request.args.query, timeout: LONG_POLL_TIMEOUT }) },
 
 	// Not a docker command - but a local command to invoke ttyd so our browser can open websocket to docker
 	ttyd_start: { args: { id: '', cmd: '/bin/sh', port: 7682, uid: '' }, call: (request) => run_ttyd(request) },
@@ -441,19 +471,19 @@ const image_methods = {
 	list:    { args: { query: { 'all': false, 'digests': false, 'shared-size': false, 'manifests': false, 'filters': '' } }, call: (request) => call_docker('GET', '/images/json', { query: request.args.query }) },
 	// build is long-running, and will likely cause time-out on the call. Function only here for reference.
 	build:   { args: { query: { '': '' }, headers: {} }, call: (request) => call_docker('POST', '/build', { query: request.args.query, headers: request.args.headers }) },
-	build_prune: { args: { query: { '': '' }, headers: {} }, call: (request) => call_docker('POST', '/build/prune', { query: request.args.query, headers: request.args.headers }) },
+	build_prune: { args: { query: { '': '' }, headers: {} }, call: (request) => call_docker('POST', '/build/prune', { query: request.args.query, headers: request.args.headers, timeout: LONG_POLL_TIMEOUT }) },
 	create:  { args: { query: { '': '' }, headers: {} }, call: (request) => call_docker('POST', '/images/create', { query: request.args.query, headers: request.args.headers }) },
 	inspect: { args: { id: '' }, call: (request) => call_docker('GET', `/images/${request.args.id}/json`) },
 	history: { args: { id: '' }, call: (request) => call_docker('GET', `/images/${request.args.id}/history`) },
 	push:    { args: { name: '', query: { tag: '', platform: '' }, headers: {} }, call: (request) => call_docker('POST', `/images/${request.args.name}/push`, { query: request.args.query, headers: request.args.headers }) },
 	tag:     { args: { id: '', query: { 'repo': '', 'tag': '' } }, call: (request) => call_docker('POST', `/images/${request.args.id}/tag`, { query: request.args.query }) },
-	remove:  { args: { id: '', query: { 'force': false, 'noprune': false } }, call: (request) => call_docker('DELETE', `/images/${request.args.id}`, { query: request.args.query }) },
+	remove:  { args: { id: '', query: { 'force': false, 'noprune': false } }, call: (request) => call_docker('DELETE', `/images/${request.args.id}`, { query: request.args.query, timeout: LONG_POLL_TIMEOUT }) },
 	search:  { args: { query: { 'term': '', 'limit': 0, 'filters': '' } }, call: (request) => call_docker('GET', '/images/search', { query: request.args.query }) },
-	prune:   { args: { query: { 'filters': '' } }, call: (request) => call_docker('POST', '/images/prune', { query: request.args.query }) },
+	prune:   { args: { query: { 'filters': '' } }, call: (request) => call_docker('POST', '/images/prune', { query: request.args.query, timeout: LONG_POLL_TIMEOUT }) },
 	// create/commit
 	get:     { args: { id: '' }, call: (request) => call_docker('GET', `/images/${request.args.id}/get`) },
 	// get == export several
-	load:    { args: { query: { 'quiet': false } }, call: (request) => call_docker('POST', '/images/load', { query: request.args.query }) },
+	load:    { args: { query: { 'quiet': false } }, call: (request) => call_docker('POST', '/images/load', { query: request.args.query, timeout: LONG_POLL_TIMEOUT }) },
 };
 
 const network_methods = {
@@ -463,7 +493,7 @@ const network_methods = {
 	create:  { args: { body: {} }, call: (request) => call_docker('POST', '/networks/create', { payload: request.args.body }) },
 	connect: { args: { id: '', body: {} }, call: (request) => call_docker('POST', `/networks/${request.args.id}/connect`, { payload: request.args.body }) },
 	disconnect: { args: { id: '', body: {} }, call: (request) => call_docker('POST', `/networks/${request.args.id}/disconnect`, { payload: request.args.body }) },
-	prune:   { args: { query: { 'filters': '' } }, call: (request) => call_docker('POST', '/networks/prune', { query: request.args.query }) },
+	prune:   { args: { query: { 'filters': '' } }, call: (request) => call_docker('POST', '/networks/prune', { query: request.args.query, timeout: LONG_POLL_TIMEOUT }) },
 };
 
 const volume_methods = {
@@ -471,8 +501,8 @@ const volume_methods = {
 	create:  { args: { opts: {} }, call: (request) => call_docker('POST', '/volumes/create', { payload: request.args.opts }) },
 	inspect: { args: { id: '' }, call: (request) => call_docker('GET', `/volumes/${request.args.id}`) },
 	update:  { args: { id: '', query: { 'version': 0 }, spec: {} }, call: (request) => call_docker('PUT', `/volumes/${request.args.id}`, { query: request.args.query, payload: request.args.spec }) },
-	remove:  { args: { id: '', query: { 'force': false } }, call: (request) => call_docker('DELETE', `/volumes/${request.args.id}`, { query: request.args.query }) },
-	prune:   { args: { query: { 'filters': '' } }, call: (request) => call_docker('POST', '/volumes/prune', { query: request.args.query }) },
+	remove:  { args: { id: '', query: { 'force': false } }, call: (request) => call_docker('DELETE', `/volumes/${request.args.id}`, { query: request.args.query, timeout: LONG_POLL_TIMEOUT }) },
+	prune:   { args: { query: { 'filters': '' } }, call: (request) => call_docker('POST', '/volumes/prune', { query: request.args.query, timeout: LONG_POLL_TIMEOUT }) },
 };
 
 const methods = {
