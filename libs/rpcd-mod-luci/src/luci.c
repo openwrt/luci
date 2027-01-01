@@ -1818,7 +1818,7 @@ rpc_luci_get_host_hints_uci(struct reply_context *rctx)
 		ptr.o = NULL;
 
 		if (!uci_lookup_ptr(uci, &ptr, NULL, true) && ptr.o != NULL &&
-			ptr.o->type != UCI_TYPE_STRING)
+			ptr.o->type == UCI_TYPE_STRING)
 			n = ptr.o->v.string;
 		else
 			n = NULL;
