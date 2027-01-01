@@ -346,8 +346,8 @@ export function collector(discoverFn, sampleFn, labelsMap, valueKey) {
 			}
 		}
 	};
-}
+};
 
 export function start() {
 	return collector(discover, sample, labels, 'celsius');
-}
+};
