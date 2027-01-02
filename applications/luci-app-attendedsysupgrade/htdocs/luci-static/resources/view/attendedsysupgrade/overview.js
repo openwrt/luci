@@ -51,6 +51,13 @@ const callUpgradeStart = rpc.declare({
 	params: ['keep'],
 });
 
+const callValidateFirmwareImage = rpc.declare({
+	object: 'system',
+	method: 'validate_firmware_image',
+	params: ['path'],
+	expect: { '': { valid: true, forceable: false, allow_backup: true } },
+});
+
 /**
  * Returns the branch of a given version. This helps to offer upgrades
  * for point releases (aka within the branch).
@@ -510,26 +517,107 @@ return view.extend({
 								E('button', { class: 'btn', click: ui.hideModal }, _('Close')),
 							]);
 						} else {
-							ui.showModal(_('Installing...'), [
-								E('div', { class: 'spinning' }, [
-									E('p', _('Installing the sysupgrade image...')),
-									E('p',
-									_('Once the image is written, the system will reboot.')
-									+ ' ' +
-									_('This should take at least a minute, so please wait for the login screen.')
-									),
-									E('b', _('While you are waiting, do not unpower device!')),
-								]),
-							]);
-
-							L.resolveDefault(callUpgradeStart(keep), {}).then((response) => {
-								// Wait 10 seconds before we try to reconnect...
-								let hosts = keep ? [] : ['192.168.1.1', 'openwrt.lan'];
-								setTimeout(() => { ui.awaitReconnect(...hosts); }, 10000);
-							});
+							this.handleImageCheck(keep);
 						}
 					});
 			});
+	},
+
+	handleImageCheck: function (keep) {
+		ui.showModal(_('Checking image…'), [
+			E('p', { class: 'spinning' }, _('Verifying the uploaded image file.')),
+		]);
+
+		const args = ['--test', '/tmp/firmware.bin'];
+
+		// Both checks use the same temporary file, so do not run them in parallel
+		return fs.exec('/sbin/sysupgrade', keep ? args : ['-n', ...args])
+			.then((test) => L.resolveDefault(callValidateFirmwareImage('/tmp/firmware.bin'),
+				{ valid: true, forceable: false, allow_backup: true })
+				.then((image) => ({ test, image })))
+			.then(({ test, image }) => {
+				const no_backup = keep && !image.allow_backup;
+
+				if (test.code == 0 && image.valid && !no_backup)
+					return this.startInstall(keep, false);
+
+				this.showImageRefused(keep, no_backup
+					? _('The uploaded firmware does not allow keeping current configuration.')
+					: test.stderr || test.stdout, !image.valid && image.forceable && !no_backup);
+			}, () => {
+				// The check could not run, sysupgrade still does its own
+				return this.startInstall(keep, false);
+			});
+	},
+
+	showImageRefused: function (keep, reason, forceable) {
+		const body = [
+			E('p', _('Image check failed:')),
+			E('pre', { style: 'white-space: pre-wrap' }, [reason || '']),
+		];
+		const buttons = [
+			E('button', {
+				class: 'btn',
+				click: () => fs.remove('/tmp/firmware.bin').finally(ui.hideModal),
+			}, _('Close')),
+		];
+
+		if (forceable) {
+			const install = E('button', {
+				class: 'btn cbi-button-action important',
+				disabled: true,
+				click: () => this.startInstall(keep, true),
+			}, _('Continue'));
+
+			body.push(E('p', {}, E('label', { class: 'btn alert-message danger' }, [
+				E('input', {
+					type: 'checkbox',
+					change: (ev) => { install.disabled = !ev.target.checked; },
+				}),
+				' ', _('Force upgrade'),
+				E('br'), E('br'),
+				_('Select \'Force upgrade\' to flash the image even if the image format check fails. Use only if you are sure that the firmware is correct and meant for your device!'),
+			])));
+			buttons.push(' ', install);
+		}
+
+		body.push(E('div', { class: 'right' }, buttons));
+		ui.showModal(_('Flash image?'), body);
+	},
+
+	startInstall: function (keep, force) {
+		ui.showModal(_('Installing...'), [
+			E('div', { class: 'spinning' }, [
+				E('p', _('Installing the sysupgrade image...')),
+				E('p',
+				_('Once the image is written, the system will reboot.')
+				+ ' ' +
+				_('This should take at least a minute, so please wait for the login screen.')
+				),
+				E('b', _('While you are waiting, do not unpower device!')),
+			]),
+		]);
+
+		// Wait 10 seconds before we try to reconnect...
+		const reconnect = () => setTimeout(() => {
+			let hosts = keep ? [] : ['192.168.1.1', 'openwrt.lan'];
+			ui.awaitReconnect(...hosts);
+		}, 10000);
+
+		if (!force)
+			return L.resolveDefault(callUpgradeStart(keep), {}).then(reconnect);
+
+		const args = ['--force', '/tmp/firmware.bin'];
+
+		// The call fails once the upgrade runs. It can also return 0, 7 (timeout)
+		// or 10 (connection dropped), any other code means it was refused.
+		return fs.exec('/sbin/sysupgrade', keep ? args : ['-n', ...args])
+			.then((res) => {
+				if ([0, 7, 10].includes(res.code))
+					return reconnect();
+
+				this.showImageRefused(keep, (res.stderr || '') + (res.stdout || ''), false);
+			}, reconnect);
 	},
 
 	handleCheck: function (data, firmware) {

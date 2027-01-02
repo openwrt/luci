@@ -28,9 +28,22 @@
 			"cgi-io": [
 				"upload"
 			],
+			"file": {
+				"/sbin/sysupgrade --force /tmp/firmware.bin": [ "exec" ],
+				"/sbin/sysupgrade -n --force /tmp/firmware.bin": [ "exec" ],
+				"/sbin/sysupgrade --test /tmp/firmware.bin": [ "exec" ],
+				"/sbin/sysupgrade -n --test /tmp/firmware.bin": [ "exec" ],
+				"/tmp/firmware.bin": [ "write" ]
+			},
 			"ubus": {
+				"file": [
+					"exec", "remove"
+				],
 				"rpc-sys": [
 					"upgrade_start"
+				],
+				"system": [
+					"validate_firmware_image"
 				],
 				"uci": [
 					"set", "commit"
