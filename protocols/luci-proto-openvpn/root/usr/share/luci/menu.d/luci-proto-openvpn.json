@@ -1,0 +1,14 @@
+{
+	"admin/status/openvpn": {
+		"title": "OpenVPN",
+		"order": 93,
+		"action": {
+			"type": "view",
+			"path": "openvpn/status"
+		},
+		"depends": {
+			"acl": [ "luci-proto-openvpn" ],
+			"uci": { "network": true }
+		}
+	}
+}
