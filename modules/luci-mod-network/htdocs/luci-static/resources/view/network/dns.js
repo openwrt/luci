@@ -7,6 +7,7 @@
 'require network';
 'require validation';
 'require tools.widgets as widgets';
+'require tools.dhcp as dhcptools';
 'require tools.dnsrecordhandlers as drh';
 
 function validateHostname(sid, s) {
@@ -86,6 +87,7 @@ return view.extend({
 	load() {
 		return Promise.all([
 			network.getHostHints(),
+			uci.load('dhcp'),
 			L.resolveDefault(uci.load('firewall')),
 		]);
 	},
@@ -144,6 +146,25 @@ return view.extend({
 				values = noi18nstrings;
 			return template.replace(/\{(\w+)\}/g, (match, key) => values[key] || match);
 		};
+
+		// Let a record belong to one of several dnsmasq instances
+		function addInstanceOption(ss) {
+			const instances = uci.sections('dhcp', 'dnsmasq');
+
+			if (instances.length < 2 && !uci.sections('dhcp', ss.sectiontype).some(s => s.instance))
+				return;
+
+			const so = ss.option(form.Value, 'instance', _('Instance'));
+			so.value('', _('All instances'));
+
+			for (const instance of instances)
+				so.value(...dhcptools.generateDnsmasqInstanceEntry(instance));
+
+			so.textvalue = function(section_id) {
+				const name = this.cfgvalue(section_id) ?? '';
+				return '%h'.format(this.vallist[this.keylist.indexOf(name)] ?? name);
+			};
+		}
 
 		m = new form.Map('dhcp', _('DNS'));
 		m.tabbed = true;
@@ -363,6 +384,8 @@ return view.extend({
 		so.datatype = 'range(0,65535)';
 		so.placeholder = '50';
 
+		addInstanceOption(ss);
+
 		o = dnss.taboption('mxhosts', form.SectionValue, '__mxhosts__', form.TableSection, 'mxhost', null,
 			_('Bind service records to a domain name: specify the location of services.')
 			 + '<br />' + _('You may add multiple records for the same domain.'));
@@ -390,6 +413,8 @@ return view.extend({
 		so.datatype = 'range(0,65535)';
 		so.placeholder = '0';
 
+		addInstanceOption(ss);
+
 		o = dnss.taboption('cnamehosts', form.SectionValue, '__cname__', form.TableSection, 'cname', null,
 			_('Set an alias for a hostname.'));
 
@@ -411,6 +436,8 @@ return view.extend({
 		so.datatype = 'hostname';
 		so.placeholder = 'example.com.';
 
+		addInstanceOption(ss);
+
 		o = dnss.taboption('hosts', form.SectionValue, '__hosts__', form.GridSection, 'domain', null,
 			_('Hostnames are used to bind a domain name to an IP address. This setting is redundant for hostnames already configured with static leases, but it can be useful to rebind an FQDN.'));
 
@@ -430,6 +457,8 @@ return view.extend({
 
 		for (const [ipv4, hint] of hosts.getIPHints('ipv4'))
 			so.value(ipv4, '%s (%s)'.format(ipv4, hint));
+
+		addInstanceOption(ss);
 
 		o = dnss.taboption('dnsrr', form.SectionValue, '__dnsrr__', form.GridSection, 'dnsrr', null, 
 			_('Set an arbitrary resource record (RR) type.') + '<br/>' + 
@@ -546,6 +575,8 @@ return view.extend({
 			const parsed = loadtype65(section_id);
 			return parsed?.params?.join('\n') || '';
 		};
+
+		addInstanceOption(ss);
 		// End dnsrecords
 
 		// Begin dnssec
@@ -839,6 +870,8 @@ return view.extend({
 		so.value('inet', _('IPv4+6'));
 		so.value('ip', _('IPv4'));
 		so.value('ip6', _('IPv6'));
+
+		addInstanceOption(ss);
 		// End ipsets
 
 
