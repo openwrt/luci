@@ -7,7 +7,7 @@
 include $(TOPDIR)/rules.mk
 
 LUCI_TITLE:=LuCI Dashboard Pages
-LUCI_DEPENDS:=+luci-base +libiwinfo +ucode-mod-uloop
+LUCI_DEPENDS:=+luci-base +libiwinfo +ucode-mod-rtnl +ucode-mod-uloop
 
 PKG_BUILD_DEPENDS:=iwinfo
 # The Dashboard uses Lucide icons licensed under ISC.

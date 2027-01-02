@@ -1,6 +1,26 @@
 'use strict';
 
-import { basename, glob, open, readfile } from 'fs';
+import { basename, glob, readfile } from 'fs';
+import * as rtnl from 'rtnl';
+
+const rtnl_const = rtnl.const;
+
+const LIVE_NEIGH = rtnl_const.NUD_REACHABLE | rtnl_const.NUD_DELAY | rtnl_const.NUD_PROBE;
+
+function dump_rtnl(cmd, payload) {
+	rtnl.error();
+	const reply = rtnl.request(cmd, rtnl_const.NLM_F_DUMP, payload);
+	if (type(reply) == 'array')
+		return reply;
+	return (reply == null && !rtnl.error()) ? [] : null;
+}
+
+function unicast_mac(value) {
+	if (type(value) != 'string' || length(value) != 17)
+		return null;
+	const mac = uc(value);
+	return (mac != '00:00:00:00:00:00' && !(int(substr(mac, 0, 2), 16) & 1)) ? mac : null;
+}
 
 // Linux's bridge sysfs ABI uses 16-byte records. It does not expose VLAN IDs,
 // so never use this provider to locate clients on a VLAN-filtering bridge.
@@ -23,8 +43,8 @@ function decode_fdb(data, size, ports) {
 
 export function collect() {
 	const root = '/sys/class/net';
-	// One credit per bridge, port, raw FDB record or ARP row. Kernel device
-	// names and IPv4/MAC fields are bounded, so this also bounds the ubus reply.
+	// One credit per bridge, port, raw FDB record or live neighbour. Kernel
+	// device names and IP/MAC fields are bounded, so this bounds the ubus reply.
 	let remaining = 2048, partial = false;
 	const bridges = [], neighbours = [];
 	for (let path in glob(`${root}/*/bridge`) ?? []) {
@@ -62,23 +82,37 @@ export function collect() {
 		push(bridges, { device, members, available, entries: decode_fdb(data, size, ports) });
 	}
 
-	const arp = open('/proc/net/arp');
-	if (arp) {
-		arp.read('line'); // header
-		for (let line; (line = arp.read('line')); ) {
+	const neigh = dump_rtnl(rtnl_const.RTM_GETNEIGH, {});
+	if (neigh) {
+		const link_local = [];
+		for (let item in neigh) {
+			if ((item.family != rtnl_const.AF_INET && item.family != rtnl_const.AF_INET6) ||
+			    !(item.state & LIVE_NEIGH) || (item.flags & rtnl_const.NTF_PROXY))
+				continue;
+			const mac = unicast_mac(item.lladdr);
+			if (!mac || type(item.dev) != 'string' || item.dev == '' ||
+			    type(item.dst) != 'string' || item.dst == '')
+				continue;
+			const record = { address: item.dst, mac, device: item.dev };
+			if (item.family == rtnl_const.AF_INET6 && lc(substr(item.dst, 0, 5)) == 'fe80:') {
+				push(link_local, record);
+				continue;
+			}
 			if (!remaining) {
 				partial = true;
 				break;
 			}
 			remaining--;
-			const fields = split(trim(line), /\s+/);
-			if (length(fields) == 6 && (int(fields[2], 16) & 2)) {
-				const mac = uc(fields[3]);
-				if (mac != '00:00:00:00:00:00')
-					push(neighbours, { address: fields[0], mac, device: fields[5] });
-			}
+			push(neighbours, record);
 		}
-		arp.close();
+		for (let record in link_local) {
+			if (!remaining) {
+				partial = true;
+				break;
+			}
+			remaining--;
+			push(neighbours, record);
+		}
 	}
 	else {
 		partial = true;

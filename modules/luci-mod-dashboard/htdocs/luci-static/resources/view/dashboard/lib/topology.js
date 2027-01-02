@@ -20,6 +20,18 @@ function macAddress(value) {
 	return MAC_RE.test(mac) && mac !== '00:00:00:00:00:00' && !(parseInt(mac.slice(0, 2), 16) & 1) ? mac : null;
 }
 
+function liveNeighbour(item) {
+	if (!item || item.stale === true)
+		return false;
+	if (typeof(item.state) === 'number')
+		return (item.state & 0x1a) !== 0;
+	if (typeof(item.state) === 'string') {
+		const state = item.state.trim().toUpperCase();
+		return !state || state === 'REACHABLE' || state === 'DELAY' || state === 'PROBE';
+	}
+	return true;
+}
+
 // Compare IPv4/IPv6 addresses independently of compression, case and prefix
 // length. This is only an identity key; preserve the supplied spelling for display.
 function addressKey(value) {
@@ -350,9 +362,10 @@ return baseclass.extend({
 			}
 			return host;
 		};
+		const liveNeighbours = (observations.neighbours || []).filter(liveNeighbour);
 		for (const item of connections.hosts || [])
 			remember(item);
-		for (const item of observations.neighbours || [])
+		for (const item of liveNeighbours)
 			remember(item);
 		for (const bridge of observations.bridges || [])
 			for (const entry of bridge.entries || [])
@@ -405,7 +418,7 @@ return baseclass.extend({
 				}
 			}
 		}
-		for (const neighbour of observations.neighbours || []) {
+		for (const neighbour of liveNeighbours) {
 			const mac = macAddress(neighbour.mac);
 			const owners = mac ? groupsByDevice.get(neighbour.device) : null;
 			if (owners?.length !== 1)
