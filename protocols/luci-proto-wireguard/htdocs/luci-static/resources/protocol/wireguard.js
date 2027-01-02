@@ -457,7 +457,7 @@ return network.registerProtocol('wireguard', {
 				nodes.parentNode.removeChild(nodes.nextSibling);
 				nodes.parentNode.removeChild(nodes);
 				mapNode.classList.remove('hidden');
-				mapNode.nextSibling.classList.remove('hidden');
+				mapNode.nextElementSibling.style.display = '';
 				headNode.removeChild(headNode.lastChild);
 				window.removeEventListener('dragover', handleWindowDragDropIgnore);
 				window.removeEventListener('drop', handleWindowDragDropIgnore);
@@ -473,7 +473,8 @@ return network.registerProtocol('wireguard', {
 			}
 
 			mapNode.classList.add('hidden');
-			mapNode.nextElementSibling.classList.add('hidden');
+			// themes set the display of this row, so the class does not hide it
+			mapNode.nextElementSibling.style.display = 'none';
 
 			headNode.appendChild(E('span', [ ' » ', (mode == 'full') ? _('Import configuration') : _('Import as peer') ]));
 			mapNode.parentNode.appendChild(E([], [
@@ -703,7 +704,7 @@ return network.registerProtocol('wireguard', {
 			const keep = this.section.formvalue(section_id, 'persistent_keepalive');
 
 			// If endpoint is IPv6 we must escape it with []
-			if (endpoint.indexOf(':') > 0) {
+			if (endpoint?.indexOf(':') > 0) {
 				endpoint = '['+endpoint+']';
 			}
 

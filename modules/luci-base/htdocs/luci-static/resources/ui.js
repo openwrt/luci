@@ -4613,11 +4613,13 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 	cancelModal(ev) {
 		if (ev.key == 'Escape') {
 			const labels = [_('Cancel'), _('Dismiss'), _('Close')];
-			const btn = modalDiv.querySelector('[data-modal-cancel]') ??
-				Array.from(modalDiv.querySelectorAll('.right > button, .right > .btn, .button-row > .btn'))
+			const visible = selector => Array.from(modalDiv.querySelectorAll(selector))
+				.filter(button => button.getClientRects().length);
+			const btn = visible('[data-modal-cancel]')[0] ??
+				visible('.right > button, .right > .btn, .button-row > .btn')
 					.find(button => labels.includes(button.textContent.trim()));
 
-			if (btn?.getClientRects().length && !btn.matches('[disabled], :disabled'))
+			if (btn && !btn.matches('[disabled], :disabled'))
 				btn.click();
 		}
 	},
