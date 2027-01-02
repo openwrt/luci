@@ -1124,6 +1124,10 @@ return view.extend({
 
 		s.addModalOptions = function(s) {
 			return network.getWifiNetwork(s.section).then(function(radioNet) {
+				/* a new network needs its radio, Dismiss drops this change again */
+				if (m.addedSection == s.section)
+					uci.unset('wireless', radioNet.getWifiDeviceName(), 'disabled');
+
 				const hwtype = uci.get('wireless', radioNet.getWifiDeviceName(), 'type');
 				const have_mesh = L.hasSystemFeature('hostapd', 'mesh') || L.hasSystemFeature('wpasupplicant', 'mesh');
 				let o, ss;
@@ -2717,8 +2721,6 @@ return view.extend({
 
 		s.handleAdd = function(radioDev, ev) {
 			const section_id = next_free_sid(uci.sections('wireless', 'wifi-iface').length);
-
-			uci.unset('wireless', radioDev.getName(), 'disabled');
 
 			uci.add('wireless', 'wifi-iface', section_id);
 			uci.set('wireless', section_id, 'device', radioDev.getName());

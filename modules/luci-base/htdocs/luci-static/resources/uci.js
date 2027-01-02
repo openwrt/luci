@@ -16,6 +16,20 @@ function isEmpty(object, ignore) {
 	return true;
 }
 
+function copyChanges(configs) {
+	const copy = { };
+
+	for (const conf in configs) {
+		copy[conf] = { };
+
+		/* a deleted section is stored as true instead of an object */
+		for (const sid in configs[conf])
+			copy[conf][sid] = (configs[conf][sid] === true) ? true : { ...configs[conf][sid] };
+	}
+
+	return copy;
+}
+
 /**
  * @class uci
  * @memberof LuCI
@@ -275,6 +289,49 @@ return baseclass.extend(/** @lends LuCI.uci.prototype */ {
 	},
 
 	/**
+	 * Remembers which changes are not saved yet.
+	 *
+	 * @private
+	 * @returns {function(Array<string>=)}
+	 * Returns a function which drops all changes made after this call. It
+	 * leaves configurations alone that were loaded again in the meantime.
+	 * If an array of names is passed, only these configurations are reverted.
+	 */
+	savepoint() {
+		const values = { ...this.state.values };
+		const staged = [ this.state.creates, this.state.changes, this.state.deletes ];
+		const copies = staged.map(copyChanges);
+		const reorder = { ...this.state.reorder };
+		const order = { };
+
+		for (const conf in values)
+			order[conf] = Object.values(values[conf]).map(section => [ section, section['.index'] ]);
+
+		return packages => {
+			for (const conf in Object.assign({ }, values, ...staged, ...copies)) {
+				if (values[conf] && values[conf] !== this.state.values[conf])
+					continue;
+
+				if (packages && !packages.includes(conf))
+					continue;
+
+				staged.forEach((configs, i) => {
+					if (copies[i][conf])
+						configs[conf] = copies[i][conf];
+					else
+						delete configs[conf];
+				});
+
+				for (const [ section, index ] of order[conf] ?? [])
+					section['.index'] = index;
+
+				if (!reorder[conf])
+					delete this.state.reorder[conf];
+			}
+		};
+	},
+
+	/**
 	 * Adds a new section of the given type to the given configuration,
 	 * optionally named according to the given name.
 	 *
@@ -464,8 +521,14 @@ return baseclass.extend(/** @lends LuCI.uci.prototype */ {
 
 		for (const s in v)
 			if (!d || d[s] !== true)
-				if (!type || v[s]['.type'] == type)
-					sa.push(Object.assign({ }, v[s], c ? c[s] : null));
+				if (!type || v[s]['.type'] == type) {
+					const section = Object.assign({ }, v[s], c ? c[s] : null);
+
+					for (const opt in d?.[s])
+						delete section[opt];
+
+					sa.push(section);
+				}
 
 		if (n)
 			for (const s in n)
@@ -554,7 +617,8 @@ return baseclass.extend(/** @lends LuCI.uci.prototype */ {
 			if (d[conf]?.[sid] === true)
 				return null;
 
-			const s = v[conf][sid] || null;
+			/* use a copy, the merge must not change the loaded section */
+			const s = v[conf][sid] ? { ...v[conf][sid] } : null;
 
 			if (s) {
 				/* merge changes */
@@ -880,8 +944,13 @@ return baseclass.extend(/** @lends LuCI.uci.prototype */ {
 				return false;
 		}
 
-		for (let i = 0; i < sa.length; i++)
-			this.get(conf, sa[i]['.name'])['.index'] = i;
+		for (let i = 0; i < sa.length; i++) {
+			const sid = sa[i]['.name'];
+			/* form.JSONMap borrows this function, it has no state */
+			const s = this.state?.creates[conf]?.[sid] ?? this.state?.values[conf]?.[sid] ?? this.get(conf, sid);
+
+			s['.index'] = i;
+		}
 
 		if (this.state)
 			this.state.reorder[conf] = true;
