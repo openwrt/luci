@@ -1,14 +1,14 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-08-13 09:16+0000\n"
-"Last-Translator: Jonatan Nyberg <nickwick@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2027-01-02 18:35+0000\n"
+"Last-Translator: Daniel Nylander <yeagersthlm@gmail.com>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationsdockerman/sv/>\n"
 "Language: sv\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "/mnt/path"
 msgstr "/mnt/path"
@@ -23,7 +23,7 @@ msgid "A Token is preferred over a Password."
 msgstr "En token rekommenderas framför ett lösenord."
 
 msgid "A list of kernel capabilities to add to the container"
-msgstr "En lista över kärnfunktioner som ska läggas till i containern"
+msgstr "En lista över kärnbehörigheter som ska läggas till i containern"
 
 msgid "Action"
 msgstr "Åtgärd"
@@ -44,7 +44,7 @@ msgid "Add host device to the container"
 msgstr "Lägg till värdenhet i containern"
 
 msgid "Added Capabilities"
-msgstr "Tillagda funktioner"
+msgstr "Tillagda behörigheter"
 
 msgid "Advanced"
 msgstr "Avancerat"
@@ -53,7 +53,7 @@ msgid "Aliases"
 msgstr "Alias"
 
 msgid "Aliases (optional):"
-msgstr "Alias (valfritt):"
+msgstr "Alias (valfria):"
 
 msgid "All Subtypes"
 msgstr "Alla undertyper"
@@ -63,7 +63,7 @@ msgstr "Alla typer"
 
 msgid "Allocates an ephemeral host port for all of a container's exposed ports"
 msgstr ""
-"Allokerar en tillfällig värdport för alla containerns exponerade portar"
+"Tilldelar en tillfällig värdport för alla exponerade portar i en container"
 
 msgid "Always"
 msgstr "Alltid"
@@ -94,10 +94,10 @@ msgid "Base device"
 msgstr "Basenhet"
 
 msgid "Bind (host directory)"
-msgstr "Bind-montering (värdkatalog)"
+msgstr "Bindmontering (värdkatalog)"
 
 msgid "Bind mount a volume"
-msgstr "Bind-montera en volym"
+msgstr "Bindmontera en volym"
 
 msgid "BlkIO Stats"
 msgstr "BlkIO-statistik"
@@ -108,10 +108,10 @@ msgstr "Block IO-vikt"
 msgid ""
 "Block IO weight (relative weight) accepts a weight value between 10 and 1000."
 msgstr ""
-"Block IO-vikt (relativ vikt) accepterar ett viktvärde mellan 10 och 1000."
+"Block I/O-vikt (relativ vikt) kan anges till ett värde mellan 10 och 1000."
 
 msgid "Bridge (Support direct communication between MAC VLANs)"
-msgstr "Bridge (stöder direkt kommunikation mellan MAC VLAN:er)"
+msgstr "Brygga (stöder direkt kommunikation mellan MAC-VLAN)"
 
 msgid "Bridge device"
 msgstr "Bryggenhet"
@@ -160,8 +160,8 @@ msgid ""
 "CPU shares relative weight, if 0 is set, the system will ignore the value "
 "and use the default of 1024"
 msgstr ""
-"Relativ vikt för CPU-andelar, om 0 är inställt, ignorerar systemet värdet "
-"och använder standardvärdet 1024"
+"Relativ vikt för CPU-andelar. Om värdet är 0 ignorerar systemet det och "
+"använder standardvärdet 1024."
 
 msgid "CPU usage data unavailable"
 msgstr "Data om CPU-användning är inte tillgängliga"
@@ -173,7 +173,9 @@ msgid "Cancel"
 msgstr "Avbryt"
 
 msgid "Causes errors when a chosen API > Docker endpoint API support."
-msgstr "Orsakar fel när valt API är högre än vad Docker-slutpunkten stöder."
+msgstr ""
+"Orsakar fel när den valda API-versionen är högre än den som Docker-"
+"slutpunkten stöder."
 
 msgid "Changes"
 msgstr "Ändringar"
@@ -330,7 +332,7 @@ msgid "Create new docker container"
 msgstr "Skapa en ny Docker-container"
 
 msgid "Create new docker network"
-msgstr "Skapa ett nytt docker-nätverk"
+msgstr "Skapa ett nytt Docker-nätverk"
 
 msgid "Created"
 msgstr "Skapad"
@@ -360,8 +362,8 @@ msgid ""
 "Destinations prefixed with a Registry host matching an entry in this table "
 "invoke its corresponding credentials."
 msgstr ""
-"Destinationer med ett registervärdnamn som matchar en post i den här "
-"tabellen använder motsvarande autentiseringsuppgifter."
+"Destinationer med ett registervärdnamn som matchar en post i tabellen "
+"använder motsvarande autentiseringsuppgifter."
 
 msgid "Detach signal sent (Ctrl+D)"
 msgstr "Frånkopplingssignal skickad (Ctrl+D)"
@@ -376,7 +378,7 @@ msgid "Devices"
 msgstr "Enheter"
 
 msgid "Disconnect"
-msgstr "Koppla ner"
+msgstr "Koppla från"
 
 msgid "Disconnect network"
 msgstr "Koppla från nätverk"
@@ -391,13 +393,13 @@ msgid "Do you want to remove the tag \"%s\"?"
 msgstr "Vill du ta bort taggen ”%s”?"
 
 msgid "Docker - Configuration"
-msgstr "Docker - Konfiguration"
+msgstr "Docker – konfiguration"
 
 msgid "Docker - Container"
 msgstr "Docker – container"
 
 msgid "Docker - Containers"
-msgstr "Docker - Containrar"
+msgstr "Docker – containrar"
 
 msgid "Docker - Events"
 msgstr "Docker – händelser"
@@ -406,16 +408,16 @@ msgid "Docker - Images"
 msgstr "Docker – avbilder"
 
 msgid "Docker - Networks"
-msgstr "Docker - Nätverk"
+msgstr "Docker – nätverk"
 
 msgid "Docker - New Network"
 msgstr "Docker – nytt nätverk"
 
 msgid "Docker - Overview"
-msgstr "Docker - Översikt"
+msgstr "Docker – översikt"
 
 msgid "Docker - Volumes"
-msgstr "Docker - Volymer"
+msgstr "Docker – volymer"
 
 msgid "Docker Image"
 msgstr "Docker-avbild"
@@ -439,10 +441,10 @@ msgid "Download a valid remote image tar."
 msgstr "Hämta ett giltigt fjärrarkiv med en avbild i tar-format."
 
 msgid "Driver"
-msgstr "drivrutin"
+msgstr "Drivrutin"
 
 msgid "Dropped Capabilities"
-msgstr "Borttagna funktioner"
+msgstr "Borttagna behörigheter"
 
 msgid "Duplicate/Edit"
 msgstr "Duplicera/redigera"
@@ -508,7 +510,7 @@ msgid "Export this container"
 msgstr "Exportera den här containern"
 
 msgid "Exposed All Ports(-P)"
-msgstr "Alla portar exponerade(-P)"
+msgstr "Alla portar exponerade (-P)"
 
 msgid "Exposed Ports(-p)"
 msgstr "Exponerade portar (-p)"
@@ -532,7 +534,7 @@ msgid "Failed to send data"
 msgstr "Det gick inte att skicka data"
 
 msgid "Failed to send detach signal"
-msgstr "Det gick inte att skicka frånkopplingssignal"
+msgstr "Det gick inte att skicka frånkopplingssignalen"
 
 msgid "Failed to start console"
 msgstr "Det gick inte att starta konsolen"
@@ -683,9 +685,7 @@ msgstr "Ingress"
 
 msgid ""
 "Ingress network is the network which provides the routing-mesh in swarm mode"
-msgstr ""
-"Ingress-nätverket är det nätverk som tillhandahåller routningsmeshen i swarm-"
-"läge"
+msgstr "Ingressnätverket tillhandahåller routningsnätet i swarm-läge"
 
 msgid "Inspect"
 msgstr "Inspektera"
@@ -744,9 +744,7 @@ msgid "Loading logs…"
 msgstr "Läser in loggar…"
 
 msgid "Lock API endpoint to a specific version (helps guarantee behaviour)."
-msgstr ""
-"Lås API-slutpunkten till en viss version (hjälper till att garantera "
-"beteendet)."
+msgstr "Lås API-slutpunkten till en viss version för att säkerställa beteendet."
 
 msgid "Log Controls"
 msgstr "Loggkontroller"
@@ -804,19 +802,19 @@ msgid ""
 "can be one of b, k, m, or g. Minimum is 4M"
 msgstr ""
 "Minnesgräns (format: <number>[<unit>]). number är ett positivt heltal. unit "
-"kan vara b, k, m eller g. Minsta värde är 4M"
+"kan vara b, k, m eller g. Minsta värde är 4M."
 
 msgid "Memory usage data unavailable"
 msgstr "Data om minnesanvändning är inte tillgängliga"
 
 msgid "Metric"
-msgstr "Mått"
+msgstr "Metrik"
 
 msgid "Microseconds of CPU time that the container can get in a CPU period"
 msgstr "Mikrosekunder CPU-tid som containern kan få under en CPU-period"
 
 msgid "Missing header or CORS interfering"
-msgstr "Rubrik saknas eller CORS stör kommunikationen"
+msgstr "Rubrik saknas eller så stör CORS kommunikationen"
 
 msgid "Mode"
 msgstr "Läge"
@@ -831,10 +829,10 @@ msgid "Mount tmpfs directory"
 msgstr "Montera tmpfs-katalog"
 
 msgid "Mount(--mount)"
-msgstr "Montera(--mount)"
+msgstr "Montera (--mount)"
 
 msgid "Mounts/Binds"
-msgstr "Monteringar/bindningar"
+msgstr "Monteringar/bindmonteringar"
 
 msgid "Name"
 msgstr "Namn"
@@ -945,7 +943,8 @@ msgid "Now"
 msgstr "Nu"
 
 msgid "Number of CPUs. Number is a fractional number. 0.000 means no limit"
-msgstr "Antal processorer. Tal är ett bråktal. 0.000 betyder ingen gräns"
+msgstr ""
+"Antal processorer. Värdet kan vara ett decimaltal. 0.000 innebär ingen gräns"
 
 msgid "OK"
 msgstr "OK"
@@ -973,16 +972,16 @@ msgid "Operation failed"
 msgstr "Åtgärden misslyckades"
 
 msgid "Operational Output"
-msgstr "Åtgärdsutdata"
+msgstr "Utdata från åtgärden"
 
 msgid "Options"
 msgstr "Alternativ"
 
 msgid "Overlay network"
-msgstr "Överläggsnätverk"
+msgstr "Överlagringsnätverk"
 
 msgid "Overview"
-msgstr "Överblick"
+msgstr "Översikt"
 
 msgid "PID"
 msgstr "PID"
@@ -994,13 +993,13 @@ msgid "Parent Interface"
 msgstr "Överordnat gränssnitt"
 
 msgid "Pass-through (Mirror physical device to single MAC VLAN)"
-msgstr "Pass-through (speglar fysisk enhet till ett enda MAC VLAN)"
+msgstr "Genomströmning (speglar den fysiska enheten till ett enda MAC-VLAN)"
 
 msgid "Password"
 msgstr "Lösenord"
 
 msgid "Path"
-msgstr "sökväg"
+msgstr "Sökväg"
 
 msgid "Path error"
 msgstr "Sökvägsfel"
@@ -1030,7 +1029,7 @@ msgid "Please enter a subpath"
 msgstr "Ange en undersökväg"
 
 msgid "Please enter an image repo tag"
-msgstr "Ange en tagg för avbildsarkivet"
+msgstr "Ange en tagg för avbildens kodförråd"
 
 msgid "Please enter an image source"
 msgstr "Ange en avbildskälla"
@@ -1048,10 +1047,10 @@ msgid "Port:"
 msgstr "Port:"
 
 msgid "Ports"
-msgstr "portar"
+msgstr "Portar"
 
 msgid "Private (Prevent communication between MAC VLANs)"
-msgstr "Privat (förhindra kommunikation mellan MAC-VLAN)"
+msgstr "Privat (förhindrar kommunikation mellan MAC-VLAN)"
 
 msgid "Privileged"
 msgstr "Privilegierad"
@@ -1084,13 +1083,13 @@ msgid "Prune"
 msgstr "Rensa oanvända resurser"
 
 msgid "Publish container's port(s) to the host"
-msgstr "Publicera containerns port(ar) på värden"
+msgstr "Publicera containerns portar på värden"
 
 msgid "Pull"
 msgstr "Hämta"
 
 msgid "Push"
-msgstr "Ladda upp"
+msgstr "Skicka"
 
 msgid ""
 "Push an image to a registry. Select an image tag from all available tags on "
@@ -1127,10 +1126,10 @@ msgid "Remove tag"
 msgstr "Ta bort tagg"
 
 msgid "Repository"
-msgstr "Arkiv"
+msgstr "Kodförråd"
 
 msgid "Repository cannot be empty"
-msgstr "Arkivet får inte vara tomt"
+msgstr "Kodförrådet får inte vara tomt"
 
 msgid "Resource Usage"
 msgstr "Resursanvändning"
@@ -1182,7 +1181,7 @@ msgid "Select image tag"
 msgstr "Välj avbildstagg"
 
 msgid "Select network to connect:"
-msgstr "Välj nätverk att ansluta:"
+msgstr "Välj nätverk att ansluta till:"
 
 msgid "Select options..."
 msgstr "Välj alternativ..."
@@ -1295,7 +1294,7 @@ msgid "Tag removed successfully"
 msgstr "Taggen togs bort"
 
 msgid "The first match is used."
-msgstr "Den första matchningen används."
+msgstr "Den första träffen används."
 
 msgid "The hostname to use for the container"
 msgstr "Värdnamnet som ska användas för containern"
@@ -1310,8 +1309,8 @@ msgid ""
 "The user that commands are run as inside the container. (format: name|"
 "uid[:group|gid])"
 msgstr ""
-"Användaren som kommandon körs som i containern. (format: namn|uid[:grupp|"
-"gid])"
+"Användaren som kommandona körs som i containern. (format: "
+"name|uid[:group|gid])"
 
 msgid ""
 "This page displays all docker Containers that have been created on the "
@@ -1353,7 +1352,7 @@ msgid "Token"
 msgstr "Token"
 
 msgid "Tokens and Passwords are not encrypted in the uci configuration."
-msgstr ""
+msgstr "Token och lösenord är inte krypterade i UCI-konfigurationen."
 
 msgid "Total"
 msgstr "Totalt"
@@ -1380,7 +1379,7 @@ msgid "Unknown error"
 msgstr "Okänt fel"
 
 msgid "Unless stopped"
-msgstr "Om inte stoppad"
+msgstr "Om den inte stoppas"
 
 msgid "Unpause"
 msgstr "Återuppta"
@@ -1407,13 +1406,13 @@ msgid "Uploading…"
 msgstr "Laddar upp…"
 
 msgid "Used for push/pull operations on custom registries."
-msgstr "Används för upp- och hämtning mot anpassade register."
+msgstr "Används för upp- och hämtning till och från anpassade register."
 
 msgid "User"
 msgstr "Användare"
 
 msgid "User(-u)"
-msgstr "Användare(-u)"
+msgstr "Användare (-u)"
 
 msgid "VEPA (Virtual Ethernet Port Aggregator)"
 msgstr "VEPA (Virtual Ethernet Port Aggregator)"
@@ -1479,7 +1478,7 @@ msgid "copy"
 msgstr "copy"
 
 msgid "create"
-msgstr "create"
+msgstr "skapa"
 
 msgid "daemon"
 msgstr "daemon"
@@ -1515,7 +1514,7 @@ msgid "export"
 msgstr "export"
 
 msgid "git repositories require git installed on the docker host."
-msgstr "Git-arkiv kräver att git är installerat på Docker-värden."
+msgstr "Git-kodförråd kräver att Git är installerat på Docker-värden."
 
 msgid "health_status"
 msgstr "health_status"

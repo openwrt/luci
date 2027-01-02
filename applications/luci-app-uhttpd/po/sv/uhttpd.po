@@ -1,9 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"PO-Revision-Date: 2026-11-16 06:43+0000\n"
-"Last-Translator: Kristoffer Grundström "
-"<umeaboy@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2027-01-02 18:35+0000\n"
+"Last-Translator: Daniel Nylander <yeagersthlm@gmail.com>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationsuhttpd/sv/>\n"
 "Language: sv\n"
@@ -11,13 +10,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid ""
 "(/old/path=/new/path) or (just /old/path which becomes /cgi-prefix/old/path)"
 msgstr ""
-"(/gammal/genväg=/ny/genväg) eller (bara /gammal/genväg som blir /cgi-prefix/"
-"gammal/genväg)"
+"(/old/path=/new/path) eller (bara /old/path, som blir /cgi-prefix/old/path)"
 
 msgid "404 Error"
 msgstr "404-fel"
@@ -32,7 +30,7 @@ msgid "Aliases"
 msgstr "Alias"
 
 msgid "Base directory for files to be served"
-msgstr "Basmapp för filer som ska publiceras"
+msgstr "Baskatalog för filer som ska publiceras"
 
 msgid "Bind to specific interface:port (by specifying interface address)"
 msgstr ""
@@ -46,7 +44,9 @@ msgid "CGI is disabled if not present."
 msgstr "CGI är inaktiverat om det saknas."
 
 msgid "Config file (e.g. for credentials for Basic Auth)"
-msgstr "Konfig-fil (t.ex för uppgifter till standardautentisering)"
+msgstr ""
+"Konfigurationsfil (t.ex. för inloggningsuppgifter för grundläggande "
+"autentisering)"
 
 msgid "Connection reuse"
 msgstr "Återanvändning av anslutningen"
@@ -55,25 +55,25 @@ msgid "Country"
 msgstr "Land"
 
 msgid "Disable JSON-RPC authorization via ubus session API"
-msgstr "Stäng av JSON-RPC-autentisering via ubus-sessionens API"
+msgstr "Inaktivera JSON-RPC-auktorisering via ubus sessions-API"
 
 msgid "Do not follow symlinks outside document root"
-msgstr "Följ inte symboliska länkar om utanför dokumentroten"
+msgstr "Följ inte symboliska länkar utanför dokumentroten"
 
 msgid "Do not generate directory listings."
-msgstr "Generera inte mapp-listningar."
+msgstr "Skapa inga kataloglistningar."
 
 msgid "Document root"
 msgstr "Dokumentrot"
 
 msgid "E.g specify with index.html and index.php when using PHP"
-msgstr "T.ex ange med index.html och index.php när PHP används"
+msgstr "Ange till exempel index.html och index.php när PHP används"
 
 msgid "Embedded Lua interpreter is disabled if not present."
 msgstr "Den inbyggda Lua-tolken är inaktiverad om den saknas."
 
 msgid "Enable JSON-RPC Cross-Origin Resource Support"
-msgstr "Aktivera JSON-RPC Cross-Origin Resource Support"
+msgstr "Aktivera stöd för resurser från andra ursprung i JSON-RPC"
 
 msgid ""
 "Files can only be uploaded and saved to the /etc/luci-uploads directory."
@@ -90,10 +90,10 @@ msgid "Full real path to handler for Lua scripts"
 msgstr "Hela sökvägen till hanteraren för Lua-skript"
 
 msgid "General Settings"
-msgstr "Generella inställningar"
+msgstr "Allmänna inställningar"
 
 msgid "Grant UCI access for luci-app-uhttpd"
-msgstr "Ger UCI-åtkomst till luci-app-uhttpd"
+msgstr "Ge luci-app-uhttpd åtkomst till UCI"
 
 msgid "HTTP listeners (address:port)"
 msgstr "HTTP-lyssnare (adress:port)"
@@ -109,21 +109,21 @@ msgstr "HTTPS-lyssnare (adress:port)"
 
 msgid "If empty, a random/unique value is used in cert generation"
 msgstr ""
-"Om tomt så kommer ett slumpmässigt värde användas i genereringen av "
-"certifikatet"
+"Om fältet lämnas tomt används ett slumpmässigt, unikt värde när certifikatet "
+"skapas."
 
 msgid "Ignore private IPs on public interface"
 msgstr "Ignorera privata IP-adresser på publikt gränssnitt"
 
 msgid "Index page(s)"
-msgstr "Index-sida(orna)"
+msgstr "Indexsidor"
 
 msgid ""
 "Interpreter to associate with file endings ('suffix=handler', e.g. '.php=/"
 "usr/bin/php-cgi')"
 msgstr ""
-"Interpreterare att associera med filändelser ('suffix=handler', t.ex. '.php=/"
-"usr/bin/php-cgi')"
+"Tolk att koppla till filändelser (”suffix=handler”, t.ex. ”.php=/usr/bin/php-"
+"cgi”)"
 
 msgid "Length of key in bits"
 msgstr "Nyckelns längd i bits"
@@ -138,7 +138,7 @@ msgid "Maximum number of script requests"
 msgstr "Högst antal skriptförfrågningar"
 
 msgid "Maximum wait time for Lua, CGI, or ubus execution"
-msgstr "Högsta väntetid för Lua, CGI eller ubusexekvering"
+msgstr "Maximal väntetid för körning av Lua, CGI eller ubus"
 
 msgid "Maximum wait time for network activity"
 msgstr "Maximal väntetid för nätverksaktivitet"
@@ -147,7 +147,7 @@ msgid "Organization"
 msgstr "Organisation"
 
 msgid "Override path for ubus socket"
-msgstr "Skriv över sökväg för ubus-socket"
+msgstr "Åsidosätt sökvägen till ubus-socketen"
 
 msgid "Path prefix for CGI scripts"
 msgstr "Sökvägsprefix för CGI-skript"
@@ -163,7 +163,7 @@ msgid "Realm for Basic Auth"
 msgstr "Realm för Basic Auth"
 
 msgid "Redirect all HTTP to HTTPS"
-msgstr "Dirigera om HTTP till HTTPS"
+msgstr "Dirigera om all HTTP till HTTPS"
 
 msgid "Remove configuration for certificate and key"
 msgstr "Ta bort konfiguration för certifikat och nyckel"
@@ -188,11 +188,11 @@ msgstr "TCP Keepalive"
 
 msgid "This permanently deletes the cert, key, and configuration to use same."
 msgstr ""
-"Det här tar permanent bort cert, nyckeln och konfigurationen för att använda "
-"samma."
+"Det här tar permanent bort certifikatet, nyckeln och konfigurationen som "
+"använder dem."
 
 msgid "Valid for # of Days"
-msgstr "Giltigt i X antal dagar"
+msgstr "Giltigt i angivet antal dagar"
 
 msgid ""
 "Virtual URL or CGI script to display on status '404 Not Found'. Must begin "
@@ -202,13 +202,13 @@ msgstr ""
 "börja med '/'"
 
 msgid "Virtual path prefix for Lua scripts"
-msgstr "Virtuell sökvägsprefix för Lua-skript"
+msgstr "Virtuellt sökvägsprefix för Lua-skript"
 
 msgid "Virtual path prefix for ubus via JSON-RPC integration"
-msgstr "Virtuell sökvägsprefix för ubus via JSON-RPC-integrationen"
+msgstr "Virtuellt sökvägsprefix för ubus via JSON-RPC-integrationen"
 
 msgid "Will not use HTTP authentication if not present"
-msgstr "Kommer inte att använda HTTP-autentisering om det inte är tillgängligt"
+msgstr "HTTP-autentisering används inte om det här saknas"
 
 msgid "a.k.a CommonName"
 msgstr "också känt som CommonName"
@@ -223,8 +223,7 @@ msgid ""
 "uHTTPd will generate a new self-signed certificate using the configuration "
 "shown below."
 msgstr ""
-"uHTTPd kommer generera ett nytt självsignerat certifikat baserat på "
-"konfigurationen nedan."
+"uHTTPd genererar ett nytt självsignerat certifikat med konfigurationen nedan."
 
 msgid "ubus integration is disabled if not present"
 msgstr "ubus-integrationen är inaktiverad om den saknas"

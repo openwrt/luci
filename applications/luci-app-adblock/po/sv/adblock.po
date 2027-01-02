@@ -1,18 +1,17 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-16 06:43+0000\n"
-"Last-Translator: Kristoffer Grundström "
-"<umeaboy@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2027-01-02 18:52+0000\n"
+"Last-Translator: Daniel Nylander <yeagersthlm@gmail.com>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationsadblock/sv/>\n"
 "Language: sv\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "-- Please choose --"
-msgstr ""
+msgstr "-- Välj --"
 
 msgid "-- default --"
 msgstr "-- standard --"
@@ -84,9 +83,7 @@ msgid "Additional Settings"
 msgstr "Ytterligare inställningar"
 
 msgid "Additional trigger delay in seconds before adblock processing begins."
-msgstr ""
-"Ytterligare utlösningsfördröjning i sekunder innan adblock-bearbetningen "
-"börjar."
+msgstr "Ytterligare fördröjning i sekunder innan adblock börjar bearbeta data."
 
 msgid "Advanced DNS Settings"
 msgstr "Avancerade DNS-inställningar"
@@ -101,14 +98,14 @@ msgid "Allowed"
 msgstr "Tillåtna"
 
 msgid "Allowlist Feed URLs"
-msgstr ""
+msgstr "URL:er till tillåtelseflöden"
 
 msgid ""
 "Allowlist modifications have been saved, reload adblock that changes take "
 "effect."
 msgstr ""
-"Ändringarna i tillåtelselistan har sparats. Läs om adblock för att "
-"ändringarna ska börja gälla."
+"Ändringarna i tillåtelselistan har sparats. Läs in adblock-tjänsten igen för "
+"att ändringarna ska börja gälla."
 
 msgid "Allowlist..."
 msgstr "Tillåtelselista…"
@@ -124,7 +121,7 @@ msgid "Answer"
 msgstr "Svar"
 
 msgid "Backup"
-msgstr "Säkerhetskopia"
+msgstr "Reservläge"
 
 msgid "Backup Directory"
 msgstr "Säkerhetskopieringskatalog"
@@ -133,7 +130,7 @@ msgid "Base Directory"
 msgstr "Baskatalog"
 
 msgid "Base working directory during adblock processing."
-msgstr "Grundläggande arbetskatalog under bearbetning med adblock."
+msgstr "Basarbetskatalog under bearbetning med adblock."
 
 msgid "Block Rate"
 msgstr "Blockeringsgrad"
@@ -157,8 +154,8 @@ msgid ""
 "Blocklist modifications have been saved, reload adblock that changes take "
 "effect."
 msgstr ""
-"Ändringarna i blockeringslistan har sparats. Läs om adblock för att "
-"ändringarna ska börja gälla."
+"Ändringarna i blockeringslistan har sparats. Läs in adblock-tjänsten igen "
+"för att ändringarna ska börja gälla."
 
 msgid "Blocklist..."
 msgstr "Blockeringslista..."
@@ -174,7 +171,7 @@ msgstr "Kategorier"
 
 msgid "Changes on this tab needs an adblock service reload to take effect."
 msgstr ""
-"Ändringar på den här fliken kräver att adblock-tjänsten läses om för att "
+"Ändringar på den här fliken kräver att adblock-tjänsten laddas om för att "
 "börja gälla."
 
 msgid "Changes on this tab needs an adblock service restart to take effect."
@@ -302,13 +299,13 @@ msgid "Download Insecure"
 msgstr "Osäker hämtning"
 
 msgid "Download Retries"
-msgstr "Nya hämtningsförsök"
+msgstr "Antal hämtningsförsök"
 
 msgid "Download Utility"
 msgstr "Hämtningsverktyg"
 
 msgid "Duplicate feed name: %s"
-msgstr "Dubblett av flödesnamn: %s"
+msgstr "Dubblerat flödesnamn: %s"
 
 msgid "E-Mail Notification"
 msgstr "E-postavisering"
@@ -393,7 +390,7 @@ msgid "Entire interfaces or VLANs will be routed to the unfiltered DNS server."
 msgstr "Hela gränssnitt eller VLAN routas till den ofiltrerade DNS-servern."
 
 msgid "External Allowlist Feeds"
-msgstr ""
+msgstr "Externa tillåtelseflöden"
 
 msgid "External Blocklist Feeds"
 msgstr "Externa blockeringslisteflöden"
@@ -403,7 +400,8 @@ msgstr "Extern DNS-brygga (utan avbrott vid DNS-omstarter)"
 
 msgid "External Filtered DNS Policy (MAC-/Interface‑based DNS bypass)"
 msgstr ""
-"Extern policy för filtrerad DNS (MAC-/gränssnittsbaserad DNS-förbikoppling)"
+"Extern policy för filtrerad DNS (kringgång baserad på MAC-adress eller "
+"gränssnitt)"
 
 msgid ""
 "External IPv4 DNS resolver applied to MACs and interfaces using the filtered "
@@ -455,12 +453,13 @@ msgstr "Extern IPv6-DNS-resolver som används vid bryggning."
 
 msgid "External Remote DNS Policy (temporary MAC‑based remote DNS bypass)"
 msgstr ""
-"Extern policy för fjärr-DNS (tillfällig MAC-baserad förbikoppling av fjärr-"
-"DNS)"
+"Extern policy för fjärr-DNS (tillfällig kringgång av fjärr-DNS baserad på "
+"MAC-adress)"
 
 msgid "External Unfiltered DNS Policy (MAC-/Interface‑based DNS bypass)"
 msgstr ""
-"Extern policy för ofiltrerad DNS (MAC-/gränssnittsbaserad DNS-förbikoppling)"
+"Extern policy för ofiltrerad DNS (kringgång baserad på MAC-adress eller "
+"gränssnitt)"
 
 msgid "Extra Extra Large"
 msgstr "Extra extra stor"
@@ -505,7 +504,7 @@ msgid "Force Local DNS"
 msgstr "Tvinga lokal DNS"
 
 msgid "Forced Devices/VLANs"
-msgstr "Tvingade enheter/VLAN"
+msgstr "Tvingade enheter och VLAN"
 
 msgid "Forced Ports"
 msgstr "Tvingade portar"
@@ -520,7 +519,7 @@ msgstr ""
 "samt en fullständig omstart av adblock-tjänsten."
 
 msgid "General Settings"
-msgstr "Generella inställningar"
+msgstr "Allmänna inställningar"
 
 msgid "GeoIP Map"
 msgstr "GeoIP-karta"
@@ -559,7 +558,7 @@ msgid "Interface DNS Filter Targets"
 msgstr "Mål för DNS-filtrering per gränssnitt"
 
 msgid "Invalid URL format, only https URLs are allowed"
-msgstr ""
+msgstr "Ogiltigt URL-format. Endast https-URL:er är tillåtna."
 
 msgid "Invalid characters"
 msgstr "Ogiltiga tecken"
@@ -574,13 +573,13 @@ msgid "Invalid feed name: %s"
 msgstr "Ogiltigt flödesnamn: %s"
 
 msgid "Invalid input, please submit a single valid (sub-)domain."
-msgstr "Ogiltig inmatning. Ange en enda giltig (under)domän."
+msgstr "Ogiltig inmatning. Ange en enda giltig domän eller underdomän."
 
 msgid "Invalid rule format, e.g. 'feed 1' or 'feed 0.0.0.0 2'"
-msgstr ""
+msgstr "Ogiltigt regelformat, t.ex. ’feed 1’ eller ’feed 0.0.0.0 2’"
 
 msgid "Invalid rule: %s"
-msgstr ""
+msgstr "Ogiltig regel: %s"
 
 msgid "Jail Mode"
 msgstr "Begränsningsläge"
@@ -592,7 +591,7 @@ msgid "Last Run"
 msgstr "Kördes senast"
 
 msgid "Latest DNS Requests"
-msgstr "Senaste DNS-förfrågningar"
+msgstr "Senaste DNS-förfrågningarna"
 
 msgid "Least Priority"
 msgstr "Lägsta prioritet"
@@ -627,7 +626,7 @@ msgstr ""
 "Lista över hämtningsverktyg som stöds och är fullständigt förkonfigurerade."
 
 msgid "Listed MAC addresses are allowed to use the remote DNS bypass."
-msgstr "Angivna MAC-adresser får använda förbikopplingen via fjärr-DNS."
+msgstr "Angivna MAC-adresser får kringgå fjärr-DNS-filtreringen."
 
 msgid "Local DNS Enforcement"
 msgstr "Tvingad lokal DNS"
@@ -648,7 +647,7 @@ msgid "Map Reset"
 msgstr "Återställ karta"
 
 msgid "Medium"
-msgstr "Mellan"
+msgstr "Medel"
 
 msgid "Missing URL: %s"
 msgstr "URL saknas: %s"
@@ -657,13 +656,13 @@ msgid "Missing description: %s"
 msgstr "Beskrivning saknas: %s"
 
 msgid "Missing rule: %s"
-msgstr ""
+msgstr "Regel saknas: %s"
 
 msgid "Nice Level"
 msgstr "Nice-nivå"
 
 msgid "No %s related logs yet!"
-msgstr "Inga loggar relaterade till %s ännu!"
+msgstr "Det finns ännu inga loggar för %s!"
 
 msgid "No GeoIP Map data!"
 msgstr "Inga GeoIP-kartdata!"
@@ -672,7 +671,7 @@ msgid "No adblock config found!"
 msgstr "Ingen adblock-konfiguration hittades!"
 
 msgid "No data."
-msgstr "Ingen data."
+msgstr "Inga data."
 
 msgid "No matching DNS requests."
 msgstr "Inga matchande DNS-begäranden."
@@ -700,7 +699,7 @@ msgstr ""
 "portfiltret med operatorn OCH."
 
 msgid "Overview"
-msgstr "Överblick"
+msgstr "Översikt"
 
 msgid "Overwrite the default target directory for the generated blocklist."
 msgstr "Åsidosätt standardmålkatalogen för den genererade blockeringslistan."
@@ -709,6 +708,8 @@ msgid ""
 "Plain domain lists, merged with the local allowlist. Allowlisted domains "
 "also cover their subdomains."
 msgstr ""
+"Rena domänlistor som slås ihop med den lokala tillåtelselistan. Tillåtna "
+"domäner omfattar även deras underdomäner."
 
 msgid "Profile used by 'msmtp' for adblock notification E-Mails."
 msgstr "Profil som används av ”msmtp” för e-postaviseringar från adblock."
@@ -807,7 +808,7 @@ msgid "Run Information"
 msgstr "Körningsinformation"
 
 msgid "Run Interfaces"
-msgstr "Körgränssnitt"
+msgstr "Gränssnitt för körning"
 
 msgid "Save"
 msgstr "Spara"
@@ -816,7 +817,7 @@ msgid "Save & Reload"
 msgstr "Spara och läs om"
 
 msgid "Save & Restart"
-msgstr "Spara & Starta om"
+msgstr "Spara och starta om"
 
 msgid "Search"
 msgstr "Sök"
@@ -836,19 +837,19 @@ msgid "Sender address for adblock notification E-Mails."
 msgstr "Avsändaradress för adblock-aviseringar via e-post."
 
 msgid "Services"
-msgstr ""
+msgstr "Tjänster"
 
 msgid "Services Selection"
-msgstr ""
+msgstr "Val av tjänster"
 
 msgid "Set the dns backend instance used by adblock."
-msgstr "Ange den DNS-backendinstans som adblock ska använda."
+msgstr "Ange den DNS-bakände som adblock ska använda."
 
 msgid "Settings"
 msgstr "Inställningar"
 
 msgid "ShadowWhisperer List Selection"
-msgstr ""
+msgstr "Val av ShadowWhisperer-lista"
 
 msgid "Shift DNS Blocklist"
 msgstr "Flytta DNS-blockeringslista"
@@ -899,26 +900,36 @@ msgid ""
 "The %s exceeds the limit of LuCI (64 KB), modifications are only possible on "
 "the command line."
 msgstr ""
+"%s överskrider LuCI:s gräns (64 KB). Ändringar kan endast göras på "
+"kommandoraden."
 
 msgid ""
 "The allowlist exceeds the limit of LuCI (64 KB), modifications are only "
 "possible on the command line."
 msgstr ""
+"Tillåtelselistan överskrider LuCI:s gräns (64 KB). Ändringar kan endast "
+"göras på kommandoraden."
 
 msgid ""
 "The allowlist has been changed in the meantime, e.g. via the DNS report. "
 "Please reload the page and redo your modifications."
 msgstr ""
+"Tillåtelselistan har ändrats under tiden, exempelvis via DNS-rapporten. "
+"Ladda om sidan och gör om ändringarna."
 
 msgid ""
 "The blocklist exceeds the limit of LuCI (64 KB), modifications are only "
 "possible on the command line."
 msgstr ""
+"Blockeringslistan överskrider LuCI:s gräns (64 KB). Ändringar kan endast "
+"göras på kommandoraden."
 
 msgid ""
 "The blocklist has been changed in the meantime, e.g. via the DNS report. "
 "Please reload the page and redo your modifications."
 msgstr ""
+"Blockeringslistan har ändrats under tiden, exempelvis via DNS-rapporten. "
+"Ladda om sidan och gör om ändringarna."
 
 msgid "The list of ports used by tcpdump."
 msgstr "Lista över portar som används av tcpdump."
@@ -930,7 +941,7 @@ msgid "The selected priority will be used for adblock background processing."
 msgstr "Den valda prioriteten används för adblocks bakgrundsbearbetning."
 
 msgid "The syslog output, pre-filtered for messages related to: %s"
-msgstr "Syslog-utdata, förfiltrerad för meddelanden relaterade till: %s"
+msgstr "Syslog-utdata, förfiltrerade för meddelanden som rör: %s"
 
 msgid ""
 "The top level domain compression removes thousands of needless host entries "
@@ -975,11 +986,11 @@ msgstr "Tid"
 msgid ""
 "Time limit in minutes for using the remote DNS bypass per listed MAC address."
 msgstr ""
-"Tidsgräns i minuter för användning av förbikoppling via fjärr-DNS per "
-"angiven MAC-adress."
+"Tidsgräns i minuter för användning av kringgången via fjärr-DNS per angiven "
+"MAC-adress."
 
 msgid "Timeout to wait for a successful DNS backend restart."
-msgstr "Tidsgräns för att vänta på att DNS-backenden ska startas om korrekt."
+msgstr "Tidsgräns för att vänta på att DNS-bakänden startas om"
 
 msgid "Top Blocked Domains"
 msgstr "Mest blockerade domäner"
@@ -1018,19 +1029,21 @@ msgid "Unable to parse the default feed file!"
 msgstr "Det gick inte att tolka standardflödesfilen!"
 
 msgid "Unable to read the allowlist: %s"
-msgstr ""
+msgstr "Det gick inte att läsa tillåtelselistan: %s"
 
 msgid "Unable to read the blocklist: %s"
-msgstr ""
+msgstr "Det gick inte att läsa blockeringslistan: %s"
 
 msgid "Unable to read the maintainers feed file."
 msgstr "Det gick inte att läsa underhållarnas flödesfil."
 
 msgid "Unable to read the system log, neither logd nor logread is available."
 msgstr ""
+"Det gick inte att läsa systemloggen. Varken logd eller logread är "
+"tillgängligt."
 
 msgid "Unable to run the search: %s"
-msgstr ""
+msgstr "Det gick inte att köra sökningen: %s"
 
 msgid "Unable to save modifications: %s"
 msgstr "Det gick inte att spara ändringarna: %s"
@@ -1058,22 +1071,22 @@ msgid ""
 "maintainers version just clear the custom feed file."
 msgstr ""
 "Med den här redigeraren kan du ladda upp en lokal anpassad flödesfil eller "
-"skapa en ursprunglig fil (en 1:1-kopia av versionen som följer med paketet). "
+"skapa en första fil (en exakt kopia av versionen som följer med paketet). "
 "Filen finns i ”/etc/adblock/adblock.custom.feeds”. Du kan sedan redigera "
 "filen, ta bort poster, lägga till nya eller skapa en lokal säkerhetskopia. "
 "Töm den anpassade flödesfilen för att återgå till underhållarnas version."
 
 msgid "adblock is currently processing, please try again later."
-msgstr ""
+msgstr "adblock bearbetar för närvarande data. Försök igen senare."
 
 msgid "allowlist"
-msgstr ""
+msgstr "tillåtelselista"
 
 msgid "bind"
 msgstr "BIND"
 
 msgid "blocklist"
-msgstr ""
+msgstr "blockeringslista"
 
 msgid "dnsforge (clean)"
 msgstr "dnsforge (ren)"
@@ -1088,7 +1101,7 @@ msgid "dnsmasq"
 msgstr "dnsmasq"
 
 msgid "hagezi Referral Allowlist"
-msgstr ""
+msgstr "Hagezi tillåtelselista för hänvisningar"
 
 msgid "kresd"
 msgstr "kresd"
@@ -1097,7 +1110,7 @@ msgid "max. result set size"
 msgstr "största storlek på resultatuppsättning"
 
 msgid "max. top statistics"
-msgstr "högsta antal toppstatistikposter"
+msgstr "maximalt antal poster i topplistan"
 
 msgid "new"
 msgstr "nytt"
