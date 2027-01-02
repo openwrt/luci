@@ -18,13 +18,20 @@ case "$1" in
 				case "$board" in
 					hootoo,ht-tm05|ravpower,rp-wd009)
 						if [ -f /usr/sbin/i2cset ] && [ -f /usr/sbin/i2cget ]; then
-							json_add_boolean valid 1
-							if [ $(i2cset -y 0 0x0a 0x0a 0x01 && i2cget -y 0 0x0a 0x0a) = 0x40 ]; then
-								json_add_boolean charging 1
+							charging=$(i2cset -y 0 0x0a 0x0a 0x01 && i2cget -y 0 0x0a 0x0a)
+							percentage=$(i2cset -y 0 0x0a 0x0a 0x10 && i2cget -y 0 0x0a 0x0a)
+							if [ -n "$charging" ] && [ -n "$percentage" ]; then
+								json_add_boolean valid 1
+								if [ "$charging" = 0x40 ]; then
+									json_add_boolean charging 1
+								else
+									json_add_boolean charging 0
+								fi
+								json_add_int percentage $(printf %d "$percentage")
 							else
-								json_add_boolean charging 0
+								json_add_boolean valid 0
+								json_add_string message "Read error"
 							fi
-							json_add_int percentage $(i2cset -y 0 0x0a 0x0a 0x10 && i2cget -y 0 0x0a 0x0a | xargs printf %d)
 						else
 							json_add_boolean valid 0
 							if [ ! -f /usr/sbin/i2cset ]; then
