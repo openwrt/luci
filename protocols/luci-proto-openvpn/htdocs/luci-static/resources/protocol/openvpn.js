@@ -164,8 +164,7 @@ const openvpnOptions = [
 			0,
 			1
 		],
-		label: _('The key direction for \'tls-auth\' and \'secret\' options'),
-		default: 0
+		label: _('The key direction for \'tls-auth\' and \'secret\' options')
 	},
 	{
 		tab: 'basic',
@@ -313,12 +312,12 @@ const openvpnOptions = [
 		tab: 'service',
 		type: form.ListValue,
 		name: 'status_version',
-		values: [
-			1,
-			2
+		lvalues: [
+			'1',
+			'2',
+			'3'
 		],
-		label: _('Status file format version'),
-		default: 2
+		label: _('Status file format version')
 	},
 	/*
 	 * {
@@ -348,11 +347,11 @@ const openvpnOptions = [
 			_('3: Allow passwords in env')
 		],
 		label: _('Policy level over usage of external programs and scripts'),
-		default: 1
+		default: '2'
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'up',
 		placeholder: '/usr/bin/ovpn-up',
@@ -360,7 +359,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'up_delay',
 		placeholder: '5',
@@ -368,7 +367,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'down',
 		placeholder: '/usr/bin/ovpn-down',
@@ -376,7 +375,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Flag,
 		name: 'down_pre',
 		label: _('Call down cmd/script before TUN/TAP close'),
@@ -384,7 +383,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Flag,
 		name: 'up_restart',
 		label: _('Run up/down scripts for all restarts'),
@@ -392,7 +391,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'route_up',
 		placeholder: '/usr/bin/ovpn-routeup',
@@ -400,7 +399,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'ipchange',
 		placeholder: '/usr/bin/ovpn-ipchange',
@@ -408,7 +407,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.DynamicList,
 		name: 'setenv',
 		label: _('Pass environment variables to script'),
@@ -416,7 +415,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.DynamicList,
 		name: 'setenv_safe',
 		label: _('Pass environment variables to script prepended with OPENVPN_'),
@@ -424,7 +423,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'tls_verify',
 		placeholder: '/usr/bin/ovpn-tlsverify',
@@ -432,7 +431,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'client_connect',
 		placeholder: '/usr/bin/ovpn-clientconnect',
@@ -440,7 +439,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'client_crresponse',
 		placeholder: '/usr/bin/ovpn-clientcrresponse',
@@ -448,7 +447,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'client_disconnect',
 		placeholder: '/usr/bin/ovpn-clientdisconnect',
@@ -456,7 +455,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'tls_crypt_v2_verify',
 		placeholder: '/usr/bin/ovpn-tlscryptv2verify',
@@ -464,7 +463,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'learn_address',
 		placeholder: '/usr/bin/ovpn-learnaddress',
@@ -472,7 +471,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'scripts',
-		depends: { script_security: /[1-3]/ },
+		depends: { script_security: /[23]/ },
 		type: form.Value,
 		name: 'auth_user_pass_verify',
 		placeholder: '/usr/bin/ovpn-userpass via-env',
@@ -653,7 +652,10 @@ const openvpnOptions = [
 		type: form.Flag,
 		name: 'route_noexec',
 		label: _('Don\'t add routes automatically'),
-		default: 0
+		defaults: {
+			'1': [ { script_security: /[23]/ } ],
+			'0': []
+		}
 	},
 	{
 		tab: 'networking',
@@ -661,6 +663,22 @@ const openvpnOptions = [
 		name: 'route_nopull',
 		label: _('Don\'t pull routes automatically'),
 		default: 0
+	},
+	{
+		tab: 'networking',
+		depends: { script_security: /[23]/ },
+		type: form.Flag,
+		name: 'nohostroute',
+		label: _('Do not create host route to peer (optional).'),
+		default: 0
+	},
+	{
+		tab: 'networking',
+		depends: { script_security: /[23]/ },
+		type: form.Flag,
+		name: 'ipv6',
+		label: _('Use the IPv6 addresses, routes and DNS servers of the tunnel'),
+		default: 1
 	},
 	{
 		tab: 'networking',
@@ -678,8 +696,7 @@ const openvpnOptions = [
 			'maybe',
 			'no'
 		],
-		label: _('Enable Path MTU discovery'),
-		default: 'no'
+		label: _('Enable Path MTU discovery')
 	},
 	{
 		tab: 'networking',
@@ -1474,7 +1491,7 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Flag,
 		name: 'pull',
 		label: _('Accept options pushed from server'),
@@ -1482,21 +1499,20 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'auth_retry',
 		label: _('Handling of authentication failures')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
 		type: form.Value,
 		name: 'explicit_exit_notify',
 		label: _('Send notification to peer on disconnect')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Flag,
 		name: 'remote_random',
 		label: _('Randomly choose remote server'),
@@ -1504,21 +1520,21 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'connect_retry',
 		label: _('Connection retry interval')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'http_proxy',
 		label: _('Connect to remote host through an HTTP proxy')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Flag,
 		name: 'http_proxy_retry',
 		label: _('Retry indefinitely on HTTP proxy errors'),
@@ -1526,42 +1542,42 @@ const openvpnOptions = [
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'http_proxy_timeout',
 		label: _('Proxy timeout in seconds')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.DynamicList,
 		name: 'http_proxy_option',
 		label: _('Set extended HTTP proxy options')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'socks_proxy',
 		label: _('Connect through Socks5 proxy')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'socks_proxy_retry',
 		label: _('Retry indefinitely on Socks proxy errors')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'resolv_retry',
 		label: _('If hostname resolve fails, retry')
 	},
 	{
 		tab: 'push_opt',
-		depends: { server: "", "!reverse": true },
+		depends: { server: "", server_bridge: "", server_ipv6: "", mode: /^(p2p)?$/ },
 		type: form.Value,
 		name: 'redirect_gateway',
 		label: _('Automatically redirect default route')
