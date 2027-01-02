@@ -5447,6 +5447,59 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 		});
 	},
 
+	/** @private */
+	createReconnectProgress() {
+		const State = Object.freeze({
+			CONNECTED:    { pct: 33, label: _('Connected — waiting for device to shut down…') },
+			DISCONNECTED: { pct: 66, label: _('Disconnected — device is rebooting…') },
+			RECONNECTED:  { pct: 100, label: _('Reconnected — reloading interface…') }
+		});
+		let state = State.CONNECTED;
+		const started = Date.now();
+		const formatTitle = () => {
+			const sec = Math.floor((Date.now() - started) / 1000);
+			return (sec > 0 && state !== State.RECONNECTED) ? '%s (%ds)'.format(state.label, sec) : state.label;
+		};
+		const updateLabel = () => {
+			const text = formatTitle();
+			barWrap.title = text;
+			barWrap.setAttribute('aria-valuetext', text);
+		};
+		const barFill = E('div', { style: 'width: %d%%'.format(state.pct) });
+		const barWrap = E('div', {
+			class: 'cbi-progressbar', role: 'progressbar',
+			'aria-valuemin': 0, 'aria-valuemax': 100,
+			'aria-valuenow': state.pct, 'aria-valuetext': formatTitle(),
+			title: formatTitle()
+		}, barFill);
+		const attachToModal = () => {
+			if (document.body.classList.contains('modal-overlay-active')) {
+				const dlg = modalDiv.firstElementChild;
+				if (dlg && !dlg.contains(barWrap)) {
+					dlg.querySelectorAll('.spinning').forEach(el => el.classList.remove('spinning'));
+					dom.append(dlg, E('p', {}, barWrap));
+				}
+			}
+		};
+		attachToModal();
+		const observer = new MutationObserver(attachToModal);
+		observer.observe(modalDiv.firstElementChild, { childList: true });
+		const timer = window.setInterval(updateLabel, 1000);
+		const cleanup = () => {
+			window.clearInterval(timer);
+			observer.disconnect();
+		};
+		const setState = (next) => {
+			if (state === next) return;
+			state = next;
+			barFill.style.width = '%d%%'.format(state.pct);
+			barWrap.setAttribute('aria-valuenow', state.pct);
+			updateLabel();
+			if (state === State.RECONNECTED) cleanup();
+		};
+		return { State, getState: () => state, setDisconnected: () => setState(State.DISCONNECTED), setReconnected: () => setState(State.RECONNECTED), stop: cleanup };
+	},
+
 	/**
 	 * Wait for device to come back online and reconnect to it.
 	 *
@@ -5460,24 +5513,31 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 	 */
 	awaitReconnect(...hosts) {
 		const ipaddrs = hosts.length ? hosts : [ window.location.host ];
-
+		const progress = this.createReconnectProgress();
+		let offlineCount = 0;
 		window.setTimeout(L.bind(() => {
 			poll.add(L.bind(() => {
+				const targets = (progress.getState() === progress.State.CONNECTED) ? [ window.location.host ] : ipaddrs;
 				const tasks = [];
 				let reachable = false;
-
 				for (let i = 0; i < 2; i++)
-					for (let j = 0; j < ipaddrs.length; j++)
-						tasks.push(this.pingDevice(i ? 'https' : 'http', ipaddrs[j])
+					for (let j = 0; j < targets.length; j++)
+						tasks.push(this.pingDevice(i ? 'https' : 'http', targets[j])
 							.then(ev => { reachable = ev.target.src.replace(/^(https?:\/\/[^/]+).*$/, '$1/') }, () => {}));
-
 				return Promise.all(tasks).then(() => {
-					if (reachable) {
+					if (progress.getState() === progress.State.CONNECTED) {
+						if (!reachable) {
+							if (++offlineCount >= 2) progress.setDisconnected();
+						} else {
+							offlineCount = 0;
+						}
+					} else if (progress.getState() === progress.State.DISCONNECTED && reachable) {
+						progress.setReconnected();
 						poll.stop();
-						window.location = reachable;
+						window.setTimeout(() => { window.location = reachable; }, 500);
 					}
 				});
-			}, this));
+			}, this), 1);
 		}, this), 5000);
 	},
 
