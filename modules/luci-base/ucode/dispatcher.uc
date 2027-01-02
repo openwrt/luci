@@ -84,14 +84,30 @@ function determine_request_language() {
 	let lang = uci.get('luci', 'main', 'lang') || 'auto';
 
 	if (lang == 'auto') {
+		let preferences = [];
+
 		for (let tag in split(http.getenv('HTTP_ACCEPT_LANGUAGE'), ',')) {
-			tag = split(trim(split(tag, ';')?.[0]), '-');
+			let weight = match(tag, /;[[:space:]]*[qQ][[:space:]]*=[[:space:]]*(0(\.[0-9]{0,3})?|1(\.0{0,3})?)[[:space:]]*(;|$)/);
+			let quality = weight ? +weight[1] : 1;
+
+			if (quality > 0)
+				push(preferences, { tag, quality, order: length(preferences) });
+		}
+
+		sort(preferences, (a, b) => (b.quality - a.quality) || (a.order - b.order));
+
+		for (let preference in preferences) {
+			let tag = split(trim(split(preference.tag, ';')?.[0]), '-');
 
 			if (tag) {
 				let cc = tag[1] ? `${tag[0]}_${lc(tag[1])}` : null;
 
 				if (cc && uci.get('luci', 'languages', cc)) {
 					lang = cc;
+					break;
+				}
+				else if (lc(tag[0]) == 'en') {
+					lang = 'en';
 					break;
 				}
 				else if (uci.get('luci', 'languages', tag[0])) {
