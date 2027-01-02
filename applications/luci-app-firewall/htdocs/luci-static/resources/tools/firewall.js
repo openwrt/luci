@@ -206,9 +206,9 @@ return baseclass.extend({
 				const op2      = (subexpr[3] != null) ? subexpr[3] : ':';
 				const if_unset = (subexpr[4] != null) ? subexpr[4] : '';
 
-				/* Invalid expression */
+				/* Invalid expression, a nested call has to return a list */
 				if (nest != 0 || subexpr.length > 5 || varname == '') {
-					return fmtstr;
+					return wrap ? fmtstr : [ fmtstr ];
 				}
 
 				/* enumeration */
@@ -239,7 +239,7 @@ return baseclass.extend({
 
 				/* unrecognized command */
 				else {
-					return fmtstr;
+					return wrap ? fmtstr : [ fmtstr ];
 				}
 
 				last = j + 1;
