@@ -117,30 +117,31 @@ methods.get_settings = {
 				let state_content = readfile(state_file_path);
 				if (state_content != null) {
 					let state_data = json(state_content);
-					let profiles_b64 = state_data?._profiles;
-					if (!profiles_b64) return settings;
+					let profile_b64 = state_data?.['_current-profile'];
+					if (!profile_b64) return settings;
 
-					let profiles_data = json(b64dec(profiles_b64));
-					let profiles_key = null;
-					for (let key in profiles_data) {
-						profiles_key = key;
-						break;
-					}
-				profiles_key = 'profile-'+profiles_key;
-
-				let status_data = json(b64dec(state_data?.[profiles_key]));
+				let status_data = json(b64dec(state_data?.[b64dec(profile_b64)]));
 				if (status_data != null) {
+					// An exit node is stored as the two default routes.
+					let routes = status_data?.AdvertiseRoutes || [];
+					let is_default = (r) => r == '0.0.0.0/0' || r == '::/0';
+
 					settings.accept_routes = status_data?.RouteAll || false;
-					settings.advertise_exit_node = status_data?.AdvertiseExitNode || false;
-					settings.advertise_routes = status_data?.AdvertiseRoutes || [];
-					settings.exit_node = status_data?.ExitNodeID || "";
+					settings.advertise_exit_node = length(filter(routes, is_default)) > 0;
+					settings.advertise_routes = filter(routes, (r) => !is_default(r));
+					// Only a connected daemon knows the address of its exit node.
+					let exit_id = status_data?.ExitNodeID || status_data?.ExitNodeIP;
+					settings.exit_node = status_data?.AutoExitNode ? `auto:${status_data.AutoExitNode}` :
+						(exit_id ? `keep:${exit_id}` : '');
 					settings.exit_node_allow_lan_access = status_data?.ExitNodeAllowLANAccess || false;
 					settings.shields_up = status_data?.ShieldsUp || false;
 					settings.ssh = status_data?.RunSSH || false;
 					settings.runwebclient = status_data?.RunWebClient || false;
 					settings.nosnat = status_data?.NoSNAT || false;
-					settings.dns_mode = uci.get('tailscale', 'settings', 'dns_mode') || 'disabled';
-					settings.fw_mode = split(uci.get('tailscale', 'settings', 'fw_mode'),' ')[0] || 'nftables';
+					settings.dns_mode = status_data?.CorpDNS ? 'magicdns' : 'disabled';
+					settings.disable_fw_config = status_data?.NetfilterMode === 0;
+					settings.enable_relay = status_data?.RelayServerPort != null;
+					settings.relay_server_port = `${status_data?.RelayServerPort ?? ''}`;
 				}
 				}
 			} catch (e) { /* ignore */ }
