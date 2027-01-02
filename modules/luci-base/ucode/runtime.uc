@@ -51,13 +51,14 @@ const Class = {
 		if (access(ucode_path)) {
 			try {
 				loadfile(ucode_path, { raw_mode: false });
+				return true;
 			}
 			catch (ucode_err) {
 				return `Unable to compile '${path}' as ucode template: ${format_nested_exception(ucode_err)}`;
 			}
 		}
 
-		return true;
+		return `Unable to find '${path}' as ucode template`;;
 	},
 
 	render_any: function(path, scope) {
