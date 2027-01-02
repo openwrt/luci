@@ -30,6 +30,10 @@ Names of clients, SSIDs, file names, log lines and answers of other servers are 
 * Start programs with an array of arguments, not with a string that a shell reads. Put `--` in front of a value that could start with `-`.
 * Check a value before it becomes part of a path, because `../` leaves the directory.
 
+## Testing
+
+Test your changes on a live device before submitting a pull request. You can deploy uncommitted or untracked changes (`htdocs/`, `root/`, `files/`) directly over SSH without rebuilding packages using `./build/dev-deploy.sh` (run `./build/dev-deploy.sh -h` for options).
+
 ## AI policy
 
 This is the short version. [AI_POLICY.md](AI_POLICY.md) explains how to disclose, what your `Signed-off-by` covers, how to test and how the review bot fits in.
