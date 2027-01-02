@@ -18,16 +18,16 @@ MUST NOT:
 MUST:
 - Increment any PKG_VERSION in the affected Makefile.
 - Set to draft if this PR depends on other PRs as well (e.g. openwrt/openwrt).
-- Have each commit subject line starting with '<package name>: title', and the title starting in lowercase, with a reasonable number of characters total.
-- Have a commit comment as it cannot be empty, with a reasonable number of characters per line.
-- Have each commit with a valid `Signed-off-by:` (S.O.B.) with a reachable email (GitHub noreply emails are not accepted).
+- Have each commit subject line starting with '<package name>: title', and the title starting in lowercase, with at most 80 characters in total.
+	* For house-keeping or a chore, use a prefix like `treewide:`, `build:` or `github:`.
+- Have a commit comment as it cannot be empty, with at most 100 characters per line.
+- Have each commit with a valid `Signed-off-by:` (S.O.B.) with your first and last name and a reachable email (GitHub noreply emails are not accepted).
+	* The commit author needs the same name and email.
 	* Forgot? `git commit --amend ; git push -f`
 	* Tip: use `git commit --signoff`
 
 MAY:
-- Your S.O.B. *may* be a nickname.
 - Delete the *optional* entries in the checklist that do not apply.
-- Skip a `<package name>: title` first line subject if the commit is for house-keeping or a chore.
 
 -->
 
