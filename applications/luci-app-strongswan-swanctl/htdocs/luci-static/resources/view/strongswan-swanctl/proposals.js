@@ -162,6 +162,16 @@ return view.extend({
 		addAlgorithms(o, algorithms.integrity);
 		o.modalonly = true;
 
+		const seqivAlgorithms = [ ...(algorithms.encryption ?? []), ...(algorithms.aead ?? []) ]
+			.filter(algorithm => /^(aes[0-9]+(gcm|gmac)|chacha20poly1305)/.test(algorithm.name));
+		if (seqivAlgorithms.length) {
+			o = s.option(form.DummyValue, '_esp_seqiv_support', _('Kernel support'));
+			o.default = _('This ESP algorithm needs kernel sequence IV support with kernel-netlink. If ESP setup fails, check whether this device needs the kmod-crypto-seqiv package.');
+			o.modalonly = true;
+			for (const algorithm of seqivAlgorithms)
+				o.depends({ is_esp: '1', use_custom_proposal: '0', encryption_algorithm: algorithm.name });
+		}
+
 		o = s.option(form.ListValue, 'dh_group', _('Diffie-Hellman Group'),
 			_('Algorithms marked with * are considered insecure'));
 		o.tooltip = proposalTooltip;
