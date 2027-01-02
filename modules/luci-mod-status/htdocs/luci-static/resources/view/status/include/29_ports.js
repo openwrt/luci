@@ -534,7 +534,11 @@ return baseclass.extend({
 			const portDesc = devSect ? devSect.description : null;
 
 			const ifaceboxChildren = [
-				E('div', { 'class': 'ifacebox-head', 'style': 'font-weight:bold' }, [ port.netdev.getName() ])
+				E('div', { 'class': 'ifacebox-head', 'style': 'font-weight:bold' }, [
+					E('a', {
+						'href': L.url('admin', 'network', 'network') + '#device/' + encodeURIComponent(port.netdev.getName())
+					}, [ port.netdev.getName() ])
+				])
 			];
 
 			if (portDesc)
