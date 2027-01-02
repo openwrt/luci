@@ -1,0 +1,128 @@
+#!/bin/sh
+
+. /usr/share/libubox/jshn.sh
+
+# Keep the response in a separate namespace. The agent's file is not an RPC payload.
+copy_number() {
+	local type value
+	json_get_type type "$1"
+	[ "$type" = int ] || return 0
+	json_get_var value "$1"
+	case "$value" in
+		''|*[!0-9]*) return 0 ;;
+	esac
+	[ "${#value}" -le 10 ] || return 0
+	JSON_PREFIX=OUT_ json_add_int "$1" "$value"
+}
+
+copy_targets() {
+	local type keys key value endpoint address port
+	json_get_type type active_targets
+	[ "$type" = array ] || return 0
+	json_select active_targets >/dev/null 2>&1 || return 0
+	json_get_keys keys
+	JSON_PREFIX=OUT_ json_add_array active_targets
+	for key in $keys; do
+		[ "$key" -le 64 ] || break
+		json_get_type type "$key"
+		[ "$type" = string ] || continue
+		json_get_var value "$key"
+		[ "${#value}" -le 64 ] || continue
+		case "$value" in
+			http://*|https://*|tcp://*) ;;
+			*) continue ;;
+		esac
+		endpoint="${value#*://}"
+		address="${endpoint%:*}"
+		port="${endpoint##*:}"
+		case "$port" in
+			''|0*|*[!0-9]*) continue ;;
+		esac
+		[ "${#port}" -le 5 ] && [ "$port" -le 65535 ] || continue
+		case "$address" in
+			\[*:*\])
+				address="${address#\[}"
+				address="${address%\]}"
+				case "$address" in *[!0-9a-fA-F:]*) continue ;; esac ;;
+			*.*.*.*)
+				case "$address" in *[!0-9.]*) continue ;; esac ;;
+			*) continue ;;
+		esac
+		JSON_PREFIX=OUT_ json_add_string '' "$value"
+	done
+	JSON_PREFIX=OUT_ json_close_array
+	json_select ..
+}
+
+copy_status() {
+	local state reason type flag product_name expires_at
+	json_get_var state policy_state
+	case "$state" in
+		starting|empty|waiting|active|partial|denied|invalid|offline|expired|error|stopped)
+			JSON_PREFIX=OUT_ json_add_string policy_state "$state" ;;
+	esac
+	json_get_var reason reason
+	case "$reason" in
+		no_rules|router_blocked|not_allowed|invalid_config|unreachable|access_revoked|lease_expired|process_failed|interface_changed)
+			JSON_PREFIX=OUT_ json_add_string reason "$reason" ;;
+	esac
+	copy_number active_count
+	copy_number denied_count
+	copy_number offline_seconds
+	copy_number lease_until
+
+	json_get_type type no_new_privs
+	if [ "$type" = boolean ]; then
+		json_get_var flag no_new_privs
+		JSON_PREFIX=OUT_ json_add_boolean no_new_privs "$flag"
+	fi
+	copy_targets
+
+	json_get_type type plan
+	if [ "$type" = object ] && json_select plan >/dev/null 2>&1; then
+		json_get_vars product_name expires_at
+		JSON_PREFIX=OUT_ json_add_object plan
+		JSON_PREFIX=OUT_ json_add_string product_name "$product_name"
+		JSON_PREFIX=OUT_ json_add_string expires_at "$expires_at"
+		JSON_PREFIX=OUT_ json_close_object
+	fi
+}
+
+print_status() {
+	local file=/var/lib/51ddns/status.json
+	JSON_PREFIX=OUT_ json_init
+	if [ -f "$file" ] && [ ! -L "$file" ]; then
+		json_load "$(head -c 16384 "$file" 2>/dev/null)" 2>/dev/null
+		copy_status
+		json_cleanup
+	fi
+	JSON_PREFIX=OUT_ json_dump
+	JSON_PREFIX=OUT_ json_cleanup
+}
+
+case "$1" in
+	list)
+		echo '{"status":{},"info":{}}'
+		;;
+	call)
+		case "$2" in
+			status)
+				print_status
+				;;
+			info)
+				version="$(/usr/bin/51ddns-agent --version 2>/dev/null | head -n 1)"
+				json_init
+				json_add_string version "$version"
+				json_dump
+				json_cleanup
+				;;
+			*)
+				echo '{"error":"method not found"}'
+				exit 1
+				;;
+		esac
+		;;
+	*)
+		exit 1
+		;;
+esac
