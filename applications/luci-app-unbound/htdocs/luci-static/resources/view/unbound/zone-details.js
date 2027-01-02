@@ -1,16 +1,9 @@
 'use strict';
 'require form';
 'require fs';
-'require rpc';
 'require uci';
 'require view';
-
-const callRcInit = rpc.declare({
-	object: 'rc',
-	method: 'init',
-	params: [ 'name', 'action' ],
-	expect: { result: false }
-});
+'require unbound.service as service';
 
 return view.extend({
 	load() {
@@ -103,19 +96,5 @@ return view.extend({
 		return m.render();
 	},
 
-	handleSaveApply(ev, mode) {
-		const requestPath = L.env.requestpath;
-		const zoneId = requestPath[requestPath.length-1] || '';
-
-		if (zoneId) {
-			const cmd = 'reload';
-
-			const Fn = L.bind(() => {
-				callRcInit('unbound', cmd);
-				document.removeEventListener('uci-applied', Fn);
-			});
-			document.addEventListener('uci-applied', Fn);
-		}
-		this.super('handleSaveApply', [ev, mode]);
-	}
+	handleSaveApply: service.handleSaveApply
 });

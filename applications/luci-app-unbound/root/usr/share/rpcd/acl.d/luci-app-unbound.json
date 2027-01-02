@@ -21,6 +21,10 @@
 				"/usr/sbin/unbound-control -c /var/lib/unbound/unbound.conf list_local_zones": ["exec"],
 				"/usr/sbin/unbound-control -c /var/lib/unbound/unbound.conf dump_cache": ["exec"]
 			},
+			"ubus": {
+				"file": [ "read", "stat" ],
+				"rc": [ "list" ]
+			},
 			"uci": [ "unbound" ]
 		},
 		"write": {
@@ -31,6 +35,7 @@
 				"/etc/unbound/unbound_srv.conf": ["write"]
 			},
 			"ubus": {
+				"file": [ "write" ],
 				"rc": [ "init" ]
 			},
 			"uci": [ "unbound" ]

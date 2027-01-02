@@ -2,9 +2,9 @@
 'require form';
 'require fs';
 'require request';
-'require rpc';
 'require uci';
 'require view';
+'require unbound.service as service';
 
 const FILENAMES = {
 	adb: ['/var/lib/unbound/adb_list.overall', '/var/lib/unbound/adb_list.adblock-fast'],
@@ -77,13 +77,6 @@ function showContent(file) {
 const GUIDES_URL = 'https://openwrt.org/docs/guide-user/services/dns/unbound';
 const HELP_URL = 'https://github.com/openwrt/packages/blob/master/net/unbound/files/README.md';
 
-const callRcInit = rpc.declare({
-	object: 'rc',
-	method: 'init',
-	params: ['name', 'action'],
-	expect: { result: false }
-});
-
 return view.extend({
 	load() {
 		return Promise.all([
@@ -121,8 +114,7 @@ return view.extend({
 			eu.rows = 25;
 			eu.load = () => fs_read(FILENAMES['edituci']);
 			eu.write = function (section, value) {
-				fs_write(FILENAMES['edituci'], value);
-				return null;
+				return fs_write(FILENAMES['edituci'], value);
 			};
 
 			s.tab('manual', _('Show: Unbound'));
@@ -142,8 +134,7 @@ return view.extend({
 			man.rows = 25;
 			man.load = () => fs_read(FILENAMES['manual_edit']);
 			man.write = function (section, value) {
-				fs_write(FILENAMES['manual_edit'], value);
-				return null;
+				return fs_write(FILENAMES['manual_edit'], value);
 			};
 		}
 
@@ -154,8 +145,7 @@ return view.extend({
 		serv.rows = 25;
 		serv.load = () => fs_read(FILENAMES['server']);
 		serv.write = function (section, value) {
-			fs_write(FILENAMES['server'], value);
-			return null;
+			return fs_write(FILENAMES['server'], value);
 		};
 
 		s.tab('extended', _('Edit: Extended'));
@@ -165,8 +155,7 @@ return view.extend({
 		ext.rows = 25;
 		ext.load = () => fs_read(FILENAMES['extended']);
 		ext.write = function (section, value) {
-			fs_write(FILENAMES['extended'], value);
-			return null;
+			return fs_write(FILENAMES['extended'], value);
 		};
 
 		if (dhcp_c.content) {
@@ -204,21 +193,7 @@ return view.extend({
 	// 	return Promise.all(tasks);
 	// },
 
-	handleSaveApply(ev, mode) {
-		this.handleSave(ev).then(() => {
-			// classes.ui.changes.apply(mode == '0');
-			mode = '1';
-			const enabled = uci.get('unbound', 'ub_main', 'enabled');
-			const cmd = enabled ? 'reload' : 'stop';
-
-			var Fn = L.bind(() => {
-				callRcInit('unbound', cmd);
-				document.removeEventListener('uci-applied', Fn);
-			});
-			document.addEventListener('uci-applied', Fn);
-			this.super('handleSaveApply', [ev, mode]);
-		});
-	},
+	handleSaveApply: service.handleSaveApply,
 
 	handleReset: null,
 });

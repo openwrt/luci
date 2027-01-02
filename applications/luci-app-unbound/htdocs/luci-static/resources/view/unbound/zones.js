@@ -1,25 +1,15 @@
 'use strict';
 'require form';
 'require fs';
-'require rpc';
 'require uci';
 'require ui';
 'require view';
+'require unbound.service as service';
 
 const RESOLV_FILE = '/tmp/resolv.conf.d/resolv.conf.auto';
 const HELP_URL = 'https://github.com/openwrt/packages/blob/master/net/unbound/files/README.md';
 
 const esc = (v) => '%h'.format(v);
-
-let section_enabled = false;
-let daemon_enabled = false;
-
-const callRcInit = rpc.declare({
-	object: 'rc',
-	method: 'init',
-	params: [ 'name', 'action' ],
-	expect: { result: false }
-});
 
 return view.extend({
 	load() {
@@ -39,8 +29,6 @@ return view.extend({
 
 	render({resolvContent, logerr}) {
 		const m = new form.Map('unbound');
-
-		daemon_enabled = uci.get('unbound', 'ub_main', 'enabled');
 
 		if (logerr) {
 			ui.addTimeLimitedNotification(null, E('p', [ _('Note: SSL/TLS library is missing an API. Please review syslog. >> logread ... '), logerr ]), 7000, 'warning');
@@ -126,25 +114,10 @@ return view.extend({
 		};
 
 		s.option(form.Flag, 'fallback', _('Fallback')).rmempty = false;
-		const ena = s.option(form.Flag, 'enabled', _('Enable'))
-		ena.rmempty = false;
-		ena.load = (section_id) => { 
-			let _temp = uci.get('unbound', section_id, 'enabled');
-			if (_temp === '1') section_enabled = true;
-			return _temp;
-		}
+		s.option(form.Flag, 'enabled', _('Enable')).rmempty = false;
 
 		return m.render();
 	},
 
-	handleSaveApply(ev, mode) {
-		const cmd = daemon_enabled ? 'reload' : 'stop';
-
-		const Fn = L.bind(() => {
-			if (section_enabled) callRcInit('unbound', cmd);
-			document.removeEventListener('uci-applied', Fn);
-		});
-		document.addEventListener('uci-applied', Fn);
-		this.super('handleSaveApply', [ev, mode]);
-	}
+	handleSaveApply: service.handleSaveApply
 });
