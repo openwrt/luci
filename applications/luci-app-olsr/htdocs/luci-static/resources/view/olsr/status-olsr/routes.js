@@ -9,69 +9,31 @@
 
 return olsr.olsrview.extend({
 
-	action_routes() {
-		let self = this;
-		return new Promise(function (resolve, reject) {
-			self
-				.fetch_jsoninfo('routes')
-				.then(function ([data, has_v4, has_v6, error]) {
-					if (error) {
-						reject(error);
-					}
+	async action_routes() {
+		const [data, has_v4, has_v6] = await this.fetch_jsoninfo('routes');
+		const hostnames = await this.fetch_hostnames();
 
-					const resolveVal = uci.get('luci_olsr', 'general', 'resolve');
+		function compare(a, b) {
+			if (a.proto === b.proto) {
+				return a.rtpMetricCost - b.rtpMetricCost;
+			} else {
+				return a.proto < b.proto ? -1 : a.proto > b.proto ? 1 : 0;
+			}
+		}
 
-					function compare(a, b) {
-						if (a.proto === b.proto) {
-							return a.rtpMetricCost < b.rtpMetricCost;
-						} else {
-							return a.proto < b.proto ? -1 : a.proto > b.proto ? 1 : 0;
-						}
-					}
-					let modifiedData;
-					self
-					 .callGetHosts()
-						.then(function (res) {
-							function matchHostnames(ip) {
-								let lines = res.hosts.split('\n');
-								for (let line of lines) {
-									const ipandhostname = line.trim().split(/\s+/);
-									if (ipandhostname[0] === ip) {
-											return ipandhostname[1];
-									}
-							}
-							return null;
-							}
-							modifiedData = data.map(function (v) {
-								if (resolveVal === '1') {
-									const hostname = matchHostnames(v.gateway);
-									if (hostname) {
-										v.hostname = hostname;
-									}
-								}
-								return v;
-							});
+		for (let route of data) {
+			route.hostname = hostnames.get(route.gateway);
+		}
 
-							modifiedData.sort(compare);
+		data.sort(compare);
 
-							const result = { routes: modifiedData, has_v4: has_v4, has_v6: has_v6 };
-							resolve(result);
-						})
-						.catch(function (err) {
-							modifiedData = data;
-							console.error(err);
-						});
-				})
-				.catch(function (err) {
-					reject(err);
-				});
-		});
+		return { routes: data, has_v4: has_v4, has_v6: has_v6 };
 	},
 
 	load() {
 		let self = this;
 		poll.add(function () {
-			self.render();
+			return self.render().then(olsr.refresh_table);
 		}, 5);
 		return Promise.all([uci.load('olsrd'), uci.load('luci_olsr')]);
 	},
@@ -94,84 +56,10 @@ return olsr.olsrview.extend({
 						E('div', { 'class': 'th cbi-section-table-cell' }, 'ETX'),
 					]),
 				]);
-				const rv = [];
-				for (let route of routes_res) {
-					const ETX = (parseFloat(route.etx) || 0).toFixed(3);
-					rv.push({
-						hostname: route.hostname,
-						dest: route.destination,
-						genmask: route.genmask,
-						gw: route.gateway,
-						interface: route.networkInterface,
-						metric: route.metric,
-						etx: ETX,
-						color: olsr.etx_color(parseFloat(ETX)),
-					});
-				}
-
-				const rt = document.getElementById('olsrd_routes');
-				if (rt) {
-					let s =
-						'<div class="tr cbi-section-table-cell">' +
-						'<div class="th cbi-section-table-cell">Announced network</div>' +
-						'<div class="th cbi-section-table-cell">OLSR gateway</div>' +
-						'<div class="th cbi-section-table-cell">Interface</div>' +
-						'<div class="th cbi-section-table-cell">Metric</div>' +
-						'<div class="th cbi-section-table-cell">ETX</div>' +
-						'</div>';
-
-					for (let idx = 0; idx < rv.length; idx++) {
-						const route = rv[idx];
-
-						s +=
-							'<div class="tr cbi-section-table-row cbi-rowstyle-' +
-							(1 + (idx % 2)) +
-							' proto-' +
-							route.proto +
-							'">' +
-							'<div class="td cbi-section-table-cell left">' +
-							route.dest +
-							'/' +
-							route.genmask +
-							'</div>' +
-							'<div class="td cbi-section-table-cell left">' +
-							'<a href="http://' +
-							route.gw +
-							'/cgi-bin-status.html">' +
-							route.gw +
-							'</a>';
-
-						if (route.hostname) {
-							if (route.proto == '6') {
-								s += ' / <a href="http://[%q]/cgi-bin-status.html">%h</a>'.format(route.hostname, route.hostname || '')
-							} else {
-								s += ' / <a href="http://%q/cgi-bin-status.html">%h</a>'.format(route.hostname, route.hostname || '');
-							}
-						}
-
-						s +=
-							'</div>' +
-							'<div class="td cbi-section-table-cell left">' +
-							route.interface +
-							'</div>' +
-							'<div class="td cbi-section-table-cell left">' +
-							route.metric +
-							'</div>' +
-							'<div class="td cbi-section-table-cell left" style="background-color:' +
-							route.color +
-							'">' +
-							(route.etx || '?') +
-							'</div>' +
-							'</div>';
-					}
-
-					rt.innerHTML = s;
-				}
-
 				let i = 1;
 
 				for (let route of routes_res) {
-					const ETX = parseInt(route.etx) || 0;
+					const ETX = parseFloat(route.etx) || 0;
 					const color = olsr.etx_color(ETX);
 
 					const tr = E('div', { 'class': 'tr cbi-section-table-row cbi-rowstyle-' + i + ' proto-' + route.proto }, [
@@ -192,7 +80,7 @@ return olsr.olsrview.extend({
 				const fieldset = E('fieldset', { 'class': 'cbi-section' }, [E('legend', {}, _('Overview of currently known routes to other OLSR nodes')), table]);
 
 				const h2 = E('h2', { 'name': 'content' }, _('Known OLSR routes'));
-				const divToggleButtons = E('div', { 'id': 'togglebuttons' });
+				const divToggleButtons = olsr.toggle_buttons(has_v4, has_v6);
 				const statusOlsrLegend = E('div', {}, [
 					E('h3', {}, [_('Legend') + ':']),
 					E('ul', {}, [
@@ -219,13 +107,7 @@ return olsr.olsrview.extend({
 					]),
 				]);
 
-				let statusOlsrCommonJs = null;
-
-				if (has_v4 && has_v6) {
-					statusOlsrCommonJs = E('script', { 'type': 'text/javascript', 'src': L.resource('olsr/common_js.js') });
-				}
-
-				const fresult = E([], {}, [h2, divToggleButtons, fieldset, statusOlsrLegend, statusOlsrCommonJs]);
+				const fresult = E([], {}, [h2, divToggleButtons, fieldset, statusOlsrLegend]);
 
 				return fresult;
 			})

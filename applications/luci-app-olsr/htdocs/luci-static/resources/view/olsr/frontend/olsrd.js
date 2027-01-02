@@ -517,33 +517,23 @@ return view.extend({
 			return uci.get('olsrd', section_id, 'Mode') || uci.get_first('olsrd', 'InterfaceDefaults', 'Mode');
 		};
 
-		let hello = ifs.option(form.DummyValue, '_hello', _('Hello'));
-		hello.cfgvalue = function (section_id) {
-			const i = uci.get('olsrd', section_id, 'HelloInterval') || uci.get_first('olsrd', 'InterfaceDefaults', 'HelloInterval');
-			const v = uci.get('olsrd', section_id, 'HelloValidityTime') || uci.get_first('olsrd', 'InterfaceDefaults', 'HelloValidityTime');
-			return `${i}s / ${v}s`;
+		/* Times that are not set are left to olsrd */
+		const seconds = function (section_id, option) {
+			const value = uci.get('olsrd', section_id, option) || uci.get_first('olsrd', 'InterfaceDefaults', option);
+			return value ? `${value}s` : '-';
 		};
+
+		let hello = ifs.option(form.DummyValue, '_hello', _('Hello'));
+		hello.cfgvalue = (section_id) => `${seconds(section_id, 'HelloInterval')} / ${seconds(section_id, 'HelloValidityTime')}`;
 
 		let tc = ifs.option(form.DummyValue, '_tc', _('TC'));
-		tc.cfgvalue = function (section_id) {
-			const i = uci.get('olsrd', section_id, 'TcInterval') || uci.get_first('olsrd', 'InterfaceDefaults', 'TcInterval');
-			const v = uci.get('olsrd', section_id, 'TcValidityTime') || uci.get_first('olsrd', 'InterfaceDefaults', 'TcValidityTime');
-			return `${i}s / ${v}s`;
-		};
+		tc.cfgvalue = (section_id) => `${seconds(section_id, 'TcInterval')} / ${seconds(section_id, 'TcValidityTime')}`;
 
 		let mid = ifs.option(form.DummyValue, '_mid', _('MID'));
-		mid.cfgvalue = function (section_id) {
-			const i = uci.get('olsrd', section_id, 'MidInterval') || uci.get_first('olsrd', 'InterfaceDefaults', 'MidInterval');
-			const v = uci.get('olsrd', section_id, 'MidValidityTime') || uci.get_first('olsrd', 'InterfaceDefaults', 'MidValidityTime');
-			return `${i}s / ${v}s`;
-		};
+		mid.cfgvalue = (section_id) => `${seconds(section_id, 'MidInterval')} / ${seconds(section_id, 'MidValidityTime')}`;
 
 		let hna = ifs.option(form.DummyValue, '_hna', _('HNA'));
-		hna.cfgvalue = function (section_id) {
-			const i = uci.get('olsrd', section_id, 'HnaInterval') || uci.get_first('olsrd', 'InterfaceDefaults', 'HnaInterval');
-			const v = uci.get('olsrd', section_id, 'HnaValidityTime') || uci.get_first('olsrd', 'InterfaceDefaults', 'HnaValidityTime');
-			return `${i}s / ${v}s`;
-		};
+		hna.cfgvalue = (section_id) => `${seconds(section_id, 'HnaInterval')} / ${seconds(section_id, 'HnaValidityTime')}`;
 
 		return m.render();
 	},

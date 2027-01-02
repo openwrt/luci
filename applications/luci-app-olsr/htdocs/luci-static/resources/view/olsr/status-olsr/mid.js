@@ -19,9 +19,9 @@ return olsr.olsrview.extend({
 
 					function compare(a, b) {
 						if (a.proto === b.proto) {
-							return a.main.ipAddress < b.main.ipAddress;
+							return L.naturalCompare(a.main.ipAddress, b.main.ipAddress);
 						} else {
-							return a.proto < b.proto;
+							return a.proto - b.proto;
 						}
 					}
 
@@ -77,14 +77,8 @@ return olsr.olsrview.extend({
 				const fieldset = E('fieldset', { 'class': 'cbi-section' }, [E('legend', {}, _('Overview of known multiple interface announcements')), table]);
 
 				const h2 = E('h2', { 'name': 'content' }, _('Active MID announcements'));
-				const divToggleButtons = E('div', { 'id': 'togglebuttons' });
-				let statusOlsrCommonJs = null;
-
-				if (has_v4 && has_v6) {
-					statusOlsrCommonJs = E('script', { 'type': 'text/javascript', 'src': L.resource('olsr/common_js.js') });
-				}
-
-				const fresult = E([], {}, [h2, divToggleButtons, fieldset, statusOlsrCommonJs]);
+				const divToggleButtons = olsr.toggle_buttons(has_v4, has_v6);
+				const fresult = E([], {}, [h2, divToggleButtons, fieldset]);
 
 				return fresult;
 			})

@@ -20,16 +20,22 @@ return olsr.olsrview.extend({
 
 					function compare(a, b) {
 						if (a.proto === b.proto) {
-							return a.cost < b.cost;
+							return a.cost - b.cost;
 						} else {
-							return a.proto < b.proto;
+							return a.proto - b.proto;
 						}
 					}
 
-					data.ipv4.sort(compare);
-					data.ipv6.sort(compare);
+					/* A gateway for both protocols is in both lists */
+					const gateways = new Map();
 
-					const result = { gws: data, has_v4: has_v4, has_v6: has_v6 };
+					for (let gw of [...data.ipv4, ...data.ipv6]) {
+						gw.proto = gw.originator.includes(':') ? '6' : '4';
+						gw.selected = gw.selected || gateways.get(gw.originator)?.selected;
+						gateways.set(gw.originator, gw);
+					}
+
+					const result = { gws: [...gateways.values()].sort(compare), has_v4: has_v4, has_v6: has_v6 };
 					resolve(result);
 				})
 				.catch(function (err) {
@@ -41,9 +47,9 @@ return olsr.olsrview.extend({
 	load() {
 		let self = this;
 		poll.add(function () {
-			self.render();
+			return self.render().then(olsr.refresh_table);
 		}, 5);
-		return Promise.all([uci.load('olsrd'), uci.load('luci_olsr')]);
+		return Promise.all([uci.load('olsrd'), L.resolveDefault(uci.load('olsrd6')), uci.load('luci_olsr')]);
 	},
 
 	render() {
@@ -71,22 +77,16 @@ return olsr.olsrview.extend({
 						]),
 					]),
 				]);
-				let has_smartgw;
-				uci.sections('olsrd', 'olsrd', function (s) {
-					if (s.SmartGateway && s.SmartGateway === 'yes') {
-						has_smartgw = true;
-					}
-				});
+				const has_smartgw = ['olsrd', 'olsrd6'].some((conf) => uci.sections(conf, 'olsrd').some((s) => s.SmartGateway === 'yes'));
 
 				if (has_smartgw) {
 					const table = fieldset.querySelector('#olsrd_smartgw');
 					let i = 1;
 
-					for (let gw of gws_res.ipv4) {
+					for (let gw of gws_res) {
 						const cost = parseFloat(gw.cost) / 1024 || 0;
-						const proto = gw.IPv4 ? '4' : '6';
-						const host = proto == '6' ? '[' + gw.originator + ']' : gw.originator;
-						const tr = E('div', { 'class': 'tr cbi-section-table-row cbi-rowstyle-' + i + ' proto-' + proto }, [
+						const host = gw.proto === '6' ? '[' + gw.originator + ']' : gw.originator;
+						const tr = E('div', { 'class': 'tr cbi-section-table-row cbi-rowstyle-' + i + ' proto-' + gw.proto }, [
 							E('div', { 'class': 'td cbi-section-table-cell left' }, [E('a', { 'href': 'http://' + host + '/cgi-bin-status.html' }, gw.originator)]),
 							E('div', { 'class': 'td cbi-section-table-cell left' }, gw.selected ? _('yes') : _('no')),
 							E('div', { 'class': 'td cbi-section-table-cell left' }, cost > 0 && cost < 100 ? cost.toFixed(3) : _('infinite')),
@@ -102,19 +102,9 @@ return olsr.olsrview.extend({
 						i = (i % 2) + 1;
 					}
 
-					const current = document.getElementById('olsrd_smartgw');
-					if (current)
-						current.replaceWith(table);
-
 					const h2 = E('h2', { 'name': 'content' }, _('SmartGW announcements'));
-					const divToggleButtons = E('div', { 'id': 'togglebuttons' });
-					let statusOlsrCommonJs = null;
-
-					if (has_v4 && has_v6) {
-						statusOlsrCommonJs = E('script', { 'type': 'text/javascript', 'src': L.resource('olsr/common_js.js') });
-					}
-
-					const fresult = E([], {}, [h2, divToggleButtons, fieldset, statusOlsrCommonJs]);
+					const divToggleButtons = olsr.toggle_buttons(has_v4, has_v6);
+					const fresult = E([], {}, [h2, divToggleButtons, fieldset]);
 
 					return fresult;
 				} else {

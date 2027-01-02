@@ -1,5 +1,6 @@
 'use strict';
 'require rpc';
+'require uci';
 'require view';
 'require baseclass';
 
@@ -31,41 +32,41 @@ function snr_colors(snr) {
 	return color;
 }
 
-function css(selector, property, value) {
-	for (let i = 0; i < document.styleSheets.length; i++) {
-		try {
-			document.styleSheets[i].insertRule(selector + ' {' + property + ':' + value + '}', document.styleSheets[i].cssRules.length);
-		} catch (err) {
-			try {
-				document.styleSheets[i].addRule(selector, property + ':' + value);
-			} catch (err) {}
-		} //IE
-	}
+/* The rule stays valid for the rows of a refreshed table */
+function toggle_button(proto, hide, show) {
+	const style = E('style');
+
+	return E('span', {}, [
+		style,
+		E('button', {
+			'class': 'btn cbi-button cbi-button-apply',
+			'click': function (ev) {
+				const hidden = !style.textContent;
+				const button = ev.currentTarget;
+
+				style.textContent = hidden ? `.tr.proto-${proto} { display: none !important }` : '';
+				button.textContent = hidden ? show : hide;
+				button.classList.toggle('cbi-button-apply', !hidden);
+				button.classList.toggle('cbi-button-reset', hidden);
+			},
+		}, [hide]),
+	]);
 }
 
-window.onload = function () {
-	let buttons = '<input type="button" name="show-proto-4" id="show-proto-4" class="cbi-button cbi-button-apply" style="margin-right: 5px" value="<%:Hide IPv4%>">';
-	buttons += '<input type="button" name="show-proto-6" id="show-proto-6" class="cbi-button cbi-button-apply" value="<%:Hide IPv6%>">';
+function toggle_buttons(has_v4, has_v6) {
+	return E('div', { 'id': 'togglebuttons' }, has_v4 && has_v6 ? [
+		toggle_button('4', _('Hide IPv4'), _('Show IPv4')),
+		' ',
+		toggle_button('6', _('Hide IPv6'), _('Show IPv6')),
+	] : []);
+}
 
-	document.getElementById('togglebuttons').innerHTML = buttons;
-
-	let visible = true;
-	document.getElementById('show-proto-4').onclick = function () {
-		visible = !visible;
-		document.getElementById('show-proto-4').value = visible ? '<%:Hide IPv4%>' : '<%:Show IPv4%>';
-		document.getElementById('show-proto-4').className = visible ? 'cbi-button cbi-button-apply' : 'cbi-button cbi-button-reset';
-		css('.proto-4', 'display', visible ? 'table-row' : 'none');
-	};
-
-	let visible6 = true;
-	document.getElementById('show-proto-6').onclick = function () {
-		visible6 = !visible6;
-		document.getElementById('show-proto-6').value = visible6 ? '<%:Hide IPv6%>' : '<%:Show IPv6%>';
-		document.getElementById('show-proto-6').className = visible6 ? 'cbi-button cbi-button-apply' : 'cbi-button cbi-button-reset';
-		css('.proto-6', 'display', visible6 ? 'table-row' : 'none');
-	};
-};
-
+/* Put the table of a page that was rendered again in place of the old one */
+function refresh_table(page) {
+	const table = page?.querySelector('.table[id]');
+	if (table)
+		document.getElementById(table.id)?.replaceWith(table);
+}
 
 const olsrview = view.extend({
 
@@ -80,6 +81,24 @@ const olsrview = view.extend({
 		method: 'hosts',
 	}),
 
+	/* Names from the hosts file of olsrd by address, the tables stay usable without them */
+	async fetch_hostnames() {
+		const names = new Map();
+
+		if (uci.get('luci_olsr', 'general', 'resolve') !== '1')
+			return names;
+
+		const res = await L.resolveDefault(this.callGetHosts(), {});
+
+		for (let line of (res.hosts ?? '').split('\n')) {
+			const [ip, name] = line.trim().split(/\s+/);
+			if (name && !names.has(ip))
+				names.set(ip, name);
+		}
+
+		return names;
+	},
+
 	fetch_jsoninfo(otable) {
 		let jsonreq4 = '';
 		let jsonreq6 = '';
@@ -90,15 +109,16 @@ const olsrview = view.extend({
 				.then(function (res) {
 					json = res;
 
-					if (json.jsonreq4 === '' && json.jsonreq6 === '') {
-						window.location.href = 'error_olsr';
+					if (!json.jsonreq4 && !json.jsonreq6) {
+						window.location.href = L.url('admin/olsr/error_olsr');
 						reject([null, 0, 0, true]);
 						return;
 					}
 
 
-					jsonreq4 = JSON.parse(json.jsonreq4);
-					jsonreq6 = json.jsonreq6 !== '' ? JSON.parse(json.jsonreq6) : [];
+					/* Only one of them has data if olsrd runs for one protocol */
+					jsonreq4 = json.jsonreq4 ? JSON.parse(json.jsonreq4) : '';
+					jsonreq6 = json.jsonreq6 ? JSON.parse(json.jsonreq6) : '';
 					let jsondata4 = {};
 					let jsondata6 = {};
 					let data4 = [];
@@ -162,5 +182,6 @@ return baseclass.extend({
 	olsrview: olsrview,
 	etx_color: etx_color,
 	snr_colors: snr_colors,
-
+	refresh_table: refresh_table,
+	toggle_buttons: toggle_buttons,
 });

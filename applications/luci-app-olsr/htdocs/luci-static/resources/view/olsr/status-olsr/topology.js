@@ -20,7 +20,7 @@ return olsr.olsrview.extend({
 
 					function compare(a, b) {
 						if (a.proto === b.proto) {
-							return a.tcEdgeCost < b.tcEdgeCost;
+							return a.tcEdgeCost - b.tcEdgeCost;
 						} else {
 							return a.proto < b.proto ? -1 : a.proto > b.proto ? 1 : 0;
 						}
@@ -63,10 +63,10 @@ return olsr.olsrview.extend({
 				let i = 1;
 
 				for (let route of routes_res) {
-					const cost = (parseInt(route.tcEdgeCost) || 0).toFixed(3);
-					const color = olsr.etx_color(parseInt(cost));
-					const lq = (parseInt(route.linkQuality) || 0).toFixed(3);
-					const nlq = (parseInt(route.neighborLinkQuality) || 0).toFixed(3);
+					const cost = parseFloat(route.tcEdgeCost) || 0;
+					const color = olsr.etx_color(cost);
+					const lq = (parseFloat(route.linkQuality) || 0).toFixed(3);
+					const nlq = (parseFloat(route.neighborLinkQuality) || 0).toFixed(3);
 
 					const tr = E('div', { 'class': 'tr cbi-section-table-row cbi-rowstyle-' + i + ' proto-' + route.proto }, [
 						route.proto === '6'
@@ -77,7 +77,7 @@ return olsr.olsrview.extend({
 							: E('div', { 'class': 'td cbi-section-table-cell left' }, [E('a', { 'href': 'http://' + route.lastHopIP + '/cgi-bin-status.html' }, route.lastHopIP)]),
 						E('div', { 'class': 'td cbi-section-table-cell left' }, lq),
 						E('div', { 'class': 'td cbi-section-table-cell left' }, nlq),
-						E('div', { 'class': 'td cbi-section-table-cell left', 'style': 'background-color:' + color }, cost),
+						E('div', { 'class': 'td cbi-section-table-cell left', 'style': 'background-color:' + color }, cost.toFixed(3)),
 					]);
 
 					table.appendChild(tr);
@@ -87,7 +87,7 @@ return olsr.olsrview.extend({
 				const fieldset = E('fieldset', { 'class': 'cbi-section' }, [E('legend', {}, _('Overview of currently known OLSR nodes')), table]);
 
 				const h2 = E('h2', { 'name': 'content' }, _('Active OLSR nodes'));
-				const divToggleButtons = E('div', { 'id': 'togglebuttons' });
+				const divToggleButtons = olsr.toggle_buttons(has_v4, has_v6);
 				const statusOlsrLegend = E('div', {}, [
 					E('h3', {}, [_('Legend') + ':']),
 					E('ul', {}, [
@@ -114,13 +114,7 @@ return olsr.olsrview.extend({
 					]),
 				]);
 
-				let statusOlsrCommonJs = null;
-
-				if (has_v4 && has_v6) {
-					statusOlsrCommonJs = E('script', { 'type': 'text/javascript', 'src': L.resource('olsr/common_js.js') });
-				}
-
-				const fresult = E([], {}, [h2, divToggleButtons, fieldset, statusOlsrLegend, statusOlsrCommonJs]);
+				const fresult = E([], {}, [h2, divToggleButtons, fieldset, statusOlsrLegend]);
 
 				return fresult;
 			})
