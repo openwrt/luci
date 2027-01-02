@@ -12,7 +12,7 @@ POSIX::setlocale(POSIX::LC_ALL, 'C');
 
 # Default value for msgmerge flag --add-location=
 # my $add_location = "full";
-my $add_location = "never";
+my $add_location = "file";
 
 
 # Parse command-line options
@@ -318,6 +318,14 @@ while (@pot > 0) {
 
 		while (@pot > 0 && $pot[0] =~ m!^#: !) {
 			push @locs, shift @pot;
+		}
+
+		# --ln=file: keep file names only, without line numbers
+		if ($add_location eq 'file') {
+			my %seen;
+			print map { "#: $_\n" } sort grep { !$seen{$_}++ }
+				map { /(\S+):\d+/g } @locs;
+			next;
 		}
 
 		print
