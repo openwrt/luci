@@ -2150,6 +2150,24 @@ return view.extend({
 
 
 		return m.render().then(L.bind(function(m, nodes) {
+			const [ , devName ] = location.hash.match(/^#device\/(.+)$/) || [];
+			if (devName) {
+				const name = decodeURIComponent(devName);
+				const devSect = uci.sections('network', 'device').find(s => s.name === name);
+				const sid = devSect ? devSect['.name'] : name;
+				const row = nodes.querySelector('.cbi-section-table-row[data-sid="%s"]'.format(sid));
+
+				if (row) {
+					row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+					row.style.animationDuration = '2.5s';
+					row.classList.add('flash');
+					row.addEventListener('animationend', function() {
+						row.classList.remove('flash');
+						row.style.animationDuration = '';
+					}, { once: true });
+				}
+			}
+
 			poll.add(L.bind(function() {
 				const section_ids = m.children[0].cfgsections();
 				const tasks = [];
