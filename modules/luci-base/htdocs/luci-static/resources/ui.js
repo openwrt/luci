@@ -1144,7 +1144,7 @@ const UIDropdown = UIElement.extend(/** @lends LuCI.ui.Dropdown.prototype */ {
 		if (this.options.sort === true)
 			keys.sort(L.naturalCompare);
 		else if (Array.isArray(this.options.sort))
-			keys = this.options.sort;
+			keys = this.options.sort.slice();
 
 		if (this.options.create)
 			for (let i = 0; i < this.values.length; i++)
