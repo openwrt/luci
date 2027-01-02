@@ -9,6 +9,7 @@
 'require tools.widgets as widgets';
 'require uci';
 'require ui';
+'require view.mdns-gate.common as common';
 
 const getPackages = rpc.declare({
 	object: 'rpc-sys',
@@ -16,12 +17,6 @@ const getPackages = rpc.declare({
 	params: ['all'],
 	expect: { packages: {} }
 });
-
-function isRunning() {
-	return fs.exec('/etc/init.d/mdns-gate', ['running'])
-		.then((res) => res.code === 0)
-		.catch(() => null);
-}
 
 const css = `
 #mdns-gate-status {
@@ -91,7 +86,7 @@ function renderNetworks(networks, option) {
 }
 
 function updateState() {
-	return isRunning().then((running) => {
+	return common.isRunning().then((running) => {
 		const el = document.getElementById('mdns-gate-state');
 
 		if (el)
@@ -101,48 +96,23 @@ function updateState() {
 	});
 }
 
-function restart() {
-	return fs.exec('/etc/init.d/mdns-gate', ['restart']).then((res) => {
-		if (res.code !== 0)
-			throw new Error((res.stderr || '').trim() || _('exit code %d').format(res.code));
-	});
-}
-
 return view.extend({
 	load: function () {
 		return Promise.all([
-			isRunning(),
+			common.isRunning(),
 			network.getNetworks(),
 			uci.load('mdns-gate'),
 			L.resolveDefault(getPackages(true), {})
 		]);
 	},
 
-	// Applied changes only reach a running service, a stopped one has to be started.
 	handleRestart: function (m) {
+		common.showError(null);
+
 		return m.save(null, true)
-			.then(() => Promise.all([uci.changes(), isRunning()]))
-			.then(([changes, running]) => {
-				const pending = Object.keys(changes || {}).length > 0;
-
-				if (pending && running) {
-					ui.changes.apply();
-					return;
-				}
-
-				return (pending ? uci.apply() : Promise.resolve()).then(() => {
-					if (pending)
-						ui.changes.setIndicator(0);
-
-					return restart();
-				});
-			})
+			.then(() => common.applyRestart())
 			.then(updateState)
-			.catch((e) => {
-				ui.addNotification(null, E('p', {}, [
-					_('Restart failed: %s').format(e ? e.message || e : _('invalid settings'))
-				]), 'error');
-			});
+			.catch((e) => common.showRestartError(e));
 	},
 
 	// The init script reports an error if there is nothing to stop, only the result counts.
@@ -150,8 +120,7 @@ return view.extend({
 		return L.resolveDefault(fs.exec('/etc/init.d/mdns-gate', ['stop']))
 			.then(updateState)
 			.then((running) => {
-				if (running !== false)
-					ui.addNotification(null, E('p', {}, [_('Stop failed')]), 'error');
+				common.showError(running !== false ? _('Stop failed') : null);
 			});
 	},
 
@@ -215,10 +184,8 @@ return view.extend({
 		o.value('_hap._tcp', '_hap._tcp (HomeKit)');
 		o.value('_matter._tcp', '_matter._tcp (Matter)');
 		o.value('_matterc._udp', '_matterc._udp (Matter Commissioning)');
-		o.value('_hue._tcp', '_hue._tcp (Philips Hue)');
 		o.value('_shelly._tcp', '_shelly._tcp (Shelly)');
-		o.value('_esphomelib._tcp', '_esphomelib._tcp (ESPHome)');
-		o.validate = (section_id, value) => !value || /^_[A-Za-z0-9_-]+\._(tcp|udp)(\.local\.?)?$/.test(value) ||
+		o.validate = (section_id, value) => !value || /^_[A-Za-z0-9_-]{1,62}\._(tcp|udp)(\.local\.?)?$/.test(value) ||
 			_('Expecting: a service type like %s').format('_ipp._tcp');
 
 		o = s.option(form.Flag, 'firewall', _('Firewall Rules'),

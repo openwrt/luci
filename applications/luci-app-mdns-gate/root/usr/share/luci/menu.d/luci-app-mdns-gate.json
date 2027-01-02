@@ -3,8 +3,8 @@
 		"title": "mDNS Gate",
 		"order": "65",
 		"action": {
-			"type": "view",
-			"path": "mdns-gate/overview"
+			"type": "alias",
+			"path": "admin/services/mdns-gate/overview"
 		},
 		"depends": {
 			"acl": [
@@ -17,6 +17,22 @@
 			"uci": {
 				"mdns-gate": true
 			}
+		}
+	},
+	"admin/services/mdns-gate/overview": {
+		"title": "Overview",
+		"order": 10,
+		"action": {
+			"type": "view",
+			"path": "mdns-gate/overview"
+		}
+	},
+	"admin/services/mdns-gate/scanner": {
+		"title": "Device Scanner",
+		"order": 20,
+		"action": {
+			"type": "view",
+			"path": "mdns-gate/scanner"
 		}
 	}
 }
