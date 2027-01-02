@@ -2,7 +2,7 @@
 
 'use strict';
 
-import { access, popen } from 'fs';
+import { access, popen, readfile } from 'fs';
 import { cursor } from 'uci';
 import { connect } from 'ubus';
 
@@ -326,8 +326,16 @@ const methods = {
 		call: function(req) {
 			const result = {
 				error: null,
-				data: null
+				data: null,
+				missing_esp_sha256: false
 			};
+			/* Check for built-in SHA-256 before suggesting the kernel package. */
+			const crypto = readfile('/proc/crypto');
+			if (crypto && !match(crypto, /(^|\n)name[ \t]*:[ \t]*sha256[ \t]*(\n|$)/)) {
+				const apk = popen('command -v apk >/dev/null || exit 2; apk info --installed kmod-crypto-sha256 >/dev/null 2>&1');
+				result.missing_esp_sha256 = apk?.close() == 1;
+			}
+
 			const cmd = '/usr/sbin/swanmon get-algorithms';
 			const categories = keys(category_maps);
 			let output;
