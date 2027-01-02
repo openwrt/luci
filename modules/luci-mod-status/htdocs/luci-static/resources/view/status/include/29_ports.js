@@ -508,6 +508,8 @@ return baseclass.extend({
 			const pse = pseMap[port.device];
 			const pseInfo = getPSEStatus(pse);
 			const psePower = formatPSEPower(pse);
+			const wol = (typeof port.netdev.getWOL === 'function') ? port.netdev.getWOL() : null;
+			const wolModes = wol ? wol.selected.filter(m => m !== 'd') : [];
 
 			/* Select port icon based on carrier and PSE status */
 			let portIcon;
@@ -546,7 +548,14 @@ return baseclass.extend({
 
 			ifaceboxChildren.push(
 				E('div', { 'class': 'ifacebox-body' }, [
-					E('img', { 'src': L.resource('icons/port_%s.svg').format(portIcon) }),
+					E('span', { 'style': 'position:relative;display:inline-block' }, [
+						E('img', { 'src': L.resource('icons/port_%s.svg').format(portIcon) }),
+						wolModes.length ? E('img', {
+							'src': L.resource('icons/wol.svg'),
+							'style': 'position:absolute;right:-4px;top:0;width:14px;height:14px',
+							'title': _('Wake-on-LAN: %s').format(wolModes.join(', '))
+						}) : ''
+					]),
 					E('br'),
 					formatSpeed(carrier, speed, duplex)
 				]),
