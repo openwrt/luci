@@ -704,23 +704,27 @@
 .dashboard-topology[data-no-upstreams][data-has-groups] .dashboard-topology-upstreams,
 .dashboard-topology[data-no-upstreams][data-has-groups] .dashboard-topology-columns > :first-child { display: none; }
 
-.Dashboard .dashboard-topology-node {
+.Dashboard .dashboard-topology .dashboard-topology-node {
 	position: relative;
 	z-index: 1;
 	display: grid;
 	grid-template-rows: 48px auto 16px;
 	align-content: start;
+	align-items: start;
+	justify-content: stretch;
 	justify-items: center;
-	row-gap: 2px;
+	gap: 2px 0;
 	box-sizing: border-box;
-	width: 100%; height: 104px; min-width: 0;
+	width: 100%; height: 104px;
+	min-width: 0; max-width: none; min-height: 0;
 	margin: 0; padding: 6px 4px 0;
 	border: 0; border-radius: 6px;
 	background: transparent; box-shadow: none;
-	color: inherit; font: inherit; text-transform: none;
+	color: inherit; font: inherit;
+	font-weight: 400; line-height: 1.25; text-transform: none;
 	text-align: center; white-space: normal; cursor: pointer;
 }
-.dashboard-topology-icon { --dashboard-icon-size: 48px; --dashboard-icon-glyph-size: 25px; display: block; margin-block-end: 2px; }
+.dashboard-topology-icon { --dashboard-icon-size: 48px; --dashboard-icon-glyph-size: 25px; display: block; }
 .dashboard-topology-router .dashboard-topology-icon { --dashboard-icon-glyph-size: 27px; box-shadow: inset 0 0 0 1px var(--dashboard-border); }
 .dashboard-topology-name {
 	display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
@@ -751,46 +755,24 @@
 .Dashboard .dashboard-topology-node[aria-current="true"] .dashboard-topology-name { color: var(--dashboard-primary); }
 .Dashboard .dashboard-topology-node[aria-current="true"] .dashboard-topology-icon { box-shadow: inset 0 0 0 1.5px var(--dashboard-primary); }
 @media (hover: hover) {
-	.Dashboard button.dashboard-topology-node:hover .dashboard-topology-name { color: var(--dashboard-primary); }
-	.Dashboard button.dashboard-topology-node:hover .dashboard-topology-icon { box-shadow: inset 0 0 0 1.5px var(--dashboard-primary); }
-	.dashboard-topology-node:hover .dashboard-topology-toggle { color: var(--dashboard-primary); border-color: var(--dashboard-primary); }
+	.Dashboard .dashboard-topology button.dashboard-topology-node:hover .dashboard-topology-name { color: var(--dashboard-primary); }
+	.Dashboard .dashboard-topology button.dashboard-topology-node:hover .dashboard-topology-icon { box-shadow: inset 0 0 0 1.5px var(--dashboard-primary); }
 	.dashboard-topology-access[data-empty="true"] > .dashboard-topology-access-header:hover { opacity: 1; }
-	.Dashboard button.dashboard-topology-access-link:hover { background: var(--dashboard-surface-alt); }
-	button.dashboard-topology-access-link:hover strong { color: var(--dashboard-primary); }
-	.Dashboard .dashboard-topology-access-toggle:hover { border-color: var(--dashboard-border); color: var(--dashboard-primary); }
-	.Dashboard .dashboard-topology-access-toggle:hover .dashboard-topology-chevron { color: currentColor; }
-	.Dashboard .dashboard-topology-access-devices button.dashboard-topology-node:hover { background: var(--dashboard-surface-alt); }
+	.Dashboard .dashboard-topology button.dashboard-topology-access-link:hover { background: var(--dashboard-surface-alt); }
+	.Dashboard .dashboard-topology button.dashboard-topology-access-link:hover strong { color: var(--dashboard-primary); }
+	.Dashboard .dashboard-topology button.dashboard-topology-more:hover { background: var(--dashboard-surface-alt); color: var(--dashboard-primary); }
+	.Dashboard .dashboard-topology .dashboard-topology-access-devices button.dashboard-topology-node:hover { background: var(--dashboard-surface-alt); }
 }
-.Dashboard .dashboard-topology-node:focus-visible { outline: none; }
-.Dashboard .dashboard-topology-node:focus-visible .dashboard-topology-icon { outline: 2px solid var(--dashboard-primary); outline-offset: 3px; }
-.Dashboard div.dashboard-topology-node { cursor: default; }
-.Dashboard button.dashboard-topology-node:active .dashboard-topology-icon { transform: scale(.97); }
+.Dashboard .dashboard-topology .dashboard-topology-node:focus-visible { outline: none; }
+.Dashboard .dashboard-topology .dashboard-topology-node:focus-visible .dashboard-topology-icon { outline: 2px solid var(--dashboard-primary); outline-offset: 3px; }
+.Dashboard .dashboard-topology div.dashboard-topology-node { cursor: default; }
+.Dashboard .dashboard-topology button.dashboard-topology-node:active .dashboard-topology-icon { transform: scale(.97); }
 
-/* The branch starts with a fixed disclosure, even while its children are hidden. */
-.dashboard-topology-node[aria-expanded]::after { content: ''; position: absolute; left: calc(50% + 24px); top: 30px; width: 28px; border-top: 1px solid var(--dashboard-border); pointer-events: none; }
-.dashboard-topology-toggle {
-	position: absolute; z-index: 2; left: calc(50% + 40px); top: 20px;
-	box-sizing: border-box; width: 20px; height: 20px;
-	border: 1px solid var(--dashboard-border); border-radius: 50%;
-	background: var(--dashboard-surface-alt); color: var(--dashboard-text-muted);
-}
-.dashboard-topology-toggle::before {
-	content: ''; position: absolute; left: 50%; top: 50%; box-sizing: border-box;
-	width: 5.5px; height: 5.5px;
-	border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
-	transform: translate(-65%, -50%) rotate(-45deg);
-	transition: transform .15s ease;
-}
-.dashboard-topology-node[aria-expanded="true"] .dashboard-topology-toggle::before {
-	transform: translate(-35%, -50%) rotate(135deg);
-}
-.dashboard-topology-node:focus-visible .dashboard-topology-toggle { color: var(--dashboard-primary); border-color: var(--dashboard-primary); }
 @media (prefers-reduced-motion: reduce) {
-	.dashboard-topology-toggle::before,
 	.dashboard-topology-chevron::before { transition: none; }
 }
-.Dashboard .dashboard-topology-node:disabled { cursor: default; opacity: .65; }
-.Dashboard .dashboard-topology-node[data-active="false"] .dashboard-topology-icon { color: var(--dashboard-text-muted); }
+.Dashboard .dashboard-topology .dashboard-topology-node:disabled { cursor: default; opacity: .65; }
+.Dashboard .dashboard-topology .dashboard-topology-node[data-active="false"] .dashboard-topology-icon { color: var(--dashboard-text-muted); }
 .dashboard-topology-empty { display: grid; align-content: center; min-height: 96px; margin: 0; color: var(--dashboard-text-muted); text-align: center; font-size: 12px; overflow-wrap: anywhere; }
 
 /* Connections are local relationships, never inferred Internet traffic paths. */
@@ -803,74 +785,53 @@
 .dashboard-topology-groups > li[data-has-links]::after,
 .dashboard-topology-endpoints[data-has-links]::before,
 .dashboard-topology-access::before { content: ''; position: absolute; pointer-events: none; }
-.dashboard-topology-upstreams[data-has-upstreams]::before { right: -12px; top: 30px; bottom: 74px; border-left: 1px solid var(--dashboard-border); }
-.dashboard-topology-upstreams > .dashboard-topology-node::after,
+.dashboard-topology-upstreams[data-has-upstreams]::before { right: -12px; top: 30px; bottom: 73px; border-left: 1px solid var(--dashboard-border); }
+.dashboard-topology-upstreams > .dashboard-topology-node::after { left: calc(50% + 24px); right: -12px; top: 30px; border-top: 1px solid var(--dashboard-border); }
 .dashboard-topology-router[data-has-groups]::after,
-.dashboard-topology-groups > li[data-has-links]::after { left: calc(50% + 24px); right: -12px; top: 30px; border-top: 1px solid var(--dashboard-border); }
-.dashboard-topology-router[data-has-upstreams]::before,
+.dashboard-topology-groups > li[data-has-links]::after { left: calc(50% + 24px); right: -13px; top: 30px; border-top: 1px solid var(--dashboard-border); }
+.dashboard-topology-router[data-has-upstreams]::before { left: -13px; right: calc(50% + 24px); top: 30px; border-top: 1px solid var(--dashboard-border); }
 .dashboard-topology-groups > li::before { left: -12px; right: calc(50% + 24px); top: 30px; border-top: 1px solid var(--dashboard-border); }
-.dashboard-topology-groups::before { left: -12px; top: 30px; bottom: 74px; border-left: 1px solid var(--dashboard-border); }
-.dashboard-topology-endpoints[data-has-links]::before { left: -12px; top: var(--topology-branch-start, 26px); height: var(--topology-branch-height, 0px); border-left: 1px solid var(--dashboard-border); }
+.dashboard-topology-groups::before { left: -12px; top: 30px; bottom: 73px; border-left: 1px solid var(--dashboard-border); }
+.dashboard-topology-endpoints[data-has-links]::before { left: -12px; top: var(--topology-branch-start, 30px); height: var(--topology-branch-height, 0px); border-left: 1px solid var(--dashboard-border); }
 .dashboard-topology-access::before { left: -12px; top: var(--topology-access-center, 15px); width: 12px; border-top: 1px solid var(--dashboard-border); }
 .dashboard-topology-access { border: 0; }
 .dashboard-topology-access[data-empty="true"] > .dashboard-topology-access-header { opacity: .72; }
 .dashboard-topology-access[data-empty="true"] > .dashboard-topology-access-header:focus-within { opacity: 1; }
-.Dashboard button.dashboard-topology-access-link,
-.Dashboard .dashboard-topology-access-link[data-collapsible="true"] { cursor: pointer; }
+.Dashboard .dashboard-topology button.dashboard-topology-access-link { cursor: pointer; }
 .dashboard-topology-access-header {
 	position: relative;
-	display: flex; align-items: safe center; justify-content: space-between;
-	gap: 8px; min-block-size: 30px;
+	display: flex; align-items: safe center; justify-content: flex-start;
+	min-block-size: 30px;
 }
-.Dashboard .dashboard-topology-access-link {
-	display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 8px;
-	width: auto; max-width: calc(100% - 48px); min-inline-size: 0;
-	margin: 0 0 0 -4px; padding: 3px 8px 3px 4px;
+.Dashboard .dashboard-topology .dashboard-topology-access-link {
+	display: grid; grid-template-columns: 24px minmax(0, 1fr);
+	align-items: center; justify-content: start; gap: 8px;
+	box-sizing: border-box;
+	width: auto; min-width: 0; max-width: 100%;
+	height: auto; min-height: 0; min-inline-size: 0;
+	margin: 0 0 0 -4px; padding: 3px 6px 3px 4px;
 	border: 0; border-radius: 6px; background: transparent; box-shadow: none;
-	color: inherit; font: inherit; text-align: start; cursor: default;
+	color: inherit; font: inherit;
+	font-weight: 400; line-height: 16px; text-transform: none;
+	text-align: start; cursor: default;
 }
-.dashboard-topology-access-header .dashboard-topology-icon { --dashboard-icon-size: 24px; --dashboard-icon-glyph-size: 15px; margin-block-end: 0; }
-.dashboard-topology-access-label { display: flex; align-items: center; gap: 6px; min-inline-size: 0; }
-.dashboard-topology-access-label > strong { display: block; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dashboard-text); font-size: 12px; }
-.dashboard-topology-access-meta { flex-shrink: 0; color: var(--dashboard-text-muted); font-size: 11px; line-height: 16px; white-space: nowrap; }
-.Dashboard .dashboard-topology-access-toggle,
-.dashboard-topology-access-badge {
-	display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-	flex-shrink: 0; box-sizing: border-box;
-	min-inline-size: 26px; min-block-size: 22px;
-	margin: 0 0 0 auto; padding: 2px 8px;
-	border: 1px solid transparent; border-radius: 999px;
-	background: var(--dashboard-surface-alt); box-shadow: none;
-	color: var(--dashboard-text); font: inherit;
-	font-size: 11px; font-weight: 500; line-height: 16px;
-	font-variant-numeric: tabular-nums;
-}
-.Dashboard .dashboard-topology-access-toggle { position: relative; min-block-size: 24px; cursor: pointer; }
-.dashboard-topology-access-badge[data-zero="true"] { color: var(--dashboard-text-muted); font-weight: 400; }
-.dashboard-topology-chevron { position: relative; display: inline-block; width: 8px; height: 8px; color: var(--dashboard-text-muted); }
-.dashboard-topology-chevron::before {
-	content: ''; position: absolute; left: 50%; top: 50%; box-sizing: border-box;
-	width: 5px; height: 5px;
-	border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
-	transform: translate(-65%, -50%) rotate(-45deg);
-	transition: transform .15s ease;
-}
-.dashboard-topology-access-toggle[aria-expanded="true"] .dashboard-topology-chevron::before {
-	transform: translate(-50%, -65%) rotate(45deg);
-}
-button.dashboard-topology-access-link:focus-visible,
-.dashboard-topology-access-toggle:focus-visible { outline: 2px solid var(--dashboard-primary); outline-offset: 2px; }
+.dashboard-topology-access-header .dashboard-topology-icon { --dashboard-icon-size: 24px; --dashboard-icon-glyph-size: 15px; }
+.dashboard-topology-access-label { display: flex; align-items: baseline; gap: 5px; min-inline-size: 0; }
+.dashboard-topology-access-label > strong { display: block; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dashboard-text); font-size: 12px; font-weight: 600; line-height: 16px; }
+.dashboard-topology-access-meta { flex-shrink: 0; color: var(--dashboard-text-muted); font-size: 11px; font-weight: 400; line-height: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.Dashboard .dashboard-topology button.dashboard-topology-access-link:focus-visible,
+.Dashboard .dashboard-topology button.dashboard-topology-more:focus-visible { outline: 2px solid var(--dashboard-primary); outline-offset: 1px; }
 .dashboard-topology-access-header[data-active="false"] .dashboard-topology-icon { color: var(--dashboard-text-muted); }
 
 /* Single-line compact endpoint rows keep charts above the fold without nested scrollbars. */
 .dashboard-topology-access-devices { position: relative; display: grid; row-gap: 2px; padding: 2px 0 4px !important; }
 .dashboard-topology-access-devices > li::before { content: ''; position: absolute; left: 12px; top: -2px; bottom: 0; border-left: 1px solid var(--dashboard-border); pointer-events: none; }
-.dashboard-topology-access-devices > li:last-child::before { bottom: 50%; }
+.dashboard-topology-access-devices > li:last-child::before { bottom: calc(50% - 1px); }
 .dashboard-topology-access-devices > li::after { content: ''; position: absolute; left: 12px; top: 50%; width: 12px; border-top: 1px solid var(--dashboard-border); pointer-events: none; }
-.Dashboard .dashboard-topology-access-devices .dashboard-topology-node {
+.Dashboard .dashboard-topology .dashboard-topology-access-devices .dashboard-topology-node {
 	grid-template-columns: 24px minmax(0, 1fr) auto;
 	grid-template-rows: auto;
-	align-content: center; align-items: center; justify-items: start;
+	align-content: center; align-items: center; justify-content: stretch; justify-items: start;
 	column-gap: 8px; row-gap: 0;
 	width: calc(100% - 24px); height: auto; min-block-size: 30px;
 	margin-inline-start: 24px; padding: 3px 8px 3px 4px;
@@ -878,7 +839,7 @@ button.dashboard-topology-access-link:focus-visible,
 }
 .dashboard-topology-access-devices .dashboard-topology-icon {
 	--dashboard-icon-size: 24px; --dashboard-icon-glyph-size: 15px;
-	grid-column: 1; grid-row: 1; margin-block-end: 0;
+	grid-column: 1; grid-row: 1;
 }
 .dashboard-topology-access-devices .dashboard-topology-name {
 	grid-column: 2; grid-row: 1;
@@ -890,19 +851,44 @@ button.dashboard-topology-access-link:focus-visible,
 	width: auto; max-inline-size: 160px;
 	margin-inline-start: auto; text-align: end;
 }
-.Dashboard .dashboard-topology-access-devices .dashboard-topology-node[aria-current="true"] {
+.Dashboard .dashboard-topology .dashboard-topology-access-devices .dashboard-topology-node[aria-current="true"] {
 	background: var(--dashboard-surface-alt);
 }
-.Dashboard .dashboard-topology-access-devices .dashboard-topology-node:focus-visible {
+.Dashboard .dashboard-topology .dashboard-topology-access-devices .dashboard-topology-node:focus-visible {
 	outline: 2px solid var(--dashboard-primary); outline-offset: 1px;
 }
-.Dashboard .dashboard-topology-access-devices .dashboard-topology-node:focus-visible .dashboard-topology-icon {
+.Dashboard .dashboard-topology .dashboard-topology-access-devices .dashboard-topology-node:focus-visible .dashboard-topology-icon {
 	outline: none;
+}
+.Dashboard .dashboard-topology button.dashboard-topology-more {
+	position: relative;
+	display: inline-flex; align-items: center; justify-content: flex-start; gap: 6px;
+	box-sizing: border-box;
+	width: auto; min-width: 0; max-width: calc(100% - 24px);
+	height: auto; min-height: 0; min-block-size: 26px;
+	margin: 0 0 0 24px; padding: 2px 8px;
+	border: 0; border-radius: 6px;
+	background: transparent; box-shadow: none;
+	color: var(--dashboard-text-muted); font: inherit;
+	font-size: 11px; font-weight: 500; line-height: 16px;
+	font-variant-numeric: tabular-nums; text-transform: none;
+	cursor: pointer;
+}
+.dashboard-topology-chevron { position: relative; display: inline-block; flex-shrink: 0; width: 8px; height: 8px; color: currentColor; }
+.dashboard-topology-chevron::before {
+	content: ''; position: absolute; left: 50%; top: 50%; box-sizing: border-box;
+	width: 4.5px; height: 4.5px;
+	border-right: 1.4px solid currentColor; border-bottom: 1.4px solid currentColor;
+	transform: translate(-50%, -65%) rotate(45deg);
+	transition: transform .15s ease;
+}
+.dashboard-topology-more[aria-expanded="true"] .dashboard-topology-chevron::before {
+	transform: translate(-50%, -35%) rotate(-135deg);
 }
 
 @media (pointer: coarse) {
-	.Dashboard .dashboard-topology-access-toggle::after { content: ''; position: absolute; inset: -8px -4px; }
-	.Dashboard .dashboard-topology-access-devices .dashboard-topology-node { min-block-size: 36px; }
+	.Dashboard .dashboard-topology button.dashboard-topology-more { min-block-size: 34px; }
+	.Dashboard .dashboard-topology .dashboard-topology-access-devices .dashboard-topology-node { min-block-size: 36px; }
 }
 
 @media (max-width: 900px) {
@@ -919,18 +905,17 @@ button.dashboard-topology-access-link:focus-visible,
 	.dashboard-topology-router { width: 100%; margin: 0; }
 
 	/* Unified left-aligned vertical spine across WAN -> Router -> Networks. */
-	.Dashboard .dashboard-topology-upstreams > .dashboard-topology-node,
-	.Dashboard .dashboard-topology-router > .dashboard-topology-node,
-	.Dashboard .dashboard-topology-groups > li > .dashboard-topology-node {
+	.Dashboard .dashboard-topology .dashboard-topology-upstreams > .dashboard-topology-node,
+	.Dashboard .dashboard-topology .dashboard-topology-router > .dashboard-topology-node,
+	.Dashboard .dashboard-topology .dashboard-topology-groups > li > .dashboard-topology-node {
 		grid-template-columns: 44px minmax(0, 1fr);
 		grid-template-rows: repeat(2, minmax(0, 1fr));
-		align-items: center; justify-items: start;
+		align-content: center; align-items: center; justify-content: stretch; justify-items: start;
 		column-gap: 12px; row-gap: 2px;
 		width: 100%; height: auto; min-block-size: 52px;
 		padding: 4px 8px 4px 0; border-radius: 8px;
 		text-align: start;
 	}
-	.Dashboard .dashboard-topology-groups > li > .dashboard-topology-node[aria-expanded] { padding-inline-end: 34px; }
 	.dashboard-topology-upstreams > .dashboard-topology-node .dashboard-topology-icon,
 	.dashboard-topology-router > .dashboard-topology-node .dashboard-topology-icon,
 	.dashboard-topology-groups > li > .dashboard-topology-node .dashboard-topology-icon {
@@ -954,18 +939,6 @@ button.dashboard-topology-access-link:focus-visible,
 	.dashboard-topology-router > .dashboard-topology-node .dashboard-topology-detail,
 	.dashboard-topology-groups > li > .dashboard-topology-node .dashboard-topology-detail {
 		grid-column: 2; grid-row: 2; align-self: start;
-	}
-
-	.dashboard-topology-groups .dashboard-topology-node[aria-expanded]::after { content: none; }
-	.dashboard-topology-groups .dashboard-topology-toggle {
-		left: auto; right: 0; top: 50%;
-		width: 26px; height: 24px;
-		border: 1px solid transparent; border-radius: 999px;
-		background: var(--dashboard-surface-alt);
-		transform: translateY(-50%);
-	}
-	.dashboard-topology-groups .dashboard-topology-node[aria-expanded="true"] .dashboard-topology-toggle::before {
-		transform: translate(-50%, -65%) rotate(45deg);
 	}
 
 	/* Clear horizontal desktop connectors and draw the 22px left spine. */

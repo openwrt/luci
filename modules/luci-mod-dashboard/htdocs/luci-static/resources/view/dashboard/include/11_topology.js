@@ -57,6 +57,8 @@ return baseclass.extend({
 		this.tree = E('div', { 'class': 'dashboard-topology-tree' }, [ this.upstreams, this.router, this.groups, this.endpoints ]);
 		this.mobile = window.matchMedia('(max-width: 900px)');
 		this.mobile.addEventListener('change', () => {
+			if (!this.mobile.matches)
+				this.collapsed = false;
 			const focused = document.activeElement;
 			this.updateTree();
 			if (this.node.contains(focused))
@@ -88,13 +90,15 @@ return baseclass.extend({
 		if (typeof(ResizeObserver) === 'function') {
 			this.observer = new ResizeObserver(() => this.scheduleConnectors());
 			this.observer.observe(this.tree);
+			this.observer.observe(this.groups);
+			this.observer.observe(this.endpoints);
 		}
 	},
 
 	toggleGroup(id) {
 		if (!this.model?.groups.some(group => group.id === id && (group.members.length || group.access?.length)))
 			return;
-		this.collapsed = this.activeGroup === id && !this.collapsed;
+		this.collapsed = this.mobile.matches ? (this.activeGroup === id && !this.collapsed) : false;
 		this.activeGroup = id;
 		this.selection = {};
 		this.updateTree();
@@ -137,17 +141,15 @@ return baseclass.extend({
 			const icon = charts.icon(data.icon || 'internet', 'dashboard-topology-icon');
 			const name = E('span', { 'class': 'dashboard-topology-name' });
 			const detail = E('span', { 'class': 'dashboard-topology-detail' });
-			const toggle = E('span', { 'class': 'dashboard-topology-toggle', 'aria-hidden': 'true' });
-			const button = E(interactive ? 'button' : 'div', { type: interactive ? 'button' : null, 'class': 'dashboard-topology-node' }, [ icon, name, detail, toggle ]);
-			node = { button, icon, iconName: data.icon || 'internet', name, detail, toggle };
+			const button = E(interactive ? 'button' : 'div', { type: interactive ? 'button' : null, 'class': 'dashboard-topology-node' }, [ icon, name, detail ]);
+			node = { button, icon, iconName: data.icon || 'internet', name, detail };
 			this.nodes.set(key, node);
 		}
 		if ((node.button.tagName === 'BUTTON') !== interactive) {
-			const replacement = E(interactive ? 'button' : 'div', { type: interactive ? 'button' : null, 'class': 'dashboard-topology-node' }, [ node.icon, node.name, node.detail, node.toggle ]);
+			const replacement = E(interactive ? 'button' : 'div', { type: interactive ? 'button' : null, 'class': 'dashboard-topology-node' }, [ node.icon, node.name, node.detail ]);
 			node.button.replaceWith(replacement);
 			node.button = replacement;
 		}
-		node.toggle.hidden = !expandable;
 		setIcon(node.icon, node, data.icon);
 		attr(node.button, 'data-dashboard-tab', expandable ? null : data.tab);
 		attr(node.button, 'data-dashboard-group', expandable ? data.id : null);
@@ -185,23 +187,27 @@ return baseclass.extend({
 	updateConnectors() {
 		if (!this.model || this.mobile.matches || this.endpoints.hidden)
 			return;
-		const icon = this.nodes.get('group:' + this.activeGroup)?.icon;
-		if (!icon?.isConnected)
+		const groupItem = this.nodes.get('group:' + this.activeGroup)?.item;
+		if (!groupItem?.isConnected)
 			return;
 		const panel = this.endpoints.getBoundingClientRect();
-		const origin = icon.getBoundingClientRect();
-		const centers = [ origin.top + origin.height / 2 - panel.top ];
+		const origin = groupItem.getBoundingClientRect();
+		const centers = [ origin.top + 30 - panel.top ];
 		const updates = [];
 		for (const entry of this.accessNodes.values()) {
 			if (entry.item.parentNode !== this.clients || entry.item.hidden)
 				continue;
+			const itemBox = entry.item.getBoundingClientRect();
 			const box = entry.header.getBoundingClientRect();
-			updates.push([ entry.item, box.height / 2 ]);
-			centers.push(box.top + box.height / 2 - panel.top);
+			const center = Math.round(box.top - itemBox.top + box.height / 2);
+			updates.push([ entry.item, center ]);
+			centers.push(itemBox.top + center - panel.top);
 		}
 		for (const [ item, center ] of updates)
 			attr(item, 'style', '--topology-access-center:' + center + 'px');
-		attr(this.endpoints, 'style', '--topology-branch-start:' + Math.min(...centers) + 'px;--topology-branch-height:' + (Math.max(...centers) - Math.min(...centers)) + 'px');
+		const start = Math.min(...centers);
+		const end = Math.max(...centers);
+		attr(this.endpoints, 'style', '--topology-branch-start:' + start + 'px;--topology-branch-height:' + Math.max(0, end - start + 1) + 'px');
 	},
 
 	overviewGroups(model) {
@@ -225,67 +231,74 @@ return baseclass.extend({
 		const key = group.id + '|' + access.id;
 		let entry = this.accessNodes.get(key);
 		if (!entry) {
+			const seq = (this.sequence = (this.sequence || 0) + 1);
+			const listId = 'dashboard-topology-access-' + seq;
+			const labelId = 'dashboard-topology-access-label-' + seq;
 			const icon = charts.icon(access.icon || 'devices', 'dashboard-topology-icon');
 			const name = E('strong');
 			const meta = E('span', { 'class': 'dashboard-topology-access-meta' });
-			const count = E('span', { 'class': 'dashboard-topology-access-count' });
+			const children = E('ul', { id: listId, 'class': 'dashboard-topology-access-devices', 'role': 'list' });
 			const chevron = E('span', { 'class': 'dashboard-topology-chevron', 'aria-hidden': 'true' });
-			const badge = E('span', { 'class': 'dashboard-topology-access-badge' });
-			const children = E('ul', { id: 'dashboard-topology-access-' + (this.sequence = (this.sequence || 0) + 1), 'class': 'dashboard-topology-access-devices', 'role': 'list' });
-			const toggleAccess = () => {
-				this.accessStates.set(key, entry.toggleButton.getAttribute('aria-expanded') !== 'true');
-				this.updateTree();
-			};
-			const toggleButton = E('button', {
-				type: 'button', 'class': 'dashboard-topology-access-toggle',
-				'aria-controls': children.id,
-				click: toggleAccess
-			}, [ count, chevron ]);
+			const moreText = E('span', { 'class': 'dashboard-topology-more-text' });
+			const moreButton = E('button', {
+				type: 'button', 'class': 'dashboard-topology-more',
+				'aria-controls': listId, 'aria-describedby': labelId,
+				click: () => {
+					this.accessStates.set(key, moreButton.getAttribute('aria-expanded') !== 'true');
+					this.updateTree();
+				}
+			}, [ chevron, moreText ]);
+			const moreItem = E('li', { 'class': 'dashboard-topology-more-item' }, moreButton);
 			const link = E(access.kind === 'wireless' ? 'button' : 'div', {
 				type: access.kind === 'wireless' ? 'button' : null,
-				'class': 'dashboard-topology-access-link',
-				click: access.kind === 'wireless' ? null : () => {
-					if (!entry.toggleButton.hidden)
-						toggleAccess();
-				}
-			}, [ icon, E('span', { 'class': 'dashboard-topology-access-label' }, [ name, meta ]) ]);
-			const header = E('div', { 'class': 'dashboard-topology-access-header' }, [ link, toggleButton, badge ]);
-			entry = { icon, iconName: access.icon || 'devices', name, meta, count, badge, toggleButton, link, children, header, item: E('li', { 'class': 'dashboard-topology-access' }, [ header, children ]) };
+				'class': 'dashboard-topology-access-link'
+			}, [ icon, E('span', { id: labelId, 'class': 'dashboard-topology-access-label' }, [ name, meta ]) ]);
+			const header = E('div', { 'class': 'dashboard-topology-access-header' }, [ link ]);
+			entry = { icon, iconName: access.icon || 'devices', name, meta, moreText, moreButton, moreItem, link, children, header, item: E('li', { 'class': 'dashboard-topology-access' }, [ header, children ]) };
 			this.accessNodes.set(key, entry);
 		}
-		const expanded = this.accessStates.has(key) ? this.accessStates.get(key) : access.members.length <= COLLAPSE_THRESHOLD;
-		const members = expanded ? access.members : [];
+		const collapsible = access.members.length > COLLAPSE_THRESHOLD + 1;
+		if (!collapsible)
+			this.accessStates.delete(key);
+		const expanded = !collapsible || this.accessStates.get(key) === true;
+		const members = collapsible && !expanded ? access.members.slice(0, COLLAPSE_THRESHOLD) : access.members;
+		const hiddenCount = access.members.length - members.length;
 		const displayTitle = access.kind === 'unknown' ? _('Other devices') : access.name;
 		const accessLabel = [ displayTitle, access.meta ].filter(Boolean).join(' · ');
 		const hasMembers = access.members.length > 0;
-		const count = String(access.members.length) + (access.known === false ? '+' : '');
-		const badgeText = !hasMembers && access.kind === 'wireless' ? (access.known === false ? '?' : '0') : '';
+		const count = hasMembers
+			? String(access.members.length) + (access.known === false ? '+' : '')
+			: (access.known === false ? '?' : '');
+		const shownMeta = (!access.meta && count)
+			? ('· ' + count)
+			: [ access.meta, count ].filter(Boolean).join(' · ');
 		setIcon(entry.icon, entry, access.icon || 'devices');
-		attr(entry.toggleButton, 'aria-expanded', String(expanded));
-		attr(entry.toggleButton, 'aria-label', accessLabel + ' (' + count + ')');
-		entry.toggleButton.hidden = !hasMembers;
-		text(entry.count, hasMembers ? count : '');
-		text(entry.badge, badgeText);
-		entry.badge.hidden = !badgeText;
-		attr(entry.badge, 'data-zero', badgeText === '0' ? 'true' : null);
 		attr(entry.link, 'data-dashboard-tab', access.kind === 'wireless' ? 'wifi' : null);
 		attr(entry.link, 'data-dashboard-section', access.kind === 'wireless' ? 'networks' : null);
 		attr(entry.link, 'data-dashboard-network', access.kind === 'wireless' ? access.network : group.network);
-		attr(entry.link, 'data-collapsible', access.kind !== 'wireless' && hasMembers ? 'true' : null);
 		attr(entry.link, 'aria-label', access.kind === 'wireless' ? _('%s: go to details').format(accessLabel) : null);
 		attr(entry.item, 'data-empty', !hasMembers && access.known !== false ? 'true' : null);
 		attr(entry.header, 'data-active', access.active === false ? 'false' : null);
 		text(entry.name, displayTitle);
-		text(entry.meta, access.meta || '');
-		entry.meta.hidden = !access.meta;
+		text(entry.meta, shownMeta);
+		entry.meta.hidden = !shownMeta;
 		attr(entry.name, 'title', access.detail || accessLabel);
-		charts.updateNodes(entry.children, members.map(member => {
+		const childItems = members.map(member => {
 			const nodeKey = 'member:' + member.id;
 			const button = this.getNode(nodeKey, member, live, member.mac === this.selection.client && member.network === this.selection.network);
 			const cached = this.nodes.get(nodeKey);
 			return cached.item ||= E('li', {}, button);
-		}));
-		entry.children.hidden = !expanded || !members.length;
+		});
+		if (collapsible) {
+			attr(entry.moreButton, 'aria-expanded', String(expanded));
+			text(entry.moreText, expanded ? _('Show less') : _('+%d more').format(hiddenCount));
+			childItems.push(entry.moreItem);
+		}
+		else {
+			attr(entry.moreButton, 'aria-expanded', null);
+		}
+		charts.updateNodes(entry.children, childItems);
+		entry.children.hidden = !childItems.length;
 		return entry.item;
 	},
 
@@ -301,8 +314,10 @@ return baseclass.extend({
 				this.activeGroup = group.id;
 				const index = group.members.findIndex(member =>
 					(this.selection.network == null || member.network === this.selection.network) && member.mac === this.selection.client);
-				if (index >= 0)
+				if (index >= 0) {
 					this.selection.network = group.members[index].network;
+					this.accessStates.set(group.id + '|' + group.members[index].access, true);
+				}
 			}
 			else {
 				this.selection = {};
@@ -334,13 +349,13 @@ return baseclass.extend({
 		attr(this.node, 'data-has-groups', candidates.length ? 'true' : null);
 		attr(this.node, 'data-no-upstreams', !model.upstreams.length ? 'true' : null);
 
-		const singleFixedGroup = candidates.length === 1 && !this.mobile.matches && !this.collapsed;
+		const singleFixedGroup = candidates.length === 1 && !this.mobile.matches;
 		charts.updateNodes(this.groups, candidates.map(item => {
 			const key = 'group:' + item.id;
 			const hasChildren = item.members.length > 0 || !!item.access?.length;
 			const expandable = hasChildren && !singleFixedGroup;
 			const activeBranch = item === group && !this.collapsed;
-			const highlightCurrent = candidates.length > 1 && activeBranch;
+			const highlightCurrent = (candidates.length > 1 || this.mobile.matches) && activeBranch;
 			const button = this.getNode(key, Object.assign({}, item, { tab: hasChildren ? null : item.tab }), live, highlightCurrent, expandable, activeBranch);
 			const cached = this.nodes.get(key);
 			cached.item ||= E('li', {}, button);
