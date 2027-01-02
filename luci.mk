@@ -14,7 +14,6 @@ LUCI_SECTION?=luci
 LUCI_CATEGORY?=LuCI
 LUCI_URL?=https://github.com/openwrt/luci
 LUCI_MAINTAINER?=$(or $(PKG_MAINTAINER),OpenWrt LuCI community)
-LUCI_MINIFY_LUA?=1
 LUCI_MINIFY_CSS?=1
 LUCI_MINIFY_JS?=1
 LUCI_MINIFY_UT?=1
@@ -127,8 +126,8 @@ endef
 PKG_NAME?=$(LUCI_NAME)
 PKG_RELEASE?=1
 PKG_INSTALL:=$(if $(realpath src/Makefile),1)
-PKG_BUILD_DEPENDS += lua/host luci-base/host LUCI_CSSTIDY:csstidy/host LUCI_SRCDIET:luasrcdiet/host LUCI_UTMIN:ucode/host $(LUCI_BUILD_DEPENDS)
-PKG_CONFIG_DEPENDS += CONFIG_LUCI_SRCDIET CONFIG_LUCI_JSMIN CONFIG_LUCI_CSSTIDY CONFIG_LUCI_UTMIN
+PKG_BUILD_DEPENDS += luci-base/host LUCI_CSSTIDY:csstidy/host LUCI_UTMIN:ucode/host $(LUCI_BUILD_DEPENDS)
+PKG_CONFIG_DEPENDS += CONFIG_LUCI_JSMIN CONFIG_LUCI_CSSTIDY CONFIG_LUCI_UTMIN
 
 ifeq ($(CONFIG_LUCI_UTMIN)$(LUCI_MINIFY_UT),y1)
   ifneq ($(wildcard ${CURDIR}/ucode/template),)
@@ -174,12 +173,6 @@ include $(INCLUDE_DIR)/package.mk
 LUCI_SUBMENU_DEFAULT=$(if $(LUCI_MENU.$(LUCI_TYPE)),$(LUCI_MENU.$(LUCI_TYPE)),$(LUCI_MENU.app))
 LUCI_SUBMENU=$(if $(LUCI_SUBMENU_FORCED),$(LUCI_SUBMENU_FORCED),$(LUCI_SUBMENU_DEFAULT))
 
-ifneq ($(wildcard ${CURDIR}/luasrc/*),)
- ifneq ($(filter-out luci-lib-base luci-lua-runtime,$(PKG_NAME)),)
-  LUCI_DEPENDS += +luci-lua-runtime
- endif
-endif
-
 define Package/$(PKG_NAME)
   SECTION:=$(LUCI_SECTION)
   CATEGORY:=$(LUCI_CATEGORY)
@@ -204,7 +197,7 @@ ifneq ($(LUCI_DESCRIPTION),)
 endif
 
 define Build/Prepare
-	for d in luasrc ucode htdocs root src; do \
+	for d in ucode htdocs root src; do \
 	  if [ -d ./$$$$d ]; then \
 	    mkdir -p $(PKG_BUILD_DIR)/$$$$d; \
 		$(CP) ./$$$$d/* $(PKG_BUILD_DIR)/$$$$d/; \
@@ -231,13 +224,6 @@ endif
 
 define Package/$(PKG_NAME)/install
 
- ifneq ($(wildcard ${CURDIR}/luasrc),)
-	$(INSTALL_DIR) $(1)$(LUCI_LIBRARYDIR)
-	cp -pR $(PKG_BUILD_DIR)/luasrc/* $(1)$(LUCI_LIBRARYDIR)/
-	$(FIND) $(1)$(LUCI_LIBRARYDIR)/ -type f -name '*.luadoc' | $(XARGS) rm
-	$(if $(CONFIG_LUCI_SRCDIET),$(call SrcDiet,$(1)$(LUCI_LIBRARYDIR)/),true)
-	$(call SubstituteVersion,$(1)$(LUCI_LIBRARYDIR)/)
- endif
  ifneq ($(wildcard ${CURDIR}/ucode),)
 	  $(INSTALL_DIR) $(1)$(UCODE_LIBRARYDIR)
 	  cp -pR $(PKG_BUILD_DIR)/ucode/* $(1)$(UCODE_LIBRARYDIR)/
@@ -273,19 +259,6 @@ endef
 endif
 
 # some generic macros that can be used by all packages
-ifeq ($(LUCI_MINIFY_LUA),1)
-  define SrcDiet
-	$(FIND) $(1) -type f -name '*.lua' | while read src; do \
-		if LUA_PATH="$(STAGING_DIR_HOSTPKG)/lib/lua/5.1/?.lua" luasrcdiet --noopt-binequiv -o "$$$$src.o" "$$$$src"; \
-		then mv "$$$$src.o" "$$$$src"; fi; \
-	done
-  endef
-else
-  define SrcDiet
-	$$(call MESSAGE,$$(LUCI_NAME) does not support Lua source minification)
-  endef
-endif
-
 ifeq ($(LUCI_MINIFY_JS),1)
   define JsMin
 	$(FIND) $(1) -type f -name '*.js' | while read src; do \
@@ -326,11 +299,6 @@ else
 endif
 
 define SubstituteVersion
-	$(FIND) $(1) -type f -name '*.htm' | while read src; do \
-		$(SED) 's/<%# *\([^ ]*\)PKG_VERSION *%>/\1$(if $(PKG_VERSION),$(PKG_VERSION),$(PKG_SRC_VERSION))/g' \
-		    -e 's/"\(<%= *\(media\|resource\) *%>[^"]*\.\(js\|css\)\)"/"\1?v=$(if $(PKG_VERSION),$(PKG_VERSION),$(PKG_SRC_VERSION))"/g' \
-			"$$$$src"; \
-	done; \
 	$(FIND) $(1) -type f -name '*.ut' | while read src; do \
 		$(SED) 's/{# *\([^ ]*\)PKG_VERSION *#}/\1$(if $(PKG_VERSION),$(PKG_VERSION),$(PKG_SRC_VERSION))/g' \
 		    -e 's/"\({{ *\(media\|resource\) *}}[^"]*\.\(js\|css\)\)"/"\1?v=$(if $(PKG_VERSION),$(PKG_VERSION),$(PKG_SRC_VERSION))"/g' \
@@ -341,10 +309,6 @@ endef
 # additional setting luci-base package
 ifeq ($(PKG_NAME),luci-base)
  define Package/luci-base/config
-   config LUCI_SRCDIET
-	bool "Minify Lua sources"
-	default n
-
    config LUCI_JSMIN
 	bool "Minify JavaScript sources"
 	default y

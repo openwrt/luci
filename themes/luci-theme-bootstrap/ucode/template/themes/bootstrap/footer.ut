@@ -8,9 +8,6 @@
 				/
 				<a href="{{ entityencode(version.disturl ?? '#', true) }}" target="_blank" rel="noreferrer">
 					{{ version.distname }} {{ version.distversion }} ({{ version.distrevision }})</a>
-				{% if (lua_active): %}
-					/ {{ _('Lua compatibility mode active') }}
-				{% endif %}
 			</span>
 			<ul class="breadcrumb pull-right" id="modemenu" style="display:none"></ul>
 		</footer>

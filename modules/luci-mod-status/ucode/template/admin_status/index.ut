@@ -50,18 +50,6 @@ function renderBadge(icon, title) {
 
 </script>
 
-<div class="includes" style="display:none">
-{%
-	let lua_available = true;
-
-	try { require('lua'); }
-	catch(err) { lua_available = false; }
-
-	if (lua_available)
-		include('admin_status/luaindex');
-%}
-</div>
-
 <script>
 	L.require('ui').then(function(ui) {
 		statusUI = ui;

@@ -14,7 +14,7 @@ PKG_LICENSE:=ISC
 PKG_LICENSE_FILES:=LICENSE
 
 PKG_MAINTAINER:=
-PKG_CONFIG_DEPENDS:=CONFIG_PACKAGE_liblucihttp-lua CONFIG_PACKAGE_liblucihttp-ucode
+PKG_CONFIG_DEPENDS:=CONFIG_PACKAGE_liblucihttp-ucode
 
 include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/cmake.mk
@@ -24,13 +24,6 @@ define Package/liblucihttp
   CATEGORY:=Libraries
   TITLE:=LuCI HTTP utility library
   ABI_VERSION:=0
-endef
-
-define Package/liblucihttp-lua
-  SECTION:=libs
-  CATEGORY:=Libraries
-  DEPENDS:=+liblucihttp +liblua
-  TITLE:=Lua binding for the LuCI HTTP utility library
 endef
 
 define Package/liblucihttp-ucode
@@ -44,7 +37,7 @@ TARGET_CFLAGS += -I$(STAGING_DIR)/usr/include
 
 CMAKE_OPTIONS += \
 	-DLUAPATH=/usr/lib/lua \
-	-DBUILD_LUA=$(if $(CONFIG_PACKAGE_liblucihttp-lua),ON,OFF) \
+	-DBUILD_LUA=OFF \
 	-DBUILD_UCODE=$(if $(CONFIG_PACKAGE_liblucihttp-ucode),ON,OFF) \
 	-DBUILD_TESTS=OFF
 
@@ -60,16 +53,10 @@ define Package/liblucihttp/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/liblucihttp.so.* $(1)/usr/lib/
 endef
 
-define Package/liblucihttp-lua/install
-	$(INSTALL_DIR) $(1)/usr/lib/lua
-	$(CP) $(PKG_INSTALL_DIR)/usr/lib/lua/lucihttp.so $(1)/usr/lib/lua/
-endef
-
 define Package/liblucihttp-ucode/install
 	$(INSTALL_DIR) $(1)/usr/lib/ucode
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/ucode/lucihttp.so $(1)/usr/lib/ucode/
 endef
 
 $(eval $(call BuildPackage,liblucihttp))
-$(eval $(call BuildPackage,liblucihttp-lua))
 $(eval $(call BuildPackage,liblucihttp-ucode))

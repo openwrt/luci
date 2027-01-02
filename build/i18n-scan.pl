@@ -27,8 +27,6 @@ my %keywords = (
 	'.js' => [ '_:1', '_:1,2c', 'N_:2,3', 'N_:2,3,4c' ],
 	'.ut' => [ '_:1', '_:1,2c', 'N_:2,3', 'N_:2,3,4c' ],
 	'.uc' => [ '_:1', '_:1,2c', 'translate:1', 'translate:1,2c', 'N_:2,3', 'N_:2,3,4c', 'ntranslate:2,3', 'ntranslate:2,3,4c' ],
-	'.lua' => [ '_:1', '_:1,2c', 'translate:1', 'translate:1,2c', 'translatef:1', 'N_:2,3', 'N_:2,3,4c', 'ntranslate:2,3', 'ntranslate:2,3,4c' ],
-	'.htm' => [ '_:1', '_:1,2c', 'translate:1', 'translate:1,2c', 'translatef:1', 'N_:2,3', 'N_:2,3,4c', 'ntranslate:2,3', 'ntranslate:2,3,4c' ],
 	'.json' => [ '_:1', '_:1,2c' ]
 );
 
@@ -38,10 +36,7 @@ sub xgettext($@) {
 	my ($ext) = $path =~ m!(\.\w+)$!;
 	my @cmd = qw(xgettext --from-code=UTF-8 --no-wrap);
 
-	if ($ext eq '.htm' || $ext eq '.lua') {
-		push @cmd, '--language=Lua';
-	}
-	elsif ($ext eq '.ut' || $ext eq '.uc' || $ext eq '.js' || $ext eq '.json') {
+	if ($ext eq '.ut' || $ext eq '.uc' || $ext eq '.js' || $ext eq '.json') {
 		push @cmd, '--language=JavaScript';
 	}
 
@@ -138,41 +133,6 @@ sub uniq(@) {
 	return sort keys %h;
 }
 
-sub preprocess_htm($$) {
-	my ($path, $source) = @_;
-	my $sub = {
-		'=' => '(%s)',
-		'_' => 'translate([==[%s]==])',
-		':' => 'translate([==[%s]==])',
-		'+' => 'include([==[%s]==])',
-		'#' => '--[==[%s]==]',
-		''  => '%s'
-	};
-
-	# Translate the .htm source into a valid Lua source using bracket quotes
-	# to avoid the need for complex escaping.
-	$source =~ s!<%-?([=_:+#]?)(.*?)-?%>!
-		my $t = $1;
-		my $s = $2;
-
-		# Split translation expressions on first non-escaped pipe.
-		if ($t eq ':' || $t eq '_') {
-			$s =~ s/^((?:[^\|\\]|\\.)*)\|(.*)$/$1]==],[==[$2/;
-		}
-
-		sprintf "]==]; $sub->{$t}; [==[", $s
-	!sge;
-
-	# Discover expressions like "lng.translate(...)" or "luci.i18n.translate(...)"
-	# and return them as extra keyword so that xgettext recognizes such expressions
-	# as translate(...) calls.
-	my @extra_function_keywords =
-		map { ("$_:1", "$_:1,2c") }
-		uniq($source =~ m!((?:\w+\.)+translatef?)[ \t\n]*\(!g);
-
-	return ("[==[$source]==]", @extra_function_keywords);
-}
-
 sub preprocess_ut($$) {
 	my ($path, $source) = @_;
 
@@ -226,19 +186,6 @@ sub preprocess_ut($$) {
 	return ($res);
 }
 
-sub preprocess_lua($$) {
-	my ($path, $source) = @_;
-
-	# Discover expressions like "lng.translate(...)" or "luci.i18n.translate(...)"
-	# and return them as extra keyword so that xgettext recognizes such expressions
-	# as translate(...) calls.
-	my @extra_function_keywords =
-		map { ("$_:1", "$_:1,2c") }
-		uniq($source =~ m!((?:\w+\.)+translatef?)[ \t\n]*\(!g);
-
-	return ($source, @extra_function_keywords);
-}
-
 sub preprocess_json($$) {
 	my ($path, $source) = @_;
 	my ($file) = $path =~ m!([^/]+)$!;
@@ -254,7 +201,7 @@ my $msguniq_pid = open2($msguniq_out, $msguniq_in, 'msguniq', '-s');
 
 print $msguniq_in "msgid \"\"\nmsgstr \"Content-Type: text/plain; charset=UTF-8\"\n";
 
-if (open F, "find @ARGV -type f '(' -name '*.htm' -o -name '*.lua' -o -name '*.js' -o -name '*.uc' -o -name '*.ut' -o -path '*/menu.d/*.json' -o -path '*/acl.d/*.json' -o -path '*/statistics/plugins/*.json' -o -path '*/https-dns-proxy/providers/*.json' ')' |")
+if (open F, "find @ARGV -type f '(' -name '*.js' -o -name '*.uc' -o -name '*.ut' -o -path '*/menu.d/*.json' -o -path '*/acl.d/*.json' -o -path '*/statistics/plugins/*.json' -o -path '*/https-dns-proxy/providers/*.json' ')' |")
 {
 	while (defined( my $file = readline F))
 	{
@@ -266,17 +213,9 @@ if (open F, "find @ARGV -type f '(' -name '*.htm' -o -name '*.lua' -o -name '*.j
 			my $source = <S>;
 			my @extra_function_keywords;
 
-			if ($file =~ m!\.htm$!)
-			{
-				($source, @extra_function_keywords) = preprocess_htm($file, $source);
-			}
-			elsif ($file =~ m!\.ut$!)
+			if ($file =~ m!\.ut$!)
 			{
 				($source, @extra_function_keywords) = preprocess_ut($file, $source);
-			}
-			elsif ($file =~ m!\.lua$!)
-			{
-				($source, @extra_function_keywords) = preprocess_lua($file, $source);
 			}
 			elsif ($file =~ m!\.json$!)
 			{
