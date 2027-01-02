@@ -1,0 +1,8 @@
+#!/bin/sh /etc/rc.common
+
+START=99
+
+start() {
+	[ -x /usr/libexec/rpcd/wit-switch ] || return 0
+	/usr/libexec/rpcd/wit-switch call apply >/dev/null 2>&1
+}
