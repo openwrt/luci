@@ -10,12 +10,7 @@
 
 return view.extend({
 	load() {
-		let self = this;
-		self.stream = { ts: new Date().getTime(), timer: 0 };
-
-		poll.add(function () {
-			self.render();
-		}, 5);
+		this.stream = { ts: new Date().getTime(), timer: 0 };
 
 		document
 			.querySelector('head')
@@ -142,6 +137,7 @@ return view.extend({
 		);
 
 		start_stream();
+		poll.add(start_stream, 5);
 
 		const preview = s_preview.option(form.DummyValue, '_dummy');
 
