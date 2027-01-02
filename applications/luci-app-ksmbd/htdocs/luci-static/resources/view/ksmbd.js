@@ -4,8 +4,51 @@
 'require ui';
 'require form';
 'require uci';
+'require rpc';
 'require tools.widgets as widgets';
 'require ksmbd.users as ksmbdUsers';
+
+const callMountPoints = rpc.declare({
+	object: 'luci',
+	method: 'getMountPoints',
+	expect: { result: [] }
+});
+
+function normalizePath(p) {
+	if (!p || typeof p !== 'string')
+		return '';
+	return (p.length > 1) ? p.replace(/\/+$/, '') : p;
+}
+
+function getStaleReason(sharePath, activeTargets) {
+	const p = normalizePath(sharePath);
+	if (!p)
+		return Promise.resolve(null);
+
+	return L.resolveDefault(fs.stat(p), null).then(function(st) {
+		if (!st)
+			return _('Target directory does not exist');
+
+		if (p.startsWith('/mnt/') || p === '/mnt') {
+			let cur = p;
+			let isMounted = false;
+
+			while (cur.length > 1) {
+				if (activeTargets.has(cur)) {
+					isMounted = true;
+					break;
+				}
+				const slash = cur.lastIndexOf('/');
+				cur = (slash > 0) ? cur.slice(0, slash) : '/';
+			}
+
+			if (!isMounted)
+				return _('Target mount point is not mounted');
+		}
+
+		return null;
+	});
+}
 
 return view.extend({
 	load: function() {
@@ -14,7 +57,8 @@ return view.extend({
 			L.resolveDefault(fs.stat('/etc/config/fstab'), null),
 			L.resolveDefault(fs.exec('/usr/sbin/ksmbd.mountd', ['-V']), {}).then(function(res) { return L.toArray((res.stdout || '').match(/version : (\S+)/))[1] }),
 			L.resolveDefault(fs.exec('/sbin/modinfo', ['ksmbd']), {}).then(function(res) { return L.toArray((res.stdout || '').match(/vermagic:\t(\S+)/))[1] }),
-			ksmbdUsers.getUsers(true)
+			ksmbdUsers.getUsers(true),
+			L.resolveDefault(callMountPoints(), [])
 		]);
 	},
 
@@ -188,11 +232,47 @@ return view.extend({
 		}, this);
 		this.nameOption = o;
 
+		const mounts = Array.isArray(stats[5]) ? stats[5] : [];
+		const activeTargets = new Set(mounts.map(mp => normalizePath(mp.mount)));
+
 		o = s.option(widgets.FolderSelect, 'path', _('Path'));
 		o.rootPath = '/mnt';
 		if (stats[0] && stats[1]) {
 			o.titleref = L.url('admin', 'system', 'mounts');
 		}
+		o.renderWidget = function(section_id, option_index, cfgvalue) {
+			const widget = widgets.FolderSelect.prototype.renderWidget.apply(this, arguments);
+			const badgeEl = E('span', { 'class': 'label warning' });
+			const warnEl = E('div', { 'style': 'margin-top: 0.35em; display: none;' }, [ badgeEl ]);
+
+			const updateWarning = function(val) {
+				getStaleReason(val, activeTargets).then(function(reason) {
+					if (reason) {
+						badgeEl.textContent = reason;
+						warnEl.style.display = '';
+					}
+					else {
+						warnEl.style.display = 'none';
+					}
+				});
+			};
+
+			updateWarning(cfgvalue);
+			widget.addEventListener('widget-change', L.bind(function() {
+				updateWarning(this.formvalue(section_id));
+			}, this));
+
+			const uiWidget = L.dom.findClassInstance(widget.firstElementChild);
+			if (uiWidget && typeof uiWidget.setValue === 'function') {
+				const origSetValue = uiWidget.setValue;
+				uiWidget.setValue = L.bind(function() {
+					origSetValue.apply(uiWidget, arguments);
+					updateWarning(this.formvalue(section_id));
+				}, this);
+			}
+
+			return E('div', {}, [ widget, warnEl ]);
+		};
 
 		o = s.option(form.Flag, 'browseable', _('Browse-able'));
 		o.enabled = 'yes';
