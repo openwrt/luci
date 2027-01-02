@@ -146,8 +146,10 @@ return view.extend({
 		};
 
 		m = new form.Map('dhcp', _('DNS'));
+		m.tabbed = true;
 
-		s = m.section(form.TypedSection, 'dnsmasq');
+		s = m.section(form.TypedSection, 'dnsmasq', _('dnsmasq'));
+		s.hidetitle = true;
 		s.anonymous = false;
 		s.addremove = true;
 		s.addbtntitle = _('Add server instance', 'Dnsmasq instance');
@@ -188,14 +190,12 @@ return view.extend({
 		s.tab('general', _('General'));
 		s.tab('cache', _('Cache'));
 		s.tab('devices', _('Devices &amp; Ports'));
-		s.tab('dnsrecords', _('DNS Records'));
 		s.tab('dnssecopt', _('DNSSEC'));
 		s.tab('filteropts', _('Filter'));
 		s.tab('forward', _('Forwards'));
 		s.tab('limits', _('Limits'));
 		s.tab('logging', _('Log'));
 		s.tab('files', _('Resolv &amp; Hosts Files'));
-		s.tab('ipsets', _('IP Sets'));
 
 		// Begin general
 		o = s.taboption('general', form.Value, 'local',
@@ -313,10 +313,8 @@ return view.extend({
 		// End devices
 
 		// Begin dnsrecords
-		o = s.taboption('dnsrecords', form.SectionValue, '__dnsrecords__', form.TypedSection, '__dnsrecords__');
-
-		dnss = o.subsection;
-
+		dnss = m.section(form.TypedSection, '__dnsrecords__', _('DNS Records'));
+		dnss.hidetitle = true;
 		dnss.anonymous = true;
 		dnss.cfgsections = function() { return [ '__dnsrecords__' ] };
 
@@ -801,12 +799,10 @@ return view.extend({
 		// End files
 
 		// Begin ipsets
-		o = s.taboption('ipsets', form.SectionValue, '__ipsets__', form.GridSection, 'ipset', null,
+		ss = m.section(form.GridSection, 'ipset', _('IP Sets'),
 			_('List of IP sets to populate with the IPs of DNS lookup results of the FQDNs also specified here.') + '<br />' +
 			_('The netfilter components below are only regarded when running fw4.'));
-
-		ss = o.subsection;
-
+		ss.hidetitle = true;
 		ss.addremove = true;
 		ss.anonymous = true;
 		ss.sortable  = true;
