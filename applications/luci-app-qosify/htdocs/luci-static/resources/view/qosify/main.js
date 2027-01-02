@@ -7,9 +7,12 @@
 'require poll';
 'require rpc';
 'require dom';
+'require view.qosify.zip as zip';
 
 var UCI_PATH='/etc/config/qosify';
-var RULES_PATH='/etc/qosify/00-defaults.conf';
+var RULES_DIR='/etc/qosify/';
+var DEFAULT_RULES='00-defaults.conf';
+var RULES_PATH=RULES_DIR+DEFAULT_RULES;
 var DSCP=['CS0','CS1','CS2','CS3','CS4','CS5','CS6','CS7','AF11','AF12','AF13','AF21','AF22','AF23','AF31','AF32','AF33','AF41','AF42','AF43','EF','VA','NQB','LE','DF'];
 var OVH=['none','manual','conservative','ethernet','docsis','pppoe-ptm','bridged-ptm','pppoe-vcmux','pppoe-llcsnap','pppoa-vcmux','pppoa-llc','bridged-vcmux','bridged-llcsnap','ipoa-vcmux','ipoa-llcsnap'];
 var ENCAP=['atm','noatm','ptm'];
@@ -55,7 +58,9 @@ var TIN_COLORS={besteffort:['blue'],
 for(var tk in TIN_COLORS)TIN_COLORS[tk]=TIN_COLORS[tk].map(qc);
 // q_cake.c names the tins of a three- and four-tin mode and numbers any other
 // count from Tin 0, lowest priority first, as qosify-status prints them.
-function tinName(n,i){return n===3?['Bulk','Best Effort','Voice'][i]:n===4?['Bulk','Best Effort','Video','Voice'][i]:'Tin '+i;}
+function unitLabel(u){return u==='bytes'?_('Bytes'):_('Packets');}
+var HAS_CFG=/(^|\n)[ \t]*config[ \t]/;
+function tinName(n,i){return n===3?[_('Bulk'),_('Best Effort'),_('Voice')][i]:n===4?[_('Bulk'),_('Best Effort'),_('Video'),_('Voice')][i]:_('Tin %d').format(i);}
 // qosify.init handles 'alias' with add_class and 'device' with add_interface,
 // so those section types share the option set of class / interface.
 var OPT_DESC={
@@ -107,6 +112,8 @@ var CLASS_MAX=16;
 // added it with qosify b3ee50e, which also takes port 65535 (1501e09 and beeb87e stop at 65534).
 var MQ_OK=null;
 function portMax(){return MQ_OK?65535:65534;}
+// Before c698349 qosify masks the + flag out before it tests it; b3ee50e has the fix.
+function plusHelp(){return _('Only override the DSCP value if it is zero')+(MQ_OK===false?' '+_('(this qosify build does not honour the +)'):'');}
 // cmd_add_qdisc() only attaches cake_mq where /sys/class/net/<dev>/queues has more
 // than one tx (egress) or rx (ingress, the ifb) queue, so a single-queue device
 // such as pppoe-wan gets plain cake. MQ_DEV is that device for the quick settings
@@ -222,6 +229,55 @@ var callUciRevert=rpc.declare({
 	params:['config'],
 	reject:true
 });
+var callFilesList=rpc.declare({object:'qosify.files',method:'list',reject:true});
+var callFileRead=rpc.declare({object:'qosify.files',method:'read',params:['name'],reject:true,nobatch:true});
+var callFileWrite=rpc.declare({object:'qosify.files',method:'write',params:['name','data','expected'],reject:true,nobatch:true});
+var callFileDelete=rpc.declare({object:'qosify.files',method:'delete',params:['name'],reject:true});
+var callFileRestore=rpc.declare({object:'qosify.files',method:'restore',params:['name','data'],reject:true,nobatch:true});
+
+// uci.unload() empties the config until the reply, so the last values stay until then
+// and are kept when the call fails.
+var CFG_BAD=false;
+function reloadUci(){
+	var old=uci.state.values.qosify,p;
+	uci.unload('qosify');
+	p=uci.load('qosify').then(function(){CFG_BAD=false;},function(e){CFG_BAD=true;throw e;});
+	if(old)uci.state.values.qosify=old;
+	return p;
+}
+// 0 when the file is empty, or uci cannot parse it.
+function cfgCount(){return CFG_BAD?0:uci.sections('qosify').length;}
+function configPath(name){return name==='qosify'?UCI_PATH:RULES_DIR+name;}
+function listConfigs(){
+	return callFilesList().then(function(result){
+		if(result&&result.unavailable)throw new Error(_('Could not read %s. Try downloading again.').format(configPath(result.unavailable)));
+		if(!result||!Array.isArray(result.files))throw new Error(_('The rules file list could not be read.'));
+		result.files.sort(function(a,b){return a.name.localeCompare(b.name);});
+		return result;
+	});
+}
+function readConfig(name){
+	return callFileRead(name).then(function(file){
+		if(!file||typeof file.data!=='string')throw new Error(_('Read error'));
+		return file;
+	});
+}
+function configBytes(data){return Uint8Array.from(atob(data),function(c){return c.charCodeAt(0);});}
+function configText(data){return new TextDecoder().decode(configBytes(data));}
+function configData(text){
+	var bytes=new TextEncoder().encode(text),binary='';
+	for(var i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
+	return btoa(binary);
+}
+function readConfigText(name){
+	return readConfig(name).then(function(file){return configText(file.data).replace(/\r\n/g,'\n');});
+}
+function restoreConfig(name,text){
+	return callFileRestore(name,configData(text)).then(function(result){
+		if(!result||!result.saved)throw new Error(_('Could not write %s. The file may have changed on disk.').format(configPath(name)));
+	});
+}
+
 function isRunning(r){
 	try{var i=r.qosify.instances;for(var k in i)if(i[k].running)return true;}catch(e){}
 	return false;
@@ -243,10 +299,11 @@ function numBool(v,def){
 	var n=parseInt(v,10);
 	return !isNaN(n)&&n!==0;
 }
-// `disabled` is read with config_get_bool, which does accept the word forms.
+// `disabled` is read with config_get_bool, which accepts the word forms in
+// lower case only, so 'True' or 'ON' count as unset.
 function uciBool(v,def){
 	if(v==null||v==='')return !!def;
-	switch(String(v).toLowerCase()){
+	switch(String(v)){
 	case '1':case 'on':case 'true':case 'yes':case 'enabled':return true;
 	case '0':case 'off':case 'false':case 'no':case 'disabled':return false;
 	}
@@ -288,24 +345,18 @@ function countRules(text){
 }
 
 // ubusd drops a client whose message passes 1 MiB, and dump has 100-120 bytes for every
-// port of a range. RULE_PORTS counts the ports in 00-defaults.conf and DYN_PORTS holds those
-// added over ubus. A dump that hangs was over the limit, from ports added elsewhere, and is
-// not asked for again until qosify restarts.
-var DUMP_PORTS=7000,RULE_PORTS=0,DYN_PORTS=new Set(),DYN_HUNG=false,DYN_PID=0;
+// port of a range. DYN_PORTS holds the ports added over ubus, which no file shows, and
+// RULE_INDEX is the last file list that was read, for when a later one fails.
+var DUMP_PORTS=7000,DYN_PORTS=new Set(),DYN_HUNG=false,DYN_PID=0,RULE_INDEX=null;
+// A restart drops the added entries, so a new pid starts with none.
 function runSeen(r){
 	var pid=runPid(r);
 	if(pid&&pid!==DYN_PID){if(DYN_PID){DYN_PORTS=new Set();DYN_HUNG=false;}DYN_PID=pid;}
 	return isRunning(r);
 }
-function countPorts(text){
-	return (text||'').split('\n').reduce(function(n,l){
-		var m=/^\s*(?:tcp|udp):(\w+)(?:-(\w+))?\s/.exec(l),a=m?dscpNum(m[1]):null,b=m&&m[2]?dscpNum(m[2]):a;
-		return a!==null&&b!==null&&b>=a&&b<=65535?n+b-a+1:n;
-	},0);
-}
-function dumpFits(){return !DYN_HUNG&&RULE_PORTS+DYN_PORTS.size<=DUMP_PORTS;}
 // The dump, or null when it did not answer. A reply corrects DYN_PORTS, as a port may have
-// been removed or have expired.
+// been removed or have expired. A dump that hangs was over the limit, from ports
+// added before this page was loaded, and is not asked for again.
 function askDump(){
 	var n=DYN_PORTS,t=performance.now();
 	return callQosifyDump().then(function(r){
@@ -316,9 +367,123 @@ function askDump(){
 		return null;
 	});
 }
+function countPorts(text){
+	return text.split('\n').reduce(function(n,l){
+		var m=/^\s*(?:tcp|udp):(\w+)(?:-(\w+))?\s/.exec(l),a=m?dscpNum(m[1]):null,b=m&&m[2]?dscpNum(m[2]):a;
+		return a!==null&&b!==null&&b>=a&&b<=65535?n+b-a+1:n;
+	},0);
+}
+function dumpFits(index){
+	return !DYN_HUNG&&((index||RULE_INDEX||{}).files||[]).reduce(function(n,f){
+		var c=f.loaded===false?null:RULE_COUNTS.get(f.name);
+		return n+(c?c.ports:0);
+	},DYN_PORTS.size)<=DUMP_PORTS;
+}
+
+// Cached entry and port count per rules file, keyed by name; refreshed when size or mtime change.
+var RULE_COUNTS=new Map();
+function fillRuleCounts(index){
+	if(!index||!index.files)return Promise.resolve(index);
+	return Promise.all(index.files.map(function(f){
+		var c=RULE_COUNTS.get(f.name);
+		if(c&&c.size===f.size&&c.mtime===f.mtime)return null;
+		return readConfig(f.name).then(function(file){
+			var text=configText(file.data);
+			RULE_COUNTS.set(f.name,{size:f.size,mtime:f.mtime,n:countRules(text),ports:countPorts(text)});
+		}).catch(function(){RULE_COUNTS.delete(f.name);});
+	})).then(function(){return RULE_INDEX=index;});
+}
+
+// qosify.init splits `list defaults` on whitespace before it expands globs, so a
+// name with a space is written with [[:space:]] in its place, so that it still matches
+// that one file only.
+function rulePattern(name){
+	if(!/^[A-Za-z0-9._+ -]+\.conf$/.test(name)||name.charAt(0)==='.')return null;
+	return RULES_DIR+name.replace(/ /g,'[[:space:]]');
+}
+// Points every config defaults section at the one pattern, or adds a section when
+// there is none. qosify.init reads `defaults` from each section with config_get, so
+// an `option defaults` line and quoted names (config 'defaults', list 'defaults')
+// count as well; they are all replaced by one `list defaults` line.
+var DEF_SEC=/^\s*config\s+(['"]?)defaults\1(\s|[#;]|$)/,DEF_OPT=/^\s*(list|option)\s+(['"]?)defaults\2(\s|$)/;
+function setDefaultsList(text,pattern){
+	var lines=text.split('\n'),out=[],inDef=false,seen=false,done=false,i,l;
+	var item="\tlist defaults '"+pattern+"'";
+	// A section that had no defaults line gets one after its last option.
+	function add(){
+		var n=out.length;
+		while(/^\s*(#|$)/.test(out[n-1]))n--;
+		out.splice(n,0,item);
+	}
+	for(i=0;i<lines.length;i++){
+		l=lines[i];
+		if(/^\s*(config|package)\s/.test(l)){
+			if(inDef&&!done)add();
+			inDef=DEF_SEC.test(l);
+			done=false;
+			if(inDef)seen=true;
+			out.push(l);
+			continue;
+		}
+		if(inDef&&DEF_OPT.test(l)){
+			if(!done){out.push(item);done=true;}
+			continue;
+		}
+		out.push(l);
+	}
+	if(inDef&&!done)add();
+	if(!seen){
+		while(out.length&&out[out.length-1]==='')out.pop();
+		out.push('');out.push('config defaults');out.push(item);out.push('');
+	}
+	return out.join('\n');
+}
+// Names of the files the saved config makes qosify load, from configuredRules() in the
+// rpcd plugin; null when unknown.
+function activeRuleNames(index){
+	if(!index||!index.files)return null;
+	var a=index.files.filter(function(f){return f.loaded;}).map(function(f){return f.name;});
+	return index.files.some(function(f){return f.loaded==null;})?null:a;
+}
+
+var RULE_SLOT=/^0[1-5]-[A-Za-z0-9._+ -]+\.conf$/;
+// base64 plus the JSON around it must fit uhttpd's 64 KB limit on a ubus POST.
+var MAX_FILE=48128;
+function sizeError(d){return new TextEncoder().encode(d).length>MAX_FILE?_('File too large (max 47KB)'):null;}
+// The config or rules file a ZIP path stands for, or null for one a restore leaves out.
+function restoreName(path){
+	var m=path.replace(/\\/g,'/').match(/(?:^|\/)etc\/(?:config\/(qosify)|qosify\/([^/]+))$/),n=m?(m[1]||m[2]):null;
+	return n==='qosify'||n===DEFAULT_RULES||RULE_SLOT.test(n)?n:null;
+}
+function readUpload(f){
+	return new Promise(function(res,rej){
+		if(f.size<1)return rej(_('Empty file'));
+		if(f.size>MAX_FILE)return rej(_('File too large (max 47KB)'));
+		var r=new FileReader();
+		r.onload=function(){
+			// UTF-16 is known by its byte order mark; anything else has to be valid UTF-8.
+			var b=new Uint8Array(r.result),t,enc=b[0]===255&&b[1]===254?'utf-16le':b[0]===254&&b[1]===255?'utf-16be':'utf-8';
+			try{t=new TextDecoder(enc,{fatal:true}).decode(b);}
+			catch(e){return rej(_('File is not UTF-8 text'));}
+			res(t.replace(/\r\n/g,'\n'));
+		};
+		r.onerror=function(){rej(_('Read error'));};
+		r.readAsArrayBuffer(f);
+	});
+}
+function validateUci(d){
+	if(/\x00/.test(d))return _('Binary content rejected');
+	if(!HAS_CFG.test(d))return _('No valid UCI config stanzas');
+	var big=sizeError(d);
+	if(big)return big;
+	var hard=cfgLint(cfgOpts(d)).filter(function(x){return x.hard;});
+	return hard.length?hard.map(function(x){return x.t;}).join('; '):null;
+}
 
 function validateRules(d){
 	if(/\x00/.test(d))return _('Binary content rejected');
+	var big=sizeError(d);
+	if(big)return big;
 	var lines=d.split('\n');
 	for(var i=0;i<lines.length;i++){
 		var l=lines[i];
@@ -398,7 +563,7 @@ function ifLint(s,dev){
 	['ingress','egress','nat','host_isolate','autorate_ingress','multiqueue'].forEach(function(k){
 		if(s[k]!=null&&s[k]!==''&&!boolNum(s[k]))w.push(_('%s is set to "%s" — qosify converts it with atoi(), so anything but a non-zero number means off').format(k,s[k]));
 	});
-	if(s.disabled!=null&&s.disabled!==''&&!/^(0|1|on|off|true|false|yes|no|enabled|disabled)$/i.test(String(s.disabled)))
+	if(s.disabled!=null&&s.disabled!==''&&!/^(0|1|on|off|true|false|yes|no|enabled|disabled)$/.test(String(s.disabled)))
 		w.push(_('disabled is set to "%s" — config_get_bool does not recognise that, so the section stays enabled').format(s.disabled));
 	return w;
 }
@@ -418,7 +583,7 @@ function cfgSections(txt){
 	}
 	return out;
 }
-// Section objects from raw UCI text for cfgLint()/rulesLoaded(), read statement by
+// Section objects from raw UCI text for cfgLint(), read statement by
 // statement as libuci does: each line is cut at an unquoted # and split at unquoted
 // ;, adjacent quoted and bare parts join into one word, and a config statement opens
 // a section wherever it stands. A statement with a backslash outside '' (an escape or
@@ -649,17 +814,6 @@ function cfgLint(secs){
 	});
 	return w;
 }
-// Shell glob from `list defaults` against a path, as qosify.init's unquoted $files.
-function globHit(g,p){
-	return new RegExp('^'+String(g).replace(/[.+^${}()|\\]/g,'\\$&').replace(/\*/g,'[^/]*').replace(/\?/g,'[^/]')+'$').test(p);
-}
-function rulesLoaded(secs){
-	return secs.some(function(s){
-		if(s['.type']!=='defaults')return false;
-		return [].concat(s.defaults||[]).some(function(g){return String(g).split(/\s+/).some(function(x){return globHit(x,RULES_PATH);});});
-	});
-}
-
 // E() and dom.content() set a lone string child as innerHTML and append array
 // members as text nodes. Messages and cells carry values from the config, the
 // rules file and qosify's replies, so every string goes in as text.
@@ -745,6 +899,12 @@ function fileMoved(el,st){
 	return el.dataset.mtime!==m||el.dataset.size!==z;
 }
 
+// Closes the progress dialog only while it is still the one shown: LuCI's login prompt,
+// or a dialog on the page opened meanwhile, may have replaced it.
+var busyBox=null;
+function busyModal(title,kids){busyBox=kids[0];return ui.showModal(title,kids);}
+function busyDone(){if(busyBox&&busyBox.isConnected)ui.hideModal();busyBox=null;}
+
 function confirmDialog(title,text,label,negative){
 	return new Promise(function(resolve){
 		var done=function(v){ui.hideModal();resolve(v);};
@@ -770,12 +930,20 @@ return view.extend({
 	readonly:false,
 
 	load:function(){
+		var self=this;
+		self.ruleDrafts=new Map();
+		self.staged=new Map();
+		self.ruleFiles=null;
+		self.ruleName='';
+		CFG_BAD=false;
 		return Promise.all([
 			uci.load('qosify').catch(function(){return null;}).then(function(r){return r&&mqProbe().then(function(){return r;});}),
 			this.gatherCtx(true),
 			callQosifyStats().then(nqbSeen,function(){}),
 			L.resolveDefault(fs.read('/etc/init.d/qosify'),null).then(function(t){if(t!=null)MQ_OK=/add_option boolean multiqueue/.test(t);})
-		]);
+		]).then(function(d){
+			return self.updateRuleFiles(d[1].files).then(function(){return d;});
+		});
 	},
 
 	render:function(d){
@@ -814,7 +982,8 @@ return view.extend({
 				// this from a requestAnimationFrame, so the pane is in the DOM.
 				if(t[0]==='st')self.refreshStatus();
 				if(t[0]==='cn')self.refreshCounters();
-				if(t[0]==='ru')self.refreshDyn();
+				if(t[0]==='ru'){self.refreshDyn();self.refreshRuleFiles();}
+				if(t[0]==='ad')self.refreshRuleFiles();
 				self.fitEditor();
 			});
 			group.appendChild(pane);
@@ -845,7 +1014,7 @@ return view.extend({
 		poll.add(function(){if(self.currentTab!=='ov'||self._n)return;return self.refreshOverview();});
 		poll.add(function(){if(self.currentTab!=='st'||self._n)return;return self.refreshStatus();});
 		poll.add(function(){if(self.currentTab!=='cn'||self._n)return;return self.refreshCounters();});
-		poll.add(function(){if(self.currentTab!=='ru'||self._n)return;return self.refreshDyn();});
+		poll.add(function(){if(self.currentTab!=='ru'||self._n)return;return Promise.all([self.refreshDyn(),self.refreshRuleFiles()]);});
 	},
 
 	tabOverview:function(ctx){
@@ -871,7 +1040,9 @@ return view.extend({
 		var w=(sn&&uci.get('qosify',sn.id))||{};
 		// Save writes to the section shown here, whatever the config holds by then.
 		// Blank when the file is there but did not load: a save would clear the options in it.
-		self._qs={sn:sn,bw:w.bandwidth,blank:!uci.state.values.qosify&&!!ctx.cfgStat};
+		self._qs={sn:sn,bw:w.bandwidth,blank:!uci.state.values.qosify&&(!ctx.files||!!ctx.files.config),dataset:{orig:'1'}};
+		// The form shows the last values that loaded, so a save asks first when these are not in the file.
+		stampFile(self._qs,CFG_BAD?null:ctx.cfgStat);
 		var enChecked=(w['.name']!=null&&!uciBool(w.disabled,false));
 		function chk(name,val){return E('input',{'type':'checkbox','class':'cbi-input-checkbox','id':'q-'+name,'data-q':name,'checked':val?'checked':null});}
 		function txt(name,val,ph){return E('input',{'type':'text','class':'cbi-input-text','id':'q-'+name,'data-q':name,'value':val||'','placeholder':ph||''});}
@@ -1037,11 +1208,20 @@ return view.extend({
 		});
 	},
 
+	// applyService() starts a stopped qosify, so an action that does not say Apply only
+	// reaches a running one. Resolves with true when qosify got the change.
+	applyIfUp:function(){
+		var self=this;
+		return callServiceList('qosify').then(isRunning,function(){return true;}).then(function(run){
+			return run?self.applyService().then(function(){return true;}):false;
+		});
+	},
+
 	// qosify.init in 25.12 and master pushes its config from service_running(),
 	// which procd runs on its own, asynchronously, after the instance starts; on
 	// 24.10 service_started() does it. reload pushes it once the ubus object is
 	// up, so the config is in place before the shaping check reads the status;
-	// the same config again changes nothing.
+	// the same config again sets up the same shaping, though the class counters restart.
 	pushConfig:function(){
 		// 10 s, as long as qosify.init itself waits for the ubus object.
 		var n=25;
@@ -1088,6 +1268,13 @@ return view.extend({
 		};
 	},
 
+	ruleSetNode:function(ctx){
+		var a=activeRuleNames(ctx.files);
+		if(a==null)return badge('warning',_('Unknown'));
+		if(!a.length)return E('em',{},ctx.files.other?_('files outside /etc/qosify'):_('none'));
+		return E('span',{},a.map(function(x,i){return [i?', ':'',E('code',{},[x])];}).reduce(function(m,x){return m.concat(x);},[]));
+	},
+
 	// Status, then the per-interface rows from ubus call qosify status, which cost
 	// no forks, then the init script.
 	renderSvcTable:function(ctx){
@@ -1095,7 +1282,8 @@ return view.extend({
 			kvRow(_('Status'),n.run),
 			kvRow(_('Uptime'),n.up),
 			kvRow(_('Autostart'),n.auto),
-			kvRow(_('Shaping'),n.shaped)
+			kvRow(_('Shaping'),n.shaped),
+			kvRow(_('Active rule set'),this.ruleSetNode(ctx))
 		];
 		['interfaces','devices'].forEach(function(g){
 			var t=ctx.status&&ctx.status[g],k,e;
@@ -1135,17 +1323,22 @@ return view.extend({
 	},
 
 	renderCfgFiles:function(ctx){
-		var rulesN=(ctx.rulesN!=null)?ctx.rulesN:countRules(ctx.rulesText);
-		var cfgOk=(ctx.cfgOk!=null)?ctx.cfgOk:((ctx.cfgRaw||'').length>10&&/(^|\n)config /.test(ctx.cfgRaw||''));
-		var secN=uci.sections('qosify').length;
+		var self=this;
+		var secN=cfgCount();
 		function row(path,st,ok,n){
-			return [E('code',{},path),st?(ok?badge('success',_('Valid')):badge('warning',_('Found (empty or invalid)'))):badge('danger',_('Missing')),
+			return [E('code',{},path),st?(ok?badge('success',_('Valid')):badge('warning',_('Found (empty or invalid)'))):ctx.files?badge('danger',_('Missing')):badge('warning',_('Unknown')),
 				st?n:'-',st?fmtSize(st.size):'-',st?fmtMtime(st.mtime):'-'];
 		}
 		return gridTable([_('File'),_('Status'),_('Entries'),_('Size'),_('Modified')],[
-			row(UCI_PATH,ctx.cfgStat,cfgOk,N_(secN,'%d section','%d sections').format(secN)),
-			row(RULES_PATH,ctx.rulesStat,rulesN>0,N_(rulesN,'%d rule','%d rules').format(rulesN))
-		]);
+			row(UCI_PATH,ctx.cfgStat,secN>0,N_(secN,'%d section','%d sections').format(secN))
+		].concat(ctx.files?ctx.files.files.map(function(file){
+			var state=self.ruleDrafts.get(file.name),c=RULE_COUNTS.get(file.name);
+			var n=state&&state.base!=null&&state.mtime===file.mtime&&state.size===file.size?countRules(state.original):
+				(c&&c.size===file.size&&c.mtime===file.mtime?c.n:null);
+			return [E('code',{},[RULES_DIR+file.name]),
+				file.loaded==null?badge('warning',_('Unknown')):file.loaded?badge('success',_('Active')):badge('warning',_('Not active')),
+				n==null?'-':N_(n,'%d rule','%d rules').format(n),fmtSize(file.size),fmtMtime(file.mtime)];
+		}):[]));
 	},
 
 	tabConfig:function(ctx){
@@ -1347,9 +1540,9 @@ return view.extend({
 		});
 	},
 
-	editorSect:function(id,path,text,st,clear,save){
+	editorSect:function(id,path,text,st,clear,save,attrs){
 		// As text, not innerHTML, which decodes &amp; and the like in the file.
-		var ta=E('textarea',{'id':id,'class':'cbi-input-textarea','style':'width:100%','rows':28,'spellcheck':'false','wrap':'off'},[text||'']);
+		var ta=E('textarea',{'id':id,'class':'cbi-input-textarea','style':'width:100%','rows':28,'spellcheck':'false','wrap':'off','aria-label':path},[text||'']);
 		ta.dataset.orig=text||'';
 		stampFile(ta,st);
 		return sect(path,[
@@ -1358,7 +1551,7 @@ return view.extend({
 				E('button',{'class':'cbi-button cbi-button-reset','click':clear},_('Clear')),' ',
 				E('button',{'class':'cbi-button cbi-button-apply','click':save},_('Save & Apply'))
 			])
-		]);
+		],attrs);
 	},
 
 	tabRules:function(ctx){
@@ -1369,9 +1562,9 @@ return view.extend({
 			qarType.appendChild(E('option',{'value':o[0]},[document.createTextNode(o[1])]));
 		});
 		var qarCls=E('select',{'class':'cbi-input-select','id':'qar-cls','aria-label':'dscp'},this.getClasses().map(function(c){return E('option',{'value':c.name},[clsOpt(c)]);}));
-		var qr=[['match',5,qarType],['',8,E('input',{'type':'text','class':'cbi-input-text','id':'qar-val','aria-label':_('value'),'placeholder':_('e.g. %s').format('4500')})],
-			['dscp',6,qarCls],['+',1,E('input',{'type':'checkbox','class':'cbi-input-checkbox','id':'qar-prio','aria-label':_('Only override the DSCP value if it is zero')})],
-			['',2,E('button',{'class':'cbi-button cbi-button-add','click':function(){return self.qarAdd();}},_('Add'))]];
+		var qr=[[_('match'),5,qarType],['',8,E('input',{'type':'text','class':'cbi-input-text','id':'qar-val','aria-label':_('value'),'placeholder':_('e.g. %s').format('4500')})],
+			['dscp',6,qarCls],['+',1,E('input',{'type':'checkbox','class':'cbi-input-checkbox','id':'qar-prio','aria-label':plusHelp(),'title':plusHelp()})],
+			['',2,E('button',{'id':'qos-rule-add','class':'cbi-button cbi-button-add','click':function(){return self.qarAdd();}},_('Add'))]];
 		// Two folds side by side in look: Quick Add writes the rules file, Dynamic
 		// Entries the running daemon; the line under each title says which.
 		section.appendChild(E('div',{'class':'qa'},[fold('qos-qa-rule',_('Quick Add'),[
@@ -1384,15 +1577,32 @@ return view.extend({
 				['<ipaddr>',_('IPv4 address, e.g. 1.1.1.1')],
 				['<ipv6addr>',_('IPv6 address, e.g. ff01::1')],
 				['dns:<pattern>',_('fnmatch() pattern supporting * and ? as wildcard characters')],
-				['dns:/<regex>',_('POSIX.2 extended regular expression for matching hostnames. Only works if dns lookups are passed to qosify via the add_dns_host ubus call.')],
-				['dns_c:...',_('Like dns:... but only matches cname entries')],
+				['dns:/<regex>',_('POSIX.2 extended regular expression for matching hostnames. For every dns: form qosify reads the DNS replies on the shaped device and the lookups dnsmasq reports; names resolved over DoH or DoT past the router are not seen.')],
+				['dns_c:...',_('Meant to match cname entries only; qosify up to 143d71d loads it like dns:...')],
 				['dns_q:...',_('Same as dns:... (accepted by qosify, but not in its README)')],
-				['+<dscp>',_('Only override the DSCP value if it is zero')]
+				['+<dscp>',plusHelp()]
 			]),
 			this.classRef('qos-cls-ru')])
 		],false),this.dynSect()]));
 		section.addEventListener('toggle',function(){self.fitEditor();},true);
-		section.appendChild(this.editorSect('qos-rules-ta',RULES_PATH,ctx.rulesText,ctx.rulesStat,function(){return self.clearRules();},function(){return self.saveRules();}));
+		var select=E('select',{'id':'qos-rule-file','class':'cbi-input-select','data-ro-ok':'1',
+			'change':function(){return self.selectRule(this.value);}},this.ruleOptions());
+		select.value=this.ruleName;
+		select.disabled=!this.ruleFiles||!this.ruleFiles.files.length;
+		var editor=this.editorSect('qos-rules-ta',_('Rules editor'),'',null,
+			function(){return self.clearRules();},function(){return self.saveRules();},{'class':'qos-box','id':'qos-ru-ed'});
+		var controls={select:select,info:E('div',{'id':'qos-rule-info','aria-live':'polite'}),
+			text:editor.querySelector('textarea'),buttons:Array.from(editor.querySelectorAll('button'))};
+		controls.buttons.push(section.querySelector('#qos-rule-add'));
+		this.ruleControls=controls;
+		controls.text.setAttribute('data-ro-ok','1');
+		controls.text.addEventListener('input',function(){self.updateRuleDraft(controls.text.value);});
+		controls.active=E('input',{'type':'checkbox','class':'cbi-input-checkbox','id':'qos-rule-active','checked':'checked','data-ro-ok':'1'});
+		var activeRow=E('div',{'class':'qos-ru-active'},[E('label',{'for':'qos-rule-active'},[controls.active,' ',
+			_('Make this the active rule set on Save & Apply (qosify then loads only this file)')])]);
+		editor.insertBefore(E('div',{'class':'qos-ru-head'},[valRow(_('Rules file'),select),activeRow,controls.info]),controls.text);
+		section.appendChild(editor);
+		this.renderRuleEditor(true);
 		return section;
 	},
 
@@ -1401,11 +1611,11 @@ return view.extend({
 	// a match from the files overrides it, and loses its timeout when they load again.
 	dynSect:function(){
 		var self=this,d=uci.sections('qosify','defaults')[0]||{};
-		var qr=[['match',4,E('select',{'class':'cbi-input-select','id':'qdy-type','aria-label':_('match')},DYN_KEYS.map(function(k){return E('option',{'value':k},k);}))],
+		var qr=[[_('match'),4,E('select',{'class':'cbi-input-select','id':'qdy-type','aria-label':_('match')},DYN_KEYS.map(function(k){return E('option',{'value':k},k);}))],
 			['',8,E('input',{'type':'text','class':'cbi-input-text','id':'qdy-val','aria-label':_('value'),'placeholder':_('e.g. %s').format('1.1.1.1')})],
 			['dscp',5,E('select',{'class':'cbi-input-select','id':'qdy-dscp','aria-label':'dscp'},this.getClasses().map(function(c){return c.name;}).concat(dscpList()).map(function(o){return E('option',{'value':o},[o]);}))],
-			['+',1,E('input',{'type':'checkbox','class':'cbi-input-checkbox','id':'qdy-prio','aria-label':_('Only override the DSCP value if it is zero')})],
-			['timeout',4,E('input',{'type':'number','min':'-1','max':INTMAX.timeout,'class':'cbi-input-text','id':'qdy-tmo','aria-label':'timeout','placeholder':d.timeout||'3600'})],
+			['+',1,E('input',{'type':'checkbox','class':'cbi-input-checkbox','id':'qdy-prio','aria-label':plusHelp(),'title':plusHelp()})],
+			[_('timeout'),4,E('input',{'type':'number','min':'-1','max':INTMAX.timeout,'class':'cbi-input-text','id':'qdy-tmo','aria-label':_('timeout'),'placeholder':d.timeout||'3600'})],
 			['',2,E('button',{'class':'cbi-button cbi-button-add','click':function(){return self.dynAdd();}},_('Add'))]];
 		var f=fold('qos-dyn-sect',_('Dynamic Entries'),[
 			sdesc(_('Added to the running qosify at once and not saved: a qosify restart drops it. A port or dns entry expires after its timeout (the defaults timeout when left empty); an address stays at least 300 s longer, and as long as it has traffic. One on a match from the rules file overrides that rule, and once the rules are loaded again it stays until you remove it.')),
@@ -1427,7 +1637,7 @@ return view.extend({
 		if(!c){notify(_('No classes defined. Add classes in the Config tab first.'),'danger');return;}
 		self.lock();
 		return callQosifyAdd.apply(null,[($('qdy-prio').checked?'+':'')+c,t?+t:undefined].concat(dynArgs(k,v))).then(function(){
-			$('qdy-val').value='';
+			if(trim($('qdy-val').value)===v)$('qdy-val').value='';
 			if(/_port$/.test(k)){
 				var q=v.split('-').map(dscpNum);
 				DYN_PORTS=new Set(DYN_PORTS);
@@ -1448,22 +1658,25 @@ return view.extend({
 	// One service list and one dump per tick, only while Rules and the fold are open.
 	refreshDyn:function(force){
 		var self=this,box=$('qos-dyn'),f=$('qos-dyn-sect');
-		if(!box||(!force&&(self.currentTab!=='ru'||(f&&!f.open)))||self._dy)return Promise.resolve();
-		self._dy=true;
-		return callServiceList('qosify').then(runSeen,function(){return null;}).then(function(run){
-			if(!run||!dumpFits())return [run,null];
+		if(!box||(!force&&(self.currentTab!=='ru'||(f&&!f.open)))||(self._dy&&!force))return Promise.resolve();
+		// A forced refresh (after an add or remove) waits for the one in flight and
+		// then runs again, so it never reads a dump taken before the change.
+		if(self._dy)return self._dy.then(function(){return self.refreshDyn(true);});
+		self._dy=callServiceList('qosify').then(runSeen,function(){return null;}).then(function(run){
+			if(!run||!dumpFits(self.ruleFiles))return [run,null];
 			return askDump().then(function(r){return [run,r];});
-		}).then(function(d){self.fillDyn(box,d[0],d[1]);}).finally(function(){self._dy=false;});
+		}).then(function(d){self.fillDyn(box,d[0],d[1]);}).finally(function(){self._dy=null;});
+		return self._dy;
 	},
 
 	// Rebuilt when the listing changes, otherwise only the timeouts are rewritten,
 	// so the scroll position and a pending click survive a tick.
 	fillDyn:function(box,run,r){
-		var self=this,cols=[['type',14],['match',38],['dscp',14],['timeout',14,1],['',10,1]],rows,sig;
+		var self=this,cols=[[_('type'),14],[_('match'),38],['dscp',14],[_('timeout'),14,1],['',10,1]],rows,sig;
 		if(!run||!r){
 			box.qosSig=null;
 			dom.content(box,emP(run==null?_('rpcd is not answering for qosify, so the service state is unknown.'):!run?_('qosify is not running. Start from the Overview tab.'):
-				!dumpFits()?_('Not listed: the rules cover too many ports for dump to answer.'):_('dump did not answer.')));
+				!dumpFits(self.ruleFiles)?_('Not listed: the rules cover too many ports for dump to answer.'):_('dump did not answer.')));
 			return;
 		}
 		rows=(r.entries||[]).filter(function(e){return e&&e.user&&DYN_ARG[e.type];})
@@ -1496,34 +1709,22 @@ return view.extend({
 
 	tabAdvanced:function(ctx){
 		var self=this;
-		function bkRow(i,path,fn,st){
-			return [E('code',{},path),E('span',{'id':'qos-bk-sz-'+i},st?fmtSize(st.size):'-'),
-				E('span',{'id':'qos-bk-mt-'+i},st?fmtMtime(st.mtime):'-'),self.dlBtn(path,fn)];
-		}
-		function reRow(path,id){
-			// The native picker ignores the theme, so it stays hidden behind a LuCI button.
-			var nm=E('span',{'class':'qos-up-name'},_('No file selected')),
-				fi=E('input',{'type':'file','id':id,'style':'display:none','change':function(){nm.textContent=fi.files[0]?fi.files[0].name:_('No file selected');}});
-			return [E('code',{},path),E('span',{},[fi,E('button',{'class':'cbi-button','click':function(){fi.click();}},_('Choose file…')),' ',nm])];
-		}
 		var box={'class':'qos-box'};
 		return E('div',{'id':'qos-ad'},[
-			sect(_('Backup'),[
-				sdesc(_('Download the current files from the router.')),
-				gridTable([_('File'),_('Size'),_('Modified'),_('Download')],[
-					bkRow(0,UCI_PATH,'qosify',ctx.cfgStat),
-					bkRow(1,RULES_PATH,'00-defaults.conf',ctx.rulesStat)
+			sect(_('Config and rules files'),[
+				sdesc(_('Make a rules file active, download, upload over or delete it. qosify loads the active rules file only; %s is the base set and cannot be deleted.').format(DEFAULT_RULES)),
+				E('div',{'id':'qos-ad-files'},[self.fileTable(ctx.files)]),
+				E('div',{'class':'cbi-page-actions'},[
+					self.newRuleButton(),' ',
+					E('button',{'class':'cbi-button cbi-button-apply','id':'qos-ad-apply','disabled':'','title':_('Pick a file with Upload first'),'click':function(){return self.applyStaged();}},_('Upload & Apply')),' ',
+					E('button',{'class':'cbi-button','data-ro-ok':'1','click':function(){
+						var button=this;
+						button.disabled=true;
+						return self.downloadBackup().finally(function(){button.disabled=false;});
+					}},_('Download all configs (.zip)')),' ',
+					self.restoreButton()
 				])
 			],{'class':'qos-box','id':'qos-ad-bk'}),
-			sect(_('Restore'),[
-				sdesc(_('The selected files replace the ones on the router and qosify is reloaded.')),
-				gridTable([_('File'),_('Upload')],[
-					reRow(UCI_PATH,'qos-up-cfg'),
-					reRow(RULES_PATH,'qos-up-rules')
-				]),
-				E('div',{'class':'cbi-page-actions'},
-					E('button',{'class':'cbi-button cbi-button-apply','click':function(){return self.uploadFiles();}},_('Upload & Apply')))
-			],box),
 			sect(_('Maintenance'),[
 				sdesc(_('Re-runs the daemon\'s own device pass.')),
 				gridTable([_('Action'),_('Description')],[
@@ -1533,7 +1734,7 @@ return view.extend({
 					E('button',{'class':'cbi-button cbi-button-action','id':'qos-btn-chkdev','click':function(){return self.checkDevices();}},_('Check Devices')))
 			],box),
 			sect(_('Defaults'),[
-				sdesc(_('Restore qosify defaults. Shaping is left disabled.')),
+				sdesc(_('Restore qosify defaults and make %s the only active rules file. Other rules files stay on disk. Shaping is left disabled.').format(DEFAULT_RULES)),
 				gridTable([_('File'),_('Replaced with')],[
 					[E('code',{},UCI_PATH),_('qosify package template')],
 					[E('code',{},RULES_PATH),_('qosify package template')]
@@ -1544,32 +1745,392 @@ return view.extend({
 		]);
 	},
 
-	updateFiles:function(ctx){
-		[ctx.cfgStat,ctx.rulesStat].forEach(function(st,i){
-			var z=$('qos-bk-sz-'+i),m=$('qos-bk-mt-'+i);
-			if(z)z.textContent=st?fmtSize(st.size):'-';
-			if(m)m.textContent=st?fmtMtime(st.mtime):'-';
+	useRuleFile:function(name){
+		var self=this;
+		self.lock();
+		busyModal(_('Saving'),[E('p',{},_('Switching the active rule set and reloading qosify...'))]);
+		var written=false;
+		return self.activateRules(name).then(function(){
+			written=true;
+			return self.applyIfUp();
+		}).then(function(){
+			notify(_('%s is now the active rule set.').format(name),'info');
+		}).catch(function(e){
+			notify(written||e.written?_('%s was saved, but qosify could not apply it: %s').format(UCI_PATH,e):_('Could not switch rule set: %s').format(e),'danger');
+		}).then(function(){return self.refreshOverview();}).finally(function(){busyDone();self.unlock();});
+	},
+
+	// The default file is never deleted, so deleting the only active file falls back
+	// to it first and qosify is never left pointing at nothing.
+	deleteRuleFile:function(name){
+		var self=this;
+		return confirmDialog(_('Delete rules file'),
+			_('%s is deleted from the router and cannot be restored. Download it first if you need a copy.').format(RULES_DIR+name),
+			_('Delete'),true).then(function(go){
+			if(!go)return null;
+			var on=true,written=false;
+			self.lock();
+			busyModal(_('Deleting'),[E('p',{},[_('Deleting %s and reloading qosify...').format(name)])]);
+			// Read now: the Advanced tab is not polled, so the list on screen can be old.
+			return listConfigs().then(function(index){
+				var a=activeRuleNames(index);
+				on=!a||a.indexOf(name)>=0;
+				return a&&a.length===1&&on?self.activateRules(DEFAULT_RULES):null;
+			}).then(function(){
+				return callFileDelete(name);
+			}).then(function(){
+				written=true;
+				self.ruleDrafts.delete(name);
+				RULE_COUNTS.delete(name);
+				// Not for a file qosify does not load.
+				if(on)return self.applyIfUp();
+			}).then(function(){
+				notify(_('%s deleted.').format(name),'info');
+			}).catch(function(e){
+				notify(written?_('%s was deleted, but qosify could not apply it: %s').format(name,e):_('Could not delete %s: %s').format(name,e.written?_('%s was saved, but qosify could not apply it: %s').format(UCI_PATH,e):e),'danger');
+			}).then(function(){return self.refreshOverview();}).finally(function(){busyDone();self.unlock();});
 		});
 	},
 
-	dlBtn:function(path,fn){
-		return E('button',{'class':'cbi-button cbi-button-action','data-ro-ok':'1','click':function(){
-			return fs.read(path).then(function(content){
-				var b=new Blob([content||''],{type:'application/octet-stream'});
-				var url=URL.createObjectURL(b);
-				var a=E('a',{'href':url,'download':fn,'style':'display:none'});
-				document.body.appendChild(a);
-				a.click();
-				setTimeout(function(){
-					URL.revokeObjectURL(url);
-					if(a.parentNode)a.parentNode.removeChild(a);
-				},2000);
+	fileTable:function(index){
+		var self=this,act=activeRuleNames(index)||[],known=activeRuleNames(index)!=null;
+		function btn(label,cls,off,fn,lbl){
+			var tip=lbl?lbl:null;
+			return E('button',{'class':'cbi-button '+cls+' qos-fbtn','disabled':off||self.readonly?'':null,'title':tip,'aria-label':tip,'click':fn},label);
+		}
+		function row(name,path,status,entries,st,rules){
+			// Make active leaves this file as the only one, so it stays on offer while several are loaded.
+			var on=rules&&act.length===1&&act[0]===name;
+			var canUp=name==='qosify'||name===DEFAULT_RULES||RULE_SLOT.test(name);
+			var fi=E('input',{'type':'file','style':'display:none','change':function(){
+				var f=fi.files[0];
+				fi.value='';
+				if(f)self.stageFile(name,f);
+			}});
+			var picked=self.staged.get(name);
+			if(picked)status=E('span',{},[status,' ',E('em',{'title':picked.name},[_('→ %s').format(picked.name)]),' ',
+				E('button',{'class':'cbi-button qos-fclr','title':_('Remove this file from the upload'),'aria-label':_('Remove this file from the upload'),'click':function(){self.stageFile(name,null);}},'×')]);
+			return [E('code',{},[path]),status,entries,st?fmtSize(st.size):'-',st?fmtMtime(st.mtime):'-',
+				E('span',{'class':'qos-facts'},[
+					// Only a rules file in /etc/qosify can be active; the config row keeps an
+					// empty slot so the other buttons stay in their columns.
+					rules?btn(on?_('Active'):_('Make active'),'cbi-button-action'+(on?' qos-fon':''),on||!known||!rulePattern(name),function(){return self.useRuleFile(name);},on?_('%s is the active rules file').format(name):_('Make %s active').format(name)):
+						E('span',{'class':'qos-fbtn qos-fgap','aria-hidden':'true'}),
+					self.dlBtn(name),
+					fi,btn(_('Upload'),'',!canUp,function(){fi.click();},_('Upload over %s').format(name==='qosify'?UCI_PATH:name)),
+					btn(_('Delete'),'cbi-button-negative',!rules||name===DEFAULT_RULES,function(){return self.deleteRuleFile(name);},name===DEFAULT_RULES?_('%s is the base set and cannot be deleted').format(name):_('Delete %s').format(name))
+				])];
+		}
+		if(index)self.staged.forEach(function(f,name){
+			if(name!=='qosify'&&!index.files.some(function(x){return x.name===name;}))self.staged.delete(name);
+		});
+		var secN=cfgCount(),rows=[row('qosify',UCI_PATH,index&&index.config?(secN?badge('success',_('Valid')):badge('warning',_('Found (empty or invalid)'))):index?badge('danger',_('Missing')):badge('warning',_('Unknown')),
+			N_(secN,'%d section','%d sections').format(secN),index&&index.config,false)];
+		if(index)index.files.forEach(function(file){
+			var c=RULE_COUNTS.get(file.name),n=c&&c.size===file.size&&c.mtime===file.mtime?c.n:null;
+			rows.push(row(file.name,RULES_DIR+file.name,!known?badge('warning',_('Unknown')):act.indexOf(file.name)>=0?badge('success',_('Active')):badge('warning',_('Not active')),
+				n==null?'-':N_(n,'%d rule','%d rules').format(n),file,true));
+		});
+		return gridTable([_('File'),_('Status'),_('Entries'),_('Size'),_('Modified'),_('Actions')],rows);
+	},
+
+	// Files picked per row wait here, so the config and a rules file can go up together.
+	staged:new Map(),
+
+	stagedUi:function(){
+		var b=$('qos-ad-apply'),n=this.staged.size;
+		if(!b)return;
+		b.disabled=this.readonly||!n;
+		dom.content(b,n?_('Upload & Apply (%d)').format(n):_('Upload & Apply'));
+	},
+
+	stageFile:function(name,f){
+		if(f)this.staged.set(name,f);else this.staged.delete(name);
+		var files=$('qos-ad-files');
+		if(files)dom.content(files,this.fileTable(this.ruleFiles));
+		this.stagedUi();
+	},
+
+	// The config goes first, so ruleWarn() sees the uploaded classes. Every file is read
+	// and checked before anything is written, and qosify reloads once at the end.
+	applyStaged:function(){
+		var self=this,items=Array.from(self.staged.entries());
+		if(!items.length)return null;
+		items.sort(function(a,b){return (a[0]==='qosify'?0:1)-(b[0]==='qosify'?0:1);});
+		var dirty=items.some(function(it){var d=self.ruleDrafts.get(it[0]);return d&&d.text!==d.original;});
+		return confirmDialog(_('Upload files'),
+			items.map(function(it){return configPath(it[0])+' ← '+it[1].name;}).join('; ')+'. '+
+			_('These files on the router are replaced and qosify is reloaded. Download a copy first if you need one.')+
+			(dirty?' '+_('Unsaved changes to a file in the Rules editor are discarded.'):''),
+			_('Upload and apply'),true).then(function(go){
+			if(!go)return null;
+			self.lock();
+			busyModal(_('Uploading'),[E('p',{},_('Reading and validating files...'))]);
+			var data={};
+			return Promise.all(items.map(function(it){
+				return readUpload(it[1]).then(function(d){
+					var e=it[0]==='qosify'?validateUci(d):validateRules(d);
+					if(e)throw new Error(configPath(it[0])+': '+e);
+					data[it[0]]=d;
+				});
+			})).then(function(){
+				return self.writeFiles(items.map(function(it){return [it[0],data[it[0]]];}));
+			}).then(function(warns){
+				self.staged.clear();
+				notify((warns.applied?_('%s uploaded, qosify reloaded.'):_('%s uploaded.')).format(items.map(function(it){return configPath(it[0]);}).join(' & ')),'info');
+				warns.forEach(function(t){notify(t,'warning');});
 			}).catch(function(e){
-				notify(_('Could not read %s: %s').format(path,e),'danger');
+				if(e.saved&&e.saved.length===items.length)self.staged.clear();
+				notify(e.saved?e.message:_('Upload failed: %s').format(e),'danger');
+			}).then(function(){
+				return self.refreshAll();
+			}).finally(function(){busyDone();self.unlock();self.stagedUi();});
+		});
+	},
+
+	// Writes checked [name,text] pairs, the config first, and reloads qosify once.
+	// Resolves with the rule warnings to show, with .applied set when qosify was reloaded.
+	// An error after the first write has the written names in .saved and in its message.
+	writeFiles:function(list){
+		var self=this,warns=[],done=[],config=false;
+		return list.reduce(function(p,it){
+			return p.then(function(){
+				var name=it[0],d=it[1];
+				if(name==='qosify'){
+					config=true;
+					// Reverted after the write: uci cannot load, or revert, a broken or missing file.
+					return restoreConfig('qosify',d).then(function(){
+						done.push(name);
+						return callUciRevert('qosify');
+					}).then(function(){
+						return reloadUci();
+					});
+				}
+				ruleWarn(d,self.getClasses().map(function(c){return c.name;})).forEach(function(t){warns.push(t);});
+				return restoreConfig(name,d).then(function(){
+					done.push(name);
+					self.ruleDrafts.delete(name);
+					RULE_COUNTS.delete(name);
+				});
+			});
+		},Promise.resolve()).then(function(){
+			// The default rule set uploaded on its own replaces the active set, as Reset does.
+			if(list.length===1&&list[0][0]===DEFAULT_RULES)return self.activateRules(DEFAULT_RULES,true);
+		}).then(function(){
+			// Read after the writes: a glob in list defaults can match a new file as well.
+			// With the list unknown, qosify is reloaded.
+			return config?null:listConfigs().catch(function(){return null;});
+		}).then(function(index){
+			var a=activeRuleNames(index);
+			if(!a||list.some(function(it){return a.indexOf(it[0])>=0;}))
+				return self.applyService().then(function(){warns.applied=true;});
+		}).then(function(){return warns;}).catch(function(e){
+			if(!done.length)throw e;
+			var msg=done.length<list.length?_('%s was saved but the rest was not, and qosify was not reloaded: %s'):_('%s was saved, but qosify could not apply it: %s');
+			throw Object.assign(new Error(msg.format(done.map(configPath).join(', '),e.message||e),{cause:e}),{saved:done});
+		});
+	},
+
+	// A backup .zip holds etc/config/qosify and etc/qosify/*.conf, maybe under a
+	// folder when it was zipped again. Only the files Upload & Apply takes are used,
+	// each checked the same way; nothing is written unless every one passes.
+	restoreButton:function(){
+		var self=this;
+		var fi=E('input',{'type':'file','accept':'.zip,application/zip','style':'display:none','change':function(){
+			var f=fi.files[0];
+			fi.value='';
+			if(f)return self.restoreBackup(f);
+		}});
+		return E('span',{},[fi,E('button',{'class':'cbi-button','disabled':this.readonly?'':null,'click':function(){fi.click();}},
+			_('Restore from .zip…'))]);
+	},
+
+	restoreBackup:async function(f){
+		var list=[],skipped=[];
+		try{
+			if(f.size>1048576)throw new Error(_('File too large (max 1MB)'));
+			var decoder=new TextDecoder('utf-8',{fatal:true}),seen={};
+			var entries=await zip.read(await f.arrayBuffer(),64,MAX_FILE,restoreName);
+			entries.forEach(function(e){
+				var name=restoreName(e.path);
+				if(!name){skipped.push(e.path);return;}
+				if(seen[name])throw new Error(_('%s is in the ZIP more than once.').format(configPath(name)));
+				seen[name]=true;
+				var d;
+				try{d=decoder.decode(e.bytes).replace(/\r\n/g,'\n');}
+				catch(err){throw new Error(_('%s: %s').format(configPath(name),_('Binary content rejected')),{cause:err});}
+				// A rules file can be saved empty in the editor, so a backup can hold one.
+				if(!d.length&&name==='qosify')throw new Error(_('%s: %s').format(configPath(name),_('Empty file')));
+				var v=name==='qosify'?validateUci(d):validateRules(d);
+				if(v)throw new Error(configPath(name)+': '+v);
+				list.push([name,d]);
+			});
+			if(!list.length)throw new Error(_('The ZIP holds no qosify config or rules files.'));
+		}
+		catch(e){
+			notify(_('Restore failed: %s').format(e.message||e),'danger');
+			return;
+		}
+		var self=this;
+		list.sort(function(a,b){return (a[0]==='qosify'?0:1)-(b[0]==='qosify'?0:1);});
+		var paths=list.map(function(it){return configPath(it[0]);}).join(', ');
+		var dirty=list.some(function(it){var d=self.ruleDrafts.get(it[0]);return d&&d.text!==d.original;});
+		var go=await confirmDialog(_('Restore from .zip'),
+			_('From %s: %s.').format(f.name,paths)+' '+
+			_('These files on the router are replaced and qosify is reloaded. Other rules files are kept. Download a copy first if you need one.')+
+			(skipped.length?' '+_('Left out of the restore: %s').format(skipped.join(', '))+'.':'')+
+			(dirty?' '+_('Unsaved changes to a file in the Rules editor are discarded.'):''),
+			_('Restore and apply'),true);
+		if(!go)return;
+		self.lock();
+		busyModal(_('Restoring'),[E('p',{},_('Writing files and reloading qosify...'))]);
+		try{
+			var warns=await self.writeFiles(list);
+			notify((warns.applied?_('%s restored, qosify reloaded.'):_('%s restored.')).format(paths),'info');
+			if(skipped.length)notify(_('Left out of the restore: %s').format(skipped.join(', ')),'warning');
+			warns.forEach(function(t){notify(t,'warning');});
+		}
+		catch(e){
+			notify(e.saved?e.message:_('Restore failed: %s').format(e.message||e),'danger');
+		}
+		try{
+			await self.refreshAll();
+			// The restored config can name a rules file that was left out.
+			var act=activeRuleNames(self.ruleFiles);
+			if(skipped.length&&act&&!act.length)notify(_('No rules file in /etc/qosify is active. Use Make active to load one.'),'warning');
+		}
+		finally{busyDone();self.unlock();}
+	},
+
+	freeSlots:function(){
+		var used=(this.ruleFiles?this.ruleFiles.files:[]).map(function(x){return x.name.slice(0,3);});
+		return ['01','02','03','04','05'].filter(function(n){return used.indexOf(n+'-')<0;});
+	},
+
+	// A new rules file takes a free slot 01 to 05, so it sorts after 00-defaults.conf.
+	newRuleButton:function(){
+		var self=this;
+		var fi=E('input',{'type':'file','style':'display:none','change':function(){
+			var f=fi.files[0];
+			fi.value='';
+			if(f)self.newRuleDialog(f);
+		}});
+		return E('span',{},[fi,E('button',{'class':'cbi-button','disabled':this.readonly?'':null,'click':function(){
+			if(!self.freeSlots().length){
+				notify(_('All five extra rules slots (01 to 05) are in use. Delete a file first.'),'warning');
+				return;
+			}
+			fi.click();
+		}},_('Upload new rules file…'))]);
+	},
+
+	newRuleDialog:function(f){
+		var self=this;
+		var base=f.name.replace(/^\d+-/,'').replace(/\.conf$/i,'').replace(/[^A-Za-z0-9._+ -]/g,'-')||'rules';
+		var slot=E('select',{'class':'cbi-input-select','id':'qos-new-slot'},self.freeSlots().map(function(n){return E('option',{'value':n},n);}));
+		var nm=E('input',{'type':'text','class':'cbi-input-text','id':'qos-new-name','value':base});
+		ui.showModal(_('Upload new rules file'),[
+			E('p',{},_('Saved in /etc/qosify as NN-name.conf. Files load in number order, after %s.').format(DEFAULT_RULES)),
+			E('div',{'class':'cbi-value'},[E('label',{'class':'cbi-value-title','for':'qos-new-slot'},_('Slot')),slot]),
+			E('div',{'class':'cbi-value'},[E('label',{'class':'cbi-value-title','for':'qos-new-name'},_('Name')),nm]),
+			E('div',{'class':'right'},[
+				E('button',{'class':'cbi-button','click':function(){ui.hideModal();}},_('Cancel')),' ',
+				E('button',{'class':'cbi-button cbi-button-action','click':function(){
+					var name=slot.value+'-'+trim(nm.value)+'.conf';
+					if(!RULE_SLOT.test(name)){notify(_('Use only letters, digits, space and . _ + - in the name.'),'danger');return;}
+					ui.hideModal();
+					return self.createRule(name,f);
+				}},_('Upload'))
+			])
+		]);
+	},
+
+	createRule:function(name,f){
+		var self=this;
+		self.lock();
+		busyModal(_('Uploading'),[E('p',{},[_('Reading and validating %s...').format(f.name)])]);
+		var warns=[],on=false,written=false;
+		return readUpload(f).then(function(d){
+			var e=validateRules(d);
+			if(e)throw new Error(e);
+			ruleWarn(d,self.getClasses().map(function(c){return c.name;})).forEach(function(t){warns.push(t);});
+			// The free slots can be out of date, and restore replaces a file of that name.
+			return listConfigs().then(function(index){
+				if(index.files.some(function(x){return x.name===name;}))throw new Error(_('%s already exists.').format(RULES_DIR+name));
+				return restoreConfig(name,d);
+			});
+		}).then(function(){
+			written=true;
+			return listConfigs();
+		}).then(function(index){
+			// The stock list defaults /etc/qosify/*.conf matches the new file as well.
+			var a=activeRuleNames(index);
+			on=a?a.indexOf(name)>=0:null;
+			return on?self.applyIfUp():null;
+		}).then(function(sent){
+			notify((sent?_('%s uploaded, qosify reloaded.'):on===false?_('%s uploaded. It is not active yet: use Make active to load it.'):_('%s uploaded.')).format(RULES_DIR+name),'info');
+			warns.forEach(function(t){notify(t,'warning');});
+		}).catch(function(e){
+			notify(written?_('%s was saved, but qosify could not apply it: %s').format(RULES_DIR+name,e):_('Upload failed: %s').format(e),'danger');
+		}).then(function(){return self.refreshAll();}).finally(function(){busyDone();self.unlock();});
+	},
+
+	downloadBlob:function(b,name){
+		var url=URL.createObjectURL(b);
+		var a=E('a',{'href':url,'download':name,'style':'display:none'});
+		document.body.appendChild(a);
+		a.click();
+		setTimeout(function(){
+			URL.revokeObjectURL(url);
+			a.remove();
+		},2000);
+	},
+
+	dlBtn:function(name){
+		var self=this;
+		var tip=_('Download %s').format(name==='qosify'?UCI_PATH:name);
+		return E('button',{'class':'cbi-button cbi-button-action','data-ro-ok':'1','title':tip,'aria-label':tip,'click':function(){
+			return readConfig(name).then(function(file){
+				self.downloadBlob(new Blob([configBytes(file.data)],{type:'application/octet-stream'}),name);
+			}).catch(function(e){
+				notify(_('Could not read %s: %s').format(configPath(name),e),'danger');
 			});
 		}},_('Download'));
 	},
 
+	downloadBackup:async function(){
+		try{
+			var first=await listConfigs(),files=[];
+			var names=['qosify'].concat(first.files.map(function(f){return f.name;}));
+			for(var i=0;i<names.length;i++){
+				var name=names[i],path=configPath(name);
+				// ZIP tools on Windows can interpret backslashes as path separators.
+				if(name.indexOf('\\')>=0)
+					throw new Error(_('The file name %s cannot be stored safely in ZIP.').format(name));
+				try{
+					var file=await readConfig(name);
+					files.push({path:path.slice(1),bytes:configBytes(file.data)});
+				}
+				catch(e){
+					throw new Error(_('Could not read %s. Try downloading again.').format(path), { cause: e });
+				}
+			}
+			var last=await listConfigs();
+			var lastNames=last.files.map(function(f){return f.name;});
+			var missing=names.slice(1).find(function(n){return lastNames.indexOf(n)<0;});
+			if(missing||!last.config)
+				throw new Error(_('Could not read %s. Try downloading again.').format(configPath(missing||'qosify')));
+			if(lastNames.length!==first.files.length)
+				throw new Error(_('The rules file list changed. Try downloading again.'));
+
+			var now=new Date();
+			function pad(n){return String(n).padStart(2,'0');}
+			var label=[now.getFullYear(),pad(now.getMonth()+1),pad(now.getDate())].join('-')+'_'
+				+[pad(now.getHours()),pad(now.getMinutes()),pad(now.getSeconds())].join('-');
+			this.downloadBlob(zip.create(files,now),'qosify-backup-'+label+'.zip');
+		}
+		catch(e){notify(_('Backup failed: %s').format(e.message||e),'danger');}
+	},
 
 	tabStatus:function(ctx){
 		var section=E('div',{'id':'qos-st'});
@@ -1673,8 +2234,8 @@ return view.extend({
 	// padded by the scrollbar width so the columns line up.
 	mapNodes:function(rows){
 		var cells=this._mapCells=[],wcol=rows.some(function(r){return r.timeout!=null;}),
-			cols=[['dns',30],['dscp',12],['file / user',10],['',15],['hits / packets / bytes',28,1]];
-		if(wcol)cols.push(['timeout',12,1]);
+			cols=[['dns',30],['dscp',12],[_('file / user'),10],['',15],[_('hits / packets / bytes'),28,1]];
+		if(wcol)cols.push([_('timeout'),12,1]);
 		var trs=rows.slice(0,MAP_ROWS).map(function(r){
 			var src=[],a=String(r.addr!=null?r.addr:'-'),c={f:E('div'),t:E('td',{'class':'td qn'}),w:wcol?E('td',{'class':'td qn'}):null};
 			if(r.file)src.push('file');
@@ -1713,12 +2274,14 @@ return view.extend({
 	// rather than a quiet period: 25.12 and 24.10 (1501e09) have none, so dump is
 	// not called and DNS Entries stays hidden, and it shows by itself on any build
 	// that gains the table. fillMap() skips the rebuild while its signature is
-	// unchanged, so the one-entry-per-port dump costs a compare, not a redraw.
-	refreshCounters:function(){
+	// unchanged, so the one-entry-per-port dump costs a compare, not a redraw. Past
+	// DUMP_PORTS dump is not called, and the dns table lists the rules with traffic.
+	refreshCounters:function(force){
 		var self=this;
-		if(self.currentTab!=='cn'||self._cn)return Promise.resolve();
-		self._cn=true;
-		return Promise.all([
+		if(self.currentTab!=='cn'||(self._cn&&!force))return Promise.resolve();
+		// As in refreshDyn(), a forced refresh runs again after the one in flight.
+		if(self._cn)return self._cn.then(function(){return self.refreshCounters(true);});
+		self._cn=Promise.all([
 			callServiceList('qosify').catch(function(){return null;}),
 			callQosifyStats().catch(function(){return null;})
 		]).then(function(d){
@@ -1727,15 +2290,16 @@ return view.extend({
 			if(ctx.stats)self._cnDns=ctx.stats.dns!=null;
 			nqbSeen(ctx.stats);
 			self.fillCounters(ctx);
-			return Promise.all([self._cnDns&&dumpFits()?askDump():null,ctx.running,
+			return Promise.all([self._cnDns&&dumpFits(self.ruleFiles)?askDump():null,ctx.running,
 				ctx.running&&!self.readonly?L.resolveDefault(fs.exec('/usr/sbin/qosify-status',[]),null):null]);
 		}).then(function(r){
 			self.fillTins(r[1],r[2]);
 			var dns=self._cnStats&&self._cnStats.dns;
-			if(!r[0]&&dns&&!dumpFits())
+			if(!r[0]&&dns&&!dumpFits(self.ruleFiles))
 				r[0]={entries:Object.keys(dns).map(function(k){return {type:'dns',addr:k,dscp:dns[k].dscp};})};
-			self.fillMap(r[0],dns);
-		}).finally(function(){self._cn=false;});
+			self.fillMap(r[0],dns,r[1]);
+		}).finally(function(){self._cn=null;});
+		return self._cn;
 	},
 
 	// The measure picks bytes or packets for the donuts, bars and shares; the
@@ -1761,7 +2325,7 @@ return view.extend({
 	redrawCounters:function(){
 		this.drawBars();
 		this.drawTins();
-		if(this._cnDns)this.fillMap(this._mapDump,this._cnStats&&this._cnStats.dns);
+		if(this._cnDns&&this._mapDump)this.fillMap(this._mapDump,this._cnStats&&this._cnStats.dns);
 	},
 
 	// get_stats with reset zeroes the counters it reports: the classes, and on
@@ -1774,7 +2338,7 @@ return view.extend({
 			self.lock();
 			return callQosifyStatsReset(true).then(function(){
 				notify(_('Counters reset.'),'info');
-			},function(e){notify(_('Reset failed: %s').format(e),'danger');}).finally(function(){self.unlock();return self.refreshCounters();});
+			},function(e){notify(_('Reset failed: %s').format(e),'danger');}).finally(function(){self.unlock();return self.refreshCounters(true);});
 		});
 	},
 
@@ -1809,7 +2373,7 @@ return view.extend({
 		}
 		return m;
 	},
-	// Cumulative totals since the last reload, EF first and bulk last.
+	// Cumulative totals since the config was last applied, EF first and bulk last.
 	// Grouped and coloured by the tin the class's egress codepoint lands in under
 	// mode, highest priority tin first as the donut tables are, then by codepoint within
 	// a tin. With no single mode to fold by, codepoint order and a colour per name.
@@ -1942,20 +2506,20 @@ return view.extend({
 		if(!c||c.sig!==sig){
 			var cols=[[head,20]];
 			if(dcol)cols.push(['dscp',10]);
-			cols.push(['',34],['packets',13,1]);
-			if(bcol)cols.push(['bytes',13,1]);
+			cols.push(['',34],[_('packets'),13,1]);
+			if(bcol)cols.push([_('bytes'),13,1]);
 			cols.push([_('share'),9,1]);
 			c=box.qosChart={sig:sig,rows:[]};
 			var trs=rows.map(function(){
-				var o={name:td(0,head),dscp:dcol?td(0,'dscp'):null,fill:E('div'),pkt:td(1,'packets'),
-					bytes:bcol?td(1,'bytes'):null,share:td(1,_('share'))};
+				var o={name:td(0,head),dscp:dcol?td(0,'dscp'):null,fill:E('div'),pkt:td(1,_('packets')),
+					bytes:bcol?td(1,_('bytes')):null,share:td(1,_('share'))};
 				o.tr=E('tr',{'class':'tr'},[o.name,o.dscp||'',
 					E('td',{'class':'td'},E('div',{'class':'cbi-progressbar'},o.fill)),
 					o.pkt,o.bytes||'',o.share]);
 				c.rows.push(o);
 				return o.tr;
 			});
-			c.tot={pkt:td(1,'packets'),bytes:bcol?td(1,'bytes'):null};
+			c.tot={pkt:td(1,_('packets')),bytes:bcol?td(1,_('bytes')):null};
 			trs.push(E('tr',{'class':'tr qt'},[E('td',{'class':'td left'},_('total')),dcol?E('td',{'class':'td'}):'',E('td',{'class':'td'}),
 				c.tot.pkt,c.tot.bytes||'',E('td',{'class':'td qn'},'100%')]));
 			dom.content(box,E('div',{'class':'qbox'},[colHead(cols),colTable(cols,trs)]));
@@ -2003,8 +2567,8 @@ return view.extend({
 		});
 		sig=['tin',mode,rows.unit].concat(grp.map(function(g){return g.tin+':'+names(g.rows);})).join('\n');
 		if(!c||c.sig!==sig){
-			var trs=[E('tr',{'class':'tr table-titles'},[E('th',{'class':'th left'},'tin / class'),E('th',{'class':'th qos-bar'}),
-				E('th',{'class':'th qn'},rows.unit),E('th',{'class':'th qn'},_('share'))])];
+			var trs=[E('tr',{'class':'tr table-titles'},[E('th',{'class':'th left'},_('tin / class')),E('th',{'class':'th qos-bar'}),
+				E('th',{'class':'th qn'},unitLabel(rows.unit)),E('th',{'class':'th qn'},_('share'))])];
 			c=box.qosChart={sig:sig,grp:[]};
 			grp.forEach(function(g){
 				var o={val:E('td',{'class':'td qn'}),share:E('td',{'class':'td qn'}),cls:[]};
@@ -2043,7 +2607,7 @@ return view.extend({
 		if(st){
 			rows=this.classTotals(st,mode);
 			if(MODES.indexOf(mode)>=0)this.drawGroups(box,rows,mode);
-			else this.drawChart(box,rows,_('No per-class counters.'),'class');
+			else this.drawChart(box,rows,_('No per-class counters.'),_('class'));
 		}
 		else{box.qosChart=null;dom.content(box,'');}
 		// 1501e09 (24.10, 25.12) counts packets only per class, so with Bytes picked
@@ -2095,7 +2659,7 @@ return view.extend({
 	tinBox:function(rows,named){
 		var svg=svgE('svg',{'viewBox':'0 0 120 120','aria-hidden':'true'}),
 			o={arcs:[],cells:[],tot:E('strong'),unit:E('small'),th:E('th',{'class':'th qn'}),tv:E('td',{'class':'td qn'}),td:E('td',{'class':'td qn'})},
-			cols=[['tin',34],['',24],[_('share'),16],['drops',20]],trs=[],el;
+			cols=[[_('tin'),34],['',24],[_('share'),16],[_('drops'),20]],trs=[],el;
 		svg.appendChild(svgE('circle',{'class':'qos-ring','cx':60,'cy':60,'r':44}));
 		rows.forEach(function(r){
 			var a=svgE('circle',{'cx':60,'cy':60,'r':44,'transform':'rotate(-90 60 60)'}),
@@ -2110,7 +2674,7 @@ return view.extend({
 		trs.push(E('tr',{'class':'tr qt'},[E('td',{'class':'td left'},_('total')),o.tv,E('td',{'class':'td qn'},'100%'),o.td]));
 		el=E('div',{'class':'qbox'},[
 			E('div',{'class':'qhead qos-tin-head'},[E('div',{},[rows.dir==='egress'?_('Upload (egress)'):_('Download (ingress)'),named?' · '+rows.mode:'']),
-				colTable(cols,E('tr',{'class':'tr table-titles'},[E('th',{'class':'th left'},'tin'),o.th,E('th',{'class':'th qn'},_('share')),E('th',{'class':'th qn'},'drops')]))]),
+				colTable(cols,E('tr',{'class':'tr table-titles'},[E('th',{'class':'th left'},_('tin')),o.th,E('th',{'class':'th qn'},_('share')),E('th',{'class':'th qn'},_('drops'))]))]),
 			E('div',{'class':'qos-tin-body'},[E('div',{'class':'qos-donut'},[svg,E('div',{},[o.tot,o.unit])]),colTable(cols,trs)])]);
 		el.qosTin=o;
 		return el;
@@ -2133,14 +2697,15 @@ return view.extend({
 			if(c.tr.title!==tip)c.tr.title=tip;
 		});
 		set(o.tot,fig(tot));
-		set(o.unit,rows.unit);
-		set(o.th,rows.unit);
+		set(o.unit,unitLabel(rows.unit));
+		set(o.th,unitLabel(rows.unit));
 		set(o.tv,fig(tot));
 		set(o.td,rows.some(function(r){return r.drops!=null;})?num(rows.reduce(function(t,r){return t+(r.drops||0);},0)):'-');
 	},
 
-	// Nothing here survives the daemon: get_stats counts since the last reload and
-	// the tin figures come from qdiscs a stop removes. So a stopped qosify clears
+	// Nothing here survives the daemon: get_stats counts since the config was last
+	// applied (DSCP and DNS: since the start) and the tin figures come from qdiscs a
+	// stop removes. So a stopped qosify clears
 	// the charts and drops every box but the notice, as the Status tab does, rather
 	// than leaving the last poll's numbers on screen looking live. _cnDns is reset
 	// with it, or DNS Entries would keep a stale listing until stats return.
@@ -2164,8 +2729,11 @@ return view.extend({
 
 	// Rebuilt only when the listing's shape or order changes; otherwise only the
 	// figures, bars and footer are rewritten. The dump is kept for a new measure.
-	fillMap:function(r,dns){
+	fillMap:function(r,dns,running){
 		var box=$('qos-cn-map'),lg=$('qos-cn-map-sect-title'),sc=$('qos-cn-map-sect');
+		// A dump that did not answer while qosify runs keeps the table on screen
+		// instead of replacing it with "No DNS entries.".
+		if(r==null&&running&&this._mapSig&&this._mapDump)return;
 		this._mapDump=r;
 		if(sc)sc.style.display=this._cnDns?'':'none';
 		if(!box||!this._cnDns)return;
@@ -2173,7 +2741,7 @@ return view.extend({
 		if(!rows.length){
 			this._mapSig=this._mapCells=null;
 			if(lg)lg.textContent=_('DNS Entries');
-			t=dumpFits()?_('No DNS entries.'):_('No DNS traffic yet.');
+			t=!r?_('dump did not answer.'):dumpFits(this.ruleFiles)?_('No DNS entries.'):_('No DNS traffic yet.');
 			if(box.textContent!==t)dom.content(box,emP(t));
 			return;
 		}
@@ -2203,7 +2771,6 @@ return view.extend({
 		cfgLint(all).forEach(function(x){if(!load||x.hard||x.load)out.push(x.t);});
 		if(!load&&MQ_MULTI===false){var qs=ifSect(),qw=(qs&&uci.get('qosify',qs.id))||{};
 			if(numBool(qw.multiqueue,false))out.push(_('%s: multiqueue is set, but %s has one queue, so qosify uses plain cake').format(qs.id,MQ_DEV));}
-		if(!rulesLoaded(all))out.push(_('%s is not in the defaults list — qosify does not load it, so the Rules tab has no effect').format(RULES_PATH));
 		return out;
 	},
 
@@ -2237,14 +2804,14 @@ return view.extend({
 	mapReload:function(){
 		var self=this;
 		self.lock();
-		ui.showModal(_('Working'),[E('p',{},_('Re-reading the mapping files...'))]);
+		busyModal(_('Working'),[E('p',{},_('Re-reading the mapping files...'))]);
 		return callQosifyReload().then(function(){
 			notify(_('Mapping files reloaded.'),'info');
 			return self.refreshOverview();
 		}).catch(function(e){
 			notify(_('Reload failed: %s').format(e),'danger');
 		}).finally(function(){
-			ui.hideModal();
+			busyDone();
 			self.unlock();
 		});
 	},
@@ -2254,7 +2821,7 @@ return view.extend({
 	checkDevices:function(){
 		var self=this;
 		self.lock();
-		ui.showModal(_('Working'),[E('p',{},_('Re-checking devices...'))]);
+		busyModal(_('Working'),[E('p',{},_('Re-checking devices...'))]);
 		return callQosifyCheckDevices().then(function(){
 			return new Promise(function(r){setTimeout(r,800);});
 		}).then(function(){
@@ -2263,7 +2830,7 @@ return view.extend({
 		}).catch(function(e){
 			notify(_('Device check failed: %s').format(e),'danger');
 		}).finally(function(){
-			ui.hideModal();
+			busyDone();
 			self.unlock();
 		});
 	},
@@ -2271,7 +2838,7 @@ return view.extend({
 	svcAction:function(action){
 		var self=this;
 		self.lock();
-		ui.showModal(_('Working'),[E('p',{},_('Sending %s to qosify...').format(action))]);
+		busyModal(_('Working'),[E('p',{},_('Sending %s to qosify...').format(action))]);
 		var p=callRcInit('qosify',action);
 		if(action==='start'||action==='restart')
 			p=p.then(function(){return self.waitForRunning(4000);}).then(function(up){
@@ -2295,7 +2862,7 @@ return view.extend({
 		}).catch(function(e){
 			notify(_('Service action failed: %s').format(e),'danger');
 		}).finally(function(){
-			ui.hideModal();
+			busyDone();
 			self.unlock();
 		});
 	},
@@ -2354,36 +2921,56 @@ return view.extend({
 			kv.name=nm||null;
 		}
 
+		// Shown before the check as well, so the form cannot be edited or saved twice meanwhile.
+		busyModal(_('Saving'),[E('p',{},_('Saving settings and applying...'))]);
+		return self.confirmFresh(self._qs,UCI_PATH,
+			_('%s has changed since this page was loaded. Saving now sets every quick setting back to what the form shows.').format(UCI_PATH)).then(function(go){
+			if(!go)return busyDone();
+			return self.writeQuick(sn,kv);
+		});
+	},
+
+	writeQuick:function(sn,kv){
+		var self=this;
 		self.lock();
-		ui.showModal(_('Saving'),[E('p',{},_('Saving settings and applying...'))]);
-		// Here and below the write goes first: uci revert fails while the file is missing or broken.
-		return Promise.all([fs.read(UCI_PATH),L.resolveDefault(fs.stat(UCI_PATH),null)]).then(function(r){
+		busyModal(_('Saving'),[E('p',{},_('Saving settings and applying...'))]);
+		var written=false;
+		return Promise.all([
+			readConfigText('qosify'),listConfigs().then(function(r){return r.config;}).catch(function(){return null;})
+		]).then(function(r){
 			var txt=r[0]||'',st=r[1];
 			if(!trim(txt)&&st&&st.size>0)
 				throw new Error(_('%s came back empty although it is %d bytes on disk — refusing to overwrite it').format(UCI_PATH,st.size));
-			return fs.write(UCI_PATH,setOpts(txt,sn.type,sn.name,sn.idx,kv));
+			var next=setOpts(txt,sn.type,sn.name,sn.idx,kv),big=sizeError(next);
+			if(big)throw new Error(big);
+			return restoreConfig('qosify',next);
 		}).then(function(){
+			written=true;
 			return callUciRevert('qosify');
 		}).then(function(){
-			uci.unload('qosify');
-			return uci.load('qosify');
+			return reloadUci();
 		}).then(function(){
 			return self.applyService();
 		}).then(function(){
 			return self.checkShapingForSave(_('Settings saved'),sn,kv);
 		}).then(function(msg){
-			ui.hideModal();
 			notify(msg.text,msg.kind);
-			self.lintAll().forEach(function(t){notify(t,'warning');});
-			return self.refreshAll();
+			// After the refresh, which looks up the queues of the device now configured.
+			return self.refreshAll('qs').then(function(){
+				self.lintAll().forEach(function(t){notify(t,'warning');});
+			}).finally(busyDone);
 		}).catch(function(e){
-			ui.hideModal();
+			busyDone();
+			if(written){
+				notify(_('%s was saved, but qosify could not apply it: %s').format(UCI_PATH,e),'danger');
+				return self.refreshAll('qs');
+			}
 			notify(_('Save failed: %s').format(e),'danger');
 		}).finally(function(){self.unlock();});
 	},
 
-	confirmFresh:function(el,path){
-		return L.resolveDefault(fs.stat(path),null).then(function(st){
+	confirmFresh:function(el,path,text){
+		return listConfigs().then(function(r){return r.config;}).then(function(st){
 			// A failed read leaves the editor empty although the file is not; saving would replace it.
 			if(st&&st.size>0&&!(el.dataset.orig||'').length){
 				notify(_('%s came back empty although it is %d bytes on disk — refusing to overwrite it').format(path,st.size),'danger');
@@ -2391,8 +2978,12 @@ return view.extend({
 			}
 			if(!fileMoved(el,st))return true;
 			return confirmDialog(_('File changed on disk'),
-				_('%s has changed since this editor was loaded. Saving now discards those changes.').format(path),
+				text||_('%s has changed since this editor was loaded. Saving now discards those changes.').format(path),
 				_('Overwrite'),true);
+		},function(e){
+			// LuCI has already opened its login prompt.
+			if(e&&e.name==='SessionError')return false;
+			return confirmDialog(_('File not checked'),_('%s could not be checked for changes: %s').format(path,e),_('Overwrite'),true);
 		});
 	},
 
@@ -2402,7 +2993,7 @@ return view.extend({
 		if(!ta)return;
 		var data=ta.value.replace(/\r\n/g,'\n');
 		if(data.length===0)return self.clearConfig(ta);
-		if(!/(^|\n)config /.test(data)){
+		if(!HAS_CFG.test(data)){
 			notify(_('Error: No valid config stanzas found.'),'danger');return;
 		}
 		var hard=cfgLint(cfgOpts(data)).filter(function(x){return x.hard;});
@@ -2423,7 +3014,7 @@ return view.extend({
 	// what separates "the user emptied it" from "it never loaded".
 	clearConfig:function(ta){
 		var self=this;
-		return L.resolveDefault(fs.stat(UCI_PATH),null).then(function(st){
+		return listConfigs().then(function(r){return r.config;}).catch(function(){return null;}).then(function(st){
 			if(st&&st.size>0&&!(ta.dataset.orig||'').length){
 				notify(_('%s is %d bytes on disk but was never loaded into the editor — refusing to truncate it. Reload the page first.').format(UCI_PATH,st.size),'danger');
 				return null;
@@ -2434,8 +3025,9 @@ return view.extend({
 					_('An empty %s stops all shaping. Continue?').format(UCI_PATH),_('Write empty file'),true);
 			}).then(function(go){
 				if(!go)return null;
-				var stopped=false;
+				var stopped=false,written=false;
 				self.lock();
+				busyModal(_('Saving'),[E('p',{},_('Stopping qosify and clearing the config...'))]);
 				// The file is emptied last: cleanup reads the device list from it.
 				return callRcInit('qosify','stop').then(function(){
 					return self.waitForStopped(7000);
@@ -2448,44 +3040,59 @@ return view.extend({
 					if(!down){notify(_('qosify is still running — leaving the qdiscs alone'),'warning');return null;}
 					return L.resolveDefault(fs.exec('/usr/share/qosify-luci/cleanup',[]),null);
 				}).then(function(){
-					return fs.write(UCI_PATH,'');
+					return restoreConfig('qosify','');
 				}).then(function(){
+					written=true;
+					ta.dataset.orig='';
 					return callUciRevert('qosify');
 				}).then(function(){
-					uci.unload('qosify');
-					return uci.load('qosify');
+					return reloadUci();
 				}).then(function(){
-					ta.dataset.orig='';
 					notify(stopped?_('Config cleared, qosify stopped.'):_('Config cleared.'),'info');
-					return self.refreshAll('cfg');
+					return self.refreshAll('cfg').finally(busyDone);
 				}).catch(function(e){
-					notify(_('Save failed: %s').format(e),'danger');
+					busyDone();
+					if(written){
+						notify(_('%s was cleared, but the page could not be refreshed: %s').format(UCI_PATH,e),'warning');
+						return self.refreshAll('cfg');
+					}
+					notify((stopped?_('qosify was stopped, but the config was not cleared: %s'):_('Save failed: %s')).format(e),'danger');
+					return self.refreshOverview();
 				}).finally(function(){self.unlock();});
 			});
 		});
 	},
 
 	writeConfig:function(ta,data){
-		var self=this;
+		var self=this,big=sizeError(data);
+		if(big){notify(_('Error: %s').format(big),'danger');return null;}
 		self.lock();
-		ui.showModal(_('Saving'),[E('p',{},_('Writing config and reloading qosify...'))]);
-		return fs.write(UCI_PATH,data).then(function(){
+		busyModal(_('Saving'),[E('p',{},_('Writing config and reloading qosify...'))]);
+		var written=false;
+		// The write goes first: uci revert fails while the file is missing or broken.
+		return restoreConfig('qosify',data).then(function(){
+			written=true;
 			return callUciRevert('qosify');
 		}).then(function(){
-			uci.unload('qosify');
-			return uci.load('qosify');
+			return reloadUci();
 		}).then(function(){
 			return self.applyService();
 		}).then(function(){
 			return self.checkShapingForSave(_('Config saved'));
 		}).then(function(msg){
 			ta.dataset.orig=data;
-			ui.hideModal();
 			notify(msg.text,msg.kind);
-			self.lintAll().forEach(function(t){notify(t,'warning');});
-			return self.refreshAll('cfg');
+			// After the refresh, which looks up the queues of the device now configured.
+			return self.refreshAll('cfg').then(function(){
+				self.lintAll().forEach(function(t){notify(t,'warning');});
+			}).finally(busyDone);
 		}).catch(function(e){
-			ui.hideModal();
+			busyDone();
+			if(written){
+				ta.dataset.orig=data;
+				notify(_('%s was saved, but qosify could not apply it: %s').format(UCI_PATH,e),'danger');
+				return self.refreshAll('cfg');
+			}
 			notify(_('Save failed: %s').format(e),'danger');
 		}).finally(function(){self.unlock();});
 	},
@@ -2518,38 +3125,213 @@ return view.extend({
 		});
 	},
 
-	saveRules:function(){
+	ruleOptions:function(){
+		return this.ruleFiles?this.ruleFiles.files.map(function(file){
+			return E('option',{'value':file.name},[file.name]);
+		}):[];
+	},
+
+	refreshRuleFiles:function(){
 		var self=this;
-		var ta=$('qos-rules-ta');
-		if(!ta)return;
-		var data=ta.value.replace(/\r\n/g,'\n');
-		var verr=validateRules(data);
-		if(verr){notify(_('Error: %s').format(verr),'danger');return;}
-		var rwarn=ruleWarn(data,self.getClasses().map(function(c){return c.name;}));
-		return self.confirmFresh(ta,RULES_PATH).then(function(go){
-			if(!go)return null;
-			return self.writeRules(ta,data,rwarn);
+		return listConfigs().then(fillRuleCounts).then(function(index){return self.updateRuleFiles(index);},
+			function(){return self.updateRuleFiles(null);});
+	},
+
+	updateRuleFiles:function(index){
+		var self=this,controls=self.ruleControls;
+		// The config row of the table shows the sections uci loaded, so they count too.
+		var signature=JSON.stringify([index,cfgCount()]);
+		if(signature===self.ruleFileSignature){
+			self.renderRuleEditor(false);
+			return Promise.resolve();
+		}
+		self.ruleFileSignature=signature;
+		self.ruleFiles=index;
+		var names=index?index.files.map(function(f){return f.name;}):[];
+		var previous=self.ruleName;
+		// A failed list keeps the file: the editor is read-only until the list is back.
+		if(index&&names.indexOf(previous)<0){
+			// Open on the active rule set; with several loaded, the first of them.
+			var act=activeRuleNames(index);
+			self.ruleName=act&&act.length?act[0]:names.indexOf(DEFAULT_RULES)>=0?DEFAULT_RULES:(names[0]||'');
+		}
+		if(controls){
+			dom.content(controls.select,self.ruleOptions());
+			controls.select.value=self.ruleName;
+			controls.select.disabled=!names.length;
+		}
+		var files=$('qos-ad-files');
+		if(files){dom.content(files,self.fileTable(index));self.stagedUi();}
+		// A replaced file loses its draft, so the editor reads it again.
+		if(self.ruleName&&(self.ruleName!==previous||!self.ruleDrafts.has(self.ruleName)))return self.loadRule(self.ruleName);
+		self.renderRuleEditor(self.ruleName!==previous);
+		return Promise.resolve();
+	},
+
+	selectRule:function(name){
+		if(!this.ruleFiles||!this.ruleFiles.files.some(function(f){return f.name===name;}))return;
+		this.ruleName=name;
+		return this.loadRule(name);
+	},
+
+	loadRule:function(name){
+		var self=this,state=self.ruleDrafts.get(name);
+		if(!state){
+			state={text:'',original:'',base:null};
+			self.ruleDrafts.set(name,state);
+		}
+		if(state.saving){self.renderRuleEditor(true);return Promise.resolve();}
+		var request={};
+		state.loading=request;
+		self.renderRuleEditor(self.ruleName===name);
+		return readConfig(name).then(function(file){
+			var text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(configBytes(file.data)).replace(/\r\n?/g,'\n');
+			if(state.loading!==request)return;
+			if(state.text===state.original||state.text===text){
+				state.text=state.original=text;
+				state.base=file.data;
+				state.size=file.size;
+				state.mtime=file.mtime;
+			}
+			state.failed=false;
+		}).catch(function(){
+			if(state.loading===request)state.failed=true;
+		}).finally(function(){
+			if(state.loading!==request)return;
+			state.loading=null;
+			if(self.ruleName===name)self.renderRuleEditor(true);
 		});
 	},
 
-	writeRules:function(ta,data,rwarn){
-		var self=this;
-		self.lock();
-		ui.showModal(_('Saving'),[E('p',{},_('Writing rules and reloading qosify...'))]);
-		return fs.write(RULES_PATH,data).then(function(){
-			return self.applyService();
-		}).then(function(){
-			return self.checkShapingForSave(_('Rules saved'));
-		}).then(function(msg){
-			ta.dataset.orig=data;
-			ui.hideModal();
-			notify(msg.text,msg.kind);
-			rwarn.forEach(function(t){notify(t,'warning');});
-			return self.refreshAll('rules');
-		}).catch(function(e){
-			ui.hideModal();
-			notify(_('Save failed: %s').format(e),'danger');
-		}).finally(function(){self.unlock();});
+	renderRuleEditor:function(replaceText){
+		var controls=this.ruleControls;
+		if(!controls)return;
+		var name=this.ruleName,state=this.ruleDrafts.get(name),notes=[];
+		if(replaceText)controls.text.value=state?state.text:'';
+		var editable=this.editableRule();
+		controls.text.readOnly=!editable;
+		// Save, Clear and Quick Add share the editor's read/error state.
+		controls.buttons.forEach(function(button){button.disabled=!editable;});
+		if(this.savingRule)controls.buttons[1].disabled=true;
+		if(!this.ruleFiles)notes.push(sdesc(_('The rules file list could not be read.')));
+		else if(!name)notes.push(sdesc(_('No rules files found in /etc/qosify.')));
+		else{
+			if(state&&state.loading)notes.push(sdesc(_('Reading %s…').format(name)));
+			if(state&&state.failed){
+				var self=this;
+				notes.push(E('p',{},[
+					_('%s could not be read. Editing is disabled.').format(name),' ',
+					E('button',{'class':'cbi-button','data-ro-ok':'1','click':function(){return self.loadRule(name);}},_('Retry'))
+				]));
+			}
+			var file=this.ruleFiles.files.find(function(f){return f.name===name;});
+			if(file&&file.loaded===false)
+				notes.push(sdesc(_('%s is not the active rule set, so qosify skips it. Save & Apply with the box ticked to switch to it.').format(name)));
+			if(state&&state.text!==state.original)notes.push(sdesc(_('Unsaved draft for %s.').format(name)));
+		}
+		// Written only when it changes: the box is a live region, and Retry keeps its focus.
+		var sig=name+'\n'+notes.map(function(n){return n.textContent;}).join('\n');
+		if(controls.infoSig!==sig){
+			controls.infoSig=sig;
+			dom.content(controls.info,notes);
+		}
+	},
+
+	editableRule:function(){
+		var state=this.ruleDrafts.get(this.ruleName);
+		return !this.readonly&&this.ruleFiles&&state&&state.base!=null&&!state.failed&&!state.loading&&!state.saving?state:null;
+	},
+
+	updateRuleDraft:function(text){
+		var state=this.editableRule();
+		if(!state)return;
+		state.text=text;
+		this.renderRuleEditor(false);
+	},
+
+	saveRules:async function(){
+		var name=this.ruleName,state=this.editableRule();
+		if(!state||this.savingRule)return;
+		var data=state.text,err=validateRules(data);
+		if(err){notify(_('Error: %s').format(err),'danger');return;}
+		var warnings=ruleWarn(data,this.getClasses().map(function(c){return c.name;}));
+		var path=RULES_DIR+name,written=false;
+		var makeActive=!!(this.ruleControls&&this.ruleControls.active&&this.ruleControls.active.checked);
+		if(makeActive&&!rulePattern(name)){
+			notify(_('%s cannot be made the active rule set: use only letters, digits, space and . _ + - in the file name.').format(name),'danger');
+			return;
+		}
+		this.savingRule=state.saving=true;
+		this.renderRuleEditor(false);
+		this.lock();
+		try{
+			var onDisk;
+			try{onDisk=await readConfig(name);}
+			catch(e){state.failed=true;throw e;}
+			if(onDisk.data!==state.base){
+				var overwrite=await confirmDialog(_('File changed on disk'),
+					_('%s has changed since this editor was loaded. Saving now discards those changes.').format(path),
+					_('Overwrite'),true);
+				if(!overwrite)return;
+			}
+			busyModal(_('Saving'),[E('p',{},_('Writing rules and reloading qosify...'))]);
+			var encoded=configData(data);
+			var result=await callFileWrite(name,encoded,onDisk.stamp);
+			if(result&&result.conflict)
+				throw new Error(_('%s changed again on disk. Review the file and try saving again.').format(path));
+			if(!result||!result.saved)throw new Error(_('Could not write %s.').format(path));
+			state.base=encoded;
+			state.original=data;
+			state.size=configBytes(encoded).length;
+			written=true;
+			if(makeActive)await this.activateRules(name);
+			var act=makeActive?null:activeRuleNames(await listConfigs().catch(function(){return null;}));
+			if(act&&act.indexOf(name)<0)notify(_('%s saved. It is not the active rule set, so qosify was not reloaded.').format(path),'info');
+			else{
+				await this.applyService();
+				var msg=await this.checkShapingForSave(_('Rules in %s saved').format(name));
+				notify(msg.text,msg.kind);
+			}
+			warnings.forEach(function(t){notify(t,'warning');});
+		}
+		catch(e){
+			notify(written?_('%s was saved, but qosify could not apply it: %s').format(path,e):
+				_('Could not save %s: %s').format(path,e),'danger');
+		}
+		finally{
+			busyDone();
+			state.saving=this.savingRule=false;
+			this.unlock();
+			this.renderRuleEditor(false);
+			if(written)await this.refreshOverview();
+		}
+	},
+
+	// Points `list defaults` in /etc/config/qosify at this one file, so qosify loads
+	// only that rule set. Skipped when it already is the only one loaded.
+	activateRules:async function(name,force){
+		// Read now, as another session can have switched since the last poll. With the
+		// list unknown, the config is written.
+		var index=force?null:await listConfigs().catch(function(){return null;}),a=activeRuleNames(index);
+		if(index&&!index.files.some(function(f){return f.name===name;}))
+			throw new Error(_('%s is no longer on the router.').format(RULES_DIR+name));
+		if(a&&a.length===1&&a[0]===name)return;
+		if(!rulePattern(name))
+			throw new Error(_('%s cannot be made the active rule set: use only letters, digits, space and . _ + - in the file name.').format(name));
+		var cur=await readConfig('qosify'),old=this._qs&&fileMoved(this._qs,cur);
+		var text=setDefaultsList(configText(cur.data),rulePattern(name)),big=sizeError(text);
+		if(big)throw new Error(big);
+		var next=configData(text);
+		var result=await callFileWrite('qosify',next,cur.stamp);
+		if(!result||!result.saved)throw new Error(_('Could not update %s.').format(UCI_PATH));
+		try{
+			await callUciRevert('qosify');
+			await reloadUci();
+		}
+		catch(e){e.written=true;throw e;}
+		// The page changed the file itself, so the next config save must not warn about it,
+		// unless quick settings still show what was there before a change made elsewhere.
+		finally{await this.reloadEditor('qos-config-ta',UCI_PATH,old);}
 	},
 
 	clearCfg:function(){
@@ -2559,96 +3341,19 @@ return view.extend({
 		});
 	},
 	clearRules:function(){
+		var self=this,name=self.ruleName,state=self.editableRule();
+		if(!state)return;
 		return confirmDialog(_('Clear editor'),_('Empty the rules editor? Nothing is written until you click Save & Apply.'),_('Clear')).then(function(go){
-			var ta=$('qos-rules-ta');
-			if(go&&ta)ta.value='';
+			if(!go)return;
+			state.text='';
+			if(self.ruleName===name)self.renderRuleEditor(true);
 		});
-	},
-
-	uploadFiles:function(){
-		var self=this;
-		var u1=$('qos-up-cfg'),u2=$('qos-up-rules');
-		var f1=u1&&u1.files[0],f2=u2&&u2.files[0];
-		if(!f1&&!f2){notify(_('No files selected.'),'warning');return;}
-		return confirmDialog(_('Overwrite config files'),
-			_('The selected files replace the ones on the router and qosify is reloaded. Download a backup from this tab first if you need one.'),
-			_('Upload and apply'),true).then(function(go){
-			if(!go)return null;
-			return self.doUpload(u1,u2,f1,f2);
-		});
-	},
-
-	doUpload:function(u1,u2,f1,f2){
-		var self=this;
-
-		function readFile(f){
-			return new Promise(function(res,rej){
-				if(f.size<1)return rej(_('Empty file'));
-				if(f.size>65536)return rej(_('File too large (max 64KB)'));
-				var r=new FileReader();
-				r.onload=function(){res(String(r.result).replace(/\r\n/g,'\n'));};
-				r.onerror=function(){rej(_('Read error'));};
-				r.readAsText(f);
-			});
-		}
-		function validateUci(d){
-			if(/\x00/.test(d))return _('Binary content rejected');
-			if(!/(^|\n)config /.test(d))return _('No valid UCI config stanzas');
-			var hard=cfgLint(cfgOpts(d)).filter(function(x){return x.hard;});
-			return hard.length?hard.map(function(x){return x.t;}).join('; '):null;
-		}
-		self.lock();
-		ui.showModal(_('Uploading'),[E('p',{},_('Reading and validating files...'))]);
-		var names=[],errs=[],warns=[];
-		// Sequential on purpose: the uploaded UCI config is written and reloaded
-		// first, so ruleWarn() below sees the uploaded classes, not the old ones.
-		var p=Promise.resolve();
-		if(f1)p=p.then(function(){return readFile(f1).then(function(d){
-			var e=validateUci(d);
-			if(e){errs.push(_('Config: %s').format(e));return null;}
-			return fs.write(UCI_PATH,d).then(function(){
-				names.push(UCI_PATH);
-				return callUciRevert('qosify');
-			}).then(function(){
-				uci.unload('qosify');
-				return uci.load('qosify');
-			});
-		},function(e){errs.push(_('Config: %s').format(e));});});
-		if(f2)p=p.then(function(){return readFile(f2).then(function(d){
-			var e=validateRules(d);
-			if(e){errs.push(_('Rules: %s').format(e));return null;}
-			ruleWarn(d,self.getClasses().map(function(c){return c.name;})).forEach(function(t){warns.push(t);});
-			return fs.write(RULES_PATH,d).then(function(){names.push('00-defaults.conf');});
-		},function(e){errs.push(_('Rules: %s').format(e));});});
-
-		return p.then(function(){
-			if(names.length===0){
-				ui.hideModal();
-				notify(_('Upload error: %s').format(errs.join('; ')),'danger');
-				return;
-			}
-			uci.unload('qosify');
-			return uci.load('qosify').then(function(){
-				return self.applyService();
-			}).then(function(){
-				ui.hideModal();
-				var msg=_('%s uploaded, qosify reloaded.').format(names.join(' & '));
-				if(errs.length)msg+=' '+_('Errors:')+' '+errs.join('; ');
-				notify(msg,errs.length?'warning':'info');
-				warns.forEach(function(t){notify(t,'warning');});
-				[u1,u2].forEach(function(u){if(u){u.value='';u.dispatchEvent(new Event('change'));}});
-				return self.refreshAll();
-			});
-		}).catch(function(e){
-			ui.hideModal();
-			notify(_('Upload failed: %s').format(e),'danger');
-		}).finally(function(){self.unlock();});
 	},
 
 	resetDefaults:function(){
 		var self=this;
 		return confirmDialog(_('Reset to defaults'),
-			_('%s and %s are replaced with the templates shipped by the qosify package, and shaping is left disabled.').format(UCI_PATH,RULES_PATH),
+			_('%s and %s are replaced with the templates shipped by the qosify package, and shaping is left disabled. Only %s is loaded afterwards; other rules files stay on disk, not active.').format(UCI_PATH,RULES_PATH,DEFAULT_RULES),
 			_('Reset'),true).then(function(go){
 			if(!go)return null;
 			return self.doReset();
@@ -2658,32 +3363,35 @@ return view.extend({
 	doReset:function(){
 		var self=this;
 		self.lock();
-		ui.showModal(_('Resetting'),[E('p',{},_('Restoring defaults...'))]);
+		busyModal(_('Resetting'),[E('p',{},_('Restoring defaults...'))]);
+		var written=false;
 		return Promise.all([
 			fs.read('/usr/share/qosify-luci/qosify'),
 			fs.read('/usr/share/qosify-luci/00-defaults.conf')
 		]).then(function(t){
-			return fs.write(UCI_PATH,t[0]).catch(function(e){
+			// The template lists /etc/qosify/*.conf; a reset loads the default rules only,
+			// and any other rules file stays on disk, inactive.
+			return restoreConfig('qosify',setDefaultsList(t[0],rulePattern(DEFAULT_RULES))).catch(function(e){
 				throw new Error(_('%s was not written: %s').format(UCI_PATH,e));
 			}).then(function(){
-				return fs.write(RULES_PATH,t[1]).catch(function(e){
+				return restoreConfig(DEFAULT_RULES,t[1]).catch(function(e){
 					throw new Error(_('%s was reset but %s was not written: %s').format(UCI_PATH,RULES_PATH,e));
 				});
 			});
 		}).then(function(){
+			written=true;
 			return callUciRevert('qosify');
 		}).then(function(){
-			uci.unload('qosify');
-			return uci.load('qosify');
+			return reloadUci();
 		}).then(function(){
 			return self.applyService();
 		}).then(function(){
-			ui.hideModal();
 			notify(_('Reset to defaults, applied.'),'info');
-			return self.refreshAll();
+			return self.refreshAll().finally(busyDone);
 		}).catch(function(e){
-			ui.hideModal();
-			notify(_('Reset failed: %s').format(e),'danger');
+			busyDone();
+			notify((written?_('Reset to defaults, but qosify could not apply it: %s'):_('Reset failed: %s')).format(e),'danger');
+			return self.refreshAll();
 		}).finally(function(){self.unlock();});
 	},
 
@@ -2700,6 +3408,7 @@ return view.extend({
 	},
 
 	qarAdd:function(){
+		if(!this.editableRule())return;
 		var ty=$('qar-type').value;
 		var val=trim($('qar-val').value);
 		var cls=$('qar-cls').value;
@@ -2736,6 +3445,7 @@ return view.extend({
 		else lines.push(ty+val+'\t'+pfx+cls);
 		var v=ta.value.replace(/\s+$/,'');
 		ta.value=v+(v?'\n\n':'')+lines.join('\n')+'\n';
+		this.updateRuleDraft(ta.value);
 		$('qar-val').value='';
 		$('qar-prio').checked=false;
 		ta.scrollTop=ta.scrollHeight;
@@ -2752,8 +3462,11 @@ return view.extend({
 			if(!/^[a-zA-Z0-9_]+$/.test(nm)){notify(_('A section name may only contain letters, digits and underscores.'),'danger');return;}
 		}
 		if(ty==='defaults'&&secs.some(function(x){return x.type==='defaults';})){notify(_('A config defaults section already exists.'),'danger');return;}
-		// uci section names are unique across all types.
+		// uci section names are unique across all types, and the daemon adds
+		// tcp_default and udp_default itself.
+		var cls=(ty==='class'||ty==='alias');
 		if(nm&&secs.some(function(x){return x.name===nm;})){notify(_('Section %s already exists.').format(nm),'danger');return;}
+		if(cls&&(nm==='tcp_default'||nm==='udp_default')){notify(_('%s is a reserved name.').format(nm),'danger');return;}
 		var s='config '+ty+(nm?" '"+nm+"'":'');
 		var div=$('qac-opts-'+p);
 		var els=div.querySelectorAll('[data-opt]');
@@ -2788,10 +3501,8 @@ return view.extend({
 			callServiceList('qosify').catch(nul),
 			callRcList('qosify',true).catch(nul),
 			callQosifyStatus().catch(nul),
-			L.resolveDefault(fs.stat(UCI_PATH),null),
-			L.resolveDefault(fs.stat(RULES_PATH),null),
-			withFiles?fs.read(UCI_PATH).catch(nul):null,
-			withFiles?fs.read(RULES_PATH).catch(nul):null
+			listConfigs().then(fillRuleCounts).catch(nul),
+			withFiles?readConfigText('qosify').catch(nul):null
 		]).then(function(d){
 			var rc=d[1]&&d[1].qosify;
 			var running=d[0]!==null?isRunning(d[0]):null;
@@ -2807,21 +3518,14 @@ return view.extend({
 				status:st,
 				active:st?statusActive(st):null,
 				shaped:st?statusCount(st):null,
-				cfgStat:d[3],
-				rulesStat:d[4],
-				cfgRaw:d[5],
-				rulesText:d[6],
+				files:d[3],
+				cfgStat:d[3]&&d[3].config,
+				cfgRaw:d[4],
 				qstatus:null
 			};
 			if(withFiles){
-				self._rulesN=countRules(ctx.rulesText);
-				RULE_PORTS=countPorts(ctx.rulesText);
-				self._cfgOk=(ctx.cfgRaw||'').length>10&&/(^|\n)config /.test(ctx.cfgRaw||'');
 				if(ctx.cfgRaw===null)notify(_('%s could not be read — the editor is left empty and will not be saved over it.').format(UCI_PATH),'danger');
-				if(ctx.rulesText===null&&ctx.rulesStat&&ctx.rulesStat.size>0)notify(_('%s could not be read — the editor is left empty and will not be saved over it.').format(RULES_PATH),'danger');
 			}
-			ctx.rulesN=self._rulesN;
-			ctx.cfgOk=self._cfgOk;
 			return self.uptime(d[0]).then(function(u){ctx.uptime=u;return ctx;});
 		});
 	},
@@ -2848,13 +3552,13 @@ return view.extend({
 	// forks, and the parts of the page that hold user input or focus are patched
 	// in place rather than rebuilt.
 	refreshOverview:function(){
-		var self=this;
+		var self=this,failed=false;
 		self.lock();
-		uci.unload('qosify');
 		// uci.load() rejects when the config is missing; the service table must still refresh.
-		return uci.load('qosify').catch(function(){}).then(function(){
+		return reloadUci().catch(function(){failed=true;}).then(function(){
 			return self.gatherCtx(false);
 		}).then(function(ctx){
+			if(failed&&ctx.files&&!ctx.files.config)uci.unload('qosify');
 			self.updateSvcTable(ctx);
 			self.fillSect('qos-cfg-sect',self.buildCfgSect(ctx));
 			var bd=$('q-en-badge');
@@ -2862,8 +3566,7 @@ return view.extend({
 				var qs=self._qs.sn,sn=qs&&uci.get('qosify',qs.id)?qs:ifSect(),w=(sn&&uci.get('qosify',sn.id))||{};
 				self.updateEnBadge(bd,ctx,w['.name']!=null&&!uciBool(w.disabled,false),sn,w);
 			}
-			self.updateFiles(ctx);
-			return ctx;
+			return self.updateRuleFiles(ctx.files).then(function(){return ctx;});
 		}).finally(function(){self.unlock();});
 	},
 
@@ -2891,32 +3594,39 @@ return view.extend({
 		}).finally(function(){self._st=false;});
 	},
 
-	// which = 'cfg' | 'rules' | undefined: the editor for the file just written is
-	// reloaded, the other one keeps whatever the user has typed.
+	// Refresh saved files while keeping unsaved editor changes.
 	refreshAll:function(which){
 		var self=this;
+		// The form is rebuilt from the saved config, so say so when it held unsaved input.
+		if(which!=='qs'&&[].some.call(document.querySelectorAll('#qos-qs-sect [data-q]'),function(e){
+			if(e.options)return e.selectedIndex!==Math.max(0,[].findIndex.call(e.options,function(o){return o.defaultSelected;}));
+			return e.type==='checkbox'?e.checked!==e.defaultChecked:e.value!==e.defaultValue;
+		}))notify(_('Unsaved quick settings were replaced with the saved config.'),'warning');
 		return self.refreshOverviewFull().then(function(){
 			self.refreshClasses();
 			return Promise.all([
-				self.reloadEditor('qos-config-ta',UCI_PATH,which==='cfg'),
-				self.reloadEditor('qos-rules-ta',RULES_PATH,which==='rules')
+				self.reloadEditor('qos-config-ta',UCI_PATH,true),
+				self.ruleName?self.loadRule(self.ruleName):null
 			]);
 		});
 	},
 
-	reloadEditor:function(id,path,force){
-		var el=$(id);
+	reloadEditor:function(id,path,old){
+		var self=this,el=$(id);
 		if(!el)return Promise.resolve();
 		return Promise.all([
-			L.resolveDefault(fs.read(path),null),
-			L.resolveDefault(fs.stat(path),null)
+			L.resolveDefault(readConfigText('qosify'),null),
+			listConfigs().then(function(r){return r.config;}).catch(function(){return null;})
 		]).then(function(r){
 			var disk=r[0];
 			if(disk==null)return;
-			if(path===RULES_PATH)RULE_PORTS=countPorts(disk);
+			// The app's own write is no reason to ask before a quick settings save.
+			if(self._qs&&!old&&!CFG_BAD)stampFile(self._qs,r[1]);
 			var dirty=(el.dataset.orig!=null&&el.value!==el.dataset.orig);
-			if(dirty&&!force&&el.value!==disk){
-				notify(_('%s changed on disk — your unsaved edits are still in the editor.').format(path),'warning');
+			if(dirty&&el.value!==disk){
+				// The file still holds the text last loaded or saved: only the editor moved on.
+				if(disk===el.dataset.orig)stampFile(el,r[1]);
+				else notify(_('%s changed on disk — your unsaved edits are still in the editor.').format(path),'warning');
 				return;
 			}
 			el.value=disk;

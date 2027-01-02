@@ -5,7 +5,7 @@ PKG_MAINTAINER:=Ash Clarke <clarkeaj@hotmail.co.uk>
 
 LUCI_TITLE:=LuCI interface for qosify
 LUCI_DESCRIPTION:=Web UI for the qosify CAKE/eBPF traffic shaping daemon
-LUCI_DEPENDS:=+luci-base +qosify
+LUCI_DEPENDS:=+luci-base +qosify +rpcd-mod-ucode +ucode-mod-fs +ucode-mod-uci
 PKG_PROVIDES:=luci-app-qos
 
 # qosify leaves clsact and ifb-dns behind when it stops, and its own prerm may
