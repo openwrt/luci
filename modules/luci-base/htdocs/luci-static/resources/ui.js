@@ -5078,7 +5078,9 @@ const UI = baseclass.extend(/** @lends LuCI.ui.prototype */ {
 			group.setAttribute('data-initialized', true);
 
 			if (selected === null) {
-				selected = this.getActiveTabId(panes[0]);
+				const hashTab = location.hash.replace(/^#([^/]+).*$/, '$1');
+				const hashIdx = hashTab ? Array.prototype.findIndex.call(panes, p => p.getAttribute('data-tab') === hashTab) : -1;
+				selected = (hashIdx >= 0) ? hashIdx : this.getActiveTabId(panes[0]);
 
 				if (selected < 0 || selected >= panes.length || this.isEmptyPane(panes[selected])) {
 					for (let i = 0; i < panes.length; i++) {
