@@ -52,13 +52,13 @@ const callFileLStat = rpc.declare({
 const callFileRead = rpc.declare({
 	object: 'file',
 	method: 'read',
-	params: [ 'path' ]
+	params: [ 'path', 'base64' ]
 });
 
 const callFileWrite = rpc.declare({
 	object: 'file',
 	method: 'write',
-	params: [ 'path', 'data', 'mode' ]
+	params: [ 'path', 'data', 'mode', 'base64' ]
 });
 
 const callFileRemove = rpc.declare({
@@ -213,17 +213,19 @@ var FileSystem = baseclass.extend(/** @lends LuCI.fs.prototype */ {
 
 	/**
 	 * Read the contents of the given file and return them.
-	 * Note: this function is unsuitable for obtaining binary data.
 	 *
 	 * @param {string} path
 	 * The file path to read.
+	 * @param {boolean} [base64]
+	 * Return the file contents encoded in base64. Without it, this function
+	 * is unsuitable for obtaining binary data.
 	 *
 	 * @returns {Promise<string>}
 	 * Returns a promise resolving to a string containing the file contents or
 	 * rejecting with an error stating the failure reason.
 	 */
-	read(path) {
-		return callFileRead(path).then(handleRpcReply.bind(this, { data: '' }));
+	read(path, base64) {
+		return callFileRead(path, base64).then(handleRpcReply.bind(this, { data: '' }));
 	},
 
 	/**
@@ -243,15 +245,17 @@ var FileSystem = baseclass.extend(/** @lends LuCI.fs.prototype */ {
 	 *
 	 * @param {number} [mode]
 	 * The permissions to use on file creation. Default is 420 (0644).
+	 * @param {boolean} [base64]
+	 * Decode the supplied data from base64 before writing it.
 	 *
 	 * @returns {Promise<number>}
 	 * Returns a promise resolving to `0` or rejecting with an error stating
 	 * the failure reason.
 	 */
-	write(path, data, mode) {
+	write(path, data, mode, base64) {
 		data = (data != null) ? String(data) : '';
 		mode = (mode != null) ? mode : 420; // 0644
-		return callFileWrite(path, data, mode).then(handleRpcReply.bind(this, { '': 0 }));
+		return callFileWrite(path, data, mode, base64).then(handleRpcReply.bind(this, { '': 0 }));
 	},
 
 	/**
