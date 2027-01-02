@@ -9,18 +9,32 @@
 "require form";
 "require rpc";
 "require view";
+"require tools.widgets as widgets";
+"require uci";
 "require https-dns-proxy.status as hdp";
 /* globals hdp */
 
 var pkg = hdp.pkg;
+
+// The init script ignores a log file elsewhere, keep both checks in sync.
+function validateLogfile(section_id, value) {
+	if (!value) return true;
+	if (/^\/(var\/log|tmp\/log|mnt)\/\S+$/.test(value) && !value.includes("/../"))
+		return true;
+	return _("The log file has to be under %s, %s or %s, without spaces").format(
+		"/var/log",
+		"/tmp/log",
+		"/mnt",
+	);
+}
 
 return view.extend({
 	load: function () {
 		return Promise.all([
 			L.resolveDefault(hdp.getPlatformSupport(pkg.Name), {}),
 			L.resolveDefault(hdp.getProviders(pkg.Name), {}),
-			L.resolveDefault(L.uci.load(pkg.Name), {}),
-			L.resolveDefault(L.uci.load("dhcp"), {}),
+			L.resolveDefault(uci.load(pkg.Name), {}),
+			L.resolveDefault(uci.load("dhcp"), {}),
 		]);
 	},
 
@@ -52,7 +66,7 @@ return view.extend({
 		s.tab("service", _("Service Options"));
 		s.tab("global", _("Global Instance Options"));
 
-		var dhcp_dnsmasq_values = Object.values(L.uci.sections("dhcp", "dnsmasq"));
+		var dhcp_dnsmasq_values = Object.values(uci.sections("dhcp", "dnsmasq"));
 		function isEmpty(obj) {
 			return Object.keys(obj).length === 0;
 		}
@@ -94,7 +108,7 @@ return view.extend({
 				} else return "*";
 			};
 			o.write = function (section_id, formvalue) {
-				L.uci.set(pkg.Name, section_id, "dnsmasq_config_update", formvalue);
+				uci.set(pkg.Name, section_id, "dnsmasq_config_update", formvalue);
 			};
 
 			o = s.taboption(
@@ -107,7 +121,7 @@ return view.extend({
 			dhcp_dnsmasq_values.forEach(function (element) {
 				var description;
 				var key;
-				if (element[".name"] === L.uci.resolveSID("dhcp", element[".name"])) {
+				if (element[".name"] === uci.resolveSID("dhcp", element[".name"])) {
 					key = element[".index"];
 					description = "dnsmasq[" + element[".index"] + "]";
 				} else {
@@ -126,7 +140,7 @@ return view.extend({
 			"force_dns",
 			_("Force Router DNS"),
 			_(
-				"Forces Router DNS use on local devices, also known as DNS Hijacking. Only works on `lan` interface by default (%smore information%s)."
+				"Forces Router DNS use on local devices, also known as DNS Hijacking. Applies to the firewall zones selected below (%smore information%s)."
 			).format(
 				'<a href="' + pkg.URL + "#force_dns" + '" target="_blank">',
 				"</a>"
@@ -135,6 +149,27 @@ return view.extend({
 		o.value("0", _("Let local devices use their own DNS servers if set"));
 		o.value("1", _("Force Router DNS server to all local devices"));
 		o.default = "1";
+
+		o = s.taboption(
+			"service",
+			widgets.ZoneSelect,
+			"force_dns_src_interface",
+			_("Force Router DNS Zones"),
+			_(
+				"Firewall zones where DNS requests are intercepted, for example guest or IoT zones (%smore information%s)."
+			).format(
+				'<a href="' +
+				pkg.URL +
+				"#force_dns_src_interface" +
+				'" target="_blank">',
+				"</a>"
+			)
+		);
+		o.multiple = true;
+		o.nocreate = true;
+		o.default = "lan";
+		o.retain = true;
+		o.depends("force_dns", "1");
 
 		o = s.taboption(
 			"service",
@@ -274,8 +309,18 @@ return view.extend({
 		o.optional = true;
 		o.placeholder = "";
 
-		o = s.taboption("global", form.Value, "logfile", _("Logging File Path"));
-		o.datatype = "file";
+		o = s.taboption(
+			"global",
+			form.Value,
+			"logfile",
+			_("Logging File Path"),
+			_("Full path to the log file, it has to be under %s, %s or %s.").format(
+				"/var/log",
+				"/tmp/log",
+				"/mnt",
+			),
+		);
+		o.validate = validateLogfile;
 		o.optional = true;
 		o.placeholder = "";
 
@@ -353,7 +398,7 @@ return view.extend({
 			reply.providers.forEach((prov) => {
 				var option;
 				let regexp = pkg.templateToRegexp(prov.template);
-				let resolver = L.uci.get(pkg.Name, section_id, "resolver_url");
+				let resolver = uci.get(pkg.Name, section_id, "resolver_url");
 				resolver = resolver === undefined ? null : resolver;
 				if (!found && resolver && regexp.test(resolver)) {
 					found = true;
@@ -447,18 +492,18 @@ return view.extend({
 			});
 
 			if (resolverUrl) {
-				L.uci.set(pkg.Name, section_id, "resolver_url", resolverUrl);
+				uci.set(pkg.Name, section_id, "resolver_url", resolverUrl);
 			}
 
 			if (bootstrapDns) {
-				L.uci.set(pkg.Name, section_id, "bootstrap_dns", bootstrapDns);
+				uci.set(pkg.Name, section_id, "bootstrap_dns", bootstrapDns);
 			} else {
-				L.uci.unset(pkg.Name, section_id, "bootstrap_dns");
+				uci.unset(pkg.Name, section_id, "bootstrap_dns");
 			}
 		};
 		_provider.remove = function (section_id) {
-			L.uci.unset(pkg.Name, section_id, "resolver_url");
-			L.uci.unset(pkg.Name, section_id, "bootstrap_dns");
+			uci.unset(pkg.Name, section_id, "resolver_url");
+			uci.unset(pkg.Name, section_id, "bootstrap_dns");
 		};
 
 		function createProviderWidget(s, i, prov) {
@@ -603,7 +648,17 @@ return view.extend({
 		o.value("4", _("4: Debug"));
 		o.default = "";
 
-		o = s.option(form.Value, "logfile", _("Logging File Path"));
+		o = s.option(
+			form.Value,
+			"logfile",
+			_("Logging File Path"),
+			_("Full path to the log file, it has to be under %s, %s or %s.").format(
+				"/var/log",
+				"/tmp/log",
+				"/mnt",
+			),
+		);
+		o.validate = validateLogfile;
 		o.modalonly = true;
 		o.optional = true;
 
