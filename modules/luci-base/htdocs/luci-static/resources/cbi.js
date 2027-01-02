@@ -1,5 +1,5 @@
 /*
-	LuCI - Lua Configuration Interface
+	LuCI - OpenWrt Configuration Interface
 
 	Copyright 2008 Steven Barth <steven@midlink.org>
 	Copyright 2008-2018 Jo-Philipp Wich <jo@mein.io>
