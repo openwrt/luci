@@ -2,33 +2,11 @@
 
 'use strict';
 
-import { stdin, access, chmod, dirname, basename, open, popen, glob, lsdir, readfile, readlink, error, mkdir } from 'fs';
-import { cursor } from 'uci';
-import { connect } from 'ubus';
-
-
-const openvpn_dir = '/etc/openvpn';
-
-/* Key types accepted by "openvpn --genkey". Anything outside this set is
- * rejected, so the value can never introduce shell metacharacters or escape
- * the key directory. */
-const keytypes = [
-	'secret',
-	'tls-crypt',
-	'tls-auth',
-	'auth-token',
-	'tls-crypt-v2-server',
-	'tls-crypt-v2-client'
-];
+import { basename, chmod, popen, lsdir, readfile, mkdir } from 'fs';
+import { keytypes, is_valid_iface, key_dir } from 'luci.openvpn';
 
 function shellquote(s) {
 	return `'${replace(s, "'", "'\\''")}'`;
-}
-
-/* ifname is a UCI section name, so restrict it to the characters UCI allows.
- * This keeps path separators and ".." out of the generated key paths. */
-function is_valid_iface(ifname) {
-	return length(ifname) > 0 && match(ifname, /^[a-zA-Z0-9_-]+$/) != null;
 }
 
 /* server_key is a plain file name inside the tls-crypt-v2-server directory. */
@@ -50,10 +28,6 @@ function makedirs(path) {
 	return join('/', grow);
 }
 
-function keyDir(ifname, kt) {
-	return `${openvpn_dir}/${ifname}/${kt}`;
-}
-
 const methods = {
 	generateKey: {
 		args: { keytype: 'keytype', ifname: 'ifname', server_key: 'server_key', cl_meta: 'c_metadata' },
@@ -69,7 +43,7 @@ const methods = {
 			let dir;
 			let outfile = `${ifname}_${kt}_${ts}.key`;
 
-			let mkpath = makedirs(`${keyDir(ifname, kt)}`);
+			let mkpath = makedirs(`${key_dir(ifname, kt)}`);
 			let path = `${mkpath}/${outfile}`;
 
 			// find openvpn binary
@@ -82,12 +56,12 @@ const methods = {
 				let server_key = req.args?.server_key;
 				if (!server_key) {
 					// try to pick latest server key for same interface
-					const serverDir = `${keyDir(ifname, 'tls-crypt-v2-server')}`;
+					const serverDir = `${key_dir(ifname, 'tls-crypt-v2-server')}`;
 					const list = lsdir(serverDir);
 					if (length(list) > 0) server_key = serverDir + '/' + list[-1];
 				} else {
 					if (!is_valid_keyfile(server_key)) return { error: 'invalid server_key' };
-					server_key = `${keyDir(ifname, 'tls-crypt-v2-server')}/${server_key}`;
+					server_key = `${key_dir(ifname, 'tls-crypt-v2-server')}/${server_key}`;
 				}
 
 				if (!server_key) return { error: 'missing server_key for tls-crypt-v2-client' };
@@ -123,7 +97,7 @@ const methods = {
 
 			if (!is_valid_iface(ifname)) return { error: 'invalid ifname' };
 
-			const serverDir = `${keyDir(ifname, 'tls-crypt-v2-server')}`;
+			const serverDir = `${key_dir(ifname, 'tls-crypt-v2-server')}`;
 			const list = lsdir(serverDir);
 
 			return { skeys: list, path: serverDir };
