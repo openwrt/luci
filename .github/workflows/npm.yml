@@ -1,0 +1,57 @@
+---
+name: npm packages
+
+# An update of the npm packages only changes package.json, so no other check
+# notices when the documentation or the linter stops working with it.
+
+on:
+  pull_request:
+    branches:
+      - master
+    paths:
+      - 'package.json'
+      - 'jsdoc.conf.json'
+      - 'doc_gen/**'
+      - 'modules/luci-base/htdocs/luci-static/resources/**'
+      - 'eslint.config.mjs'
+      - 'eslint-plugin-luci.mjs'
+      - '.github/workflows/npm.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: Build and check the documentation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+
+      - name: Build
+        run: npm run doc
+
+      - name: Check
+        run: node doc_gen/check.mjs
+
+  lint:
+    name: Lint the whole tree
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: latest
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+
+      - name: Run ESLint
+        run: npx eslint .
