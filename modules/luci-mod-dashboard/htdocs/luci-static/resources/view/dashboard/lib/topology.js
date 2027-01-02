@@ -382,22 +382,100 @@ return baseclass.extend({
 
 		// Netifd supplies membership and carrier information independently of Wi-Fi.
 		const wirelessDevices = new Set(Array.from(radios.values(), radio => radio.device).filter(Boolean));
-		const bridgeMembers = new Map((observations.bridges || []).map(bridge => [ bridge.device, bridge.members || [] ]));
+		const bridgesByName = new Map((observations.bridges || []).map(bridge => [ bridge.device, bridge ]));
+		const vlanLinks = new Map();
+		for (const item of observations.vlans || []) {
+			const dev = text(item?.device), parent = text(item?.parent), vid = Number(item?.id);
+			if (dev && parent && Number.isInteger(vid) && vid > 0 && vid < 4095)
+				vlanLinks.set(dev, { parent, vlan: vid });
+		}
+		for (const group of groups.values()) {
+			if (!group.device || vlanLinks.has(group.device))
+				continue;
+			const match = /^(.+)\.(\d+)$/.exec(group.device);
+			const vid = match ? Number(match[2]) : 0;
+			if (match && bridgesByName.has(match[1]) && vid > 0 && vid < 4095)
+				vlanLinks.set(group.device, { parent: match[1], vlan: vid });
+		}
+		const isBridgeFiltered = bridge => !!bridge && (
+			bridge.filtering === true || bridge.vlans != null ||
+			(bridge.entries || []).some(entry => Number(entry?.vlan) > 0)
+		);
+		const bridgeHasVlanSubgroups = new Set();
+		for (const group of groups.values()) {
+			const vlanInfo = vlanLinks.get(group.device);
+			if (vlanInfo && bridgesByName.has(vlanInfo.parent))
+				bridgeHasVlanSubgroups.add(vlanInfo.parent);
+		}
+		const groupBindings = new Map();
+		for (const group of groups.values()) {
+			if (group.kind !== 'logical' || !group.device)
+				continue;
+			const vlanInfo = vlanLinks.get(group.device);
+			if (vlanInfo && bridgesByName.has(vlanInfo.parent)) {
+				groupBindings.set(group, { bridge: bridgesByName.get(vlanInfo.parent), vlan: vlanInfo.vlan });
+				continue;
+			}
+			const bridge = bridgesByName.get(group.device);
+			if (!bridge)
+				continue;
+			if (!isBridgeFiltered(bridge)) {
+				groupBindings.set(group, { bridge, vlan: null });
+				continue;
+			}
+			const pvid = Number(bridge.pvid);
+			if (Number.isInteger(pvid) && pvid > 0 && pvid < 4095)
+				groupBindings.set(group, { bridge, vlan: pvid });
+			else if (!bridgeHasVlanSubgroups.has(bridge.device))
+				groupBindings.set(group, { bridge, vlan: null });
+		}
+
+		const configuredPorts = new Map();
 		for (const item of interfaceById.values()) {
 			const group = networkGroups.get(text(item.id));
 			if (!group)
 				continue;
-			for (const port of item.ports || [])
+			const list = configuredPorts.get(group) || [];
+			for (const port of item.ports || []) {
 				devices.set(port.id, port);
-			const reported = bridgeMembers.get(group.device) || [];
-			const ports = names([ ...(item.ports || []).map(port => port.id), ...reported ]);
-			if (!ports.length && group.device && !group.device.startsWith('@') && group.type !== 'bridge')
+				list.push(port.id);
+			}
+			configuredPorts.set(group, list);
+		}
+		for (const group of groups.values()) {
+			if (group.kind !== 'logical')
+				continue;
+			const configured = configuredPorts.get(group) || [];
+			const binding = groupBindings.get(group);
+			let ports;
+			if (binding) {
+				if (binding.vlan != null) {
+					if (binding.bridge.vlans && typeof(binding.bridge.vlans) === 'object') {
+						ports = names(binding.bridge.vlans[String(binding.vlan)] || []);
+					}
+					else {
+						const entryPorts = (binding.bridge.entries || [])
+							.filter(entry => Number(entry?.vlan) === binding.vlan)
+							.map(entry => entry.port);
+						ports = names(configured.length ? configured : (entryPorts.length ? entryPorts : (binding.bridge.members || [])));
+					}
+				}
+				else {
+					ports = names([ ...configured, ...(binding.bridge.members || []) ]);
+				}
+			}
+			else {
+				ports = names(configured);
+			}
+			if (!ports.length && group.device && !group.device.startsWith('@') &&
+			    group.type !== 'bridge' && !bridgesByName.has(group.device))
 				ports.push(group.device);
 			for (const name of ports) {
 				const device = devices.get(name) || {};
 				if (device.type === 'wifi' || wirelessDevices.has(name))
 					continue;
-				const kind = [ 'tunnel', 'wireguard', 'vlan', 'vrf', 'alias' ].includes(device.type || group.type) ? 'virtual' : 'port';
+				const devType = device.type || (name === group.device ? group.type : '');
+				const kind = [ 'tunnel', 'wireguard', 'vlan', 'vrf', 'alias' ].includes(devType) ? 'virtual' : 'port';
 				const speed = Number(device.speed);
 				const speedText = speed > 0
 					? '%s %s'.format(speed >= 1000 ? speed / 1000 : speed, speed >= 1000 ? _('Gbit/s') : _('Mbit/s'))
@@ -464,28 +542,47 @@ return baseclass.extend({
 				detail: primaryIp || (host.name.toUpperCase() !== host.mac ? host.mac : ''), context: evidence
 			});
 		};
+		const bridgeOwners = new Map();
+		for (const [ group, binding ] of groupBindings) {
+			const key = binding.bridge.device + '#' + (binding.vlan != null ? binding.vlan : '*');
+			let list = bridgeOwners.get(key);
+			if (!list)
+				bridgeOwners.set(key, list = []);
+			list.push(group);
+		}
 		for (const bridge of observations.bridges || []) {
-			const owners = groupsByDevice.get(bridge.device);
-			if (!bridge.available || owners?.length !== 1)
+			if (!bridge.available)
 				continue;
-			const group = owners[0], locations = new Map();
+			const locationsByGroup = new Map();
 			for (const entry of bridge.entries || []) {
 				const mac = macAddress(entry.mac);
 				if (!mac || !entry.port)
 					continue;
+				const vid = Number(entry.vlan);
+				const owners = (Number.isInteger(vid) && vid > 0
+					? (bridgeOwners.get(bridge.device + '#' + vid) || bridgeOwners.get(bridge.device + '#*'))
+					: bridgeOwners.get(bridge.device + '#*'));
+				if (owners?.length !== 1)
+					continue;
+				const group = owners[0];
+				let locations = locationsByGroup.get(group);
+				if (!locations)
+					locationsByGroup.set(group, locations = new Map());
 				if (!locations.has(mac))
 					locations.set(mac, entry.port);
 				else if (locations.get(mac) !== entry.port)
 					locations.set(mac, null); // More than one reported port.
 			}
-			for (const [ mac, port ] of locations) {
-				if (port) {
-					if (!group.accessById?.has('device:' + port))
-						continue;
-					attach(group, hosts.get(mac), 'device:' + port, 'observed', _('Discovered via %s').format(port));
-				}
-				else {
-					attach(group, hosts.get(mac), 'unlocated', 'logical', _('Multiple interfaces reported'));
+			for (const [ group, locations ] of locationsByGroup) {
+				for (const [ mac, port ] of locations) {
+					if (port) {
+						if (!group.accessById?.has('device:' + port))
+							continue;
+						attach(group, hosts.get(mac), 'device:' + port, 'observed', _('Discovered via %s').format(port));
+					}
+					else {
+						attach(group, hosts.get(mac), 'unlocated', 'logical', _('Multiple interfaces reported'));
+					}
 				}
 			}
 		}
@@ -514,7 +611,7 @@ return baseclass.extend({
 				(up.gateways.includes(addrKey) || up.gatewayMacs?.has(mac))))
 				continue;
 			const access = 'device:' + neighbour.device;
-			const identified = group.type !== 'bridge' && !bridgeMembers.has(neighbour.device) &&
+			const identified = group.type !== 'bridge' && !bridgesByName.has(neighbour.device) &&
 				group.accessById?.size === 1 && group.accessById.has(access);
 			attach(group, hosts.get(mac), identified ? access : 'unlocated', 'logical', _('Address observed on %s').format(neighbour.device));
 		}
