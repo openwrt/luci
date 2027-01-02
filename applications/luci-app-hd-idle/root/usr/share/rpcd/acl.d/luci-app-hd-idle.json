@@ -3,7 +3,10 @@
 		"description": "Grant UCI access for luci-app-hd-idle",
 		"read": {
 			"file": {
-				"/usr/bin/lsblk -n -J -do NAME,TRAN,ROTA,RM,VENDOR,MODEL": [ "exec" ]
+				"/usr/bin/lsblk -n -J -do NAME,TRAN,ROTA,RM,VENDOR,MODEL": [ "exec" ],
+				"/dev/*": [ "stat" ],
+				"/dev/disk/by-id": [ "list" ],
+				"/dev/disk/by-path": [ "list" ]
 			},
 			"uci": [ "hd-idle" ]
 		},

@@ -143,8 +143,17 @@
 		"description": "Grant access to mount configuration",
 		"read": {
 			"file": {
+				"/mnt": [ "list" ],
 				"/etc/filesystems": [ "read" ],
 				"/proc/filesystems": [ "read" ],
+				"/dev/md": [ "list" ],
+				"/run/mdadm/map": [ "read" ],
+				"/sys/block": [ "list" ],
+				"/sys/class/block/*": [ "list", "read" ],
+				"/sys/devices/*/block/*": [ "list", "read" ],
+				"/sys/devices/*/model": [ "read" ],
+				"/sys/devices/*/state": [ "read" ],
+				"/sys/devices/*/vendor": [ "read" ],
 				"/usr/bin/btrfsck": [ "list" ],
 				"/usr/bin/ntfsfix": [ "list" ],
 				"/usr/sbin/e2fsck": [ "list" ],
@@ -153,9 +162,10 @@
 			},
 			"ubus": {
 				"file": [ "read", "stat" ],
-				"luci": [ "getBlockDevices", "getMountPoints" ]
+				"luci": [ "getBlockDevices", "getMountPoints" ],
+				"luci.storage": [ "listBays" ]
 			},
-			"uci": [ "fstab" ]
+			"uci": [ "fstab", "samba4", "ksmbd" ]
 		},
 		"write": {
 			"file": {
@@ -165,7 +175,8 @@
 			},
 			"ubus": {
 				"file": [ "exec", "write" ],
-				"luci": [ "setBlockDetect" ]
+				"luci": [ "setBlockDetect" ],
+				"luci.storage": [ "activateVolumes", "deactivateVolume", "mountAll", "powerOff", "powerOn", "removeMntDir" ]
 			},
 			"uci": [ "fstab" ]
 		}
