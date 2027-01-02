@@ -162,13 +162,47 @@ return view.extend({
 		addAlgorithms(o, algorithms.integrity);
 		o.modalonly = true;
 
-		o = s.option(form.ListValue, 'dh_group', _('Diffie-Hellman Group'),
-			_('Algorithms marked with * are considered insecure'));
-		o.tooltip = proposalTooltip;
-		o.default = 'modp3072';
-		o.depends('use_custom_proposal', '0');
-		addAlgorithms(o, algorithms.ke);
-		o.modalonly = true;
+		for (const esp of [ false, true ]) {
+			o = s.option(form.ListValue, esp ? '_esp_dh_group' : 'dh_group',
+				_('Diffie-Hellman Group'),
+				_('Algorithms marked with * are considered insecure'));
+			o.ucioption = 'dh_group';
+			// The inactive selector must not clear the shared UCI option.
+			o.retain = true;
+			o.tooltip = proposalTooltip;
+			o.default = esp ? '' : 'modp3072';
+			o.optional = esp;
+			o.depends({ is_esp: esp ? '1' : '0', use_custom_proposal: '0' });
+			o.load = function (section_id) {
+				const saved = this.super('load', [ section_id ]);
+
+				this.keylist = [];
+				this.vallist = [];
+				addAlgorithms(this, algorithms.ke);
+				if (saved && !this.keylist.includes(saved))
+					this.value(saved, _('%s (unavailable)').format(saved));
+
+				return saved;
+			};
+			if (esp) {
+				o.placeholder = _('None (no ESP PFS)');
+				o.parse = function (section_id) {
+					const group = this.formvalue(section_id);
+					const additional = L.toArray(this.section.formvalue(section_id, 'ke'));
+
+					if (this.isActive(section_id) && (!group || group === 'none' || group === 'modpnone') &&
+					    additional.some(ke => ke)) {
+						const message = _('Select an ESP Diffie-Hellman group or remove the additional key exchanges.');
+						this.getUIElement(section_id)?.setInvalid(message);
+						ui.tabs.updateTabs(null, this.map.root);
+						return Promise.reject(new Error(message));
+					}
+
+					return this.super('parse', [ section_id ]);
+				};
+			}
+			o.modalonly = true;
+		}
 
 		o = s.option(form.DynamicList, 'ke', _('Multiple Key Exchanges'),
 			_('With peers that support multiple IKEv2 key exchanges (RFC 9370), ' +
