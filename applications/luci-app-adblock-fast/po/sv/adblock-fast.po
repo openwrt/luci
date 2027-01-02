@@ -1,14 +1,14 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-08-13 09:16+0000\n"
-"Last-Translator: Jonatan Nyberg <nickwick@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2027-01-02 16:33+0000\n"
+"Last-Translator: Daniel Nylander <yeagersthlm@gmail.com>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationsadblock-fast/sv/>\n"
 "Language: sv\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "%s is currently disabled"
 msgstr "%s är för närvarande avstängd"
@@ -79,7 +79,7 @@ msgstr "Tillåtna domäner"
 msgid ""
 "Attempt to create a compressed cache of block-list in the persistent memory."
 msgstr ""
-"Försök skapa en komprimerad cache av blockeringslistan i beständigt minne."
+"Försök skapa en komprimerad cache för blockeringslistan i beständigt minne."
 
 msgid "Automatic Config Update"
 msgstr "Automatisk konfigurationsuppdatering"
@@ -97,7 +97,7 @@ msgid "Blocked Domains"
 msgstr "Blockerade domäner"
 
 msgid "Blocking %s domains (with %s)."
-msgstr "Blockerar %s-domäner (med %s)."
+msgstr "Blockerar %s domäner (med %s)."
 
 msgid "Cache"
 msgstr "Cache"
@@ -109,7 +109,7 @@ msgid "Cache file found."
 msgstr "Cachefil hittades."
 
 msgid "Can't detect free RAM"
-msgstr "Det gick inte att identifiera ledigt RAM-minne"
+msgstr "Det gick inte att identifiera ledigt RAM"
 
 msgid "Compressed cache"
 msgstr "Komprimerad cache"
@@ -241,7 +241,7 @@ msgstr ""
 
 msgid "Enable scheduled list redownloads via /etc/init.d/adblock-fast dl."
 msgstr ""
-"Aktivera schemalagd återhämtning av listor via /etc/init.d/adblock-fast dl."
+"Aktivera schemalagd ny hämtning av listor via /etc/init.d/adblock-fast dl."
 
 msgid "Enabled"
 msgstr "Aktiverad"
@@ -278,7 +278,7 @@ msgid "Failed to create directory for %s file"
 msgstr "Det gick inte att skapa katalogen för filen %s"
 
 msgid "Failed to create output/cache/gzip file directory"
-msgstr "Det gick inte att skapa katalogen för utdata-/cache-/gzip-filen"
+msgstr "Det gick inte att skapa katalogen för utdata-, cache- eller gzip-filen"
 
 msgid "Failed to detect format for %s"
 msgstr "Det gick inte att identifiera formatet för %s"
@@ -311,7 +311,7 @@ msgid "Failed to process allow-list"
 msgstr "Det gick inte att bearbeta tillåtelselistan"
 
 msgid "Failed to reload/restart DNS resolver"
-msgstr "Det gick inte att läsa in eller starta om DNS-resolvern"
+msgstr "Det gick inte att läsa in DNS-resolvern igen eller starta om den"
 
 msgid "Failed to remove temporary files"
 msgstr "Det gick inte att ta bort temporära filer"
@@ -335,7 +335,7 @@ msgid "Failed to update cron schedule."
 msgstr "Det gick inte att uppdatera cron-schemat."
 
 msgid "Force DNS Ports"
-msgstr "Tvinga DNS-portar"
+msgstr "Tvinga användning av DNS-portar"
 
 msgid "Force DNS ports:"
 msgstr "Tvinga DNS-portar:"
@@ -344,13 +344,13 @@ msgid "Force Reloading"
 msgstr "Tvinga omläsning"
 
 msgid "Force Router DNS"
-msgstr "Tvinga routerns DNS"
+msgstr "Tvinga användning av routerns DNS"
 
 msgid "Force Router DNS server to all local devices"
 msgstr "Tvinga alla lokala enheter att använda routerns DNS-server"
 
 msgid "Force redownloading %s block lists"
-msgstr "Tvinga återhämtning av %s blockeringslistor"
+msgstr "Tvinga ny hämtning av %s blockeringslistor"
 
 msgid "Forces Router DNS use on local devices, also known as DNS Hijacking."
 msgstr ""
@@ -390,14 +390,14 @@ msgid ""
 "If curl is installed and detected, it would retry download this many times "
 "on timeout/fail."
 msgstr ""
-"Om curl är installerat och identifierat görs så här många nya "
-"hämtningsförsök vid tidsgräns eller fel."
+"Om curl är installerat görs så här många nya hämtningsförsök vid tidsgräns "
+"eller fel."
 
 msgid "Individual domains to be allowed."
-msgstr "Individuella domäner att tillåta."
+msgstr "Enskilda domäner att tillåta."
 
 msgid "Individual domains to be blocked."
-msgstr "Individuella domäner att blockera."
+msgstr "Enskilda domäner att blockera."
 
 msgid ""
 "Internal version mismatch (package: %s, luci app: %s, luci rpcd: %s), you "
@@ -411,7 +411,7 @@ msgid "Invalid compressed cache directory '%s'"
 msgstr "Ogiltig katalog för komprimerad cache: ”%s”"
 
 msgid "LED to indicate status"
-msgstr "LED för att indikera status"
+msgstr "LED för statusindikering"
 
 msgid "Let local devices use their own DNS servers if set"
 msgstr "Låt lokala enheter använda sina egna DNS-servrar om de är inställda"
@@ -427,7 +427,8 @@ msgid ""
 "disables). Automatically reduced when free memory is low."
 msgstr ""
 "Högsta antal blockeringslistor som får hämtas och bearbetas samtidigt (0 "
-"inaktiverar). Minskas automatiskt när mängden ledigt minne är låg."
+"inaktiverar begränsningen). Minskas automatiskt när mängden ledigt minne är "
+"låg."
 
 msgid ""
 "Minute of hour to run the update (0-59). In 'Every N hours' mode, updates "
@@ -458,24 +459,24 @@ msgid "No Ad-blocking on SmartDNS"
 msgstr "Ingen annonsblockering på SmartDNS"
 
 msgid "No Ad-blocking on dnsmasq"
-msgstr "Ingen annonsblockering på dnsmasq"
+msgstr "Ingen annonsblockering i dnsmasq"
 
 msgid "No HTTPS/SSL support on device"
 msgstr "Enheten saknar stöd för HTTPS/SSL"
 
 msgid "No blocked list URLs nor blocked-domains enabled"
 msgstr ""
-"Inga URL:er till blockeringslistor eller blockerade domäner är aktiverade"
+"Inga URL:er till blockeringslistor och inga blockerade domäner är aktiverade"
 
 msgid "Not installed or not found"
-msgstr "Inte installerat eller kunde inte hittas"
+msgstr "Inte installerat eller hittades inte"
 
 msgid "Output Verbosity Setting"
 msgstr "Detaljnivå för utdata"
 
 msgid "Parallel downloads reduced to %s due to low free memory"
 msgstr ""
-"Antalet parallella hämtningar har minskats till %s på grund av lågt ledigt "
+"Antalet parallella hämtningar har minskats till %s på grund av lite ledigt "
 "minne"
 
 msgid "Pause"
@@ -485,8 +486,8 @@ msgid ""
 "Pause ad-blocking for the specified number of seconds when the Pause button "
 "is pressed."
 msgstr ""
-"Pausa annonsblockeringen i angivet antal sekunder när knappen Pausa trycks "
-"ned."
+"Pausa annonsblockeringen i angivet antal sekunder när du trycker på knappen "
+"Pausa."
 
 msgid "Pause time-out (in seconds)"
 msgstr "Pausens tidsgräns (i sekunder)"
@@ -499,10 +500,10 @@ msgid "Pick the LED not already used in %sSystem LED Configuration%s."
 msgstr "Välj en LED som inte redan används i %sSystemets LED-konfiguration%s."
 
 msgid "Pick the SmartDNS instance(s) for ad-blocking"
-msgstr "Välj SmartDNS-instans(er) för annonsblockering"
+msgstr "Välj SmartDNS-instanser för annonsblockering"
 
 msgid "Pick the dnsmasq instance(s) for ad-blocking"
-msgstr "Välj dnsmasq-instans(er) för annonsblockering"
+msgstr "Välj dnsmasq-instanser för annonsblockering"
 
 msgid "Please %sdonate%s to support development of this project."
 msgstr "%sDonera%s gärna för att stödja utvecklingen av projektet."
@@ -560,10 +561,10 @@ msgid "Select how often the update should run."
 msgstr "Välj hur ofta uppdateringen ska köras."
 
 msgid "Service Control"
-msgstr "Tjänstkontroll"
+msgstr "Tjänstekontroll"
 
 msgid "Service Details"
-msgstr "Tjänstedetaljer"
+msgstr "Tjänsteinformation"
 
 msgid "Service Errors"
 msgstr "Tjänstefel"
@@ -603,7 +604,7 @@ msgstr ""
 "sätt obetrodda certifikat."
 
 msgid "Some output"
-msgstr "Viss utmatning"
+msgstr "Viss utdata"
 
 msgid "Start"
 msgstr "Starta"
@@ -621,7 +622,7 @@ msgid "Stop"
 msgstr "Stoppa"
 
 msgid "Stop the download if it is stalled for set number of seconds."
-msgstr "Stoppa hämtningen om den står stilla i angivet antal sekunder."
+msgstr "Stoppa hämtningen om den har stannat i angivet antal sekunder."
 
 msgid ""
 "Stop the download if the connection cannot be established within this many "
@@ -649,7 +650,7 @@ msgid "Suppress output"
 msgstr "Undertryck utdata"
 
 msgid "The %s failed to discover WAN gateway"
-msgstr "%s kunde inte identifiera WAN-gatewayen"
+msgstr "%s kunde inte hitta WAN-gatewayen"
 
 msgid ""
 "The WebUI application (luci-app-adblock-fast) is outdated, please update it"
@@ -714,7 +715,9 @@ msgstr ""
 "information."
 
 msgid "URLs to file(s) containing lists to be allowed or blocked."
-msgstr "URL:er till filer som innehåller tillåtelse- eller blockeringslistor."
+msgstr ""
+"URL:er till filer som innehåller listor över domäner att tillåta eller "
+"blockera."
 
 msgid "Unable to retrieve %s status"
 msgstr "Det gick inte att hämta status för %s"
@@ -732,16 +735,16 @@ msgid "Unknown warning"
 msgstr "Okänd varning"
 
 msgid "Update Hour"
-msgstr "Uppdateringstimme"
+msgstr "Timme för uppdatering"
 
 msgid "Update Minute"
-msgstr "Uppdateringsminut"
+msgstr "Minut för uppdatering"
 
 msgid "Use ad-blocking on the SmartDNS instance(s)"
-msgstr "Använd annonsblockering på SmartDNS-instans(er)"
+msgstr "Använd annonsblockering i SmartDNS-instanser"
 
 msgid "Use ad-blocking on the dnsmasq instance(s)"
-msgstr "Använd annonsblockering på dnsmasq-instans(er)"
+msgstr "Använd annonsblockering i dnsmasq-instanser"
 
 msgid ""
 "Use of external dnsmasq config file detected, please set '%s' option to '%s'"

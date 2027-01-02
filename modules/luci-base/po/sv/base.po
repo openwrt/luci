@@ -1,9 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"PO-Revision-Date: 2026-11-24 11:49+0000\n"
-"Last-Translator: Daniel Nylander "
-"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2027-01-02 18:52+0000\n"
+"Last-Translator: Daniel Nylander <yeagersthlm@gmail.com>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/openwrt/luci/sv/>"
 "\n"
 "Language: sv\n"
@@ -11,28 +10,28 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "!known (not known)"
 msgstr "!känd (icke känd)"
 
 msgctxt "Yet unknown nftables table family (\"family\" table \"name\")"
 msgid "\"%h\" table \"%h\""
-msgstr "\"%h\" tabell \"%h\""
+msgstr "Tabell ”%h”, ”%h”"
 
 msgid "%.1f dB"
 msgstr "%.1f dB"
 
 msgid "%d Bit"
-msgstr "%d Bit"
+msgstr "%d bit"
 
 msgid "%d device"
 msgid_plural "%d devices"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d enhet"
+msgstr[1] "%d enheter"
 
 msgid "%d invalid field(s)"
-msgstr "%d ogiltiga fält(en)"
+msgstr "%d ogiltiga fält"
 
 msgid "%dh ago"
 msgstr "%d t sedan"
@@ -41,7 +40,7 @@ msgid "%dm ago"
 msgstr "%d min sedan"
 
 msgid "%dms ago"
-msgstr ""
+msgstr "för %d ms sedan"
 
 msgid "%ds ago"
 msgstr "%d s sedan"
@@ -64,7 +63,7 @@ msgstr ""
 "IPv6-begärare."
 
 msgid "%s down / %s up"
-msgstr ""
+msgstr "%s ned / %s upp"
 
 msgid ""
 "%s is an independent project that aims to reduce latency of a connection "
@@ -76,16 +75,16 @@ msgstr ""
 "traversering för att kringgå mellanliggande noder."
 
 msgid "%s is not available on 6 GHz and has been replaced by %s."
-msgstr ""
+msgstr "%s är inte tillgängligt på 6 GHz och har ersatts med %s."
 
 msgid "%s is untagged in multiple VLANs!"
-msgstr "%s är inte taggad i flera VLAN!"
+msgstr "%s är otaggad i flera VLAN!"
 
 msgid "%s means \"the address of the system running dnsmasq\"."
 msgstr "%s betyder ”adressen till systemet som kör dnsmasq”."
 
 msgid "%s modem"
-msgstr ""
+msgstr "%s modem"
 
 msgid ""
 "%s services running on this device in the default VRF context (ie., not "
@@ -107,10 +106,10 @@ msgid "%s; %d tokens separated by %s"
 msgstr "%s; %d token avgränsade med %s"
 
 msgid "'net30', 'p2p', or 'subnet'"
-msgstr "'net30', 'p2p', eller 'subnät'"
+msgstr "'net30', 'p2p' eller 'subnet'"
 
 msgid "(%d minute window, %d second interval)"
-msgstr "(%d minut-fönster, %d sekundintervall)"
+msgstr "(%d minuters tidsfönster, %d sekunders intervall)"
 
 msgid "(Max 1h == 3600)"
 msgstr "(Max 1 h == 3600)"
@@ -119,12 +118,12 @@ msgid "(empty)"
 msgstr "(tomt)"
 
 msgid "(no interfaces attached)"
-msgstr "(inga gränssnitt har bifogats)"
+msgstr "(inga gränssnitt anslutna)"
 
 msgid "+ %d more"
 msgid_plural "+ %d more"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "+ %d till"
+msgstr[1] "+ %d till"
 
 msgctxt "Label indicating further amount of allowed ips"
 msgid "+ %d more"
@@ -140,16 +139,16 @@ msgid "-- custom --"
 msgstr "-- anpassad --"
 
 msgid "-- default --"
-msgstr ""
+msgstr "-- standard --"
 
 msgid "-- match by label --"
-msgstr "-- matcha enligt märke --"
+msgstr "-- matcha efter etikett --"
 
 msgid "-- match by uuid --"
-msgstr "-- matcha enligt uuid --"
+msgstr "-- matcha efter UUID --"
 
 msgid "-- please select --"
-msgstr "-- Vänligen välj --"
+msgstr "-- välj --"
 
 msgid ""
 ". Select ports, then use T and U on each VLAN row to assign or remove tagged "
@@ -343,7 +342,7 @@ msgid "5m (5 minutes)"
 msgstr "5 min (5 minuter)"
 
 msgid "6-octet identifier as a hex string - no colons"
-msgstr "treställig hexadecimal sträng utan kolon"
+msgstr "identifierare på 6 oktetter som hexadecimal sträng utan kolon"
 
 msgid "7d (7 days)"
 msgstr "7 d (7 dagar)"
@@ -358,7 +357,7 @@ msgid "802.11k: Enable neighbor report via radio measurements."
 msgstr "802.11k: Aktivera grannrapport via radiomätningar."
 
 msgid "802.11r Fast Transition"
-msgstr "802.11r Snabb övergång"
+msgstr "802.11r snabb övergång"
 
 msgid "802.11s? Install mesh wpad"
 msgstr "802.11s? Installera wpad för mesh"
@@ -399,14 +398,13 @@ msgid "802.11w Association SA Query maximum timeout"
 msgstr "Max tidsfrist för svar på 802.11w uppkopplingsbegäran (SA Query)"
 
 msgid "802.11w Association SA Query retry timeout"
-msgstr ""
-"802.11w Association SA Query retry timeout (tidsåtgång för förnyad sökning)"
+msgstr "802.11w tidsgräns för nytt SA Query-försök vid associering"
 
 msgid "802.11w Management Frame Protection"
-msgstr "802.11w Management ramskydd"
+msgstr "802.11w skydd av hanteringsramar"
 
 msgid "802.11w maximum timeout"
-msgstr "802.11w maximal timeout"
+msgstr "802.11w maximal tidsgräns"
 
 msgid "802.11w retry timeout"
 msgstr "802.11w tidsgräns för förnyat försök"
@@ -418,7 +416,9 @@ msgid "802.3ad aggregation logic"
 msgstr "Aggregeringslogik för 802.3ad"
 
 msgid "90m (90 minutes - default)"
-msgstr "90 min (90 minuter – standard)"
+msgstr ""
+"Styr återsända Neighbor Solicitation-meddelanden. Publiceras i <abbr "
+"title=\"Router Advertisement\">RA</abbr>-meddelanden."
 
 msgid "; invalid MAC:"
 msgstr "; ogiltig MAC:"
@@ -437,7 +437,7 @@ msgid "<abbr title=\"Light Emitting Diode\">LED</abbr> Configuration"
 msgstr "<abbr title=\"Lysdiod\">LED</abbr>-konfiguration"
 
 msgid "<abbr title=\"Light Emitting Diode\">LED</abbr> Name"
-msgstr "<abbr title=\"Light Emitting Diode\">LED</abbr> Namn"
+msgstr "<abbr title=\"Lysdiod\">LED</abbr>-namn"
 
 msgid "<abbr title=\"Neighbour Discovery Protocol\">NDP</abbr>-Proxy"
 msgstr "<abbr title=\"Neighbour Discovery Protocol\">NDP</abbr>-proxy"
@@ -566,10 +566,10 @@ msgid ""
 "internet connection in the mesh) or having the gateway support turned off "
 "entirely (which is the default setting)."
 msgstr ""
-"En batman-adv-nod kan köras i serverläge (och dela sin internetanslutning "
-"med meshnätverket), i klientläge (och söka efter den lämpligaste "
-"internetanslutningen i meshnätverket) eller med gateway-stödet helt avstängt "
-"(vilket är standardinställningen)."
+"En batman-adv-nod kan köras i serverläge och dela sin internetanslutning med "
+"meshnätverket, i klientläge och söka efter den lämpligaste "
+"internetanslutningen i meshnätverket, eller med gatewaystödet helt avstängt, "
+"vilket är standard."
 
 msgid "A configuration for the device \"%s\" already exists"
 msgstr "En konfiguration för enheten \"%s\" finns redan"
@@ -595,7 +595,7 @@ msgstr ""
 "Specialaliasen local (255), main (254) och default (253) är också giltiga"
 
 msgid "A section named \"%s\" already exists"
-msgstr ""
+msgstr "En sektion med namnet ”%s” finns redan"
 
 msgid ""
 "A tie-breaker for clients and their routes when multiple routers exist on "
@@ -689,7 +689,7 @@ msgid "ARP retry threshold"
 msgstr "ARP-tröskel för nya försök"
 
 msgid "ARP traffic table \"%h\""
-msgstr "Trafik-tabell \"%h\" för ARP"
+msgstr "ARP-trafiktabell ”%h”"
 
 msgid "ARP validation policy"
 msgstr "Policy för ARP-validering"
@@ -705,34 +705,34 @@ msgstr ""
 "förväntningar på multicast."
 
 msgid "ATM (Asynchronous Transfer Mode)"
-msgstr "ATM (Asynkronymt överföringsläge)"
+msgstr "ATM (asynkront överföringsläge)"
 
 msgid "ATM Bridges"
 msgstr "ATM-bryggor"
 
 msgid "ATM Virtual Channel Identifier (VCI)"
-msgstr "ATM Virtual Channel Identifier (VCI)"
+msgstr "Identifierare för virtuell ATM-kanal (VCI)"
 
 msgid "ATM Virtual Path Identifier (VPI)"
-msgstr "ATM Virtual Path Identifier (VPI)"
+msgstr "Identifierare för virtuell ATM-sökväg (VPI)"
 
 msgid ""
 "ATM bridges expose encapsulated ethernet in AAL5 connections as virtual "
 "Linux network interfaces which can be used in conjunction with DHCP or PPP "
 "to dial into the provider network."
 msgstr ""
-"ATM-bryggor exponerar inkapslat Ethernet i AAL5-anslutningar som virtuella "
-"Linux-nätverksgränssnitt, vilka kan användas tillsammans med DHCP eller PPP "
-"för att ansluta till leverantörens nätverk."
+"ATM-bryggor visar inkapslad Ethernet-trafik i AAL5-anslutningar som "
+"virtuella Linux-nätverksgränssnitt. De kan användas med DHCP eller PPP för "
+"att ansluta till leverantörens nätverk."
 
 msgid "ATM device number"
-msgstr "ATM enhetsnummer"
+msgstr "ATM-enhetsnummer"
 
 msgid "Absent"
-msgstr "Frånvarande"
+msgstr "Saknas"
 
 msgid "Absent Interface"
-msgstr "Frånvarande gränssnitt"
+msgstr "Gränssnitt saknas"
 
 msgctxt "footstrap"
 msgid "Accent"
@@ -776,7 +776,7 @@ msgstr "Åtkomsttekniker"
 
 msgctxt "footstrap"
 msgid "Acrylic"
-msgstr ""
+msgstr "Akryl"
 
 msgid "Action"
 msgstr "Åtgärd"
@@ -791,19 +791,19 @@ msgid "Active Connections"
 msgstr "Aktiva anslutningar"
 
 msgid "Active DHCPv4 Leases"
-msgstr "Aktiva DHCP-kontrakt"
+msgstr "Aktiva DHCPv4-tilldelningar"
 
 msgid "Active DHCPv6 Leases"
 msgstr "Aktiva DHCPv6-kontrakt"
 
 msgid "Active IPv4 Routes"
-msgstr "Aktiva IPv4 rutter"
+msgstr "Aktiva IPv4-rutter"
 
 msgid "Active IPv4 Rules"
 msgstr "Aktiva IPv4-regler"
 
 msgid "Active IPv6 Routes"
-msgstr "Aktiva IPv6 rutter"
+msgstr "Aktiva IPv6-rutter"
 
 msgid "Active IPv6 Rules"
 msgstr "Aktiva IPv6-regler"
@@ -812,10 +812,10 @@ msgid "Active backup"
 msgstr "Aktiv reserv"
 
 msgid "Active peers"
-msgstr "Aktiva jämlikar"
+msgstr "Aktiva motparter"
 
 msgid "Ad-Hoc"
-msgstr "Ad-Hoc"
+msgstr "Ad hoc"
 
 msgid "Adaptive load balancing"
 msgstr "Adaptiv belastningsutjämning"
@@ -855,7 +855,7 @@ msgid "Add device configuration…"
 msgstr "Lägg till enhetskonfiguration…"
 
 msgid "Add execute permission to directories"
-msgstr ""
+msgstr "Lägg till körrättighet för kataloger"
 
 msgid "Add instance"
 msgstr "Lägg till instans"
@@ -870,12 +870,12 @@ msgid ""
 "interfaces. Choose an acceptable URI <code>tls://</code>, <code>tcp://</"
 "code>, <code>unix://</code> or <code>quic://</code>"
 msgstr ""
-"Lägg till lyssnare för att acceptera inkommande jämlikanslutningar från icke-"
-"lokala noder. Upptäckt av jämlikar via multicast fungerar oberoende av vilka "
-"lyssnare som anges här. URI-format: <code>tls://0.0.0.0:0</code> eller "
-"<code>tls://[::]:0</code> för att lyssna på alla gränssnitt. Välj en giltig "
-"URI: <code>tls://</code>, <code>tcp://</code>, <code>unix://</code> eller "
-"<code>quic://</code>"
+"Lägg till lyssnare för att acceptera inkommande anslutningar från externa "
+"noder. Upptäckt av motparter via multicast fungerar oberoende av vilka "
+"lyssnare som anges här. URI-format: <code>tls://0.0.0.0:0</code> eller <code>"
+"tls://[::]:0</code> för att lyssna på alla gränssnitt. Välj en giltig URI: "
+"<code>tls://</code>, <code>tcp://</code>, <code>unix://</code> eller <code>"
+"quic://</code>"
 
 msgid "Add local domain suffix to names served from hosts files."
 msgstr ""
@@ -893,7 +893,7 @@ msgstr ""
 "innehåll, en fil eller en URL."
 
 msgid "Add peer"
-msgstr "Lägg till en jämlike"
+msgstr "Lägg till motpart"
 
 msgid "Add peer address"
 msgstr "Lägg till jämlikeadress"
@@ -909,7 +909,9 @@ msgid "Add server instance"
 msgstr "Lägg till serverinstans"
 
 msgid "Add static forward and reverse DNS entries for this host."
-msgstr "Lägg till statiska framåt- och bakåt-DNS-poster för den här värden."
+msgstr ""
+"Lägg till statiska DNS-poster för framåt- och bakåtuppslagning av den här "
+"värden."
 
 msgid "Add subnet address to forwards"
 msgstr "Lägg till undernätsadress i vidarebefordringar"
@@ -924,13 +926,13 @@ msgstr ""
 "Lägg till begärarens MAC-adress i DNS-frågor som vidarebefordras uppströms."
 
 msgid "Add to Blacklist"
-msgstr "Lägg till i Blockeringslistan"
+msgstr "Lägg till i blockeringslistan"
 
 msgid "Add to Whitelist"
 msgstr "Lägg till i tillåtelselistan"
 
 msgid "Additional Peers"
-msgstr "Ytterligare jämlikar"
+msgstr "Ytterligare motparter"
 
 msgid "Additional authentication over TLS"
 msgstr "Ytterligare autentisering via TLS"
@@ -969,9 +971,13 @@ msgid ""
 "unauthenticated and can read and replace the Thread dataset, including the "
 "network key: firewall any other address to trusted hosts."
 msgstr ""
+"Adress som REST-API:t lyssnar på, 127.0.0.1 om inget anges. API:t saknar "
+"autentisering och kan läsa och ersätta Thread-datamängden, inklusive "
+"nätverksnyckeln. Begränsa alla andra adresser till betrodda värdar med "
+"brandväggen."
 
 msgid "Address to access local relay bridge"
-msgstr "Adress för att komma åt lokal reläbrygga"
+msgstr "Adress för åtkomst till den lokala reläbryggan"
 
 msgid "Addresses"
 msgstr "Adresser"
@@ -1039,7 +1045,7 @@ msgstr "Varning"
 
 msgctxt "Batman-adv algorithm"
 msgid "Algorithm: %h"
-msgstr ""
+msgstr "Algoritm: %h"
 
 msgid "Alias Interface"
 msgstr "Alias-gränssnitt"
@@ -1057,13 +1063,13 @@ msgid "All ARP targets must be reachable to consider the link valid"
 msgstr "Alla ARP-mål måste vara nåbara för att länken ska betraktas som giltig"
 
 msgid "All instances"
-msgstr ""
+msgstr "Alla instanser"
 
 msgid "All ports active"
 msgstr "Alla portar aktiva"
 
 msgid "All servers"
-msgstr "Alla Servrar"
+msgstr "Alla servrar"
 
 msgid ""
 "Allocate IP addresses sequentially, starting from the lowest available "
@@ -1101,10 +1107,10 @@ msgid "Allow all except listed"
 msgstr "Tillåt alla utom listade"
 
 msgid "Allow browsing directories"
-msgstr ""
+msgstr "Tillåt bläddring i kataloger"
 
 msgid "Allow client-to-client traffic"
-msgstr "Tillåt klient-till-klienttraffik"
+msgstr "Tillåt trafik mellan klienter"
 
 msgid "Allow full UCI access for legacy applications"
 msgstr "Tillåt full UCI-åtkomst för äldre program"
@@ -1119,7 +1125,7 @@ msgid "Allow localhost"
 msgstr "Tillåt localhost"
 
 msgid "Allow multiple clients with same certificate"
-msgstr "Tillåt flertalet klienter med samma certifikat"
+msgstr "Tillåt flera klienter med samma certifikat"
 
 msgid "Allow only one session"
 msgstr "Tillåt endast en session"
@@ -1131,9 +1137,7 @@ msgid "Allow receiving on inactive ports"
 msgstr "Tillåt mottagning på inaktiva portar"
 
 msgid "Allow remote hosts to connect to local SSH forwarded ports"
-msgstr ""
-"Tillåt fjärrstyrda värdar att ansluta via SSH till lokalt vidarebefordrade "
-"portar"
+msgstr "Tillåt fjärrvärdar att ansluta till lokalt vidarebefordrade SSH-portar"
 
 msgid "Allow remote to change its IP or port"
 msgstr "Tillåt fjärränden att ändra sin IP-adress eller port"
@@ -1151,10 +1155,10 @@ msgid "Allowed IPs"
 msgstr "Tillåtna IP-adresser"
 
 msgid "Allowed maximum of connected clients"
-msgstr "Maximalt antalet tillåtna ansluta klienter"
+msgstr "Maximalt antal tillåtna anslutna klienter"
 
 msgid "Allowed maximum of internal routes per client"
-msgstr ""
+msgstr "Högsta tillåtna antal interna rutter per klient"
 
 msgid "Allowed maximum of new connections"
 msgstr "Maximalt antalet nya tillåtna anslutningar"
@@ -1173,7 +1177,7 @@ msgstr ""
 "konfigurationsalternativ som gör att OpenVPN inte kan starta. Läs manualen."
 
 msgid "Alternatively, a multicast address to reach a group of peers."
-msgstr "Alternativt en multicastadress för att nå en grupp jämlikar."
+msgstr "Alternativt en multicastadress för att nå en grupp motparter."
 
 msgid "Always"
 msgstr "Alltid"
@@ -1194,7 +1198,7 @@ msgstr ""
 "använda detta alternativ överensstämmer inte med IEEE 802.11n-2009!"
 
 msgid "Amber"
-msgstr ""
+msgstr "Bärnsten"
 
 msgid "Amount of Duplicate Address Detection probes to send"
 msgstr "Antal sonderingar för Duplicate Address Detection som ska skickas"
@@ -1234,15 +1238,15 @@ msgid ""
 "Announce this device as default router if a local IPv6 default route is "
 "present."
 msgstr ""
-"Tillkännage den här enheten som en standard-router om en lokal standard-rutt "
-"för IPv6 är närvarande."
+"Annonsera den här enheten som standardrouter om en lokal IPv6-standardrutt "
+"finns."
 
 msgid ""
 "Announce this device as default router if a public IPv6 prefix is available, "
 "regardless of local default route availability."
 msgstr ""
-"Tillkännage den här enheten som en standard-router om en publik IPv6-prefix "
-"är tillgänglig oavsett tillgänglighet för standardrutt."
+"Annonsera den här enheten som standardrouter om ett offentligt IPv6-prefix "
+"finns, oavsett om en lokal standardrutt finns."
 
 msgid ""
 "Announce this device as default router regardless of whether a prefix or "
@@ -1258,7 +1262,7 @@ msgid "Anonymous Mount"
 msgstr "Anonym montering"
 
 msgid "Anonymous Swap"
-msgstr "Anonym Swap"
+msgstr "Anonymt växlingsutrymme"
 
 msgid "Any"
 msgstr "Valfri"
@@ -1271,7 +1275,7 @@ msgid "Any zone"
 msgstr "Någon zon"
 
 msgid "Append log to file"
-msgstr "Lägg till loggen i fil"
+msgstr "Lägg till loggen i en fil"
 
 msgid "Apply backup?"
 msgstr "Verkställ säkerhetskopia?"
@@ -1287,10 +1291,10 @@ msgid "Apply these DHCP Options"
 msgstr "Tillämpa dessa DHCP-alternativ"
 
 msgid "Apply unchecked"
-msgstr "Tillämpa omarkerade"
+msgstr "Tillämpa de omarkerade"
 
 msgid "Applying configuration changes… %ds"
-msgstr "Verkställer ändringar i konfigurationen... %ds"
+msgstr "Tillämpar konfigurationsändringar… %ds"
 
 msgid "Architecture"
 msgstr "Arkitektur"
@@ -1309,6 +1313,8 @@ msgid ""
 "Ask the device to renew its lease now; the lease is forgotten if the device "
 "does not respond"
 msgstr ""
+"Be enheten att förnya sin tilldelning nu. Tilldelningen glöms om enheten "
+"inte svarar."
 
 msgid "Assign VLAN %d as tagged on selected ports"
 msgstr "Tilldela VLAN %d som taggat på valda portar"
@@ -1319,8 +1325,8 @@ msgstr "Tilldela VLAN %d som otaggat (native) på valda portar"
 msgid ""
 "Assign a part of given length of every public IPv6-prefix to this interface"
 msgstr ""
-"Tilldela en del av en given längd av varje offentligt IPv6-prefix till det "
-"här gränssnittet"
+"Tilldela det här gränssnittet en del av angiven längd av varje offentligt "
+"IPv6-prefix"
 
 msgid "Assign membership"
 msgstr "Tilldela medlemskap"
@@ -1340,14 +1346,14 @@ msgid ""
 "At least <strong>%h</strong> per <strong>%h</strong>, burst of <strong>%h</"
 "strong>"
 msgstr ""
-"Minst <strong>%h</strong> per <strong>%h</strong>, burst på <strong>%h</"
+"Minst <strong>%h</strong> per <strong>%h</strong>, burststorlek <strong>%h</"
 "strong>"
 
 msgid ""
 "At most <strong>%h</strong> per <strong>%h</strong>, burst of <strong>%h</"
 "strong>"
 msgstr ""
-"Högst <strong>%h</strong> per <strong>%h</strong>, burst på <strong>%h</"
+"Högst <strong>%h</strong> per <strong>%h</strong>, burststorlek <strong>%h</"
 "strong>"
 
 msgid "Attempt to enable configured mount points for attached devices"
@@ -1373,7 +1379,7 @@ msgid "Authentication Type"
 msgstr "Typ av autentisering"
 
 msgid "Authoritative"
-msgstr "Auktoritär"
+msgstr "Auktoritativ"
 
 msgid "Authorization Required"
 msgstr "Tillstånd krävs"
@@ -1396,7 +1402,7 @@ msgid "Automatic"
 msgstr "Automatisk"
 
 msgid "Automatic Homenet (HNCP)"
-msgstr "Automatiskt hemnet (HNCP)"
+msgstr "Automatiskt hemnät (HNCP)"
 
 msgid ""
 "Automatic channel selection skips the DFS channels. These need a radar check "
@@ -1404,6 +1410,10 @@ msgid ""
 "to leave the channel when a radar is detected. Where all 5 GHz channels are "
 "DFS channels, no channel is found then."
 msgstr ""
+"Automatiskt kanalval hoppar över DFS-kanalerna. De kräver en radarkontroll "
+"på 1 till 10 minuter innan åtkomstpunkten startar, och åtkomstpunkten måste "
+"lämna kanalen om radar upptäcks. Om alla 5 GHz-kanaler är DFS-kanaler hittas "
+"då ingen kanal."
 
 msgid ""
 "Automatic mac learning using multicast; inserts unknown source link layer "
@@ -1431,10 +1441,10 @@ msgid "Automatically redirect default route"
 msgstr "Omdirigera standardrutten automatiskt"
 
 msgid "Automount Filesystem"
-msgstr "Monstera filsystem automatiskt"
+msgstr "Montera filsystem automatiskt"
 
 msgid "Automount Swap"
-msgstr "Montera Swap automatiskt"
+msgstr "Montera växlingsutrymme automatiskt"
 
 msgid "Avahi IPv4LL"
 msgstr "Avahi IPv4LL"
@@ -1464,32 +1474,32 @@ msgid "BSSID"
 msgstr "BSSID"
 
 msgid "Back to Overview"
-msgstr "Backa till Överblick"
+msgstr "Tillbaka till översikten"
 
 msgid "Back to peer configuration"
-msgstr "Tillbaka till konfiguration av jämlike"
+msgstr "Tillbaka till konfiguration av motpart"
 
 msgid "Back to settings"
 msgstr "Tillbaka till inställningar"
 
 msgid "Backbone network"
-msgstr ""
+msgstr "Stamnät"
 
 msgid "Backbone network is not configured"
-msgstr ""
+msgstr "Stamnätet är inte konfigurerat"
 
 msgctxt "footstrap"
 msgid "Background"
 msgstr "Bakgrund"
 
 msgid "Backup"
-msgstr "Säkerhetskopia"
+msgstr "Reservläge"
 
 msgid "Backup / Flash Firmware"
-msgstr "Säkerhetskopiera / Flasha inre mjukvara"
+msgstr "Säkerhetskopiera / flasha fast programvara"
 
 msgid "Backup file list"
-msgstr "Säkerhetskopiera fillista"
+msgstr "Filförteckning för säkerhetskopiering"
 
 msgid "Band"
 msgstr "Band"
@@ -1521,10 +1531,10 @@ msgid "Batman VLAN Interface"
 msgstr "Batman-VLAN-gränssnitt"
 
 msgid "Batman-adv"
-msgstr ""
+msgstr "Batman-adv"
 
 msgid "Batman-adv Status"
-msgstr ""
+msgstr "Batman-adv-status"
 
 msgid ""
 "Batman-adv has a built-in layer 2 fragmentation for unicast data flowing "
@@ -1574,7 +1584,7 @@ msgid "Bind NTP server"
 msgstr "Bind NTP-server"
 
 msgid "Bind interface"
-msgstr "Bind gränssnitt"
+msgstr "Bind gränssnittet"
 
 msgid ""
 "Bind only to configured interface addresses, instead of the wildcard address."
@@ -1603,17 +1613,17 @@ msgid "Bitrate"
 msgstr "Bithastighet"
 
 msgid "Blue"
-msgstr ""
+msgstr "Blå"
 
 msgctxt "footstrap"
 msgid "Blur"
-msgstr ""
+msgstr "Oskärpa"
 
 msgid "Bonding Mode"
 msgstr "Bonding-läge"
 
 msgid "Bonding Policy"
-msgstr "Bonding-policy"
+msgstr "Länkningspolicy"
 
 msgid "Bonding/Aggregation device"
 msgstr "Bonding-/aggregeringsenhet"
@@ -1626,14 +1636,14 @@ msgid "Both \"Relay from\" and \"Relay to address\" must be specified."
 msgstr "Både ”Relä från” och ”Relä till adress” måste anges."
 
 msgid "Both apply to the same interfaces."
-msgstr ""
+msgstr "Båda gäller samma gränssnitt."
 
 msgid "Bridge"
 msgstr "brygga"
 
 msgctxt "MACVLAN mode"
 msgid "Bridge (Support direct communication between MAC VLANs)"
-msgstr "Brygga (Stötta direktkommunikation mellan MAC-VLAN)"
+msgstr "Brygga (stöd för direktkommunikation mellan MAC-VLAN)"
 
 msgid "Bridge VLAN filtering"
 msgstr "VLAN-filtrering för brygga"
@@ -1645,7 +1655,7 @@ msgid "Bridge device"
 msgstr "Bryggenhet"
 
 msgid "Bridge port specific options"
-msgstr "Port-specifika alternativ för brygga"
+msgstr "Bryggportsspecifika alternativ"
 
 msgid "Bridge ports"
 msgstr "Portar för brygga"
@@ -1657,13 +1667,13 @@ msgid "Bridge unit number"
 msgstr "Enhetsnummer för brygga"
 
 msgid "Brightness"
-msgstr ""
+msgstr "Ljusstyrka"
 
 msgid "Bring up empty bridge"
 msgstr "Aktivera tom brygga"
 
 msgid "Bring up on boot"
-msgstr "Slå på vid uppstart"
+msgstr "Aktivera vid uppstart"
 
 msgid "Bring up the bridge interface even if no ports are attached"
 msgstr "Aktivera brygggränssnittet även om inga portar är anslutna"
@@ -1689,7 +1699,8 @@ msgstr ""
 
 msgid "CA certificate; if empty it will be saved after the first connection."
 msgstr ""
-"CA-certifikat; om tom så kommer den att sparas efter första anslutningen."
+"CA-certifikat. Om fältet är tomt sparas certifikatet efter den första "
+"anslutningen."
 
 msgid "CA path"
 msgstr "CA-sökväg"
@@ -1698,7 +1709,7 @@ msgid "CHAP"
 msgstr "CHAP"
 
 msgid "CLAT configuration failed"
-msgstr "CLAT konfiguration misslyckades"
+msgstr "CLAT-konfigurationen misslyckades"
 
 msgid "CNAME"
 msgstr "CNAME"
@@ -1762,7 +1773,7 @@ msgstr "Fånga paket direkt efter att nätverkskortet har tagit emot dem"
 
 msgctxt "footstrap"
 msgid "Card opacity"
-msgstr ""
+msgstr "Kortens opacitet"
 
 msgctxt "footstrap"
 msgid "Cards"
@@ -1793,7 +1804,7 @@ msgid "Certificate constraint (SAN)"
 msgstr "Certifikatbegränsning (SAN)"
 
 msgid "Certificate constraint (Subject)"
-msgstr "Certifikatbegränsning (Subject)"
+msgstr "Certifikatbegränsning (ämne)"
 
 msgid "Certificate constraint (Wildcard)"
 msgstr "Certifikatbegränsning (jokertecken)"
@@ -1834,7 +1845,7 @@ msgid "Chain hook \"%h\""
 msgstr "Kedjehook ”%h”"
 
 msgid "Change process priority"
-msgstr "Ändra process-prioritet"
+msgstr "Ändra processprioritet"
 
 msgid "Change to directory before initialization"
 msgstr "Byt till katalog före initiering"
@@ -1863,27 +1874,28 @@ msgstr ""
 "”Osparade ändringar” för att tillämpa dem."
 
 msgid "Changes the administrator password for accessing the device"
-msgstr ""
+msgstr "Ändrar administratörslösenordet för åtkomst till enheten"
 
 msgid "Channel"
 msgstr "Kanal"
 
 msgid "Channel Analysis"
-msgstr "Analys för kanaler"
+msgstr "Kanalanalys"
 
 msgid "Channel Width"
-msgstr "Räckvidd för kanal"
+msgstr "Kanalbredd"
 
 msgid "Check filesystems before mount"
 msgstr "Kontrollera filsystemen innan de monteras"
 
 msgid "Check peer certificate against a CRL"
-msgstr "Kontrollera jämlikens certifikat mot en CRL"
+msgstr "Kontrollera motpartens certifikat mot en CRL"
 
 msgid ""
 "Check that the DSL cable is plugged into this device and into the wall "
 "socket."
 msgstr ""
+"Kontrollera att DSL-kabeln är ansluten till både enheten och vägguttaget."
 
 msgid "Check this option to delete the existing networks from this radio."
 msgstr ""
@@ -1916,9 +1928,9 @@ msgid ""
 "fill out the <em>custom</em> field to define a new zone and attach the "
 "interface to it."
 msgstr ""
-"Välj den brandväggszon som ska tilldelas gränssnittet. Välj "
-"<em>ospecificerad</em> för att ta bort gränssnittet från den associerade "
-"zonen eller fyll i fältet <em>anpassad</em> för att definiera en ny zon och "
+"Välj den brandväggszon som ska tilldelas gränssnittet. Välj <em>"
+"ospecificerad</em> för att ta bort gränssnittet från den tillhörande zonen "
+"eller fyll i fältet <em>anpassad</em> för att definiera en ny zon och "
 "ansluta gränssnittet till den."
 
 msgid ""
@@ -1987,8 +1999,8 @@ msgid ""
 "Close inactive connection after the given amount of seconds, use 0 to "
 "persist connection"
 msgstr ""
-"Stäng inaktiv anslutning efter angivet antal sekunder; använd 0 för att "
-"behålla anslutningen"
+"Stäng en inaktiv anslutning efter angivet antal sekunder. Använd 0 för att "
+"behålla anslutningen."
 
 msgid ""
 "Cold standby; Establish a connection only when no other interface is "
@@ -2007,11 +2019,11 @@ msgid "Collisions seen"
 msgstr "Observerade kollisioner"
 
 msgid "Color"
-msgstr ""
+msgstr "Färg"
 
 msgctxt "footstrap"
 msgid "Colour scheme"
-msgstr ""
+msgstr "Färgschema"
 
 msgctxt "footstrap"
 msgid "Colours"
@@ -2019,13 +2031,13 @@ msgstr "Färger"
 
 msgctxt "footstrap"
 msgid "Colours the page so you can tell routers apart."
-msgstr ""
+msgstr "Färgsätter sidan så att du kan skilja routrar åt."
 
 msgid "Command"
 msgstr "Kommando"
 
 msgid "Command OK"
-msgstr "Kommandot OK"
+msgstr "Kommandot lyckades"
 
 msgid "Command failed"
 msgstr "Kommandot misslyckades"
@@ -2065,7 +2077,7 @@ msgid "Configuration Export"
 msgstr "Export av konfiguration"
 
 msgid "Configuration changes applied."
-msgstr "Konfigurationsändringar sparade."
+msgstr "Konfigurationsändringarna har tillämpats."
 
 msgid "Configuration changes have been rolled back!"
 msgstr "Konfigurationsändringar har återställts!"
@@ -2077,7 +2089,7 @@ msgid "Configure VLANs and per-port VLAN membership on bridge device"
 msgstr "Konfigurera VLAN och VLAN-medlemskap per port på bryggenheten"
 
 msgid "Configure client mode"
-msgstr "Ställ in klient-läge"
+msgstr "Konfigurera klientläge"
 
 msgid "Configure server Ipv6 mode"
 msgstr "Konfigurera serverns IPv6-läge"
@@ -2107,7 +2119,7 @@ msgid ""
 "Configures the default router advertisement in <abbr title=\"Router "
 "Advertisement\">RA</abbr> messages."
 msgstr ""
-"Konfigurerar annonseringen av standardrouter i <abbr title=\"Router "
+"Konfigurerar annonseringen av standardroutern i <abbr title=\"Router "
 "Advertisement\">RA</abbr>-meddelanden."
 
 msgid ""
@@ -2147,13 +2159,13 @@ msgid "Connected"
 msgstr "Ansluten"
 
 msgid "Connected for"
-msgstr ""
+msgstr "Ansluten sedan"
 
 msgid "Connected on Hardware Interface"
-msgstr ""
+msgstr "Ansluten via maskinvarugränssnitt"
 
 msgid "Connecting"
-msgstr ""
+msgstr "Ansluter"
 
 msgid "Connection attempt failed"
 msgstr "Anslutningsförsök misslyckades"
@@ -2174,7 +2186,7 @@ msgid "Connections"
 msgstr "Anslutningar"
 
 msgid "Connectivity change"
-msgstr "Förändring i anslutbarhet"
+msgstr "Ändrad anslutning"
 
 msgctxt "nft ct state"
 msgid "Conntrack state"
@@ -2246,7 +2258,7 @@ msgstr ""
 
 msgctxt "footstrap"
 msgid "Could not save to the router. Reload the page and try again."
-msgstr ""
+msgstr "Det gick inte att spara på routern. Ladda om sidan och försök igen."
 
 msgid "Count"
 msgstr "Antal"
@@ -2270,13 +2282,13 @@ msgid "Create Directory"
 msgstr "Skapa katalog"
 
 msgid "Create Folder"
-msgstr ""
+msgstr "Skapa mapp"
 
 msgid "Create interface"
 msgstr "Skapa gränssnitt"
 
 msgid "Critical"
-msgstr "Kritiskt"
+msgstr "Kritisk"
 
 msgid "Cron"
 msgstr "Cron"
@@ -2291,10 +2303,10 @@ msgid "Cryptography"
 msgstr "Kryptografi"
 
 msgid "Current directory:"
-msgstr ""
+msgstr "Aktuell katalog:"
 
 msgid "Current power"
-msgstr "Nuvarande ström"
+msgstr "Nuvarande effekt"
 
 msgctxt "nft meta hour"
 msgid "Current time"
@@ -2305,7 +2317,7 @@ msgid "Current weekday"
 msgstr "Nuvarande veckodag"
 
 msgid "Custom"
-msgstr ""
+msgstr "Anpassad"
 
 msgid "Custom Interface"
 msgstr "Anpassat gränssnitt"
@@ -2321,17 +2333,17 @@ msgid "Custom flash interval (kernel: timer)"
 msgstr "Eget blinkintervall (kärna: timer)"
 
 msgid "Custom: Use different options (these options are prefixed with %s)."
-msgstr ""
+msgstr "Anpassad: Använd andra alternativ (dessa alternativ har prefixet %s)."
 
 msgid "Customize permissions"
-msgstr ""
+msgstr "Anpassa behörigheter"
 
 msgid ""
 "Customizes the behaviour of the device <abbr title=\"Light Emitting "
 "Diode\">LED</abbr>s if possible."
 msgstr ""
-"Anpassar beteendet för enhetens <abbr title=\"Light Emitting Diode\">LED</"
-"abbr>-lampor om möjligt."
+"Anpassar om möjligt beteendet hos enhetens <abbr title=\"Lysdiod\">LED</"
+"abbr>-lampor."
 
 msgid "DAD transmits"
 msgstr "DAD-överföringar"
@@ -2343,13 +2355,13 @@ msgid "DAE-Port"
 msgstr "DAE-port"
 
 msgid "DAE-Secret"
-msgstr "DAE-nyckel"
+msgstr "DAE-hemlighet"
 
 msgid "DHCP"
 msgstr "DHCP"
 
 msgid "DHCP Leases"
-msgstr "DHCP-lån"
+msgstr "DHCP-tilldelningar"
 
 msgid "DHCP Options"
 msgstr "Alternativ för DHCP"
@@ -2395,7 +2407,7 @@ msgid "DNS"
 msgstr "DNS"
 
 msgid "DNS Forwards"
-msgstr "DNS Vidarebefordringar"
+msgstr "DNS-vidarebefordringar"
 
 msgid "DNS Records"
 msgstr "DNS-poster"
@@ -2432,7 +2444,7 @@ msgid "DNSSEC"
 msgstr "DNSSEC"
 
 msgid "DNSSEC check unsigned"
-msgstr "DNSSEC-kontroll av osignerat"
+msgstr "Kontrollera osignerade DNSSEC-svar"
 
 msgid "DPD Idle Timeout"
 msgstr "DPD-tidsgräns vid inaktivitet"
@@ -2447,10 +2459,10 @@ msgid "DSL"
 msgstr "DSL"
 
 msgid "DSL line mode"
-msgstr "DSL-ledningsläge"
+msgstr "DSL-linjeläge"
 
 msgid "DSLAM (%s)"
-msgstr ""
+msgstr "DSLAM (%s)"
 
 msgid "DTIM Interval"
 msgstr "DTIM-intervall"
@@ -2488,7 +2500,7 @@ msgid "Default DUID"
 msgstr "Standard-DUID"
 
 msgid "Default gateway"
-msgstr "Standard gateway"
+msgstr "Standardgateway"
 
 msgctxt "Dnsmasq instance"
 msgid "Default instance"
@@ -2548,7 +2560,7 @@ msgid "Delete"
 msgstr "Ta bort"
 
 msgid "Delete file…"
-msgstr ""
+msgstr "Ta bort fil…"
 
 msgid "Delete key"
 msgstr "Radera nyckel"
@@ -2589,7 +2601,7 @@ msgstr "Destination"
 
 msgctxt "nft ip daddr"
 msgid "Destination IP"
-msgstr "Destinationens IP"
+msgstr "Målets IP-adress"
 
 msgctxt "nft ip6 daddr"
 msgid "Destination IPv6"
@@ -2614,7 +2626,7 @@ msgstr "Enhet"
 
 msgctxt "Batman-adv device heading"
 msgid "Device \"%h\""
-msgstr ""
+msgstr "Enhet ”%h”"
 
 msgid "Device Configuration"
 msgstr "Enhetskonfiguration"
@@ -2675,10 +2687,10 @@ msgid "Dim"
 msgstr "Dämpad"
 
 msgid "Dir"
-msgstr "Kat"
+msgstr "Katalog"
 
 msgid "Directories"
-msgstr ""
+msgstr "Kataloger"
 
 msgid "Directory"
 msgstr "Katalog"
@@ -2705,11 +2717,18 @@ msgid ""
 "global hosts directory (Network &gt; DHCP &gt; odhcpd) is used. Otherwise, a "
 "subdirectory of the global one is recommended (odhcpd only)."
 msgstr ""
+"Katalog där hosts-filen (mappning från IP-adress till värdnamn) för det här "
+"gränssnittet ska lagras, exempelvis för en separat DNS-serverinstans. Om "
+"inget anges används den globala hosts-katalogen (Nätverk &gt; DHCP &gt; "
+"odhcpd). Annars rekommenderas en underkatalog till den globala katalogen "
+"(endast odhcpd)."
 
 msgid ""
 "Directory to store the lease files in (one file per interface, their "
 "contents are internal to <code>odhcpd</code>)."
 msgstr ""
+"Katalog där tilldelningsfilerna ska lagras (en fil per gränssnitt, "
+"innehållet är internt för <code>odhcpd</code>)."
 
 msgid ""
 "Directs packet flows to specific CPUs where the local socket owner listens "
@@ -2741,10 +2760,10 @@ msgid "Disable Inactivity Polling"
 msgstr "Inaktivera inaktivitetskontroll"
 
 msgid "Disable Paging"
-msgstr "Inaktivera paging"
+msgstr "Inaktivera växling till disk"
 
 msgid "Disable options consistency check"
-msgstr "Inaktivera kontroll av alternativens konsekvens"
+msgstr "Inaktivera kontroll av att alternativen är förenliga"
 
 msgid "Disable this interface"
 msgstr "Inaktivera detta gränssnitt"
@@ -2782,10 +2801,10 @@ msgid "Discard upstream responses containing {rfc_1918_link} addresses."
 msgstr "Kassera uppströmssvar som innehåller {rfc_1918_link}-adresser."
 
 msgid "Disconnect"
-msgstr "Koppla ner"
+msgstr "Koppla från"
 
 msgid "Disconnected"
-msgstr ""
+msgstr "Frånkopplad"
 
 msgid "Disconnection attempt failed"
 msgstr "Frånkopplingsförsöket misslyckades"
@@ -2794,10 +2813,10 @@ msgid "Disconnection attempt failed."
 msgstr "Frånkopplingsförsöket misslyckades."
 
 msgid "Disk space"
-msgstr "diskutrymme"
+msgstr "Diskutrymme"
 
 msgid "Dismiss"
-msgstr "Avfärda"
+msgstr "Stäng"
 
 msgid "Distance Optimization"
 msgstr "Avståndsoptimering"
@@ -2823,6 +2842,8 @@ msgid ""
 "Dnsmasq instance to which this DHCP server is bound. If unspecified, the "
 "section is valid for all dnsmasq instances."
 msgstr ""
+"Dnsmasq-instans som den här DHCP-servern är bunden till. Om inget anges "
+"gäller sektionen för alla dnsmasq-instanser."
 
 msgid ""
 "Dnsmasq instance to which this boot section is bound. If unspecified, the "
@@ -2835,10 +2856,10 @@ msgid "Do not bind to local address and port"
 msgstr "Bind inte till lokal adress och port"
 
 msgid "Do not cache negative replies, e.g. for non-existent domains."
-msgstr "Cachea inte negativa svar, t.ex för icke-existerade domäner."
+msgstr "Cacha inte negativa svar, t.ex. för domäner som inte finns."
 
 msgid "Do not create host route to peer (optional)."
-msgstr "Skapa inte värdrutt till jämliken (valfritt)."
+msgstr "Skapa inte en värdrutt till motparten (valfritt)."
 
 msgid "Do not listen on the specified interfaces."
 msgstr "Förhindra lyssning på dessa gränssnitt."
@@ -2874,7 +2895,7 @@ msgid "Do not track"
 msgstr "Spåra inte"
 
 msgid "Do you really want to delete \"%s\" ?"
-msgstr "Vill du verkligen radera \"%s\" ?"
+msgstr "Vill du verkligen radera \"%s\"?"
 
 msgid "Do you really want to delete the \"%s\" directory recursively?"
 msgstr "Vill du verkligen ta bort katalogen ”%s” rekursivt?"
@@ -2907,7 +2928,7 @@ msgid "Don't cache --askpass or --auth-user-pass passwords"
 msgstr "Cacha inte lösenord för --askpass eller --auth-user-pass"
 
 msgid "Don't drop incoming tun packets with same destination as host"
-msgstr "Släpp inte inkommande tun-paket med samma destination som värden"
+msgstr "Kassera inte inkommande tun-paket med samma destination som värden"
 
 msgid "Don't inherit global push options"
 msgstr "Ärv inte globala push-alternativ"
@@ -2940,10 +2961,10 @@ msgid "Download mtdblock"
 msgstr "Hämta mtdblock"
 
 msgid "Download peer configuration file"
-msgstr "Hämta konfigurationsfil för jämlike"
+msgstr "Hämta motpartens konfigurationsfil"
 
 msgid "Download speed in use"
-msgstr ""
+msgstr "Nedladdningshastighet som används"
 
 msgid "Downstream SNR offset"
 msgstr "SNR-förskjutning nedströms"
@@ -2966,7 +2987,7 @@ msgid ""
 "proxy on the network and such frames need not be used or in the case of "
 "802.11, must not be used to prevent attacks."
 msgstr ""
-"Kassera alla gratuitous ARP-ramar, till exempel om det finns en känd "
+"Kassera alla oombedda ARP-ramar, till exempel om det finns en känd "
 "fungerande ARP-proxy i nätverket och sådana ramar inte behövs eller, i "
 "fallet 802.11, inte får användas för att förhindra attacker."
 
@@ -2981,7 +3002,7 @@ msgstr ""
 "attacker."
 
 msgid "Drop gratuitous ARP"
-msgstr "Kassera gratuitous ARP"
+msgstr "Kassera oombedda ARP-ramar"
 
 msgid "Drop layer 2 multicast frames containing IPv4 unicast packets."
 msgstr "Kassera lager 2-multicastramar som innehåller IPv4-unicastpaket."
@@ -3013,15 +3034,15 @@ msgid ""
 "Dropbear offers <abbr title=\"Secure Shell\">SSH</abbr> network shell access "
 "and an integrated <abbr title=\"Secure Copy\">SCP</abbr> server"
 msgstr ""
-"Dropbear erbjuder kommandoskal över nätverket via <abbr title=\"Secure "
-"Shell\">SSH</abbr> och en integrerad <abbr title=\"Secure Copy\">SCP</abbr>-"
-"server"
+"Dropbear erbjuder åtkomst till kommandoskal över nätverket via <abbr "
+"title=\"Secure Shell\">SSH</abbr> och en integrerad <abbr title=\"Secure "
+"Copy\">SCP</abbr>-server"
 
 msgid "Dual-Stack Lite (RFC6333)"
 msgstr "Dual-Stack Lite (RFC6333)"
 
 msgid "Dump cache on SIGUSR1, include requesting IP."
-msgstr "Dumpa cache vid SIGUSR1 och inkludera begärande IP-adress."
+msgstr "Dumpa cachen vid SIGUSR1 och inkludera den begärande IP-adressen."
 
 msgid "Duplex"
 msgstr "Duplex"
@@ -3049,8 +3070,8 @@ msgid ""
 "Dynamically allocate DHCP addresses for clients. If disabled, only clients "
 "having static leases will be served."
 msgstr ""
-"Tilldela DHCP-adresser dynamiskt till klienter. Om detta är inaktiverat "
-"betjänas endast klienter med statiska leasingavtal."
+"Tilldela DHCP-adresser dynamiskt till klienter. Om detta är inaktiverat får "
+"endast klienter med statiska adressutdelningar adresser."
 
 msgid "E.g. <code>br-vlan</code> or <code>brvlan</code>."
 msgstr "T.ex. <code>br-vlan</code> eller <code>brvlan</code>."
@@ -3065,7 +3086,7 @@ msgid "EAP-Method"
 msgstr "EAP-metod"
 
 msgid "ELP Interval"
-msgstr ""
+msgstr "ELP-intervall"
 
 msgid "Each STA is assigned its own AP_VLAN interface."
 msgstr "Varje STA tilldelas ett eget AP_VLAN-gränssnitt."
@@ -3083,7 +3104,7 @@ msgstr ""
 "med nyckeln."
 
 msgid "Echo parameters to log"
-msgstr "Eka parametrar till logg"
+msgstr "Ekoför parametrar till loggen"
 
 msgid "Edit"
 msgstr "Redigera"
@@ -3104,10 +3125,10 @@ msgid "Edit VC"
 msgstr "Redigera VC"
 
 msgid "Edit peer"
-msgstr "Redigera jämlike"
+msgstr "Redigera motpart"
 
 msgid "Edit static lease"
-msgstr "Redigera statiskt leasingavtal"
+msgstr "Redigera statisk tilldelning"
 
 msgid "Edit tag"
 msgstr "Redigera tagg"
@@ -3120,7 +3141,7 @@ msgstr ""
 "klicka på ”Spara” för att läsa om sidan."
 
 msgid "Edit the static lease of this device"
-msgstr ""
+msgstr "Redigera enhetens statiska tilldelning"
 
 msgid "Edit this network"
 msgstr "Redigera det här nätverket"
@@ -3154,7 +3175,7 @@ msgstr ""
 "väljer prefixet, eller ange även ett prefix (t.ex. %s)"
 
 msgid "Emergency"
-msgstr "Nödsituation"
+msgstr "Nödläge"
 
 msgid "Emits netlink IP ADDR miss notifications"
 msgstr "Skickar netlink-meddelanden om saknad IP ADDR"
@@ -3170,7 +3191,7 @@ msgstr "Aktivera"
 
 msgid "Enable / Disable peer. Restart wireguard interface to apply changes."
 msgstr ""
-"Aktivera/inaktivera jämlike. Starta om WireGuard-gränssnittet för att "
+"Aktivera/inaktivera motparten. Starta om WireGuard-gränssnittet för att "
 "tillämpa ändringarna."
 
 msgid ""
@@ -3242,13 +3263,13 @@ msgid "Enable OpenSSL hardware crypto engines"
 msgstr "Aktivera OpenSSL:s kryptomotorer för maskinvara"
 
 msgid "Enable Path MTU discovery"
-msgstr "Aktivera Path MTU Discovery"
+msgstr "Aktivera identifiering av sökvägens MTU"
 
 msgid "Enable Private PSK (PPSK)"
 msgstr "Aktivera Private PSK (PPSK)"
 
 msgid "Enable Single DES"
-msgstr "Aktivera Single DES"
+msgstr "Aktivera enkel-DES"
 
 msgid "Enable Static Key encryption mode (non-TLS)"
 msgstr "Aktivera krypteringsläge med statisk nyckel (utan TLS)"
@@ -3257,7 +3278,7 @@ msgid "Enable TFTP server"
 msgstr "Aktivera TFTP-server"
 
 msgid "Enable TLS and assume client role"
-msgstr "Aktivera TLS och anta klient-roll"
+msgstr "Aktivera TLS och anta klientrollen"
 
 msgid "Enable TLS and assume server role"
 msgstr "Aktivera TLS och anta serverrollen"
@@ -3269,7 +3290,7 @@ msgid "Enable VLAN functionality"
 msgstr "Aktivera VLAN-funktionalitet"
 
 msgid "Enable WPS pushbutton, requires WPA(2)-PSK/WPA3-SAE"
-msgstr "Aktivera WPS-tryckknapp, kräver WPA(2)-PSK/WPA3-SAE"
+msgstr "Aktivera WPS med knapptryckning. Kräver WPA(2)-PSK/WPA3-SAE."
 
 msgid "Enable Yggdrasil Jumper"
 msgstr "Aktivera Yggdrasil Jumper"
@@ -3286,14 +3307,14 @@ msgstr ""
 msgid ""
 "Enable downstream delegation of IPv6 prefixes available on this interface"
 msgstr ""
-"Aktivera nedströms delegering av IPv6-prefix som är tillgängliga på det här "
+"Aktivera delegering nedströms av IPv6-prefix som är tillgängliga på det här "
 "gränssnittet"
 
 msgid "Enable internal datagram fragmentation"
 msgstr "Aktivera intern datagramfragmentering"
 
 msgid "Enable key reinstallation (KRACK) countermeasures"
-msgstr "Aktivera motåtgärder för ominstallation av nyckel (KRACK)"
+msgstr "Aktivera motåtgärder mot ominstallation av nycklar (KRACK)"
 
 msgid "Enable learning and aging"
 msgstr "Aktivera inlärning och åldring"
@@ -3308,7 +3329,7 @@ msgid "Enable mirroring of outgoing packets"
 msgstr "Aktivera spegling av utgående paket"
 
 msgid "Enable multicast fast leave"
-msgstr "Aktivera snabb multicast-leave"
+msgstr "Aktivera snabbt multicast-utträde"
 
 msgid "Enable multicast querier"
 msgstr "Aktivera multicast-frågeställare"
@@ -3367,7 +3388,7 @@ msgid "Enabled (all CPUs)"
 msgstr "Aktiverad (alla CPU:er)"
 
 msgid "Enabled (workaround mode)"
-msgstr "Aktiverad (kompatibilitetsläge)"
+msgstr "Aktiverad (reservläge)"
 
 msgid "Enables IGMP snooping on this bridge"
 msgstr "Aktiverar IGMP-snooping på den här bryggan"
@@ -3376,8 +3397,8 @@ msgid ""
 "Enables fast roaming among access points that belong to the same Mobility "
 "Domain"
 msgstr ""
-"Aktiverar snabb roaming mellan åtkomstpunkter som tillhör samma Mobility "
-"Domain"
+"Aktiverar snabb roaming mellan åtkomstpunkter som tillhör samma "
+"mobilitetsdomän"
 
 msgid ""
 "Enables more efficient, group aware multicast forwarding infrastructure in "
@@ -3477,29 +3498,29 @@ msgid "Ethernet Switch"
 msgstr "Ethernet-switch"
 
 msgid "Everyone"
-msgstr ""
+msgstr "Alla"
 
 msgid "Everyone: read/write"
-msgstr ""
+msgstr "Alla: läs/skriv"
 
 msgid ""
 "Example: <code>100 dns.example.com 2001:db8::53,192.168.1.53 alpn=doq "
 "port=853</code>"
 msgstr ""
-"Exempel: <code>100 dns.exempel.se 2001:db8::53,192.168.1.53 alpn=doq "
+"Exempel: <code>100 dns.example.com 2001:db8::53,192.168.1.53 alpn=doq "
 "port=853</code>"
 
 msgid "Exclude DFS channels"
-msgstr ""
+msgstr "Uteslut DFS-kanaler"
 
 msgid "Exclude interfaces"
-msgstr "Inkludera inte dessa gränssnitt"
+msgstr "Undanta gränssnitt"
 
 msgid "Execute"
-msgstr ""
+msgstr "Kör"
 
 msgid "Execute shell cmd after routes are added"
-msgstr "Kör skal-kommando efter att rutterna har lagts till"
+msgstr "Kör skalkommando efter att rutterna har lagts till"
 
 msgid "Execute shell command on remote IP change"
 msgstr "Kör skalkommando när fjärr-IP ändras"
@@ -3564,9 +3585,11 @@ msgstr "Förväntar en hexadecimal tilldelningsledtråd"
 
 msgid "Expecting a preset or \"file/directory\" octal pair (e.g. 0640/0750)"
 msgstr ""
+"Förväntar en förinställning eller ett oktalt par för ”fil/katalog” (t.ex. "
+"0640/0750)"
 
 msgid "Expecting a preset or octal permission mask (e.g. 0640)"
-msgstr ""
+msgstr "Förväntar en förinställning eller en oktal behörighetsmask (t.ex. 0640)"
 
 msgid "Expecting a valid MAC address, optionally including wildcards"
 msgstr "Förväntar en giltig MAC-adress, eventuellt med jokertecken"
@@ -3575,7 +3598,7 @@ msgid "Expecting two priority values separated by a colon"
 msgstr "Förväntar två prioritetsvärden åtskilda med kolon"
 
 msgid "Expecting: %s"
-msgstr "Förväntat: %s"
+msgstr "Förväntar: %s"
 
 msgid "Experimental view"
 msgstr "Experimentell vy"
@@ -3584,12 +3607,12 @@ msgid "Expert Settings"
 msgstr "Expertinställningar"
 
 msgid "Expires"
-msgstr "Utgår"
+msgstr "Går ut"
 
 msgid ""
 "Expiry time of leased addresses, minimum is 2 minutes (<code>2m</code>)."
 msgstr ""
-"Giltighetstid för leasade adresser; minimum är 2 minuter (<code>2m</code>)."
+"Giltighetstid för tilldelade adresser, minst 2 minuter (<code>2m</code>)."
 
 msgid "Extend 3GPP WAN interface /64 prefix via PD to LAN (RFC 7278)"
 msgstr "Utöka 3GPP-WAN-gränssnittets /64-prefix via PD till LAN (RFC 7278)"
@@ -3659,13 +3682,13 @@ msgid "FT protocol"
 msgstr "FT-protokoll"
 
 msgid "FT roam"
-msgstr ""
+msgstr "FT-roaming"
 
 msgid "FTP"
 msgstr "FTP"
 
 msgid "Failed Reason"
-msgstr "Orsak för misslyckandet"
+msgstr "Orsak till misslyckandet"
 
 msgid "Failed to change the system password."
 msgstr "Byte av systemlösenord misslyckades."
@@ -3693,7 +3716,7 @@ msgid "Failed to fetch key"
 msgstr "Det gick inte att hämta nyckeln"
 
 msgid "Failed to generate the mount configuration"
-msgstr ""
+msgstr "Det gick inte att generera monteringskonfigurationen"
 
 msgid "Failed to get modem information"
 msgstr "Det gick inte att hämta modeminformation"
@@ -3733,14 +3756,14 @@ msgid ""
 "File listing upstream resolvers, optionally domain-specific, e.g. "
 "{servers_file_entry01}, {servers_file_entry02}."
 msgstr ""
-"Fil som listar uppströms resolvrar, eventuellt domänspecifika, t.ex. "
-"{servers_file_entry01}, {servers_file_entry02}."
+"Fil som listar uppströmsservrar för namnuppslagning, eventuellt "
+"domänspecifika, t.ex. {servers_file_entry01}, {servers_file_entry02}."
 
 msgid "File not accessible"
 msgstr "Filen är inte åtkomlig"
 
 msgid "File to store DHCP lease information."
-msgstr "Fil där information om DHCP-leasingavtal ska lagras."
+msgstr "Fil där information om DHCP-tilldelningar ska lagras."
 
 msgid "File with upstream resolvers."
 msgstr "Fil med uppströms resolvrar."
@@ -3755,7 +3778,7 @@ msgid "Files"
 msgstr "Filer"
 
 msgid "Filesystem"
-msgstr "filsystem"
+msgstr "Filsystem"
 
 msgid "Filter"
 msgstr "Filter"
@@ -3801,7 +3824,7 @@ msgid "Find and join network"
 msgstr "Hitta och anslut till nätverk"
 
 msgid "Finish"
-msgstr "Avsluta"
+msgstr "Slutför"
 
 msgid "Firewall"
 msgstr "Brandvägg"
@@ -3819,10 +3842,10 @@ msgid "Firewall mark"
 msgstr "Brandväggsmarkering"
 
 msgid "Firmware File"
-msgstr "Fil för inbyggd programvara"
+msgstr "Fil med fast programvara"
 
 msgid "Firmware Version"
-msgstr "Firmwareversion"
+msgstr "Version av fast programvara"
 
 msgid "First answer wins."
 msgstr "Första svaret gäller."
@@ -3831,23 +3854,23 @@ msgid "Fixed source port for outbound DNS queries."
 msgstr "Fast källport för utgående DNS-frågor."
 
 msgid "Flash image..."
-msgstr "Skriv avbilden..."
+msgstr "Skriv avbild till flashminnet …"
 
 msgid "Flash image?"
-msgstr "Skriv avbilden?"
+msgstr "Skriva avbild till flashminnet?"
 
 msgid "Flash new firmware image"
-msgstr "Flash ny firmwareavbildning"
+msgstr "Skriv en ny avbild av den fasta programvaran till flashminnet"
 
 msgid "Flash operations"
 msgstr "Flashåtgärder"
 
 msgid "Flashing…"
-msgstr "Skriver…"
+msgstr "Skriver till flashminnet …"
 
 msgctxt "footstrap"
 msgid "Flat"
-msgstr ""
+msgstr "Platt"
 
 msgid "Follow"
 msgstr "Följ"
@@ -3857,7 +3880,7 @@ msgstr "Footstrap"
 
 msgctxt "footstrap"
 msgid "Footstrap needs OpenWrt 24.10.3 or newer."
-msgstr ""
+msgstr "Footstrap kräver OpenWrt 24.10.3 eller senare."
 
 msgctxt "footstrap"
 msgid ""
@@ -3871,15 +3894,15 @@ msgid ""
 "Footstrap theme settings saved to the router, the login background and "
 "pattern uploads, and the Footstrap settings page"
 msgstr ""
-"Footstraps temainställningar har sparats på routern, liksom "
-"inloggningsbakgrunden, mönsteruppladdningarna och inställningssidan för "
-"Footstrap"
+"Footstraps temainställningar har sparats på routern tillsammans med "
+"inloggningsbakgrunden, uppladdade mönster och inställningssidan för "
+"Footstrap."
 
 msgid "For VRF, install %s"
 msgstr "Installera %s för VRF"
 
 msgid "For bonding, install %s"
-msgstr "Installera %s för bonding"
+msgstr "Installera %s för länkaggregering"
 
 msgid "For multicast, an outgoing interface (%s) needs to be specified"
 msgstr "För multicast måste ett utgående gränssnitt (%s) anges"
@@ -3888,13 +3911,13 @@ msgid "For packets originating from this device, e.g. VPN."
 msgstr "För paket som kommer från den här enheten, t.ex. VPN."
 
 msgid "Forbidden"
-msgstr ""
+msgstr "Förbjuden"
 
 msgid "Force"
 msgstr "Tvinga"
 
 msgid "Force 40MHz mode"
-msgstr "Tvinga 40MHz-läge"
+msgstr "Tvinga 40 MHz-läge"
 
 msgid "Force CCMP (AES)"
 msgstr "Tvinga CCMP (AES)"
@@ -3930,7 +3953,7 @@ msgid "Force TKIP and CCMP (AES)"
 msgstr "Tvinga TKIP och CCMP (AES)"
 
 msgid "Force broadcast DHCP response."
-msgstr "Tvinga DHCP-svar som broadcast."
+msgstr "Tvinga DHCP-svar via broadcast."
 
 msgid "Force link"
 msgstr "Tvinga länk"
@@ -3942,18 +3965,20 @@ msgid "Force use of NAT-T"
 msgstr "Tvinga användning av NAT-T"
 
 msgid "Forget addresses"
-msgstr ""
+msgstr "Glöm adresser"
 
 msgid "Forget lease"
-msgstr ""
+msgstr "Glöm tilldelning"
 
 msgid ""
 "Forget the addresses the device has registered; it registers them again if "
 "it still uses them"
 msgstr ""
+"Glöm adresserna som enheten har registrerat. Den registrerar dem igen om den "
+"fortfarande använder dem."
 
 msgid "Form token mismatch"
-msgstr "Formulärtoken matchar inte"
+msgstr "Formulärets token matchar inte"
 
 msgid "Format:"
 msgstr "Format:"
@@ -3995,7 +4020,7 @@ msgid "Forward delay"
 msgstr "Vidarebefordringsfördröjning"
 
 msgid "Forward mesh peer traffic"
-msgstr "Vidarebefordra trafik mellan mesh-jämlikar"
+msgstr "Vidarebefordra trafik mellan mesh-noder"
 
 msgid "Forward multicast packets as unicast packets on this device."
 msgstr "Vidarebefordra multicastpaket som unicastpaket på den här enheten."
@@ -4030,7 +4055,7 @@ msgstr "Från"
 
 msgctxt "footstrap"
 msgid "Frosted"
-msgstr ""
+msgstr "Frostat"
 
 msgid "Full Duplex"
 msgstr "Full duplex"
@@ -4046,10 +4071,10 @@ msgid "Full port randomization"
 msgstr "Fullständig portslumpning"
 
 msgid "Further information about VXLAN interfaces and peers %s."
-msgstr "Mer information om VXLAN-gränssnitt och jämlikar %s."
+msgstr "Mer information om VXLAN-gränssnitt och motparter %s."
 
 msgid "Further information about WireGuard interfaces and peers at %s."
-msgstr "Mer information om WireGuard-gränssnitt och jämlikar finns på %s."
+msgstr "Mer information om WireGuard-gränssnitt och motparter finns på %s."
 
 msgid "Fwmark"
 msgstr "Fwmark"
@@ -4088,7 +4113,7 @@ msgid "Gateway Ports"
 msgstr "Gateway-portar"
 
 msgid "Gateway address is invalid"
-msgstr "Ogiltig Gateway-adress"
+msgstr "Ogiltig gateway-adress"
 
 msgid "Gateway metric"
 msgstr "Gateway-metrik"
@@ -4097,7 +4122,7 @@ msgid "General"
 msgstr "Allmänt"
 
 msgid "General Settings"
-msgstr "Generella inställningar"
+msgstr "Allmänna inställningar"
 
 msgid "General Setup"
 msgstr "Allmän inställning"
@@ -4109,7 +4134,7 @@ msgid "Generate"
 msgstr "Generera"
 
 msgid "Generate Config"
-msgstr "Generera konfig"
+msgstr "Generera konfiguration"
 
 msgid "Generate PMK locally"
 msgstr "Generera PMK lokalt"
@@ -4137,8 +4162,8 @@ msgstr "Generera fördelad nyckel"
 
 msgid "Generates a configuration suitable for import on a WireGuard peer"
 msgstr ""
-"Genererar en konfiguration som är lämplig att importera på en WireGuard-"
-"jämlike"
+"Genererar en konfiguration som är lämplig att importera hos en WireGuard-"
+"motpart"
 
 msgid "Generating QR code…"
 msgstr "Genererar QR-kod…"
@@ -4153,6 +4178,8 @@ msgid ""
 "Global directory to store hosts files in (IP address to hostname mapping, "
 "one file per interface)."
 msgstr ""
+"Global katalog där hosts-filer ska lagras (mappning från IP-adress till "
+"värdnamn, en fil per gränssnitt)."
 
 msgid "Global network options"
 msgstr "Globala nätverksalternativ"
@@ -4187,7 +4214,7 @@ msgid "Grant access to DSL status display"
 msgstr "Ge åtkomst till visning av DSL-status"
 
 msgid "Grant access to LuCI Batman-adv procedures"
-msgstr ""
+msgstr "Ge åtkomst till LuCI:s Batman-adv-funktioner"
 
 msgid "Grant access to LuCI OpenConnect procedures"
 msgstr "Ge åtkomst till LuCI:s OpenConnect-funktioner"
@@ -4229,7 +4256,7 @@ msgid "Grant access to flash operations"
 msgstr "Ge åtkomst till flashåtgärder"
 
 msgid "Grant access to main status display"
-msgstr "Ge åtkomst till huvudstatusvisning"
+msgstr "Ge åtkomst till visning av huvudstatus"
 
 msgid "Grant access to mmcli"
 msgstr "Ge åtkomst till mmcli"
@@ -4244,7 +4271,7 @@ msgid "Grant access to network diagnostic tools"
 msgstr "Ge åtkomst till nätverksdiagnostikverktyg"
 
 msgid "Grant access to network status information"
-msgstr "Ge åtkomst till nätverksstatusinformation"
+msgstr "Ge åtkomst till nätverksstatus"
 
 msgid "Grant access to port status display"
 msgstr "Ge åtkomst till visning av portstatus"
@@ -4277,10 +4304,10 @@ msgid "Grant access to wireless status display"
 msgstr "Ge åtkomst till visning av trådlös status"
 
 msgid "Green"
-msgstr ""
+msgstr "Grön"
 
 msgid "Group"
-msgstr ""
+msgstr "Grupp"
 
 msgid "Group Based Policy (VXLAN-GBP) extension"
 msgstr "Tillägg för Group Based Policy (VXLAN-GBP)"
@@ -4289,7 +4316,7 @@ msgid "Group Password"
 msgstr "Grupplösenord"
 
 msgid "Group only"
-msgstr ""
+msgstr "Endast grupp"
 
 msgid "Guest"
 msgstr "Gäst"
@@ -4326,16 +4353,16 @@ msgstr "Lägg på"
 
 msgctxt "footstrap"
 msgid "Hard to read %s — large text only"
-msgstr "Svår att läsa %s — endast stor text"
+msgstr "Svårläst %s – endast stor text"
 
 msgid "Hardware Interfaces"
-msgstr ""
+msgstr "Maskinvarugränssnitt"
 
 msgid "Hardware address"
 msgstr "Maskinvaruadress"
 
 msgid "Heartbeat interval (kernel: heartbeat)"
-msgstr "Heartbeat-intervall (kärna: heartbeat)"
+msgstr "Intervall för hjärtslag (kärna: heartbeat)"
 
 msgid "Hello interval"
 msgstr "Hello-intervall"
@@ -4351,8 +4378,8 @@ msgid ""
 "Here you can configure the basic aspects of your device like its hostname or "
 "the timezone."
 msgstr ""
-"Här kan du konfigurera grundläggande enhetsinställningar, så som värdnamn "
-"eller tidszon."
+"Här kan du konfigurera grundläggande enhetsinställningar, till exempel "
+"värdnamn och tidszon."
 
 msgid "Hex Data"
 msgstr "Hex-data"
@@ -4362,6 +4389,9 @@ msgid ""
 "empty: the network is formed or joined from the OpenThread application "
 "instead."
 msgstr ""
+"Hexadecimalt kodad aktiv driftdatauppsättning som används vid start. Lämnas "
+"vanligtvis tom eftersom nätverket i stället skapas eller ansluts till från "
+"OpenThread-programmet."
 
 msgid "Hexdata is automatically en/decoded on save and load"
 msgstr "Hexdata kodas/avkodas automatiskt vid sparning och inläsning"
@@ -4370,7 +4400,7 @@ msgid "Hide"
 msgstr "Dölj"
 
 msgid "Hide <abbr title=\"Extended Service Set Identifier\">ESSID</abbr>"
-msgstr "Göm <abbr title=\"Extended Service Set Identifier\">ESSID</abbr>"
+msgstr "Dölj <abbr title=\"Extended Service Set Identifier\">ESSID</abbr>"
 
 msgid "Hide empty chains"
 msgstr "Dölj tomma kedjor"
@@ -4379,7 +4409,7 @@ msgid "High"
 msgstr "Högt"
 
 msgid "Honor gratuitous ARP"
-msgstr "Respektera gratuitous ARP"
+msgstr "Hantera oombedda ARP-ramar"
 
 msgctxt "Chain hook description"
 msgid "Hook: <strong>%h</strong> (%h), Priority: <strong>%d</strong>"
@@ -4395,7 +4425,7 @@ msgid "Host expiry timeout"
 msgstr "Tidsgräns innan värd löper ut"
 
 msgid "Host requests this filename from the boot server."
-msgstr "Värden begär detta filnamn från startservern."
+msgstr "Värden begär den här filen från startservern."
 
 msgid "Host-Uniq tag content"
 msgstr "Innehåll i Host-Uniq-taggen"
@@ -4404,11 +4434,11 @@ msgid ""
 "Host-specific lease time, e.g. <code>5m</code>, <code>3h</code>, <code>7d</"
 "code>."
 msgstr ""
-"Värdspecifik leasingtid, t.ex. <code>5m</code>, <code>3h</code>, <code>7d</"
-"code>."
+"Värdspecifik tilldelningstid, t.ex. <code>5m</code>, <code>3h</code>, <code>"
+"7d</code>."
 
 msgid "Hostname"
-msgstr "värdnamn"
+msgstr "Värdnamn"
 
 msgid "Hostname to send when requesting DHCP"
 msgstr "Värdnamn att skicka vid DHCP-förfrågningar"
@@ -4426,7 +4456,7 @@ msgstr ""
 "statiska leasingavtal, men kan vara användbar för att återbinda ett FQDN."
 
 msgid "Hosts directory"
-msgstr ""
+msgstr "Hosts-katalog"
 
 msgid ""
 "Hot standby; use this interface; do not forward traffic until no other "
@@ -4442,10 +4472,10 @@ msgid "How long (in milliseconds) the LED should be on"
 msgstr "Hur länge (i millisekunder) LED-lampan ska vara tänd"
 
 msgid "How otbr-agent reaches the 802.15.4 radio."
-msgstr ""
+msgstr "Hur otbr-agent når 802.15.4-radion."
 
 msgid "Human-readable counters"
-msgstr "Läsbara räknare"
+msgstr "Människoläsbara räknare"
 
 msgid "Hybrid"
 msgstr "Hybrid"
@@ -4458,7 +4488,7 @@ msgstr "IAID"
 
 msgctxt "nft icmp code"
 msgid "ICMP code"
-msgstr "ICMP-läge"
+msgstr "ICMP-kod"
 
 msgctxt "nft icmp type"
 msgid "ICMP type"
@@ -4513,13 +4543,13 @@ msgid ""
 "2 Address) resides or a multicast address for a group of peers."
 msgstr ""
 "IP-adress till den fjärranslutna VXLAN-tunnelslutpunkten där MAC-adressen "
-"(lager 2-adressen) finns, eller en multicastadress för en grupp jämlikar."
+"(lager 2-adressen) finns, eller en multicastadress för en grupp motparter."
 
 msgid ""
 "IP addresses for the peer to use inside the tunnel. Some clients require "
 "this setting."
 msgstr ""
-"IP-adresser som jämliken ska använda inne i tunneln. Vissa klienter kräver "
+"IP-adresser som motparten ska använda inne i tunneln. Vissa klienter kräver "
 "denna inställning."
 
 msgid ""
@@ -4527,8 +4557,8 @@ msgid ""
 "tunnelled packets with source IP addresses matching this list and route back "
 "packets with matching destination IP."
 msgstr ""
-"IP-adresser som tillåts inne i tunneln. Jämliken accepterar tunnlade paket "
-"med käll-IP-adresser som matchar listan och routar tillbaka paket med "
+"IP-adresser som tillåts inne i tunneln. Motparten accepterar tunnlade paket "
+"med käll-IP-adresser som matchar listan och dirigerar tillbaka paket med "
 "matchande destinations-IP."
 
 msgctxt "nft ip protocol"
@@ -4564,7 +4594,7 @@ msgid "IPv4 Settings"
 msgstr "IPv4-inställningar"
 
 msgid "IPv4 Upstream"
-msgstr "IPv4 Uppströms"
+msgstr "Uppströms IPv4"
 
 msgid "IPv4 address"
 msgstr "IPv4-adress"
@@ -4587,7 +4617,7 @@ msgid "IPv4 netmask"
 msgstr "IPv4-nätmask"
 
 msgid "IPv4 network in address/netmask notation"
-msgstr "IPv4-nätverk i adress/nätmask-notation"
+msgstr "IPv4-nätverk i adress-/nätmasknotation"
 
 msgid "IPv4 only"
 msgstr "Endast IPv4"
@@ -4638,7 +4668,7 @@ msgid "IPv6 MTU"
 msgstr "IPv6 MTU"
 
 msgid "IPv6 Neighbours"
-msgstr "IPV6-grannar"
+msgstr "IPv6-grannar"
 
 msgid "IPv6 Preferred Prefix Lifetime"
 msgstr "Föredragen livslängd för IPv6-prefix"
@@ -4662,7 +4692,7 @@ msgid "IPv6 ULA-Prefix"
 msgstr "IPv6 ULA-prefix"
 
 msgid "IPv6 Upstream"
-msgstr "IPv6 Uppströms"
+msgstr "Uppströms IPv6"
 
 msgid "IPv6 Valid Prefix Lifetime"
 msgstr "Giltig livslängd för IPv6-prefix"
@@ -4674,7 +4704,7 @@ msgid "IPv6 addresses"
 msgstr "IPv6-adresser"
 
 msgid "IPv6 assignment hint"
-msgstr "Tilldelningsledtråd för IPv6"
+msgstr "Ledtråd för IPv6-tilldelning"
 
 msgid "IPv6 assignment length"
 msgstr "Tilldelningslängd för IPv6"
@@ -4683,7 +4713,7 @@ msgid "IPv6 gateway"
 msgstr "IPv6-gateway"
 
 msgid "IPv6 network in address/netmask notation"
-msgstr "IPv6-nätverk i adress/nätmask-notation"
+msgstr "IPv6-nätverk i adress-/nätmasknotation"
 
 msgid "IPv6 only"
 msgstr "Endast IPv6"
@@ -4747,13 +4777,13 @@ msgstr ""
 "Om en adress anges i flaggan används den, annars används begärarens adress."
 
 msgid "If checked, 1DES is enabled"
-msgstr "Om markerat aktiveras 1DES"
+msgstr "Om rutan är markerad aktiveras 1DES"
 
 msgid "If checked, adds \"+ipv6\" to the pppd options"
-msgstr "Om markerat läggs ”+ipv6” till i pppd-alternativen"
+msgstr "Om rutan är markerad läggs ”+ipv6” till i pppd-alternativen"
 
 msgid "If checked, encryption is disabled"
-msgstr "Om markerat inaktiveras kryptering"
+msgstr "Om rutan är markerad inaktiveras kryptering"
 
 msgid ""
 "If destination MAC refers to router, replace it with destination MAC address"
@@ -4765,8 +4795,8 @@ msgid ""
 "affect outgoing peerings, nor link-local peers discovered via multicast."
 msgstr ""
 "Om fältet är tomt tillåts alla inkommande anslutningar (standard). Detta "
-"påverkar inte utgående jämlikanslutningar eller länklokala jämlikar som "
-"upptäcks via multicast."
+"påverkar inte utgående anslutningar till motparter eller länklokala "
+"motparter som upptäcks via multicast."
 
 msgid "If hostname resolve fails, retry"
 msgstr "Försök igen om uppslagning av värdnamn misslyckas"
@@ -4789,7 +4819,7 @@ msgid ""
 "If set, downstream subnets are only allocated from the given IPv6 prefix "
 "classes."
 msgstr ""
-"Om detta anges tilldelas nedströmsundernät endast från de angivna IPv6-"
+"Om detta anges tilldelas undernät nedströms endast från de angivna IPv6-"
 "prefixklasserna."
 
 msgid "If set, the meaning of the match options is inverted"
@@ -4808,16 +4838,19 @@ msgstr ""
 "fast enhetsnod"
 
 msgid "If unchecked, no default route is configured"
-msgstr "Om avmarkerat konfigureras ingen standardrutt"
+msgstr "Om rutan avmarkeras konfigureras ingen standardrutt"
 
 msgid "If unchecked, the advertised DNS server addresses are ignored"
-msgstr "Om avmarkerat ignoreras de annonserade DNS-serveradresserna"
+msgstr "Om rutan avmarkeras ignoreras de annonserade DNS-serveradresserna"
 
 msgid ""
 "If unchecked, the watchdog skips checking this peer. When \"Endpoint Host\" "
 "is absent or is an IP, the watchdog will not check this peer regardless of "
 "whether this flag is checked."
 msgstr ""
+"Om rutan avmarkeras hoppar övervakaren över kontrollen av den här motparten. "
+"Om ”Endpoint Host” saknas eller är en IP-adress kontrolleras motparten inte, "
+"oavsett om flaggan är markerad."
 
 msgid ""
 "If your physical memory is insufficient unused data can be temporarily "
@@ -4828,7 +4861,7 @@ msgid ""
 msgstr ""
 "Om det fysiska minnet inte räcker kan oanvända data tillfälligt flyttas till "
 "en växlingsenhet, vilket ger mer användbart <abbr title=\"Random Access "
-"Memory\">RAM</abbr>. Observera att växling är mycket långsamt eftersom "
+"Memory\">RAM</abbr>. Observera att växling går mycket långsamt eftersom "
 "växlingsenheten inte kan nå samma datahastigheter som <abbr title=\"Random "
 "Access Memory\">RAM</abbr>."
 
@@ -4857,19 +4890,19 @@ msgid "Image check failed:"
 msgstr "Kontrollen av avbildningen misslyckades:"
 
 msgid "Import as peer"
-msgstr "Importera som jämlike"
+msgstr "Importera som motpart"
 
 msgid "Import configuration"
 msgstr "Importera konfiguration"
 
 msgid "Import configuration as peer…"
-msgstr "Importera konfiguration som jämlike…"
+msgstr "Importera konfiguration som motpart…"
 
 msgid "Import settings"
 msgstr "Importera inställningar"
 
 msgid "Imported peer configuration"
-msgstr "Importerad jämlikekonfiguration"
+msgstr "Importerad motpartskonfiguration"
 
 msgid "Imports settings from an existing WireGuard configuration file"
 msgstr "Importerar inställningar från en befintlig WireGuard-konfigurationsfil"
@@ -4886,7 +4919,7 @@ msgstr ""
 "att stanna."
 
 msgid "In order to Set this Tag"
-msgstr "För att sätta den här taggen"
+msgstr "För att ange den här taggen"
 
 msgid ""
 "In order to prevent unauthorized access to the system, your request has been "
@@ -4896,10 +4929,10 @@ msgstr ""
 "Klicka på ”Fortsätt »” nedan för att återgå till föregående sida."
 
 msgid "In order to set this Tag"
-msgstr "För att sätta den här taggen"
+msgstr "För att ange den här taggen"
 
 msgid "In other words: \"%s these %s to set this %s\"."
-msgstr "Med andra ord: ”%s dessa %s för att sätta denna %s”."
+msgstr "Med andra ord: ”%s dessa %s för att ange denna %s”."
 
 msgctxt "this tag gets these options"
 msgid "In other words: \"This %s gets these %s\"."
@@ -4925,7 +4958,7 @@ msgid "Incoming checksum"
 msgstr "Kontrollsumma för inkommande"
 
 msgid "Incoming interface"
-msgstr "Gränssnitt för inkommande"
+msgstr "Inkommande gränssnitt"
 
 msgid "Incoming key"
 msgstr "Nyckel för inkommande"
@@ -4934,7 +4967,7 @@ msgid "Incoming serialization"
 msgstr "Inkommande serialisering"
 
 msgid "Indoor Only Channel Selected"
-msgstr "Kanal endast för inomhusbruk vald"
+msgstr "En kanal endast för inomhusbruk har valts"
 
 msgid "Info"
 msgstr "Info"
@@ -4943,7 +4976,7 @@ msgid "Information"
 msgstr "Information"
 
 msgid "Infrared"
-msgstr ""
+msgstr "Infraröd"
 
 msgid "Ingress"
 msgstr "Ingress"
@@ -4984,7 +5017,7 @@ msgid "Initscript"
 msgstr "Initskript"
 
 msgid "Initscripts"
-msgstr "Initskripten"
+msgstr "Initskript"
 
 msgid "Inner certificate constraint (Domain)"
 msgstr "Inre certifikatbegränsning (domän)"
@@ -4993,7 +5026,7 @@ msgid "Inner certificate constraint (SAN)"
 msgstr "Inre certifikatbegränsning (SAN)"
 
 msgid "Inner certificate constraint (Subject)"
-msgstr "Inre certifikatbegränsning (Subject)"
+msgstr "Inre certifikatbegränsning (ämne)"
 
 msgid "Inner certificate constraint (Wildcard)"
 msgstr "Inre certifikatbegränsning (jokertecken)"
@@ -5002,7 +5035,7 @@ msgid "Install %s"
 msgstr "Installera %s"
 
 msgid "Install protocol extensions..."
-msgstr "Installera protokoll-förlängningar..."
+msgstr "Installera protokolltillägg…"
 
 msgid "Instance"
 msgstr "Instans"
@@ -5029,7 +5062,7 @@ msgid "Insufficient permissions to read UCI configuration."
 msgstr "Otillräckliga behörigheter för att läsa UCI-konfigurationen."
 
 msgid "Integrated Circuit Card Identifier"
-msgstr "Integrated Circuit Card Identifier"
+msgstr "Identifierare för integrerad krets (ICCID)"
 
 msgid "Interface"
 msgstr "Gränssnitt"
@@ -5063,10 +5096,10 @@ msgid "Interface is marked for deletion"
 msgstr "Gränssnittet är markerat för borttagning"
 
 msgid "Interface is reconnecting..."
-msgstr "Gränssnittet återansluter..."
+msgstr "Gränssnittet återansluts…"
 
 msgid "Interface is shutting down..."
-msgstr "Gränssnittet stänger ner..."
+msgstr "Gränssnittet stängs av…"
 
 msgid "Interface is starting..."
 msgstr "Gränssnittet startar…"
@@ -5078,7 +5111,7 @@ msgid "Interface name"
 msgstr "Gränssnittsnamn"
 
 msgid "Interface not present or not connected yet."
-msgstr "Gränssnittet är inte närvarande eller är inte anslutet än."
+msgstr "Gränssnittet saknas eller har ännu inte anslutits."
 
 msgid "Interfaces"
 msgstr "Gränssnitt"
@@ -5087,6 +5120,8 @@ msgid ""
 "Interfaces on which odhcpd offers this static lease. If unspecified, odhcpd "
 "offers it on all interfaces."
 msgstr ""
+"Gränssnitt som odhcpd erbjuder den här statiska tilldelningen på. Om inget "
+"anges erbjuder odhcpd den på alla gränssnitt."
 
 msgid "Interfaces → Devices"
 msgstr "Gränssnitt → Enheter"
@@ -5098,10 +5133,10 @@ msgid "Internally, these configuration entries are called %s."
 msgstr "Internt kallas dessa konfigurationsposter %s."
 
 msgid "International Mobile Station Equipment Identity"
-msgstr "International Mobile Station Equipment Identity"
+msgstr "Internationell identifierare för mobilstationsutrustning (IMEI)"
 
 msgid "International Mobile Subscriber Identity"
-msgstr "International Mobile Subscriber Identity"
+msgstr "Internationell identifierare för mobilabonnent (IMSI)"
 
 msgid "Interval"
 msgstr "Intervall"
@@ -5131,7 +5166,7 @@ msgid ""
 "Invalid DHCP lease time format. Use integer values optionally followed by s, "
 "m, h, d, or w."
 msgstr ""
-"Ogiltigt format för DHCP-leasingtid. Använd heltalsvärden som valfritt följs "
+"Ogiltigt format för DHCP-tilldelningstid. Använd heltal som valfritt följs "
 "av s, m, h, d eller w."
 
 msgid "Invalid IPv6 address"
@@ -5141,7 +5176,7 @@ msgid "Invalid TOS value, expected 00..FF or inherit"
 msgstr "Ogiltigt TOS-värde, förväntat 00..FF eller inherit"
 
 msgid "Invalid Traffic Class value, expected 00..FF or inherit"
-msgstr "Ogiltigt Traffic Class-värde, förväntat 00..FF eller inherit"
+msgstr "Ogiltigt värde för trafikklass, förväntat 00..FF eller inherit"
 
 msgid "Invalid VLAN ID given! Only IDs between %d and %d are allowed."
 msgstr "Ogiltigt VLAN-ID! Endast ID:n mellan %d och %d är tillåtna."
@@ -5187,7 +5222,7 @@ msgid "Invalid server URL"
 msgstr "Ogiltig server-URL"
 
 msgid "Invalid username and/or password! Please try again."
-msgstr "Ogiltigt användarnamn och/eller lösenord! Vänligen försök igen."
+msgstr "Ogiltigt användarnamn och/eller lösenord! Försök igen."
 
 msgid "Invert blinking"
 msgstr "Invertera blinkning"
@@ -5218,8 +5253,8 @@ msgid ""
 "without requiring firewall or port configuration."
 msgstr ""
 "Den söker periodiskt efter aktiva sessioner och upprättar automatiskt "
-"direkta jämlikanslutningar över internet till fjärrnoder som kör Yggdrasil "
-"Jumper utan att brandväggs- eller portkonfiguration krävs."
+"direkta anslutningar över internet till fjärrnoder som kör Yggdrasil Jumper "
+"utan att brandväggar eller portar behöver konfigureras."
 
 msgid "JavaScript required!"
 msgstr "JavaScript krävs!"
@@ -5237,7 +5272,7 @@ msgid "Jump to rule"
 msgstr "Hoppa till regel"
 
 msgid "Jumper"
-msgstr "Bygel"
+msgstr "Jumper"
 
 msgid "Jumps to another rule specified by its priority value"
 msgstr "Hoppar till en annan regel som anges med dess prioritetsvärde"
@@ -5259,13 +5294,13 @@ msgid "Keep tun/tap device open on restart"
 msgstr "Håll tun/tap-enheten öppen vid omstart"
 
 msgid "Keep-Alive"
-msgstr "Upprätthåll"
+msgstr "Håll anslutningen öppen"
 
 msgid "Kernel"
 msgstr "Kärna"
 
 msgid "Kernel Log"
-msgstr "Kernel-logg"
+msgstr "Kärnlogg"
 
 msgid "Kernel Version"
 msgstr "Kärnversion"
@@ -5309,7 +5344,7 @@ msgstr "Avsluta"
 msgid ""
 "L2 (MAC) address of peer. Uses source-address learning when %s is specified"
 msgstr ""
-"Jämlikens L2-adress (MAC). Använder inlärning av källadress när %s anges"
+"Motpartens L2-adress (MAC). Använder inlärning av källadress när %s anges"
 
 msgid "L2TP"
 msgstr "L2TP"
@@ -5327,7 +5362,7 @@ msgid "LACP - 802.3ad"
 msgstr "LACP – 802.3ad"
 
 msgid "LCP echo failure threshold"
-msgstr "Tröskel för misslyckade LCP-echo"
+msgstr "Tröskel för misslyckade LCP-ekon"
 
 msgid "LCP echo interval"
 msgstr "Intervall för LCP-echo"
@@ -5342,13 +5377,13 @@ msgid "LPR"
 msgstr "LPR"
 
 msgid "Label"
-msgstr "Märke"
+msgstr "Etikett"
 
 msgid "Language"
 msgstr "Språk"
 
 msgid "Language and Style"
-msgstr "Språk och Stil"
+msgstr "Språk och stil"
 
 msgctxt "footstrap"
 msgid "Large"
@@ -5365,10 +5400,10 @@ msgid "Last Error"
 msgstr "Senaste fel"
 
 msgid "Last member interval"
-msgstr "Intervall för sista medlem"
+msgstr "Intervall för sista medlemmen"
 
 msgid "Last seen"
-msgstr ""
+msgstr "Senast sedd"
 
 msgid "Latency"
 msgstr "Latens"
@@ -5393,7 +5428,7 @@ msgid "Layout"
 msgstr "Layout"
 
 msgid "Leaf"
-msgstr "blad"
+msgstr "Löv"
 
 msgid "Learn"
 msgstr "Lär in"
@@ -5408,16 +5443,16 @@ msgid "Learning packets Interval"
 msgstr "Intervall för inlärningspaket"
 
 msgid "Lease directory"
-msgstr ""
+msgstr "Tilldelningskatalog"
 
 msgid "Lease file"
-msgstr "Kontraktsfil"
+msgstr "Tilldelningsfil"
 
 msgid "Lease time"
-msgstr "Lånetid"
+msgstr "Leasingtid"
 
 msgid "Leases"
-msgstr "Leasingavtal"
+msgstr "Tilldelningar"
 
 msgid "Leave empty to autodetect"
 msgstr "Lämna tom för att upptäcka automatiskt"
@@ -5426,13 +5461,13 @@ msgid "Leave empty to use the current WAN address"
 msgstr "Lämna tom för att använda den nuvarande WAN-adressen"
 
 msgid "Leave empty to use the maximum brightness supported by the LED."
-msgstr ""
+msgstr "Lämna tomt för att använda den högsta ljusstyrka som lysdioden stöder."
 
 msgid "Leave unchanged (stored on modem)"
-msgstr ""
+msgstr "Lämna oförändrat (lagrat på modemet)"
 
 msgid "Leave unchanged: Keep the settings stored on the modem."
-msgstr ""
+msgstr "Lämna oförändrat: Behåll inställningarna som lagrats på modemet."
 
 msgid ""
 "Legacy or badly behaving devices may require legacy 802.11b rates to "
@@ -5489,7 +5524,7 @@ msgid "Link 5G On"
 msgstr "Länk 5G på"
 
 msgid "Link On"
-msgstr "Länk På"
+msgstr "Länk på"
 
 msgid "Link Speed"
 msgstr "Länkhastighet"
@@ -5505,8 +5540,8 @@ msgid ""
 "List of IP sets to populate with the IPs of DNS lookup results of the FQDNs "
 "also specified here."
 msgstr ""
-"Lista på IP-set:er som fyllas med IP:erna av resultaten av DNS-uppslag för "
-"de FQDN:er som också anges här."
+"Lista över IP-uppsättningar som ska fyllas med IP-adresser från DNS-"
+"uppslagningar av de FQDN som också anges här."
 
 msgid ""
 "List of R0KHs in the same Mobility Domain. <br />Format: MAC-address,NAS-"
@@ -5515,11 +5550,11 @@ msgid ""
 "from the R0KH that the STA used during the Initial Mobility Domain "
 "Association."
 msgstr ""
-"Lista över R0KH:er i samma Mobility Domain. <br />Format: MAC-adress,NAS-"
-"Identifier,256-bitars nyckel som hexadecimal sträng. <br />Listan används "
-"för att mappa R0KH-ID (NAS Identifier) till en destinations-MAC-adress när "
-"PMK-R1-nyckeln begärs från den R0KH som STA:n använde under den initiala "
-"associeringen till Mobility Domain."
+"Lista över R0KH:er i samma mobilitetsdomän. <br />Format: MAC-adress,NAS-"
+"identifierare,256-bitars nyckel som hexadecimal sträng. <br />Listan används "
+"för att koppla R0KH-ID (NAS-identifierare) till en destinations-MAC-adress "
+"när PMK-R1-nyckeln begärs från den R0KH som STA:n använde vid den första "
+"associeringen till mobilitetsdomänen."
 
 msgid ""
 "List of R1KHs in the same Mobility Domain. <br />Format: MAC-address,R1KH-ID "
@@ -5528,22 +5563,20 @@ msgid ""
 "R0KH. This is also the list of authorized R1KHs in the MD that can request "
 "PMK-R1 keys."
 msgstr ""
-"Lista över R1KH:er i samma Mobility Domain. <br />Format: MAC-adress,R1KH-ID "
-"som 6 oktetter med kolon,256-bitars nyckel som hexadecimal sträng. <br /"
-">Listan används för att mappa R1KH-ID till en destinations-MAC-adress när "
-"PMK-R1-nyckeln skickas från R0KH. Det är också listan över auktoriserade "
-"R1KH:er i MD som får begära PMK-R1-nycklar."
+"Lista över R1KH:er i samma mobilitetsdomän. <br />Format: MAC-adress,R1KH-ID "
+"som 6 kolonseparerade oktetter,256-bitars nyckel som hexadecimal sträng. "
+"<br />Listan används för att koppla R1KH-ID till en destinations-MAC-adress "
+"när PMK-R1-nyckeln skickas från R0KH. Den innehåller också de auktoriserade "
+"R1KH:erna i mobilitetsdomänen som kan begära PMK-R1-nycklar."
 
 msgid "List of SSH key files for auth"
-msgstr "Lista över SSH-nyckelfiler för auth"
+msgstr "Lista över SSH-nyckelfiler för autentisering"
 
 msgid "List of domains to allow {rfc_1918_link} responses for."
 msgstr "Lista över domäner där {rfc_1918_link}-svar ska tillåtas."
 
 msgid "List of upstream NTP server candidates with which to synchronize."
-msgstr ""
-"Lista över kandidater till uppströms NTP-servrar som synkronisering kan ske "
-"mot."
+msgstr "Lista över möjliga uppströms NTP-servrar att synkronisera med."
 
 msgid "Listen Port"
 msgstr "Lyssningsport"
@@ -5552,7 +5585,7 @@ msgid "Listen addresses"
 msgstr "Lyssningsadresser"
 
 msgid "Listen for peers"
-msgstr "Lyssna efter jämlikar"
+msgstr "Lyssna efter motparter"
 
 msgid "Listen interfaces"
 msgstr "Lyssningsgränssnitt"
@@ -5565,8 +5598,7 @@ msgstr ""
 "inget anges, på alla gränssnitt"
 
 msgid "Listen only on the given interface or, if unspecified, on all"
-msgstr ""
-"Lyssna endast på det angivna gränssnittet eller, om o-specificerat på alla"
+msgstr "Lyssna endast på det angivna gränssnittet eller på alla om inget anges"
 
 msgid "Listen only on the specified addresses."
 msgstr "Lyssna endast på de angivna adresserna."
@@ -5591,14 +5623,14 @@ msgid "Load"
 msgstr "Last"
 
 msgid "Load Average"
-msgstr "Snitt-belastning"
+msgstr "Genomsnittlig belastning"
 
 msgid ""
 "Load Average is a metric that is used by Linux to keep track of system "
 "resources."
 msgstr ""
-"Load Average är ett mått som Linux använder för att hålla reda på "
-"systemresurser."
+"Genomsnittlig belastning är ett mått som Linux använder för att hålla reda "
+"på systemresurser."
 
 msgid "Load configuration…"
 msgstr "Ladda konfiguration…"
@@ -5701,7 +5733,7 @@ msgid "Lock to BSSID"
 msgstr "Lås till BSSID"
 
 msgid "Log"
-msgstr "Logg"
+msgstr "Logga"
 
 msgid "Log alert"
 msgstr "Logga alert"
@@ -5724,7 +5756,7 @@ msgid "Log event \"<strong>%h</strong>…\""
 msgstr "Logga händelsen ”<strong>%h</strong>…”"
 
 msgid "Log facility"
-msgstr "Loggfacilitet"
+msgstr "Loggkategori"
 
 msgid "Log in"
 msgstr "Logga in"
@@ -5758,10 +5790,12 @@ msgid ""
 "address is empty and no WAN IPv6 is available (optional)."
 msgstr ""
 "Logiskt nätverk som den lokala slutpunkten ska väljas från om lokal IPv6-"
-"adress är tom och ingen WAN-IPv6 finns tillgänglig (valfritt)."
+"adress saknas och ingen WAN-IPv6-adress finns tillgänglig (valfritt)."
 
 msgid "Logical network to which the tunnel will be added (bridged) (optional)."
-msgstr "Logiskt nätverk som tunneln ska läggas till i (bryggat) (valfritt)."
+msgstr ""
+"Logiskt nätverk som tunneln ska läggas till i som bryggad anslutning "
+"(valfritt)."
 
 msgid "Loose filtering"
 msgstr "Lös filtrering"
@@ -5773,7 +5807,7 @@ msgid "Low-Density Parity-Check"
 msgstr "Low-Density Parity-Check"
 
 msgid "Lowest leased address as offset from the network address."
-msgstr "Lägsta leasade adress som förskjutning från nätverksadressen."
+msgstr "Lägsta tilldelade adress som förskjutning från nätverksadressen."
 
 msgid "Lua compatibility mode active"
 msgstr "Lua-kompatibilitetsläge aktivt"
@@ -5809,7 +5843,7 @@ msgid "MAC-List"
 msgstr "MAC-lista"
 
 msgid "MAP / LW4over6"
-msgstr "MAP / LW4över6"
+msgstr "MAP / LW4over6"
 
 msgid "MAP rule is invalid"
 msgstr "MAP-regeln är ogiltig"
@@ -5880,15 +5914,15 @@ msgid ""
 "Match User Class (UC) strings sent by DHCP clients as a trigger to set tags "
 "on them."
 msgstr ""
-"Matcha User Class-strängar (UC) som skickas av DHCP-klienter för att utlösa "
-"att taggar sätts på dem."
+"Matcha User Class-strängar (UC) som DHCP-klienter skickar för att tilldela "
+"dem taggar."
 
 msgid ""
 "Match Vendor Class (VC) strings sent by DHCP clients as a trigger to set "
 "tags on them."
 msgstr ""
-"Matcha Vendor Class-strängar (VC) som skickas av DHCP-klienter för att "
-"utlösa att taggar sätts på dem."
+"Matcha Vendor Class-strängar (VC) som DHCP-klienter skickar för att tilldela "
+"dem taggar."
 
 msgid "Match this Tag"
 msgstr "Matcha denna tagg"
@@ -5931,7 +5965,7 @@ msgstr "Syntax för matchningsalternativ: %s."
 
 msgctxt "footstrap"
 msgid "Material"
-msgstr ""
+msgstr "Material"
 
 msgid "Max <abbr title=\"Router Advertisement\">RA</abbr> interval"
 msgstr "Maximalt <abbr title=\"Router Advertisement\">RA</abbr>-intervall"
@@ -5961,7 +5995,7 @@ msgid "Maximum age"
 msgstr "Maximal ålder"
 
 msgid "Maximum allowed Listen Interval"
-msgstr "Högsta tillåtna Listen Interval"
+msgstr "Högsta tillåtna lyssningsintervall"
 
 msgid "Maximum allowed number of active DHCP leases."
 msgstr "Högsta tillåtna antal aktiva DHCP-leasingavtal."
@@ -5973,13 +6007,13 @@ msgid "Maximum allowed size of EDNS0 UDP packets."
 msgstr "Högsta tillåtna storlek på EDNS0 UDP-paket."
 
 msgid "Maximum amount of seconds to wait for the modem to become ready"
-msgstr "Högsta antal sekunder att vänta på att modemet blir klart"
+msgstr "Högsta antal sekunder att vänta tills modemet är klart"
 
 msgid "Maximum number of FDB entries"
 msgstr "Maximalt antal FDB-poster"
 
 msgid "Maximum number of leased addresses."
-msgstr "Maximalt antal leasade adresser."
+msgstr "Maximalt antal tilldelade adresser."
 
 msgid "Maximum number of queued TCP output packets"
 msgstr "Maximalt antal köade utgående TCP-paket"
@@ -6020,7 +6054,7 @@ msgid "Mbit/s"
 msgstr "Mbit/s"
 
 msgid "Medium"
-msgstr "Mellan"
+msgstr "Medel"
 
 msgid "Memory"
 msgstr "Minne"
@@ -6033,7 +6067,7 @@ msgstr "Meny"
 
 msgctxt "footstrap"
 msgid "Menu opacity"
-msgstr ""
+msgstr "Menyns opacitet"
 
 msgid "Mesh ID"
 msgstr "Mesh-ID"
@@ -6048,13 +6082,13 @@ msgid "Mesh Routing"
 msgstr "Mesh-routning"
 
 msgid "Mesh and routing related options"
-msgstr "Alternativ relaterade till mesh och routning"
+msgstr "Alternativ för mesh och routning"
 
 msgid "Method not found"
 msgstr "Metoden hittades inte"
 
 msgid "Metric"
-msgstr "Mått"
+msgstr "Metrik"
 
 msgid ""
 "Metric is an ordinal, where a gateway with 1 is chosen 1st, 2 is chosen 2nd, "
@@ -6124,20 +6158,20 @@ msgid "Mobile Number"
 msgstr "Mobilnummer"
 
 msgid "Mobility Domain"
-msgstr "Mobility Domain"
+msgstr "Mobilitetsdomän"
 
 msgid "Mode"
 msgstr "Läge"
 
 msgctxt "footstrap"
 msgid "Mode"
-msgstr ""
+msgstr "Läge"
 
 msgid "Model"
 msgstr "Modell"
 
 msgid "Modem Info"
-msgstr "Modem-info"
+msgstr "Modeminformation"
 
 msgid ""
 "Modem connection in progress. Please wait. This process will timeout after 2 "
@@ -6145,13 +6179,13 @@ msgid ""
 msgstr "Modemanslutning pågår. Vänta. Processen avbryts efter 2 minuter."
 
 msgid "Modem default"
-msgstr "Standard-modem"
+msgstr "Modemstandard"
 
 msgid "Modem device"
-msgstr "Modem-enhet"
+msgstr "Modemenhet"
 
 msgid "Modem information query failed"
-msgstr "Frågan efter modeminformation misslyckades"
+msgstr "Hämtningen av modeminformation misslyckades"
 
 msgid "Modem init timeout"
 msgstr "Tidsgräns för modeminitiering"
@@ -6166,10 +6200,10 @@ msgid "Monitor Interval"
 msgstr "Övervakningsintervall"
 
 msgid "Monitor link-down delay"
-msgstr "Övervaka fördröjning vid link-down"
+msgstr "Fördröjning vid länkbortfall"
 
 msgid "Monitor link-up delay"
-msgstr "Övervaka fördröjning vid link-up"
+msgstr "Fördröjning vid aktiverad länk"
 
 msgid "More Characters"
 msgstr "Fler tecken"
@@ -6256,9 +6290,11 @@ msgid ""
 "Must match the nft table family that holds the set, as shown by nft list "
 "sets."
 msgstr ""
+"Måste matcha nft-tabellens familj som innehåller uppsättningen, enligt nft "
+"list sets."
 
 msgid "My Peer"
-msgstr "Min jämlike"
+msgstr "Min motpart"
 
 msgid "NAS ID"
 msgstr "ID för NAS"
@@ -6314,6 +6350,7 @@ msgstr ""
 
 msgid "Name of the network device otbr-agent creates for the Thread interface."
 msgstr ""
+"Namnet på nätverksenheten som otbr-agent skapar för Thread-gränssnittet."
 
 msgid "Name of the new network"
 msgstr "Namnet på det nya nätverket"
@@ -6337,10 +6374,10 @@ msgid "Nebula Network"
 msgstr "Nebula-nätverket"
 
 msgid "Neighbor"
-msgstr ""
+msgstr "Granne"
 
 msgid "Neighbors"
-msgstr ""
+msgstr "Grannar"
 
 msgid "Neighbour Report"
 msgstr "Grannrapport"
@@ -6378,7 +6415,7 @@ msgstr ""
 "rutten"
 
 msgid "Network boot image"
-msgstr "Uppstartsbild för nätverket"
+msgstr "Nätverksavbildning för uppstart"
 
 msgid "Network bridge configuration migration"
 msgstr "Migrering av nätverksbryggans konfiguration"
@@ -6406,12 +6443,14 @@ msgid "Network interface"
 msgstr "Nätverksgränssnitt"
 
 msgid "Network-assigned"
-msgstr ""
+msgstr "Tilldelad av nätverket"
 
 msgid ""
 "Network-assigned: Clear the settings stored on the modem, the network "
 "assigns the APN."
 msgstr ""
+"Tilldelad av nätverket: Rensa inställningarna som lagrats på modemet så att "
+"nätverket tilldelar APN."
 
 msgid "Networking"
 msgstr "Nätverk"
@@ -6440,7 +6479,7 @@ msgstr ""
 "resolver."
 
 msgid "New folder name"
-msgstr ""
+msgstr "Nytt mappnamn"
 
 msgctxt "Dnsmasq instance"
 msgid "New instance name…"
@@ -6462,10 +6501,10 @@ msgid "No"
 msgstr "Nej"
 
 msgid "No Batman-adv interfaces configured or active."
-msgstr ""
+msgstr "Inga Batman-adv-gränssnitt är konfigurerade eller aktiva."
 
 msgid "No DHCP Server configured for this interface"
-msgstr "Det finns ingen DHCP-server inställd för det här gränssnittet"
+msgstr "Ingen DHCP-server har konfigurerats för gränssnittet"
 
 msgid "No Data"
 msgstr "Inga data"
@@ -6486,10 +6525,10 @@ msgid "No WireGuard interfaces configured."
 msgstr "Inga WireGuard-gränssnitt har konfigurerats."
 
 msgid "No access"
-msgstr ""
+msgstr "Ingen åtkomst"
 
 msgid "No active leases found"
-msgstr "Inga aktiva leasingavtal hittades"
+msgstr "Inga aktiva tilldelningar hittades"
 
 msgid "No allowed mode configuration found."
 msgstr "Ingen konfiguration för tillåtet läge hittades."
@@ -6541,11 +6580,11 @@ msgid ""
 "No fixed interface listening port defined, peers might not be able to "
 "initiate connections to this WireGuard instance!"
 msgstr ""
-"Ingen fast lyssningsport har definierats för gränssnittet. Jämlikar kanske "
+"Ingen fast lyssningsport har definierats för gränssnittet. Motparter kanske "
 "inte kan initiera anslutningar till den här WireGuard-instansen!"
 
 msgid "No hardifs associated"
-msgstr ""
+msgstr "Inga hardif-gränssnitt är associerade."
 
 msgid "No host route"
 msgstr "Ingen värdrutt"
@@ -6566,7 +6605,7 @@ msgid "No negative cache"
 msgstr "Ingen negativ cache"
 
 msgid "No neighbors connected"
-msgstr ""
+msgstr "Inga grannar anslutna"
 
 msgid "No nftables ruleset loaded."
 msgstr "Ingen nftables-regeluppsättning har lästs in."
@@ -6579,10 +6618,10 @@ msgid "No password set!"
 msgstr "Inget lösenord inställt!"
 
 msgid "No peers connected"
-msgstr "Inga jämlikar anslutna"
+msgstr "Inga motparter anslutna"
 
 msgid "No peers defined yet."
-msgstr "Inga jämlikar har definierats ännu."
+msgstr "Inga motparter har definierats ännu."
 
 msgid "No ports are configured on this bridge."
 msgstr "Inga portar är konfigurerade på den här bryggan."
@@ -6601,13 +6640,13 @@ msgid "No rules in this chain."
 msgstr "Inga regler i den här kedjan."
 
 msgid "No self-generated addresses found"
-msgstr ""
+msgstr "Inga självgenererade adresser hittades"
 
 msgid "No special configuration"
 msgstr "Ingen särskild konfiguration"
 
 msgid "No subdirectories"
-msgstr ""
+msgstr "Inga underkataloger"
 
 msgid "No zone assigned"
 msgstr "Ingen zon tilldelad"
@@ -6622,13 +6661,13 @@ msgid "Node info privacy"
 msgstr "Integritet för nodinformation"
 
 msgid "Noise"
-msgstr "Oljud"
+msgstr "Brus"
 
 msgid "Noise margin"
-msgstr ""
+msgstr "Brusmarginal"
 
 msgid "Noise:"
-msgstr "Buller:"
+msgstr "Brus:"
 
 msgid "Non-wildcard"
 msgstr "Utan jokertecken"
@@ -6660,10 +6699,10 @@ msgid "Not connected"
 msgstr "Inte ansluten"
 
 msgid "Not overridden"
-msgstr ""
+msgstr "Inte åsidosatt"
 
 msgid "Not present"
-msgstr "Inte närvarande"
+msgstr "Finns inte"
 
 msgid "Not started on boot"
 msgstr "Startas inte vid uppstart"
@@ -6686,7 +6725,7 @@ msgid ""
 "have problems"
 msgstr ""
 "Obs! Vissa trådlösa drivrutiner stöder inte 802.11w fullt ut. Exempelvis kan "
-"mwlwifi ha problem"
+"mwlwifi ha problem."
 
 msgid ""
 "Note: Workaround mode allows a STA that claims OCV capability to connect "
@@ -6747,8 +6786,8 @@ msgid ""
 "Number of packets to transmit through a slave before moving to the next one. "
 "Slave is chosen at random when 0."
 msgstr ""
-"Antal paket som ska sändas genom en slav innan nästa väljs. Vid 0 väljs slav "
-"slumpmässigt."
+"Antal paket som ska sändas via en underordnad port innan nästa väljs. Vid 0 "
+"väljs porten slumpmässigt."
 
 msgid "Number of seconds between sent learning packets"
 msgstr "Antal sekunder mellan skickade inlärningspaket"
@@ -6775,8 +6814,7 @@ msgstr "Av"
 msgid ""
 "Off means VRF traffic will be handled exclusively by sockets bound to VRFs."
 msgstr ""
-"Av innebär att VRF-trafik enbart hanteras av sockets som är bundna till "
-"VRF:er."
+"Av innebär att VRF-trafik enbart hanteras av uttag som är bundna till VRF:er."
 
 msgid "Off-State Delay"
 msgstr "Fördröjning i av-läge"
@@ -6801,15 +6839,15 @@ msgid "On a l2miss, send ARP"
 msgstr "Skicka ARP vid l2miss"
 
 msgid "On a l3miss, send ARP for IP -> mac resolution"
-msgstr "Skicka ARP för IP → MAC-upplösning vid l3miss"
+msgstr "Skicka ARP för att slå upp IP till MAC vid l3miss"
 
 msgctxt "footstrap"
 msgid "On click"
-msgstr ""
+msgstr "Vid klick"
 
 msgctxt "footstrap"
 msgid "On hover"
-msgstr ""
+msgstr "Vid hovring"
 
 msgid "On-State Delay"
 msgstr "Fördröjning i på-läge"
@@ -6818,31 +6856,31 @@ msgid "On-link"
 msgstr "På länken"
 
 msgid "On-mesh prefixes"
-msgstr ""
+msgstr "Prefix inom meshnätverket"
 
 msgid "On: use instance specific hosts file only"
 msgstr "På: använd endast den instansspecifika hosts-filen"
 
 msgid "One of hostname or MAC address must be specified!"
-msgstr "En utav värdnamn eller MAC-adress måste anges!"
+msgstr "Antingen värdnamn eller MAC-adress måste anges!"
 
 msgid "One of the following: %s"
 msgstr "Något av följande: %s"
 
 msgid "One of them has an IPv4 address outside the DHCP pools."
-msgstr ""
+msgstr "En av dem har en IPv4-adress utanför DHCP-poolerna."
 
 msgid "One of them ignores the host."
-msgstr ""
+msgstr "En av dem ignorerar värden."
 
 msgid "One or more fields contain invalid values!"
-msgstr "En eller fler fält innehåller ogiltiga värden!"
+msgstr "Ett eller flera fält innehåller ogiltiga värden!"
 
 msgid "One or more invalid/required values on tab"
-msgstr "Ett eller flera ogiltiga/obligatoriska värden på fliken"
+msgstr "Ett eller flera ogiltiga eller obligatoriska värden på fliken"
 
 msgid "One or more required fields have no value!"
-msgstr "En eller fler fält som krävs har inget värde!"
+msgstr "Ett eller flera obligatoriska fält saknar värde!"
 
 msgid "Only DHCP Clients with this tag are sent this boot option."
 msgstr "Endast DHCP-klienter med den här taggen får detta startalternativ."
@@ -6859,7 +6897,7 @@ msgstr ""
 "aktiverat"
 
 msgid "Only forget leases of devices which are gone."
-msgstr ""
+msgstr "Glöm endast tilldelningar för enheter som har försvunnit."
 
 msgid "Only interfaces using this table (via override) will use this route."
 msgstr ""
@@ -6874,7 +6912,7 @@ msgstr ""
 "tidpunkt."
 
 msgid "Only one of them has an IPv4 address."
-msgstr ""
+msgstr "Endast en av dem har en IPv4-adress."
 
 msgid "Only process ping timeouts if routes exist"
 msgstr "Bearbeta ping-tidsgränser endast om rutter finns"
@@ -6887,7 +6925,7 @@ msgstr "Öppna lista..."
 
 msgctxt "footstrap"
 msgid "Open submenus"
-msgstr ""
+msgstr "Öppna undermenyer"
 
 msgid "OpenConnect"
 msgstr "OpenConnect"
@@ -6931,7 +6969,7 @@ msgid "Operating frequency"
 msgstr "Driftfrekvens"
 
 msgid "Operational dataset"
-msgstr ""
+msgstr "Driftdatauppsättning"
 
 msgid "Operator"
 msgstr "Operatör"
@@ -6998,54 +7036,60 @@ msgid ""
 "Optional. Base64-encoded preshared key. Adds in an additional layer of "
 "symmetric-key cryptography for post-quantum resistance."
 msgstr ""
-"Valfritt. Base64-kodad fördelad nyckel. Lägger till ett extra lager med "
-"symmetrisk kryptografi för motståndskraft efter kvantdatorer."
+"Valfritt. Base64-kodad fördelad nyckel. Lägger till ett extra lager av "
+"symmetrisk kryptografi för motståndskraft mot kvantdatorangrepp."
 
 msgid "Optional. Bind to a specific interface."
 msgstr "Valfritt. Bind till ett specifikt gränssnitt."
 
 msgid "Optional. Create routes for Allowed IPs for this peer."
-msgstr "Valfritt. Skapa rutter för Allowed IPs för den här jämliken."
+msgstr "Valfritt. Skapa rutter för tillåtna IP-adresser för den här motparten."
 
 msgid ""
 "Optional. Create the host routes to peers via this interface. If empty, the "
 "interface with the most specific route to the peer endpoint is used, usually "
 "the WAN. It must have a route for the address family of the peer endpoints."
 msgstr ""
+"Valfritt. Skapa värdrutterna till motparter via det här gränssnittet. Om "
+"fältet är tomt används gränssnittet med den mest specifika rutten till "
+"motpartens slutpunkt, vanligtvis WAN. Det måste ha en rutt för "
+"slutpunkternas adressfamilj."
 
 msgid "Optional. Description of peer."
-msgstr "Valfritt. Beskrivning av jämliken."
+msgstr "Valfritt. Beskrivning av motparten."
 
 msgid "Optional. Do not create host routes to peers."
-msgstr "Valfritt. Skapa inte värdrutter till jämlikar."
+msgstr "Valfritt. Skapa inte värdrutter till motparter."
 
 msgid ""
 "Optional. Host of peer. Names are resolved prior to bringing up the "
 "interface."
-msgstr "Valfritt. Jämlikens värd. Namn slås upp innan gränssnittet aktiveras."
+msgstr "Valfritt. Motpartens värd. Namn slås upp innan gränssnittet aktiveras."
 
 msgid ""
 "Optional. IP addresses and prefixes that this peer is allowed to use inside "
 "the tunnel. Usually the peer's tunnel IP addresses and the networks the peer "
 "routes through the tunnel."
 msgstr ""
-"Valfritt. IP-adresser och prefix som den här jämliken får använda inne i "
-"tunneln. Vanligen jämlikens tunnel-IP-adresser och de nätverk som jämliken "
-"routar genom tunneln."
+"Valfritt. IP-adresser och prefix som den här motparten får använda inne i "
+"tunneln. Vanligen motpartens tunnel-IP-adresser och de nätverk som motparten "
+"dirigerar genom tunneln."
 
 msgid "Optional. Maximum Transmission Unit of the XFRM interface."
-msgstr "Valfritt. Maximum Transmission Unit för XFRM-gränssnittet."
+msgstr "Valfritt. Största överföringsenhet för XFRM-gränssnittet."
 
 msgid "Optional. Maximum Transmission Unit of tunnel interface."
-msgstr "Valfritt. Maximum Transmission Unit för tunnelgränssnittet."
+msgstr "Valfritt. Största överföringsenhet (MTU) för tunnelgränssnittet."
 
 msgid ""
 "Optional. Periodically checks peer domain names and automatically updates "
 "their endpoints when the resolved IP addresses change."
 msgstr ""
+"Valfritt. Kontrollerar regelbundet motparternas domännamn och uppdaterar "
+"automatiskt deras slutpunkter när de upplösta IP-adresserna ändras."
 
 msgid "Optional. Port of peer."
-msgstr "Valfritt. Jämlikens port."
+msgstr "Valfritt. Motpartens port."
 
 msgid ""
 "Optional. Private key of the WireGuard peer. The key is not required for "
@@ -7053,9 +7097,9 @@ msgid ""
 "code if available. It can be removed after the configuration has been "
 "exported."
 msgstr ""
-"Valfritt. Privat nyckel för WireGuard-jämliken. Nyckeln krävs inte för att "
+"Valfritt. Privat nyckel för WireGuard-motparten. Nyckeln krävs inte för att "
 "upprätta en anslutning men gör det möjligt att generera en "
-"jämlikekonfiguration eller QR-kod. Den kan tas bort efter att "
+"motpartskonfiguration eller QR-kod. Den kan tas bort efter att "
 "konfigurationen har exporterats."
 
 msgid ""
@@ -7068,11 +7112,14 @@ msgstr ""
 msgid ""
 "Optional. Specify the realm if your VPN gateway uses custom login portals."
 msgstr ""
-"Valfritt. Ange realm om din VPN-gateway använder egna inloggningsportaler."
+"Valfritt. Ange inloggningsdomänen (realm) om din VPN-gateway använder egna "
+"inloggningsportaler."
 
 msgid ""
 "Optional. The interval between watchdog checks in seconds. Defaults to 60."
 msgstr ""
+"Valfritt. Intervall mellan övervakarens kontroller i sekunder. "
+"Standardvärdet är 60."
 
 msgid "Optional. UDP port used for outgoing and incoming packets."
 msgstr "Valfritt. UDP-port som används för utgående och inkommande paket."
@@ -7108,10 +7155,10 @@ msgid "Other:"
 msgstr "Andra:"
 
 msgid "Others"
-msgstr ""
+msgstr "Övriga"
 
 msgid "Others only"
-msgstr ""
+msgstr "Endast övriga"
 
 msgid "Out"
 msgstr "Ut"
@@ -7123,7 +7170,7 @@ msgid "Outgoing checksum"
 msgstr "Utgående kontrollsumma"
 
 msgid "Outgoing interface"
-msgstr "Gränssnitt för utgående"
+msgstr "Utgående gränssnitt"
 
 msgid "Outgoing key"
 msgstr "Utgående nyckel"
@@ -7166,7 +7213,7 @@ msgid "Override default interface name"
 msgstr "Åsidosätt standardnamn för gränssnitt"
 
 msgid "Override the gateway in DHCP responses"
-msgstr "Åsidosätt gateway i DHCP-svar"
+msgstr "Åsidosätt gatewayen i DHCP-svar"
 
 msgid ""
 "Override the netmask sent to clients. Normally it is calculated from the "
@@ -7179,7 +7226,7 @@ msgid "Override the table used for internal routes"
 msgstr "Åsidosätt tabellen som används för interna rutter"
 
 msgid "Overview"
-msgstr "Överblick"
+msgstr "Översikt"
 
 msgid "Overwrite existing file \"%s\" ?"
 msgstr "Skriv över den befintliga filen ”%s”?"
@@ -7192,22 +7239,22 @@ msgid "Owner"
 msgstr "Ägare"
 
 msgid "Owner & group"
-msgstr ""
+msgstr "Ägare och grupp"
 
 msgid "Owner & group: read/write"
-msgstr ""
+msgstr "Ägare och grupp: läs/skriv"
 
 msgid "Owner & group: read/write, others: read-only"
-msgstr ""
+msgstr "Ägare och grupp: läs/skriv, övriga: endast läsning"
 
 msgid "Owner only"
-msgstr ""
+msgstr "Endast ägare"
 
 msgid "Owner only: read/write"
-msgstr ""
+msgstr "Endast ägare: läs/skriv"
 
 msgid "Owner: read/write, others: read-only"
-msgstr ""
+msgstr "Ägare: läs/skriv, övriga: endast läsning"
 
 msgid "P2P Client"
 msgstr "P2P-klient"
@@ -7306,7 +7353,7 @@ msgid "Packets exceeding this value may be fragmented"
 msgstr "Paket som överskrider detta värde kan fragmenteras"
 
 msgid "Packets per slave"
-msgstr "Paket per slav"
+msgstr "Paket per underordnad port"
 
 msgctxt "footstrap"
 msgid "Pages"
@@ -7318,7 +7365,7 @@ msgstr "Palett"
 
 msgid "Part of network:"
 msgid_plural "Part of networks:"
-msgstr[0] "Del av nätverket:"
+msgstr[0] "Del av nätverk:"
 msgstr[1] "Del av nätverk:"
 
 msgid "Part of zone %q"
@@ -7353,7 +7400,7 @@ msgid "Password2"
 msgstr "Lösenord2"
 
 msgid "Passwords do not match."
-msgstr ""
+msgstr "Lösenorden matchar inte."
 
 msgid ""
 "Paste content of a file, or a URL to a key file, or drag and drop here to "
@@ -7366,7 +7413,7 @@ msgid "Paste or drag SSH key file…"
 msgstr "Klistra in eller dra SSH-nyckelfil…"
 
 msgid "Paste or drag WireGuard peer configuration (wg0.conf) file…"
-msgstr "Klistra in eller dra WireGuard-jämlikekonfigurationen (wg0.conf)…"
+msgstr "Klistra in eller dra WireGuard-motpartens konfigurationsfil (wg0.conf)…"
 
 msgid ""
 "Paste or drag a WireGuard configuration (commonly <em>wg0.conf</em>) from "
@@ -7374,8 +7421,8 @@ msgid ""
 "connect to the local WireGuard interface."
 msgstr ""
 "Klistra in eller dra en WireGuard-konfiguration (vanligen <em>wg0.conf</em>) "
-"från ett annat system nedan för att skapa en matchande jämlikepost som låter "
-"det systemet ansluta till det lokala WireGuard-gränssnittet."
+"från ett annat system nedan för att skapa en matchande motpost som låter det "
+"systemet ansluta till det lokala WireGuard-gränssnittet."
 
 msgid "Paste or drag repository public key"
 msgstr "Klistra in eller dra publik nyckel för förråd"
@@ -7385,25 +7432,25 @@ msgstr ""
 "Klistra in eller dra den tillhandahållna WireGuard-konfigurationsfilen…"
 
 msgid "Path"
-msgstr "sökväg"
+msgstr "Sökväg"
 
 msgid "Path to CA-Certificate"
 msgstr "Sökväg till CA-certifikat"
 
 msgid "Path to Client-Certificate"
-msgstr "Genväg till klient-certifikat"
+msgstr "Sökväg till klientcertifikat"
 
 msgid "Path to Private Key"
-msgstr "Genväg till privat nyckel"
+msgstr "Sökväg till privat nyckel"
 
 msgid "Path to inner CA-Certificate"
-msgstr "Genväg till det inre CA-certifikatet"
+msgstr "Sökväg till det inre CA-certifikatet"
 
 msgid "Path to inner Client-Certificate"
-msgstr "Genväg till det inre klient-certifikatet"
+msgstr "Sökväg till det inre klientcertifikatet"
 
 msgid "Path to inner Private Key"
-msgstr "Genväg till den inre privata nyckeln"
+msgstr "Sökväg till den inre privata nyckeln"
 
 msgctxt "footstrap"
 msgid "Pattern"
@@ -7416,40 +7463,40 @@ msgid "Peak:"
 msgstr "Topp:"
 
 msgid "Peer"
-msgstr "Jämlike"
+msgstr "Motpart"
 
 msgid "Peer Details"
-msgstr "Detaljer om jämlike"
+msgstr "Information om motparten"
 
 msgid "Peer IP"
-msgstr "Jämlikens IP-adress"
+msgstr "Motpartens IP-adress"
 
 msgid "Peer IP address to assign"
-msgstr "IP-adress att tilldela jämliken"
+msgstr "IP-adress att tilldela motparten"
 
 msgid "Peer MAC address"
-msgstr "Jämlikens MAC-adress"
+msgstr "Motpartens MAC-adress"
 
 msgid "Peer URI"
-msgstr "Jämlikens URI"
+msgstr "Motpartens URI"
 
 msgid "Peer address is missing"
-msgstr "Jämlikeadress saknas"
+msgstr "Motpartens adress saknas"
 
 msgid "Peer addresses"
-msgstr "Jämlikeadresser"
+msgstr "Motpartsadresser"
 
 msgid "Peer device name"
-msgstr "Jämlikens enhetsnamn"
+msgstr "Motpartens enhetsnamn"
 
 msgid "Peer interface"
-msgstr "Jämlikegränssnitt"
+msgstr "Motpartsgränssnitt"
 
 msgid "Peer notifications"
-msgstr "Jämlikeaviseringar"
+msgstr "Aviseringar till motparter"
 
 msgid "Peers"
-msgstr "Jämlikar"
+msgstr "Motparter"
 
 msgid "Perfect Forward Secrecy"
 msgstr "Perfect Forward Secrecy"
@@ -7473,7 +7520,7 @@ msgid "Persist/unpersist ifconfig-pool"
 msgstr "Bevara/ta bort ifconfig-pool"
 
 msgid "Persistent Keep Alive"
-msgstr "Beständig keepalive"
+msgstr "Beständiga keepalive-meddelanden"
 
 msgid "Persistent reconnect interval"
 msgstr "Beständigt återanslutningsintervall"
@@ -7494,7 +7541,7 @@ msgid "Ping remote every n seconds over TCP/UDP port"
 msgstr "Pinga fjärränden var n:e sekund över TCP/UDP-port"
 
 msgid "Pink"
-msgstr ""
+msgstr "Rosa"
 
 msgid "Pkts."
 msgstr "Pkt."
@@ -7508,7 +7555,7 @@ msgid "Please choose an image file."
 msgstr "Välj en bildfil."
 
 msgid "Please contact your administrator."
-msgstr ""
+msgstr "Kontakta din administratör."
 
 msgid "Please enter a VLAN ID between %d and %d."
 msgstr "Ange ett VLAN-ID mellan %d och %d."
@@ -7556,7 +7603,7 @@ msgid "PoE status"
 msgstr "PoE-status"
 
 msgid "Policy"
-msgstr "Bestämmelse"
+msgstr "Policy"
 
 msgid "Policy level over usage of external programs and scripts"
 msgstr "Policynivå för användning av externa program och skript"
@@ -7569,7 +7616,7 @@ msgid "Port"
 msgstr "Port"
 
 msgid "Port \"%s\" already has VLAN %d as its native (untagged) VLAN."
-msgstr "Port ”%s” har redan VLAN %d som sitt native (otaggade) VLAN."
+msgstr "Port ”%s” har redan VLAN %d som sitt otaggade VLAN."
 
 msgid ""
 "Port \"%s\" has the primary VLAN flag together with tagged egress on VLAN %d "
@@ -7615,13 +7662,13 @@ msgid "Port status:"
 msgstr "Port-status:"
 
 msgid "Ports"
-msgstr "portar"
+msgstr "Portar"
 
 msgid "Potential negation of: %s"
 msgstr "Möjlig negation av: %s"
 
 msgid "Power State"
-msgstr "Strömtillstånd"
+msgstr "Strömstatus"
 
 msgid "Power limit (mW)"
 msgstr "Effektgräns (mW)"
@@ -7650,7 +7697,7 @@ msgid "Preferred network technology"
 msgstr "Föredragen nätverksteknik"
 
 msgid "Prefix Delegated"
-msgstr "Prefix delegerat"
+msgstr "Delegerat prefix"
 
 msgid "Prefix named (IPv6) options with %s."
 msgstr "Prefixera namngivna (IPv6-)alternativ med %s."
@@ -7659,7 +7706,7 @@ msgid "Prefix suppressor"
 msgstr "Prefixundertryckning"
 
 msgid "Prefixes announced to the Thread network."
-msgstr ""
+msgstr "Prefix som annonseras till Thread-nätverket."
 
 msgctxt "prepend a tag with ! to invert their meaning"
 msgid ""
@@ -7670,10 +7717,10 @@ msgstr ""
 "att skicka alternativ till en värd som saknar ett %s."
 
 msgid "Present"
-msgstr "Nuvarande"
+msgstr "Finns"
 
 msgid "Preshared Key"
-msgstr "Delad nyckel"
+msgstr "Fördelad nyckel"
 
 msgid "Preshared key in use"
 msgstr "Fördelad nyckel används"
@@ -7685,11 +7732,11 @@ msgid ""
 "Presume peer to be dead after given amount of LCP echo failures, use 0 to "
 "ignore failures"
 msgstr ""
-"Anta att jämliken är nere efter angivet antal misslyckade LCP-echo; använd 0 "
-"för att ignorera fel"
+"Anta att motparten är nere efter angivet antal misslyckade LCP-ekon. Använd "
+"0 för att ignorera fel."
 
 msgid "Prevents client-to-client communication"
-msgstr "Förhindrar kommunikation klient-till-klient"
+msgstr "Förhindrar kommunikation mellan klienter"
 
 msgid ""
 "Prevents communication only with targets on isolated bridge ports (while "
@@ -7779,7 +7826,7 @@ msgid ""
 "and requests."
 msgstr ""
 "Tillhandahåll en DHCPv6-server på det här gränssnittet och svara på DHCPv6-"
-"solicitations och begäranden."
+"förfrågningar."
 
 msgid "Provide new network"
 msgstr "Tillhandahåll nytt nätverk"
@@ -7792,7 +7839,7 @@ msgstr ""
 "på alla gränssnitt"
 
 msgid "Provider"
-msgstr ""
+msgstr "Leverantör"
 
 msgid "Proxy"
 msgstr "Proxy"
@@ -7835,26 +7882,26 @@ msgstr ""
 
 msgid "Public prefix routed to this device for distribution to clients."
 msgstr ""
-"Publikt prefix som routas till den här enheten för distribution till "
+"Offentligt prefix som dirigeras till den här enheten för distribution till "
 "klienter."
 
 msgid "PublicKey setting is invalid"
 msgstr "Inställningen PublicKey är ogiltig"
 
 msgid "Purple"
-msgstr ""
+msgstr "Lila"
 
 msgid "Push"
-msgstr "Ladda upp"
+msgstr "Skicka"
 
 msgid "Push an ifconfig option to remote"
 msgstr "Skicka ett ifconfig-alternativ till fjärränden"
 
 msgid "Push options to peer"
-msgstr "Skicka alternativ till jämlike"
+msgstr "Skicka alternativ till motparten"
 
 msgid "QMI Cellular"
-msgstr "QMI-telefoni"
+msgstr "QMI för mobilnät"
 
 msgid "QR Code"
 msgstr "QR-kod"
@@ -7890,7 +7937,9 @@ msgid "Query response interval"
 msgstr "Intervall för frågesvar"
 
 msgid "Query upstream resolvers in the order they appear in the resolv file."
-msgstr "Fråga uppströms resolvrar i den ordning de anges i resolv-filen."
+msgstr ""
+"Fråga uppströmsservrar för namnuppslagning i den ordning de anges i resolv-"
+"filen."
 
 msgid "R0 Key Lifetime"
 msgstr "Livslängd för R0-nyckel"
@@ -7941,10 +7990,10 @@ msgid "RADIUS VLAN Tagged Interface"
 msgstr "Taggat gränssnitt för RADIUS-VLAN"
 
 msgid "REST API address"
-msgstr ""
+msgstr "REST API-adress"
 
 msgid "REST API port"
-msgstr ""
+msgstr "REST API-port"
 
 msgid "RFC3947 NAT-T mode"
 msgstr "RFC3947 NAT-T-läge"
@@ -7975,10 +8024,10 @@ msgstr ""
 "Alla klienter stöder inte detta."
 
 msgid "Radio URL"
-msgstr ""
+msgstr "Radio-URL"
 
 msgid "Radio URL is not configured"
-msgstr ""
+msgstr "Radio-URL är inte konfigurerad"
 
 msgctxt "nft nat flag random"
 msgid "Randomize source port mapping"
@@ -7995,11 +8044,11 @@ msgstr "Rå OVPN-konfiguration"
 
 msgid "Raw hex-encoded bytes. Leave empty unless your ISP require this"
 msgstr ""
-"Råa hexadecimalt kodade byte. Lämna tomt om inte din internetleverantör "
-"kräver detta"
+"Råa hexadecimalt kodade byte. Lämna tomt om internetleverantören inte kräver "
+"detta."
 
 msgid "Read"
-msgstr ""
+msgstr "Läs"
 
 msgid "Read %s to configure the DHCP server."
 msgstr "Läs %s för att konfigurera DHCP-servern."
@@ -8008,10 +8057,10 @@ msgid "Really delete the following software repository public key?"
 msgstr "Vill du verkligen ta bort följande publika nyckel för programförråd?"
 
 msgid "Really switch protocol?"
-msgstr "Verkligen byta protokoll?"
+msgstr "Vill du verkligen byta protokoll?"
 
 msgid "Realm"
-msgstr "Realm"
+msgstr "Autentiseringsområde"
 
 msgid "Realtime Graphs"
 msgstr "Realtidsgrafer"
@@ -8035,13 +8084,13 @@ msgid "Receive"
 msgstr "Ta emot"
 
 msgid "Receive dropped"
-msgstr "Mottagna kasserade"
+msgstr "Kasserade mottagna paket"
 
 msgid "Receive errors"
 msgstr "Mottagningsfel"
 
 msgid "Received Data"
-msgstr "Data som har tagits emot"
+msgstr "Mottagna data"
 
 msgid "Received bytes"
 msgstr "Mottagna bytes"
@@ -8057,7 +8106,7 @@ msgid "Recently visited"
 msgstr "Nyligen besökta"
 
 msgid "Recommended. IP addresses of the WireGuard interface."
-msgstr "Rekommenderad. WireGuard-gränssnittets IP-adresser."
+msgstr "Rekommenderas. WireGuard-gränssnittets IP-adresser."
 
 msgid "Reconnect Timeout"
 msgstr "Tidsgräns för återanslutning"
@@ -8066,7 +8115,7 @@ msgid "Reconnect this interface"
 msgstr "Återanslut det här gränssnittet"
 
 msgid "Red"
-msgstr ""
+msgstr "Röd"
 
 msgid "Redirect to HTTPS"
 msgstr "Omdirigera till HTTPS"
@@ -8080,13 +8129,13 @@ msgid "Redirect to local system"
 msgstr "Omdirigera till lokalt system"
 
 msgid "References"
-msgstr "Referens"
+msgstr "Referenser"
 
 msgid "Refresh Channels"
 msgstr "Uppdatera kanaler"
 
 msgid "Refreshing"
-msgstr "Uppdaterande"
+msgstr "Uppdaterar"
 
 msgid "Refuse connection if no custom client config"
 msgstr "Avvisa anslutning om egen klientkonfiguration saknas"
@@ -8128,7 +8177,7 @@ msgid "Relay"
 msgstr "Relä"
 
 msgid "Relay Bridge"
-msgstr "Relä-brygga"
+msgstr "Reläbrygga"
 
 msgid "Relay DHCP requests elsewhere. OK: v4↔v4, v6↔v6. Not OK: v4↔v6, v6↔v4."
 msgstr ""
@@ -8139,7 +8188,7 @@ msgid "Relay between networks"
 msgstr "Relä mellan nätverk"
 
 msgid "Relay bridge"
-msgstr "Relä-brygga"
+msgstr "Reläbrygga"
 
 msgid "Relay from"
 msgstr "Relä från"
@@ -8197,7 +8246,7 @@ msgid "Remove MAC address before forwarding query"
 msgstr "Ta bort MAC-adress innan frågan vidarebefordras"
 
 msgid "Remove Push options"
-msgstr "Ta bort push-alternativ"
+msgstr "Ta bort skickade alternativ"
 
 msgid "Remove VLAN %d"
 msgstr "Ta bort VLAN %d"
@@ -8209,10 +8258,10 @@ msgid "Remove VLAN %d as tagged from selected ports that have it"
 msgstr "Ta bort VLAN %d som taggat från de valda portar som har det"
 
 msgid "Remove VLAN %d as untagged (native) from all selected ports"
-msgstr "Ta bort VLAN %d som otaggat (native) från alla valda portar"
+msgstr "Ta bort VLAN %d som otaggat (nativt) från alla valda portar"
 
 msgid "Remove VLAN %d as untagged (native) from selected ports that have it"
-msgstr "Ta bort VLAN %d som otaggat (native) från de valda portar som har det"
+msgstr "Ta bort VLAN %d som otaggat (nativt) från de valda portar som har det"
 
 msgid "Remove VLAN %d?"
 msgstr "Ta bort VLAN %d?"
@@ -8262,13 +8311,13 @@ msgid "Renegotiate data chan. key after seconds"
 msgstr "Omförhandla datakanalnyckeln efter antal sekunder"
 
 msgid "Renew lease"
-msgstr ""
+msgstr "Förnya tilldelning"
 
 msgid "Replace wireless configuration"
 msgstr "Ersätt trådlös konfiguration"
 
 msgid "Replay protection sliding window size"
-msgstr "Storlek på glidande fönster för replay-skydd"
+msgstr "Storlek på glidande fönster för återuppspelningsskydd"
 
 msgid "Reply on Neighbour request when mapping found in VXLAN FDB"
 msgstr "Svara på grannbegäran när mappning hittas i VXLAN-FDB"
@@ -8277,7 +8326,7 @@ msgid "Repo Public Keys"
 msgstr "Publika nycklar för förråd"
 
 msgid "Reported Throughput"
-msgstr ""
+msgstr "Rapporterad genomströmning"
 
 msgid "Repository Public Keys"
 msgstr "Publika nycklar för programförråd"
@@ -8292,7 +8341,7 @@ msgid "Request timeout"
 msgstr "Tidsgräns för begäran"
 
 msgid "Require explicit designation on certificate"
-msgstr "Kräv uttrycklig designation i certifikatet"
+msgstr "Kräv uttrycklig beteckning i certifikatet"
 
 msgid "Require explicit key usage on certificate"
 msgstr "Kräv uttrycklig nyckelanvändning i certifikatet"
@@ -8304,7 +8353,7 @@ msgid "Require incoming packets serialization (optional)."
 msgstr "Kräv serialisering av inkommande paket (valfritt)."
 
 msgid "Require remote cert extended key usage on certificate"
-msgstr "Kräv utökad nyckelanvändning för fjärrcertifikat"
+msgstr "Kräv utökad nyckelanvändning i fjärrcertifikatet"
 
 msgid "Required"
 msgstr "Obligatoriskt"
@@ -8320,7 +8369,7 @@ msgstr ""
 "Obligatoriskt. Sökväg till .yml-konfigurationsfilen för det här gränssnittet."
 
 msgid "Required. Public key of the WireGuard peer."
-msgstr "Obligatoriskt. Publik nyckel för WireGuard-jämliken."
+msgstr "Obligatoriskt. Publik nyckel för WireGuard-motparten."
 
 msgid "Required. XFRM interface ID to be used for SA."
 msgstr "Obligatoriskt. XFRM-gränssnitts-ID som ska användas för SA."
@@ -8484,7 +8533,7 @@ msgid "Reverse sort"
 msgstr "Omvänd sortering"
 
 msgid "Revert"
-msgstr "Återgå"
+msgstr "Ångra"
 
 msgid "Revert changes"
 msgstr "Återställ ändringar"
@@ -8493,7 +8542,7 @@ msgid "Revert request failed with status <code>%h</code>"
 msgstr "Begäran om återställning misslyckades med status <code>%h</code>"
 
 msgid "Reverting configuration…"
-msgstr "Återkallar konfigurationen…"
+msgstr "Återställer konfigurationen…"
 
 msgid "Revision"
 msgstr "Revision"
@@ -8558,7 +8607,7 @@ msgstr ""
 "filer från <em>TFTP-serverrot</em>."
 
 msgid "Root preparation"
-msgstr "Root-förberedelse"
+msgstr "Förberedelse av rotfilsystemet"
 
 msgid "Round robin"
 msgstr "Round robin"
@@ -8568,13 +8617,13 @@ msgid "Rounding"
 msgstr "Avrundning"
 
 msgid "Route Allowed IPs"
-msgstr "Routa tillåtna IP-adresser"
+msgstr "Dirigera tillåtna IP-adresser"
 
 msgid "Route action chain \"%h\""
 msgstr "Ruttåtgärdskedja ”%h”"
 
 msgid "Route short-circuit (RSC)"
-msgstr "Route short-circuit (RSC)"
+msgstr "Kortslutning av rutt (RSC)"
 
 msgid "Route subnet to client"
 msgstr "Routa undernät till klient"
@@ -8590,9 +8639,13 @@ msgid ""
 "134\">RA</abbr> messages. 0 means that this router is not a default router. "
 "Values above 9000 seconds might not work with some older hosts."
 msgstr ""
+"Routerns livslängd som publiceras i <abbr title=\"Router Advertisement, "
+"ICMPv6 Type 134\">RA</abbr>-meddelanden. 0 betyder att routern inte är en "
+"standardrouter. Värden över 9000 sekunder kanske inte fungerar med vissa "
+"äldre värdar."
 
 msgid "Router Password"
-msgstr "Router-lösenord"
+msgstr "Routerlösenord"
 
 msgid "Router Priority"
 msgstr "Routerprioritet"
@@ -8724,14 +8777,16 @@ msgid "SSTP Server"
 msgstr "SSTP-server"
 
 msgid "SWAP"
-msgstr "SWAP"
+msgstr "Växlingsutrymme"
 
 msgid "Same as connection"
-msgstr ""
+msgstr "Samma som anslutningen"
 
 msgid ""
 "Same as connection: Use the configuration options above (APN, IP Type, ...)."
 msgstr ""
+"Samma som anslutningen: Använd konfigurationsalternativen ovan (APN, IP-typ, "
+"…)."
 
 msgid "Save"
 msgstr "Spara"
@@ -8740,7 +8795,7 @@ msgid "Save & Apply"
 msgstr "Spara och tillämpa"
 
 msgid "Save error"
-msgstr "Spara felet"
+msgstr "Sparfel"
 
 msgid "Save mtdblock"
 msgstr "Spara mtdblock"
@@ -8799,7 +8854,7 @@ msgid "Search"
 msgstr "Sök"
 
 msgid "Search domain"
-msgstr "Sök domän"
+msgstr "Sökdomän"
 
 msgctxt "footstrap"
 msgid "Search pages"
@@ -8840,10 +8895,10 @@ msgid "Select Batman VLAN device…"
 msgstr "Välj Batman-VLAN-enhet…"
 
 msgid "Select Directory"
-msgstr ""
+msgstr "Välj katalog"
 
 msgid "Select Folder"
-msgstr ""
+msgstr "Välj mapp"
 
 msgid "Select all ports"
 msgstr "Välj alla portar"
@@ -8883,7 +8938,7 @@ msgstr ""
 "om DHCP."
 
 msgid "Self-generated IPv6 Addresses"
-msgstr ""
+msgstr "Självgenererade IPv6-adresser"
 
 msgid ""
 "Send <abbr title=\"Router Advertisement, ICMPv6 Type 134\">RA</abbr> "
@@ -8899,14 +8954,14 @@ msgid ""
 "Send LCP echo requests at the given interval in seconds, only effective in "
 "conjunction with failure threshold"
 msgstr ""
-"Skicka LCP-echo-begäranden med angivet intervall i sekunder; gäller endast "
-"tillsammans med tröskeln för misslyckanden"
+"Skicka LCP-ekobegäranden med angivet intervall i sekunder. Detta gäller "
+"endast tillsammans med tröskeln för misslyckanden"
 
 msgid "Send multicast beacon"
 msgstr "Skicka multicast-beacon"
 
 msgid "Send notification to peer on disconnect"
-msgstr "Skicka avisering till jämliken vid frånkoppling"
+msgstr "Skicka avisering till motparten vid frånkoppling"
 
 msgid "Send options to clients that did not request them."
 msgstr "Skicka alternativ till klienter som inte begärde dem."
@@ -8973,11 +9028,11 @@ msgid ""
 "Set interface properties regardless of the link carrier (If set, carrier "
 "sense events do not invoke hotplug handlers)."
 msgstr ""
-"Ange gränssnittsegenskaper oberoende av länkbärare. Om detta är aktiverat "
-"anropar carrier-sense-händelser inte hotplug-hanterare."
+"Ange gränssnittsegenskaper oberoende av länkens bärvåg. Om detta är "
+"aktiverat anropar händelser för bärvågsdetektering inte hotplug-hanterare."
 
 msgid "Set log class/facility for syslog entries."
-msgstr "Ange loggklass/facilitet för syslog-poster."
+msgstr "Ange loggkategori för syslog-poster."
 
 msgid "Set output verbosity"
 msgstr "Ange detaljnivå för utdata"
@@ -9058,9 +9113,11 @@ msgid ""
 "Settings used when attaching to the 4G/5G network, before the data "
 "connection is established."
 msgstr ""
+"Inställningar som används vid anslutning till 4G/5G-nätverket innan "
+"dataanslutningen upprättas."
 
 msgid "Shaping for peer bandwidth"
-msgstr "Trafikformning för jämlikens bandbredd"
+msgstr "Trafikformning för motpartens bandbredd"
 
 msgid "Shell cmd to execute after tun device open"
 msgstr "Skalkommando som ska köras efter att tun-enheten öppnats"
@@ -9072,10 +9129,10 @@ msgid "Shell command to verify X509 name"
 msgstr "Skalkommando för att verifiera X509-namn"
 
 msgid "Short GI"
-msgstr "kort GI"
+msgstr "Kort GI"
 
 msgid "Short Preamble"
-msgstr "kort preambel"
+msgstr "Kort preambel"
 
 msgid "Show"
 msgstr "Visa"
@@ -9118,7 +9175,7 @@ msgid ""
 "mode for this SSID. The advertised bitmap is derived from the encryption "
 "mode."
 msgstr ""
-"Signal Transition Disable (WPA3 Specification v3.5 avsnitt 13) gör att en "
+"Signalera Transition Disable (WPA3 Specification v3.5 avsnitt 13) så att en "
 "klient som har anslutit en gång inte längre nedgraderar till ett svagare "
 "säkerhetsläge för detta SSID. Den annonserade bitmappen härleds från "
 "krypteringsläget."
@@ -9127,7 +9184,7 @@ msgid "Signal:"
 msgstr "Signal:"
 
 msgid "Silence the output of replay warnings"
-msgstr "Dämpa utdata för replay-varningar"
+msgstr "Dämpa utdata för återuppspelningsvarningar"
 
 msgid "Size"
 msgstr "Storlek"
@@ -9148,7 +9205,7 @@ msgid "Skip to content"
 msgstr "Hoppa över till innehåll"
 
 msgid "Slave selection hash policy"
-msgstr "Hashpolicy för val av slav"
+msgstr "Hashpolicy för val av underordnad port"
 
 msgid "Slow (every 30 seconds)"
 msgstr "Långsam (var 30:e sekund)"
@@ -9160,14 +9217,14 @@ msgid ""
 "Some channels may be restricted to Indoor Only use by your Regulatory "
 "Domain. Make sure to follow this advice if a channel is reported as such."
 msgstr ""
-"Vissa kanaler kan vara begränsade till endast inomhusbruk av din "
-"regulatoriska domän. Följ denna begränsning om en kanal anges som sådan."
+"Vissa kanaler kan vara begränsade till inomhusbruk enligt de lokala "
+"reglerna. Följ begränsningen om en kanal anges som sådan."
 
 msgid "Some fields are invalid, cannot save values!"
-msgstr "Några fält är ogiltiga, kan inte spara värden!"
+msgstr "Vissa fält är ogiltiga. Det går inte att spara värdena!"
 
 msgid "Sorry, the object you requested was not found."
-msgstr "Tyvärr, objektet som du frågade efter kunde inte hittas."
+msgstr "Tyvärr hittades inte det begärda objektet."
 
 msgid ""
 "Sorry, there is no sysupgrade support present; a new firmware image must be "
@@ -9182,11 +9239,11 @@ msgstr "Källa"
 
 msgctxt "nft ip saddr"
 msgid "Source IP"
-msgstr "Källan's IP"
+msgstr "Källans IP-adress"
 
 msgctxt "nft ip6 saddr"
 msgid "Source IPv6"
-msgstr "Källan's IPv6"
+msgstr "Källans IPv6-adress"
 
 msgctxt "nft ether saddr"
 msgid "Source MAC address"
@@ -9323,8 +9380,7 @@ msgid ""
 "Specifies the number of IGMP membership reports to be issued after a "
 "failover event"
 msgstr ""
-"Anger antalet IGMP-medlemsrapporter som ska skickas efter en failover-"
-"händelse"
+"Anger antalet IGMP-medlemsrapporter som ska skickas efter en redundansväxling"
 
 msgid ""
 "Specifies the preferred source address when sending to destinations covered "
@@ -9340,7 +9396,8 @@ msgid "Specifies the rule target routing action"
 msgstr "Anger regelns målroutningsåtgärd"
 
 msgid "Specifies the wired ports to attach to this bonding."
-msgstr "Anger vilka trådbundna portar som ska anslutas till denna bonding."
+msgstr ""
+"Anger vilka trådbundna portar som ska anslutas till den här länkbuntningen."
 
 msgid ""
 "Specifies the wired ports to attach to this bridge. In order to attach "
@@ -9352,7 +9409,7 @@ msgstr ""
 "i de trådlösa inställningarna."
 
 msgid "Specify a TOS (Type of Service)."
-msgstr "Ange en TaT (Typ av Tjänst)."
+msgstr "Ange en TOS (Type of Service)."
 
 msgid ""
 "Specify a TOS (Type of Service). Can be <code>inherit</code> (the outer "
@@ -9382,9 +9439,9 @@ msgid ""
 "inherits the value of the inner header) or an hexadecimal value "
 "<code>00..FF</code> (optional)."
 msgstr ""
-"Ange en Traffic Class. Kan vara <code>inherit</code> (det yttre huvudet "
-"ärver värdet från det inre huvudet) eller ett hexadecimalt värde "
-"<code>00..FF</code> (valfritt)."
+"Ange en trafikklass. Kan vara <code>inherit</code> (det yttre huvudet ärver "
+"värdet från det inre huvudet) eller ett hexadecimalt värde <code>00..FF</"
+"code> (valfritt)."
 
 msgid "Specify a placeholder gateway for routes"
 msgstr "Ange en platshållargateway för rutter"
@@ -9408,7 +9465,8 @@ msgstr "Ange kurvan som ska användas för ECDH"
 msgid ""
 "Specify the number of peer notifications to be issued after a failover event."
 msgstr ""
-"Ange antalet jämlikeaviseringar som ska skickas efter en failover-händelse."
+"Ange antalet aviseringar till motparter som ska skickas efter en "
+"redundansväxling."
 
 msgid "Specify the secret encryption key here."
 msgstr "Ange den hemliga krypteringsnyckeln här."
@@ -9439,11 +9497,11 @@ msgstr "Standard: ingen"
 
 msgctxt "DHCP IP range start address"
 msgid "Start"
-msgstr "Börja"
+msgstr "Starta"
 
 msgctxt "daemon start action"
 msgid "Start"
-msgstr "Börja"
+msgstr "Starta"
 
 msgid "Start OpenVPN in a hibernating state"
 msgstr "Starta OpenVPN i viloläge"
@@ -9474,10 +9532,10 @@ msgid "State"
 msgstr "Tillstånd"
 
 msgid "Static"
-msgstr ""
+msgstr "Statisk"
 
 msgid "Static (kernel: none)"
-msgstr ""
+msgstr "Statisk (kärna: none)"
 
 msgid "Static IPv4 Routes"
 msgstr "Statiska IPv4-rutter"
@@ -9486,16 +9544,16 @@ msgid "Static IPv6 Routes"
 msgstr "Statiska IPv6-rutter"
 
 msgid "Static address"
-msgstr "Statiska adresser"
+msgstr "Statisk adress"
 
 msgid ""
 "Static leases are used to assign fixed IP addresses and symbolic hostnames "
 "to DHCP clients. They are also required for non-dynamic interface "
 "configurations where only hosts with a corresponding lease are served."
 msgstr ""
-"Statiska leasingavtal används för att tilldela fasta IP-adresser och "
+"Statiska tilldelningar används för att tilldela fasta IP-adresser och "
 "symboliska värdnamn till DHCP-klienter. De krävs också för icke-dynamiska "
-"gränssnittskonfigurationer där endast värdar med motsvarande leasingavtal "
+"gränssnittskonfigurationer där endast värdar med motsvarande tilldelning "
 "betjänas."
 
 msgid "Station inactivity limit"
@@ -9534,7 +9592,7 @@ msgid "Strict filtering"
 msgstr "Strikt filtrering"
 
 msgid "Strict order"
-msgstr "Strikt sortering"
+msgstr "Strikt ordning"
 
 msgid "Strong"
 msgstr "Starkt"
@@ -9575,22 +9633,22 @@ msgid "Swap free"
 msgstr "Ledigt växlingsutrymme"
 
 msgid "Switch"
-msgstr "Byt"
+msgstr "Switch"
 
 msgid "Switch %q"
-msgstr "Byt %q"
+msgstr "Switch %q"
 
 msgid ""
 "Switch %q has an unknown topology - the VLAN settings might not be accurate."
 msgstr ""
-"Switchen %q har okänd topologi – VLAN-inställningarna kanske inte är "
+"Switchenheten %q har okänd topologi. VLAN-inställningarna kanske inte är "
 "korrekta."
 
 msgid "Switch / VLAN Configuration"
 msgstr "Switch-/VLAN-konfiguration"
 
 msgid "Switch VLAN"
-msgstr "Byt VLAN"
+msgstr "Switch-VLAN"
 
 msgid "Switch port"
 msgstr "Switchport"
@@ -9652,7 +9710,7 @@ msgid "System log buffer size"
 msgstr "Buffertstorlek för systemlogg"
 
 msgid "System log size"
-msgstr ""
+msgstr "Systemloggens storlek"
 
 msgid "System running in recovery (initramfs) mode."
 msgstr "Systemet körs i återställningsläge (initramfs)."
@@ -9689,7 +9747,7 @@ msgid "TCP:"
 msgstr "TCP:"
 
 msgid "TFTP server root"
-msgstr "Root för TFTP-server"
+msgstr "Rotkatalog för TFTP-servern"
 
 msgid "TLS 1.3 or newer cipher"
 msgstr "Chiffer för TLS 1.3 eller senare"
@@ -9736,14 +9794,14 @@ msgstr "Mål"
 
 msgctxt "Route target"
 msgid "Target"
-msgstr ""
+msgstr "Mål"
 
 msgctxt "iptables jump"
 msgid "Target"
-msgstr ""
+msgstr "Mål"
 
 msgid "Target Platform"
-msgstr "Mål-plattform"
+msgstr "Målplattform"
 
 msgid "Target network"
 msgstr "Målnätverk"
@@ -9752,15 +9810,15 @@ msgid "Temp space"
 msgstr "Tillfälligt utrymme"
 
 msgid "Terminate"
-msgstr "avsluta"
+msgstr "Avsluta"
 
 msgctxt "footstrap"
 msgid "Text size"
-msgstr ""
+msgstr "Textstorlek"
 
 msgctxt "footstrap"
 msgid "That SVG had nothing left once the unsafe parts were removed."
-msgstr "SVG-filen innehöll inget kvar när de osäkra delarna hade tagits bort."
+msgstr "Inget återstod av SVG-filen när de osäkra delarna hade tagits bort."
 
 msgctxt "footstrap"
 msgid "That file could not be read."
@@ -9844,7 +9902,7 @@ msgstr ""
 "nu använda det vanliga användarnamnet i stället för användar-ID!"
 
 msgid "The IP address %h is already used by another static lease"
-msgstr "IP-adressen %h används redan av ett annat statiskt leasingavtal"
+msgstr "IP-adressen %h används redan av en annan statisk tilldelning"
 
 msgid "The IP address is outside of any DHCP pool address range"
 msgstr "IP-adressen ligger utanför adressintervallet för alla DHCP-pooler"
@@ -9867,8 +9925,8 @@ msgstr ""
 msgid ""
 "The IPv4 address or the fully-qualified domain name of the remote tunnel end."
 msgstr ""
-"IPv4-adressen eller det fullständigt kvalificerade domännamnet för "
-"fjärrtunneländen."
+"IPv4-adressen eller det fullständigt kvalificerade domännamnet för tunnelns "
+"fjärrände."
 
 msgid "The IPv6 address or the fully-qualified domain name of the remote end."
 msgstr ""
@@ -9903,17 +9961,17 @@ msgid "The LED is always in default state on."
 msgstr "LED-lampan är alltid tänd i standardläget."
 
 msgid "The LED stays in the configured default state, on or off."
-msgstr ""
+msgstr "Lysdioden behåller det konfigurerade standardläget, tänt eller släckt."
 
 msgid ""
 "The MAC address %h is already used by another static lease in the same DHCP "
 "pool"
 msgstr ""
-"MAC-adressen %h används redan av ett annat statiskt leasingavtal i samma "
-"DHCP-pool"
+"MAC-adressen %h används redan av en annan statisk tilldelning i samma DHCP-"
+"pool"
 
 msgid "The MAC address %h is already used by another static lease."
-msgstr ""
+msgstr "MAC-adressen %h används redan av en annan statisk tilldelning."
 
 msgid "The MTU must not exceed the parent device MTU of %d bytes"
 msgstr "MTU får inte överstiga den överordnade enhetens MTU på %d byte"
@@ -9943,8 +10001,8 @@ msgid ""
 "The VXLAN header adds 50 bytes of IPv4 encapsulation overhead, 74 bytes for "
 "IPv6."
 msgstr ""
-"VXLAN-huvudet lägger till 50 byte inkapslingsoverhead för IPv4 och 74 byte "
-"för IPv6."
+"VXLAN-huvudet medför 50 byte inkapslingskostnad för IPv4 och 74 byte för "
+"IPv6."
 
 msgid "The address through which this %s is reachable"
 msgstr "Adressen via vilken denna %s kan nås"
@@ -10005,7 +10063,7 @@ msgstr ""
 "Klientidentifieraren kan åsidosättas per gränssnitt."
 
 msgid "The default fw4 table uses inet (IPv4+6)."
-msgstr ""
+msgstr "Standardtabellen i fw4 använder inet (IPv4+6)."
 
 msgid ""
 "The device could not be reached within %d seconds after applying the pending "
@@ -10024,7 +10082,7 @@ msgstr ""
 "för att behålla den nu fungerande konfigurationen."
 
 msgid "The device does not support being asked to renew; forget the lease"
-msgstr ""
+msgstr "Enheten stöder inte begäran om förnyelse. Glöm tilldelningen."
 
 msgid ""
 "The device file of the memory or partition (<abbr title=\"for example\">e.g."
@@ -10037,6 +10095,8 @@ msgid ""
 "The device has been asked to renew its lease; forget the lease without "
 "waiting for it"
 msgstr ""
+"Enheten har ombetts att förnya sin tilldelning. Glöm tilldelningen utan att "
+"vänta på enheten."
 
 msgid "The device name \"%s\" is already taken"
 msgstr "Enhetsnamnet ”%s” används redan"
@@ -10059,6 +10119,8 @@ msgid ""
 "The files are rewritten whenever a lease changes: a directory on volatile "
 "storage (e.g. under <code>/tmp</code>) avoids flash wear."
 msgstr ""
+"Filerna skrivs om när en tilldelning ändras. En katalog på flyktig lagring "
+"(t.ex. under <code>/tmp</code>) minskar slitaget på flashminnet."
 
 msgid ""
 "The flash image was uploaded. Below is the checksum and file size listed, "
@@ -10152,11 +10214,15 @@ msgid ""
 "using the address until it renews its lease, which can cause address "
 "conflicts."
 msgstr ""
+"Tilldelningen glöms omedelbart och adressen kan ges till en annan enhet. "
+"Enheten meddelas inte. Om den fortfarande är ansluten fortsätter den använda "
+"adressen tills den förnyar sin tilldelning, vilket kan orsaka "
+"adresskonflikter."
 
 msgid ""
 "The length of the IPv4 prefix in bits, the remainder is used in the IPv6 "
 "addresses."
-msgstr "Längden på IPv4-prefixet i bitar; resten används i IPv6-adresserna."
+msgstr "Längden på IPv4-prefixet i bitar. Resten används i IPv6-adresserna."
 
 msgid "The length of the IPv6 prefix in bits"
 msgstr "Längden på IPv6-prefixet i bitar"
@@ -10178,10 +10244,10 @@ msgid ""
 "detect the loss of the last member of a group"
 msgstr ""
 "Den maximala svarstiden i centisekunder som infogas i gruppspecifika frågor "
-"som skickas som svar på leave group-meddelanden. Det är också tiden mellan "
-"gruppspecifika frågemeddelanden. Värdet kan justeras för att ändra "
-"nätverkets ”leave latency”. Ett lägre värde minskar tiden för att upptäcka "
-"att den sista medlemmen i en grupp har försvunnit"
+"som skickas som svar på meddelanden om utträde ur gruppen. Det är också "
+"tiden mellan gruppspecifika frågor. Värdet kan justeras för att ändra "
+"nätverkets fördröjning vid utträde. Ett lägre värde minskar tiden för att "
+"upptäcka att den sista medlemmen i en grupp har försvunnit."
 
 msgid ""
 "The max response time in centiseconds inserted into the periodic general "
@@ -10190,9 +10256,9 @@ msgid ""
 "host responses are spread out over a larger interval"
 msgstr ""
 "Den maximala svarstiden i centisekunder som infogas i periodiska allmänna "
-"frågor. Genom att ändra värdet kan administratören justera hur burstig IGMP-"
-"trafiken är i undernätet; högre värden gör trafiken mindre burstig eftersom "
-"värdsvaren sprids över ett längre intervall"
+"frågor. Genom att ändra värdet kan administratören justera hur tätt IGMP-"
+"meddelandena skickas i undernätet. Högre värden sprider ut värdsvaren över "
+"ett längre intervall."
 
 msgid ""
 "The maximum hops to be published in <abbr title=\"Router Advertisement\">RA</"
@@ -10202,7 +10268,7 @@ msgstr ""
 "Advertisement\">RA</abbr>-meddelanden. Högst 255 hopp."
 
 msgid "The modem is negotiating with the provider side."
-msgstr ""
+msgstr "Modemet förhandlar med leverantörens sida."
 
 msgid "The netfilter components below are only regarded when running fw4."
 msgstr "Netfilter-komponenterna nedan beaktas endast när fw4 körs."
@@ -10219,19 +10285,21 @@ msgid ""
 "greater network like the internet and other ports for a local network."
 msgstr ""
 "Nätverksportarna på den här enheten kan kombineras till flera <abbr "
-"title=\"Virtual Local Area Network\">VLAN</abbr> där datorer kan kommunicera "
-"direkt med varandra. <abbr title=\"Virtual Local Area Network\">VLAN</abbr> "
-"används ofta för att separera olika nätverkssegment. Ofta finns det som "
-"standard en upplänksport för anslutning till ett större nätverk, till "
-"exempel internet, och andra portar för ett lokalt nätverk."
+"title='Virtual Local Area Network'>VLAN</abbr> där datorer kan kommunicera "
+"direkt med varandra. <abbr title='Virtual Local Area Network'>VLAN</abbr> "
+"används ofta för att separera olika nätverkssegment. Som standard finns ofta "
+"en upplänksport för anslutning till nästa större nätverk, till exempel "
+"internet, och andra portar för ett lokalt nätverk."
 
 msgid ""
 "The network whose interface carries mDNS, TREL and border routing for the "
 "Thread mesh; usually the LAN."
 msgstr ""
+"Nätverket vars gränssnitt hanterar mDNS, TREL och gränsroutning för Thread-"
+"meshet, vanligtvis LAN."
 
 msgid "The peer key fingerprint"
-msgstr "Jämlikens nyckelfingeravtryck"
+msgstr "Motpartens nyckelfingeravtryck"
 
 msgid "The private key for your Yggdrasil node"
 msgstr "Den privata nyckeln för din Yggdrasil-nod"
@@ -10241,9 +10309,9 @@ msgid ""
 "This usually is a static public IP address, a static hostname or a DDNS "
 "domain."
 msgstr ""
-"Det publika värdnamnet eller IP-adressen till det här systemet som jämliken "
-"ska ansluta till. Det är vanligtvis en statisk publik IP-adress, ett "
-"statiskt värdnamn eller en DDNS-domän."
+"Det offentliga värdnamnet eller IP-adressen till det här systemet som "
+"motparten ska ansluta till. Det är vanligtvis en statisk offentlig IP-"
+"adress, ett statiskt värdnamn eller en DDNS-domän."
 
 msgid "The public key for your Yggdrasil node"
 msgstr "Den publika nyckeln för din Yggdrasil-nod"
@@ -10259,9 +10327,9 @@ msgid ""
 "one or more selected ports. No change was made; a port cannot have the same "
 "VLAN as both native and tagged."
 msgstr ""
-"Den begärda ändringen står i konflikt med den befintliga native-VLAN-"
-"tilldelningen för en eller flera valda portar. Ingen ändring gjordes; en "
-"port kan inte ha samma VLAN både som native och taggat."
+"Den begärda ändringen står i konflikt med den befintliga tilldelningen av "
+"otaggat VLAN för en eller flera valda portar. Ingen ändring gjordes. En port "
+"kan inte ha samma VLAN både som otaggat och taggat."
 
 msgid "The restore command failed with code %d"
 msgstr "Återställningskommandot misslyckades med kod %d"
@@ -10306,13 +10374,16 @@ msgid ""
 "The shortest prefix length (largest prefix) that is delegated to a client. A "
 "client which requests a shorter prefix length gets a prefix of this length."
 msgstr ""
+"Den kortaste prefixlängden (största prefixet) som delegeras till en klient. "
+"En klient som begär en kortare prefixlängd får ett prefix med den här "
+"längden."
 
 msgid "The submitted security token is invalid or already expired!"
 msgstr ""
-"Den skickade säkerhetstoken är ogiltig eller har redan upphört att gälla!"
+"Säkerhetstoken som skickades är ogiltig eller har redan upphört att gälla!"
 
 msgid "The syslog output, pre-filtered for messages related to:"
-msgstr "Syslog-utdata, förfiltrerad för meddelanden relaterade till:"
+msgstr "Syslog-utdata, förfiltrerade för meddelanden som rör:"
 
 msgctxt "footstrap"
 msgid ""
@@ -10320,10 +10391,13 @@ msgid ""
 "the router's opacity is not used here. Set it in this browser to turn the "
 "glass on anyway."
 msgstr ""
+"Systemet begär mindre genomskinlighet (i Windows: Genomskinlighetseffekter), "
+"så routerns opacitet används inte här. Ställ in den i den här webbläsaren "
+"för att ändå aktivera glaseffekten."
 
 msgctxt "footstrap"
 msgid "The system asks for more contrast, so surfaces stay solid."
-msgstr ""
+msgstr "Systemet begär mer kontrast, så ytorna förblir täckande."
 
 msgid ""
 "The system is erasing the configuration partition now and will reboot itself "
@@ -10397,8 +10471,8 @@ msgid ""
 "The value specifies the interval (milliseconds) in which batman-adv floods "
 "the network with its protocol information."
 msgstr ""
-"Värdet anger intervallet (millisekunder) med vilket batman-adv floodar "
-"nätverket med sin protokollinformation."
+"Värdet anger med vilket intervall i millisekunder batman-adv sprider sin "
+"protokollinformation i nätverket."
 
 msgctxt "footstrap"
 msgid "Theme"
@@ -10412,20 +10486,20 @@ msgstr ""
 "nftables-regler avråds och kan leda till ofullständig trafikfiltrering."
 
 msgid "There are no active leases"
-msgstr "Det finns inga aktiva leasingavtal"
+msgstr "Det finns inga aktiva adresspaketstilldelningar"
 
 msgid "There are no changes to apply"
 msgstr "Det finns inga ändringar att tillämpa"
 
 msgid "There are no self-generated addresses"
-msgstr ""
+msgstr "Det finns inga självgenererade adresser"
 
 msgid ""
 "There is no password set on this router. Please configure a root password to "
 "protect the web interface."
 msgstr ""
-"Det finns inget lösenord inställt på den här routern. Vänligen ställ in ett "
-"root-lösenord för att skydda webbgränssnittet."
+"Inget lösenord har ställts in på routern. Ange ett root-lösenord för att "
+"skydda webbgränssnittet."
 
 msgid "They filter which options apply to which hosts."
 msgstr "De filtrerar vilka alternativ som gäller för vilka värdar."
@@ -10443,15 +10517,18 @@ msgid ""
 "here lasts until you reload. Saving to the router still works and applies to "
 "every browser."
 msgstr ""
+"Webbläsaren lagrar inte inställningar (webbplatsdata är blockerade), så en "
+"ändring här gäller tills du laddar om sidan. Det går fortfarande att spara "
+"på routern och det gäller då alla webbläsare."
 
 msgid "This device"
-msgstr ""
+msgstr "Den här enheten"
 
 msgid "This does not look like a valid PEM file"
 msgstr "Detta ser inte ut som en giltig PEM-fil"
 
 msgid "This encryption mode is not allowed on 6 GHz."
-msgstr ""
+msgstr "Det här krypteringsläget är inte tillåtet på 6 GHz."
 
 msgid ""
 "This identifier is randomly generated the first time the device is booted."
@@ -10462,16 +10539,16 @@ msgid ""
 "include during sysupgrade. Modified files in /etc/config/ and certain other "
 "configurations are automatically preserved."
 msgstr ""
-"Detta är en lista över shell-globmönster för att matcha filer och kataloger "
-"som ska inkluderas vid sysupgrade. Ändrade filer i /etc/config/ och vissa "
-"andra konfigurationer bevaras automatiskt."
+"Detta är en lista över globmönster för skalet som matchar filer och "
+"kataloger att inkludera vid sysupgrade. Ändrade filer i /etc/config/ och "
+"vissa andra konfigurationer bevaras automatiskt."
 
 msgid ""
 "This is either the \"Update Key\" configured for the tunnel or the account "
 "password if no update key has been configured"
 msgstr ""
 "Detta är antingen den ”Update Key” som konfigurerats för tunneln eller "
-"kontolösenordet om ingen uppdateringsnyckel har konfigurerats"
+"kontolösenordet om ingen uppdateringsnyckel har konfigurerats."
 
 msgid "This is only used if no default route matches the destination gateway"
 msgstr ""
@@ -10516,13 +10593,13 @@ msgstr "Detta är det vanliga användarnamnet för inloggning på kontot"
 msgid ""
 "This is the prefix routed to you by the tunnel broker for use by clients"
 msgstr ""
-"Detta är prefixet som tunnelmäklaren routar till dig för användning av "
-"klienter"
+"Detta är prefixet som tunnelmäklaren dirigerar till dig för användning av "
+"klienter."
 
 msgid "This is the prefix routed to you by your provider for use by clients"
 msgstr ""
-"Detta är prefixet som din leverantör routar till dig för användning av "
-"klienter"
+"Detta är prefixet som din leverantör dirigerar till dig för användning av "
+"klienter."
 
 msgid "This is the system crontab in which scheduled tasks can be defined."
 msgstr "Detta är systemets crontab där schemalagda uppgifter kan definieras."
@@ -10546,7 +10623,7 @@ msgid "This key is protected and cannot be deleted."
 msgstr "Nyckeln är skyddad och kan inte tas bort."
 
 msgid "This lease is static, but its configuration was not found"
-msgstr ""
+msgstr "Tilldelningen är statisk, men dess konfiguration hittades inte"
 
 msgid ""
 "This list gives an overview over currently running system processes and "
@@ -10582,13 +10659,15 @@ msgid ""
 "This page requires a batctl version with JSON debug tables support to work, "
 "but the current version doesn't seem to support them."
 msgstr ""
+"Sidan kräver en version av batctl med stöd för JSON-felsökningstabeller, men "
+"den aktuella versionen verkar sakna det stödet."
 
 msgid "This prefix is randomly generated at first install."
 msgstr "Detta prefix genereras slumpmässigt vid första installationen."
 
 msgid "This prevents unreachable IPs in subnets not accessible to you."
 msgstr ""
-"Detta förhindrar onåbara IP-adresser i undernät som du inte har åtkomst till."
+"Detta förhindrar att onåbara IP-adresser i otillgängliga undernät används."
 
 msgid "This section contains no values yet"
 msgstr "Den här sektionen innehåller inga värden ännu"
@@ -10608,19 +10687,19 @@ msgid "This theme is not translated on this router yet."
 msgstr "Det här temat har ännu inte översatts på routern."
 
 msgid "Thread"
-msgstr ""
+msgstr "Thread"
 
 msgid "Thread Radio"
-msgstr ""
+msgstr "Thread-radio"
 
 msgid "Thread network device"
-msgstr ""
+msgstr "Thread-nätverksenhet"
 
 msgid "Thread network device is not configured"
-msgstr ""
+msgstr "Thread-nätverksenheten är inte konfigurerad"
 
 msgid "Throughput Override"
-msgstr ""
+msgstr "Åsidosätt genomströmning"
 
 msgid "Time Format"
 msgstr "Tidsformat"
@@ -10635,7 +10714,7 @@ msgid "Time in milliseconds"
 msgstr "Tid i millisekunder"
 
 msgid "Time in seconds to spend in listening and learning states"
-msgstr "Tid i sekunder som ska tillbringas i listening- och learning-tillstånd"
+msgstr "Tid i sekunder i lyssnings- och inlärningstillstånden"
 
 msgid "Time interval for rekeying GTK"
 msgstr "Tidsintervall för omnyckling av GTK"
@@ -10664,7 +10743,7 @@ msgstr "Tidszon"
 
 msgctxt "footstrap"
 msgid "Tint"
-msgstr ""
+msgstr "Färgton"
 
 msgctxt "footstrap"
 msgid "Tint strength"
@@ -10687,21 +10766,23 @@ msgid ""
 "archive here. To reset the firmware to its initial state, click \"Perform "
 "reset\" (only possible with squashfs images)."
 msgstr ""
-"För att återställa konfigurationsfiler så kan du ladda upp ett tidigare "
-"genererat säkerhetskopierings arkiv här."
+"För att återställa konfigurationsfiler kan du ladda upp ett tidigare "
+"genererat säkerhetskopieringsarkiv här. För att återställa den fasta "
+"programvaran till ursprungligt skick klickar du på ”Utför återställning” "
+"(endast möjligt med squashfs-avbilder)."
 
 msgid "ToS"
 msgstr "ToS"
 
 msgid "Toggle IPv6 PD via DHCPv6."
-msgstr "Växla IPv6-PD via DHCPv6."
+msgstr "Aktivera eller inaktivera IPv6-PD via DHCPv6."
 
 msgid "Tone"
 msgstr "Ton"
 
 msgctxt "footstrap"
 msgid "Too faint to read %s"
-msgstr "För svag för att läsa %s"
+msgstr "För svag kontrast för att läsa %s"
 
 msgctxt "footstrap"
 msgid "Top"
@@ -10755,7 +10836,7 @@ msgid "Transmit"
 msgstr "Överför"
 
 msgid "Transmit dropped"
-msgstr "Sända kasserade"
+msgstr "Kasserade sända paket"
 
 msgid "Transmit errors"
 msgstr "Överföringsfel"
@@ -10764,17 +10845,17 @@ msgid "Transmit hash - balance-xor"
 msgstr "Sändningshash – balance-xor"
 
 msgid "Transmitted Data"
-msgstr "Data som har överförts"
+msgstr "Överförda data"
 
 msgid "Transmitted bytes"
-msgstr "Överförda bytes"
+msgstr "Överförda byte"
 
 msgid "Transmitted packets"
 msgstr "Överförda paket"
 
 msgctxt "footstrap"
 msgid "Transparency"
-msgstr ""
+msgstr "Genomskinlighet"
 
 msgctxt "nft @th,off,len"
 msgid "Transport header bits %d-%d"
@@ -10810,7 +10891,7 @@ msgid "Tx LDPC"
 msgstr "TX LDPC"
 
 msgid "Tx-Power"
-msgstr "Tx-Ström"
+msgstr "Sändningseffekt"
 
 msgid "Type"
 msgstr "Typ"
@@ -10849,7 +10930,7 @@ msgid "UID-range"
 msgstr "UID-intervall"
 
 msgid "ULA for IPv6 is analogous to IPv4 private network addressing."
-msgstr "ULA för IPv6 är analogt med IPv4 privat nätverksadressering."
+msgstr "ULA för IPv6 motsvarar privat nätverksadressering för IPv4."
 
 msgid "UMTS only"
 msgstr "Endast UMTS"
@@ -10873,7 +10954,7 @@ msgid "UUID"
 msgstr "UUID"
 
 msgid "Ultraviolet"
-msgstr ""
+msgstr "Ultraviolett"
 
 msgid "Unable to determine device name"
 msgstr "Det gick inte att fastställa enhetsnamnet"
@@ -10882,7 +10963,7 @@ msgid "Unable to determine external IP address"
 msgstr "Det gick inte att fastställa extern IP-adress"
 
 msgid "Unable to determine the backbone network device"
-msgstr ""
+msgstr "Det gick inte att fastställa stamnätets enhet"
 
 msgid "Unable to determine upstream interface"
 msgstr "Det gick inte att fastställa uppströmsgränssnittet"
@@ -10900,10 +10981,10 @@ msgid "Unable to obtain mount information"
 msgstr "Det gick inte att hämta monteringsinformation"
 
 msgid "Unable to reach the otbr ubus object"
-msgstr ""
+msgstr "Det gick inte att nå otbr-ubus-objektet"
 
 msgid "Unable to remove the lease: %s"
-msgstr ""
+msgstr "Det gick inte att ta bort tilldelningen: %s"
 
 msgid "Unable to reset ip6tables counters: %s"
 msgstr "Det gick inte att återställa ip6tables-räknare: %s"
@@ -10915,7 +10996,7 @@ msgid "Unable to resolve AFTR host name"
 msgstr "Det gick inte att slå upp AFTR-värdnamnet"
 
 msgid "Unable to resolve peer host name"
-msgstr "Det gick inte att slå upp jämlikens värdnamn"
+msgstr "Det gick inte att slå upp motpartens värdnamn"
 
 msgid "Unable to restart firewall: %s"
 msgstr "Det gick inte att starta om brandväggen: %s"
@@ -10969,7 +11050,7 @@ msgid "Unknown and unsupported connection method."
 msgstr "Okänd anslutningsmetod som inte stöds."
 
 msgid "Unknown error"
-msgstr ""
+msgstr "Okänt fel"
 
 msgid "Unknown error (%s)"
 msgstr "Okänt fel (%s)"
@@ -11016,10 +11097,10 @@ msgstr "Protokolltypen stöds inte."
 
 msgctxt "VLAN port state"
 msgid "Untagged"
-msgstr "Tog bort taggning"
+msgstr "Otaggad"
 
 msgid "Untitled peer"
-msgstr "Namnlös jämlike"
+msgstr "Namnlös motpart"
 
 msgid "Up"
 msgstr "Uppe"
@@ -11053,7 +11134,7 @@ msgid "Upload request failed: %s"
 msgstr "Uppladdningsbegäran misslyckades: %s"
 
 msgid "Upload speed in use"
-msgstr ""
+msgstr "Uppladdningshastighet som används"
 
 msgid "Uploading file…"
 msgstr "Laddar upp filen…"
@@ -11099,7 +11180,7 @@ msgstr ""
 "<code>dnsmasq</code>."
 
 msgid "Use Carrier"
-msgstr "Använd carrier"
+msgstr "Använd bärvåg"
 
 msgid "Use DHCP"
 msgstr "Använd DHCP"
@@ -11114,7 +11195,7 @@ msgid "Use DHCPv6"
 msgstr "Använd DHCPv6"
 
 msgid "Use DNS servers advertised by peer"
-msgstr "Använd DNS-servrar som annonseras av jämliken"
+msgstr "Använd DNS-servrar som annonseras av motparten"
 
 msgid "Use ISO/IEC 3166 alpha2 country codes."
 msgstr "Använd landskoder enligt ISO/IEC 3166 alpha-2."
@@ -11141,7 +11222,7 @@ msgid "Use as external overlay (/overlay)"
 msgstr "Använd som extern overlay (/overlay)"
 
 msgid "Use as root filesystem (/)"
-msgstr "Använd som root-filsystem (/)"
+msgstr "Använd som rotfilsystem (/)"
 
 msgid "Use broadcast flag"
 msgstr "Använd broadcast-flagga"
@@ -11156,13 +11237,14 @@ msgid "Use custom DNS servers"
 msgstr "Använd anpassade DNS-servrar"
 
 msgid "Use default gateway"
-msgstr "Använd standard-gateway"
+msgstr "Använd standardgateway"
 
 msgid "Use digits only. With a leading zero, use octal digits (0-7)."
 msgstr ""
+"Använd endast siffror. Med en inledande nolla används oktala siffror (0–7)."
 
 msgid "Use gateway metric"
-msgstr "Använd gateway-metrik"
+msgstr "Använd gatewaymått"
 
 msgid "Use legacy MAP"
 msgstr "Använd äldre MAP"
@@ -11210,16 +11292,16 @@ msgid ""
 "the requesting host. The optional <em>Lease time</em> can be used to set non-"
 "standard host-specific lease time, e.g. 12h, 3d or infinite."
 msgstr ""
-"Använd knappen <em>Lägg till</em> för att lägga till ett nytt DHCP-kontrakt. "
+"Använd knappen <em>Lägg till</em> för att lägga till en ny tilldelningspost. "
 "<em>MAC-adressen</em> identifierar värden, <em>IPv4-adressen</em> anger den "
 "fasta adress som ska användas och <em>Värdnamnet</em> tilldelas som ett "
-"symboliskt namn till den begärande värden. Den valfria <em>Kontraktstiden</"
-"em> kan användas för att ange en värdspecifik kontraktstid som avviker från "
-"standarden, t.ex. 12h, 3d eller oändlig."
+"symboliskt namn till den begärande värden. Den valfria <em>"
+"Tilldelningstiden</em> kan användas för att ange en värdspecifik "
+"tilldelningstid som avviker från standarden, t.ex. 12h, 3d eller oändlig."
 
 msgctxt "footstrap"
 msgid "Use the palette's"
-msgstr ""
+msgstr "Använd palettens"
 
 msgid "Use these PVIDs"
 msgstr "Använd dessa PVID:n"
@@ -11244,7 +11326,7 @@ msgstr ""
 "inte med vanlig WPA(2)-PSK."
 
 msgid "Used with auth and cipher params"
-msgstr "Används med parametrarna för autentisering och chiffersvit"
+msgstr "Används med parametrarna för autentisering och chiffer"
 
 msgid "Useful for systems behind firewalls."
 msgstr "Användbart för system bakom brandväggar."
@@ -11253,13 +11335,13 @@ msgid "User"
 msgstr "Användare"
 
 msgid "User certificate (PEM encoded)"
-msgstr "Användarcertifikat (PEM-krypterad)"
+msgstr "Användarcertifikat (PEM-kodat)"
 
 msgid "User identifier"
-msgstr "Användar-identifierare"
+msgstr "Användaridentifierare"
 
 msgid "User key (PEM encoded)"
-msgstr "Användarnyckel (PEM-krypterad)"
+msgstr "Användarnyckel (PEM-kodad)"
 
 msgid "Username"
 msgstr "Användarnamn"
@@ -11382,10 +11464,10 @@ msgid "Vendor Class to send when requesting DHCP"
 msgstr "Leverantörsklass som ska skickas vid DHCP-begäran"
 
 msgid "Verbose logging"
-msgstr ""
+msgstr "Utförlig loggning"
 
 msgid "Verdict map: <var>%h</var> is"
-msgstr "Verdict-karta: <var>%h</var> är"
+msgstr "Domslutskarta: <var>%h</var> är"
 
 msgid "Verify unsigned domain responses really come from unsigned domains."
 msgstr ""
@@ -11405,7 +11487,7 @@ msgid "Via shall be specified when %s is a multicast address"
 msgstr "Via måste anges när %s är en multicast-adress"
 
 msgid "Violet"
-msgstr ""
+msgstr "Violett"
 
 msgid "Virtual Ethernet"
 msgstr "Virtuellt Ethernet"
@@ -11420,10 +11502,10 @@ msgid "WDS"
 msgstr "WDS"
 
 msgid "WEP Open System"
-msgstr "Öppet System WEP"
+msgstr "Öppet system för WEP"
 
 msgid "WEP Shared Key"
-msgstr "Delad WEP-nyckel"
+msgstr "WEP med delad nyckel"
 
 msgid "WEP passphrase"
 msgstr "WEP-lösenordsfras"
@@ -11475,10 +11557,10 @@ msgstr ""
 "Varning: Det finns osparade ändringar som kommer att förloras vid omstart!"
 
 msgid "Watchdog"
-msgstr ""
+msgstr "Övervakare"
 
 msgid "Watchdog Interval"
-msgstr ""
+msgstr "Övervakarintervall"
 
 msgid "Weak"
 msgstr "Svag"
@@ -11530,7 +11612,7 @@ msgid ""
 "but no new hosts are learned."
 msgstr ""
 "När detta är aktiverat läggs nya ARP-tabellposter till från mottagna "
-"gratuitous ARP-begäranden eller -svar. Annars uppdateras endast befintliga "
+"oombedda ARP-begäranden eller svar. Annars uppdateras endast befintliga "
 "tabellposter och inga nya värdar lärs in."
 
 msgid ""
@@ -11583,10 +11665,10 @@ msgid "Which is used to access this %s"
 msgstr "Som används för åtkomst till denna %s"
 
 msgid "White"
-msgstr ""
+msgstr "Vit"
 
 msgid "Wi-Fi %d"
-msgstr ""
+msgstr "Wi-Fi %d"
 
 msgid "Width"
 msgstr "Bredd"
@@ -11631,7 +11713,7 @@ msgid "Wireless is disabled"
 msgstr "Trådlöst är avstängt"
 
 msgid "Wireless is not associated"
-msgstr "Trådlöst är inte associerat"
+msgstr "Det trådlösa gränssnittet är inte anslutet"
 
 msgid "Wireless network is disabled"
 msgstr "Trådlöst nätverk är avstängt"
@@ -11643,18 +11725,21 @@ msgid ""
 "With inet, dnsmasq uses the UCI family option if set, otherwise infers it "
 "from the set name or type."
 msgstr ""
+"Med inet använder dnsmasq UCI-alternativet family om det anges, annars "
+"härleds det från uppsättningens namn eller typ."
 
 msgid ""
 "With ip or ip6, dnsmasq adds only IPv4 or IPv6 addresses to the set, "
 "respectively."
 msgstr ""
+"Med ip eller ip6 lägger dnsmasq endast till IPv4- respektive IPv6-adresser i "
+"uppsättningen."
 
 msgid "Workaround mode can only be used when acting as an access point."
-msgstr ""
-"Kringgångsläget kan endast användas när enheten fungerar som åtkomstpunkt."
+msgstr "Reservläget kan endast användas när enheten fungerar som åtkomstpunkt."
 
 msgid "Write"
-msgstr ""
+msgstr "Skriv"
 
 msgid "Write log to file"
 msgstr "Skriv logg till fil"
@@ -11666,7 +11751,7 @@ msgid "Write system log to file"
 msgstr "Skriv systemlogg till fil"
 
 msgid "Yellow"
-msgstr ""
+msgstr "Gul"
 
 msgid "Yes"
 msgstr "Ja"
@@ -11703,7 +11788,7 @@ msgstr ""
 "</strong>"
 
 msgid "You do not have access to any page of this menu."
-msgstr ""
+msgstr "Du har inte åtkomst till någon sida i den här menyn."
 
 msgid "You may add multiple records for the same Target."
 msgstr "Du kan lägga till flera poster för samma mål."
@@ -11717,12 +11802,11 @@ msgstr "Du kan lägga till flera unika \"Relay To\" för samma lyssningsadress."
 msgid ""
 "You must enable JavaScript in your browser or LuCI will not work properly."
 msgstr ""
-"Du måste aktivera JavaScript i din webbläsare, annars kommer inte LuCi att "
-"fungera korrekt."
+"Du måste aktivera JavaScript i webbläsaren för att LuCI ska fungera korrekt."
 
 msgctxt "footstrap"
 msgid "Your own surface colours on the Colours tab override the palette."
-msgstr ""
+msgstr "Dina egna ytfärger på fliken Färger åsidosätter paletten."
 
 msgid "ZRam Compression Algorithm"
 msgstr "Komprimeringsalgoritm för ZRam"
@@ -11747,10 +11831,12 @@ msgid ""
 "a DUID of an even number (20 to 260) of hexadecimal characters, optionally "
 "followed by \"%\" and an IAID of 1 to 8 hexadecimal characters"
 msgstr ""
+"En DUID med ett jämnt antal (20 till 260) hexadecimala tecken, eventuellt "
+"följt av ”%” och en IAID med 1 till 8 hexadecimala tecken"
 
 msgctxt "interfaces"
 msgid "all"
-msgstr ""
+msgstr "alla"
 
 msgid "and above"
 msgstr "och högre"
@@ -11769,7 +11855,7 @@ msgid "any"
 msgstr "valfri"
 
 msgid "auto"
-msgstr "auto"
+msgstr "automatiskt"
 
 msgid "automatic"
 msgstr "automatiskt"
@@ -11796,13 +11882,13 @@ msgid "bridged"
 msgstr "bryggad"
 
 msgid "create"
-msgstr "create"
+msgstr "skapa"
 
 msgid "create:"
 msgstr "skapa:"
 
 msgid "custom"
-msgstr ""
+msgstr "anpassad"
 
 msgid "dBm"
 msgstr "dBm"
@@ -11812,7 +11898,7 @@ msgid "day"
 msgstr "dag"
 
 msgid "directories not browsable"
-msgstr ""
+msgstr "kataloger kan inte bläddras i"
 
 msgid "disable"
 msgstr "inaktivera"
@@ -11825,7 +11911,7 @@ msgid "disabled"
 msgstr "avstängd"
 
 msgid "distribute traffic according to port load"
-msgstr "fördela trafiken enligt portens last"
+msgstr "fördela trafiken efter portbelastning"
 
 msgid "dnsmasq"
 msgstr "dnsmasq"
@@ -11839,10 +11925,10 @@ msgstr ""
 "påträffas."
 
 msgid "driver default"
-msgstr "standard-drivrutin"
+msgstr "standard för drivrutin"
 
 msgid "driver default (%s)"
-msgstr "standard-drivrutin (%s)"
+msgstr "standard för drivrutin (%s)"
 
 msgid "e.g: --proxy 10.10.10.10"
 msgstr "t.ex: --proxy 10.10.10.10"
@@ -11861,7 +11947,7 @@ msgid "every %ds"
 msgstr "varje %ds"
 
 msgid "execute-only"
-msgstr ""
+msgstr "endast körning"
 
 msgid "expired"
 msgstr "slutat gälla"
@@ -11883,16 +11969,16 @@ msgid "forward"
 msgstr "vidarebefordra"
 
 msgid "full-duplex"
-msgstr "full-duplex"
+msgstr "full duplex"
 
 msgid "goto"
 msgstr "gå till"
 
 msgid "group"
-msgstr ""
+msgstr "grupp"
 
 msgid "half-duplex"
-msgstr "halv-duplex"
+msgstr "halv duplex"
 
 msgid "hexadecimal encoded value"
 msgstr "hexadecimalt kodat värde"
@@ -11905,7 +11991,7 @@ msgid "hour"
 msgstr "timme"
 
 msgid "hybrid mode"
-msgstr "hybrid-läge"
+msgstr "hybridläge"
 
 msgid "ignore"
 msgstr "ignorera"
@@ -11918,7 +12004,7 @@ msgid "including:"
 msgstr "inkludera:"
 
 msgid "infinite (lease does not expire)"
-msgstr "oändligt (lån kommer inte att ta slut)"
+msgstr "oändlig (tilldelningen upphör inte)"
 
 msgid "input"
 msgstr "inmatning"
@@ -11936,11 +12022,15 @@ msgid ""
 "kiB: Sets maximum log buffer size independently of maximum log file size; "
 "default is the same maximum as for the log file size"
 msgstr ""
+"kiB: Anger maximal loggbuffertstorlek oberoende av maximal loggfilsstorlek. "
+"Standardvärdet är samma som för loggfilen."
 
 msgid ""
 "kiB: Sets maximum log file and maximum log buffer size, unless maximum log "
 "buffer size is specified separately"
 msgstr ""
+"kiB: Anger maximal storlek på loggfilen och loggbufferten, om inte "
+"buffertens maxstorlek anges separat"
 
 msgid "known"
 msgstr "känd"
@@ -11964,7 +12054,7 @@ msgid "managed config (M)"
 msgstr "hanterad konfiguration (M)"
 
 msgid "medium security"
-msgstr "medium säkerhet"
+msgstr "medelhög säkerhet"
 
 msgid "milliseconds"
 msgstr "millisekunder"
@@ -11992,7 +12082,7 @@ msgid "no override"
 msgstr "ingen åsidosättning"
 
 msgid "non-empty value"
-msgstr "inget tomt värde"
+msgstr "värde som inte är tomt"
 
 msgid "none"
 msgstr "ingen"
@@ -12001,7 +12091,7 @@ msgid "not present"
 msgstr "inte tillgängligt"
 
 msgid "octet string"
-msgstr "oktett-sträng"
+msgstr "oktettsträng"
 
 msgid "odhcpd"
 msgstr "odhcpd"
@@ -12031,10 +12121,10 @@ msgid "or"
 msgstr "eller"
 
 msgid "other config (O)"
-msgstr "annan konfigurering (O)"
+msgstr "annan konfiguration (O)"
 
 msgid "others"
-msgstr ""
+msgstr "övriga"
 
 msgid "output"
 msgstr "utmatning"
@@ -12069,26 +12159,26 @@ msgid "randomly generated"
 msgstr "slumpmässigt genererad"
 
 msgid "read-only"
-msgstr ""
+msgstr "endast läsning"
 
 msgid "read/execute"
-msgstr ""
+msgstr "läsning/körning"
 
 msgid "read/write"
-msgstr ""
+msgstr "läsning/skrivning"
 
 msgid "read/write/execute"
-msgstr ""
+msgstr "läsning/skrivning/körning"
 
 msgid ""
 "reduces overhead by collecting and aggregating originator messages in a "
 "single packet rather than many small ones"
 msgstr ""
-"minskar overhead genom att samla och aggregera originator-meddelanden i ett "
-"enda paket i stället för många små"
+"minskar extrakostnaden genom att samla och aggregera originatormeddelanden i "
+"ett enda paket i stället för många små"
 
 msgid "relay mode"
-msgstr "relä-läge"
+msgstr "reläläge"
 
 msgid "routed"
 msgstr "dirigerad"
@@ -12109,7 +12199,7 @@ msgid "some params echoed to log"
 msgstr "vissa parametrar skrivs till loggen"
 
 msgid "sstpc Log-level"
-msgstr "Logg-nivå för sstpc"
+msgstr "Loggnivå för sstpc"
 
 msgid "stderr"
 msgstr "stderr"
@@ -12156,7 +12246,7 @@ msgstr "tidsenheter (TU / 1,024 ms) [1000–65535]"
 
 msgctxt "DHCPv6 address request mode"
 msgid "try"
-msgstr "prova"
+msgstr "försök"
 
 msgid "tun/tap device"
 msgstr "tun/tap-enhet"
@@ -12169,9 +12259,9 @@ msgid ""
 "<abbr title=\"Hypertext Transfer Protocol Secure\">HTTPS</abbr> network "
 "access."
 msgstr ""
-"uHTTPd erbjuder <abbr title=\"Hypertext Transfer Protocol\">HTTP</abbr> "
-"eller <abbr title=\"Hypertext Transfer Protocol Secure\">HTTPS</abbr> "
-"nätverksaccess."
+"uHTTPd erbjuder nätverksåtkomst via <abbr title=\"Hypertext Transfer "
+"Protocol\">HTTP</abbr> eller <abbr title=\"Hypertext Transfer Protocol "
+"Secure\">HTTPS</abbr>."
 
 msgid "unique value"
 msgstr "unikt värde"
@@ -12189,7 +12279,7 @@ msgid "unspecified"
 msgstr "ospecificerad"
 
 msgid "unspecified -or- create:"
-msgstr "ospecifierat -eller- skapa:"
+msgstr "ospecificerat -eller- skapa:"
 
 msgid "untagged"
 msgstr "otaggat"
@@ -12207,37 +12297,37 @@ msgid "valid IP address range"
 msgstr "giltig IP-adressområde"
 
 msgid "valid IPv4 CIDR"
-msgstr "giltig IPv4 CIDR"
+msgstr "giltigt IPv4-CIDR"
 
 msgid "valid IPv4 address"
 msgstr "giltig IPv4-adress"
 
 msgid "valid IPv4 address or address with prefix length"
-msgstr ""
+msgstr "giltig IPv4-adress eller adress med prefixlängd"
 
 msgid "valid IPv4 address or network"
 msgstr "giltig IPv4-adress eller nätverk"
 
 msgid "valid IPv4 address range"
-msgstr "giltig IPv4-adressområde"
+msgstr "giltigt IPv4-adressintervall"
 
 msgid "valid IPv4 address:port"
 msgstr "giltig IPv4-adress:port"
 
 msgid "valid IPv4 netmask"
-msgstr ""
+msgstr "giltig IPv4-nätmask"
 
 msgid "valid IPv4 network"
-msgstr "giltig IPv4-nätverk"
+msgstr "giltigt IPv4-nätverk"
 
 msgid "valid IPv4 or IPv6 CIDR"
-msgstr "giltig IPv4 eller IPv6 CIDR"
+msgstr "giltigt IPv4- eller IPv6-CIDR"
 
 msgid "valid IPv4 prefix value (0-32)"
-msgstr "giltig IPv4-prefixvärde (0-32)"
+msgstr "giltigt IPv4-prefixvärde (0–32)"
 
 msgid "valid IPv6 CIDR"
-msgstr "giltig IPv6 CIDR"
+msgstr "giltigt IPv6-CIDR"
 
 msgid "valid IPv6 Link Local address"
 msgstr "giltig IPv6 länklokal adress"
@@ -12267,7 +12357,7 @@ msgid "valid MAC address"
 msgstr "giltig MAC-adress"
 
 msgid "valid MAC address range"
-msgstr ""
+msgstr "giltigt MAC-adressintervall"
 
 msgid "valid UCI identifier"
 msgstr "giltig UCI-identifierare"
@@ -12309,7 +12399,7 @@ msgid "valid multicast MAC address"
 msgstr "giltig multicast-MAC-adress"
 
 msgid "valid multicast MAC address range"
-msgstr ""
+msgstr "giltigt multicast-MAC-adressintervall"
 
 msgid ""
 "valid network device name between 1 and 15 characters not containing \":\", "
@@ -12322,7 +12412,7 @@ msgid "valid network device name, not \".\" or \"..\""
 msgstr "giltigt namn på nätverksenhet, inte \".\" eller \"..\""
 
 msgid "valid network in address/netmask notation"
-msgstr "giltigt nätverk i adress/nätmask-notation"
+msgstr "giltigt nätverk i adress-/nätmasknotation"
 
 msgid "valid phone digit (0-9, \"*\", \"#\", \"!\" or \".\")"
 msgstr "giltigt telefontecken (0–9, \"*\", \"#\", \"!\" eller \".\")"
@@ -12378,10 +12468,10 @@ msgid "whitespace"
 msgstr "blanksteg"
 
 msgid "write-only"
-msgstr ""
+msgstr "endast skrivning"
 
 msgid "write/execute"
-msgstr ""
+msgstr "skrivning/körning"
 
 msgid "yes"
 msgstr "ja"

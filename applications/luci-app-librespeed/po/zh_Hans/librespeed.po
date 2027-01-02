@@ -8,7 +8,7 @@ msgstr ""
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/openwrt/luciapplicationslibrespeed/zh_Hans/>\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"PO-Revision-Date: 2027-01-01 13:56+0000\n"
+"PO-Revision-Date: 2027-01-02 11:31+0000\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "%d measurement"
@@ -72,8 +72,8 @@ msgid ""
 "A window across midnight is not supported."
 msgstr ""
 "24 小时时钟的小时窗口，比如 2-5 表示 02:00–05:59。每日或每周测量在窗口内的随"
-"机时间运行，在计划应用时决定；较短的间隔只在其中运行。留空表示任何时间。不支"
-"持跨零点的窗口。"
+"机时间运行，在计划应用时抽签决定；较短的间隔只在其中运行。留空表示任何时间。"
+"不支持跨零点的窗口。"
 
 msgid "Another enabled automatic test already measures %s."
 msgstr "另一个已启用的自动测试已测量了 %s。"
@@ -173,7 +173,7 @@ msgid "History"
 msgstr "历史记录"
 
 msgid "History keeping is switched off, so measurements are not recorded."
-msgstr "关闭了保留历史记录，因此未记录测量。"
+msgstr "关闭了保留历史记录，因此未记录测量值。"
 
 msgid "History stored in /tmp is lost when the router reboots."
 msgstr "路由器重启时存储在 /tmp 中的历史记录会丢失。"
@@ -213,29 +213,33 @@ msgid ""
 "or on any day when none is chosen; the day is drawn once and kept while it "
 "stays among the chosen days."
 msgstr ""
+"留空每天运行测试。每周测试在所选天数中的一天运行，没选时在任意一天运行；周几"
+"运行测试由一次抽签确定，抽选的结果在所选的天数中时将被保留。"
 
 msgid "LibreSpeed"
 msgstr "LibreSpeed"
 
 msgid "LibreSpeed – History"
-msgstr ""
+msgstr "LibreSpeed – 历史记录"
 
 msgid "LibreSpeed – Settings"
-msgstr ""
+msgstr "LibreSpeed – 设置"
 
 msgid ""
 "Logical interface measured by default: by the Test page unless another one "
 "is chosen there, and by an automatic test that names no interface."
 msgstr ""
+"逻辑接口测速：默认由“测试”页测量，除非在那选了别的；默认由不命名接口的自动测"
+"试进行测量。"
 
 msgid "Measurement"
-msgstr ""
+msgstr "测量"
 
 msgid "Measurements"
-msgstr ""
+msgstr "测量"
 
 msgid "Measures the internet connection from this router."
-msgstr ""
+msgstr "测量这台路由器的互联网连接。"
 
 msgid "Metric"
 msgstr "跃点数"
@@ -244,52 +248,54 @@ msgid "Monday"
 msgstr "周一"
 
 msgid "Must be a server id or 'auto'"
-msgstr ""
+msgstr "必须是服务器 id 或“自动”"
 
 msgid "Must be an http(s) URL"
-msgstr ""
+msgstr "必须是 http(s) URL"
 
 msgid "Next"
-msgstr ""
+msgstr "下个"
 
 msgid "No"
 msgstr "不"
 
 msgid "No data for the selected metric."
-msgstr ""
+msgstr "所选指标无数据。"
 
 msgid "No data in the last 24 hours."
-msgstr ""
+msgstr "过去 24 小时无数据。"
 
 msgid "No measurement yet."
-msgstr ""
+msgstr "还没有测量值。"
 
 msgid "No measurements match the current filters."
-msgstr ""
+msgstr "没有匹配当前筛选器的测量值。"
 
 msgid "No measurements yet"
-msgstr ""
+msgstr "还没有测量值"
 
 msgid ""
 "No schedule is active. Enable it above and apply to draw the measurement "
 "time."
-msgstr ""
+msgstr "没有计划处于活动状态。在上方启用它并申请抽选测量时间。"
 
 msgid ""
 "Numeric server id from the LibreSpeed server list, or 'auto' to pick the "
 "closest."
-msgstr ""
+msgstr "来自 LibreSpeed 服务器列表的数字服务器 id，或选择“自动”挑选距离最近的。"
 
 msgid ""
 "On routers without AES acceleration, TLS itself can bound the result — "
 "forcing plain HTTP then measures the line rather than the cipher."
 msgstr ""
+"在无 AES 加速的路由器上，TLS 本身可能限制结果——强制普通 HTTP 然后测量线路而不"
+"是 cipher。"
 
 msgid "Open settings"
-msgstr ""
+msgstr "打开设置"
 
 msgid "Page %d of %d"
-msgstr ""
+msgstr "第 %d 页，共 %d 页"
 
 msgid "Path"
 msgstr "路径"
@@ -298,10 +304,10 @@ msgid "Ping"
 msgstr "Ping"
 
 msgid "Ping [ms]"
-msgstr ""
+msgstr "Ping [ms]"
 
 msgid "Previous"
-msgstr ""
+msgstr "上个"
 
 msgid "Protocol"
 msgstr "协议"
@@ -310,87 +316,89 @@ msgid "Range"
 msgstr "范围"
 
 msgid "Recent history"
-msgstr ""
+msgstr "近期历史"
 
 msgid "Retention"
-msgstr ""
+msgstr "保留"
 
 msgid "Router speed test"
-msgstr ""
+msgstr "路由器速度测试"
 
 msgid "Run a speed test to start building your connection history."
-msgstr ""
+msgstr "运行速度测试开始构建你的连接历史。"
 
 msgid ""
 "Runs a measurement from cron at the chosen interval. Note that a measurement "
 "saturates the connection while it runs."
-msgstr ""
+msgstr "以选定的间隔从 cron 运行测量。请注意测速运行时占满连接。"
 
 msgid "Saturday"
 msgstr "周六"
 
 msgid "Schedule status"
-msgstr ""
+msgstr "计划状态"
 
 msgid "Scheduled measurements"
-msgstr ""
+msgstr "已计划的测量"
 
 msgid "Series"
-msgstr ""
+msgstr "序列"
 
 msgid "Server"
 msgstr "服务器"
 
 msgid "Server list URL"
-msgstr ""
+msgstr "服务器列表 URL"
 
 msgid "Settings"
 msgstr "设置"
 
 msgid "Show this series"
-msgstr ""
+msgstr "显示此序列"
 
 msgid "Speed"
 msgstr "速率"
 
 msgid "Stable over the selected period."
-msgstr ""
+msgstr "在所选时间段内稳定。"
 
 msgid "Stable — averaged %d Mbps, ranging from %d to %d Mbps."
-msgstr ""
+msgstr "稳定——平均 %d Mbps，从 %d 到 %d Mbps。"
 
 msgid "Start test"
-msgstr ""
+msgstr "开始测试"
 
 msgid "Stop test"
-msgstr ""
+msgstr "停止测试"
 
 msgid "Sunday"
 msgstr "周日"
 
 msgid "Test"
-msgstr ""
+msgstr "测试"
 
 msgid "Test configuration"
-msgstr ""
+msgstr "测试配置"
 
 msgid "The default interface %s is not available."
-msgstr ""
+msgstr "默认接口 %s 不可用。"
 
 msgid "The interval %s is not supported. Use 1-59m, 1-23h, 1d or 7d."
-msgstr ""
+msgstr "不支持 %s 间隔。使用 1-59m, 1-23h, 1d 或 7d。"
 
 msgid "The last measurement was stopped."
-msgstr ""
+msgstr "上次测量被停止。"
 
 msgid ""
 "The time of a daily measurement is drawn anew whenever the schedule is "
 "applied. A weekly measurement keeps its drawn day and time while they fit "
 "the chosen days and hours."
 msgstr ""
+"测速计划每次实施时重新抽选每日测量的时间。当抽出的天和时间符合所选的天和小时"
+"时，每周测量会保留抽选结果。"
 
 msgid "The window must not cross midnight"
-msgstr ""
+msgstr "窗口不能跨零点"
 
 msgid ""
 "These results name no interface: days archived before results were kept per "
@@ -412,30 +420,33 @@ msgid ""
 "such as https://example.org/backend/servers.php. Leave empty for the "
 "official list."
 msgstr ""
+"来自自托管部署的 JSON 格式 LibreSpeed 服务器 URL 列表：静态文件（例如 "
+"https://example.org/servers.json ）或生成器（如 https://example.org/backend/"
+"servers.php）。"
 
 msgid "Unencrypted transfers, so the line is measured rather than the cipher."
-msgstr ""
+msgstr "不加密的传输，因此测量的是线路，不是 cipher。"
 
 msgid "Upcoming measurements"
-msgstr ""
+msgstr "即将进行的测量"
 
 msgid "Upload"
 msgstr "上传"
 
 msgid "Upload [Mbps]"
-msgstr ""
+msgstr "上传 [Mbps]"
 
 msgid "Use an hour (0-23) or a range like 2-5"
-msgstr ""
+msgstr "使用小时（0-23）或如 2-5 的小时区间"
 
 msgid "Variable — ranged from %d to %d Mbps."
-msgstr ""
+msgstr "可变——从 %d 到 %d Mbps。"
 
 msgid "View full history »"
-msgstr ""
+msgstr "查看完整历史 »"
 
 msgid "View result"
-msgstr ""
+msgstr "查看结果"
 
 msgid "Wednesday"
 msgstr "周三"
@@ -444,58 +455,58 @@ msgid "Weekly"
 msgstr "每周"
 
 msgid "Whichever scheme the server list provides."
-msgstr ""
+msgstr "服务器列表提供的不论哪个方案。"
 
 msgid "automatic (nearest)"
-msgstr ""
+msgstr "自动（距离最近）"
 
 msgid "average"
-msgstr ""
+msgstr "平均"
 
 msgid "avg"
-msgstr ""
+msgstr "avg"
 
 msgid "best"
-msgstr ""
+msgstr "最佳"
 
 msgid "current"
-msgstr ""
+msgstr "当前"
 
 msgid "declining"
-msgstr ""
+msgstr "下降"
 
 msgid "encrypted (HTTPS)"
-msgstr ""
+msgstr "加密的（HTTPS）"
 
 msgid "force HTTP"
-msgstr ""
+msgstr "强制 HTTP"
 
 msgid "force HTTPS"
-msgstr ""
+msgstr "强制 HTTPS"
 
 msgid "highly variable"
-msgstr ""
+msgstr "高可用"
 
 msgid "last 24 hours"
-msgstr ""
+msgstr "过去 24 小时"
 
 msgid "plain HTTP"
-msgstr ""
+msgstr "普通 HTTP"
 
 msgid "server %s"
-msgstr ""
+msgstr "服务器 %s"
 
 msgid "server default"
-msgstr ""
+msgstr "默认服务器"
 
 msgid "stable"
-msgstr ""
+msgstr "稳定"
 
 msgid "unknown"
 msgstr "未知"
 
 msgid "vs previous period"
-msgstr ""
+msgstr "vs 之前时期"
 
 msgid "worst"
-msgstr ""
+msgstr "最差"

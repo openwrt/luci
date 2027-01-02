@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-09-16 18:46+0000\n"
+"PO-Revision-Date: 2027-01-02 18:52+0000\n"
 "Last-Translator: Daniel Nylander <yeagersthlm@gmail.com>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/openwrt/"
 "luciapplicationskeepalived/sv/>\n"
@@ -9,7 +9,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "2"
 msgstr "2"
@@ -89,13 +89,13 @@ msgid "As soon as the other machine(s) come up, an election will be held."
 msgstr "Så snart den eller de andra datorerna startar genomförs ett val."
 
 msgid "Authorize ssh public key of peer"
-msgstr "Auktorisera jämlikens publika SSH-nyckel"
+msgstr "Auktorisera motpartens publika SSH-nyckel"
 
 msgid "Auto Synchonize Config/Data files with peer"
-msgstr "Synkronisera konfigurations-/datafiler automatiskt med jämliken"
+msgstr "Synkronisera konfigurations- och datafiler automatiskt med motparten"
 
 msgid "Backup"
-msgstr "Säkerhetskopia"
+msgstr "Reservläge"
 
 msgid "Blackhole"
 msgstr "Kassera"
@@ -104,6 +104,8 @@ msgid ""
 "Bypass UCI-generated configuration and load a native keepalived.conf "
 "directly from a file you provide."
 msgstr ""
+"Kringgå den UCI-genererade konfigurationen och läs in keepalived.conf i "
+"originalformat direkt från en fil som du anger."
 
 msgid "Check"
 msgstr "Kontrollera"
@@ -159,10 +161,10 @@ msgid "Differentiate multiple instances of vrrpd, running on the same NIC"
 msgstr "Särskilj flera instanser av vrrpd som körs på samma nätverkskort."
 
 msgid "Digest"
-msgstr "Sammanställning"
+msgstr "Kontrollsumma"
 
 msgid "Digest computed with genhash"
-msgstr "Sammandrag beräknat med genhash"
+msgstr "Kontrollsumma beräknad med genhash"
 
 msgid "Direction"
 msgstr "Riktning"
@@ -262,7 +264,7 @@ msgstr ""
 "används"
 
 msgid "Grant access to LuCI app keepalived"
-msgstr "Ge LuCI-appen Keepalived åtkomst"
+msgstr "Ge LuCI-appen keepalived åtkomst"
 
 msgid "Granularity mask for persistent connections"
 msgstr "Granularitetsmask för beständiga anslutningar"
@@ -271,7 +273,7 @@ msgid "Gratuitous Master Delay in seconds"
 msgstr "Fördröjning för gratuitous ARP i MASTER-läge, i sekunder"
 
 msgid "Gratuitous Master Refresh Repeat in seconds"
-msgstr "Antal upprepningar av gratuitous ARP-uppdatering i MASTER-läge"
+msgstr "Upprepningsintervall för gratuitous ARP i MASTER-läge, i sekunder"
 
 msgid "Gratuitous Master Refresh in seconds"
 msgstr "Intervall för uppdatering av gratuitous ARP i MASTER-läge, i sekunder"
@@ -310,13 +312,13 @@ msgid ""
 "If peer is backup node, Current system should be sender, If peer is master "
 "current system should be receiver"
 msgstr ""
-"Om jämliken är en backup-nod ska det aktuella systemet vara avsändare. Om "
-"jämliken är master ska det aktuella systemet vara mottagare."
+"Om motparten är en reservnod ska det aktuella systemet vara avsändare. Om "
+"motparten är huvudnod ska det aktuella systemet vara mottagare."
 
 msgid ""
 "If peer runs on non standard ssh port, change to correct ssh port number"
 msgstr ""
-"Om jämliken använder en annan SSH-port än standardporten anger du rätt SSH-"
+"Om motparten använder en annan SSH-port än standardporten anger du rätt SSH-"
 "portnummer."
 
 msgid ""
@@ -398,7 +400,7 @@ msgid "Last Transition"
 msgstr "Senaste tillståndsändring"
 
 msgid "Least-Connection"
-msgstr "Minst antal anslutningar"
+msgstr "Färst anslutningar"
 
 msgid "Link"
 msgstr "Länk"
@@ -414,7 +416,7 @@ msgstr "Lista över ruttobjekt"
 
 msgctxt "Route table"
 msgid "Main"
-msgstr ""
+msgstr "Huvud"
 
 msgid "Mark"
 msgstr "Märkning"
@@ -468,19 +470,19 @@ msgid "Path to SSH Private Key"
 msgstr "Sökväg till privat SSH-nyckel"
 
 msgid "Peer"
-msgstr "Jämlike"
+msgstr "Motpart"
 
 msgid "Peer Address"
-msgstr "Jämlikens adress"
+msgstr "Motpartens adress"
 
 msgid "Peers"
-msgstr "Jämlikar"
+msgstr "Motparter"
 
 msgid ""
 "Peers can be referenced into Instances cluster and data/config "
 "synchronization"
 msgstr ""
-"Jämlikar kan refereras från instanskluster och synkronisering av data/"
+"Motparter kan anges i instanskluster och vid synkronisering av data och "
 "konfiguration."
 
 msgid "Persist Granularity"
@@ -554,7 +556,7 @@ msgid "Route"
 msgstr "Rutt"
 
 msgid "Route Table"
-msgstr "Routningstabell"
+msgstr "Routingtabell"
 
 msgid "Router ID"
 msgstr "Router-ID"
@@ -571,8 +573,7 @@ msgstr "Rutter måste konfigureras för statiska rutter."
 
 msgid ""
 "Routes would be referenced into Static and Virtual Routes of VRRP instances"
-msgstr ""
-"Rutter kan refereras från statiska och virtuella rutter i VRRP-instanser."
+msgstr "Rutter kan anges i statiska och virtuella rutter för VRRP-instanser."
 
 msgid "SMTP Connect Timeout"
 msgstr "Tidsgräns för SMTP-anslutning"
@@ -717,7 +718,7 @@ msgstr ""
 "Den här översikten visar aktuell status för VRRP-instanserna på enheten."
 
 msgid "Time in seconds to delay preempting compared"
-msgstr "Tid i sekunder att fördröja preemption"
+msgstr "Tid i sekunder för att fördröja övertagande"
 
 msgid "Timeout in seconds for SMTP stream processing"
 msgstr "Tidsgräns i sekunder för behandling av SMTP-strömmen"
@@ -763,7 +764,7 @@ msgid "URLs can be referenced into Real Servers to test"
 msgstr "URL:er kan refereras från backendservrar för testning."
 
 msgid "Unable to read %s: %s"
-msgstr ""
+msgstr "Det gick inte att läsa %s: %s"
 
 msgid "Unable to save contents: %s"
 msgstr "Det går inte att spara innehållet: %s"
@@ -791,7 +792,7 @@ msgid "Use VRRP Virtual MAC"
 msgstr "Använd virtuell MAC för VRRP"
 
 msgid "Use alternative config file"
-msgstr ""
+msgstr "Använd alternativ konfigurationsfil"
 
 msgid "User Check Script"
 msgstr "Användarkontrollskript"
@@ -878,7 +879,7 @@ msgstr "Med samma poster på andra datorer sker den motsatta övergången."
 
 msgctxt "Route table"
 msgid "default"
-msgstr ""
+msgstr "standard"
 
 #~ msgid "Main"
 #~ msgstr "Huvud"
