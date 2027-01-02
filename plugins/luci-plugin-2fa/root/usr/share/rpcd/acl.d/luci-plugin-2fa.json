@@ -1,0 +1,15 @@
+{
+	"luci-plugin-2fa-manage": {
+		"description": "Grant access to the own two-factor authentication settings",
+		"read": {
+			"ubus": {
+				"luci.2fa": [ "status" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"luci.2fa": [ "generate", "confirm", "remove", "enable" ]
+			}
+		}
+	}
+}
