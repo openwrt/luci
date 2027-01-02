@@ -123,12 +123,14 @@ return baseclass.extend({
 			observations: observations || null,
 			devices: devices.map(deviceData).filter(dev => dev.id),
 			interfaces: interfaces?.filter(net => net.getName() !== 'loopback' && net.getL3Device()?.getName() !== 'lo').map(net => {
-				const l3 = net.getL3Device(), dev = l3 || net.getDevice();
+				const l3 = net.getL3Device(), l2 = net.getL2Device?.(), cfg = net.getDevice(), dev = l3 || l2 || cfg;
+				const cfgName = cfg?.getName() || '';
 				return {
 					id: net.getName(),
 					name: net.getName(),
 					device: dev?.getName() || '',
 					l3Device: l3?.getName() || null,
+					alias: cfgName.startsWith('@') ? cfgName.slice(1) : null,
 					protocol: net.getProtocol(),
 					type: dev?.getType() || '',
 					up: net.isUp(),
@@ -170,17 +172,73 @@ return baseclass.extend({
 			group.members.push(member);
 		};
 
+		const interfaceById = new Map();
 		for (const item of interfaces) {
 			const name = text(item?.id);
-			if (!name || name === 'loopback' || item.device === 'lo')
-				continue;
-			groups.set('net:' + name, {
-				id: 'net:' + name, name: text(item.name) || name, icon: 'devices',
-				kind: 'logical', relation: 'logical', network: name,
-				context: text(item.device) || text(item.protocol), active: item.up === true,
-				device: item.device, type: item.type, protocol: item.protocol,
-				members: [], wifiNetworks: [], errors: [], radios: 0
-			});
+			if (name && name !== 'loopback' && text(item.device) !== 'lo')
+				interfaceById.set(name, item);
+		}
+		const resolvedInterfaces = new Map();
+		for (const [ name, item ] of interfaceById) {
+			const seen = new Set([ name ]);
+			let cur = item, aliased = false, rootName = name;
+			while (cur) {
+				const ref = text(cur.alias) || (text(cur.device).startsWith('@') ? text(cur.device).slice(1) : '');
+				if (!ref || seen.has(ref))
+					break;
+				seen.add(ref);
+				aliased = true;
+				rootName = ref;
+				const next = interfaceById.get(ref);
+				if (!next)
+					break;
+				cur = next;
+			}
+			resolvedInterfaces.set(name, { item, target: cur, rootName, aliased });
+		}
+
+		const networkGroups = new Map(), deviceGroups = new Map();
+		const orderedInterfaces = Array.from(resolvedInterfaces.values())
+			.sort((a, b) => Number(a.aliased) - Number(b.aliased));
+		for (const { item, target, rootName, aliased } of orderedInterfaces) {
+			const name = text(item.id), displayName = text(item.name) || name;
+			const rawDev = text(item.device), targetDev = text(target?.device);
+			const concreteDevice = (!rawDev.startsWith('@') && rawDev) ? rawDev
+				: (!targetDev.startsWith('@') ? targetDev : '');
+			let group = (concreteDevice && deviceGroups.get(concreteDevice)) ||
+				(aliased && rootName && networkGroups.get(rootName)) || null;
+			if (!group) {
+				const effectiveType = (concreteDevice && concreteDevice === targetDev ? target?.type : item.type) || item.type;
+				group = {
+					id: 'net:' + name, name: displayName, names: [ displayName ], icon: 'devices',
+					kind: 'logical', relation: 'logical', network: name, networks: [ name ],
+					context: concreteDevice || rawDev || text(item.protocol),
+					active: typeof(item.up) === 'boolean' ? item.up : null,
+					device: concreteDevice || rawDev, type: effectiveType, protocol: item.protocol,
+					members: [], wifiNetworks: [], errors: [], radios: 0
+				};
+				groups.set(group.id, group);
+			}
+			else {
+				if (!group.networks.includes(name))
+					group.networks.push(name);
+				if (!group.names.includes(displayName))
+					group.names.push(displayName);
+				group.name = group.names.join(' / ');
+				if (item.up === true)
+					group.active = true;
+				else if (item.up === false && group.active === null)
+					group.active = false;
+				if ((!group.device || group.device.startsWith('@')) && (concreteDevice || rawDev)) {
+					group.device = concreteDevice || rawDev;
+					group.context = concreteDevice || rawDev || group.context;
+				}
+				if ((!group.type || group.type === 'alias') && item.type && item.type !== 'alias')
+					group.type = item.type;
+			}
+			networkGroups.set(name, group);
+			if (concreteDevice && !deviceGroups.has(concreteDevice))
+				deviceGroups.set(concreteDevice, group);
 		}
 
 		// These are reported default-route links, not Internet reachability or
@@ -216,8 +274,12 @@ return baseclass.extend({
 		}
 		const upstreamList = Array.from(upstreams.values());
 		const represented = new Set(upstreamList.flatMap(up => up.names));
-		for (const item of interfaces) {
-			const up = item.l3Device && upstreams.get('device:' + item.l3Device);
+		for (const { item, target, rootName, aliased } of resolvedInterfaces.values()) {
+			const rawDev = text(item.device);
+			const linkDev = item.l3Device || (aliased ? target?.l3Device : null) ||
+				(!rawDev.startsWith('@') && rawDev ? rawDev : null);
+			const up = (linkDev && upstreams.get('device:' + linkDev)) ||
+				(aliased && rootName && upstreams.get('network:' + rootName));
 			if (up && item.id && !represented.has(item.id)) {
 				(up.linked ||= []).push(item.id);
 				represented.add(item.id);
@@ -247,15 +309,24 @@ return baseclass.extend({
 			return groups.get(id);
 		};
 		const groupFor = (radio, bindings) => {
-			if (!radio.ap || bindings.length !== 1)
+			if (!radio.ap || !bindings.length)
 				return wirelessGroup(radio);
-			const id = 'net:' + bindings[0];
-			if (!groups.has(id))
-				groups.set(id, {
-					id, name: bindings[0], icon: 'devices', kind: 'logical', relation: 'logical',
-					tab: 'wifi', network: radio.id, context: _('Reported wireless binding'),
-					active: radio.active, members: [], wifiNetworks: [], errors: [], radios: 0
-				});
+			const targets = Array.from(new Set(bindings.map(name => networkGroups.get(name)?.id || ('net:' + name))));
+			if (targets.length !== 1)
+				return wirelessGroup(radio);
+			const id = targets[0];
+			if (!groups.has(id)) {
+				const group = {
+					id, name: bindings[0], names: [ bindings[0] ], icon: 'devices',
+					kind: 'logical', relation: 'logical', tab: 'wifi',
+					network: radio.id, networks: bindings.slice(),
+					context: _('Reported wireless binding'), active: radio.active,
+					members: [], wifiNetworks: [], errors: [], radios: 0
+				};
+				groups.set(id, group);
+				for (const name of bindings)
+					networkGroups.set(name, group);
+			}
 			return groups.get(id);
 		};
 		const linkRadio = (group, radio) => {
@@ -312,21 +383,21 @@ return baseclass.extend({
 		// Netifd supplies membership and carrier information independently of Wi-Fi.
 		const wirelessDevices = new Set(Array.from(radios.values(), radio => radio.device).filter(Boolean));
 		const bridgeMembers = new Map((observations.bridges || []).map(bridge => [ bridge.device, bridge.members || [] ]));
-		for (const item of interfaces) {
-			const group = groups.get('net:' + item.id);
+		for (const item of interfaceById.values()) {
+			const group = networkGroups.get(text(item.id));
 			if (!group)
 				continue;
 			for (const port of item.ports || [])
 				devices.set(port.id, port);
-			const reported = bridgeMembers.get(item.device) || [];
+			const reported = bridgeMembers.get(group.device) || [];
 			const ports = names([ ...(item.ports || []).map(port => port.id), ...reported ]);
-			if (!ports.length && item.device && item.type !== 'bridge')
-				ports.push(item.device);
+			if (!ports.length && group.device && !group.device.startsWith('@') && group.type !== 'bridge')
+				ports.push(group.device);
 			for (const name of ports) {
 				const device = devices.get(name) || {};
 				if (device.type === 'wifi' || wirelessDevices.has(name))
 					continue;
-				const kind = [ 'tunnel', 'wireguard', 'vlan', 'vrf', 'alias' ].includes(device.type || item.type) ? 'virtual' : 'port';
+				const kind = [ 'tunnel', 'wireguard', 'vlan', 'vrf', 'alias' ].includes(device.type || group.type) ? 'virtual' : 'port';
 				const speed = Number(device.speed);
 				const speedText = speed > 0
 					? '%s %s'.format(speed >= 1000 ? speed / 1000 : speed, speed >= 1000 ? _('Gbit/s') : _('Mbit/s'))
@@ -334,7 +405,7 @@ return baseclass.extend({
 				accessFor(group, 'device:' + name, {
 					name, meta: speedText, device: name, kind, icon: kind === 'port' ? 'ethernet' : 'devices',
 					active: device.carrier === null || device.carrier === undefined ? null : device.carrier,
-					detail: [ kind === 'virtual' ? (item.protocol || _('Virtual interface')) : _('Network interface'),
+					detail: [ kind === 'virtual' ? (group.protocol || _('Virtual interface')) : _('Network interface'),
 						device.carrier === true ? _('Link up') : device.carrier === false ? _('Link down') : _('Link state unknown'),
 						speedText ].filter(Boolean).join(' · ')
 				});
@@ -418,20 +489,37 @@ return baseclass.extend({
 				}
 			}
 		}
+		const isUpstreamOnly = group =>
+			group.kind === 'logical' &&
+			(group.networks || [ group.network ]).every(name => represented.has(name)) &&
+			group.type !== 'bridge' && !bridgesByName.has(group.device) && !group.radios &&
+			Array.from(group.accessById?.values() || []).every(access => access.device === group.device);
+		for (const neighbour of liveNeighbours) {
+			const mac = macAddress(neighbour.mac), addrKey = addressKey(neighbour.address);
+			if (mac && addrKey)
+				for (const up of upstreamList)
+					if ((!up.device || up.device === neighbour.device) && up.gateways.includes(addrKey))
+						(up.gatewayMacs ||= new Set()).add(mac);
+		}
 		for (const neighbour of liveNeighbours) {
 			const mac = macAddress(neighbour.mac);
 			const owners = mac ? groupsByDevice.get(neighbour.device) : null;
 			if (owners?.length !== 1)
 				continue;
 			const group = owners[0], addrKey = addressKey(neighbour.address);
+			if (isUpstreamOnly(group))
+				continue;
 			if (group.type !== 'bridge' && !group.radios && upstreamList.some(up =>
-				up.names.includes(group.network) && up.gateways.includes(addrKey)))
+				(group.networks || [ group.network ]).some(name => up.names.includes(name) || up.linked?.includes(name)) &&
+				(up.gateways.includes(addrKey) || up.gatewayMacs?.has(mac))))
 				continue;
 			const access = 'device:' + neighbour.device;
 			const identified = group.type !== 'bridge' && !bridgeMembers.has(neighbour.device) &&
 				group.accessById?.size === 1 && group.accessById.has(access);
 			attach(group, hosts.get(mac), identified ? access : 'unlocated', 'logical', _('Address observed on %s').format(neighbour.device));
 		}
+		for (const up of upstreamList)
+			delete up.gatewayMacs;
 
 		for (const group of groups.values()) {
 			// Sort once; each access inherits the same order as the network.
@@ -440,6 +528,7 @@ return baseclass.extend({
 				group.accessById.get(member.access).members.push(member);
 			group.access = Array.from(group.accessById?.values() || []);
 			delete group.accessById;
+			delete group.names;
 			const deviceCount = group.macs?.size || 0;
 			delete group.macs;
 			const count = group.members.length;
@@ -475,8 +564,8 @@ return baseclass.extend({
 			router: { id: 'router', name: text(router.hostname) || text(router.model) || _('This device'), detail: text(router.managementAddress) || text(router.model), icon: 'router', tab: 'system' },
 			upstreams: upstreamList.sort(byId),
 			groups: Array.from(groups.values()).filter(group => !(
-				group.kind === 'logical' && represented.has(group.network) && !group.radios && !group.members.length &&
-				group.access.every(access => access.device === group.device)
+				group.kind === 'logical' && (group.networks || [ group.network ]).every(name => represented.has(name)) &&
+				!group.radios && !group.members.length && group.access.every(access => access.device === group.device)
 			)).sort(byId),
 			interfacesAvailable: Array.isArray(connections.interfaces),
 			wifiAvailable: source.wifi != null,
