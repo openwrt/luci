@@ -567,6 +567,32 @@ return view.extend({
 		o.placeholder = 10;
 		o.datatype = 'uinteger';
 
+		/*
+		 * Both options below need a usteer that understands them: compressed or
+		 * chunked updates are silently dropped by an older daemon on the other
+		 * AP. The init script forwards them to the daemon, so its presence tells
+		 * us whether this build has the feature at all.
+		 */
+		if (Initscript.includes('remote_compression')) {
+			o = s.taboption('settings', form.ListValue, 'remote_compression', _('Remote update compression'),
+				_('Compress state updates exchanged with other APs. Every AP must run a usteer that understands the option, otherwise its updates are dropped')+' ('+_('default none')+')');
+			o.value('none', _('none — uncompressed, works with any usteer'));
+			o.value('zlib', _('zlib — deflate, needs the zlib library'));
+			o.value('zstd', _('zstd — smaller, needs the zstd library'));
+			o.default = 'none';
+			o.optional = true;
+		}
+
+		if (Initscript.includes('remote_chunking')) {
+			o = s.taboption('settings', form.ListValue, 'remote_chunking', _('Remote update chunking'),
+				_('What to do when a state update does not fit one datagram')+' ('+_('default blob')+')');
+			o.value('off', _('off — do not split, IP fragments the update'));
+			o.value('blob', _('blob — split the raw message, works with an older usteer'));
+			o.value('stream', _('stream — split the compressed stream, smallest'));
+			o.default = 'blob';
+			o.optional = true;
+		}
+
 		o = s.taboption('settings', form.Flag, 'assoc_steering', _('Assoc steering'), _('Allow rejecting assoc requests for steering purposes')+' ('+_('default false')+')');
 		o.optional = true;
 
