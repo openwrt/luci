@@ -1,0 +1,15 @@
+{
+	"luci-app-hotspot-failover": {
+		"description": "Grant access to the hotspot failover settings",
+		"read": {
+			"file": {
+				"/tmp/hotspot-failover/source": [ "read" ],
+				"/tmp/hotspot-failover/member": [ "read" ]
+			},
+			"uci": [ "hotspot_failover" ]
+		},
+		"write": {
+			"uci": [ "hotspot_failover" ]
+		}
+	}
+}

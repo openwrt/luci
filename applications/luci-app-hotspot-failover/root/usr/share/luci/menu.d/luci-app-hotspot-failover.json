@@ -1,0 +1,14 @@
+{
+	"admin/network/hotspot-failover": {
+		"title": "Hotspot failover",
+		"order": 65,
+		"action": {
+			"type": "view",
+			"path": "hotspot-failover"
+		},
+		"depends": {
+			"acl": [ "luci-app-hotspot-failover" ],
+			"uci": { "hotspot_failover": true }
+		}
+	}
+}
