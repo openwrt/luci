@@ -7,6 +7,7 @@
 'require network';
 'require validation';
 'require tools.widgets as widgets';
+'require tools.dhcp as dhcptools';
 'require tools.dnsrecordhandlers as drh';
 
 function validateHostname(sid, s) {
@@ -86,6 +87,7 @@ return view.extend({
 	load() {
 		return Promise.all([
 			network.getHostHints(),
+			uci.load('dhcp'),
 			L.resolveDefault(uci.load('firewall')),
 		]);
 	},
@@ -145,9 +147,30 @@ return view.extend({
 			return template.replace(/\{(\w+)\}/g, (match, key) => values[key] || match);
 		};
 
-		m = new form.Map('dhcp', _('DNS'));
+		// Let a record belong to one of several dnsmasq instances
+		function addInstanceOption(ss) {
+			const instances = uci.sections('dhcp', 'dnsmasq');
 
-		s = m.section(form.TypedSection, 'dnsmasq');
+			if (instances.length < 2 && !uci.sections('dhcp', ss.sectiontype).some(s => s.instance))
+				return;
+
+			const so = ss.option(form.Value, 'instance', _('Instance'));
+			so.value('', _('All instances'));
+
+			for (const instance of instances)
+				so.value(...dhcptools.generateDnsmasqInstanceEntry(instance));
+
+			so.textvalue = function(section_id) {
+				const name = this.cfgvalue(section_id) ?? '';
+				return '%h'.format(this.vallist[this.keylist.indexOf(name)] ?? name);
+			};
+		}
+
+		m = new form.Map('dhcp', _('DNS'));
+		m.tabbed = true;
+
+		s = m.section(form.TypedSection, 'dnsmasq', _('dnsmasq'));
+		s.hidetitle = true;
 		s.anonymous = false;
 		s.addremove = true;
 		s.addbtntitle = _('Add server instance', 'Dnsmasq instance');
@@ -188,14 +211,12 @@ return view.extend({
 		s.tab('general', _('General'));
 		s.tab('cache', _('Cache'));
 		s.tab('devices', _('Devices &amp; Ports'));
-		s.tab('dnsrecords', _('DNS Records'));
 		s.tab('dnssecopt', _('DNSSEC'));
 		s.tab('filteropts', _('Filter'));
 		s.tab('forward', _('Forwards'));
 		s.tab('limits', _('Limits'));
 		s.tab('logging', _('Log'));
 		s.tab('files', _('Resolv &amp; Hosts Files'));
-		s.tab('ipsets', _('IP Sets'));
 
 		// Begin general
 		o = s.taboption('general', form.Value, 'local',
@@ -313,10 +334,8 @@ return view.extend({
 		// End devices
 
 		// Begin dnsrecords
-		o = s.taboption('dnsrecords', form.SectionValue, '__dnsrecords__', form.TypedSection, '__dnsrecords__');
-
-		dnss = o.subsection;
-
+		dnss = m.section(form.TypedSection, '__dnsrecords__', _('DNS Records'));
+		dnss.hidetitle = true;
 		dnss.anonymous = true;
 		dnss.cfgsections = function() { return [ '__dnsrecords__' ] };
 
@@ -365,6 +384,8 @@ return view.extend({
 		so.datatype = 'range(0,65535)';
 		so.placeholder = '50';
 
+		addInstanceOption(ss);
+
 		o = dnss.taboption('mxhosts', form.SectionValue, '__mxhosts__', form.TableSection, 'mxhost', null,
 			_('Bind service records to a domain name: specify the location of services.')
 			 + '<br />' + _('You may add multiple records for the same domain.'));
@@ -392,6 +413,8 @@ return view.extend({
 		so.datatype = 'range(0,65535)';
 		so.placeholder = '0';
 
+		addInstanceOption(ss);
+
 		o = dnss.taboption('cnamehosts', form.SectionValue, '__cname__', form.TableSection, 'cname', null,
 			_('Set an alias for a hostname.'));
 
@@ -413,6 +436,8 @@ return view.extend({
 		so.datatype = 'hostname';
 		so.placeholder = 'example.com.';
 
+		addInstanceOption(ss);
+
 		o = dnss.taboption('hosts', form.SectionValue, '__hosts__', form.GridSection, 'domain', null,
 			_('Hostnames are used to bind a domain name to an IP address. This setting is redundant for hostnames already configured with static leases, but it can be useful to rebind an FQDN.'));
 
@@ -432,6 +457,8 @@ return view.extend({
 
 		for (const [ipv4, hint] of hosts.getIPHints('ipv4'))
 			so.value(ipv4, '%s (%s)'.format(ipv4, hint));
+
+		addInstanceOption(ss);
 
 		o = dnss.taboption('dnsrr', form.SectionValue, '__dnsrr__', form.GridSection, 'dnsrr', null, 
 			_('Set an arbitrary resource record (RR) type.') + '<br/>' + 
@@ -548,6 +575,8 @@ return view.extend({
 			const parsed = loadtype65(section_id);
 			return parsed?.params?.join('\n') || '';
 		};
+
+		addInstanceOption(ss);
 		// End dnsrecords
 
 		// Begin dnssec
@@ -801,12 +830,10 @@ return view.extend({
 		// End files
 
 		// Begin ipsets
-		o = s.taboption('ipsets', form.SectionValue, '__ipsets__', form.GridSection, 'ipset', null,
+		ss = m.section(form.GridSection, 'ipset', _('IP Sets'),
 			_('List of IP sets to populate with the IPs of DNS lookup results of the FQDNs also specified here.') + '<br />' +
 			_('The netfilter components below are only regarded when running fw4.'));
-
-		ss = o.subsection;
-
+		ss.hidetitle = true;
 		ss.addremove = true;
 		ss.anonymous = true;
 		ss.sortable  = true;
@@ -843,6 +870,8 @@ return view.extend({
 		so.value('inet', _('IPv4+6'));
 		so.value('ip', _('IPv4'));
 		so.value('ip6', _('IPv6'));
+
+		addInstanceOption(ss);
 		// End ipsets
 
 
